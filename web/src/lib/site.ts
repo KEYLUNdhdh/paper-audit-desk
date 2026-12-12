@@ -19,7 +19,9 @@ export const disputeUrl = (): string =>
 export const issueUrl = (issue: number | string): string =>
   `https://github.com/${REPO}/issues/${encodeURIComponent(String(issue))}`
 
-export const arxivUrl = (id: string): string => `https://arxiv.org/abs/${encodeURIComponent(id)}`
+/** arXiv 的编号可能带斜杠（旧式 math/0301343）：只编码各段，斜杠要保留，否则链接会变成 math%2F0301343。 */
+export const arxivUrl = (id: string): string =>
+  `https://arxiv.org/abs/${id.split('/').map(encodeURIComponent).join('/')}`
 
 /** 站内个人页：贡献榜、领取记录、赏金榜的名字都指向这里。 */
 export const userPath = (user: string): string => '/user?u=' + encodeURIComponent(user)
