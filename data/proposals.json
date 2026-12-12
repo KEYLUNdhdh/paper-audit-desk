@@ -49,11 +49,24 @@
   "year": 2010,
   "field": "cs.CC",
   "topic": "alg",
-  "abstract": "Determining the maximal separation between sensitivity and block sensitivity of Boolean functions is of interest for computational complexity theory. We construct a sequence of Boolean functions with bs(f) = 1/2 s(f)^2 + 1/2 s(f). The best known separation previously was bs(f) = 1/2 s(f)^2 due to Rubinstein. We also report results of computer search for functions with at most 12 variables.",
   "note": "建议审计 Theorem 2（第 2 页）：对任意非负整数 k，存在 (2k+1)² 元布尔函数 f 满足敏感度 s(f)=2k+1 和块敏感度 bs(f)=(2k+1)(k+1)，这一精确分离可通过有限布尔向量上翻转单个坐标及两两不交的坐标块来表述。",
   "user": "KEYLUNdhdh",
   "issue": 2605,
   "at": "2026-12-12T16:29:22Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "函数可用 Fin n → Bool 表示，翻转坐标和坐标块可用有限集合及 Function.update 定义；敏感度与块敏感度只需基于这些有限对象添加辅助定义，主要结论是明确的存在性命题，不依赖额外的大块理论。",
+  "claim": "对每个非负整数 k，存在定义在 (2k+1)² 维布尔超立方体上的函数 f，其敏感度 s(f)=2k+1，块敏感度 bs(f)=(2k+1)(k+1)。",
+  "mathlib": [
+   "Fin",
+   "Bool",
+   "Function.update",
+   "Finset",
+   "Finset.univ",
+   "Finset.powerset",
+   "Finset.card",
+   "Finset.filter"
+  ],
+  "decided_at": "2026-12-12T16:34:36Z"
  }
 ]
