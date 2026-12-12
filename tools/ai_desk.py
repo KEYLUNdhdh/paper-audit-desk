@@ -27,7 +27,7 @@ ATTEMPTS = 3                # 盲写第二版、证等价、写重算脚本各�
 TRIES = 3                   # 同一件事最多跨几轮巡检重试
 LIMITS = dict(review=10, misformal=5, main=30, cover=30, hunt=3, second=3, proved=10, differ=3, judge=3, screen=30)   # 每轮巡检最多做多少件
 # proved：second 的名额里至少留几件给证明成立的命题（最多留一半）。证伪的排在前面，2026-12-12 时审计包里 46 条证明一条都没轮到
-WORKERS = 4                 # 每类活同时做几件（DESK_AI_WORKERS 可改）；模型调用并发，Lean 编译排队
+WORKERS = 4                 # 每类活同时做几件（DESK_AI_WORKERS 可改）；模型调用并发，Lean 编译最多同时 LEAN_JOBS 个（lean_check）
 HUNT_TRIES = 3              # 找反例：没做完的冻结命题最多试几轮（一轮里两个模型、每个最多 HUNT_ATTEMPTS 次）；AI 判断成立的不再试
 HUNT_ATTEMPTS = 4
 LANES = ('all', 'fast', 'slow')   # 巡检车道，见 sweep
@@ -959,7 +959,7 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
                         **({'form': a[1]} if fn in (review_one, cover, main_theorem) else {'claim': a[1]}))
 
     def batch(jobs, name=''):
-        """同一类活并发做（等模型的时间占大头；Lean 编译在 lean_check 里排队），做完按原顺序记进状态。
+        """同一类活并发做（等模型的时间占大头；Lean 编译在 lean_check 里限并发），做完按原顺序记进状态。
         各件只读状态、互不依赖，所以先全部做完再记，和一件件做的结果一样。每类活用了多少秒记在 timings，好看时间花在哪。"""
         if not jobs:
             return

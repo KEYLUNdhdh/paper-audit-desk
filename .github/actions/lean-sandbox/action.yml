@@ -6,10 +6,11 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: free disk
+    - name: free disk (in the background)
       if: ${{ inputs.lean == 'true' }}
       shell: bash
-      run: sudo rm -rf /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL
+      # 删这些目录要 80 秒左右；放到后台，和下面的下载、编译同时进行
+      run: nohup sudo rm -rf /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL >/dev/null 2>&1 &
     - name: install Lean (elan into /opt/elan, readable by the sandbox user)
       if: ${{ inputs.lean == 'true' }}
       shell: bash
@@ -18,20 +19,51 @@ runs:
         curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
         ELAN_HOME=/opt/elan sh /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
         echo /opt/elan/bin >> "$GITHUB_PATH"
-    - uses: actions/cache@v4
+    # 缓存只在下面「沙箱用户」之前保存：之后 lean/ 对 outsider 可写，不可信的 Lean 跑过以后的文件不能进缓存，
+    # 否则一份改过的 .olean 会被以后每次检查读到。所以用 restore/save 分开写，不用 actions/cache 的「job 结束时保存」。
+    - id: packages
       if: ${{ inputs.lean == 'true' }}
+      uses: actions/cache/restore@v4
       with:
         path: lean/.lake/packages
         key: lean-packages-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}
-    - name: Mathlib cache (network on, before the sandbox)
+    # 已冻结的形式化（lean/Audit）的编译结果。每次从头编译要 10 分钟以上（2026-12-12 实测，554 份），还随形式化增多变慢；
+    # 有缓存时 Lake 按内容哈希只重编新增和改过的文件。
+    - id: audit
+      if: ${{ inputs.lean == 'true' }}
+      uses: actions/cache/restore@v4
+      with:
+        path: lean/.lake/build
+        key: lean-audit-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-${{ hashFiles('lean/Audit/**') }}
+        restore-keys: lean-audit-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-
+    - name: Mathlib cache and frozen formalisations (network on, before the sandbox)
       if: ${{ inputs.lean == 'true' }}
       shell: bash
       working-directory: lean
       env: { ELAN_HOME: /opt/elan }
       run: |
         export PATH=/opt/elan/bin:$PATH
+        # 缓存里有、仓库里已经删掉的模块（例如重写前删掉的第二版）：删掉它的编译结果，免得还能被 import
+        if [ -d .lake/build/lib/lean/Audit ]; then
+          find .lake/build/lib/lean/Audit -name '*.olean' | while read -r o; do
+            m=${o#.lake/build/lib/lean/}; m=${m%.olean}
+            [ -f "$m.lean" ] || rm -f .lake/build/lib/lean/"$m".* .lake/build/ir/"$m".*
+          done
+        fi
         lake exe cache get
         lake build Audit    # 已冻结的形式化先编译好
+    - if: ${{ inputs.lean == 'true' && steps.packages.outputs.cache-hit != 'true' }}
+      uses: actions/cache/save@v4
+      continue-on-error: true
+      with:
+        path: lean/.lake/packages
+        key: lean-packages-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}
+    - if: ${{ inputs.lean == 'true' && steps.audit.outputs.cache-hit != 'true' }}
+      uses: actions/cache/save@v4
+      continue-on-error: true
+      with:
+        path: lean/.lake/build
+        key: lean-audit-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-${{ hashFiles('lean/Audit/**') }}
     - name: sandbox user, no network
       shell: bash
       run: |
