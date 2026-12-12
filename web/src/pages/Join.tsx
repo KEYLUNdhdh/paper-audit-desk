@@ -199,7 +199,7 @@ export default function Join() {
           <p className="mt-6 max-w-3xl text-xs leading-6 text-dim">
             <b className="font-semibold text-ink">计分</b>：按篇算，都乘论文的知名度倍数（√引用数 ÷ 3，<Num>1</Num>～<Num>20</Num>，里程碑论文{' '}
             <Num>20</Num>）。审完一篇 <Num>20</Num> 分（大家合起来覆盖全部结论、三分之二以上证完），证出主定理再加 <Num>30</Num>，找到一个再加{' '}
-            <Num>30</Num>（只是笔误的 <Num>5</Num>），指出别人的形式化写错 <Num>15</Num>。分在审计台 AI 独立写的那一版对上之后才发。详见{' '}
+            <Num>30</Num>（只是笔误的 <Num>5</Num>）。分在审计台 AI 独立写的那一版对上之后才发。详见{' '}
             <a className="link-quiet" href={LEAN_PROCESS} target="_blank" rel="noreferrer">流程说明</a>、
             <a className="link-quiet" href={AUDIT_STANDARD} target="_blank" rel="noreferrer">审计标准</a>。
           </p>

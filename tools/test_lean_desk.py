@@ -173,8 +173,12 @@ class Flow(FlowBase):
         got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(s))
         # r 的审核放过了后来作废的命题，整份不得分；q 是第二份 ok，没有起作用，也不计分
         # 作废的那条不算；剩下一条已证明：a 审完一篇（全覆盖、没有 open），m 的报告被采纳得更正分
-        self.assertEqual(got, [('a', 'audit', 20), ('m', 'correct', 15)])
-        s['claims']['A1.claim_1']['reports'][0]['user'] = 'a'                           # 报自己的命题：不加分
+        self.assertEqual(got, [('a', 'audit', 20), ('m', 'correct', 15)])            # 没有时间的报告是旧记录，保留旧分
+        s['claims']['A1.claim_1']['reports'][0]['at'] = '2026-12-12T15:59:59Z'          # 截止前报告：旧分照算
+        self.assertIn('correct', [r['kind'] for r in lean_desk.credits(s)])
+        s['claims']['A1.claim_1']['reports'][0]['at'] = ci.CORRECT_UNTIL                # 截止起报告：不再计分
+        self.assertNotIn('correct', [r['kind'] for r in lean_desk.credits(s)])
+        s['claims']['A1.claim_1']['reports'][0].update(user='a', at='2026-12-01T00:00:00Z')   # 报自己的命题：旧规则也不加分
         self.assertNotIn('correct', [r['kind'] for r in lean_desk.credits(s)])
 
     def test_paper_audited_together_splits_points_by_coverage(self):
@@ -295,8 +299,11 @@ class Flow(FlowBase):
         self.act('misformal A10.claim_2', '', 'maintainer', 30, cmd='maintain', comment='/retire')
         s = lean_desk.state()
         self.assertEqual(self.claim('A10.claim_2')['status'], 'retired')
-        kinds = sorted((r['user'], r['kind']) for r in lean_desk.credits(s))
+        with mock.patch.object(ci, 'CORRECT_UNTIL', '9999-01-01T00:00:00Z'):   # 截止前的报告保留旧分
+            kinds = sorted((r['user'], r['kind']) for r in lean_desk.credits(s))
         self.assertIn(('gina', 'correct'), kinds)
+        with mock.patch.object(ci, 'CORRECT_UNTIL', '2000-01-01T00:00:00Z'):   # 截止后不计分
+            self.assertNotIn('correct', [r['kind'] for r in lean_desk.credits(s)])
         self.assertNotIn('refute', [k for _, k in kinds])
         self.assertNotIn(('alice', 'formalise'), kinds)  # 唯一冻结的那条作废了
 

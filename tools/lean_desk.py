@@ -859,9 +859,11 @@ def apply_misformal(s, c, v):
             self_report = r['user'].lower() == str(c.get('user', '')).lower()
             notes.append((r['issue'], (f'审计台 AI 独立复核后同意：`{c["id"]}` 的 Lean 命题和原文不一致，已作废。{why[:300]}\n\n'
                                        + ('基于它的证明、证伪不再计分，也不再算作论文的问题。'
-                                          + ('这是你自己的命题，作废不加更正分；照原文改好后可以重新 `formalise`。' if self_report else
-                                             '你得「更正」分。正确的形式化可以重新 `formalise`。')
-                                          if i == 0 else f'同一条已由更早的报告 #{opened[0]["issue"]} 指出，更正分归那一份。'))
+                                          + ('这是你自己的命题，照原文改好后可以重新 `formalise`。' if self_report else
+                                             ('你得「更正」分（旧规则）。' if (r.get('at') or '') < ci.CORRECT_UNTIL else
+                                              '指出形式化写错已不计分（核对交给审计台 AI），谢谢报告。')
+                                             + '正确的形式化可以重新 `formalise`。')
+                                          if i == 0 else f'同一条已由更早的报告 #{opened[0]["issue"]} 指出。'))
                           + result_tag('ai-misformal', 'ok', claims={c['id']: 'retired'}, accepted=i == 0)))
         return notes
     if any(ai_says_ok(r, c) for r in reviews):
@@ -1178,9 +1180,11 @@ def credits(s, mult=lambda paper: 1):
     for c in claims:
         if c['status'] == 'retired':
             for r in c['reports']:
-                if r['status'] == 'accepted' and r['user'].lower() != str(c.get('user', '')).lower():   # 报自己的命题不加分
+                # 旧分：截止前被采纳的报告（没有时间的是更早的记录）；报自己的命题不加分
+                if (r['status'] == 'accepted' and r['user'].lower() != str(c.get('user', '')).lower()
+                        and (r.get('at') or '') < ci.CORRECT_UNTIL):
                     once(once_rows, tagged(dict(user=r['user'], kind='correct', paper=c['paper'], ref=c['id'], mult=mult(c['paper']),
-                                                points=round(P['correct'] * mult(c['paper']))), r))
+                                                points=round(ci.CORRECT_POINTS * mult(c['paper']))), r))
             continue
         if ai(c['user']):
             continue

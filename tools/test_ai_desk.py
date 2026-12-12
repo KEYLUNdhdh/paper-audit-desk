@@ -426,8 +426,11 @@ class OneShot(base.FlowBase):
         self.assertIn('已作废', texts[20])
         self.assertIn('更早的报告 #20', texts[21])
         self.assertIn('报告不采纳', texts[22])
-        got = sorted((r['user'], r['kind']) for r in lean_desk.credits(lean_desk.state()) if r['kind'] == 'correct')
-        self.assertEqual(got, [('bob', 'correct')])                         # 只有最早的报告得分
+        with mock.patch.object(ci, 'CORRECT_UNTIL', '9999-01-01T00:00:00Z'):   # 截止前的报告：旧分，只有最早的报告得分
+            got = sorted((r['user'], r['kind']) for r in lean_desk.credits(lean_desk.state()) if r['kind'] == 'correct')
+        self.assertEqual(got, [('bob', 'correct')])
+        with mock.patch.object(ci, 'CORRECT_UNTIL', '2000-01-01T00:00:00Z'):   # 截止后的报告：照样作废，不计分
+            self.assertFalse([r for r in lean_desk.credits(lean_desk.state()) if r['kind'] == 'correct'])
         res, _ = self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}))
         self.assertFalse([r for r in res['results'] if r['kind'] == 'misformal'])   # 处理过的不再复核
 
@@ -438,7 +441,7 @@ class OneShot(base.FlowBase):
         bad = dict(verdict='problem', checklist=dict(OK, hypotheses=False), readback='x', note='漏了 n<3')
         _, notes = self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': bad}))
         self.assertEqual(self.claim('A10.claim_2')['status'], 'retired')
-        self.assertIn('作废不加更正分', next(n['text'] for n in notes if n['issue'] == 20))
+        self.assertIn('这是你自己的命题', next(n['text'] for n in notes if n['issue'] == 20))
         self.assertFalse([r for r in lean_desk.credits(lean_desk.state()) if r['kind'] == 'correct'])
 
     def test_misformal_without_clear_verdict_waits(self):

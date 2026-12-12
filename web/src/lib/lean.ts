@@ -123,7 +123,7 @@ export const leanBody = (goal: string): string =>
 
 const MISFORMAL_BODY =
   '形式化哪里和原文不一致（写明定理编号和具体位置，最好附一个很短的 Lean 证明说明它变空洞或变义了）。' +
-  '审计台 AI 会独立复核，判不一致就作废这条命题，你得更正分：\n\n'
+  '审计台 AI 会独立复核，判不一致就作废这条命题（不计分）：\n\n'
 
 /** 单条命题的 issue 快捷入口：冻结才给 prove/refute，未作废可报 misformal。 */
 export function leanClaimNotices(claim: LeanClaim): LeanNotice[] {

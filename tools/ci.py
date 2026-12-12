@@ -45,11 +45,14 @@ LEAN_POINTS = dict(
     main=30,            # 证出论文的主定理（审计台 AI 指出哪条是主定理；证明要过第二版等价）
     problem=30,         # 找到论文的错：自己写的命题被确认有问题（冻结 + 自己的 Lean 反例 + 审计台 AI 盲写的第二版证明等价）
     problem_misprint=5, # 同上，但自动关卡判为笔误（论文本意成立，只是写错了符号、下标、常数）
-    correct=15,         # 指出别人的形式化写错了（misformal 被采纳、命题作废）；报自己的命题不加分
 )
+# 指出别人的形式化写错了（misformal 被采纳、命题作废）：核对形式化交给审计台 AI 的审核、第二版和等价，2026-12-13 起不再计分。
+# 之前的报告（以报告时间为准，北京时间 2026-12-13 零点以前）保留旧分，显示为「指出形式化写错（旧）」；报告照收，只是不加分。
+CORRECT_POINTS = 15
+CORRECT_UNTIL = '2026-12-12T16:00:00Z'
 FAME_MAX = 20           # 知名度倍数上限；里程碑论文直接给上限
 # 贡献榜认的分项：现在的规则，加上旧规则的分项（早期记录和以前的明细仍按原样显示）
-LEAN_KINDS = set(LEAN_POINTS) | {'formalise', 'prove', 'review', 'equiv', 'refute', 'second', 'found', 'refute_misprint', 'second_misprint', 'found_misprint'}
+LEAN_KINDS = set(LEAN_POINTS) | {'correct', 'formalise', 'prove', 'review', 'equiv', 'refute', 'second', 'found', 'refute_misprint', 'second_misprint', 'found_misprint'}
 STATUSES = {'pass', 'fail', 'untestable'}
 KINDS = {'theorem': 'theorem', 'thm': 'theorem', 'lemma': 'lemma', 'lem': 'lemma', 'proposition': 'proposition',
          'prop': 'proposition', 'corollary': 'corollary', 'cor': 'corollary', 'example': 'example', 'ex': 'example',

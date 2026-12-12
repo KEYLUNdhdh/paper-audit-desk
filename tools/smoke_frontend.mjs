@@ -1947,12 +1947,12 @@ async function suiteCommunity() {
     const s = await evaluate(SCORE_RULES_DRAWER_STATE);
     return s.open ? s : null;
   }, 10000);
-  check('点「计分规则」打开 dialog 且 aria-label 为「计分规则」，规则表 5 行',
-    rulesClicked === true && rules.label === '计分规则' && rules.rows === 5,
+  check('点「计分规则」打开 dialog 且 aria-label 为「计分规则」，规则表 4 行',
+    rulesClicked === true && rules.label === '计分规则' && rules.rows === 4,
     { label: rules.label, rows: rules.rows, title: rules.title });
   const ruleRows = rules.cells.map(c => c.slice(0, 2).join(' '));
-  check('计分规则 5 行：审完一篇 20 × 倍数 / 主定理 / 找到问题 / 笔误 / 指出形式化写错，含知名度倍数口径',
-    ruleRows.length === 5 && ruleRows[0].endsWith('20 × 倍数') && rules.text.includes('主定理')
+  check('计分规则 4 行：审完一篇 20 × 倍数 / 主定理 / 找到问题 / 笔误（指出形式化写错已改为旧分项），含知名度倍数口径',
+    ruleRows.length === 4 && !rules.text.includes('形式化写错') && ruleRows[0].endsWith('20 × 倍数') && rules.text.includes('主定理')
       && rules.text.includes('√引用数 ÷ 3') && rules.text.includes('AI4math'),
     { rows: ruleRows, text: rules.text.slice(0, 260) });
 

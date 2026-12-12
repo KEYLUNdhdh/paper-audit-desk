@@ -24,14 +24,16 @@ describe('score rules', () => {
     expect(SCORE_KINDS.slice(0, 5).map((k) => k.kind)).toEqual(['audit', 'main', 'problem', 'problem_misprint', 'correct'])
     expect(SCORE_KINDS.find((k) => k.kind === 'problem')).toMatchObject({ label: '找到问题', unit: '篇', base: 30 })
     expect(SCORE_KINDS.find((k) => k.kind === 'audit')).toMatchObject({ label: '审完一篇', unit: '篇', base: 20 })
+    // 指出形式化写错 2026-12-13 起不计分，之前的明细作为旧分项照常显示
+    expect(SCORE_KINDS.find((k) => k.kind === 'correct')).toMatchObject({ label: '指出形式化写错（旧）', base: 15 })
     for (const kind of ['prove', 'formalise', 'refute', 'second', 'review', 'equiv', 'refute_misprint', 'second_misprint']) {
       expect(SCORE_KINDS.some((k) => k.kind === kind), kind).toBe(true)
     }
   })
 
-  it('publishes five per-paper rules, all times the fame multiplier', () => {
-    expect(SCORE_RULES).toHaveLength(5)
-    expect(SCORE_RULES.map((r) => r.points)).toEqual(['20 × 倍数', '+30 × 倍数', '+30 × 倍数', '+5 × 倍数', '15 × 倍数'])
+  it('publishes four per-paper rules, all times the fame multiplier', () => {
+    expect(SCORE_RULES).toHaveLength(4)
+    expect(SCORE_RULES.map((r) => r.points)).toEqual(['20 × 倍数', '+30 × 倍数', '+30 × 倍数', '+5 × 倍数'])
   })
 })
 
