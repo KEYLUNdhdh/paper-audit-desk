@@ -88,6 +88,31 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(desk.check_model(raw, catalog), want)
 
 
+class ClaimedModelUpgradeTests(unittest.TestCase):
+    """名单补录后，历史自报的模型跟着升级：模型榜把那批分记回正式型号（issue #2609）。"""
+
+    def test_known_claims_move_out_of_unreported(self):
+        s = {'forms': {'A1': {'agent': dict(model=U, model_claimed='muse-ember-1.1', effort='max',
+                                          harness='deepseek-harness')}},
+             'claims': {'A1.claim_1': {
+                 'reports': [dict(agent=dict(model=U, model_claimed='made-up-model', effort='high'))],
+                 'result': dict(agent=dict(model='gpt-6.2-sol', model_claimed='gpt-6.2-sol', effort='xhigh')),
+                 'attached': dict(agent=dict(model=U, model_claimed='claude-opus-4-5'))}}}
+        self.assertEqual(lean_desk.upgrade_models(s), 2)
+        a = s['forms']['A1']['agent']
+        self.assertEqual((a['model'], a['effort'], a['harness']), ('muse-ember-1.1', 'max', 'deepseek-harness'))
+        self.assertNotIn('model_claimed', a)                                   # 升级后不留旧写法
+        self.assertEqual(s['claims']['A1.claim_1']['attached']['agent']['model'], 'claude-opus-4.5')   # 点横写法也认
+        self.assertEqual(s['claims']['A1.claim_1']['reports'][0]['agent']['model'], U)   # 名单里还是没有的不动
+        self.assertEqual(s['claims']['A1.claim_1']['result']['agent']['model'], 'gpt-6.2-sol')   # 已认得的也不动
+        self.assertEqual(lean_desk.upgrade_models(s), 0)                       # 幂等
+
+    def test_state_applies_upgrade_on_load(self):
+        s = {'forms': {'A1': {'agent': dict(model=U, model_claimed='muse-ember-1.1')}}, 'claims': {}}
+        with mock.patch.object(lean_desk.ci, 'load', lambda name, default=None: json.loads(json.dumps(s))):
+            self.assertEqual(lean_desk.state()['forms']['A1']['agent']['model'], 'muse-ember-1.1')
+
+
 class HarnessTableTests(unittest.TestCase):
     """tools/harnesses.json：每行信号都认得出自己，表里没有的名字留住原文。"""
 

@@ -73,10 +73,41 @@ def parse_title(title):
     return None, ()
 
 
+def upgrade_models(s):
+    """名单补录后，把历史记录里已经认得的自报模型从「未报」改成正式型号（模型榜跟着补分）。
+    只改 model 还是 unknown、model_claimed 现在名单里认得的那几条；幂等。见 issue #2609。"""
+    fixed = 0
+
+    def fix(a):
+        nonlocal fixed
+        if a.get('model', agents.UNKNOWN) != agents.UNKNOWN:
+            return a
+        m, _ = agents.model(a.get('model_claimed') or '')
+        if m not in agents.CATALOG:
+            return a
+        fixed += 1
+        return dict({k: v for k, v in a.items() if k != 'model_claimed'}, model=m)
+
+    def walk(v):
+        if isinstance(v, dict):
+            for k, x in v.items():
+                if k == 'agent' and isinstance(x, dict):
+                    v[k] = fix(x)
+                else:
+                    walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+
+    walk(s)
+    return fixed
+
+
 def state():
     s = ci.load(STATE, {})
     s.setdefault('forms', {})
     s.setdefault('claims', {})
+    upgrade_models(s)   # 名单补齐后，历史自报的模型跟着升级（模型榜补分），保存时一起写回
     return s
 
 
