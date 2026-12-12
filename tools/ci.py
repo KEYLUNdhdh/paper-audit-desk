@@ -531,7 +531,7 @@ def add():
     if not meta:
         return rej(f'arXiv 上找不到 `{pid}`，请检查编号。', 'not_found')
     if meta['field'] not in screen.KEEP:
-        return rej(f'`{pid}` 的 arXiv 主分类是 {meta["field"] or "未知"}，审计台只收数学和离散、理论计算机方向。', 'category')
+        return rej(f'`{pid}` 的 arXiv 主分类是 {meta["field"] or "未知"}，审计台只收数学、理论计算机、经济博弈、量子控制及纯理论 AI 方向。', 'category')
     if in_deepmind(pid):
         return rej(f'`{pid}` 已被 Google DeepMind formal-papers 整篇形式化过，不再收录。谢谢推荐！', 'deepmind')
     props.append(dict(id=pid, title=meta['title'], year=meta['year'], field=meta['field'],

@@ -148,10 +148,14 @@ def add(a):
         if r['arxiv'] in have_now:
             continue
         s = r['screen']
-        added.append(dict(id=r['arxiv'], title=r.get('title') or '', year=s.get('year') or r.get('year'), field=s['primary'],
-                          topic=s['topic'], citations=r.get('citations') or 0, citations_checked=False,
-                          why=str(j['claim']).strip()[:200], source='screened', added_by=a.by, added_at=ci.now(),
-                          lean_ready=dict(mathlib=[x.strip() for x in j['mathlib']], why=str(j['why']).strip()[:200])))
+        row = dict(id=r['arxiv'], title=r.get('title') or '', year=s.get('year') or r.get('year'), field=s['primary'],
+                   topic=s['topic'], citations=r.get('citations') or 0, citations_checked=bool(r.get('citations')),
+                   why=str(j['claim']).strip()[:200], source='screened', added_by=a.by, added_at=ci.now(),
+                   lean_ready=dict(mathlib=[x.strip() for x in j['mathlib']], why=str(j['why']).strip()[:200]))
+        spot = str(j.get('spotlight') or r.get('spotlight') or '').strip()[:80]
+        if spot:
+            row['spotlight'] = spot
+        added.append(row)
     tasks.extend(added)
     ci.save('tasks.json', tasks)
     ci.sync_counts(tasks)

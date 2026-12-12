@@ -70,11 +70,12 @@ def deepmind():
     return ids
 
 
-def openalex(field, start_year, n):
+def openalex(field, start_year, n, institutions=None):
     out, page = [], 1
+    inst_filter = f',authorships.institutions.id:{institutions}' if institutions else ''
     while len(out) < n and page <= 50:  # 无 key 时不能用 cursor 翻页，只能用 page（最多 1 万条）
         q = urllib.parse.urlencode({
-            'filter': f'locations.source.id:{ARXIV_SOURCE},publication_year:{start_year}-2026,primary_topic.subfield.id:{field},is_retracted:false',
+            'filter': f'locations.source.id:{ARXIV_SOURCE},publication_year:{start_year}-2026,primary_topic.subfield.id:{field}{inst_filter},is_retracted:false',
             'sort': 'cited_by_count:desc', 'per_page': 200, 'page': page,
             'select': 'title,publication_year,cited_by_count,locations,primary_topic,abstract_inverted_index,primary_location'})
         key = os.environ.get('OPENALEX_API_KEY')
@@ -108,6 +109,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--fields', default=DEFAULT_FIELDS)
     ap.add_argument('--from', dest='start', type=int, default=2018)
+    ap.add_argument('--institutions', default='', help='OpenAlex 机构编号（| 分隔），如 I63966007|I97018004')
     ap.add_argument('--per-field', type=int, default=400)
     ap.add_argument('--top', type=int, default=300)
     ap.add_argument('--out', default='candidates.json')
@@ -121,7 +123,7 @@ def main():
     print('3/3 从 OpenAlex 按引用数拉候选…', file=sys.stderr)
     seen = {}
     for f in a.fields.split(','):
-        rows = openalex(f.strip(), a.start, a.per_field)
+        rows = openalex(f.strip(), a.start, a.per_field, institutions=a.institutions or None)
         for r in rows:
             seen.setdefault(r['id'], r)
         print(f'  子领域 {f}: {len(rows)} 篇', file=sys.stderr)

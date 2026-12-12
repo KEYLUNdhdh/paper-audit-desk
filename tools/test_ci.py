@@ -195,7 +195,7 @@ class Add(unittest.TestCase):
         with mock.patch.object(ci, 'in_deepmind', return_value=True):
             self.assertIn('"reason": "deepmind"', self.add('add 2501.00003'))
         self.assertIn('"reason": "bad_id"', self.add('add something'))
-        with mock.patch.object(ci, 'arxiv_meta', return_value=dict(title='Deep nets', field='cs.LG', year=2025)):
+        with mock.patch.object(ci, 'arxiv_meta', return_value=dict(title='Image classifier', field='cs.CV', year=2025)):
             self.assertIn('"reason": "category"', self.add('add 2501.00004'))
         with mock.patch.object(ci, 'arxiv_meta', return_value=None):
             self.assertIn('"reason": "not_found"', self.add('add 2501.00005'))
