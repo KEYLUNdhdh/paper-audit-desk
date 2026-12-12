@@ -20553,7 +20553,25 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.1",
+     "Theorem 1.2",
+     "Corollary 1.1",
+     "Proposition 1.1",
+     "Proposition 2.1",
+     "Theorem 2.1",
+     "Corollary 2.1",
+     "Corollary 4.1"
+    ],
+    "missing": [],
+    "main": "Theorem 1.1",
+    "at": "2026-12-12T19:11:39Z"
+   }
   }
  },
  "claims": {
@@ -78309,11 +78327,33 @@
    "label": "Proposition 1.1",
    "original": "For all $k\\ge3$, $1\\le d\\le k-1$, and $n\\ge k$, $f_d(k,n)\\le f_0^{n/k}(k-d,n-d)$.",
    "plain": "对任意整数 k >= 3、1 <= d <= k - 1 和 n >= k，保证 n 顶点 k-一致超图存在完美分数匹配（大小至少 n/k）的最小 d-度阈值 f_d(k,n) 不超过保证 (n-d) 顶点 (k-d)-一致超图存在大小至少 n/k 的分数匹配的最小边数阈值 f_0^{n/k}(k-d, n-d)。采用论文 Definition 1.1 与第 185-187 行约定，f_d(k,n) 即 f_d^{n/k}(k,n)（无需 k 整除 n）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The paper states: “For all k≥3, 1≤d≤k−1, and n≥k, f_d(k,n)≤f_0^{n/k}(k−d,n−d).” The Lean statement preserves these ranges, the direction of the inequality, and the unchanged real superscript n/k.",
+     "readback": "For all natural numbers k, d, n with k ≥ 3, 1 ≤ d ≤ k−1 and n ≥ k, the fractional perfect-matching threshold f_d(k,n) is at most f_0^{n/k}(k−d,n−d), where f_0 uses the same real target n/k on the reduced hypergraph.",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:11:39Z",
+    "module": "Audit.A2660",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -78327,7 +78367,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:11:39Z"
   },
   "A2660.claim_2": {
    "id": "A2660.claim_2",
@@ -78337,11 +78378,33 @@
    "label": "Theorem 1.2",
    "original": "For every $k\\ge3$ and $k-4\\le d\\le k-1$, we have $f_{d}(k,n)\\sim \\left\\{1-\\left(\\frac{k-1}k\\right)^{k-d}\\right\\}\\binom{n-d}{k-d}$.",
    "plain": "按印刷版原样形式化：对任意自然数 k >= 3 与自然数 d（Definition 1.1 中 f_d(k,n) 的定义域为 0 <= d <= k - 1）满足 k - 4 <= d <= k - 1，当 n -> infinity 时有 f_d(k,n) ~ (1 - ((k-1)/k)^(k-d)) * C(n-d, k-d)。印刷版遗漏了 d >= 1 的条件（前文 Conjecture 1.2 有 1 <= d <= k - 1，但 Theorem 1.2 陈述中仅写 k - 4 <= d <= k - 1），导致在 k = 4, d = 0（及 k = 3, d = 0）处 f_0(k,n) ~ C(n,k) 而右端系数严格小于 1，命题按印刷版不成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The printed theorem says: “For every k≥3 and k−4≤d≤k−1, we have f_d(k,n)∼{1−((k−1)/k)^{k−d}} binom(n−d,k−d).” Lean reproduces this statement, including the d=0 cases allowed by the printed range; it does not silently repair the result, which is refuted in the file at k=4, d=0.",
+     "readback": "For every k ≥ 3 and every natural d satisfying k−4 ≤ d ≤ k−1, the ratio of f_d(k,n) to (1−((k−1)/k)^{k−d}) times the binomial coefficient (n−d choose k−d) tends to 1 as n tends to infinity.",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:11:39Z",
+    "module": "Audit.A2660",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -78355,7 +78418,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:11:39Z",
+   "severity": "实质性"
   },
   "A2660.claim_3": {
    "id": "A2660.claim_3",
@@ -78365,11 +78430,33 @@
    "label": "Proposition 2.1",
    "original": "For every integer $l \\geq 2$ and every real number $x$ satisfying $0 < x \\leq \\frac{1}{l+1}$, if $\\mu_1=\\mu_2= \\ldots =\\mu_l=x$ then $\\min_{t=0,\\dots,l-1} Q_t(\\mu_1,\\mu_2, \\ldots ,\\mu_l)=Q_0(\\mu_1,\\mu_2, \\ldots ,\\mu_l)=(1-x)^l$.",
    "plain": "对任意整数 l >= 2 和实数 0 < x <= 1/(l+1)，当 mu_1 = ... = mu_l = x 时，Samuels 猜想中的量 Q_t(mu_1,...,mu_l) 在 t = 0,...,l-1 上的最小值在 t = 0 处取到，且等于 (1 - x)^l。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The paper states: “For every integer l≥2 and every real number x satisfying 0<x≤1/(l+1), if μ_1=⋯=μ_l=x then min_{t=0,…,l−1}Q_t=Q_0=(1−x)^l.” Lean’s Q_val uses the corresponding zero-based product index and denominator, and its finite minimum is over exactly t=0,…,l−1.",
+     "readback": "For every integer l ≥ 2 and real x with 0 < x ≤ 1/(l+1), when all l means equal x, the minimum of Q_t over t=0,…,l−1 is attained at t=0 and equals (1−x)^l.",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:11:39Z",
+    "module": "Audit.A2660",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -78383,7 +78470,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:11:39Z"
   },
   "A2660.claim_4": {
    "id": "A2660.claim_4",
@@ -78393,11 +78481,33 @@
    "label": "Theorem 2.1",
    "original": "For any $l \\geq 3$ and $0< x \\leq \\frac{1}{l+1}$, if Conjecture 2.1 holds for $l$ and $\\mu_1=\\mu_2 = \\ldots =\\mu_l=x$ then $f_0^{xm}(l,m) \\sim \\left\\{1-(1-x)^l\\right\\} {m \\choose l}$.",
    "plain": "对任意整数 l >= 3 和实数 0 < x <= 1/(l+1)，若 Samuels 的 Conjecture 2.1 对参数 l 和等期望 mu_1 = ... = mu_l = x 成立（即所有 l 个独立非负可积随机变量和小于 1 的概率下确界等于 min_{0 <= t < l} Q_t），则当 m -> infinity 时，f_0^{xm}(l,m) ~ (1 - (1 - x)^l) * C(m, l)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The paper’s conditional theorem says: “For any l≥3 and 0<x≤1/(l+1), if Conjecture [Samuels] holds for l and μ_1=⋯=μ_l=x then f_0^{xm}(l,m)∼{1−(1−x)^l} binom(m,l).” Lean expresses that hypothesis as equality of the Samuels infimum with the Q-minimum at the specified equal means, and keeps the strict small-deviation event and all printed asymptotic constants.",
+     "readback": "For every l ≥ 3 and 0 < x ≤ 1/(l+1), assuming the Samuels infimum for l independent nonnegative variables with all means equal to x equals the minimum of Q_t, the ratio of f_0^{xm}(l,m) to (1−(1−x)^l) times (m choose l) tends to 1 as m tends to infinity.",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:11:39Z",
+    "module": "Audit.A2660",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -78411,7 +78521,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:11:39Z"
   },
   "A2660.claim_5": {
    "id": "A2660.claim_5",
@@ -78421,11 +78532,33 @@
    "label": "Section 5, lines 954-956",
    "original": "$F^T(2,n)\\sim f_0^T(2,n) \\sim m_0^T(2,n)\\sim\\max \\left\\{\\binom{2T}{2} ,\\binom{n}{2}-\\binom{n-T}{2}\\right\\}$. An easy calculation shows that the above maximum equals the first term if $\\frac{2}{5}n \\le T \\leq \\frac{1}{2} n$.",
    "plain": "按印刷版原样形式化（历史线索）：按第 5 节约定 T 为正整数、n >= 2 为整数，当 (2/5)n <= T <= (1/2)n 时，max(C(2T, 2), C(n, 2) - C(n - T, 2)) = C(2T, 2)。这是笔误：精确比较给出 5T - 1 >= 2n 即 T >= (2n + 1)/5；在每个 n = 5k, T = 2k（k >= 1）处均有 C(2T, 2) = 8k^2 - 2k < 8k^2 - k = C(n, 2) - C(n - T, 2)，如反例 n = 5, T = 2 时 6 < 7。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The paper says: “An easy calculation shows that the above maximum equals the first term if (2/5)n≤T≤(1/2)n.” Lean preserves that printed threshold exactly; the statement is in fact false, for example at n=5, T=2, where the two terms are 6 and 7, and the file correctly refutes it rather than changing the bound.",
+     "readback": "For all natural n and T with n ≥ 2, T > 0, and (2/5)n ≤ T ≤ n/2, the larger of (2T choose 2) and (n choose 2)−(n−T choose 2) is exactly (2T choose 2).",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2660,
+    "at": "2026-12-12T19:11:39Z",
+    "module": "Audit.A2660",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -78439,7 +78572,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-12T19:11:39Z",
+   "severity": "实质性"
   },
   "A2660.claim_6": {
    "id": "A2660.claim_6",
@@ -78449,8 +78584,17 @@
    "label": "Section 5, lines 954-956 (intended)",
    "original": "An easy calculation shows that the above maximum equals the first term if $\\frac{2n+1}{5} \\le T \\leq \\frac{1}{2} n$ (corrected threshold for $\\max \\{\\binom{2T}{2}, \\binom{n}{2}-\\binom{n-T}{2}\\} = \\binom{2T}{2}$).",
    "plain": "Section 5 第 954-956 行的作者本意修正版：对任意整数 n >= 2 和正整数 T，若 (2n + 1)/5 <= T <= n/2，则 max(C(2T, 2), C(n, 2) - C(n - T, 2)) = C(2T, 2)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "problem",
+     "note": "The printed sentence gives the range “(2/5)n≤T≤(1/2)n,” whereas this claim uses (2n+1)/5≤T. Although this is a plausible intended correction of the false printed inequality, it is not the statement as printed and therefore is not a faithful formalisation of that sentence.",
+     "readback": "For all natural n and T with n ≥ 2, T > 0, and (2n+1)/5 ≤ T ≤ n/2, the larger of (2T choose 2) and (n choose 2)−(n−T choose 2) is exactly (2T choose 2).",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -78467,7 +78611,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "notified": "2026-12-12T19:11:39Z"
   },
   "A2660.claim_7": {
    "id": "A2660.claim_7",
@@ -78477,12 +78622,22 @@
    "label": "Theorem 1.1",
    "original": "For every $1\\le d\\le k-1$ if there exists $c^*>0$ such that $f_d(k,n)\\sim c^*\\binom{n-d}{k-d}$ then $m_d(k,n)\\sim\\max \\left \\{c^*,\\tfrac12 \\right\\}\\binom{n-d}{k-d}$.",
    "plain": "对任意 1 <= d <= k - 1，若存在常数 c^* > 0 使得当 n -> infinity 时 f_d(k,n) ~ c^* * C(n-d, k-d)，则当 n = k*q -> infinity（按论文第 186-187 行约定，写 m_d(k,n) 时默认 k 整除 n）时，有 m_d(k,n) ~ max(c^*, 1/2) * C(n-d, k-d)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The paper states: “For every 1≤d≤k−1 if there exists c^*>0 such that f_d(k,n)∼c^*binom(n−d,k−d) then m_d(k,n)∼max{c^*,1/2}binom(n−d,k−d).” Lean’s universal c with an implication is equivalent to the printed existential hypothesis, and using n=kq respects the paper’s convention that m_d(k,n) is used when k divides n.",
+     "readback": "For every 1 ≤ d < k and every real c > 0, if f_d(k,n)/(c times (n−d choose k−d)) tends to 1 along all natural n, then m_d(k,kq)/(max(c,1/2) times (kq−d choose k−d)) tends to 1 as q tends to infinity.",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证明依赖外部长文结果 Strong Absorbing Lemma（Lemma 4.1，引自 Han-Person-Schacht 2009）与 Frankl-Rodl 近完美匹配定理（Lemma 4.2，引自 Frankl-Rodl 1985），以及 Claim 4.1 中使用 Janson 不等式的两轮随机化构造，这些超图吸收与 nibble 机器在 Mathlib v4.36.0 中均缺失；已核验下界构造 H_0 与 H_1(n/k) 以及 k=2, d=1 等小情形，未见反例。"
+   "open": "证明依赖外部长文结果 Strong Absorbing Lemma（Lemma 4.1，引自 Han-Person-Schacht 2009）与 Frankl-Rodl 近完美匹配定理（Lemma 4.2，引自 Frankl-Rodl 1985），以及 Claim 4.1 中使用 Janson 不等式的两轮随机化构造，这些超图吸收与 nibble 机器在 Mathlib v4.36.0 中均缺失；已核验下界构造 H_0 与 H_1(n/k) 以及 k=2, d=1 等小情形，未见反例。",
+   "frozen_at": "2026-12-12T19:11:39Z"
   },
   "A2660.claim_8": {
    "id": "A2660.claim_8",
@@ -78492,12 +78647,22 @@
    "label": "Corollary 1.1",
    "original": "We have $m_1(4,n)\\sim \\tfrac{37}{64}\\binom{n-1}3$, $m_2(5,n)\\sim \\tfrac12\\binom{n-2}3$, $m_1(5,n)\\sim \\tfrac{369}{625}\\binom{n-1}4$, $m_2(6,n)\\sim \\tfrac{671}{1296}\\binom{n-2}4$, $m_3(7,n)\\sim \\tfrac12\\binom{n-3}4$.",
    "plain": "对五组具体参数 (d,k) = (1,4), (2,5), (1,5), (2,6), (3,7)，当 n = k*q -> infinity（k 整除 n）时，完美匹配最小 d-度阈值 m_d(k,n) 分别渐近等于 (37/64)C(n-1,3)、(1/2)C(n-2,3)、(369/625)C(n-1,4)、(671/1296)C(n-2,4) 与 (1/2)C(n-3,4)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 2660,
+     "verdict": "ok",
+     "note": "The corollary prints exactly these five instances: m_1(4,n)∼(37/64)binom(n−1,3), m_2(5,n)∼(1/2)binom(n−2,3), m_1(5,n)∼(369/625)binom(n−1,4), m_2(6,n)∼(671/1296)binom(n−2,4), and m_3(7,n)∼(1/2)binom(n−3,4). Lean specializes each to the divisible subsequence n=kq, as required by the definition of m_d(k,n).",
+     "readback": "Along n=4q, 5q, 6q and 7q respectively, the five printed perfect-matching thresholds are asymptotic to 37/64 times (4q−1 choose 3), 1/2 times (5q−2 choose 3), 369/625 times (5q−1 choose 4), 671/1296 times (6q−2 choose 4), and 1/2 times (7q−3 choose 4).",
+     "at": "2026-12-12T19:11:39Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "由 Theorem 1.1 与 Theorem 1.2（d >= 1 情形）推出，从而同时依赖外部结果 Samuels 定理（Lemma 2.1，l = 3, 4）、Strong Absorbing Lemma（Lemma 4.1）与 Frankl-Rodl 定理（Lemma 4.2），Mathlib v4.36.0 缺少这些前置定理；已逐项验算五个常数 1-(3/4)^3=37/64、max(1-(4/5)^3,1/2)=1/2、1-(4/5)^4=369/625、1-(5/6)^4=671/1296、max(1-(6/7)^4,1/2)=1/2 均无误。"
+   "open": "由 Theorem 1.1 与 Theorem 1.2（d >= 1 情形）推出，从而同时依赖外部结果 Samuels 定理（Lemma 2.1，l = 3, 4）、Strong Absorbing Lemma（Lemma 4.1）与 Frankl-Rodl 定理（Lemma 4.2），Mathlib v4.36.0 缺少这些前置定理；已逐项验算五个常数 1-(3/4)^3=37/64、max(1-(4/5)^3,1/2)=1/2、1-(4/5)^4=369/625、1-(5/6)^4=671/1296、max(1-(6/7)^4,1/2)=1/2 均无误。",
+   "frozen_at": "2026-12-12T19:11:39Z"
   }
  }
 }
