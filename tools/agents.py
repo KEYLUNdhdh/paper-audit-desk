@@ -55,7 +55,7 @@ CLAUDE_VARIANT = (
 GPT_VARIANT = re.compile(r'(?:gpt[ _-]?)?(\d+(?:\.\d+)+)[ _-]*(astra|sol|terra|luna)')
 GATEWAYS = re.compile(r'^(?:openrouter|aws|bedrock|vertex|vertex_ai|azure|azure_ai|together|fireworks|groq|siliconflow|'
                       r'huggingface|ollama|anthropic|openai|google|deepseek|moonshotai|moonshot|zhipuai|z-ai|qwen|alibaba|'
-                      r'stepfun|minimax|x-ai|xai|meta-llama|mistralai)/', re.I)
+                      r'stepfun|minimax|x-ai|xai|meta-llama|mistralai|meta)/', re.I)
 # 不剥 max：qwen3-max 之类的 max 是模型名的一部分
 EFFORT_SUFFIX = re.compile(r'[-_ :@(]+(minimal|low|medium|med|high|xhigh|x-high)\)?$')
 ROUTE_SUFFIX = re.compile(r'(?::(free|online|nitro|beta|extended|thinking|batch|tee|floor|exacto|\d+)|@[\w.-]+)$')
@@ -64,7 +64,7 @@ PROVIDERS = [   # 模型的开发方（不是 API 网关，也不是 Harness）
     ('Google', r'^(gemini|gemma)'), ('DeepSeek', r'^deepseek'), ('Moonshot AI', r'^(kimi|moonshot|k[23](?:$|[.-]))'),
     ('Z.ai', r'^(glm|chatglm|codegeex)'), ('Alibaba', r'^(qwen|qwq)'), ('StepFun', r'^step'), ('MiniMax', r'^(minimax|abab)'),
     ('ByteDance', r'^(doubao|seed)'), ('Tencent', r'^(hunyuan|hy\d)'), ('Baidu', r'^ernie'), ('xAI', r'^grok'),
-    ('Meta', r'^llama'), ('Mistral', r'^(mistral|codestral|devstral|magistral)'), ('Xiaomi', r'^mimo'),
+    ('Meta', r'^(llama|muse-ember)'), ('Mistral', r'^(mistral|codestral|devstral|magistral)'), ('Xiaomi', r'^mimo'),
 ]
 
 

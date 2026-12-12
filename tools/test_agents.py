@@ -25,6 +25,8 @@ class NormalizeTests(unittest.TestCase):
             'qwen3-max': ('qwen3-max', U),          # max 是模型名的一部分，不当推理强度剥掉
             'step5-thesis/step-5': ('step-5', U),
             'bedrock/deepseek-v4.1-flash': ('deepseek-v4.1-flash', U),
+            'meta/muse-ember-1.1:free': ('muse-ember-1.1', U),      # OpenRouter 的写法：网关前缀 + :free
+            'meta/muse-ember': ('muse-ember', U),
             '': (U, U), None: (U, U), 'n/a': (U, U),
             '<script>': (U, U),
         }.items():
@@ -62,6 +64,9 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(n('openrouter/deepseek/deepseek-v4.1-flash')['model'], 'deepseek-v4.1-flash')
         self.assertEqual(n('step5-thesis/step-5')['model'], 'step-5')
         self.assertEqual(agents.provider('gemini-4-neon'), 'Google')
+        # 收录了、但 Harness 报的是网关写法时不能记成未报（issue #2609：desk.py 认了、机器人却记未报）
+        self.assertEqual(n('meta/muse-ember-1.1:free')['model'], 'muse-ember-1.1')
+        self.assertEqual(agents.provider('muse-ember-1.1'), 'Meta')   # sync_models 只收认得出开发方的模型
         self.assertTrue(desk.check_model('claude-opus-5.5', json.loads(agents.Path(agents.__file__).with_name('models.json')
                                                           .read_text(encoding='utf-8'))))
         self.assertIsNone(desk.check_model('claude-opus-6', {'models': agents.CATALOG, 'aliases': {}}))

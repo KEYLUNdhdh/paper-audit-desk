@@ -173,6 +173,14 @@ class Submit(unittest.TestCase):
             if model != 'unknown':
                 self.assertIn(model, r['message'])
 
+    def test_model_suggestions_do_not_cross_families(self):
+        """名单外的模型：没有同系列或相近写法就不猜，别给出不相干的型号（issue #2609）。"""
+        self.assertEqual(desk.nearby('muse-ember-1.1', ['claude-fable-5.1', 'claude-opus-5']), ([], []))
+        self.assertEqual(desk.nearby('claude-opus-9.9', ['claude-opus-5', 'claude-fable-5.1']),
+                         ([], ['claude-opus-5']))
+        family, near = desk.nearby('gemini 4', ['gemini-4-neon', 'claude-opus-5', 'gemini-4-argon'])
+        self.assertEqual((family, near), (['gemini-4-argon', 'gemini-4-neon'],) * 2)   # 只写系列名：列出整族
+
     def test_dashed_and_dated_model_names_are_accepted(self):
         """Harness 报的是 API 的写法（claude-opus-4-5、带日期快照），要认出是名单里的 claude-opus-4.5。"""
         proof = self.file('p.lean', 'import Mathlib\n\ntheorem solution : True := trivial\n')
