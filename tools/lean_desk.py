@@ -1096,6 +1096,7 @@ def confirmed(c, s):
 
 def findings(s, old):
     """展示厅（data/findings.json）：每篇论文一条，取能公开的 Lean 确认问题（ci.published），实质性优先、最新的在前。
+    有等关卡（pending）的实质性问题就不算「只有笔误」：那篇在首页「复核中」里，别两处都列。
     old 里不是本流程产生的条目（source 不是 desk，即 2026-12 以前的早期结果）原样保留在后面。"""
     best = {}
     for c in s['claims'].values():
@@ -1110,11 +1111,32 @@ def findings(s, old):
                                 checks=dict(lean=True, python=bool((j.get('recompute') or {}).get('ok')), version=True,
                                             human=False, author=False),
                                 source='desk', ref=c['id'], issue=c['result']['issue'], at=at)
-    new = sorted(best.values(), key=lambda f: f['at'], reverse=True)
+    stage = stages(s)
+    new = [f for f in sorted(best.values(), key=lambda f: f['at'], reverse=True)
+           if not (f['sev'] == '笔误' and f['paper'] in stage)]   # 还有实质性问题在等关卡：在「复核中」，不算只有笔误
     return new + [f for f in old if f.get('source') != 'desk' and f['paper'] not in best]
 
 
 REVIEWED = ('frozen', 'proved', 'refuted')
+
+
+def stages(s):
+    """每篇论文走得最远的实质性问题阶段：published（过自动关卡、已公示）> pending（等关卡）。
+    口径和 overview() 一致；findings() 也用它判断是不是「只有笔误」。"""
+    rank = dict(published=2, pending=1)
+    stage = {}
+    for c in s['claims'].values():
+        if c.get('status') == 'second' or c.get('severity', '实质性') == '笔误':
+            continue   # 审计台 AI 的第二版不算命题；笔误单独统计
+        j = c.get('judge') or {}
+        if not ci.lean_confirmed(c, s['claims']) or any(r.get('status') == 'open' for r in c.get('reports', [])):
+            continue
+        if j and not j.get('passed'):
+            continue   # 自动关卡判了不算（改正过的版本、形式化有误等）
+        st = 'published' if ci.published(c, s['claims']) else 'pending'
+        if rank[st] > rank.get(stage.get(c['paper']), 0):
+            stage[c['paper']] = st
+    return stage
 
 
 def overview(s, old):
@@ -1126,20 +1148,10 @@ def overview(s, old):
     human = [c for c in s['claims'].values() if c.get('status') != 'second']
     reviewed = [c for c in human if c.get('status') in REVIEWED]
     confirmed = [c for c in human if ci.published(c, s['claims'])]
-    rank = dict(published=2, pending=1)
-    stage, misprint = {}, set()
-    for c in human:
-        j = c.get('judge') or {}
-        if not ci.lean_confirmed(c, s['claims']) or any(r.get('status') == 'open' for r in c.get('reports', [])):
-            continue
-        if j and not j.get('passed'):
-            continue   # 自动关卡判了不算（改正过的版本、形式化有误等）
-        if c.get('severity', '实质性') == '笔误':
-            misprint.add(c['paper'])
-            continue
-        st = 'published' if ci.published(c, s['claims']) else 'pending'
-        if rank[st] > rank.get(stage.get(c['paper']), 0):
-            stage[c['paper']] = st
+    stage = stages(s)
+    # 笔误只看能公示的，和 findings() 同一口径；有实质性问题在等关卡的论文不算「只有笔误」
+    misprint = {c['paper'] for c in human
+                if c.get('severity', '实质性') == '笔误' and ci.published(c, s['claims'])}
     new = dict(audited=sorted({c['paper'] for c in reviewed}), statements=len(reviewed),
                confirmed=sorted({c['paper'] for c in confirmed}), confirmed_claims=len(confirmed),
                found=[dict(paper=p, stage=stage[p]) for p in sorted(stage)], misprints=len(misprint - set(stage)))

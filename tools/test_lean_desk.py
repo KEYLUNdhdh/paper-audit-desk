@@ -384,6 +384,22 @@ class Overview(unittest.TestCase):
                 f = lean_desk.findings(dict(claims={k: claims[k] for k in order}), [])
             self.assertEqual([(x['ref'], x['sev']) for x in f], [('a', '实质性')])
 
+    def test_pending_substantive_keeps_paper_out_of_misprint_section(self):
+        """同一篇还有等关卡的实质性问题：首页「复核中」里已经列了，问题页不能再算「只有笔误」（否则两处不一致）。"""
+        claims = {
+            'm': dict(id='m', paper='p1', user='u', status='refuted', severity='笔误', label='M', result=dict(issue=2),
+                      judge=dict(passed=True, publish_at='2026-01-01T00:00:00Z')),
+            's': dict(id='s', paper='p1', user='u', status='refuted', severity='实质性', label='S', result=dict(issue=3)),
+            't': dict(id='t', paper='p2', user='u', status='refuted', severity='笔误', label='T', result=dict(issue=4),
+                      judge=dict(passed=True, publish_at='2026-01-01T00:00:00Z')),
+        }
+        with mock.patch.object(ci, 'lean_confirmed', return_value=True):
+            ov = lean_desk.overview(dict(claims=claims), {})
+            f = lean_desk.findings(dict(claims=claims), [])
+        self.assertEqual(ov['found'], [dict(paper='p1', stage='pending')])
+        self.assertEqual(ov['misprints'], 1)                                   # 只算 p2
+        self.assertEqual([(x['paper'], x['sev']) for x in f], [('p2', '笔误')])   # p1 在「复核中」，不在「只有笔误」
+
     def test_passed_judge_is_published_without_waiting(self):
         # 没有公示期：过了自动关卡就是已公示，旧数据里 publish_at 在未来的也一样；有异议就撤下
         claims = {
