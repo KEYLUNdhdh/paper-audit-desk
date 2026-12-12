@@ -1544,7 +1544,7 @@ async function suiteLean() {
 
   const expandFirst = await evaluate("(() => { const d = document.querySelector('#lean details'); if (!d) return null; d.querySelector('summary').click(); return { open: d.open }; })()");
   const firstLean = await waitFor('Lean 第一份表单展开', async () => {
-    const s = await evaluate("(() => { const d = document.querySelector('#lean details'); if (!d || !d.open) return null; const nums = Array.from(d.querySelectorAll('.num')).map(n => (n.textContent || '').trim()); const claims = d.querySelectorAll('ul.space-y-3 > li').length; const h4 = d.querySelector('h4'); const skipped = h4 ? d.querySelectorAll('h4 + ul > li').length : 0; const file = d.querySelector('a[href*=\"/blob/main/lean/Audit/\"]'); const href = file ? file.getAttribute('href') : ''; const marker = '/lean/Audit/'; const i = href.indexOf(marker); const tail = i >= 0 ? href.slice(i + marker.length) : ''; return { claims, skipped, claimIds: Array.from(d.querySelectorAll('ul.space-y-3 > li')).map(li => (li.querySelector('.num')?.textContent || '').trim()).filter(Boolean), h4: h4 ? (h4.textContent || '').trim() : '', file: href, fileId: tail.endsWith('.lean') ? tail.slice(0, -5) : tail, label: nums[0] || '', paper: nums[1] || '' }; })()");
+    const s = await evaluate("(() => { const d = document.querySelector('#lean details'); if (!d || !d.open) return null; const nums = Array.from(d.querySelectorAll('.num')).map(n => (n.textContent || '').trim()); const claims = d.querySelectorAll('ul.space-y-3 > li').length; const h4 = d.querySelector('h4'); const skipped = h4 ? d.querySelectorAll('h4 + ul > li').length : (claims ? 0 : d.querySelectorAll('ul > li').length); const file = d.querySelector('a[href*=\"/blob/main/lean/Audit/\"]'); const href = file ? file.getAttribute('href') : ''; const marker = '/lean/Audit/'; const i = href.indexOf(marker); const tail = i >= 0 ? href.slice(i + marker.length) : ''; return { claims, skipped, claimIds: Array.from(d.querySelectorAll('ul.space-y-3 > li')).map(li => (li.querySelector('.num')?.textContent || '').trim()).filter(Boolean), h4: h4 ? (h4.textContent || '').trim() : '', file: href, fileId: tail.endsWith('.lean') ? tail.slice(0, -5) : tail, label: nums[0] || '', paper: nums[1] || '' }; })()");
     return s && (s.claims > 0 || s.skipped > 0) ? s : null;
   }, 8000);
   // 行内三处链接：行首编号 → 这份形式化的 GitHub issue；论文号与标题 → arXiv 原文（新标签页）。
@@ -1607,18 +1607,20 @@ async function suiteLean() {
   check('展开 Lean 第一份表单的 claims / 跳过条数与 data 一致',
     !!expandFirst && firstLean.claims === expected.leanFirstClaims
       && firstLean.skipped === expected.leanFirstSkipped
-      && (expected.leanFirstSkipped > 0 ? firstLean.h4.includes('跳过的结论') : firstLean.h4 === ''),
+      && (expected.leanFirstAllSkipped
+        ? firstLean.h4 === ''                      // 全部跳过：正文只有跳过列表，没有「跳过的结论」小标题
+        : expected.leanFirstSkipped > 0 ? firstLean.h4.includes('跳过的结论') : firstLean.h4 === ''),
     { claims: firstLean && firstLean.claims, expectedClaims: expected.leanFirstClaims, skipped: firstLean && firstLean.skipped, expectedSkipped: expected.leanFirstSkipped, h4: firstLean && firstLean.h4 });
   // 编号、论文、Lean 文件、展开后的 claims 必须指向同一份形式化；只对文件链接做断言时，
   // 行首编号被换成 issue 号（#2241）这种错位就漏过去了。
   check('Lean 行首编号 = 该行论文 = Lean 文件 = claims 前缀（四者同一份形式化）',
     !!firstLean && firstLean.label === expected.leanFirstId
       && firstLean.paper === expected.leanFirstPaper
-      && firstLean.fileId === expected.leanFirstId
-      && firstLean.file === 'https://github.com/lizaixi01/paper-audit-desk/blob/main/lean/Audit/' + expected.leanFirstId + '.lean'
-      && (expected.leanFirstAllSkipped
-        ? firstLean.claimIds.length === 0
-        : firstLean.claimIds.length > 0 && firstLean.claimIds.every((id) => id.indexOf(expected.leanFirstId + '.') === 0)),
+      && (expected.leanFirstAllSkipped             // 全部跳过：没有 Lean 文件链接，也没有 claims
+        ? firstLean.file === '' && firstLean.claimIds.length === 0
+        : firstLean.fileId === expected.leanFirstId
+          && firstLean.file === 'https://github.com/lizaixi01/paper-audit-desk/blob/main/lean/Audit/' + expected.leanFirstId + '.lean'
+          && firstLean.claimIds.length > 0 && firstLean.claimIds.every((id) => id.indexOf(expected.leanFirstId + '.') === 0)),
     { label: firstLean && firstLean.label, expectedId: expected.leanFirstId, paper: firstLean && firstLean.paper, expectedPaper: expected.leanFirstPaper, fileId: firstLean && firstLean.fileId, claimIds: firstLean && firstLean.claimIds.slice(0, 3) });
 
   // 合并 main 的数据后 A1633 会同时命中 A1633 / A1633s3 / A1633s12 / A1633s19，
