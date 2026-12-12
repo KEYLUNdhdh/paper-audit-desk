@@ -20998,6 +20998,35 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A2599.claim_10"
+  },
+  "A2675": {
+   "id": "A2675",
+   "paper": "1408.5794",
+   "user": "lizaixi01",
+   "issue": 2675,
+   "at": "2026-12-12T19:50:13Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1",
+     "why": "原文在 Theorem 1（式 (1.2)）紧后明确说明（第 203-205 行），右侧的 L^6_#(B_N) 严格来说应替换为带权空间 L^6_#(w_N)（权函数满足 1_{B_N} ≲ w_N ≤ (1+|x|/N)^{-10d} 且 supp(w_N^) ⊂ B_{1/N}），文中为简化忽略了该技术细节；此外命题包含未量化的 O(1)-separated 区间、充分大的 N 与非严格界定的 N^{-1/2}-区间划分，且证明依赖 Mathlib v4.36.0 缺失的 Bourgain-Demeter 平面曲线 L^6 解耦定理 [B-D1] 与波包分解插值。"
+    },
+    {
+     "label": "Theorem 4",
+     "why": "Theorem 4（式 (3.19)）表述为 'With the above notation'，其定义与前提实质依赖外部文献 Huxley [H]、Huxley-Watt [H-W] §4（Step 1-4 的劣弧族 I(Q,l) 及向量映射 x(I)）和 Huxley [H1] §7-8（共振曲线法）中的非正式记号与附加导数条件，且使用未严格界定区间的二进和记号 ∑_{m~M} e(TF(m/M)) 与 'T sufficiently large'，Mathlib v4.36.0 缺少 Bombieri-Iwaniec/Huxley 指数和框架。"
+    },
+    {
+     "label": "Theorem 6",
+     "why": "Theorem 6 断言 (ε + 13/84, ε + 55/84) 是一个指数对（exponent pair）。Mathlib v4.36.0 中没有 Graham-Kolesnik [G-K] 第三章（条件 (3.3.3) 及单调单项式逼近函数类、van der Corput A/B 过程、Sargos 延拓引理）意义下 'exponent pair' 的标准形式化定义，无法忠实给出该概念的通用形式化。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -80064,6 +80093,219 @@
    ],
    "reports": [],
    "result": null
+  },
+  "A2675.claim_1": {
+   "id": "A2675.claim_1",
+   "form": "A2675",
+   "paper": "1408.5794",
+   "user": "lizaixi01",
+   "label": "Equation (1.16)",
+   "original": "Returning to (1.1), it follows from the mean value theorem that $|\\det[\\phi_i'(t_j)_{1\\leq i, j\\leq d}]| \\sim \\prod_{i\\not=j} |t_i-t_j|$. (1.16)",
+   "plain": "设 d 为正偶数，Φ = (φ_1, ..., φ_d) 为光滑曲线且对任意 t_1, ..., t_d ∈ [0, 1] 满足非退化朗斯基条件 (1.1)：det[φ_j^{(s)}(t_s)] ≠ 0。按原文印刷版 (1.16)，存在正常数 c_1, c_2 使对所有 t_1, ..., t_d ∈ [0, 1] 有 c_1 ∏_{i≠j} |t_i - t_j| ≤ |det[φ_i'(t_j)]| ≤ c_2 ∏_{i≠j} |t_i - t_j|。此处右侧按印刷版写成有序对 i ≠ j 的乘积（即 ∏_{i<j} |t_i - t_j| 的平方），疑似笔误，对 d = 2, Φ(t) = (t, t^2) 即可证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2675,
+    "at": "2026-12-12T19:50:13Z",
+    "module": "Audit.A2675",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2675.claim_2": {
+   "id": "A2675.claim_2",
+   "form": "A2675",
+   "paper": "1408.5794",
+   "user": "lizaixi01",
+   "label": "Equation (1.16) (intended)",
+   "original": "Returning to (1.1), it follows from the mean value theorem that $|\\det[\\phi_i'(t_j)_{1\\leq i, j\\leq d}]| \\sim \\prod_{i<j} |t_i-t_j|$. (1.16) (intended)",
+   "plain": "方程 (1.16) 的作者本意版本：将右侧的有序对乘积 ∏_{i≠j} |t_i - t_j| 改为无序对乘积 ∏_{i<j} |t_i - t_j|。在 Section 1 的假设（d 为正偶数、Φ 光滑且满足非退化条件 (1.1)）下，存在正常数 c_1, c_2 使对所有 t_1, ..., t_d ∈ [0, 1] 有 c_1 ∏_{i<j} |t_i - t_j| ≤ |det[φ_i'(t_j)]| ≤ c_2 ∏_{i<j} |t_i - t_j|。可通过迭代罗尔中值定理严格证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2675,
+    "at": "2026-12-12T19:50:13Z",
+    "module": "Audit.A2675",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2675.claim_3": {
+   "id": "A2675.claim_3",
+   "form": "A2675",
+   "paper": "1408.5794",
+   "user": "lizaixi01",
+   "label": "Equation (1.17)",
+   "original": "By (1.16) and since $\\phi''(t)=\\lim_{s\\to 0} \\frac 1s(\\phi'(t+s)-\\phi'(t))$, it follows that for $t_1<\\cdots< t_{d/2}\\in [0,1]$ $O(1)$-separated, $|\\phi'(t_1)\\wedge \\phi''(t_1)\\wedge \\phi'(t_2)\\wedge \\phi''(t_2)\\wedge\\cdots\\wedge \\phi'(t_{d/2})\\wedge\\phi''(t_{d/2})|>c$ (1.17) holds.",
+   "plain": "设 d = 2m (m ≥ 1) 为正偶数，Φ 光滑且满足非退化条件 (1.1)。对任意分离度参数 δ > 0，存在常数 c > 0 使对所有满足 t_j - t_i ≥ δ (i < j) 的 t_1, ..., t_m ∈ [0, 1]，由列向量 φ'(t_1), φ''(t_1), ..., φ'(t_m), φ''(t_m) 组成的 2m × 2m 行列式的绝对值（即外积的模长）严格大于 c。由 (1.16) 本意版本取极限可证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2675,
+    "at": "2026-12-12T19:50:13Z",
+    "module": "Audit.A2675",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2675.claim_4": {
+   "id": "A2675.claim_4",
+   "form": "A2675",
+   "paper": "1408.5794",
+   "user": "lizaixi01",
+   "label": "Equation (2.11)",
+   "original": "with $\\Phi$ satisfying (1.1), (2.2), (2.3), i.e. $\\phi_1(t) =t, \\phi_2(t) =t^2, |\\phi_3''|>c$ and $|\\det\\begin{pmatrix} \\phi_3'''(s) & \\phi_4'''(s) \\\\ \\phi_3''''(t) & \\phi_4''''(t) \\end{pmatrix}| > c$ for $s, t\\in [0, 1]$. (2.11)",
+   "plain": "Section 2 中对 d = 4 光滑曲线 Φ = (φ_1, φ_2, φ_3, φ_4) 满足条件 (1.1)、(2.2)（φ_1(t) = t, φ_2(t) = t^2）和 (2.3)（存在 c > 0 使 |φ_3'''(t)| > c）的等价改写 (2.11)。印刷版 (2.11) 将 |φ_3'''| > c 误写为 |φ_3''| > c（漏掉一撇），这是明显笔误：对 Φ(t) = (t, t^2, t^3, t^4)，它满足 (1.1)、(2.2)、(2.3)，但 φ_3''(0) = 0，故不存在 c > 0 满足 (2.11)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 2675,
+    "at": "2026-12-12T19:50:13Z",
+    "module": "Audit.A2675",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2675.claim_5": {
+   "id": "A2675.claim_5",
+   "form": "A2675",
+   "paper": "1408.5794",
+   "user": "lizaixi01",
+   "label": "Equation (2.11) (intended)",
+   "original": "with $\\Phi$ satisfying (1.1), (2.2), (2.3), i.e. $\\phi_1(t) =t, \\phi_2(t) =t^2, |\\phi_3'''|>c$ and $|\\det\\begin{pmatrix} \\phi_3'''(s) & \\phi_4'''(s) \\\\ \\phi_3''''(t) & \\phi_4''''(t) \\end{pmatrix}| > c$ for $s, t\\in [0, 1]$. (2.11) (intended)",
+   "plain": "方程 (2.11) 的作者本意版本：将印刷版中的 |φ_3''| > c 修正为 |φ_3'''| > c。此时对任意 d = 4 光滑曲线 Φ，条件 (1.1)+(2.2)+(2.3) 与存在 c > 0 满足 φ_1(t)=t, φ_2(t)=t^2, |φ_3'''(t)|>c 且 2×2 行列式 |det[[φ_3'''(s), φ_4'''(s)], [φ_3''''(t), φ_4''''(t)]]| > c（∀ s, t ∈ [0, 1]）完全等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2675,
+    "at": "2026-12-12T19:50:13Z",
+    "module": "Audit.A2675",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2675.claim_6": {
+   "id": "A2675.claim_6",
+   "form": "A2675",
+   "paper": "1408.5794",
+   "user": "lizaixi01",
+   "label": "Equation (2.25)",
+   "original": "For the remaining terms, write $I_s=[N_s, N_s+M_0]$, $N_s>100 M_0$, and make a further partition of $I_s$ in consecutive intervals $I_{s,1},\\ldots, I_{s, K}$ of size $M_1=M_0/K$. $\\int |\\sum_{n\\in I_s}|^{12} \\leq 4^{12} \\sum_{s_1\\leq K} \\int |\\sum_{n\\in I_{s, s_1}}|^{12} + K^{18} \\sum_{s_1, s_2\\leq K, |s_1-s_2|\\geq 2} \\int |\\sum_{n\\in I_{s, s_1}}|^6 |\\sum_{n\\in I_{s, s_2}}|^6$. (2.25)",
+   "plain": "Section 2 证明 Theorem 2 所用的 Bourgain-Guth 双线性化简估计 (2.25)：将区间 I_s = [N_s, N_s + M_0] ∩ [1, N]（其中 N_s > 100 M_0 > 0, N_s + M_0 ≤ N）划分为 K 个连续子区间 I_{s,1}, ..., I_{s,K}（前 K-1 段左闭右开、末段闭区间以无重叠覆盖全部整点），则指数和 12 次均值积分不超过 4^{12} 倍各子区间 12 次均值之和加上 K^{18} 倍间隔至少为 2 的子区间对的 6 次乘积均值之和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 2675,
+    "at": "2026-12-12T19:50:13Z",
+    "module": "Audit.A2675",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A2675.claim_7": {
+   "id": "A2675.claim_7",
+   "form": "A2675",
+   "paper": "1408.5794",
+   "user": "lizaixi01",
+   "label": "Theorem 2",
+   "original": "Theorem 2. $\\int_0^1\\int_0^1\\int_{-1}^1\\int_{-1}^1 |\\sum_{n\\leq N} e(nx_1+n^2x_2+N^{1/2}n^{3/2}x_3+N^{1/2}n^{1/2}x_4)|^{12} dx_1 dx_2 dx_3 dx_4 \\ll N^{6+\\varepsilon}$. (2.12)",
+   "plain": "论文主定理之一 Theorem 2（Huxley A_6 均值估计）：对任意 ε > 0，存在常数 C > 0，使对所有正整数 N ≥ 1，指数和 ∑_{1≤n≤N} e(n x_1 + n^2 x_2 + N^{1/2} n^{3/2} x_3 + N^{1/2} n^{1/2} x_4) 在 [0,1]^2 × [-1,1]^2 上的 12 次积分不超过 C N^{6+ε}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖 Theorem 1（四维非退化曲线解耦不等式）、Bourgain-Demeter 平面曲线 L^6 解耦定理 [B-D1] 与波包分解插值，Mathlib v4.36.0 均尚未形式化；已核验对角线项给出下界 Ω(N^6)，与上界 N^{6+ε} 一致，无反例。"
+  },
+  "A2675.claim_8": {
+   "id": "A2675.claim_8",
+   "form": "A2675",
+   "paper": "1408.5794",
+   "user": "lizaixi01",
+   "label": "Corollary 3",
+   "original": "Corollary 3. Let $1/N^2 \\leq \\delta \\leq 1$, $1/N \\leq \\Delta \\leq 1$. Then $A_6(N, \\delta, \\Delta) = \\int_0^1\\int_0^1\\int_{-1}^1\\int_{-1}^1 |\\sum_{n\\leq N} e(nx_1+n^2x_2+\\frac{1}{\\delta}(\\frac{n}{N})^{3/2}x_3+\\frac{1}{\\Delta}(\\frac{n}{N})^{1/2}x_4)|^{12} dx \\ll \\delta\\Delta N^{9+\\varepsilon}$. (2.28)",
+   "plain": "Corollary 3（第一间隔问题最优均值界）：对任意 ε > 0，存在常数 C > 0，使对所有正整数 N ≥ 1 及满足 1/N^2 ≤ δ ≤ 1, 1/N ≤ Δ ≤ 1 的实数 δ, Δ，均值积分 A_6(N, δ, Δ) 不超过 C δ Δ N^{9+ε}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "由变量替换 y_3 = x_3/(δ N^2), y_4 = x_4/(Δ N) 可直接从 Theorem 2 推出（雅可比行列式恰好为 δ Δ N^3），故证明的唯一瓶颈是 Theorem 2 及底层 Bourgain-Demeter 解耦理论在 Mathlib v4.36.0 中缺失；在 δ=1/N^2, Δ=1/N 处即退化为 Theorem 2，主弧贡献匹配下界，无反例。"
+  },
+  "A2675.claim_9": {
+   "id": "A2675.claim_9",
+   "form": "A2675",
+   "paper": "1408.5794",
+   "user": "lizaixi01",
+   "label": "Theorem 5",
+   "original": "Theorem 5. $|\\zeta(\\frac{1}{2}+it)| \\ll |t|^{\\frac{13}{84}+\\varepsilon}$. (0.5)",
+   "plain": "Theorem 5（临界线上黎曼 ζ 函数新上界）：对任意 ε > 0，存在常数 C > 0 与 T_0 ≥ 1，使对所有满足 |t| ≥ T_0 的实数 t，有 |ζ(1/2 + it)| ≤ C |t|^{13/84 + ε}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖黎曼 ζ 函数近似函数方程 [T](4.12.4)、Huxley 共振曲线与双大筛法 [H1] Theorem 3、指数对 (1/9, 13/18) 以及由 Corollary 3 推出的 Theorem 4，这些解析数论基础设施在 Mathlib v4.36.0 中均缺失；已核验临界线经典已知界与 Lindelöf 猜想（指数 0+ε），13/84 ≈ 0.15476 成立，无反例。"
   }
  }
 }
