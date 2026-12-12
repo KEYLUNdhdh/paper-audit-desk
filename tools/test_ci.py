@@ -130,7 +130,7 @@ class LeadsReopen(unittest.TestCase):
     def claim(self, title, user='x'):
         with mock.patch.dict(os.environ, ISSUE_TITLE=title, ISSUE_USER=user, ISSUE_BODY='', ISSUE_NUMBER='9'):
             ci.claim()
-        return (ci.ROOT / 'comment.md').read_text()
+        return (ci.ROOT / 'comment.md').read_text(encoding='utf-8')
 
     def test_done_paper_with_queued_leads_is_claimable_and_reply_is_lean(self):
         _, claims = ci.refresh()
@@ -179,7 +179,7 @@ class Add(unittest.TestCase):
     def add(self, title, user='u', body='表 2 可疑'):
         with mock.patch.dict(os.environ, ISSUE_TITLE=title, ISSUE_USER=user, ISSUE_BODY=body, ISSUE_NUMBER='9'):
             ci.add()
-        return (ci.ROOT / 'comment.md').read_text()
+        return (ci.ROOT / 'comment.md').read_text(encoding='utf-8')
 
     def test_new_paper_waits_in_proposals_not_in_pool(self):
         msg = self.add('add 2501.00009', body='高照省老师的论文，表 2 可疑')

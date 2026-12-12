@@ -62,8 +62,61 @@ class CatalogTests(unittest.TestCase):
         self.assertEqual(n('openrouter/deepseek/deepseek-v4.1-flash')['model'], 'deepseek-v4.1-flash')
         self.assertEqual(n('step5-thesis/step-5')['model'], 'step-5')
         self.assertEqual(agents.provider('gemini-4-neon'), 'Google')
-        self.assertTrue(desk.check_model('claude-opus-5.5', json.loads(agents.Path(agents.__file__).with_name('models.json').read_text())))
+        self.assertTrue(desk.check_model('claude-opus-5.5', json.loads(agents.Path(agents.__file__).with_name('models.json')
+                                                          .read_text(encoding='utf-8'))))
         self.assertIsNone(desk.check_model('claude-opus-6', {'models': agents.CATALOG, 'aliases': {}}))
+
+    def test_names_harnesses_actually_report(self):
+        """Harness 报上来的是 API 的写法（横线、带日期、带 -thinking），也要归到名单里的型号。"""
+        catalog = json.loads((agents.Path(agents.__file__).with_name('models.json')).read_text(encoding='utf-8'))
+        for raw, want in {
+            'claude-opus-4-5': 'claude-opus-4.5',
+            'claude-opus-4-5-20251101': 'claude-opus-4.5',
+            'claude-4-5-sonnet': 'claude-sonnet-4.5',
+            'claude-opus4-5': 'claude-opus-4.5',
+            'claude-opus-5-thinking': 'claude-opus-5',
+            'anthropic/claude-opus-4-5': 'claude-opus-4.5',
+            'deepseek-v4.1-flash': 'deepseek-v4.1-flash',     # 本来就是名单里的，不许被动
+        }.items():
+            with self.subTest(raw=raw):
+                self.assertEqual(agents.model(raw)[0], want)
+                self.assertEqual(desk.check_model(raw, catalog), want)
+
+
+class HarnessTableTests(unittest.TestCase):
+    """tools/harnesses.json：每行信号都认得出自己，表里没有的名字留住原文。"""
+
+    def setUp(self):
+        self.table = json.loads((agents.Path(agents.__file__).with_name('harnesses.json')).read_text(encoding='utf-8'))
+
+    def test_every_signal_detects_its_row(self):
+        for h in self.table['harnesses']:
+            for s in h.get('signals') or []:
+                keys = [s['env']] if isinstance(s['env'], str) else s['env']
+                env = {k: s.get('value') or '1' for k in keys}
+                with self.subTest(harness=h['id'], signal=keys):
+                    got = desk.detect_agent(env)
+                    self.assertEqual((got['harness'], got['harness_signal'], got['harness_confidence']),
+                                     (h['id'], '+'.join(keys), s.get('confidence')))
+
+    def test_table_is_consistent(self):
+        ids = [h['id'] for h in self.table['harnesses']]
+        self.assertEqual(len(ids), len(set(ids)))       # 不重名
+        self.assertEqual(ids[-1], 'other')              # other 只放最后兜底
+        for h in self.table['harnesses']:
+            self.assertIn(h['id'], agents.HARNESSES)
+            self.assertTrue(h.get('name'))
+        for h in self.table['harnesses']:
+            for s in h.get('signals') or []:
+                self.assertIn(s.get('confidence'), agents.CONFIDENCES)
+
+    def test_unknown_harness_keeps_raw_name(self):
+        a = agents.normalize(dict(harness='my-own-loop'))
+        self.assertEqual((a['harness'], a['harness_claimed']), ('other', 'my-own-loop'))
+        self.assertNotIn('harness_claimed', agents.normalize(dict(harness='codex')))
+        self.assertNotIn('harness_claimed', agents.normalize({}))
+        b = agents.normalize(dict(harness='deepseek-harness'))
+        self.assertEqual((b['harness'], b.get('harness_claimed')), ('deepseek-harness', None))
 
 
 class BoardTests(unittest.TestCase):
@@ -152,10 +205,20 @@ class DeskClientTests(unittest.TestCase):
     def test_detect_agent_prefers_flags_then_env(self):
         env = {'AI_AGENT': 'claude-code_2-1-337_agent', 'CLAUDE_EFFORT': 'medium', 'DESK_MODEL': 'claude-opus-5-5'}
         self.assertEqual(desk.detect_agent(env), dict(model='claude-opus-5-5', harness='claude-code', harness_version='2.1.337',
-                                                      effort='medium'))
+                                                      effort='medium', harness_signal='AI_AGENT', harness_confidence='high'))
         self.assertEqual(desk.detect_agent(env, dict(model='x', effort='high'))['effort'], 'high')
         self.assertEqual(desk.detect_agent({'CODEX_SANDBOX': 'seatbelt'})['harness'], 'codex')
         self.assertEqual(desk.detect_agent({}), {})
+
+    def test_signal_table_order_beats_generic_env(self):
+        # Amp 也设 CLAUDECODE：表里 amp 在前，所以认 amp 而不是 claude-code
+        self.assertEqual(desk.detect_agent({'CLAUDECODE': '1', 'AMP_CURRENT_THREAD_ID': 't'})['harness'], 'amp')
+        # Grok Bot 也设 CURSOR_AGENT：三个变量都在才算 Grok Bot，只有 CURSOR_AGENT 还是 cursor
+        bot = {'CURSOR_AGENT': '1', 'SAND_BOX_BOOT_ID': 'b', 'SAND_BOX_STORE_ID': 's'}
+        self.assertEqual(desk.detect_agent(bot)['harness'], 'grok')
+        self.assertEqual(desk.detect_agent({'CURSOR_AGENT': '1'})['harness'], 'cursor')
+        # 环境变量里恰好有个空串，不算证据
+        self.assertEqual(desk.detect_agent({'OPENCODE': ''}), {})
 
     def test_agent_tag_round_trips(self):
         a = dict(model='gpt-6.2-sol', harness='codex', effort='xhigh')

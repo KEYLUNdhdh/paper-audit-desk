@@ -17,6 +17,19 @@ def issue_body(body, editor):
     return json.dumps(dict(data=dict(repository=dict(issue=dict(body=body, url='https://x/i', editor=editor and dict(login=editor))))))
 
 
+def clean_env(**extra):
+    """清掉会干扰探测的环境变量（Harness 信号、模型名、推理强度、DESK_*），只留测试要的。"""
+    env = {k: '' for k in desk.os.environ
+           if k.startswith(('AI_AGENT', 'CLAUDE', 'CODEX', 'DSH_', 'DESK_')) and k != 'DESK_AGENT_FILE'
+           or k in desk.MODEL_ENV}
+    for h in desk.harness_table().get('harnesses') or []:   # 表里的信号变量一个都不能漏，否则本机恰好设了就误判
+        for s in h.get('signals') or []:
+            keys = [s['env']] if isinstance(s.get('env'), str) else s.get('env') or []
+            env.update({k: '' for k in keys})
+    env.update(extra)
+    return env
+
+
 def fake_run(stdout, calls=None, graphql=None):
     def run(args, **kw):
         if calls is not None:
@@ -98,7 +111,7 @@ class Submit(unittest.TestCase):
 
     def test_lean_submission_without_model_is_sent_back(self):
         proof = self.file('p.lean', 'import Mathlib\n\ntheorem solution : True := trivial\n')
-        env = {k: '' for k in desk.os.environ if k.startswith(('AI_AGENT', 'CLAUDE', 'CODEX', 'DESK_')) and k != 'DESK_AGENT_FILE' or k in desk.MODEL_ENV}
+        env = clean_env()
         calls, buf = [], io.StringIO()
         with mock.patch.dict(desk.os.environ, env), mock.patch.object(desk.subprocess, 'run', fake_run('x\n', calls)), \
                 mock.patch.object(sys, 'argv', ['desk.py', 'refute', 'A12.claim_3', proof]), redirect_stdout(buf):
@@ -127,8 +140,7 @@ class Submit(unittest.TestCase):
 
     def test_model_from_claim_is_reused_on_submit(self):
         proof = self.file('p.lean', 'import Mathlib\n\ntheorem solution : True := trivial\n')
-        env = {k: '' for k in desk.os.environ if k.startswith(('AI_AGENT', 'CLAUDE', 'CODEX', 'DESK_')) and k != 'DESK_AGENT_FILE' or k in desk.MODEL_ENV}
-        env['DESK_AGENT_FILE'] = str(self.dir / 'agent.json')
+        env = clean_env(DESK_AGENT_FILE=str(self.dir / 'agent.json'))
         self.addCleanup(desk.AGENT.clear)
         with mock.patch.dict(desk.os.environ, env), mock.patch.object(desk, 'get', lambda n: {}), mock.patch.object(desk.os, 'unlink'), \
                 mock.patch.object(desk, 'me', lambda: 'alice'), mock.patch.object(desk, 'self_update', lambda: None):
@@ -143,6 +155,33 @@ class Submit(unittest.TestCase):
             self.assertIn('"model": "gpt-6.2-sol"', body.read_text(encoding='utf-8'))
             self.assertIn('"effort": "xhigh"', body.read_text(encoding='utf-8'))
 
+    def test_model_error_has_runnable_next(self):
+        """要 Agent 接着做事时给一条能直接跑的命令（AGENTS.md 第 2 条）。"""
+        proof = self.file('p.lean', 'import Mathlib\n\ntheorem solution : True := trivial\n')
+        cases = [(['desk.py', 'refute', 'A12.claim_3', proof, '--json'], 'unknown'),
+                 (['desk.py', 'refute', 'A12.claim_3', proof, '--model', 'claude-opus-6', '--json'], 'claude-opus-6')]
+        for argv, model in cases:
+            buf = io.StringIO()
+            with mock.patch.dict(desk.os.environ, clean_env()), mock.patch.object(desk.os, 'unlink'), \
+                    mock.patch.object(sys, 'argv', argv), redirect_stdout(buf):
+                with self.assertRaises(SystemExit):
+                    desk.main()
+            r = json.loads(buf.getvalue())
+            self.assertIn(r['status'], ('need_model', 'unknown_model'))
+            self.assertTrue(r['next'].startswith('python3 desk.py refute A12.claim_3'), r['next'])
+            self.assertIn('--model', r['next'])
+            if model != 'unknown':
+                self.assertIn(model, r['message'])
+
+    def test_dashed_and_dated_model_names_are_accepted(self):
+        """Harness 报的是 API 的写法（claude-opus-4-5、带日期快照），要认出是名单里的 claude-opus-4.5。"""
+        proof = self.file('p.lean', 'import Mathlib\n\ntheorem solution : True := trivial\n')
+        with mock.patch.object(desk.os, 'unlink'):
+            for raw in ('claude-opus-4-5', 'claude-opus-4-5-20251101'):
+                with self.subTest(raw=raw):
+                    title, body = self.run_main('refute', 'A12.claim_3', proof, '--model', raw)
+                    self.assertIn('"model": "claude-opus-4.5"', body.read_text(encoding='utf-8'))
+
     def test_titles_and_bodies(self):
         proof = self.file('p.lean', 'import Mathlib\n\ntheorem solution : True := trivial\n')
         with mock.patch.object(desk.os, 'unlink'):
@@ -150,7 +189,7 @@ class Submit(unittest.TestCase):
             self.assertEqual(title, 'refute A12.claim_3')
             self.assertNotIn('desk-agent {"model"', body.read_text(encoding='utf-8'))   # unknown 记为未报
             self.assertIn('```lean\nimport Mathlib', body.read_text(encoding='utf-8'))
-            with mock.patch.dict(desk.os.environ, {k: '' for k in desk.os.environ if k.startswith(('AI_AGENT', 'CLAUDE', 'CODEX', 'DESK_')) and k != 'DESK_AGENT_FILE'}):
+            with mock.patch.dict(desk.os.environ, clean_env()):
                 title, body = self.run_main('misformal', 'A12.claim_3', '形式化漏了 n ≥ 3 的前提')
                 self.assertEqual((title, body.read_text(encoding='utf-8')), ('misformal A12.claim_3', '形式化漏了 n ≥ 3 的前提'))
                 # 自报的模型 / Harness / 推理强度：正文末尾一行隐藏标记，参数不进标题和正文

@@ -1,7 +1,10 @@
 """模型榜：每份提交是哪个模型、哪个 Harness（Agent 外壳）、多大推理强度做的。
 
 参与者的 desk.py 在 issue 正文末尾加一行隐藏标记（自报，审计台不验证）：
-  <!-- desk-agent {"model": "gpt-6.2-sol", "harness": "codex", "harness_version": "1.2.3", "effort": "xhigh"} -->
+  <!-- desk-agent {"model": "gpt-6.2-sol", "harness": "codex", "harness_version": "1.2.3", "effort": "xhigh",
+                     "harness_signal": "CODEX_THREAD_ID", "harness_confidence": "high"} -->
+harness_signal / harness_confidence 是 desk.py 按 tools/harnesses.json 的信号表认出来的证据（只有变量名，没有值），
+自报时可以不填；表里没有的 Harness 名记 other，原文留在 harness_claimed 里。
 机器人记录提交时用 agent_of() 读出并统一写法，存在形式化 / 证明 / 报告的记录上；
 lean_desk.credits() 给每行 Lean 分带上它，board() 汇总成 data/agents.json：
 模型榜（行）、Harness 榜（列）和两者的矩阵。没报的算「未报」，不猜。
@@ -12,18 +15,13 @@ from pathlib import Path
 TAG = re.compile(r'<!--\s*desk-agent\s+(\{.*?\})\s*-->', re.S)
 UNKNOWN = 'unknown'
 EFFORTS = ('minimal', 'low', 'medium', 'high', 'xhigh', 'max')
-# 已知的 Harness；不在表里的记为 other（防止随手写的名字把榜单拆碎）。改这张表时同时改 desk.py 的 HARNESSES。
-HARNESSES = (
-    'claude-code', 'codex', 'cursor', 'gemini-cli', 'opencode', 'kimi-code', 'qwen-code', 'minimax-code', 'zcode',
-    'stepcode', 'trae', 'codebuddy', 'qoder', 'lingma', 'comate', 'github-copilot', 'windsurf', 'cline', 'roo-code',
-    'kilo-code', 'continue', 'aider', 'goose', 'amp', 'antigravity', 'chatgpt', 'claude-app', 'other',
-)
-HARNESS_ALIASES = {
-    'claude': 'claude-code', 'claudecode': 'claude-code', 'claude-desktop': 'claude-code',
-    'codex-cli': 'codex', 'openai-codex': 'codex', 'cursor-agent': 'cursor', 'gemini': 'gemini-cli',
-    'copilot': 'github-copilot', 'step': 'stepcode', 'step-code': 'stepcode', 'kimi-cli': 'kimi-code',
-    'qwen': 'qwen-code', 'qwen-cli': 'qwen-code', 'claude.ai': 'claude-app', 'chatgpt-app': 'chatgpt',
-}
+CONFIDENCES = ('high', 'medium', 'low')
+# Harness 身份表（tools/harnesses.json）：id、显示名、别名、可探测的信号。顺序即优先级。
+_TABLE = json.loads((Path(__file__).resolve().with_name('harnesses.json')).read_text(encoding='utf-8'))
+HARNESSES = tuple(h['id'] for h in _TABLE['harnesses'])
+HARNESS_NAMES = {h['id']: h.get('name') or h['id'] for h in _TABLE['harnesses']}
+HARNESS_ALIASES = {a: h['id'] for h in _TABLE['harnesses'] for a in h.get('aliases') or []}
+SIGNAL = re.compile(r'[A-Z][A-Z0-9_]{1,40}')
 # 同一个模型的不同写法。键是去掉网关前缀、推理强度后缀之后的小写名字。
 MODEL_ALIASES = {
     'opus-5.5': 'claude-opus-5-5', 'claude-opus-5.5': 'claude-opus-5-5',
@@ -38,6 +36,21 @@ MODEL_ALIASES = {
 _CATALOG = json.loads((Path(__file__).resolve().with_name('models.json')).read_text(encoding='utf-8'))
 CATALOG = _CATALOG['models']
 MODEL_ALIASES = {**MODEL_ALIASES, **_CATALOG['aliases']}
+# 名单里版本号有点号（claude-opus-4.5）和横线（claude-opus-5-5）两种写法，Harness 报上来的多是横线，
+# 所以建一份「横线写法 → 名单写法」的对照。两种写法各自都在名单里、或撞车的就不猜。
+DASHED = {}
+for _c in CATALOG:
+    _d = _c.replace('.', '-')
+    if _d != _c and _d not in CATALOG:
+        DASHED.setdefault(_d, set()).add(_c)
+DASHED = {k: next(iter(v)) for k, v in DASHED.items() if len(v) == 1}
+DATE_SUFFIX = re.compile(r'-(?:19|20)\d{6}$')                       # claude-opus-4-5-20251101
+SOFT_SUFFIX = re.compile(r'[-_](?:thinking|think|fast|latest|preview)$')   # 推理模式/别名，不是另一个模型
+# claude-4-5-sonnet → claude-sonnet-4.5；claude-opus4-5 → claude-opus-4.5
+CLAUDE_VARIANT = (
+    (re.compile(r'^claude-(\d+)-(\d+)-(haiku|sonnet|opus|fable|mythos)$'), r'claude-\3-\1.\2'),
+    (re.compile(r'^claude-(haiku|sonnet|opus|fable|mythos)(\d+)-(\d+)$'), r'claude-\1-\2.\3'),
+)
 # GPT 的 astra / sol / terra / luna 档，各种写法归成 gpt-<版本>-<档>（同 goldbach-proofs 的 GPT_VARIANT）
 GPT_VARIANT = re.compile(r'(?:gpt[ _-]?)?(\d+(?:\.\d+)+)[ _-]*(astra|sol|terra|luna)')
 GATEWAYS = re.compile(r'^(?:openrouter|aws|bedrock|vertex|vertex_ai|azure|azure_ai|together|fireworks|groq|siliconflow|'
@@ -66,6 +79,25 @@ def effort(v):
     return v if v in EFFORTS else UNKNOWN
 
 
+def unspell(m):
+    """把名单外的写法往名单上靠：日期快照、-thinking/-fast 之类的后缀、点横写法、Claude 的版本顺序。
+    认不出来就原样返回（照样记未报，不硬猜）。"""
+    if m in CATALOG:
+        return m
+    for _ in range(3):
+        n = DATE_SUFFIX.sub('', m)
+        n = SOFT_SUFFIX.sub('', n)
+        for pattern, repl in CLAUDE_VARIANT:
+            n = pattern.sub(repl, n)
+        n = DASHED.get(n, n)
+        if n == m:
+            return m
+        m = n
+        if m in CATALOG:
+            return m
+    return m
+
+
 def model(v):
     """统一模型名，返回 (模型, 名字里带的推理强度)。去掉网关前缀、:free 之类的路由后缀和 -xhigh 之类的推理强度后缀。"""
     m = _label(v)
@@ -79,7 +111,7 @@ def model(v):
     if e and len(m) > len(e.group(0)):
         hint, m = effort(e.group(1)), m[:e.start()]
     m = m.replace(' ', '-')
-    m = MODEL_ALIASES.get(m, m)
+    m = unspell(MODEL_ALIASES.get(m, m))
     g = GPT_VARIANT.fullmatch(m)
     if g and m not in CATALOG:
         m = f'gpt-{g.group(1)}-{g.group(2)}'
@@ -104,10 +136,19 @@ def normalize(d):
     d = d if isinstance(d, dict) else {}
     m, hint = model(d.get('model'))
     e = effort(d.get('effort'))
-    out = dict(model=m if m in CATALOG else UNKNOWN, harness=harness(d.get('harness')),
+    h, claimed = harness(d.get('harness')), _label(d.get('harness'), 40)
+    out = dict(model=m if m in CATALOG else UNKNOWN, harness=h,
                harness_version=_label(d.get('harness_version'), 40) or UNKNOWN, effort=e if e != UNKNOWN else hint)
     if m != UNKNOWN and m not in CATALOG:   # 名单外的（编的、或名单还没收的新模型）记为未报，原文留着核对
         out['model_claimed'] = m
+    if h == 'other' and claimed:            # 表里没有的 Harness 名：榜单记 other，原文留着，好补表
+        out['harness_claimed'] = claimed
+    signal = str(d.get('harness_signal') or '').strip()
+    if SIGNAL.fullmatch(signal):            # 怎么认出来的：只记变量名，不记值
+        out['harness_signal'] = signal
+    conf = str(d.get('harness_confidence') or '').strip().lower()
+    if conf in CONFIDENCES:
+        out['harness_confidence'] = conf
     return out
 
 
