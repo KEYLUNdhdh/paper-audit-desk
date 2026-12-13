@@ -39031,6 +39031,27 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3075": {
+   "id": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "issue": 3075,
+   "at": "2026-12-13T08:56:23Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Proposition 4.3",
+     "why": "As printed (lines 243-245 of v3), Proposition 4.3 asserts that the adjoint code of H_{k,s}(η, h) is equivalent to H_{k,s}(1/η, sk - h) without assuming η ≠ 0, even though Theorem 3.3 and line 219 explicitly include η = 0 (since N(0) = 0 ≠ (-1)^{nk}). At η = 0, 1/η is mathematically undefined (a printed typo), whereas in Lean 4 totalized field division evaluates 1 / 0 = 0 and would vacuously make H_{k,s}(0, h)^∧ ~ H_{k,s}(0, sk - h) provable via the junk value 1 / 0 = 0; conversely, adding η ≠ 0 would silently alter the printed statement and hide the typo. Hence Proposition 4.3 cannot be faithfully formalized as printed without either falling into Lean's division-by-zero junk-value trap or altering the printed statement."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -184122,6 +184143,314 @@
     "at": "2026-12-13T08:55:19Z",
     "module": "Audit.A3074",
     "name": "prove_claim_33",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_1": {
+   "id": "A3075.claim_1",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Lemma 3.1",
+   "original": "Let $q$ be a prime power, and $\\delta, s$ and $n \\in \\mathbb{Z}^+$ such that $\\gcd(n, s) = 1$ and $\\delta < n$. Let $U$ be an $\\mathbb{F}_{q^s}$-subspace of $\\mathbb{F}_{q^{sn}}$ and $\\dim_{\\mathbb{F}_{q^s}}(U) = \\delta$. Then $\\dim_{\\mathbb{F}_q}(U \\cap \\mathbb{F}_{q^n}) \\le \\delta$.",
+   "plain": "设 q 为素数幂，δ, s, n 为正整数且 gcd(n, s) = 1、δ < n。若 U 是 F_{q^{sn}} 的 δ 维 F_{q^s}-子空间，则 U ∩ F_{q^n} 作为 F_q-向量空间的维数不超过 δ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_2": {
+   "id": "A3075.claim_2",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Theorem 3.2",
+   "original": "Let $q$ be a prime power, and $s, n \\in \\mathbb{Z}^+$ such that $\\gcd(n, s) = 1$. Let $\\mathcal{M}$ be an $\\mathbb{F}_{q^s}$-linear MRD code as a set of $q^s$-polynomials over $\\mathbb{F}_{q^{sn}}$, and the dimension of $\\mathcal{M}$ is $k$ where $k < n$. Let $\\widetilde{\\mathcal{M}}$ be the intersection of $\\mathcal{M}$ and the set of $q$-polynomials over $\\mathbb{F}_{q^n}$. Then $\\widetilde{\\mathcal{M}}$ is an $\\mathbb{F}_q$-linear MRD code as a set of $q$-polynomials over $\\mathbb{F}_{q^n}$ if and only if $\\#\\widetilde{\\mathcal{M}} = q^{nk}$.",
+   "plain": "设 q 为素数幂，s, n, k 为正整数，gcd(n, s) = 1 且 k < n。设 M 是 F_{q^{sn}} 上由 q^s-线性化多项式组成的 F_{q^s}-线性 MRD 码，最小秩距为 n - k + 1、大小为 q^{snk}（文中称其秩距维数为 k）；设 M̃ 是 M 与 F_{q^n} 上 q-线性化多项式集合的交。原文断言 M̃ 是 F_{q^n} 上 F_q-线性 MRD 码当且仅当 #M̃ = q^{nk}。此充要条件的必要性不成立：当 q=2, n=3, s=2, k=2 时，取 M = {a_0 x + a_1 x^4 + η a_0 x^{16} : a_0, a_1 ∈ F_{64}}（η ∈ F_{64} \\ F_8 且 N_{64/4}(η) ≠ 1），则 M̃ = {a_1 x^4 : a_1 ∈ F_8} 是最小距为 3、大小为 8 = 2^3 的 F_2-线性 MRD 码，但 #M̃ = 8 ≠ 64 = 2^{3·2}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_3": {
+   "id": "A3075.claim_3",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Theorem 3.3",
+   "original": "Let $n, k, s, h \\in \\mathbb{Z}^+$ satisfying $\\gcd(n, s) = 1$ and $k < n$. Let $\\eta$ be in $\\mathbb{F}_{q^n}$ such that $N_{q^{sn}/q^s}(\\eta) \\neq (-1)^{nk}$. Then the set $\\mathcal{H}_{k,s}(\\eta, h) = \\{a_0 x + a_1 x^{q^s} + \\dots + a_{k-1} x^{q^{s(k-1)}} + \\eta a_0^{q^h} x^{q^{sk}} : a_0, a_1, \\dots, a_{k-1} \\in \\mathbb{F}_{q^n}\\}$ is an $\\mathbb{F}_q$-linear MRD code of size $q^{nk}$.",
+   "plain": "设 n, k, s, h 为正整数，gcd(n, s) = 1 且 k < n；设 η ∈ F_{q^n} 满足 N_{q^{sn}/q^s}(η) ≠ (-1)^{nk}。则广义扭曲 Gabidulin 码 H_{k,s}(η, h) 是 F_{q^n} 上大小为 q^{nk} 的 F_q-线性 MRD 码。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_4": {
+   "id": "A3075.claim_4",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Proposition 4.2",
+   "original": "The Delsarte dual code of $\\mathcal{H}_{k,s}(\\eta, h)$ is equivalent to the code $\\mathcal{H}_{n-k,s}(-\\eta, n-h)$.",
+   "plain": "在定理 3.3 的参数条件下（n, k, s, h ∈ Z^+，gcd(n, s) = 1，k < n，η ∈ F_{q^n} 满足 N_{q^{sn}/q^s}(η) ≠ (-1)^{nk}），H_{k,s}(η, h) 的 Delsarte 对偶码等价于 H_{n-k,s}(-η, n-h)（指数按模 n 理解，即 Frobenius 幂次 n - h ∈ Z）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_5": {
+   "id": "A3075.claim_5",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Theorem 4.4",
+   "original": "Let $n, k, s, t, g, h \\in \\mathbb{Z}^+$ satisfying $\\gcd(n, s) = \\gcd(n, t) = 1$ and $2 \\le k \\le n - 2$. Let $\\eta$ and $\\theta$ be in $\\mathbb{F}_{q^n}$ satisfying $N_{q^{sn}/q^s}(\\eta) \\neq (-1)^{nk}$ and $N_{q^{tn}/q^t}(\\theta) \\neq (-1)^{nk}$. The codes $\\mathcal{H}_{k,s}(\\eta, g)$ and $\\mathcal{H}_{k,t}(\\theta, h)$ are equivalent if and only if one of the following collections of conditions are satisfied: (a) $s \\equiv t \\pmod{n}$, $g \\equiv h \\pmod{n}$ and there exist $c, d \\in \\mathbb{F}_{q^n}^*$, $\\rho \\in \\mathrm{Aut}(\\mathbb{F}_q)$ and an integer $r$ such that $\\theta c^{q^h - 1} d^{q^{r+h} - q^{r+sk}} = \\eta^{\\rho q^r}$; (b) $s \\equiv -t \\pmod{n}$, $g \\equiv -h \\pmod{n}$ and there exist $c, d \\in \\mathbb{F}_{q^n}^*$, $\\rho \\in \\mathrm{Aut}(\\mathbb{F}_q)$ and an integer $r$ such that $c^{q^g - 1} d^{q^{r+g} - q^{r+sk}} = \\eta^{\\rho q^r} \\theta^{q^{sk}}$.",
+   "plain": "设 n, k, s, t, g, h 为正整数，gcd(n, s) = gcd(n, t) = 1，2 ≤ k ≤ n - 2，且 η, θ ∈ F_{q^n} 满足范数条件。原文断言 H_{k,s}(η, g) 与 H_{k,t}(θ, h) 等价当且仅当满足 (a) 或 (b)。由于未排除 η = θ = 0，该充要条件按印刷版不成立：取 q = 2, n = 4, k = 2, s = t = 1, g = 1, h = 2, η = θ = 0，则 H_{2,1}(0, 1) 与 H_{2,1}(0, 2) 完全相同因而等价，但 g ≢ ±h (mod 4) 使 (a) 和 (b) 均不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_6": {
+   "id": "A3075.claim_6",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Lemma 4.5",
+   "original": "Let $L_1, L_2$ be two $q$-polynomials over $\\mathbb{F}_{q^n}$ and $\\rho \\in \\mathrm{Aut}(\\mathbb{F}_q)$. For $k \\in \\{0, \\dots, n-1\\}$, we define $\\mathcal{M}_k = \\{a x^{q^k} : a \\in \\mathbb{F}_{q^n}\\}$ and $I_k = \\{i : \\text{the } q^i\\text{-th coefficient of } L_1 \\circ g^\\rho \\circ L_2 \\text{ is not zero for some } g \\in \\mathcal{M}_k\\}$. Then $I_{\\bar{k}} = I_k + \\bar{k} - k = \\{i + \\bar{k} - k \\pmod{n} : i \\in I_k\\}$ for any $k, \\bar{k} \\in \\{0, \\dots, n-1\\}$.",
+   "plain": "设 L_1, L_2 为 F_{q^n} 上的 q-多项式，ρ 为 F_{q^n} 的域自同构（涵盖 Aut(F_q) 的延拓）。对任意 k, k̄ ∈ Z/nZ，令 I_k 为存在 g ∈ M_k 使 L_1 ∘ g^ρ ∘ L_2 的 x^{q^i} 系数非零的指标 i 的集合，则 I_{k̄} = {i + k̄ - k : i ∈ I_k}（在 Z/nZ 中）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_7": {
+   "id": "A3075.claim_7",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Lemma 4.6",
+   "original": "Let $\\mathcal{C}_1$ and $\\mathcal{C}_2$ be two set of $q$-polynomials. Assume that $\\mathcal{C}_1$ and $\\mathcal{C}_2$ are equivalent by $\\tau$. Let $A$ be the universal support of $\\{\\tau(ax) : a \\in \\mathbb{F}_{q^n}\\}$. Then $A^B \\subseteq \\mathcal{S}(\\mathcal{C}_2)$, for every independent support $B$ of $\\mathcal{C}_1$.",
+   "plain": "设 C_1, C_2 是 F_{q^n} 上 q-多项式的集合，通过等价映射 τ(f) = L_1 ∘ f^ρ ∘ L_2 满足 C_2 = τ(C_1)；设 A 是 {τ(ax) : a ∈ F_{q^n}} 的万有支集。则对 C_1 的任意独立支集 B，唯一和集 A^B 包含于 C_2 的万有支集 S(C_2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_8": {
+   "id": "A3075.claim_8",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Lemma 4.7",
+   "original": "Let $L_1, L_2$ be two permutation $q$-polynomials over $\\mathbb{F}_{q^n}$ and $\\rho \\in \\mathrm{Aut}(\\mathbb{F}_q)$. If $\\{bx : b \\in \\mathbb{F}_{q^n}\\} = \\{L_1(a^\\rho L_2(x)) : a \\in \\mathbb{F}_{q^n}\\}$, then $L_1(x) = c x^{q^r}$ and $L_2(x) = d x^{q^{n-r}}$ for some integer $r$ and for $c, d \\in \\mathbb{F}_{q^n}^*$.",
+   "plain": "设 L_1, L_2 是 F_{q^n} 上的置换 q-多项式，ρ 为域自同构。若 {L_1(a^ρ L_2(x)) : a ∈ F_{q^n}} = {bx : b ∈ F_{q^n}}，则存在 r ∈ Z/nZ 及非零元素 c, d ∈ F_{q^n}^* 使得 L_1(x) = c x^{q^r} 且 L_2(x) = d x^{q^{-r}}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_9": {
+   "id": "A3075.claim_9",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Theorem 4.8",
+   "original": "Let $n, k, s, t, g, h \\in \\mathbb{Z}^+$ satisfying $\\gcd(n, s) = \\gcd(n, t) = 1$. Let $\\eta$ and $\\theta$ be in $\\mathbb{F}_{q^n}$ satisfying $N_{q^{sn}/q^s}(\\eta) \\neq (-1)^{nk}$ and $N_{q^{tn}/q^t}(\\theta) \\neq (-1)^{nk}$. Assume that $s \\not\\equiv \\pm t \\pmod{n}$. (a) If $\\eta = \\theta = 0$ and $1 < k < n - 1$, then $\\mathcal{H}_{k,s}(\\eta, g)$ and $\\mathcal{H}_{k,t}(\\theta, h)$ are not equivalent. (b) If $\\eta = 0$, $\\theta \\neq 0$ and $2 < k < n - 2$, then $\\mathcal{H}_{k,s}(\\eta, g)$ and $\\mathcal{H}_{k,t}(\\theta, h)$ are not equivalent. (c) If both $\\eta$ and $\\theta$ are nonzero and $2 < k < n - 2$, then $\\mathcal{H}_{k,s}(\\eta, g)$ and $\\mathcal{H}_{k,t}(\\theta, h)$ are not equivalent.",
+   "plain": "设 n, k, s, t, g, h 为正整数，gcd(n, s) = gcd(n, t) = 1，s ≢ ±t (mod n)，η, θ ∈ F_{q^n} 满足相应范数条件。则：(a) 若 η = θ = 0 且 1 < k < n - 1；(b) 若 η = 0, θ ≠ 0 且 2 < k < n - 2；(c) 若 η ≠ 0, θ ≠ 0 且 2 < k < n - 2，均有 H_{k,s}(η, g) 与 H_{k,t}(θ, h) 不等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_10": {
+   "id": "A3075.claim_10",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Theorem 4.9",
+   "original": "Let $n, k, s, t, g, h \\in \\mathbb{Z}^+$ satisfying $\\gcd(n, s) = \\gcd(n, t) = 1$ and $k = 2$ or $n - 2$. Let $\\eta$ and $\\theta$ be in $\\mathbb{F}_{q^n}$ satisfying $N_{q^{sn}/q^s}(\\eta) \\neq (-1)^{nk}$ and $N_{q^{tn}/q^t}(\\theta) \\neq (-1)^{nk}$. Assume that $s \\not\\equiv \\pm t \\pmod{n}$. If at most one of $\\eta$ and $\\theta$ is nonzero, or $n \\neq 5$ and $\\eta, \\theta$ are both nonzero, then $\\mathcal{H}_{k,s}(\\eta, g)$ and $\\mathcal{H}_{k,t}(\\theta, h)$ are not equivalent.",
+   "plain": "设 n, k, s, t, g, h 为正整数，gcd(n, s) = gcd(n, t) = 1，k = 2 或 n - 2，s ≢ ±t (mod n)，η, θ ∈ F_{q^n} 满足范数条件。若 η, θ 至多有一个非零，或两者均非零且 n ≠ 5，则 H_{k,s}(η, g) 与 H_{k,t}(θ, h) 不等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3075.claim_11": {
+   "id": "A3075.claim_11",
+   "form": "A3075",
+   "paper": "1507.07855",
+   "user": "lizaixi01",
+   "label": "Theorem 4.10",
+   "original": "Let $k, s, t, g, h \\in \\mathbb{Z}^+$ satisfying $\\gcd(5, s) = \\gcd(5, t) = 1$ and $k = 2$ or $3$. Let $\\eta$ and $\\theta$ be in $\\mathbb{F}_{q^5}^*$ satisfying $N_{q^{5s}/q^s}(\\eta) \\neq (-1)^{5k}$ and $N_{q^{5t}/q^t}(\\theta) \\neq (-1)^{5k}$. Assume that $s \\not\\equiv \\pm t \\pmod{5}$. Then $\\mathcal{H}_{k,s}(\\eta, g)$ and $\\mathcal{H}_{k,t}(\\theta, h)$ are not equivalent.",
+   "plain": "设 k, s, t, g, h 为正整数，gcd(5, s) = gcd(5, t) = 1，k = 2 或 3，s ≢ ±t (mod 5)，η, θ ∈ F_{q^5}^* 满足范数条件。则 H_{k,s}(η, g) 与 H_{k,t}(θ, h) 不等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3075,
+    "at": "2026-12-13T08:56:23Z",
+    "module": "Audit.A3075",
+    "name": "prove_claim_11",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
