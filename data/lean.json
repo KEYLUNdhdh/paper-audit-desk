@@ -52851,6 +52851,79 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3271": {
+   "id": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "issue": 3271,
+   "at": "2026-12-13T13:12:26Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Figure 1, path comparison",
+     "why": "图 1 未说明两条曲线的距离度量、“几乎一致”的容差或“大 t”的阈值。lsrFigureOneData 保留进场顺序，T39 保留第 8 变量的差异线索。自定范数、阈值将改变图注原意。"
+    },
+    {
+     "label": "Stagewise diabetes example, 6000 steps",
+     "why": "文称 6000 步并未指定 ε、并列选取和终止处置，且相近无定量范围。已保留存在某个步长走 6000 步的形式，但该存在性不能代替图中这次真实轨迹，也不能判定“近而不等”。"
+    },
+    {
+     "label": "Figure 5, simulated means, maxima and comparison",
+     "why": "模拟的 100 次残差抽样及种子未随图公布，±0.02 是跨试验离散而非容差。只指定均值峰值 0.963、0.950 不能唯一复原原试验或各点误差，替换为所有样本或理论期望会改变结论。"
+    },
+    {
+     "label": "Positive Lasso and OLS limit",
+     "why": "“通常”没有给出设计或响应的概率、拓扑或比例口径，不能改为所有情形。若 OLS 某分量为负，相应分量有固定正距离，已另证 lsrNegativeObstruction，不将这个充分条件当作原文频率结论。"
+    },
+    {
+     "label": "Empirical R squared for the hybrid",
+     "why": "文中 k≥4 的“约 0.01”、“约 0.50”均未说明容差，系数相近也没有范数上下界或概率模型，精确增益已列 T52，不能用其代替经验尺度。"
+    },
+    {
+     "label": "Residual bootstrap comparison",
+     "why": "文中残差重抽样与正态抽样“几乎相同”，未提供逐次抽样、种子、两组估计或相似的数值阈值。重造随机数据或把比较换成分布相等都不能代表此次实验。"
+    },
+    {
+     "label": "Figure 6 and the simple approximation (4.9)",
+     "why": "实验只给 500 次分 10×50、约 95% 图示区间，无这 500 份响应、种子或逐点未舍入区间端点。无法无歧义判定所有 k 的真实区间与 k 是否相交，不能改为总体恒等。"
+    },
+    {
+     "label": "Equation (4.13), geometric identity",
+     "why": "原版式 (4.13) 和期刊版 p426 都印作 n 维投影向量减去标量 cot 乘长度，缺方向因子。同页 (4.15) 可推测为 u_k，但补向量或逐坐标广播会成立不同命题，不能替印版补符号。"
+    },
+    {
+     "label": "Lasso step count and empirical last-k estimate",
+     "why": "Lasso 的最后一个具有 k 个非零项的模型因响应而变，原文称 df 与 k 近似但未给误差、试验总体、样本或阈值。T39 保留步数可大于列数，T58 与 T61 给出完整线性模型的精确值，不能据此断言经验近似为恒等。"
+    },
+    {
+     "label": "Parametrization and right derivative (6.8)",
+     "why": "(6.8) 把 m 维 dβ/dz 直接认作 n 维预测方向，并允许残差下降作 z，单位频率速度约束却非任意重参数化不变。后文弧长解释、乘 X 或重标定会改印版类型或导数大小，T2 只处理轨迹。"
+    },
+    {
+     "label": "Equation (6.18), breakpoints and evolution",
+     "why": "(6.18) 的 φ 由 n 维 v_B 赋值，左侧为 m 维系数导数，且最大集合本身不决定正负重定向。引入 X、带符号索引、指定弧长后才有可比速度。T83 保留并列扩张结论，T2 保留轨迹，不代替该式。"
+    },
+    {
+     "label": "Distinct variables and instability",
+     "why": "“通常更多”和“对小扰动很不稳定”缺少设计与响应分布、扰动大小、序列距离及发生率定义。单条展示轨迹不能证明典型性；对一般位置强加统一概率也会改变原文。"
+    },
+    {
+     "label": "Tree search, infinite dictionary and feasibility",
+     "why": "树类没有给定阈值候选、深度、叶参数约束和求最优步长可用的计算模型。无限参数可有有限维归约，不能从无限基数推出不可计算，也无法把“近似搜索可行”改成精确全局最优。"
+    },
+    {
+     "label": "Modified tree procedure and small-step approximation",
+     "why": "“在当前所有树上走一个小最小二乘步”没有确定选树并列、步长归一化、更新次序，以及“近似 LARS”对应的时间范围和误差。指定一致极限或固定容差均会增写关键条件。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -278116,6 +278189,2076 @@
     "agent": {
      "model": "gpt-6.3-astra",
      "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_1": {
+   "id": "A3271.claim_1",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1 · p.12 · aos183_xiv.tex lines 829-834",
+   "original": "\\begin{thm}\n\\label{thm:thm1}\n Under the Lasso modification, and assuming\nthe \\textup{``}one at a time\\textup{''} condition discussed below, the LARS algorithm\nyields all Lasso solutions.\n\\end{thm}",
+   "plain": "用 X 的原坐标保存回归系数，以签名列解 Gram 系统，再乘符号还原增量。起点为零、有完整终点的 Lasso 路径每次至多一增或一减，普通结点依最小正比值，越零较早则删除。折线上所有点与所有约束值下的最小化解双向对应。尚未完成所有单次进出结点上的归纳，局部线段公式不足以证明整条路径的双向对应。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未完成所有单次进出结点上的归纳，局部线段公式不足以证明整条路径的双向对应。"
+  },
+  "A3271.claim_2": {
+   "id": "A3271.claim_2",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2 · p.13 · aos183_xiv.tex lines 931-935",
+   "original": "\\begin{thm}\n\\label{thm:thm2}\n Under the Stagewise modification, the LARS\nalgorithm yields all Stagewise solutions.\n\\end{thm}",
+   "plain": "在文中明确的理想化解释下，零到 OLS 的 Stagewise 修改路径符合三约束，且所有符合约束的连续右可微路径作为点集都与之一致。三约束作用于预测量，系数导数先乘 X 再按正速度归一化。若要求 (6.8) 的裸系数导数本身满足预测空间的约束，维数和参数速度会改变问题。已核验有限步支撑和锥投影方向，尚缺连续极限的存在及所有断点处轨迹的全局唯一性证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已核验有限步支撑和锥投影方向，尚缺连续极限的存在及所有断点处轨迹的全局唯一性证明。"
+  },
+  "A3271.claim_3": {
+   "id": "A3271.claim_3",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 3 · p.19 · aos183_xiv.tex lines 1328-1332",
+   "original": "\\begin{thm}\nIf the covariate vectors ${\\bf x}_1, {\\bf x}_2, \\ldots, {\\bf x}_m$ are mutually\northogonal, then the $k$-step LARS estimate $\\hat \\bmu_k$ has $ df(\n\\hat \\bmu_k ) = k$.\n\\end{thm}",
+   "plain": "正交单位设计下对所有 k 及同方差正态响应，按协方差求自由度为 k。第 21 页明确以正态作 Stein 前提，坐标旋转后不再限制列均值，响应是全空间变量。已证坐标软阈值，尚未把几乎处处导数经 Stein 公式转为对一般正交设计的协方差恒等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证坐标软阈值，尚未把几乎处处导数经 Stein 公式转为对一般正交设计的协方差恒等式。"
+  },
+  "A3271.claim_4": {
+   "id": "A3271.claim_4",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4 · p.20 · aos183_xiv.tex lines 1354-1358",
+   "original": "\\begin{thm}\n\\label{thm:dfcalc}\nUnder the positive cone condition, $ df( \\hat\n\\bmu_k) = k$.\n\\end{thm}",
+   "plain": "正锥条件对所有带符号子矩阵严格为正，使用同方差正态协方差定义，并保留全部从零到 m 的步。未以较弱的后文非负条件替代。已核验正锥的实例和部分几何引理，尚未完成正锥下的绝对连续性和期望积分论证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已核验正锥的实例和部分几何引理，尚未完成正锥下的绝对连续性和期望积分论证。"
+  },
+  "A3271.claim_5": {
+   "id": "A3271.claim_5",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 1 · p.22 · aos183_xiv.tex lines 1457-1472",
+   "original": "\\begin{lemma}\n  \\label{prop:orthog}\nFor an orthogonal design with ${\\bf x}_j = {\\bf e}_j, j = 1,\\ldots, n$,\nthe $k$th\nLARS estimate ($0 \\leq k \\leq n$) is given by\n\\begin{eqnarray}\n\\label{eq:threshform}\n\\hat \\mu_{k,i}({\\bf y}) &=&\n\\cases{\ny_i - |y|_{(k+1)},  & \\quad  \\mbox{if }$y_i > |y|_{(k+1)}$, \\cr\n     0,                  & \\quad \\mbox{if }$|y_i| \\leq |y|_{(k+1)}$, \\cr\ny_i + |y|_{(k+1)},  & \\quad  \\mbox{if }$y_i < - |y|_{(k+1)}$,}\n\\\\\n&=& \\eta\\bigl(y_i; |y|_{(k+1)} \\bigr).\n\\end{eqnarray}\n\\end{lemma}",
+   "plain": "第 21–22 页的基向量例外允许任意 y。所有从零到 n 的 k，按绝对值递减排列，不强加无并列；零基第 k 个就是印刷第 k+1 个，末项补零。依 p46 并列结点前的估计重用，末次才前进。p23 并列注句与此处不完全一致，需分列证据。本次已逐个 k 在 Lean 中证明，包含并列及末项补零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_6": {
+   "id": "A3271.claim_6",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2 · p.23 · aos183_xiv.tex lines 1577-1582",
+   "original": "\\begin{lemma}  \\label{prop:divergence}\nThere is an open set $G_k$ of full measure such that,\nat all ${\\bf y} \\in\nG_k$,  $\\hat {\\bmu}_k ({\\bf y})$ is\nlocally linear  and  $\\nabla \\cdot \\hat \\bmu_k ({\\bf y}) = k$.\n\\end{lemma}",
+   "plain": "固定任一步，存在开且 Lebesgue 全测度的区域，每点附近估计等于某线性映射，标准坐标偏导之和等于 k。待构造排除每一步全部并列超平面的满测度开集，并在其上计算散度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "待构造排除每一步全部并列超平面的满测度开集，并在其上计算散度。"
+  },
+  "A3271.claim_7": {
+   "id": "A3271.claim_7",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3 · p.25 · aos183_xiv.tex lines 1705-1708",
+   "original": "\\begin{lemma} \\label{prop:regularity}\nUnder the positive cone condition, $\\hat \\bmu_k ({\\bf y})$ is continuous\nand almost differentiable.\n\\end{lemma}",
+   "plain": "所有带符号非空子集满足严格正锥时，估计连续且各分量沿几乎所有平行坐标线段绝对连续，偏导局部可积。固定方向的平行线可由任意基点平移，基点的 Lebesgue 几乎处处条件等价于横截面的条件。待处理所有多重进入点的局部正则性并从局部估计得到几乎处处的线段绝对连续。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "待处理所有多重进入点的局部正则性并从局部估计得到几乎处处的线段绝对连续。"
+  },
+  "A3271.claim_8": {
+   "id": "A3271.claim_8",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4 · p.25 · aos183_xiv.tex lines 1750-1760",
+   "original": "\\begin{lemma}\n\\label{lem:lem1}\nIf ${\\bf x}_k$ is the only addition to the\nactive set at the end of step~$k-1$, then the coefficient vector $w_k\n= A_k {\\mathcal G}_k^{-1} \\bolds{1}_k$ for the equiangular vector ${\\bf u}_k = X_k\nw_k$,~\\textup{(\\ref{eqn2.6})}, has its $k$th component $w_{kk}$ agreeing in sign with\nthe current correlation $c_{kk} = {\\bf x}_k^\\prime({\\bf y} - \\widehat\n\\bmu_{k-1})$. Moreover, the regression vector $\\widehat \\bbeta_k$ for\n$\\widehat \\bmu_k = X \\widehat \\bbeta_k$ has its $k$th component\n$\\widehat \\beta_{kk}$ agreeing in sign with $c_{kk}$.\n\\end{lemma}",
+   "plain": "若上一步只新增 j，本步 Gram 解的 w_j 与回归系数 b_j 都与 x_j 的当前相关同号。保留原始列相关，未将 w 换成 s_j w_j；附录 A.1 的签名列重编号会改变读法，须单记。以原列读取 c 时，单列 x、y=−x 首步 w=1 而 c=−1。若 x_j 也变为签名后的列，此冲突不成立。第 26 页明确包括 k=1。取一列 x 和 y=−x，起始相关 −1，签名列为 −x，权重 w=1。第一分句失败，原系数增量为负仍与原相关一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_9": {
+   "id": "A3271.claim_9",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5 · p.27 · aos183_xiv.tex lines 1846-1862",
+   "original": "\\begin{lemma}\n\\label{lem:lem2}\nThe point in ${\\mathcal S}_{\\mathcal A}$ nearest the\norigin is\n\\begin{equation}\n\\label{eqn5.12}\n{\\bf v}_{\\mathcal A} = A_{\\mathcal A} {\\bf u}_{\\mathcal A} =\nA_{\\mathcal A} X_{\\mathcal A}\nw_{\\mathcal A} \\qquad \\mbox{where } w_{\\mathcal A} =\nA_{\\mathcal A} {\\mathcal G}_{\\mathcal A}^{-1}\n{\\bf 1}_{\\mathcal A},\n\\end{equation}\nwith length $\\Vert {\\bf v}_{\\mathcal A} \\Vert = A_{\\mathcal A}$. If\n${\\mathcal A} \\subseteq {\\mathcal B}$, then $A_{\\mathcal A} \\geq A_{\\mathcal B}$, the\nlargest possible value being $A_{\\mathcal A} = 1$ for ${\\mathcal A}$ a\nsingleton.\n\\end{lemma}",
+   "plain": "X 为已乘 s_j 的列，允许任意符号；g 是 A 上 Gram 方程的解，lsrNear 为 A_A 倍的等角向量。在可负权而总和一的仿射单纯形里这是唯一最短点，平方长度为正的 A_A 的平方，扩大指标集长度不增且最大值一，单点取得。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_10": {
+   "id": "A3271.claim_10",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 6 · p.27 · aos183_xiv.tex lines 1941-1951",
+   "original": "\\begin{lemma}\n  \\label{lem:lem3}\nLetting $\\widehat {\\bf c} = X^\\prime ({\\bf y}\n- X \\widehat \\bbeta)$ be the current correlation vector at $\\widehat\n\\bmu = X \\widehat \\bbeta$,\n\\begin{equation}\n\\label{eqn5.17}\nS (\\gamma) - S(0) = -2\\, \\widehat {\\bf c}^{\\,\\prime} {\\bf d} \\gamma + {\\bf\n  d}^\\prime X^\\prime X {\\bf d} \\gamma^2.\n\\end{equation}\n\\end{lemma}",
+   "plain": "以任意系数 b 沿 d 走 γ 后，平方损失变化为 −2γ 当前相关向量与 d 的内积加 γ²‖Xd‖²。内积形式保留 X′X 和所有正负步长。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_11": {
+   "id": "A3271.claim_11",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 7 · p.28 · aos183_xiv.tex lines 1985-1998",
+   "original": "\\begin{lemma}\n\\label{lem:lem4}\nThe Lasso estimates $\\widehat \\bmu (t)$\nsatisfy\n\\begin{equation}\n\\label{eqn5.20}\n\\widehat \\bmu (t) = \\widehat \\bmu (t_0) + A_{\\mathcal A} (t - t_0) {\\bf\n  u}_{\\mathcal A}\n\\end{equation}\nfor $t \\in {\\mathcal T}$, where ${\\bf u}_{\\mathcal A}$ is the equiangular\nvector $X_{\\mathcal A} w_{\\mathcal A}, w_{\\mathcal A}\n= A_{\\mathcal A} {\\mathcal G}_{\\mathcal\n  A}^{-1} {\\bf 1}_{\\mathcal A}$, \\textup{(\\ref{eqn2.7})}.\n\\end{lemma}",
+   "plain": "有效范围内任一非零支撑不变开区间，左端估计照取 Lasso 解，区间内每一估计等于左端加 A_A(t−t₀)u_A。取签名列 Gram 系统，不提前加入 KKT。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_12": {
+   "id": "A3271.claim_12",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 8 · p.29 · aos183_xiv.tex lines 2160-2177",
+   "original": "\\begin{lemma}\n  \\label{lem:lem5}\nA Lasso solution $\\widehat \\bbeta$ has\n\\begin{equation}\n\\label{eqn5.37}\n\\widehat c_j = \\widehat C \\cdot \\sign(\\widehat \\beta_j) \\qquad\n\\mbox{for }  j \\in {\\mathcal A},\n\\end{equation}\nwhere $\\widehat c_j$ equals the current correlation ${\\bf\n  x}_j^\\prime ({\\bf y} - \\widehat \\bmu) = {\\bf x}_j^\\prime ({\\bf y} -\nX \\widehat \\bbeta)$.\nIn particular, this implies that\n\\begin{equation}\n\\label{eqn5.31}\n\\sign (\\widehat \\beta_j) = \\sign (\\widehat c_j) \\qquad\n\\mbox{for } j \\in {\\mathcal A}.\n\\end{equation}\n\\end{lemma}",
+   "plain": "对有效预算 0≤t≤‖b_OLS‖₁ 的所有 Lasso 解，保留非零坐标的相关恒等式和印刷符号推论，约定 sign(0)=0。在有效闭区间的 OLS 端点取两列正交，y=x₁，b=(1,0)，t=1，C=0。第一等式已证，只有符号推论失效。lrBelowOLS 和 prove_lrInterior12 覆盖端点前的读法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_13": {
+   "id": "A3271.claim_13",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 9 · p.30 · aos183_xiv.tex lines 2238-2255",
+   "original": "\\begin{lemma}\n  \\label{lem:lem6}\nWithin an interval ${\\mathcal T}$ of constant\nnonzero set ${\\mathcal A}$, and also at~$t_0 = \\inf({\\mathcal T})$,\nthe Lasso\ncurrent correlations $c_j (t) = {\\bf x}_j^\\prime ({\\bf y} - \\widehat\n\\bmu (t))$ satisfy\n\\[\n\\vert c_j(t) \\vert = \\widehat C(t) \\equiv \\max\\{\\vert c_{\\ell}(t)\n\\vert\\} \\qquad \\mbox{for }  j \\in {\\mathcal A}\n\\]\nand\n\\begin{equation}\n\\label{eqn5.38}\n\\vert c_j(t) \\vert \\leq \\widehat C(t) \\qquad \\mbox{for }  j \\notin\n{\\mathcal A}.\n\\end{equation}\n\\end{lemma}",
+   "plain": "在含左端的半开区间里，开区间固定的非零支撑上绝对相关都取最大，其他列至多取最大。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_14": {
+   "id": "A3271.claim_14",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 10 · p.31 · aos183_xiv.tex lines 2356-2375",
+   "original": "\\begin{lemma}\n\\label{lem:lem7}\n The negative slope \\textup{(\\ref{eqn5.39})} at $t_0$ is bounded\nby $2 \\widehat C$,\n\\begin{equation}\n\\label{eqn5.45}\nR({\\bf d}) = - \\dot S (0) / \\dot T (0) \\leq 2 \\widehat C,\n\\end{equation}\nwith equality only if $d_j = 0$ for $j \\in {\\mathcal A}_2$. If so,\nthe differences $\\Delta S = S(\\gamma) - S(0)$ and $\\Delta T = T\n(\\gamma) - T(0)$ satisfy\n\\begin{equation}\\label{eqn5.46}\n\\Delta S = -2 \\widehat C \\Delta T + L ({\\bf d})^2 \\cdot (\\Delta T)^2,\n\\end{equation}\nwhere\n\\begin{equation}\nL ({\\bf d}) = \\Vert X {\\bf d} / d_+ \\Vert.\n\\label{eqn5.47}\n\\end{equation}\n\\end{lemma}",
+   "plain": "结点按新支撑开区间的左端刻画，d+ 读作 T 沿 d 的右导数，S 沿射线的右导数由引理 6 给出。原文只说任意方向，分母须非零。若将 d+ 限为正或把局部等式扩到跨越其他零点以后，都会改变结论。中心化正交二列，y=2x₁+x₂。t=1 是支撑变化点，b=(1,0)，d=(−2,−1)，右导 T′=−1，S′=6，斜率比 6>2。lrForward14 已证明 T′>0 时完整上界、取等支撑及局部二次式。仅前一范围有反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_15": {
+   "id": "A3271.claim_15",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 11 · p.34 · aos183_xiv.tex lines 2555-2559",
+   "original": "\\begin{lemma}\n  \\label{lem:lem8}\nFor sufficiently small $\\varepsilon$, only $j\n\\in {\\mathcal A}$ can have $P_j = N_j / N > 0$.\n\\end{lemma}",
+   "plain": "固定正步数 N，存在正阈值使所有更小的恒定正步长、所有并列选择下正频数指标均在初始最大相关集内。用有限列间隙及累计相关漂移估计。若最大相关为零，sign(0)=0 使轨迹保持原点位，结论同样成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_16": {
+   "id": "A3271.claim_16",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 12 · p.36 · aos183_xiv.tex lines 2741-2746",
+   "original": "\\begin{lemma}\n\\label{lem:lem9}\nThe vector ${\\bf v}_{\\hat {\\mathcal B}}$ satisfies\nConstraints \\textup{I--III}, and conversely if ${\\bf v}$ satisfies the three\nconstraints, then ${\\bf v} = {\\bf v}_{\\hat {\\mathcal B}}$.\n\\end{lemma}",
+   "plain": "先用非负最小二乘投影确定正支撑 B，再验证 A_B u_B 属于原正单纯形、满足内部及外部两组相关约束。反向从三约束推出同一向量，未把三约束当作投影的定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_17": {
+   "id": "A3271.claim_17",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 13 · p.42 · aos183_xiv.tex lines 3112-3117",
+   "original": "\\begin{lemma} \\label{lem-gk}\n  For each $k$, $0 \\leq k \\leq m$, there is an open set $G_k$ of full\n  measure on which ${\\mathcal A}_k({\\bf y})$ and ${\\mathcal A}_{k+1}({\\bf y})$ are locally\n  fixed and differ by $1$, and $\\hat \\bmu_k ({\\bf y})$ is locally linear.\n  The sets $G_k$ are decreasing as $k$ increases.\n\\end{lemma}",
+   "plain": "开集 G_k 全测度且递减，0≤k≤m 全部保留。A₀ 空，A_{k+1} 代表第 k 次估计的最大相关集。按证明 A_{k+1} 每次新增一列，含 k=m 会超过 m 列。单列满秩设计，k=1 时不可能再增一列。只涉及端点索引，不判断将上界改成 m−1 的命题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_18": {
+   "id": "A3271.claim_18",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 14 · p.43 · aos183_xiv.tex lines 3192-3203",
+   "original": "\\begin{lemma} \\label{lem:singlepoint}\n  Suppose that, for ${\\bf y}$ near ${\\bf y}_0$, $\\hat \\bmu_{k-1} ({\\bf y})$ is\n  continuous \\textup{(}resp. linear\\textup{)}\nand that ${\\mathcal A}_k ({\\bf y}) = {\\mathcal A}_k$.\n  Suppose also that, at ${\\bf y}_0$, ${\\mathcal A}_{k+1}({\\bf y}_0) = {\\mathcal A} \\cup \\{k+1\\}$.\n Then  for ${\\bf y}$ near ${\\bf y}_0$,  ${\\mathcal A}_{k+1}({\\bf y}) = {\\mathcal A}_k \\cup\n \\{ k+1 \\}$ and $\\hat \\gamma_k({\\bf y})$ and hence $\\hat \\bmu_k ({\\bf y})$\nare continuous \\textup{(}resp. linear\\textup{)} and\n uniformly Lipschitz.\n\\end{lemma}",
+   "plain": "前估计连续或线性，活动集局部固定，单项进入时新集局部固定、步长及估计保持相应性质并有统一局部 Lipschitz 常数。印版 A 按上下文取 A_k，证明中对前估计用到的 Lipschitz 性不额外加入。还需由本引理明列的假设推出最小比值在邻域中唯一及步长与估计的 Lipschitz 控制。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "还需由本引理明列的假设推出最小比值在邻域中唯一及步长与估计的 Lipschitz 控制。"
+  },
+  "A3271.claim_19": {
+   "id": "A3271.claim_19",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 15 · p.44 · aos183_xiv.tex lines 3288-3310",
+   "original": "\\begin{lemma}\n  \\label{lem:rankone}\nSuppose that $|{\\mathcal A}_+| = |{\\mathcal A} | + 1$ and that\n$X_{{\\mathcal A}+} = [ X_{{\\mathcal A}} \\ \\ {\\bf x}_+ ]$\n\\textup{(}where ${\\bf x}_+ = s_j {\\bf x}_j$ for some\n$j \\notin {\\mathcal A}$\\textup{)}.  Let $P_{\\mathcal A} =\nX_{\\mathcal A} G_{\\mathcal A}^{-1}\nX_{\\mathcal A}'$ denote projection on ${\\rm span}(X_{\\mathcal A}),$ so that\n$a = {\\bf x}_+' P_{\\mathcal A} {\\bf x}_+ < 1.$ The  $+$-component\nof $G_{{\\mathcal\n    A}+}^{-1} {\\bf 1}_{{\\mathcal A}+}$ is\n\\begin{equation}\n  \\label{eq:update}\n  ( G_{{\\mathcal A}+}^{-1} {\\bf 1}_{{\\mathcal A}+} )_+ = (1-a)^{-1}\n\\biggl( 1 - \\frac{{\\bf x}_+'\n  {\\bf u}_{\\mathcal A}}{A_{\\mathcal A}} \\biggr).\n\\end{equation}\nConsequently, under the positive cone condition \\textup{(\\ref{eq:pcc})},\n\\begin{equation}\n  \\label{eq:goodangle}\n  {\\bf x}_+' {\\bf u}_{\\mathcal A} < A_{\\mathcal A}.\n\\end{equation}\n\\end{lemma}",
+   "plain": "X 已吸收所有符号，j 是在 A 外新增的带符号列。P 用落在列空间和残差正交表述，推出 a<1、扩展 Gram 逆乘全一向量的新坐标公式及正锥条件下的严格不等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_20": {
+   "id": "A3271.claim_20",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 16 · p.45 · aos183_xiv.tex lines 3368-3379",
+   "original": "\\begin{lemma}\n  \\label{lem:pcca}\n  Suppose that ${\\mathcal A}_k({\\bf y}) = {\\mathcal A}_k$ is constant near\n${\\bf y}_0$ and\n  that ${\\mathcal A}_{k+} ({\\bf y}_0) = {\\mathcal A}_k \\cup \\{ k+1, k+2 \\}$.  Then\n  for ${\\bf y}$ near ${\\bf y}_0$, ${\\mathcal A}_{k+}({\\bf y}) \\setminus\n{\\mathcal A}_k$ can only\n  be one of three possibilities, namely $\\{ k+1 \\},\\{ k+2 \\}$ or $\\{\n  k+1, k+2 \\}$. In all cases $\\hat \\bmu_k({\\bf y}) = \\hat \\bmu_{k-1} ({\\bf y}) +\n  \\hat \\gamma_k({\\bf y}) {\\bf u}_k$ as usual, and both $\\gamma_k({\\bf y})$ and\n  $\\hat \\bmu_k({\\bf y})$ are continuous and locally Lipschitz.\n\\end{lemma}",
+   "plain": "局部固定的活动集在中心点同时新增两列，附近新增集合只能取这两列的三个非空子集之一，步长和估计连续且局部 Lipschitz，保留更新等式。双点附近的可选进入集合、最小比值与两条局部估计的连续性仍需统一论证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "双点附近的可选进入集合、最小比值与两条局部估计的连续性仍需统一论证。"
+  },
+  "A3271.claim_21": {
+   "id": "A3271.claim_21",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 17 · p.46 · aos183_xiv.tex lines 3405-3410",
+   "original": "\\begin{lemma}\n  \\label{lem:doublepoint}\nAssume the conditions of Lemma~\\textup{\\ref{lem:pcca}} and in addition that the\npositive cone condition \\textup{(\\ref{eq:pcc})} holds. Then $\\hat \\bmu_{k+1}({\\bf y})$\nis continuous and locally Lipschitz near ${\\bf y}_0$.\n\\end{lemma}",
+   "plain": "双点且满足正锥时，下一估计在邻域中连续且局部 Lipschitz。双点按 p46 重复当前估计。尚未证明双点两侧的第二步扰动控制可统一延伸到重复估计所在的边界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未证明双点两侧的第二步扰动控制可统一延伸到重复估计所在的边界。"
+  },
+  "A3271.claim_22": {
+   "id": "A3271.claim_22",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Table 1 · p.3 · aos183_xiv.tex lines 240-283",
+   "original": "Table~\\ref{tab1}   shows a small part of the data for our main example.\n\\begin{table}[b]\n\\tabcolsep=6.5pt\n\\caption{Diabetes study: $442$ diabetes patients\nwere measured on $10$ baseline variables; a prediction model was\ndesired for the response variable, a measure of disease progression\none year after baseline}\n\\label{tab1}\n\\begin{tabular}{@{}cccccccccccc@{}}    \\hline\n & {\\bf AGE} & {\\bf SEX} & {\\bf BMI} &  {\\bf BP} &\n\\multicolumn{6}{@{}c@{}}{{\\bf Serum measurements}} & {\\bf Response}\\\\\n\\cline{6-11}\n\\noalign{}\n{\\bf Patient}       & ${\\bf x_1}$ & ${\\bf x_2}$ & ${\\bf x_3}$ &\n${\\bf x_4}$ & \\multicolumn{1}{c}{${\\bf x_5}$} & ${\\bf x_6}$ &\n${\\bf x_7}$ &\n${\\bf x_8}$ &\n${\\bf x_9}$ & \\multicolumn{1}{c}{${\\bf x_{10}}$} &   {\\bf y} \\\\\n\\hline\n\\phantom{00}1&59&2&32.1&101&157&~93.2&38&4&4.9&~87&151\\\\\n\\phantom{00}2&48&1&21.6&~87&183&103.2&70&3&3.9&~69&~75\\\\\n\\phantom{00}3&72&2&30.5&~93&156&~93.6&41&4&4.7&~85&141\\\\\n\\phantom{00}4&24&1&25.3&~84&198&131.4&40&5&4.9&~89&206\\\\\n\\phantom{00}5&50&1&23.0&101&192&125.4&52&4&4.3&~80&135\\\\\n\\phantom{00}6&23&1&22.6&~89&139&~64.8&61&2&4.2&~68&~97\\\\\n\\phantom{00}    \\vdots &      \\vdots &  \\vdots &   \\vdots &    \\vdots &   \\vdots &   \\vdots &    \\vdots &     \\vdots &    \\vdots &  \\vdots &       \\vdots \\\\\n441&36&1&30.0&~95&201&125.2&42&5&5.1&~85&220\\\\\n442&36&1&19.6&~71&250&133.2&97&3&4.6&~92&~57\\\\\n\\hline\n\\end{tabular}\n\\end{table}\nTen baseline variables, age, sex, body mass index, average\nblood pressure and six blood serum measurements,\nwere obtained for\neach of $n = 442$ diabetes patients, as well as the response of\ninterest, a quantitative measure of disease progression one year after\nbaseline. The statisticians were asked to construct a model that\npredicted response $y$ from covariates $x_1, x_2, \\ldots,\nx_{10}$. Two hopes were evident here, that the model would produce\naccurate baseline predictions of response for future patients and\nthat the form of the model would suggest which covariates were\nimportant factors in disease progression.",
+   "plain": "第 1–6、441–442 行，各行 11 格按列基数 10^7 存作者原数据的万分单位，年龄在最低位。BMI、血清 S2、S5 印至十分位，其余印至个位，441 行第 8 列 4.79 印 5。Lean 逐格核验，省略号不当作明示行。十列原变量与响应全录为逐行十进制整型，按显示精度取最近值。Lean 核验 8 行共 88 个数和行号，不把中间 434 个未显示行当成印版断言。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_23": {
+   "id": "A3271.claim_23",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 1 (left), Lasso at t=1000 and OLS endpoint · p.4 · aos183_xiv.tex lines 329-345",
+   "original": "The left panel of Figure~\\ref{fig1} shows all Lasso solutions $\\widehat\n\\bbeta(t)$ for the diabetes study, as $t$ increases from 0, where\n$\\widehat \\bbeta = 0$, to $t = 3460.00$, where $\\widehat \\bbeta$\nequals the OLS regression vector, the constraint in (\\ref{eqn1.5}) no longer\nbinding. We see that the Lasso tends to shrink the OLS\ncoefficients toward 0, more so for small values of $t$. Shrinkage\noften improves prediction accuracy, trading off decreased variance for\nincreased bias as discussed in \\citet{ElemStatLearn}.\nThe Lasso also has a parsimony property: for any given\nconstraint\nvalue $t$, only a subset of the covariates have nonzero values of\n$\\widehat \\beta_j$. At $t = 1000$, for example, only variables 3, 9, 4\nand 7 enter the Lasso regression model (\\ref{eqn1.2}). If this model provides\nadequate predictions, a crucial question considered in Section~\\ref{sec:sec4}, the\nstatisticians could report these four variables as the important\nones.",
+   "plain": "按原始数据中心化单位化。以约束值 0、1000、3460 核对零解、仅 3/9/4/7 非零和末端不紧的 OLS。3460.00 处取约束已松弛的叙述，并未要求 OLS 范数恰等于 3460。表一已验证。仍缺完整数据上 t=1000 的四个非零坐标及 t=3460.00 的最优性证书。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "表一已验证。仍缺完整数据上 t=1000 的四个非零坐标及 t=3460.00 的最优性证书。"
+  },
+  "A3271.claim_26": {
+   "id": "A3271.claim_26",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 2, two-predictor path · p.6 · aos183_xiv.tex lines 457-480",
+   "original": "\\begin{figure}[b]\n\\includegraphics[scale=1.1]{183f02.eps}\n\\caption{The LARS algorithm in\nthe case of $m = 2$ covariates;\n$\\bar {\\bf y}_2$ is the projection\nof ${\\bf y}$ into ${\\mathcal L}({\\bf x}_1, {\\bf x}_2)$.\nBeginning at\n    $\\widehat \\bmu_0 = {\\bf 0}$, the residual vector $\\bar {\\bf y}_2 -\n    \\widehat \\bmu_0$ has greater correlation with ${\\bf x}_1$ than\n    ${\\bf x}_2$; the next LARS estimate is $\\widehat \\bmu_1 = \\widehat\n    \\bmu_0 + \\widehat \\gamma_1 {\\bf x}_1$, where $\\widehat \\gamma_1$\n    is chosen such that $\\bar {\\bf y}_2 - \\widehat \\bmu_1$ bisects the\n    angle between ${\\bf x}_1$ and ${\\bf x}_2$; then $\\widehat \\bmu_2 =\n    \\widehat \\bmu_1 + \\widehat \\gamma_2 {\\bf u}_2$, where ${\\bf u}_2$ is\n    the unit bisector; $\\widehat \\bmu_2 = \\bar {\\bf y}_2$ in the case\n    $m = 2$, but not for the case $m>2$; see Figure~\\textup{\\ref{fig4}}.\n   The staircase indicates a typical Stagewise path. Here\n    LARS gives the Stagewise track as $\\varepsilon \\rightarrow 0$, but a\n    modification is necessary to guarantee agreement in higher\n    dimensions; see Section~\\textup{\\ref{sec:sec3.2}}.}\n\\label{fig2}\n\\end{figure}",
+   "plain": "图 2 使用其已定向的两条射线，投影 z、首步正向、相等有符号相关、第二步角平分方向至 z 均写入。二变量与理想逐步法同轨，三维以上可分离，非终步 OLS 比较见 T35。按照示意图选取朝向平分线的正相关两列。高维不保证到达二列投影以及路径可能不同均写出存在性。已证两列理想 Stagewise 与 LARS 路径相同。仍需核验图中有向平分关系及高维两类差异实例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证两列理想 Stagewise 与 LARS 路径相同。仍需核验图中有向平分关系及高维两类差异实例。"
+  },
+  "A3271.claim_27": {
+   "id": "A3271.claim_27",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Support after k steps · p.6 · aos183_xiv.tex lines 483-486",
+   "original": "LARS builds up estimates $\\widehat \\bmu = X \\widehat\n\\bbeta$, (\\ref{eqn1.2}), in successive steps, each step adding one covariate to\nthe model, so that after $k$ steps just $k$ of the $\\widehat\n\\beta_j$'s are nonzero.",
+   "plain": "每个实际步活动列数和结束时非零系数数都按步号计算。并列会一次进入多列，未在声明中排除。两列中心单位设计，相关并列，第一步同时激活两列，故仅在允许并列的全称读法下有反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_28": {
+   "id": "A3271.claim_28",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (2.1) · p.7 · aos183_xiv.tex lines 487-495",
+   "original": "Figure~\\ref{fig2} illustrates the algorithm in the\nsituation with $m = 2$ covariates, $X = ({\\bf x}_1, {\\bf x}_2)$. In\nthis case the current correlations (\\ref{eqn1.6}) depend only on the\nprojection~$\\bar {\\bf y}_2$ of ${\\bf y}$ into the linear space ${\\mathcal L}(X)$\nspanned by ${\\bf x}_1$ and ${\\bf x}_2$,\n\\begin{equation} \\label{eqn2.1}\n{\\bf c}(\\widehat \\bmu) = X^\\prime ({\\bf y} - \\widehat \\bmu) = X^\\prime\n(\\bar {\\bf y}_2 - \\widehat \\bmu).\n\\end{equation}",
+   "plain": "二列时，投影由列空间和正交残差刻画。对任意当前估计，换作投影响应不改变整个当前相关向量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_29": {
+   "id": "A3271.claim_29",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (2.7), signed equiangular vector · p.7 · aos183_xiv.tex lines 533-564",
+   "original": "Subsequent LARS steps, beyond two covariates, are taken along {\\it\n  equiangular vectors}, generalizing the bisector ${\\bf u}_2$ in\nFigure~\\ref{fig2}.\n{\\it We assume that the covariate vectors ${\\bf x}_1, {\\bf\n    x}_2, \\ldots, {\\bf x}_m$ are linearly independent}. For ${\\mathcal A}$\na subset of the indices $\\{1, 2, \\ldots, m\\}$, define the matrix\n\\begin{equation} \\label{eqn2.4}\nX_{\\mathcal A} = (\\cdots \\,s_j {\\bf x}_j\\, \\cdots)_{j \\in {\\mathcal A}},\n\\end{equation}\nwhere the signs $s_j$ equal $\\pm 1$. Let\n\\begin{equation}\\label{eqn2.5}\n{\\mathcal G}_{\\mathcal A} = X_{\\mathcal A}^\\prime X_{\\mathcal A}\n\\quad \\mbox{and}\n\\quad A_{\\mathcal A} = (\\bolds{1}_{\\mathcal A}^\\prime\n{\\mathcal G}_{\\mathcal A}^{-1}\n\\bolds{1}_{\\mathcal A})^{-1/2},\n\\end{equation}\n$\\bolds{1}_{\\mathcal A}$ being a vector of 1's of length equaling $|\\mathcal A|$, the size of\n${\\mathcal A}$. The\n\\begin{equation}\\label{eqn2.6}\n\\mbox{\\it equiangular vector}\\quad\n{\\bf u}_{\\mathcal A} = X_{\\mathcal A}w_{\\mathcal A}\n\\qquad \\mbox{where } w_{\\mathcal A} = A_{\\mathcal A} G_{\\mathcal A}^{-1}\n\\bolds{1}_{\\mathcal A},\n\\end{equation}\nis the unit vector making equal angles, less than $90^{\\circ}$,\nwith the columns of $X_{\\mathcal A}$,\n\\begin{equation} \\label{eqn2.7}\nX_{\\mathcal A}^\\prime {\\bf u}_{\\mathcal A} = A_{\\mathcal A}\n\\bolds{1}_{\\mathcal A} \\quad\n\\mbox{and} \\quad \\Vert {\\bf u}_{\\mathcal A} \\Vert^2 = 1.\n\\end{equation}",
+   "plain": "对任意非空 A 及其上 ±1 符号，以唯一 Gram 解 g 生成 u，所有带符号内积同为正的 A_A 且长度平方一。A 外的 g 分量不进入任何和式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_30": {
+   "id": "A3271.claim_30",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equations (2.15)–(2.16) · p.8 · aos183_xiv.tex lines 626-640",
+   "original": "Formulas (\\ref{eqn2.12}) and (\\ref{eqn2.13}) have the following interpretation: define\n\\begin{equation}\\label{eqn2.14}\n\\bmu (\\gamma) = \\widehat \\bmu_{\\mathcal A} + \\gamma {\\bf u}_{\\mathcal A},\n\\end{equation}\nfor $\\gamma > 0$, so that the current correlation\n\\begin{equation}\\label{eqn2.15}\nc_j(\\gamma) = {\\bf x}_j^\\prime \\bigl({\\bf y} - \\bmu(\\gamma)\\bigr) = \\widehat c_j\n- \\gamma a_j.\n\\end{equation}\nFor $j \\in {\\mathcal A}$, (\\ref{eqn2.7})--(\\ref{eqn2.9}) yield\n\\begin{equation}\\label{eqn2.16}\n\\vert c_j (\\gamma) \\vert = \\widehat C - \\gamma A_{\\mathcal A},\n\\end{equation}\nshowing that all of the maximal absolute current correlations\ndecline equally.",
+   "plain": "对满足当前最大相关条件的任意估计，沿签名等角方向取任意严格正 γ，各列相关线性，活动列的绝对值是 C−γA。印式未把正参数截到下一结点，受限版本另列。两列实例 C=2，A=1，γ=3 时等号右侧为负。lrDuring 单独验证实际步段上成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_31": {
+   "id": "A3271.claim_31",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "First joining time in (2.13) · p.8 · aos183_xiv.tex lines 639-651",
+   "original": "For $j \\in {\\mathcal A}^c$, equating (\\ref{eqn2.15}) with (\\ref{eqn2.16})\nshows that $c_j(\\gamma)$ equals the maximal value at $\\gamma =\n(\\widehat C - \\widehat c_j) / (A_{\\mathcal A} - a_j)$. Likewise\n$-c_j(\\gamma)$, the current correlation for the reversed covariate\n$-{\\bf x}_j$, achieves maximality at $(\\widehat C + \\widehat c_j) /\n(A_{\\mathcal A} + a_j)$. Therefore {\\it $\\widehat \\gamma$ in {\\rm (\\ref{eqn2.13})}\n  is the smallest positive value of $\\gamma$ such that some new index\n  $\\widehat j$ joins the active set}; $\\widehat j$ is the minimizing\nindex in (\\ref{eqn2.13}), and the new active set ${\\mathcal A}_+$ is ${\\mathcal A} \\cup\n\\{ \\widehat j\\}$; the new maximum absolute correlation is $\\widehat\nC_+ = \\widehat C - \\widehat \\gamma A_{\\mathcal A}$.",
+   "plain": "非终步按正负列的两个比值定义候选，分母非零时保留交点等式。正候选最小值为第一次纳入新列的正时间，并按原文断言活动集恰并入一个指标，最大绝对相关为 C−γA。取三根居中正交单位列及 y=(2,0,−1,−1)。第二、三列同时在 γ=1 进入，故恰增一个的断言失败。第一次相遇的含义与先前无新列的估计保留，见 lrBefore、lrAtEnd。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_32": {
+   "id": "A3271.claim_32",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 3, diabetes LARS path and entry order · p.9 · aos183_xiv.tex lines 607-623",
+   "original": "\\begin{figure}[b]\n\\includegraphics[scale=0.9]{183f03.eps}\n\\caption{LARS analysis of the\n    diabetes study: ({\\rm left}) estimates of regression\ncoefficients~$\\widehat \\beta_j$,  $j = 1, 2, \\ldots, 10$; plotted\nversus $\\sum\n    \\vert \\widehat \\beta_j \\vert$; plot is slightly different than\n    either Lasso or Stagewise, Figure~\\textup{\\ref{fig1}}; ({\\rm right})\nabsolute current\n    correlations as function of LARS step; variables enter active\nset~$(\\ref{eqn2.9})$ in order $3, 9, 4, 7, \\ldots, 1$;\nheavy curve shows maximum\ncurrent correlation $\\widehat C_k$ declining with $k$.}\n\\label{fig3}\n\\end{figure}",
+   "plain": "图 3 的前三续入和末入用零起下标 2、8、3、6、…、0。最大相关严格下降，并保留与另外两法不完全相同，未另设“略有差异”阈值。尚缺对十列全部进入次序、十步长度和三种曲线路径不相等的精确证书。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺对十列全部进入次序、十步长度和三种曲线路径不相等的精确证书。"
+  },
+  "A3271.claim_33": {
+   "id": "A3271.claim_33",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (2.18), correlations and active signs · p.9 · aos183_xiv.tex lines 662-676",
+   "original": "The right panel shows the absolute current correlations\n\\begin{equation}\\label{eqn2.17}\n\\vert \\widehat c_{kj} \\vert = \\vert {\\bf x}_j^\\prime ({\\bf y} -\n\\widehat \\bmu_{k-1})\\vert\n\\end{equation}\nfor variables $j = 1, 2, \\ldots, 10$, as a function of the LARS\nstep $k$. The maximum correlation\n\\begin{equation}\\label{eqn2.18}\n\\widehat C_k = \\max\\{\\vert \\widehat c_{kj} \\vert \\} = \\widehat C_{k-1}\n- \\widehat \\gamma_{k-1} A_{k-1}\n\\end{equation}\ndeclines with $k$, as it must. At each step a new variable $j$\njoins the active set, henceforth having $\\vert \\widehat c_{kj} \\vert =\n\\widehat C_k$. The sign $s_j$ of each ${\\bf x}_j$ in (\\ref{eqn2.4}) stays\nconstant as the active set increases.",
+   "plain": "任意两次相邻有效步骤，最大绝对相关递减并满足 (2.18)，旧列保留且符号不变，新活动列也达到当前最大值。相邻两步有正最大相关时，至少一个新指标加入。并列情形由第 31 项单独处理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_34": {
+   "id": "A3271.claim_34",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equations (2.19)–(2.21) · p.10 · aos183_xiv.tex lines 689-713",
+   "original": "Section~\\ref{sec:sec4} makes use of the relationship between Least Angle Regression\nand Ordinary Least Squares illustrated in Figure~\\ref{fig4}. Suppose LARS has\njust completed step $k-1$, giving $\\widehat \\bmu_{k-1}$, and is\nembarking upon step $k$. The active set ${\\mathcal A}_k$, (\\ref{eqn2.9}), will have\n$k$ members, giving $X_k, {\\mathcal G}_k, A_k$ and ${\\bf u}_k$ as in\n(\\ref{eqn2.4})--(\\ref{eqn2.6}) (here replacing subscript ${\\mathcal A}$ with ``$k$''). Let\n$\\bar {\\bf y}_k$ indicate the projection of ${\\bf y}$ into ${\\mathcal\n  L}(X_k)$, which, since $\\widehat \\bmu_{k-1} \\in {\\mathcal L}(X_{k-1})$,\nis\n\\begin{equation}\\label{eqn2.19}\n\\bar {\\bf y}_k = \\widehat \\bmu_{k-1} + X_k {\\mathcal G}_k^{-1} X_k^\\prime\n({\\bf y} - \\widehat \\bmu_{k-1}) = \\widehat \\bmu_{k-1} + \\frac{\\widehat\n  C_k}{A_k} \\ {\\bf u}_k,\n\\end{equation}\nthe last equality following from (\\ref{eqn2.6}) and the fact that the\nsigned current correlations in ${\\mathcal A}_k$ all equal $\\widehat C_k$,\n\\begin{equation} \\label{eqn2.20}\nX_k^\\prime ({\\bf y} - \\widehat \\bmu_{k-1}) = \\widehat C_k \\bolds{1}_{\\mathcal A}.\n\\end{equation}\nSince ${\\bf u}_k$ is a unit vector, (\\ref{eqn2.19}) says that $\\bar {\\bf y}_k -\n\\widehat \\bmu_{k-1}$ has length\n\\begin{equation}\\label{eqn2.21}\n\\bar \\gamma_k \\equiv \\frac{\\widehat C_k}{A_k}.\n\\end{equation}",
+   "plain": "以进入顺序重排，X 已带符号，前一估计属于上一列空间因而在本步列空间。把式 (2.20) 同值相关作为活动集定义的直接结果。投影同时等于 Gram 解增量和 C/A 倍等角方向，距离为 C/A。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_35": {
+   "id": "A3271.claim_35",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 4 and (2.22), strict OLS comparison and last step · p.10 · aos183_xiv.tex lines 715-733",
+   "original": "Comparison with\\ (\\ref{eqn2.12}) shows that the LARS estimate $\\widehat\n\\bmu_k$ lies on the line from~$\\widehat \\bmu_{k-1}$ to $\\bar {\\bf\n  y}_k$,\n\\begin{equation}\\label{eqn2.22}\n\\widehat \\bmu_k - \\widehat \\bmu_{k-1} = \\frac{\\widehat \\gamma_k}{\\bar\n  \\gamma_k} \\ (\\bar {\\bf y}_k - \\widehat \\bmu_{k-1}).\n\\end{equation}\nIt is easy to see that $\\widehat \\gamma_k$, (\\ref{eqn2.12}), is always\nless than $\\bar \\gamma_k$, so that $\\widehat \\bmu_k$ lies closer than\n$\\bar {\\bf y}_k$ to $\\widehat \\bmu_{k-1}$. Figure~\\ref{fig4} shows the\nsuccessive LARS estimates $\\widehat \\bmu_k$ always approaching but\nnever reaching the OLS estimates $\\bar {\\bf y}_k$.\nThe exception is at the last stage: since ${\\mathcal A}_m$ contains all\ncovariates, (\\ref{eqn2.13}) is not defined. By convention the algorithm takes\n$\\widehat \\gamma_m = \\bar \\gamma_m = \\widehat C_m / A_m$, making\n$\\widehat \\bmu_m = \\bar {\\bf y}_m$ and $\\widehat \\bbeta_m$ equal the\nOLS estimate for the full set of $m$ covariates.",
+   "plain": "非最终步长度严格小于到同一列空间 OLS 的距离，比例给出步向量；全体列都已进入时取等达到 OLS。取两列居中正交且 y=x₁。第一步即达 OLS，尚未全入时严格比较失败。lrStrictUnless 证明下一点尚有非零相关时严格小于。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_35",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_36": {
+   "id": "A3271.claim_36",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equations (3.3)–(3.5), coefficient crossing · p.11 · aos183_xiv.tex lines 777-804",
+   "original": "Suppose we have just completed a LARS step, giving a new active set\n${\\mathcal A}$ as in (\\ref{eqn2.9}), and that the corresponding LARS estimate\n$\\widehat \\bmu_{\\mathcal A}$ corresponds to a Lasso solution $\\widehat\n\\bmu = X \\widehat \\bbeta$. Let\n\\begin{equation}\\label{eqn3.2}\nw_{\\mathcal A} = A_{\\mathcal A} {\\mathcal G}_{\\mathcal A}^{-1} \\bolds{1}_{\\mathcal A},\n\\end{equation}\na vector of length the size of ${\\mathcal A}$, and (somewhat abusing\nsubscript notation) define~$\\widehat {\\bf d}$ to be the $m$-vector\nequaling $s_j w_{{\\mathcal A} j}$ for $j \\in {\\mathcal A}$ and zero\nelsewhere. Moving in the positive $\\gamma$ direction along the LARS\nline (\\ref{eqn2.14}), we see that\n\\begin{equation}\\label{eqn3.3}\n\\bmu (\\gamma) = X \\bbeta(\\gamma), \\qquad \\mbox{where }  \\beta_j\n(\\gamma) = \\widehat \\beta_j + \\gamma \\widehat d_j\n\\end{equation}\nfor $j \\in {\\mathcal A}$. Therefore $\\beta_j(\\gamma)$ will change\nsign at\n\\begin{equation}\\label{eqn3.4}\n\\gamma_j = - \\widehat \\beta_j / \\widehat d_j,\n\\end{equation}\nthe first such change occurring at\n\\begin{equation}\\label{eqn3.5}\n\\widetilde \\gamma = \\min_{\\gamma_j > 0} \\{ \\gamma_j \\},\n\\end{equation}\nsay for covariate $x_{\\tilde j}$; $\\widetilde \\gamma$ equals\ninfinity by definition if there is no $\\gamma_j > 0$.",
+   "plain": "以回归原坐标的 d 扩充到全维，逐条给出拟合射线、非零斜率时的唯一过零时刻，存在最小正根或全无正根（即无穷）。分母为零的坐标不产生孤立的穿越时间。无正候选以集合空表示。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_37": {
+   "id": "A3271.claim_37",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Sign violation beyond a first drop · p.12 · aos183_xiv.tex lines 805-812",
+   "original": "If $\\widetilde \\gamma$ is less than $\\widehat \\gamma$, (\\ref{eqn2.13}), then\n$\\beta_j(\\gamma)$ cannot be a Lasso solution for $\\gamma > \\widetilde\n\\gamma$ since the sign restriction (\\ref{eqn3.1}) must be violated:\n$\\beta_{\\tilde j}(\\gamma)$ has changed sign while $c_{\\tilde\n  j}(\\gamma)$ has not. [The continuous function $c_{\\tilde j}(\\gamma)$\ncannot change sign within a single LARS step since $\\vert c_{\\tilde\n  j}(\\gamma) \\vert = \\widehat C - \\gamma A_{\\mathcal A} > 0$,\n(\\ref{eqn2.16}).]",
+   "plain": "第一过零时刻若严格早于正常结点，在同一步余下的开区间内该坐标变号、相关不变号，此时任一约束值都不再给出 Lasso 解。原文解释将范围限定在该 LARS 步内。限首次退出和当前普通步终点之间，未延伸到后续重算方向之后。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_38": {
+   "id": "A3271.claim_38",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Monotone active set, single changes and jitter · p.12 · aos183_xiv.tex lines 836-842",
+   "original": "The active sets ${\\mathcal A}$ grow monotonically larger as the original\nLARS algorithm progresses, but the Lasso modification allows ${\\mathcal\n  A}$ to decrease. ``One at a time'' means that the increases and\ndecreases never involve more than a single index~$j$. This is the\nusual case for quantitative data and can always be realized by adding\na little jitter to the $y$ values. Section~\\ref{sec:sec5} discusses tied\nsituations.",
+   "plain": "普通路径活动集不减。对任意中心响应及任意小正半径，存在该邻域内中心响应使任一 Lasso 修改路径都单个变动。修改允许删除由 lsrTransition 中的严格提前越零分支体现。已证普通步的集合包含。仍需证明任意小的居中响应扰动可以同时消除各次进入与退出并列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证普通步的集合包含。仍需证明任意小的居中响应扰动可以同时消除各次进入与退出并列。"
+  },
+  "A3271.claim_39": {
+   "id": "A3271.claim_39",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lasso steps in the two diabetes designs · p.12 · aos183_xiv.tex lines 844-854",
+   "original": "The Lasso diagram in Figure~\\ref{fig1} was actually calculated using the\nmodified LARS algorithm. Modification (\\ref{eqn3.6}) came into play only once,\nat the arrowed point in the left panel. There ${\\mathcal A}$ contained all\n10 indices while ${\\mathcal A}_+ = {\\mathcal A} - \\{7\\}$. Variable~7 was\nrestored to the active set one LARS step later, the next and last step\nthen taking $\\widehat \\bbeta$ all the way to the full OLS solution. The\nbrief absence of variable 7 had an effect on the tracks of the others,\nnoticeably $\\widehat \\beta_8$. The price of using Lasso instead of\nunmodified LARS comes in the form of added steps, 12 instead of 10 in\nthis example. For the more complicated ``quadratic model'' of Section\n4, the comparison was 103 Lasso steps versus 64 for LARS.",
+   "plain": "系数 7 的唯一出入和 8 的差异在图 1 的 t 轴比较。Lasso、LARS 步数分别 12/10、103/64，变量 7 对应下标 6。尚未在两套固定设计上验证全部路径和第七列的删除、重入及第八列的差异。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未在两套固定设计上验证全部路径和第七列的删除、重入及第八列的差异。"
+  },
+  "A3271.claim_40": {
+   "id": "A3271.claim_40",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (3.7), alternating choice · p.12 · aos183_xiv.tex lines 858-868",
+   "original": "The staircase in Figure~\\ref{fig2} indicates how the Stagewise algorithm might\nproceed forward from $\\widehat \\bmu_1$, a point of equal current\ncorrelations $\\widehat c_1 = \\widehat c_2$,\n(\\ref{eqn2.8}). The first small\nstep has (randomly) selected index $j=1$, taking us to $\\widehat\n\\bmu_1 + \\varepsilon {\\bf x}_1$. Now variable 2 is more correlated,\n\\begin{equation}\\label{eqn3.7}\n{\\bf x}_2^\\prime ({\\bf y} - \\widehat \\bmu_1 - \\varepsilon {\\bf x}_1) >\n{\\bf x}_1^\\prime ({\\bf y} - \\widehat \\bmu_1 - \\varepsilon {\\bf x}_1),\n\\end{equation}\nforcing $j = 2$ to be the next Stagewise choice and so on.",
+   "plain": "两列正相关等高时，选第一列且步长足够小，第二列有更大的相关及绝对相关。取 ε 小于原正相关是证明给出的统一充分范围。保留重定向后的相关大小比较，并对 0<ε<c 的小步给出绝对值及回到等高的结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_41": {
+   "id": "A3271.claim_41",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Two predictors, idealized Stagewise coincidence · p.13 · aos183_xiv.tex lines 870-876",
+   "original": "{\\it We will consider an idealized Stagewise procedure in which the\n  step size $\\varepsilon$~goes to zero.} This collapses the staircase\nalong the direction of the bisector ${\\bf u}_2$ in Figure~\\ref{fig2}, making\nthe Stagewise and LARS estimates agree. They always agree for $m = 2$\ncovariates, but another modification is necessary for LARS to produce\nStagewise estimates in general. Section~\\ref{sec:sec6} verifies the main result\ndescribed next.",
+   "plain": "对两列设计，原始和 Stagewise 修改的折线包含相同的系数点，未要求两个不同参数以相同速度运行。两列时 Gram 权重同为正，锥投影不需删列。对任意完整轨迹逐段证明相同，不要求初始相关互异。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_41",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_42": {
+   "id": "A3271.claim_42",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (3.10), frequencies and update · p.13 · aos183_xiv.tex lines 878-899",
+   "original": "Suppose that the Stagewise procedure has taken $N$ steps of\ninfinitesimal size $\\varepsilon$~from some previous estimate $\\widehat\n\\bmu$, with\n\\begin{equation}\\label{eqn3.8}\nN_j \\equiv \\# \\{ \\mbox{steps with selected index } j\\}, \\qquad j = 1,\n2, \\ldots, m.\n\\end{equation}\nIt is easy to show, as in Lemma~\\ref{lem:lem8} of Section~\\ref{sec:sec6}, that $N_j = 0$\nfor $j$ not in the active set ${\\mathcal A}$ defined by the current\ncorrelations ${\\bf x}_j^\\prime ({\\bf y} - \\widehat \\bmu)$, (\\ref{eqn2.9}).\nLetting\n\\begin{equation}\\label{eqn3.9}\nP \\equiv (N_1, N_2, \\ldots, N_m) / N,\n\\end{equation}\nwith $P_{\\mathcal A}$ indicating the coordinates of $P$ for $j \\in\n{\\mathcal A}$, the new estimate is\n\\begin{equation}\\label{eqn3.10}\n\\bmu = \\widehat \\bmu + N \\varepsilon X_{\\mathcal A} P_{\\mathcal A}\\qquad\n[(\\ref{eqn2.4})].\n\\end{equation}\n(Notice that the Stagewise steps are taken along the\ndirections $s_j {\\bf x}_j$.)",
+   "plain": "对所有充分小的 ε，所有 N 步的非最大指标次数是零，预测量增量等于 Nε 乘初始签名列与其实际频率的组合，频率分母为 N。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_43": {
+   "id": "A3271.claim_43",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Negative weights and the positive cone · p.13 · aos183_xiv.tex lines 901-917",
+   "original": "The LARS algorithm (\\ref{eqn2.14}) progresses along\n\\begin{equation}\\label{eqn3.11}\n\\bmu_{\\mathcal A} + \\gamma X_{\\mathcal A} w_{\\mathcal A}, \\qquad\n\\mbox{where }\nw_{\\mathcal A} = A_{\\mathcal A} {\\mathcal G}_{\\mathcal A}^{-1}\n\\bolds{1}_{\\mathcal A}\\qquad [(\\ref{eqn2.6})\\mbox{--}(\\ref{eqn3.2})].\n\\end{equation}\nComparing (\\ref{eqn3.10}) with (\\ref{eqn3.11}) shows that LARS cannot\nagree with Stagewise if $w_{\\mathcal A}$ has negative components, since\n$P_{\\mathcal A}$ is nonnegative. To put it another way, the direction of\nStagewise progress $X_{\\mathcal A} P_{\\mathcal A}$ must lie in the convex cone\ngenerated by the columns of $X_{\\mathcal A}$,\n\\begin{equation}\\label{eqn3.12}\n{\\mathcal C}_{\\mathcal A} = \\Biggl\\{{\\bf v} = \\sum_{j \\in {\\mathcal A}} s_j {\\bf\n x}_j P_j, \\ P_j \\geq 0 \\Biggr\\}.\n\\end{equation}",
+   "plain": "在带符号列的任意独立设计上，对每个非负且和一的频率向量，Stagewise 方向必落在生成锥中，若某个 w 为负，两者在任意正步长下都不能相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_44": {
+   "id": "A3271.claim_44",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Stagewise drop, step counts and eventual OLS · p.14 · aos183_xiv.tex lines 937-951",
+   "original": "The vector ${\\bf u}_{\\hat {\\mathcal B}}$ in the Stagewise modification is\nthe equiangular vector (\\ref{eqn2.6}) for the subset $\\widehat {\\mathcal B}\n\\subseteq {\\mathcal A}$ corresponding to the face of ${\\mathcal C}_{\\mathcal A}$\ninto which the projection falls. Stagewise is a LARS type algorithm\nthat allows the active set to decrease by one or more indices. This\nhappened at the arrowed point in the right panel of Figure~\\ref{fig1}: there\nthe set ${\\mathcal A} = \\{3, 9, 4, 7, 2, 10, 5, 8 \\}$ was decreased to\n$\\widehat {\\mathcal B} = {\\mathcal A} - \\{3, 7 \\}$. It took a total of 13\nmodified LARS steps to reach the full OLS solution $\\bar {\\bbeta}_m =\n(X^\\prime X)^{-1} X^\\prime {\\bf y}$. The three methods, LARS, Lasso\nand Stagewise, always reach OLS eventually, but LARS does so in only\n$m$ steps while Lasso and, especially, Stagewise can\ntake longer. For\nthe $m = 64$ quadratic model of Section~\\ref{sec:sec4}, Stagewise took 255 steps.",
+   "plain": "三算法完整路径的终点满足 OLS，LARS 用不超过 m 步（并列时合并）。糖尿病剔除原 3、7 两列，保留两模型 13、255 步的印数。尚未核验作者数据上两次完整 Stagewise 路径、指定面和总步数，亦缺任意设计上的终止性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未核验作者数据上两次完整 Stagewise 路径、指定面和总步数，亦缺任意设计上的终止性。"
+  },
+  "A3271.claim_45": {
+   "id": "A3271.claim_45",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equations (3.13)–(3.14), signs and reversals · p.14 · aos183_xiv.tex lines 952-988",
+   "original": "According to Theorem~\\ref{thm:thm2} the difference between successive\nStagewise--modified LARS estimates is\n\\begin{equation}\\label{eqn3.13}\n\\widehat \\bmu_{{\\mathcal A}_+} - \\widehat \\bmu_{\\mathcal A} = \\widehat \\gamma\n{\\bf u}_{\\hat {\\mathcal B}} = \\widehat \\gamma X_{\\hat {\\mathcal B}} w_{\\hat\n  {\\mathcal B}},\n\\end{equation}\nas in (\\ref{eqn3.13}). Since ${\\bf u}_{\\hat {\\mathcal B}}$ exists in the\nconvex cone ${\\mathcal C}_{\\mathcal A}$, $w_{\\hat {\\mathcal B}}$ must have\nnonnegative components.  This says that the difference of successive\ncoefficient estimates for coordinate $j \\in {\\widehat {\\mathcal B}}$\nsatisfies\n\\begin{equation}\\label{eqn3.14}\n\\sign  (\\widehat \\beta_{+j} - \\widehat \\beta_j) = s_j,\n\\end{equation}\nwhere $s_j = \\sign \\{ {\\bf x}_j^\\prime ({\\bf y} - \\widehat\n\\bmu)\\}$.\nWe can now make a useful comparison of the three methods:\n\\begin{enumerate}\n\\item {\\it Stagewise}---successive differences of $\\widehat \\beta_j$\n  agree in sign with the current correlation $\\widehat c_j = {\\bf\n    x}_j^\\prime ({\\bf y} - \\widehat \\bmu)$;\n\\item {\\it Lasso}---$\\widehat \\beta_j$ agrees in sign with $\\widehat\n  c_j$;\n\\item {\\it LARS}---no sign restrictions (but see Lemma~\\ref{lem:lem1}\n  of Section~\\ref{sec:sec5}).\n\\end{enumerate}\nFrom this point of view, Lasso is intermediate between the LARS\nand Stagewise methods.\nThe successive difference property (\\ref{eqn3.14}) makes the Stagewise\n$\\widehat \\beta_j$ estimates move monotonically away from 0. Reversals\nare possible only if $\\widehat c_j$ changes sign while $\\widehat\n\\beta_j$ is ``resting'' between two periods of change. This happened\nto variable 7 in Figure~\\ref{fig1} between the 8th and 10th Stagewise-modified\nLARS steps.",
+   "plain": "非零移动的符号同当前相关，反向两段之间存在停顿且期间相关符号改变。第 7 列在第 8、10 步反向。Lasso 符号另见 T12。尚缺对跨休止期改变方向的完整路径证明和第七列在实测步骤处的精确证书。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺对跨休止期改变方向的完整路径证明和第七列在实测步骤处的精确证书。"
+  },
+  "A3271.claim_46": {
+   "id": "A3271.claim_46",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Quadratic model (3.15) and simulation signal · p.14 · aos183_xiv.tex lines 990-1011",
+   "original": "\\subsection{Simulation study.}\nA small simulation study was\ncarried out comparing the LARS, Lasso and Stagewise algorithms. The\n$X$ matrix for the simulation was based on the diabetes example of\nTable~\\ref{tab1}, but now using a ``Quadratic Model'' having $m = 64$\npredictors, including interactions and squares of the 10\noriginal\ncovariates:\n\\begin{equation}\n \\label{eq:insert3.1}\n\\mbox{\\em Quadratic Model} \\quad \\mbox{10 main effects},\n45\\mbox{ interactions},  9  \\mbox{ squares},\n\\end{equation}\nthe last being the squares of each ${\\bf x}_j$ except the\ndichotomous variable ${\\bf x}_2$. The true mean vector $\\bmu$ for the\nsimulation was $\\bmu = X \\bbeta$, where $\\bbeta$ was obtained by\nrunning LARS for 10 steps on the original $(X, {\\bf y})$ diabetes data\n(agreeing in this case with the 10-step Lasso or Stagewise analysis).\nSubtracting $\\bmu$ from a centered version of the original ${\\bf y}$\nvector of Table~\\ref{tab1} gave a vector $\\bepsi = {\\bf y} - \\bmu$ of $n = 442$\nresiduals. The ``true $R^2$'' for this model, $\\Vert \\bmu \\Vert^2 /\n(\\Vert \\bmu \\Vert^2 + \\Vert \\bepsi \\Vert^2)$, equaled 0.416.",
+   "plain": "上文新定 X 为二次 64 列，10 步在重采样前以原 y 得到，三个系数向量比较。二次项用标准化原列生成，参照作者 64 列存档。保留印值等号 0.416，实算 0.4156304787 可由三位舍入解释，勿作反例。作者的 64 列存档与按十列原数据重建的设计均支持三位小数的解释。舍入不据为等式证明。保留印刷等号 0.416。独立复算约 0.41563048，三位舍入吻合。尚无精确等式或反例的内核证书。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留印刷等号 0.416。独立复算约 0.41563048，三位舍入吻合。尚无精确等式或反例的内核证书。"
+  },
+  "A3271.claim_47": {
+   "id": "A3271.claim_47",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (3.17), pe at zero and at the mean · p.15 · aos183_xiv.tex lines 1026-1034",
+   "original": "Figure~\\ref{fig:Insertfig5} compares the LARS, Lasso and Stagewise estimates. For a\ngiven estimate $\\widehat \\bmu$ define the {\\it proportion explained}\n$\\pe(\\widehat \\bmu)$ to be\n\\begin{equation}\n  \\label{eq:insert3.3}\n\\pe(\\widehat \\bmu) = 1 - \\Vert \\widehat \\bmu - \\bmu \\Vert^2 / \\Vert\n\\bmu \\Vert^2,\n\\end{equation}\nso $\\pe ({\\bf 0}) = 0$ and $\\pe(\\bmu) = 1$.",
+   "plain": "对非零信号，以原 (3.17) 的平方损失比定义解释比例，零估计取零，信号自身取一。非零是分母有定义的必要条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_49": {
+   "id": "A3271.claim_49",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Positive Lasso, (3.18)–(3.19) · p.16 · aos183_xiv.tex lines 1080-1104",
+   "original": "\\begin{pos*}\nConstraint (\\ref{eqn1.5}) can be strengthened\nto\n\\begin{equation}\n\\label{eqn3.15}\n\\quad \\mbox{minimize} \\quad  S(\\widehat \\bbeta) \\qquad\n\\mbox{subject to} \\quad\nT(\\widehat\n\\bbeta) \\leq t \\mbox{ and all }\\widehat \\beta_j \\geq\n0.\n\\end{equation}\n\\end{pos*}\nThis would be appropriate if the statisticians or scientists\nbelieved that the variables $x_j$ {\\it must} enter the prediction\nequation in their defined directions. Situation~(\\ref{eqn3.15}) is a more\ndifficult quadratic programming problem than (\\ref{eqn1.5}), but it can be\nsolved by a further modification of the Lasso-modified LARS algorithm:\nchange $\\vert \\widehat c_j \\vert$ to $\\widehat c_j$ at both places in\n(\\ref{eqn2.9}), set $s_j = 1$ instead of (\\ref{eqn2.10})\nand change~(\\ref{eqn2.13}) to\n\\begin{equation}\\label{eqn3.16}\n\\widehat \\gamma = \\min_{j \\in {\\mathcal A}^c}{}^{\\!\\! +} \\biggl\\{\n\\frac{\\widehat C - \\widehat c_j}{A_{\\mathcal A} - a_j} \\biggr\\}.\n\\end{equation}",
+   "plain": "最大相关比较改为有符号，s 全为 1，保留 (3.19) 正候选一个分支与首次系数过零删除规则。无正候选沿末段走至零相关，有正候选未擅自截短，停止于全相关非正。写出完整约束最优与全路径双向对应。两列内积 −1/2，y=(2/3)(x1−x2)，首步 c=(1,−1)，印刷 (3.19) 唯一正候选 4/3，沿第一列超出 C/A=1。此处残差平方 4/9，大于可行解 b=(1,0) 的 1/3。后出的 scikit-learn 另取 min(g1,C/AA)，已将该实现另封存到 clipping.json，不能把该局部反例外推到截步版。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_49",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_51": {
+   "id": "A3271.claim_51",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Positive Stagewise monotonicity · p.16 · aos183_xiv.tex lines 1108-1111",
+   "original": "The changes above amount to considering the ${\\bf x}_j$ as generating\nhalf-lines rather than full one-dimensional spaces. A positive\nStagewise version can be developed in the same way, and has the\nproperty that the $\\widehat \\beta_j$ tracks are always monotone.",
+   "plain": "逐步法改为正相关选择和固定正增量，任意可行步长、步数、并列次序，各坐标在全过程单调非降。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_52": {
+   "id": "A3271.claim_52",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "LARS–OLS hybrid, equation (3.20) · p.16 · aos183_xiv.tex lines 1113-1131",
+   "original": "\\subsubsection*{LARS--OLS hybrid.}\nAfter $k$ steps the LARS algorithm\nhas identified a set ${\\mathcal A}_k$ of covariates, for example,\n${\\mathcal  A}_4 = \\{3, 9, 4, 7\\}$ in the diabetes study. Instead of $\\widehat\n{\\bbeta}_k$ we might prefer $\\bar {\\bbeta}_k$, the OLS coefficients\nbased on the linear model with covariates in~${\\mathcal A}_k$---using\nLARS to find the model but not to estimate the coefficients. Besides\nlooking more familiar, this will always increase the usual empirical\n$R^2$ measure of fit (though not necessarily the true fitting\naccuracy),\n\\begin{equation}\n\\label{eqn3.17}\nR^2(\\bar {\\bbeta}_k) - R^2 (\\widehat {\\bbeta}_k) =\n\\frac{1-\\rho^2_k}{\\rho_k(2- \\rho_k)}\n[R^2 (\\widehat {\\bbeta}_k) - R^2\n(\\widehat {\\bbeta}_{k-1})],\n\\end{equation}\nwhere $\\rho_k = \\widehat \\gamma_k / \\bar \\gamma_k$ as in\n(\\ref{eqn2.22}).",
+   "plain": "保留原印 (1−ρ²)/(ρ(2−ρ)) 而非拟改 (1−ρ)²/(ρ(2−ρ))，R² 用中心化残差与总平方和。两根居中正交列，y=2x₁+x₂，ρ=1/2。左侧增益 1/5，右侧 3/5。lrCorrection 另证改作 (1−ρ)² 的公式，不混入原命题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_52",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_54": {
+   "id": "A3271.claim_54",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Main effects first, diabetes interaction example · p.17 · aos183_xiv.tex lines 1141-1149",
+   "original": "\\subsubsection*{Main effects first.}\nIt is straightforward to restrict\nthe order in which variables are allowed to enter the LARS algorithm.\nFor example, having obtained ${\\mathcal A}_4 = \\{3, 9, 4, 7\\}$ for the\ndiabetes study, we might {\\it then} wish to check for interactions.\nTo do this we begin LARS again, replacing ${\\bf y}$ with ${\\bf y} -\n\\widehat \\bmu_4$ and ${\\bf x}$ with the $n \\times 6$ matrix whose\ncolumns represent the interactions ${\\bf x}_{3:9}, {\\bf x}_{3:4},\n\\ldots, {\\bf x}_{4:7}$.",
+   "plain": "4 步选中原 3、9、4、7 列，两两有六个交互项，分别核对并以第四步残差重启 LARS。六对交互列已定义，尚缺原设计前四步选择和重启动后完整合法轨迹的精确证书。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "六对交互列已定义，尚缺原设计前四步选择和重启动后完整合法轨迹的精确证书。"
+  },
+  "A3271.claim_55": {
+   "id": "A3271.claim_55",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Backward Lasso and direction recovery · p.17 · aos183_xiv.tex lines 1151-1174",
+   "original": "\\subsubsection*{Backward Lasso.}\nThe Lasso--modified LARS algorithm can\nbe run backward, starting from the full OLS solution $\\bar\n{\\bbeta}_m$.  Assuming that all the coordinates of $\\bar {\\bbeta}_m$\nare nonzero, their signs must agree with the signs $s_j$ that the\ncurrent correlations had during the final LARS step. This allows us to\ncalculate the last equiangular direction ${\\bf u}_{\\mathcal A}$,\n(\\ref{eqn2.4})--(\\ref{eqn2.6}). Moving backward\nfrom $\\widehat \\bmu_m = X \\bar\n{\\bbeta}_m$ along the line $\\bmu (\\gamma) = \\widehat \\bmu_m - \\gamma\n{\\bf u}_{\\mathcal A}$, we eliminate from the active set the index of the\nfirst $\\widehat \\beta_j$ that becomes zero. Continuing backward, we\nkeep track of all coefficients $\\widehat \\beta_j$ and current\ncorrelations $\\widehat c_j$, following essentially the same rules for\nchanging ${\\mathcal A}$ as in Section~\\ref{eqn3.1}.\nAs in (\\ref{eqn2.3}), (\\ref{eqn3.5}) the\ncalculation of $\\widetilde \\gamma$ and $\\widehat \\gamma$ is easy.\nThe crucial property of the Lasso that makes backward navigation\npossible is~(\\ref{eqn3.1}), which permits calculation of the correct\nequiangular direction ${\\bf u}_{\\mathcal A}$ at each step. In this sense\nLasso can be just as well thought of as a backward-moving algorithm.\nThis is not the case for LARS or Stagewise, both of which are\ninherently forward-moving algorithms.",
+   "plain": "要求最终 OLS 各分量非零。写出最后一步方向符号恢复、首个零点的逆向剔除以及沿每段逆向至最早进出事件，不把 Lasso 的符号限制推广给其他两法。逆向检查全部事件须排除更早的零点和新列并列，尚未证明逆向序列逐段与正向一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "逆向检查全部事件须排除更早的零点和新列并列，尚未证明逆向序列逐段与正向一致。"
+  },
+  "A3271.claim_56": {
+   "id": "A3271.claim_56",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Risk decomposition (4.2)–(4.3) · p.17 · aos183_xiv.tex lines 1184-1205",
+   "original": "Let $\\widehat \\bmu = g({\\bf y})$ represent a formula for estimating\n$\\bmu$ from the data vector ${\\bf y}$. Here, as usual in regression\nsituations, we are considering the covariate vectors ${\\bf x}_1, {\\bf\n  x}_2, \\ldots, {\\bf x}_m$ fixed at their observed values. We assume\nthat given the ${\\bf x}$'s, ${\\bf y}$ is generated according to an\nhomoskedastic model\n\\begin{equation}\\label{eqn4.1}\n{\\bf y} \\sim (\\bmu, \\sigma^2 {\\bf I}),\n\\end{equation}\nmeaning that the components $y_i$ are uncorrelated, with mean\n$\\mu_i$ and variance $\\sigma^2$. Taking expectations in the identity\n\\begin{equation}\\label{eqn4.2}\n(\\widehat \\mu_i - \\mu_i)^2 = (y_i - \\widehat \\mu_i)^2 - (y_i -\n\\mu_i)^2 + 2 (\\widehat \\mu_i - \\mu_i) (y_i - \\mu_i),\n\\end{equation}\nand summing over $i$, yields\n\\begin{equation}\\label{eqn4.3}\nE\\biggl\\{ \\frac{\\Vert \\widehat \\bmu - \\bmu \\Vert^2}{\\sigma^2} \\biggr\\} =\nE \\biggl\\{ \\frac{\\Vert {\\bf y}-\\widehat \\bmu \\Vert^2}{\\sigma^2} - n\n\\biggr\\} + 2 \\sum_{i=1}^n \\frac{\\cov (\\widehat \\mu_i, y_i)}{\\sigma^2}.\n\\end{equation}",
+   "plain": "保留逐分量平方恒等式、向量风险期望和协方差和。μ 为固定设计下的概率测度，v 为正共同方差，误差平方与乘积可积使原文期望有定义，不要求正态性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_56",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_57": {
+   "id": "A3271.claim_57",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Unbiased risk estimate (4.4)–(4.5) · p.18 · aos183_xiv.tex lines 1206-1219",
+   "original": "The last term of (\\ref{eqn4.3}) leads to a convenient definition of the {\\it\n  degrees of freedom} for an estimator $\\widehat \\bmu = g({\\bf y})$,\n\\begin{equation}\\label{eqn4.4}\ndf_{\\mu, \\sigma^2} = \\sum_{i=1}^n \\cov (\\widehat \\mu_i, y_i) /\n\\sigma^2,\n\\end{equation}\nand a $C_p$-type risk estimation formula,\n\\begin{equation}\\label{eqn4.5}\nC_p(\\widehat \\bmu) = \\frac{\\Vert {\\bf y}-\\widehat \\bmu\n  \\Vert^2}{\\sigma^2} - n + 2 df_{\\mu, \\sigma^2}.\n\\end{equation}\nIf $\\sigma^2$ and $df_{\\mu, \\sigma^2}$ are known, $C_p(\\widehat\n\\bmu)$ is an unbiased estimator of the true risk $E \\{\\Vert \\widehat\n\\bmu - \\bmu \\Vert^2 / \\sigma^2\\}$.",
+   "plain": "期望内 Cp 用已知 v 和真实 df，均值等于标准化真实风险。沿用 T56 有限矩前提。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_57",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_58": {
+   "id": "A3271.claim_58",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Degrees of freedom of a linear estimator · p.18 · aos183_xiv.tex lines 1219-1222",
+   "original": "For linear estimators $\\widehat\n\\bmu = M {\\bf y}$, model (\\ref{eqn4.1}) makes $df_{\\mu, \\sigma^2} = {\\rm trace}\n(M)$, equaling the usual definition of degrees of freedom for OLS, and\ncoinciding with the proposal of \\citet{Ma73}.",
+   "plain": "M 为任意固定 n×n 实矩阵，坐标按行乘 y，使用非中心乘积与中心乘积的期望相等，逐项推出迹。预选子集的秩特例见 T61。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_58",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_61": {
+   "id": "A3271.claim_61",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Approximate risk rule (4.10) · p.19 · aos183_xiv.tex lines 1291-1303",
+   "original": "If (\\ref{eqn4.9}) can be believed, and we will offer some evidence in its\nbehalf, we can estimate the risk of a $k$-step LARS estimator\n$\\widehat{\\bmu}_k$ by\n\\begin{equation}\\label{eqn4.11}\nC_p(\\widehat {\\bmu}_k) \\ \\dot{=} \\\n\\Vert {\\bf y} - \\widehat {\\bmu}_k\n\\Vert^2 / \\bar \\sigma^2 - n + 2 k.\n\\end{equation}\nThe formula, which is the same as the $C_p$ estimate of risk for\nan OLS estimator based on a subset of $k$ preselected predictor\nvectors, has the great advantage of not requiring any further\ncalculations beyond those for the original LARS estimates. The formula\napplies only to LARS, and not to Lasso or Stagewise.",
+   "plain": "在相同 OLS 插入方差 w 下，df 与 k 的误差 ε 对应 Cp 差距不超过 2ε，不自行指定容差。预先选 k 列的线性投影迹也为 k。该近似的适用范围限于 LARS，不断言其他方法绝不相等，见 T64 特例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_61",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_62": {
+   "id": "A3271.claim_62",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 7, two empirical Cp minima · p.19 · aos183_xiv.tex lines 1305-1323",
+   "original": "Figure~\\ref{fig6} displays $C_p(\\widehat \\bmu_k)$ as a function of $k$ for the\ntwo situations of Figure~\\ref{fig5}. Minimum $C_p$ was achieved at steps $k =\n7$ and $k = 16$, respectively. Both of the minimum $C_p$ models looked\nsensible, their first several selections of ``important'' covariates\nagreeing with an earlier model based on a detailed inspection of the\ndata assisted by medical expertise.\n\\begin{figure}\n\\includegraphics{183f07.eps}\n\\caption{$C_p$ estimates of\n    risk \\textup{(\\ref{eqn4.11})}\nfor the two situations of Figure~\\textup{\\ref{fig5}}:\n{\\rm (left)}\n$m = 10$ model has smallest $C_p$ at $k = 7$; {\\rm (right)}\n$m = 64$ model has smallest $C_p$ at $k = 16$.}\n\\label{fig6}\n\\end{figure}",
+   "plain": "核查两个设计下 1 到 m 的 Cp 全局最小点，印值 7、16。插入方差按原数据含截距残差自由度 n−m−1，采用 n−m 的复算也得到 7、15，该差异待核，未计 Lean 证伪。保留印刷第 7、16 步。复算在二次设计给出第 15 步，尚缺比较全部步骤的精确证书，未据此证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留印刷第 7、16 步。复算在二次设计给出第 15 步，尚缺比较全部步骤的精确证书，未据此证伪。"
+  },
+  "A3271.claim_63": {
+   "id": "A3271.claim_63",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Positive cone condition versus orthogonality · p.20 · aos183_xiv.tex lines 1346-1348",
+   "original": "The positive cone condition holds if $X$ is orthogonal. It is strictly\nmore general than orthogonality, but counterexamples (such as the\ndiabetes data) show that not all design matrices $X$ satisfy it.",
+   "plain": "证明所有正交设计满足正锥，存在非正交设计也满足正锥，且糖尿病十列设计不满足。检查所有非空子集和符号，未把严格正改为非负。取表一原数据第 5、6、7 列。由 442 行的精确和与乘积和得相关在 (0.89,0.90)、(0.05,0.06)、(−0.20,−0.19)。三列 Gram 方程第一权重为负。任意正交设计成立，另以两列内积 −1/2 证明严格更广。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_63",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_64": {
+   "id": "A3271.claim_64",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Coincidence of paths and degrees of freedom · p.20 · aos183_xiv.tex lines 1350-1352",
+   "original": "It is also easy to show that LARS, Lasso and Stagewise all coincide\nunder the positive cone condition, so the degrees-of-freedom formula\napplies to them too in this case.",
+   "plain": "三算法路径相同，正态线性模型下分别取 k 步的拟合均有 df=k。两列特例不能给出任意正锥设计下三条全路径及其各步自由度的统一证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "两列特例不能给出任意正锥设计下三条全路径及其各步自由度的统一证明。"
+  },
+  "A3271.claim_65": {
+   "id": "A3271.claim_65",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Possible discontinuities and simulated approximation · p.20 · aos183_xiv.tex lines 1372-1382",
+   "original": "The left-hand side is $df(g)$ for the general estimator $g({\\bf y})$. Focusing\nspecifically on LARS, it will turn out that $\\nabla \\cdot \\hat\n\\bmu_k ({\\bf y}) = k$ in \\textit{all} situations with probability 1, but\nthat the continuity assumptions underlying (\\ref{eq:stein})\nand SURE can fail in certain\nnonorthogonal cases where the positive cone condition does not hold.\n A range of simulations suggested that\nthe simple approximation is quite accurate even when the ${\\bf x}_j$'s\nare highly correlated and that it requires concerted effort at\npathology to make $df(\\widehat \\bmu_k)$ much different than $k$.",
+   "plain": "对任意设计按本节高斯模型写散度几乎必为 k，允许非正交且违反正锥导致不连续。模拟“相当准确”无阈值不引申为一致误差界。还需证明每个设计上的几乎处处散度恒等式并构造一个不满足正锥而估计不连续的完整设计。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "还需证明每个设计上的几乎处处散度恒等式并构造一个不满足正锥而估计不连续的完整设计。"
+  },
+  "A3271.claim_67": {
+   "id": "A3271.claim_67",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (4.15), local linear change · p.21 · aos183_xiv.tex lines 1398-1412",
+   "original": "Let ${\\bf v}_k$ be the unit vector orthogonal to ${\\mathcal L}(X_b)$,\nthe linear space spanned by the first $k$ covariates selected by LARS,\nand pointing into ${\\mathcal L}(X_{k+1})$ along the direction of $\\bar{\\bf\n  y}_{k+1} - \\bar{\\bf y}_k$. For ${\\bf y}^\\ast$ near ${\\bf y}$ we can\nreexpress (\\ref{eqn4.12}) as a locally linear transformation,\n\\begin{equation}\\label{eqn4.14}\n\\widehat \\bmu_k^\\ast = \\widehat \\bmu_k + M_k ({\\bf y}^\\ast - {\\bf y})\n\\qquad \\mbox{with } M_k = P_k - {\\rm cot}_k \\cdot {\\bf u}_k {\\bf\n v}_k^\\prime,\n\\end{equation}\n$P_k$ being the usual projection matrix from $\\mathbb{R}^n$\ninto ${\\mathcal\n  L}(X_k)$; (\\ref{eqn4.14}) holds within a neighborhood of ${\\bf y}$ such that\nthe LARS choices ${\\mathcal L}(X_k)$ and ${\\bf v}_k$ remain the same.",
+   "plain": "相邻嵌套选择，v 指向新投影并正交旧列，保持活动子空间及 v 的邻域上成立。M 的投影由子空间内对偶基定义，余切按原式写。已核验投影迹。待从保持子空间和法方向的邻域推出含余切因子的完整局部线性映射。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已核验投影迹。待从保持子空间和法方向的邻域推出含余切因子的完整局部线性映射。"
+  },
+  "A3271.claim_68": {
+   "id": "A3271.claim_68",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Trace of the local matrix · p.21 · aos183_xiv.tex lines 1413-1416",
+   "original": "The matrix $M_k$ has trace$(M_k) = k$. Since the trace equals the\ndegrees of freedom for linear estimators, the simple approximation\n(\\ref{eqn4.9}) is seen to be a delta method approximation to the bootstrap\nestimates (\\ref{eqn4.6}) and (\\ref{eqn4.7}).",
+   "plain": "对偶基中正交投影矩阵迹为 k，单位方向 u 在旧空间、v 垂直该空间时秩一修正迹为零。证明允许任意实余切分子系数，从而包含原式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_68",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_70": {
+   "id": "A3271.claim_70",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lasso convexity, uniqueness and continuity · p.27 · aos183_xiv.tex lines 1963-1970",
+   "original": "The remainder of this section concerns the LARS--Lasso relationship.\nNow $\\widehat \\bbeta = \\widehat \\bbeta (t)$ will indicate a Lasso\nsolution (\\ref{eqn1.5}), and likewise $\\widehat \\bmu = \\widehat \\bmu (t) =\nX \\widehat \\bbeta(t)$. Because $S(\\widehat \\bbeta)$ and $T(\\widehat\n\\bbeta)$ are both convex functions of $\\widehat \\bbeta$, with $S$\nstrictly convex, standard results show that $\\widehat \\bbeta(t)$ and\n$\\widehat \\bmu(t)$ are unique and continuous functions of $t$.",
+   "plain": "任意 t≥0 同时含最小解存在、唯一、系数与拟合的连续性，写出平方损失严格凸和一范数凸。正预算闭球紧，零预算可行，满列秩给严格凸性。预测连续后经单射线性映射恢复系数连续。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_70",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_71": {
+   "id": "A3271.claim_71",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Maximum correlation along a Lasso face · p.29 · aos183_xiv.tex lines 2137-2159",
+   "original": "Note that\n(\\ref{eqn5.20}) implies\nthat the maximum absolute correlation $\\widehat C(t)$ equals $\\widehat\nC(t_0) - A_{\\mathcal A}^2 (t - t_0)$, so that $\\widehat C(t)$ is a\npiecewise linear decreasing function of the Lasso parameter $t$.\n\\end{pf}\nThe Lasso solution $\\widehat \\bbeta(t)$ occurs on the surface of the\ndiamond-shaped convex polytope\n\\begin{equation}\n{\\mathcal D} (t) = \\Bigl\\{\\bbeta \\dvtx\n\\sum \\vert \\beta_j \\vert \\leq t \\Bigr\\},\n\\end{equation}\n${\\mathcal D}(t)$ increasing with $t$. Lemma~\\ref{lem:lem4} says that,\nfor $t \\in\n{\\mathcal T}$, $\\widehat \\bbeta(t)$ moves linearly along edge ${\\mathcal A}$\nof the polytope, the edge having $\\beta_j = 0$ for $j \\notin {\\mathcal\n  A}$. Moreover the regression estimates $\\widehat \\bmu(t)$ move in\nthe LARS equiangular direction ${\\bf u}_{\\mathcal A}$, (\\ref{eqn2.6}). It remains\nto show that ``${\\mathcal A}$'' changes according to the rules of Theorem\n1, which is the purpose of the next three lemmas.",
+   "plain": "半开常支撑区间内最大相关按斜率 −A_A² 从左结点下降，系数恰在 l1 球表面。系数和拟合均写出同一线段，左端允许支撑改变，活动列之外为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_71",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_72": {
+   "id": "A3271.claim_72",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 8, twelve knots and tangent at 1000 · p.30 · aos183_xiv.tex lines 2257-2270",
+   "original": "\\begin{figure}[b]\n\\includegraphics{183f08.eps}\n\\caption{Plot of $S$ versus $T$\n    for Lasso applied to diabetes data; points indicate the $12$\n    modified LARS steps of Figure~\\textup{\\ref{fig1}};\ntriangle is $(T, S)$ boundary\n    point at $t = 1000$; dashed arrow is tangent at $t = 1000$,\n    negative slope $R_t$, \\textup{(\\ref{eqn5.39})}.\nThe $(T, S)$ curve is a decreasing,\n    convex, quadratic spline.}\n\\label{fig7}\n\\end{figure}",
+   "plain": "核对 12 个步骤的所有结点及原点，约束 1000 精确到边界，导数为负二倍最大绝对相关，保留凸递减二次样条。尚未核实十二个结点与全部区间的精确轨迹、样条拼接及 t=1000 的切线。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未核实十二个结点与全部区间的精确轨迹、样条拼接及 t=1000 的切线。"
+  },
+  "A3271.claim_73": {
+   "id": "A3271.claim_73",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Convex quadratic spline and derivatives · p.31 · aos183_xiv.tex lines 2323-2331",
+   "original": "Figure~\\ref{fig7} shows the $(T, S)$ curve corresponding to the Lasso estimates\nin Figure~\\ref{fig1}. The arrow indicates the tangent to the curve at $t =\n1000$, which has downward slope $R_{1000}$. The argument above relies\non the fact that $R_t({\\bf d})$ cannot be greater than $R_t$, or else\nthere would be $(T, S)$ values lying below the optimal curve. Using\nLemmas 3 and 4 it can be shown that the $(T, S)$ curve is always\nconvex, as in Figure~\\ref{fig7}, being a quadratic spline with $\\dot S (T) = -2\n\\widehat C(T)$ and $\\ddot S (T) = 2 A_{\\mathcal A}^2$.",
+   "plain": "从 0 至 OLS 有效上界，有限个区段覆盖，逐段二次、总体凸非增，闭区间相对导数 −2C，非零支撑恒定的开区间二阶导数 2A²。auxDisplay73 保存凸性和单个区间上的完整局部证明，未替代全局样条命题。已证明凸性、固定非零支撑区间上的二次公式及一二阶导数。尚缺有限个此类区间覆盖整段及结点导数匹配。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证明凸性、固定非零支撑区间上的二次公式及一二阶导数。尚缺有限个此类区间覆盖整段及结点导数匹配。"
+  },
+  "A3271.claim_74": {
+   "id": "A3271.claim_74",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (5.43), lower bound and equality · p.32 · aos183_xiv.tex lines 2406-2424",
+   "original": "Lemma~\\ref{lem:lem7} has an important consequence. Suppose that ${\\mathcal A}$ is the\ncurrent active set for the Lasso, as in (\\ref{eqn5.21}), and that ${\\mathcal A}\n\\subseteq {\\mathcal A}_{10}$. Then Lemma~\\ref{lem:lem2} says that\n$L({\\bf d})$ is~$\\geq\nA_{\\mathcal A}$, and (\\ref{eqn5.46}) gives\n\\begin{equation}\\label{eqn5.51}\n\\Delta S \\geq -2 \\widehat C \\cdot \\Delta T + A_{\\mathcal A}^2 \\cdot\n(\\Delta T)^2,\n\\end{equation}\nwith equality if {\\bf d} is chosen to give the equiangular vector\n${\\bf u}_{\\mathcal A}$, $d_{\\mathcal A} = S_{\\mathcal A} w_{\\mathcal A}$, $d_{{\\mathcal\n    A}^c} = 0$. The Lasso operates to minimize $S(T)$ so we want\n$\\Delta S$ to be as negative as possible.  Lemma~\\ref{lem:lem7} says that if the\nsupport of {\\bf d} is not confined to ${\\mathcal A}_{10}$,\nthen $\\dot S(0)$\nexceeds the optimum value $-2 \\widehat C$; if it is confined, then\n$\\dot S(0) = -2 \\widehat C$ but $\\ddot S(0)$ exceeds the minimum value\n$2 A_{\\mathcal A}$ unless $d_{\\mathcal A}$ is proportional to $S_{\\mathcal A}\nw_{\\mathcal A}$ as in (\\ref{eqn5.21}).",
+   "plain": "(5.43) 保留局部 ΔT 正向下界 A² 及等角方向取等。区分方向支撑在 A 内和 A10 内外，末句最小二阶值照印 2A，不替换为 2A²，两列内积 −1/2，y=2(x1+x2)，原点处 D=(2,1) 同号，支撑合法而非等角。其二阶值 2/3 小于原句 2A=1，仅末句排印有问题，不否定 (5.43) 的 A²。反例只针对最后一句 2A 的最小二阶率，不否定 (5.43) 的 A² 项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_74",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_75": {
+   "id": "A3271.claim_75",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Constraint 1 · p.33 · aos183_xiv.tex lines 2440-2450",
+   "original": "\\begin{con}\n${\\mathcal A}_1 \\subseteq {\\mathcal A}$. This\nfollows from Lemma~\\ref{lem:lem4} since for sufficiently small $\\gamma$ the\nsubsequent Lasso coefficients (\\ref{eqn5.21}),\n\\begin{equation}\n\\widehat \\beta_{\\mathcal A} (\\gamma) = \\widehat \\beta_{\\mathcal A} + \\gamma\nS_{\\mathcal A} w_{\\mathcal A},\n\\end{equation}\nwill have $\\widehat \\beta_j (\\gamma) \\ne  0,  j \\in {\\mathcal\n A}_1$.\n\\end{con}",
+   "plain": "在任意有效常支撑开区间，左端非零列继续非零并包含在该支撑内，同时保留原坐标系数轨迹。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_75",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_76": {
+   "id": "A3271.claim_76",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Constraint 2 · p.33 · aos183_xiv.tex lines 2452-2464",
+   "original": "\\begin{con}\n${\\mathcal A} \\subseteq {\\mathcal A}_{10}$.\nLemma~\\ref{lem:lem7}, (\\ref{eqn5.45}) shows that the Lasso\nchoice~$\\widehat {\\bf d}$ in\n$\\bbeta(\\gamma) = \\widehat \\bbeta + \\gamma \\widehat {\\bf d}$ must have\nits nonzero support in ${\\mathcal A}_{10}$, or equivalently that\n$\\widehat \\bmu (\\gamma) = \\widehat \\bmu + \\gamma {\\bf u}_{\\mathcal A}$\nmust have ${\\bf u}_{\\mathcal A} \\in {\\mathcal L}(X_{{\\mathcal\nA}_{10}})$.  (It is\npossible that ${\\bf u}_{\\mathcal A}$ happens to equal ${\\bf u}_{\\mathcal B}$\nfor some ${\\mathcal B} \\supset {\\mathcal A}_{10}$, but that does not affect\nthe argument below.)\n\\end{con}",
+   "plain": "结点右侧支撑包含于原非零支撑和零系数中最大绝对相关者的并集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_76",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_77": {
+   "id": "A3271.claim_77",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Constraint 3 · p.33 · aos183_xiv.tex lines 2466-2473",
+   "original": "\\begin{con}\n$w_{\\mathcal A} = A_{\\mathcal A} {\\mathcal G}_{\\mathcal\n  A}^{-1} {\\bf 1}_{\\mathcal A}$  cannot have $\\sign (w_j) \\ne\n\\sign (\\widehat c_j)$ for any coordinate $j \\in {\\mathcal A}_0$. If\nit does, then $\\sign (\\widehat \\beta_j (\\gamma)) \\ne\n\\mbox{sign} (\\widehat c_j (\\gamma))$ for sufficiently small~$\\gamma$,\nviolating Lemma~\\ref{lem:lem5}.\n\\end{con}",
+   "plain": "新选支撑内原系数为零且绝对相关最大的项，w 的符号应与原始相关相同。未以 s_j w_j 代替印刷 w_j。w 只在所选支撑上有定义。在单列 y=−x、零起点，Lasso 全轨迹为 b(t)=−t 至 t=1，w 为正且当前原列相关为负。需和重新定向后两者均正的解释分开。lrStartSign 另证对原坐标的实际斜率 s·w 取符号时成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_77",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_78": {
+   "id": "A3271.claim_78",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Constraint 4 · p.33 · aos183_xiv.tex lines 2475-2481",
+   "original": "\\begin{con}\nSubject to Constraints 1--3, ${\\mathcal\n A}$ must minimize $A_{\\mathcal A}$. This follows from\nLemma~\\ref{lem:lem7} as in (\\ref{eqn5.51}),\nand the requirement that the Lasso curve~$S(T)$ declines at the\nfastest possible rate.\n\\end{con}",
+   "plain": "在前三约束且签名 Gram 解存在的任一候选支撑中，所选 A 的 A_A 最小。三列例中 c=(1,1,−1)，支撑 {1,2} 的 A=1/2，另选全体可得 Gram 解 (3,4,−2)，按印版原列符号满足限制 3，A=1/√5 更小。仅针对 w 与原列 c 比较的解释，重新定向 c 会使该候选不合格。auxDisplay78 在重定向坐标对新进入的权重取正时已证明最小化。此处所列反例只针对原文限制 3 按原列相关取符号的读法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_78",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_79": {
+   "id": "A3271.claim_79",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Simultaneous additions and active-set selection · p.33 · aos183_xiv.tex lines 2516-2529",
+   "original": "A LARS--Lasso algorithm is available even if the one-at-a-time\ncondition does not hold, but at the expense of additional computation.\nSuppose, for example,\n{\\it two} new members $j_1$ and $j_2$ are added to\nthe set $\\{ \\vert \\widehat c_j \\vert = \\widehat C\\}$, so ${\\mathcal A}_0 =\n\\{j_1, j_2\\}$. It is possible but not certain that ${\\mathcal A}_{10}$\ndoes not violate Constraint 3, in which case ${\\mathcal A} = {\\mathcal\n  A}_{10}$. However, if it does violate Constraint 3, then both possibilities\n${\\mathcal A} = {\\mathcal A}_1 \\cup \\{ j_1 \\}$ and ${\\mathcal A} = {\\mathcal A}_1 \\cup\n\\{ j_2\\}$ must be examined to see which one gives the smaller value of\n$A_{\\mathcal A}$. Since one-at-a-time computations, perhaps with some\nadded~{\\bf y} jitter, apply to all practical situations, the LARS\nalgorithm described in Section~\\ref{sec:sec7} is not equipped to handle\nmany-at-a-time problems.",
+   "plain": "两个并列新指标使 A₀ 恰为二元集合。先检查全体的限制 3，失败时在各增一个的可行候选间按 A 比较，保留可能相等。两列负相关同时达到绝对最大，解从零起步两个系数同时为负。若把限制 3 中印刷 w 与原列相关比较，整组被排除，却又非单列解。限于零起点与该符号约定，签名后重读限制 3 时无此冲突。不推及重定向后在同一坐标系比较符号的版本。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_79",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_80": {
+   "id": "A3271.claim_80",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Constraint I · p.34 · aos183_xiv.tex lines 2588-2599",
+   "original": "\\begin{conI*}\nThe vector ${\\bf v} \\in {\\mathcal S}_{\\mathcal A}^+$, the\nnonnegative simplex\n\\begin{equation}\n{\\mathcal S}_{\\mathcal  A}^+ = \\Biggl\\{{\\bf v} \\dvtx\n{\\bf v} = \\sum_{j \\in {\\mathcal\n A}} {\\bf x}_j P_j,  P_j \\geq 0,  \\sum_{j \\in {\\mathcal A}} P_j = 1\n\\Biggr\\}.\n\\end{equation}\nEquivalently, $\\gamma {\\bf v} \\in {\\mathcal C}_{\\mathcal A}$, the convex\ncone (\\ref{eqn3.12}).\n\\end{conI*}",
+   "plain": "在带符号列坐标上，计数总和 N>0 对应单纯形。等价方向使用原运动速度的仿射归一化及 γ>0；无此归一化时整条锥不等于单纯形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_80",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_81": {
+   "id": "A3271.claim_81",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Constraint II and equal decline rates · p.35 · aos183_xiv.tex lines 2608-2638",
+   "original": "\\begin{conII*}\nThe vector ${\\bf v}$ must be proportional to the\nequiangular vector ${\\bf u}_{\\mathcal B}$, (\\ref{eqn2.6}), that is,\n${\\bf v} = {\\bf\n v}_{\\mathcal B}$, (\\ref{eqn5.12}),\n\\begin{equation}\\label{eqn6.4}\n{\\bf v}_{\\mathcal B} = A_{\\mathcal B}^2 X_{\\mathcal B} {\\mathcal G}_{\\mathcal B}^{-1}\n{\\bf 1}_{\\mathcal B} = A_{\\mathcal B} {\\bf u}_{\\mathcal B}.\n\\end{equation}\n\\end{conII*}\nConstraint II amounts to requiring that the current correlations in\n${\\mathcal B}$ decline at an equal rate: since\n\\begin{equation}\\label{eqn6.5}\n\\widehat c_j (\\gamma) = {\\bf x}_j^\\prime ({\\bf y} - \\widehat \\bmu -\n\\gamma {\\bf v}) = \\widehat c_j - \\gamma {\\bf x}_j^\\prime {\\bf v},\n\\end{equation}\nwe need $X_{\\mathcal B}^\\prime {\\bf v} = \\lam {\\bf 1}_{\\mathcal B}$ for\nsome $\\lam > 0$, implying ${\\bf v} = \\lam {\\mathcal G}_{\\mathcal B}^{-1}\n{\\bf 1}_{\\mathcal B}$; choosing $\\lam = A_{\\mathcal B}^2$ satisfies Constraint\nII. Violating Constraint II makes the current correlations $\\widehat\nc_j(\\gamma)$ unequal so that the Stagewise algorithm as defined at\n(\\ref{eqn1.7}) could not proceed in direction ${\\bf v}$.\nEquation (\\ref{eqn6.4}) gives $X_{\\mathcal B}^\\prime {\\bf v}_{\\mathcal B} = A_{\\mathcal\n  B}^2 {\\bf 1}_{\\mathcal B}$, or\n\\begin{equation}\\label{eqn6.6}\n{\\bf x}_j^\\prime {\\bf v}_{\\mathcal B} = A_{\\mathcal B}^2 \\qquad\n\\mbox{for }\nj \\in {\\mathcal B}.\n\\end{equation}",
+   "plain": "残差沿 v 前进后的逐列相关为线性函数。B 单纯形上的正相等下降率等价于 v=A_B u_B，同时给出全部 Gram 等式。正文解释中少 X_B 的排印不替代 (6.4)。v 作为预测速度由 X 乘系数给出，λG⁻¹1 只用于系数；两者维数分开处理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_81",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_82": {
+   "id": "A3271.claim_82",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Constraint III · p.35 · aos183_xiv.tex lines 2640-2656",
+   "original": "\\begin{conIII*}\nThe vector ${\\bf v} = {\\bf v}_{\\mathcal\n  B}$ must satisfy\n\\begin{equation}\\label{eqn6.7}\n{\\bf x}_j^\\prime {\\bf v}_{\\mathcal B} \\geq A_{\\mathcal B}^2 \\qquad\n\\mbox{for }\nj \\in {\\mathcal A} - {\\mathcal B}.\n\\end{equation}\n\\end{conIII*}\nConstraint III follows from (\\ref{eqn6.5}). It says that the current\ncorrelations for members of ${\\mathcal A} = \\{ j \\dvtx \\vert \\widehat c_j\n\\vert = \\widehat C\\}$ {\\it not} in ${\\mathcal B}$ must decline at least as\nquickly as those in~${\\mathcal B}$. If this were not true, then ${\\bf\n  v}_{\\mathcal B}$ would not be an allowable direction for Stagewise\ndevelopment since variables in ${\\mathcal A} - {\\mathcal B}$ would immediately\nreenter (\\ref{eqn1.7}).",
+   "plain": "带符号列且起步时 A 上共同相关 C，未用列在所有正步不超过 B 共同相关，当且仅当其斜率满足 (6.7)。比较有符号直线，未宣称全程绝对相关仍相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_82",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_83": {
+   "id": "A3271.claim_83",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Largest support and strict inequality · p.35 · aos183_xiv.tex lines 2658-2667",
+   "original": "To obtain strict inequality in (\\ref{eqn6.7}), let ${\\mathcal B}_0\n\\subset {\\mathcal A}\n- {\\mathcal B}$ be the set of indices for which ${\\bf x}_j^\\prime {\\bf\n  v}_{\\mathcal B} = A_{\\mathcal B}^2$. It is easy to show that ${\\bf v}_{{\\mathcal\n    B} \\cup {\\mathcal B}_o} = {\\bf v}_{\\mathcal B}$. In other words,\nif we\ntake~${\\mathcal B}$ to be the {\\it largest} set having a given ${\\bf v}_{\\mathcal\n  B}$ proportional to its equiangular vector, then ${\\bf x}_j^\\prime\n{\\bf v}_{\\mathcal B} > A_{\\mathcal B}^2$ for\n$j \\in {\\mathcal A} - {\\mathcal B}$.",
+   "plain": "严格按相等内积定义被补回的 B₀，扩大到 B∪B₀ 后方向不变且外部严格不等，证明没有使用正锥条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_83",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_85": {
+   "id": "A3271.claim_85",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Projections (6.9)–(6.10) · p.36 · aos183_xiv.tex lines 2695-2717",
+   "original": "If ${\\bf u}_{\\mathcal A} \\in {\\mathcal C}_{\\mathcal A}$, then ${\\bf v} = {\\bf\n  v}_{\\mathcal A}$ obviously satisfies the three constraints. The\ninteresting situation for Theorem 2 is ${\\bf u}_{\\mathcal A} \\notin\n{\\mathcal C}_{\\mathcal A}$, which we now assume to be the case. Any subset\n${\\mathcal B} \\subset {\\mathcal A}$ determines a face of the convex cone of\ndimension~$\\vert {\\mathcal B} \\vert$, the face having $P_j > 0$ in (\\ref{eqn3.12})\nfor $j \\in {\\mathcal B}$ and $P_j = 0$ for $j \\in {\\mathcal A} - {\\mathcal B}$.\nThe orthogonal projection of ${\\bf u}_{\\mathcal A}$ into the linear\nsubspace ${\\mathcal L}(X_{\\mathcal B})$, say $\\mbox{Proj}_{{\\mathcal B}}({\\bf\n  u}_{\\mathcal A})$, is proportional to ${\\mathcal B}$'s equiangular vector\n${\\bf u}_{\\mathcal B}$: using (\\ref{eqn2.7}),\n\\begin{equation}\\label{eqn6.9}\n\\Proj_{\\mathcal B} ({\\bf u}_{\\mathcal A}) = X_{\\mathcal B} {\\mathcal G}_{\\mathcal\n  B}^{-1} X_{\\mathcal B}^\\prime {\\bf u}_{\\mathcal A} = X_{\\mathcal B} {\\mathcal\n  G}_{\\mathcal B}^{-1} A_{\\mathcal A} {\\bf 1}_{\\mathcal B} = (A_{\\mathcal A} / A_{\\mathcal B})\n  \\cdot {\\bf u}_{\\mathcal B},\n\\end{equation}\nor equivalently\n\\begin{equation}\\label{eqn6.10}\n\\Proj_{\\mathcal B}({\\bf v}_{\\mathcal A}) = (A_{\\mathcal A} / A_{\\mathcal B})^2\n{\\bf v}_{\\mathcal B}.\n\\end{equation}",
+   "plain": "若 u_A 已在非负锥，v_A 满足三约束。否则对任意非空真子集 B，用列空间内和残差正交同时表述 u_A、v_A 的两个投影公式。方向由 B 上唯一 Gram 解生成，保留比值及平方。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_85",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_86": {
+   "id": "A3271.claim_86",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 9, nearest face and normalized equiangular vector · p.36 · aos183_xiv.tex lines 2718-2739",
+   "original": "The nearest point to ${\\bf u}_{\\mathcal A}$ in ${\\mathcal C}_{\\mathcal A}$, say\n$\\widehat {\\bf u}_{\\mathcal A}$,\nis of the form $\\Sig_{\\mathcal A} {\\bf x}_j\n\\widehat P_j$ with $\\widehat P_j \\geq 0$. Therefore $\\widehat {\\bf\n  u}_{\\mathcal A}$ exists strictly within face $\\widehat {\\mathcal B}$, where\n$\\widehat {\\mathcal B} = \\{j \\dvtx \\widehat P_j > 0\\}$, and must equal\n$\\mbox{Proj}_{\\hat {\\mathcal B}} ({\\bf u}_{\\mathcal A})$. According to (\\ref{eqn6.9}),\n$\\widehat {\\bf u}_{\\mathcal A}$ is proportional to $\\widehat {\\mathcal B}$'s\nequiangular vector ${\\bf u}_{\\hat {\\mathcal B}}$, and also to ${\\bf\n  v}_{\\hat {\\mathcal B}} = A_{\\mathcal B} {\\bf u}_{\\mathcal B}$. In other words\n${\\bf v}_{\\hat {\\mathcal B}}$ satisfies Constraint II, and it obviously\nalso satisfies Constraint I. Figure~\\ref{fig8} schematically illustrates the\ngeometry.\n\\begin{figure}[h]\n\\includegraphics[scale=1.1]{183f09.eps}\n\\caption{The geometry of the\n    LARS--Stagewise modification.}\n\\label{fig8}\n\\end{figure}",
+   "plain": "对任意 u_A 在锥中的最近点及其非负系数，正支撑非空，投影等于到支撑列空间的正交投影，分别为 u_B 和 v_B 的指定倍数，v_B 属于正单纯形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_86",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_88": {
+   "id": "A3271.claim_88",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (6.19) and optimal squared-error decrease · p.38 · aos183_xiv.tex lines 2881-2894",
+   "original": "Consider proceeding forward from $\\widehat \\bmu$ along unit vector\n${\\bf u}$, $\\widehat \\bmu (\\gamma) = \\widehat \\bmu + \\gamma {\\bf u}$,\ntwo interesting choices being the LARS direction ${\\bf u}_{\\hat {\\mathcal\n    A}}$ and the Stagewise direction $\\widehat \\bmu_{\\hat {\\mathcal B}}$.\nFor ${\\bf u} \\in {\\mathcal L}(X_{\\hat {\\mathcal A}})$, the rate of change of\n$S(\\gamma) = \\Vert {\\bf y} - \\widehat \\bmu (\\gamma) \\Vert^2$ is\n\\begin{equation}\\label{eqn6.19}\n-\\frac{\\partial S(\\gamma)}{\\partial \\gamma} \\bigg|_0 = 2 \\widehat C\n  \\cdot \\frac{{\\bf u}_{\\mathcal A}^\\prime \\cdot {\\bf u}}{A_{\\hat {\\mathcal\n  A}}},\n\\end{equation}\n(\\ref{eqn6.19}) following quickly from (\\ref{eqn5.18}). This shows that the LARS\ndirection ${\\bf u}_{\\hat {\\mathcal A}}$ maximizes the instantaneous\ndecrease in $S$.",
+   "plain": "全部单位方向限于已重定向最大列的张成空间，计算真实残差平方导数并证明 LARS 方向最大化下降量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_88",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_89": {
+   "id": "A3271.claim_89",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (6.20) · p.39 · aos183_xiv.tex lines 2894-2901",
+   "original": "The ratio\n\\begin{equation}\\label{eqn6.20}\n\\frac{\\partial S_{\\rm Stage} (\\gamma)}{\\partial \\gamma} \\bigg|_0\n\\,\\Big/\\, \\frac{\\partial S_{\\rm LARS} (\\gamma)}{\\partial \\gamma}\n\\bigg|_0 = \\frac{A_{\\hat {\\mathcal A}}}{A_{\\hat {\\mathcal B}}},\n\\end{equation}\nequaling the quantity ``Cos'' in (\\ref{eqn6.15}).",
+   "plain": "Stagewise 方向来自实际锥投影的支撑面，LARS 与 Stagewise 分别求沿单位向量的导数，分母由 C>0 及 Gram 条件非零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_89",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_90": {
+   "id": "A3271.claim_90",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (6.21) · p.39 · aos183_xiv.tex lines 2902-2907",
+   "original": "The comparison goes the other way for the maximum absolute correlation\n$\\widehat C(\\gamma)$. Proceeding as in (\\ref{eqn2.15}),\n\\begin{equation}\\label{eqn6.21}\n- \\frac{\\partial \\widehat C(\\gamma)}{\\partial \\gamma} \\bigg|_0 =\n  \\min_{\\hat {\\mathcal A}} \\{ \\vert x_j^\\prime {\\bf u} \\vert \\}.\n\\end{equation}",
+   "plain": "最大绝对相关沿任意单位方向取右导数；保留印版每个内积绝对值。取已中心化四维一列、r=x、u=−x 时 C(t)=1+t，负右导数 −1 与印值 1 不等。该反例仅针对原式允许反向的量词，添加同号限制后不适用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_90",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_91": {
+   "id": "A3271.claim_91",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Correlation optimizer and (6.22) · p.39 · aos183_xiv.tex lines 2908-2918",
+   "original": "The argument for Lemma~\\ref{lem:lem9}, using Constraints II and III, shows\nthat ${\\bf u}_{\\hat {\\mathcal B}}$ maximizes (\\ref{eqn6.21})\nat $A_{\\hat {\\mathcal\n    B}}$, and that\n\\begin{equation}\\label{eqn6.22}\n\\frac{\\partial \\widehat C_{\\rm LARS}(\\gamma)}{\\partial \\gamma}\n\\bigg|_0  \\,\\Big/\\, \\frac{\\partial \\widehat C_{\\rm\n    Stage}(\\gamma)}{\\partial \\gamma} \\bigg|_0\n= \\frac{A_{\\hat {\\mathcal\n     A}}}{A_{\\hat {\\mathcal B}}}.\n\\end{equation}",
+   "plain": "同时写出 (6.21) 的印版绝对最小值最大化、真实最大相关负右导数最大化及 (6.22) 的导数比。二者区分，前式争议不自动判断后者。两列内积 −1/2，y=2(x1+x2)，取单位方向 (5x1−3x2)/7，最小绝对内积 11/14 大于 A_B=1/2。仅否定 (6.21) 的绝对值最大化，不否定 (6.22)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_91",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_92": {
+   "id": "A3271.claim_92",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "LARS computational order · p.39 · aos183_xiv.tex lines 2926-2941",
+   "original": "\\section{Computations.}\\label{sec:sec7}\nThe entire sequence of steps in the LARS algorithm with~$m<n$\nvariables requires $O(m^3 +nm^2)$ computations---the cost of a least\nsquares fit on $m$ variables.\nIn detail, at the $k$th of $m$ steps, we compute $m-k$ inner products $c_{jk}$\nof the nonactive ${\\bf x}_j$ with the current residuals to identify\nthe next active variable, and then invert the $k\\times k$ matrix $\\G_k=X_k'X_k$\nto find the next LARS direction.  We do this by updating the Cholesky\nfactorization $R_{k-1}$ of $\\G_{k-1}$ found at the previous step\n[\\citet{GVL83}]. At the final step $m$, we have computed the Cholesky\n$R=R_m$ for the full cross-product matrix, which is the dominant\ncalculation for a least squares fit. Hence the LARS sequence can be\nseen as a Cholesky factorization with a guided ordering of the\nvariables.",
+   "plain": "对 m<n，按稠密内积、残差、方向、Cholesky 增列与三角回代、候选筛选估基本标量工作上界，k 从 1 到 m。常数 24、阈值 1 全程对 n 一致。不是实测耗时或浮点误差证明。阈值及乘法常数独立于 n,m。按稠密乘加、增量 Cholesky 更新和回代的运算数核算，不表示实际运行秒数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_92",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_93": {
+   "id": "A3271.claim_93",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Cross-products, Lasso downdate and Stagewise cost · p.39 · aos183_xiv.tex lines 2942-2959",
+   "original": "The computations can be reduced further by recognizing that the inner\nproducts above can be updated at each iteration using the\ncross-product matrix $X'X$ and the current directions. For $m\\gg n$,\nthis strategy is counterproductive and is not used.\nFor the {\\em lasso} modification, the computations are similar, except\nthat occasionally one has to drop a variable, and hence {\\em downdate}\n$R_k$ [costing at most $O(m^2)$ operations per downdate].\nFor the {\\em stagewise}\nmodification of LARS, we need to check at each iteration that the\ncomponents of $w$ are all positive.  If not, one or more variables are\ndropped [using the {\\em inner loop} of the NNLS algorithm described in\n\\citet{LH74}], again requiring downdating of $R_k$.  With\nmany\ncorrelated variables, the stagewise version can take many more steps\nthan LARS because of frequent dropping and adding of variables,\nincreasing the computations by a factor up to 5 or more in extreme\ncases.",
+   "plain": "Gram 交叉积更新逐列精确证明，Givens 删除第 i 列逐行至 k 的稠密旋转开销以 16m² 控制。原文“极端情形 5 倍或更多”无实测工作负载及硬上界，不虚设 5 倍上界。复杂度结论仅是每次删除的上界。没有从中推出总步数的确定常数界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "prove_claim_93",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_94": {
+   "id": "A3271.claim_94",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Saturation, centered rank and cubic cost · p.40 · aos183_xiv.tex lines 2961-2971",
+   "original": "The LARS algorithm (in any of the three states above) works\ngracefully for the case where there are many more variables than\nobservations: $m\\gg n$. In this case\nLARS terminates at the saturated least squares fit after $n-1$ variables\nhave entered the active set [at a cost of $O(n^3)$ operations]. (This\nnumber is $n-1$ rather than $n$, because the columns of $X$ have been\nmean centered, and hence it has row-rank $n-1$.)\nWe make a few more remarks\nabout the $m\\gg n$ case in\nthe {\\em lasso} state:\n\\begin{enumerate}",
+   "plain": "另列 m≫n 情形，用对每个充分大 n 的任意充分大 m（允许阈值依赖 n）写满秩、饱和终止和统一三次上界。任意高维复制一根中心化单位列时，预测前两坐标必相同，不能张成所有中心化向量。仅证伪“仅中心化即有秩 n−1”，不判断另加满秩假设的情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_94",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_95": {
+   "id": "A3271.claim_95",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Lasso nonzero bound in the wide case · p.40 · aos183_xiv.tex lines 2972-2976",
+   "original": "\\item The LARS algorithm continues to provide Lasso solutions along\nthe way, and the final solution highlights the fact that a Lasso fit\ncan have no more than $n-1$ (mean centered) variables with nonzero\ncoefficients.",
+   "plain": "分开处理 LARS 所选解和一般 Lasso 最优解。对任意高、宽阈值，重复中心化单位列，全 1 系数生成中心化响应，t 取其一范数，全项非零且损失零。仅证伪未限定为极点或一般位置的一般上限，不否定稀疏最优解的存在。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_95",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3271.claim_99": {
+   "id": "A3271.claim_99",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Multiple points and discontinuity · p.45 · aos183_xiv.tex lines 3343-3354",
+   "original": "\\section{Global continuity and Lemma~\\ref{prop:regularity}.}\n\\label{sec:glob-cont-prop}\nWe shall call ${\\bf y}_0$ a multiple point at step $k$ if two or more\nvariables enter at the same time. Lemma~\\ref{lem:singlepoint} shows\nthat such points form a set of measure zero, but they can and do cause\ndiscontinuities in $\\hat \\bmu_{k+1}$ at ${\\bf y}_0$ in general.\nWe will see, however, that the positive cone condition prevents such\ndiscontinuities.",
+   "plain": "同时进入至少两列为多重点。对每个可比较步骤断言该集合 Lebesgue 零测，存在在下一步不连续的设计，同时正锥条件排除这类不连续。尚需证明多重点全体为零测集，并在同一索引约定下区分一般不连续实例与正锥连续性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚需证明多重点全体为零测集，并在同一索引约定下区分一般不连续实例与正锥连续性。"
+  },
+  "A3271.claim_100": {
+   "id": "A3271.claim_100",
+   "form": "A3271",
+   "paper": "math/0406456",
+   "user": "wanghaoyu-hue",
+   "label": "Remark A.1 · p.46 · aos183_xiv.tex lines 3462-3474",
+   "original": "\\begin{rem}\nWe say that a function $g\\dvtx\n\\mathbb{R}^n \\rightarrow \\mathbb{R}$ is \\textit{almost differentiable}\nif it is absolutely continuous on almost all line segments parallel to\nthe coordinate axes, and its partial derivatives (which consequently\nexist a.e.) are locally integrable.\nThis definition of almost differentiability appears\nsuperficially to be weaker than that given by Stein, but it is in fact\nprecisely the property used in his proof. Furthermore, this definition\nis equivalent to the standard definition of weak differentiability\nused in analysis.\n\\end{rem}",
+   "plain": "在正维实坐标空间，原定义取几乎所有坐标平行线段绝对连续且偏导局部可积，标准弱导数按所有紧支光滑试验函数定义。保留同一个函数的等价性，另选几乎处处相同的良好代表是待辨条件。一维原点尖点函数处处与零相同仅原点例外，弱导为零却无逐点 ACL。只针对原函数的点值解释；若按几乎处处等价类另选代表，反例不适用。单点指示函数与零几乎处处相同，弱导为零，原点处不连续。若允许选取绝对连续的等价代表便不是反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3271,
+    "at": "2026-12-13T13:12:26Z",
+    "module": "Audit.A3271",
+    "name": "refute_claim_100",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
      "harness_version": "unknown",
      "effort": "unknown"
     }
