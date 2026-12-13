@@ -45313,6 +45313,31 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3224": {
+   "id": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "issue": 3224,
+   "at": "2026-12-13T12:42:45Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Claim 4",
+     "why": "第20页 Case 2.2 用 φ₁(f)∈𝓗 定义颜色集 C_huge，前者是颜色，后者是边族，条件中没有待判颜色 c。第21页 Claim 4 的允许颜色恰为 C 去掉该集。前一情形按 φ₁(f)=c 选色，直接照搬会改变印版。把颜色另编码成边集合、把 if 读成等价或只读成充分条件，分别改变可选色集，甚至使预留色集的存在条件落空。核对正文、早稿和作者存档后无法唯一确定两类对象如何比较，候选读法保留在 r49version，均未冒充原命题。"
+    },
+    {
+     "label": "Proximity and colouring types after Definition 11.1",
+     "why": "第37页 Definition 11.1 后的三处 close 未指定统一距离或各自阈值。第2页近射影平面的渐近边数、定义2.2的满性、难匹配条件分别解释了三类图的动机，但不能唯一确定给定有限图与着色属于哪一侧。把足够接近直接定义成分类条件，会把原段所声称的蕴含变成定义。核对第6、37、38页、作者早稿及综述后仍不能忠实确定三组前提，保留各个有明确定义的分类和引理。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -238858,6 +238883,1908 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A3224.claim_1": {
+   "id": "A3224.claim_1",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.1 · p.1 · efl.tex 177-181",
+   "original": "\\begin{theorem}\\label{main-thm}\n    For every sufficiently large $n$, every linear hypergraph $\\cH$ on $n$ vertices has chromatic index at most $n$.\n\\end{theorem}",
+   "plain": "统一阈值 N 后所有 n 点线性简单超图存在至多 n 色正常边着色。 先选与超图无关的统一阈值。有限点任意编号，n 为 V 的势，边为子集，各异边的交至多一点。空超图满足前提。尚缺从各分支合并到精确 n 色的证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "先选与超图无关的统一阈值。有限点任意编号，n 为 V 的势，边为子集，各异边的交至多一点。空超图满足前提。尚缺从各分支合并到精确 n 色的证明。"
+  },
+  "A3224.claim_2": {
+   "id": "A3224.claim_2",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.2 · p.2 · efl.tex 227-231",
+   "original": "\\begin{theorem}\\label{main-thm-2}\n    For every $\\delta > 0$, there exist $n_0, \\sigma > 0$ such that the following holds. For any $n \\geq n_0$, if $\\cH$ is an $n$-vertex linear hypergraph with maximum degree at most $(1-\\delta)n$ such that the number of edges of size $(1 \\pm \\delta)\\sqrt{n}$ in $\\cH$ is at most $(1-3\\delta)n$, then the chromatic index of $\\cH$ is at most $(1-\\sigma)n$.\n\\end{theorem}",
+   "plain": "先取任意 δ>0，再取 N,σ>0；最大度和闭区间 FPP 边数两上界同在，至多 (1−σ)n 色。 两条计数上限同时成立。δ 正且无另设上界，δ>1/3 使第二条前提不可能，小 δ 时可取无边图。尚缺全域内统一的正节省量 σ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "两条计数上限同时成立。δ 正且无另设上界，δ>1/3 使第二条前提不可能，小 δ 时可取无边图。尚缺全域内统一的正节省量 σ。"
+  },
+  "A3224.claim_3": {
+   "id": "A3224.claim_3",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.3 · p.2 · efl.tex 245-249",
+   "original": "\\begin{theorem}\\label{weak-stability-thm}\n    For every $\\eps > 0$, there exist $n_0, \\eta > 0$ such that the following holds.  For any $n \\geq n_0$, if $\\cH$ is an $n$-vertex linear hypergraph with maximum degree at most $\\eta n$ and no edge $e\\in \\cH$ such that $\\eta \\sqrt n < |e| < \\sqrt n / \\eta$, then the chromatic index of $\\cH$ is at most $\\eps n$.\n\\end{theorem}",
+   "plain": "固定 ε，选 N,η；最大度至多 ηn，边数值避开开区间 (η√n,√n/η)，至多 εn 色。 两个端点均允许。可取无边图，η 在给定 ε 后选定。尚缺对避开该开区间的所有高低边族同时用 εn 色的证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "两个端点均允许。可取无边图，η 在给定 ε 后选定。尚缺对避开该开区间的所有高低边族同时用 εn 色的证明。"
+  },
+  "A3224.claim_4": {
+   "id": "A3224.claim_4",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.1 · p.8 · efl.tex 955-965",
+   "original": "\\begin{theorem}[Weighted Chernoff's inequality~\\cite{CL2002}]\\label{thm:chernoff}\nLet $c_1 , \\dots , c_m > 0$ be real numbers, let $X_1 , \\dots , X_m$ be independent random variables taking values $0$ or $1$, let $X \\coloneqq \\sum_{i=1}^{m} c_i X_i$ and let $C \\coloneqq \\max_{i \\in [m]} c_i$. Then,\n\\begin{equation*}\n\t\\mathbb{P}(|X - \\mathbb{E}(X)| \\geq t) \\leq 2 e^{\\frac{-t^2}{2C(\\mathbb{E}[X] + t/3)}}.\n\\end{equation*}\n\\end{theorem}",
+   "plain": "有限 Bernoulli 联合律枚举全部成功坐标子集，包含 p=0,1。权正且 C 可达，阈值 t>0，尾事件 ≥，分母为 2C(μ+t/3)。 t 按正偏差量，Chung–Lu 所引证明的尾方向与本处一致。联合分布以成功集枚举。由指数矩分解分控上下尾，单独处理均值零及退化概率，保留非严格尾事件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_5": {
+   "id": "A3224.claim_5",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.2 · p.9 · efl.tex 987-991",
+   "original": "\\begin{theorem}[Ehard, Glock, and Joos~\\cite{EGJ2020}]\\label{thm:egj}\nLet $r \\geq 2$ be an integer, and let $\\varepsilon \\coloneqq 1/(1500r^2)$. There exists $\\Delta_0$ such that the following holds for all $\\Delta \\geq \\Delta_0$. Let $\\cH$ be an $r$-uniform linear hypergraph with $\\Delta(\\cH) \\leq \\Delta$ and $e(\\cH) \\leq \\exp(\\Delta^{\\eps^2})$. Let $\\cF^*$ be a set of subsets of $V(\\cH)$ such that $|\\cF^*| \\leq \\exp(\\Delta^{\\varepsilon^2})$ and $\\sum_{v \\in S}d_\\cH(v) \\geq \\Delta^{26/25}$ for any $S \\in \\cF^*$. Then, there exists a matching $M_0$ in $\\cH$ such that  for any $S \\in \\cF^*$, we have $|S \\cap V(M_0)| = (1 \\pm \\Delta^{-\\varepsilon^2})\\sum_{v \\in S}d_\\cH(v)/\\Delta$.\n\\end{theorem}",
+   "plain": "r≥2，Δ 阈值后，边数和集合数均受同一指数上界，每集合度和至少 Δ^(26/25)，同一个匹配同时满足所有相对误差界。 边数和测试族的上限相同，指数含 ε²。归一化分母在正阈值之后。测试族可空，非空族需同时满足所有相对误差，未完成这一匹配存在性证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "边数和测试族的上限相同，指数含 ε²。归一化分母在正阈值之后。测试族可空，非空族需同时满足所有相对误差，未完成这一匹配存在性证明。"
+  },
+  "A3224.claim_6": {
+   "id": "A3224.claim_6",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 4.3 · p.9 · efl.tex 1009-1013",
+   "original": "\\begin{corollary}\\label{cor:sparse_egj}\nLet $0 < 1 / n_0 \\ll 1 / r, \\kappa , \\gamma < 1$. For any integer $n \\geq n_0$, let $\\cH$ be an $r$-uniform linear $n$-vertex hypergraph such that every vertex has degree $(1 \\pm \\kappa)D$, where $D \\geq n^{1/100}$. Let $\\mathcal{F}$ be a set of subsets of $V(\\cH)$ such that $|\\mathcal{F}| \\le n^{2 \\log n}$. Then there exists a matching $M$ of $\\cH$ such that for any $S \\in \\cF$ with $|S| \\geq D^{1/20}$, we have $|S \\setminus V(M)| = (\\gamma \\pm 4 \\kappa)|S|$.\n\\end{corollary}",
+   "plain": "1/N ≪ 1/r,κ,γ；r 一致，D≥n^(1/100)。集合数 ≤n^(2 log n)，大小≥D^(1/20) 的所有集合未覆盖数在 (γ±4κ)|S| 中。 r≥2。两侧度误差相对于 D，结论误差相对于集合自身大小。可由完全图取 D=n−1。尚缺在同一匹配上控制全族未覆盖点数的证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "r≥2。两侧度误差相对于 D，结论误差相对于集合自身大小。可由完全图取 D=n−1。尚缺在同一匹配上控制全族未覆盖点数的证明。"
+  },
+  "A3224.claim_7": {
+   "id": "A3224.claim_7",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.4 · p.9 · efl.tex 1069-1087",
+   "original": "\\begin{lemma}\\label{lem:embed}\nLet $0 < 1/N_0, 1/D_0, 1/C_0 \\ll 1/r \\leq 1/3$, where $r\\in\\mathbb N$.  Let $N \\geq N_0$, let $C \\geq C_0$, let $D \\geq D_0$, and let $\\cH$ be an $N$-vertex linear multi-hypergraph with $\\Delta(\\cH) \\leq D$.  If every $e\\in\\cH$ satisfies $|e| \\leq r$, then there exists an $r$-uniform linear hypergraph $\\cH_{\\rm unif}$ such that the following hold.\n\\begin{itemize}\n    \\item[\\mylabel{E1}{(\\ref{lem:embed}.1)}] $\\cH \\subseteq \\cH_{\\rm unif}|_{V(\\cH)}$ and $\\cH_{\\rm unif}|_{V(\\cH)} \\setminus \\cH$ only contains singleton edges.\n    \\item[\\mylabel{E2}{(\\ref{lem:embed}.2)}]For any $v \\in V(\\cH_{\\rm unif})$, $D-C \\leq d_{\\cH_{\\rm unif}}(v) \\leq D$. Moreover, if $d_{\\cH}(v) \\geq D-C$ for $v \\in V(\\cH)$, then $d_{\\cH_{\\rm unif}}(v) = d_{\\cH}(v)$.\n    \\item[\\mylabel{E3}{(\\ref{lem:embed}.3)}] $v(\\cH_{\\rm unif}) \\leq r(r-1)^2 D^3 N$.\n\\end{itemize}\n\\end{lemma}",
+   "plain": "固定秩 r≥3，三重阈值后要求扩充为 r 元线性超图，同时满足 E1 的限制关系、E2 的逐点度数及 E3 的总点数界。 仅指第3节允许空子集的逐字读法。r=3，任取越过阈值的 N=D=C，唯一边为空集且仅一份。限制删去空迹，E1 要求保留该边，故矛盾。D、C 按第4节 D² 份构造取整。若依通常的非空边约定，此证据不适用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_8": {
+   "id": "A3224.claim_8",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.5 · p.9 · efl.tex 1107-1111",
+   "original": "\\begin{theorem}[Vizing~\\cite{vizing1965}]\\label{thm:vizing}\nEvery graph $G$ with $\\Delta(G) \\leq D$ satisfies $\\chi'(G) \\leq D + 1$.  Moreover, if $G$ contains at most two vertices of degree $D$, then $\\chi'(G) \\leq D$.\n\\end{theorem}",
+   "plain": "图最大度至多 D，先得 D+1 色，度恰 D 的点最多两个时得 D 色。 D 为非负整数度界。以边数归纳，移去一边后用缺色集合、最小违反 Hall 条件的点集及双色连通分量换色延拓。第二条在达到 D 的点至多两个时成立。无边情形含 D=0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_9": {
+   "id": "A3224.claim_9",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.6 · p.9 · efl.tex 1125-1129",
+   "original": "\\begin{theorem}[Kahn~\\cite{kahn1996asymptotically}]\\label{thm:kahn}\nLet $0 < {1}/{D_0} \\ll  \\alpha, {1}/{r} < 1$, and let $D \\geq D_0$. Let $\\cH$ be a linear hypergraph such that $\\Delta(\\cH) \\leq D$, and every $e\\in\\cH$ satisfies $|e| \\leq r$. Let $C$ be a set with $|C| \\geq (1+\\alpha)D$, and for each $e \\in \\cH$, let $C(e) \\subseteq C$ and $|C(e)| \\leq \\alpha D / 2$. Then there exists a proper edge-colouring $\\phi : \\cH \\to C$ such that $\\phi(e) \\notin C(e)$ for each $e \\in \\cH$.\n\\end{theorem}",
+   "plain": "两层等级和度、边大小限制。有限调色板至少 (1+α)D，每边排除至多 αD/2 色，同一个正常染色逐边避开。 D 可为实数度界，秩 r 为整数。各边禁色至多 αD/2。有限边只需有限颜色，给定无限色集也可保留全部有限禁色和足量额外颜色。禁集可空，尚缺同时逐边避色的列表着色证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "D 可为实数度界，秩 r 为整数。各边禁色至多 αD/2。有限边只需有限颜色，给定无限色集也可保留全部有限禁色和足量额外颜色。禁集可空，尚缺同时逐边避色的列表着色证明。"
+  },
+  "A3224.claim_10": {
+   "id": "A3224.claim_10",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.7 · p.10 · efl.tex 1151-1157",
+   "original": "\\begin{theorem}[Lov\\'asz~\\cite{lovasz1970}]\\label{thm:gf_factor}\nLet $G$ be a graph, and let $f,g : V(G) \\to \\mathbb{Z}$ be integer functions such that $0 \\leq g(x) < f(x) \\leq d_G(x)$ for each $x \\in V(G)$. Then there exists a $(g,f)$-factor in $G$ if and only if for all disjoint subsets $S,T \\subseteq V(G)$,\n$\\sum_{s \\in S} f(s) + \\sum_{t \\in T} (d_G(t) - g(t)) \\geq e_G(S,T)$.\n\\end{theorem}",
+   "plain": "任意满足度序的整数函数，因子存在等价于所有不交 S,T 的和式，包括空集合。 整数值域允许写差值，严格 g<f 排除孤点。单边图可取 g=0、f=1。尚缺对所有不交集合的割不等式与因子存在的双向证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "整数值域允许写差值，严格 g<f 排除孤点。单边图可取 g=0、f=1。尚缺对所有不交集合的割不等式与因子存在的双向证明。"
+  },
+  "A3224.claim_11": {
+   "id": "A3224.claim_11",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.1 · p.10 · efl.tex 1173-1177",
+   "original": "\\begin{lemma}\\label{extremal-case-lemma}\nLet $0 < 1/n_0 \\ll \\delta \\ll 1$, and let $n \\geq n_0$. If $\\cH$ is an $n$-vertex linear hypergraph where every $e\\in \\cH$ satisfies $|e| \\geq (1 - \\delta)\\sqrt n$, then $\\cH$ has a proper edge-colouring with $n$ colours, where each colour is assigned to at most two edges.\n\\end{lemma}",
+   "plain": "所有边至少 (1−δ)√n，至多 n 色且每色至多两边。 正阶阈值随 δ，边长只设下限。空族可行。尚缺从各项有用对估计推出全域每色最多两边的着色。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "正阶阈值随 δ，边长只设下限。空族可行。尚缺从各项有用对估计推出全域每色最多两边的着色。"
+  },
+  "A3224.claim_12": {
+   "id": "A3224.claim_12",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Observation 5.2 · p.10 · efl.tex 1185-1199",
+   "original": "\\begin{obs}\\label{lem:chromindex}\nLet $\\cH$ be an $n$-vertex linear hypergraph. If there is a matching $N$ in $\\overline{L(\\cH)}$ of size $e(\\cH) - n$, then $\\cH$ has a proper edge-colouring with $n$ colours, where each colour is assigned to at most two edges.\n\\qed\n\\end{obs}",
+   "plain": "补线图匹配由不交的二边集合编码，大小与 n 相加为总边数，得每色最多两边的 n 着色。 补线图上的 t 条匹配边对应 2t 条互异超边，逐对不交。用 t+n=e(H) 避免自然数减法截断，每对合用一色，其余单独上色。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_13": {
+   "id": "A3224.claim_13",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.3 · p.10 · efl.tex 1209-1215",
+   "original": "\\begin{proposition}\n\\label{lem:chromindex0}\nLet $\\cH$ be an $n$-vertex linear hypergraph, and let $t \\coloneqq e(\\cH) - n$.  If $e_1 , \\dots , e_{2t} \\in \\cH$ are distinct pairwise intersecting edges such that $\\{e_{2i-1}, e_{2i}\\}$ is a useful pair for each $i \\in [t]$, then $\\cH$ has a proper edge-colouring with $n$ colours, where each colour is assigned to at most two edges.\n\\end{proposition}",
+   "plain": "2t 条边用从零起的自然数编号，互异且两两相交，每对 (2i,2i+1) 有用，得双边颜色上限。 每对的两端按布尔值编号。共同邻居至多 n−2。e(H)≥n 时 t 为精确差，低于 n 时直接逐边异色，取 t=0 不产生反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_14": {
+   "id": "A3224.claim_14",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.4 · p.10 · efl.tex 1237-1243",
+   "original": "\\begin{proposition}\\label{lem:chromindex1}\nLet $\\cH$ be an $n$-vertex linear hypergraph, and let $\\{A,B \\}$ be a partition of $\\cH$ such that $|A|+|B|-n \\leq |A|/4$.\nIf for every distinct intersecting $e,f \\in A$, the pair $\\{e, f\\}$ is useful, then $\\cH$ has a proper edge-colouring with $n$ colours, where each colour is assigned to at most two edges.\n\\end{proposition}",
+   "plain": "A、B 不交并，计数不等式乘 4 移项保留负差；A 内相交异边均有用，得同结论。 A 与 B 分割全部边。乘四移项保留 e(H)≤n 情形，A 内只检查相异且相交的边。由补线图匹配及剩余有用对构造着色。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_15": {
+   "id": "A3224.claim_15",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.5 · p.11 · efl.tex 1293-1307",
+   "original": "\\begin{proposition}\\label{na-prop}\n  Let $0 < 1/n_0 \\ll \\delta \\ll 1$, let $n \\geq n_0$, and let $k \\in \\mathbb N$ satisfy \\eqref{eqn:rangen}.  Let $\\cH$ be an $n$-vertex linear hypergraph where every $e\\in\\cH$ satisfies $|e|\\geq (1 - \\delta)\\sqrt n$, and let $e, f \\in \\cH$ be distinct intersecting edges of size at most $k$.  Let $w \\in e\\cap f$, and let $m$ be the number of edges of size at most $k - 1$ containing $w$.  If either\n  \\begin{enumerate}[(i)]\n      \\item\\label{na-prop:(k-1)-edge} at least one of $e$ or $f$ has size at most $k - 1$ or\n      \\item\\label{na-prop:m-bound} $m \\leq 1/(3\\delta)$,\n  \\end{enumerate}\n  then $\\{e, f\\}$ is a useful pair.\n\\end{proposition}",
+   "plain": "k 取完整 (5.1) 范围，e,f 为不同相交边且各至多 k，任取公共点，短边条件或穿该点短边数门限推出有用。 k 满足 (5.1)，n 达足够大阈值。两边相异且交于 w，整数边长小于 k 等价于至多 k−1，m 只数通过 w 的短边。保留两个充分条件的析取。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_16": {
+   "id": "A3224.claim_16",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6.1 · p.13 · efl.tex 1601-1637",
+   "original": "\\begin{theorem}\\label{large-edge-thm}\n  Let $0 < 1/n_0 \\ll 1/r_0 \\ll  1/r_1, \\beta \\ll \\gamma_1 \\ll \\sigma \\ll \\delta \\ll \\gamma_2\\ll 1$, and let $n \\geq n_0$.\n  If $\\mathcal H$ is an $n$-vertex linear hypergraph where every $e\\in \\cH$ satisfies $|e| > r_1$, then at least one of the following holds:\n  \\begin{enumerate}[(\\ref{large-edge-thm}:a), topsep = 6pt]\n    \\item There exists a proper edge-colouring of $\\mathcal H$ using at most $(1 - \\sigma)n$ colours such that\n    \\begin{enumerate}[(i)]\n    \\item\\label{non-extremal-huge-edge} every colour assigned to a huge edge is assigned to no other edge,\n    \\item\\label{non-extremal-medium-bound} every medium edge is assigned a colour from a set $C_{\\mathrm{med}}$ of size at most $\\gamma_1 n$ such that for every $c\\in C_{\\mathrm{med}}$, at most $\\gamma_1 n$ vertices are incident to an edge coloured $c$, and\n    \\item\\label{non-extremal-colour-class-bound} for every colour $c\\notin C_{\\mathrm{med}}$ not assigned to a huge edge, at most $\\beta n$ vertices are incident to an edge coloured $c$.\n    \\end{enumerate}\\label{non-extremal-colouring}\n  \\item There exists a set of FPP-extremal edges of volume at least $1 - \\delta$ and a proper edge-colouring of $\\cH$ using at most $n$ colours such that\n    \\begin{enumerate}[(i)]\n    \\item\\label{extremal-huge-edge} for every colour $c$ assigned to a huge edge, at most $\\delta n$ vertices are incident to an edge coloured $c$,\n    \\item\\label{extremal-medium-bound} every medium edge is assigned a colour from a set $C_{\\mathrm{med}}$ of size at most $\\gamma_2 n$ such that for every $c\\in C_{\\mathrm{med}}$, at most $\\gamma_1 n$ vertices are incident to an edge coloured $c$, and\n    \\item\\label{extremal-colour-class-bound} for every colour $c\\notin C_{\\mathrm{med}}$ not assigned to a huge edge, at most $\\beta n$ vertices are incident to an edge coloured $c$.\n    \\end{enumerate}\\label{extremal-colouring}\n  \\end{enumerate}\n\\end{theorem}",
+   "plain": "八组层级。A 与 B 分支各有一套染色和中边色集。B 分支区分 γ₂n 种颜色与每色 γ₁n 个顶点，保留 FPP 子族体积门限。 两类候选着色各自存在。特大边阈值为 βn/4，分支 B 的中边调色板至多 γ₂n，每色接触点数至多 γ₁n。可取无边图。尚未完成所有情形下至少一类着色存在的证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "两类候选着色各自存在。特大边阈值为 βn/4，分支 B 的中边调色板至多 γ₂n，每色接触点数至多 γ₁n。可取无边图。尚未完成所有情形下至少一类着色存在的证明。"
+  },
+  "A3224.claim_17": {
+   "id": "A3224.claim_17",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 6.2 · p.14 · efl.tex 1683-1717",
+   "original": "\\begin{lemma}[Reordering lemma]\\label{reordering-lemma}\n  Let $0 < 1/r_1 \\ll \\tau, 1/K$ where $\\tau < 1$, $K \\geq 1$, and $1 - \\tau - 7\\tau^{1/4}/K > 0$.\n  If $\\cH$ is an $n$-vertex linear hypergraph where every $e\\in \\cH$ satisfies $|e| \\geq r_1$, then there exists a linear ordering $\\ordering$ of the edges of $\\cH$ such that at least one of the following holds.\n  \\begin{enumerate}[(\\ref{reordering-lemma}:a), topsep = 6pt]\n  \\item Every $e\\in\\cH$ satisfies $\\fwddeg(e) \\leq (1 - \\tau)n$.\\label{reordering-good}\n  \\item There is a set $W\\subseteq \\cH$ such that\n    \\begin{enumerate}[(W1)]\n    \\item\\label{W-max-size} $\\max_{e\\in W}|e| \\leq (1 + 3\\tau^{1/4}K^{4})\\min_{e\\in W}|e|$ and\n    \\item\\label{W-volume} $\\vol_{\\cH}(W) \\geq \\frac{(1 - \\tau - 7\\tau^{1/4}/K)^2}{1 + 3\\tau^{1/4}K^4}$.\n    \\end{enumerate}\n    Moreover, if $e^*$ is the last edge of $W$, then\n    \\begin{enumerate}[(O1)]\n    \\item for all $f\\in \\cH$ such that $e^*\\ordering f$ and $f\\neq e^*$, we have $\\fwddeg(f) \\leq (1 - \\tau)n$ and\\label{ordering-goodness}\n    \\item for all $e,f\\in \\cH$ such that $f\\ordering e \\ordering e^*$, we have $|f| \\geq |e|$\\label{ordering-by-size} (and in particular, $|e^*| = \\min_{e \\in W}|e|$).\n    \\end{enumerate}\n    \\label{reordering-volume}\n  \\end{enumerate}\n\\end{lemma}",
+   "plain": "τ,K 的正性条件。存在全序，或所有前度满足界，或存在非空 W 和末项，含精确体积、边长界、末项后前度界及之前非增性。 排列编码为在边集上单射的秩。W 末边本身计入非增前缀，后段严格在其后。K≥1，体积用无序点对。大 r 时有边即 n≥2。尚缺达到指定体积下界的重排构造。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "排列编码为在边集上单射的秩。W 末边本身计入非增前缀，后段严格在其后。K≥1，体积用无序点对。大 r 时有边即 n≥2。尚缺达到指定体积下界的重排构造。"
+  },
+  "A3224.claim_18": {
+   "id": "A3224.claim_18",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 6.3 · p.14 · efl.tex 1733-1751",
+   "original": "\\begin{proposition}\\label{fwdnbr-prop}\n  Let $\\alpha_1, \\alpha_2, \\tau \\geq 0$.  Let $\\cH$ be an $n$-vertex linear hypergraph where every $e\\in\\cH$ satisfies $|e|\\geq 1 + \\alpha_2$.  Let $e\\in \\cH$, let $r\\coloneqq |e|$, let $F_1 \\subseteq \\{f \\in N(e) : |f| \\geq (1 + \\alpha_1)r\\}$, let $F_2 \\subseteq \\{f \\in N(e) : (1 + \\alpha_1)r > |f| \\geq r / (1 + \\alpha_2)\\}$, let $m_1 \\coloneqq |F_1|$, and let $m_2 \\coloneqq |F_2|$.  If $r > 1 + \\alpha_2$, then\n  \\begin{equation}\\label{fwddeg-inequality}\\tag{i}\n    (1 + \\alpha_1)m_1 + \\frac{m_2}{1 + \\alpha_2} \\leq n + \\frac{(1 + \\alpha_2)n}{r - 1 - \\alpha_2}.\n  \\end{equation}\n  Moreover, if $m_1 + m_2 \\geq (1 - \\tau)n$ and $\\alpha_1 > 0$, then\n  \\begin{equation}\\label{fwddeg-far-bound}\\tag{ii}\n    m_1 \\leq \\left(\\tau + \\frac{(1 + \\alpha_2)(1 + \\alpha_2 r)}{r - 1 - \\alpha_2}\\right)\\frac{n}{\\alpha_1}.\n  \\end{equation}\n\\end{proposition}",
+   "plain": "任意两个邻居子族。证明明确 additionally，第二式继承 r>1+α₂，保留全部分母及阈值。 两族是任意子集，公共分界在第一族侧取等。证明写 additionally，第二式沿用 r>1+α₂，并另需 α₁>0。只在正分母处清分母，按线性相交统计外点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_19": {
+   "id": "A3224.claim_19",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6.4 · p.16 · efl.tex 1957-1961",
+   "original": "\\begin{theorem}[Molloy and Reed~\\cite{MR02}]\\label{local-sparsity-lemma}\n  Let $0 < 1/\\Delta \\ll \\zeta \\leq 1$.  Let $G$ be a graph with $\\Delta(G) \\leq \\Delta$.  If every $v\\in V(G)$ satisfies $e(G[N(v)]) \\leq (1 - \\zeta)\\binom{\\Delta}{2}$, then $\\chi(G) \\leq (1 - \\zeta/e^6)\\Delta$.\n\\end{theorem}",
+   "plain": "1/Δ≪ζ≤1，每邻域诱导边数至多 (1−ζ)C(Δ,2)，顶点染色用 exp(1)^6。 逐顶点检查邻域诱导边数。Δ 取充分大的度界，二项系数写为 Δ(Δ−1)/2。空边图允许。尚缺从局部稀疏性推到含 e⁶ 的统一顶点染色界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "逐顶点检查邻域诱导边数。Δ 取充分大的度界，二项系数写为 Δ(Δ−1)/2。空边图允许。尚缺从局部稀疏性推到含 e⁶ 的统一顶点染色界。"
+  },
+  "A3224.claim_20": {
+   "id": "A3224.claim_20",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 6.5 · p.16 · efl.tex 1965-1969",
+   "original": "\\begin{corollary}\\label{sparsity-corollary}\nLet $0 < 1/n_0, 1/r \\ll \\alpha \\ll \\zeta < 1$, let $n \\geq n_0$, and suppose $r \\leq (1 - \\zeta)\\sqrt n$.  If $\\cH$ is an $n$-vertex linear hypergraph such that every $e\\in\\cH$ satisfies $|e| \\in [r, (1 + \\alpha)r]$, then $\\chi'(\\cH) \\leq (1 - \\zeta/500)n$.\n\\end{corollary}",
+   "plain": "1/N,1/r 同层。r≤(1−ζ)√n，边长闭区间，色数系数 1−ζ/500。 r 的上端允许取等，边长区间两端也闭。可取足够大 n 和单个 r 元边。尚未验证几乎等长情形的 ζ/500 统一节省。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "r 的上端允许取等，边长区间两端也闭。可取足够大 n 和单个 r 元边。尚未验证几乎等长情形的 ζ/500 统一节省。"
+  },
+  "A3224.claim_21": {
+   "id": "A3224.claim_21",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6.6 · p.16 · efl.tex 1981-1985",
+   "original": "\\begin{theorem}[Alon, Krivelevich, and Sudakov~\\cite{AKS99}]\\label{aks-local-sparsity}\nLet $0 < \\zeta, 1/K_{\\ref{aks-local-sparsity}} \\ll 1$.  Let $G$ be a graph with $\\Delta(G) \\leq \\Delta$.  If every $v\\in V(G)$ satisfies $e(G[N(v)]) \\leq \\zeta \\Delta^2$, then $\\chi(G) \\leq K_{\\ref{aks-local-sparsity}}\\Delta / \\log(1/\\zeta)$.\n\\end{theorem}",
+   "plain": "ζ,1/K 同层，Δ 无额外层级假设，稀疏门限 ζΔ²，色数 KΔ/log(1/ζ)。 只核查本页并列的两个小量。任取阈值函数 F，K=1/F(1)，ζ=min(F(1),exp(−K−1))。K₂ 取 Δ=1，所有邻域均无边，右端小于一。AKS 的定理 1.1 也未直接写 f 上界。命题 1.2 讨论有限的参数范围。此处不裁定原引用在其拟定范围内的真伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "refute_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_22": {
+   "id": "A3224.claim_22",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 6.7 · p.16 · efl.tex 1993-1997",
+   "original": "\\begin{corollary}\\label{aks-sparsity-corollary}\nLet $0 < 1 / n_0 \\ll \\eta \\ll \\alpha, \\eps < 1$, and let $n \\geq n_0$.  If $\\cH$ is an $n$-vertex linear hypergraph such that every $e\\in \\cH$ satisfies $1 / \\eta \\leq |e| \\leq \\eta\\sqrt n$ and $\\min_{e\\in\\cH}|e| \\geq \\alpha\\max_{e\\in\\cH}|e|$, then $\\chi'(\\cH) \\leq \\eps n$.\n\\end{corollary}",
+   "plain": "η 上下界，任意两边的比较表达最小最大边长比例，包括无边时可直接零着色。 极小边长和极大边长的比值改写为逐对比较，避免空集上取极值。单一等长族可满足。尚缺对全部允许边长范围的 εn 染色证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "极小边长和极大边长的比值改写为逐对比较，避免空集上取极值。单一等长族可满足。尚缺对全部允许边长范围的 εn 染色证明。"
+  },
+  "A3224.claim_23": {
+   "id": "A3224.claim_23",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 6.8 · p.17 · efl.tex 2029-2041",
+   "original": "\\begin{proposition}\\label{few-large-colour-classes}\n  Let $\\alpha > 0$, and let $\\cH$ be an $n$-vertex linear hypergraph where every $e\\in \\cH$ satisfies $|e| \\geq r + 1$.\n  \\begin{enumerate}[(i)]\n    \\item If $M_1, \\dots, M_t$ are pairwise edge-disjoint matchings in $\\cH$ that each cover at least $\\alpha n$ vertices, then $t \\leq n / (\\alpha r)$.\\label{few-large-colour-classes-bound}\n    \\item There is an $\\alpha$-bounded proper edge-colouring of $\\cH$ using at most $\\chi'(\\cH) + 2n/(\\alpha^2 r)$ colours.\\label{few-large-colour-classes-splitting}\n  \\end{enumerate}\n\\end{proposition}",
+   "plain": "任意 α 正及有定义的正 r。大量覆盖的互不共边匹配数上界与任意精确 χ 见证下的有界染色并列。 按证明中除以 n 的正阶读法，r≥1。点对不重复给出总边长控制，再拆分大色类。α≥1 和单边例外分别处理。零阶若计一个空匹配，eflEmpty23 另留边界证据。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_24": {
+   "id": "A3224.claim_24",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 6.9 · p.17 · efl.tex 2069-2073",
+   "original": "\\begin{proposition}\\label{greedy-colouring-prop}\n  Let $0 < 1/n_0 \\ll 1/r \\ll \\alpha_1, \\alpha_2 < 1$, and let $n \\geq n_0$. Let $\\ordering$ be a linear ordering of the edges of an $n$-vertex linear hypergraph $\\cH$ where every $e\\in \\cH$ satisfies $|e| \\geq r$.  If $C$ is a list-assignment for the line graph of $\\cH$ such that every $e\\in \\cH$ satisfies $|C(e)| \\geq \\fwddeg(e) + \\alpha_1 n$, then there is an $\\alpha_2$-bounded proper edge-colouring $\\phi$ of $\\cH$ such that $\\phi(e) \\in C(e)$ for every $e\\in\\cH$.\n\\end{proposition}",
+   "plain": "全序逐边列表至少前度加 α₁n，取正常着色满足列表和 α₂ 有界。 每边的列表单独给定。全序中本边不计入前度。按序贪心，累计顶点覆盖限制占满颜色，保留单边色类例外，α₁、α₂ 不合并。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_25": {
+   "id": "A3224.claim_25",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 6.10 · p.18 · efl.tex 2153-2157",
+   "original": "\\begin{proposition}\\label{prop:med-edges}\n    Let $0 < 1 / n_0 \\ll 1 / r_0 \\ll 1 / r_1 \\ll \\gamma < 1$, and let $n \\geq n_0$.  If $\\cH$ is an $n$-vertex linear hypergraph where every $e\\in\\cH$ satisfies $r_1 \\leq |e| \\leq r_0$, then there is a $\\gamma$-bounded proper edge-colouring of $\\cH$ using at most $\\gamma n$ colours.\n\\end{proposition}",
+   "plain": "所有边的边长均落闭区间，使用至多 γn 色且 γ 有界。 r₁ 和 r₀ 两端均允许取等，单个中等大小边即有实例。尚缺同时限制总颜色数与每个非单边色类覆盖点数的构造。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "r₁ 和 r₀ 两端均允许取等，单个中等大小边即有实例。尚缺同时限制总颜色数与每个非单边色类覆盖点数的构造。"
+  },
+  "A3224.claim_26": {
+   "id": "A3224.claim_26",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Observation 7.2 · p.22 · efl.tex 2555-2561",
+   "original": "\\begin{obs}\n\\label{upper_reg_subgraphs}\nIf $H$ is a subgraph of $G$ such that $\\xi v(G) < v(H)$, and $E(H)$ is upper $(\\rho, \\xi, G)$-regular, then $H$ is upper $(\\rho, \\xi v(G)/v(H))$-regular. \\qed\n\\end{obs}",
+   "plain": "H 是 G 子图，满足严格大小条件。按 H 的顶点数重标 ξ。 H 可有较少顶点。严格 ξv(G)<v(H) 保证分母正。把新测试阈值乘回点数，原图割边数由两个点集的势之积控制。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_27": {
+   "id": "A3224.claim_27",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Observation 7.4 · p.22 · efl.tex 2595-2613",
+   "original": "\\begin{obs}[Robustness of absorbers]\\label{obs:del_absorber}\n    Let $\\xi , \\gamma, \\rho , \\eps \\in (0,1)$.\n    Let $\\cH$ be a linear multi-hypergraph, and let $\\cV$ be a set of subsets of $V(\\cH)$.\n    The following hold.\n    \\begin{enumerate}[{\\rm (i)}]\n        \\item A $(\\rho,\\gamma,\\xi,\\eps)$-absorber for $\\cV$ is also a $(\\rho,\\gamma' , \\xi , \\eps)$-absorber for $\\cV$, if $\\gamma < \\gamma'< 1$.\n        \\item For any $(\\rho,\\gamma,\\xi,\\eps)$-absorber $R$ for $\\cV$, if $R' \\subseteq R$ and $\\Delta(R-R')\\leq \\alpha n$, then $R'$ is also a $(\\rho,\\gamma + \\alpha , \\xi , \\eps)$-absorber for $\\cV$. \\qed\n    \\end{enumerate}\n\\end{obs}",
+   "plain": "任意吸收器。增大 γ 单调，删去每点至多 αn 后两种邻域计数误差均至多 (γ+α)n。 γ 放宽只改典型性误差。删边后邻居集合仅缩小，逐点损失由删除度控制，上正则割界仍成立。两部分分别核查。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_28": {
+   "id": "A3224.claim_28",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 7.7 · p.22 · efl.tex 2705-2721",
+   "original": "\\begin{lemma}\\label{crossing-absorption-lemma}\n    Let $0 < 1/n_0 \\ll \\xi \\ll \\kappa \\ll \\gamma \\ll \\rho, \\eps \\ll 1$, let $n \\geq n_0$ and let $k \\leq \\kappa n$.  Let $\\cH$ be an $n$-vertex linear multi-hypergraph, let $G\\coloneqq \\cH^{(2)}$, let $R\\subseteq E(G)$, and let $U\\coloneqq V^{(1 - \\eps)}_+(G)$. Let $\\cN := \\{N_1,\\dots, N_{k}\\}$ be a set of edge-disjoint matchings in $\\cH$ such that $(\\cH , N_i, R , \\varnothing)$ is absorbable by pseudorandomness of $N_i$ for each $i\\in[k]$.\n    If $|U| \\leq n / 100$, then there is a set of edge-disjoint matchings $\\cN' \\coloneqq \\{N'_1, \\dots, N'_k\\}$ in $\\cH$ such that for all $i \\in [k]$,\n    \\begin{itemize}\n        \\item $N_i' \\supseteq N_i$ and $N_i' \\setminus N_i \\subseteq R$, and\n        \\item $\\cN'$ has perfect coverage of $U$.\n    \\end{itemize}\n\\end{lemma}",
+   "plain": "多重超图，k≤κn，每个匹配按伪随机可吸收，|U|≤n/100，统一不交扩展完美覆盖。 对 U 中每个未覆盖点，先用典型性再用伪随机性估计 U 外可用邻居数。依次删去之前的匹配，每轮每点最多损失一个邻居。用跨部 Hall 条件扩张，k=0 亦可。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_29": {
+   "id": "A3224.claim_29",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 7.8 · p.23 · efl.tex 2725-2741",
+   "original": "\\begin{lemma}\\label{internal-absorption-lemma}\n    Let $0 < 1/n_0 \\ll \\xi \\ll \\kappa \\ll \\gamma \\ll \\rho, \\eps \\ll 1$, let $n \\geq n_0$ and let $k \\leq \\kappa n$. Let $\\cH$ be an $n$-vertex linear multi-hypergraph, let $G\\coloneqq \\cH^{(2)}$, let $R\\subseteq E(G)$, let $U\\coloneqq V^{(1 - \\eps)}_+(G)$, and let $S \\subseteq U$ satisfy $|S| \\geq \\gamma n$ if $|U| > (1-2\\eps)n$.  Let $\\cN := \\{N_1,\\dots, N_{k}\\}$ be a set of edge-disjoint matchings in $\\cH$ such that $(\\cH , N_i , R , S)$ is absorbable by pseudorandomness of $N_i$ for each $i\\in[k]$.\n    If $|U| \\geq n/100$, then there is a set of edge-disjoint matchings $\\cN' \\coloneqq \\{N'_1, \\dots, N'_k\\}$ in $\\cH$ such that for all $i \\in [k]$,\n    \\begin{itemize}\n        \\item $N_i' \\supseteq N_i$ and $N_i' \\setminus N_i \\subseteq R$, and\n        \\item if $|U| \\leq (1-2\\eps)n$, then $\\cN'$ has perfect coverage of $U$. Otherwise, $\\cN'$ has nearly-perfect coverage of $U$ with defects in $S$.\n    \\end{itemize}\n\\end{lemma}",
+   "plain": "多重，|U|≥n/100，S 的条件只在大于 (1−2ε)n 时生效，扩展分完美和近完美两种。 承接同一 S 的规模条件，使用第24页 Claim 1，逐个合并原匹配及补入匹配。不同下标缺陷点互异，两个方向的几乎完美条件均满足。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_30": {
+   "id": "A3224.claim_30",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 7.9 · p.23 · efl.tex 2751-2757",
+   "original": "\\begin{proposition}\n\\label{crossing-matching-prop}\n  Let $0 < \\xi \\ll \\rho \\leq 1$.  If $H$ is an upper $(\\rho, \\xi)$-regular bipartite graph with bipartition $(A, B)$ such that $v(H) \\leq \\rho|A|/\\xi$ and every $v\\in A$ satisfies $d_H(v) \\geq 2\\rho |A|$, then $H$ has a matching covering $A$.\n\\end{proposition}",
+   "plain": "上正则二部图，顶点量和 A 中每点度条件，存在覆盖 A 的匹配。 二分图的一侧可空。若 Hall 失败，邻域小于原子集，逐点度给出下界，割上正则给出相反上界。ξ>0 时保留 v(H) 的原限制。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_31": {
+   "id": "A3224.claim_31",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 7.10 · p.23 · efl.tex 2777-2781",
+   "original": "\\begin{proposition}\\label{internal-matching-prop}\n  Let $0 < 1/m \\ll \\xi \\ll \\rho \\leq 1$. If $G$ is an $m$-vertex, upper $(\\rho, \\xi)$-regular graph such that every $v\\in V(G)$ satisfies $d_G(v) \\geq 3\\rho m / 4$, and $m$ is even, then $G$ has a perfect matching.\n\\end{proposition}",
+   "plain": "m 点上正则图，每点度至少 3ρm/4 且 m 偶，完美匹配。 每点度至少 3ρm/4 且 m 为偶数。以指数矩得到同时平衡所有邻域及全体顶点的划分，调成等大后跨部度至少 ρm/3。假设 Hall 失败，两侧互补测试给出相矛盾的邻域大小。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_32": {
+   "id": "A3224.claim_32",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 7.12 · p.25 · efl.tex 2995-3021",
+   "original": "\\begin{lemma}\\label{huge-edge-absorption-lemma}\n  Let $0 < 1/n_0 \\ll \\xi \\ll \\kappa \\ll \\gamma \\ll \\rho, \\eps \\ll 1$, and let $n \\geq n_0$. Suppose $k \\leq \\gamma n$. Let $\\cH$ be an $n$-vertex linear hypergraph, let $G\\coloneqq \\cH^{(2)}$, let $R\\subseteq E(G)$, let $U\\coloneqq V^{(1 - \\eps)}_+(G)$, and let $S \\subseteq U$ satisfy $|S| > (\\gamma + \\eps)n$ if $|U| > (1 - 10\\eps)n$.\n    Let $\\cN \\coloneqq \\{ N_1 , \\dots , N_k \\}$ be a set of edge-disjoint matchings in $\\cH$ such that for each $i\\in[k]$, either\n    \\begin{itemize}\n        \\item[\\rm (a)] $(\\cH, N_i, R, S)$ is $(\\rho, \\eps, \\gamma, \\kappa, \\xi)$-absorbable by smallness of $N_i$, or\n        \\item[\\rm (b)] $(\\cH, N_i, R, S)$ is $(\\rho, \\eps, \\gamma, \\kappa, \\xi)$-absorbable by typicality of $R$ and $N_i$ is not difficult.\n    \\end{itemize}\n  Then there is a set $\\cN' := \\{ N_1' , \\dots , N_k' \\}$ of pairwise edge-disjoint matchings such that for $i \\in [k]$,\n  \\begin{itemize}\n      \\item $N_i' \\supseteq N_i$ and $N_i' \\setminus N_i \\subseteq R$, and\n      \\item  if $|U| \\leq (1-10\\eps)n$, then $\\cN'$ has perfect coverage of $U$. Otherwise, $\\cN'$ has nearly-perfect coverage of $U$ with defects in $S$.\n  \\end{itemize}\n\\end{lemma}",
+   "plain": "普通线性超图，k≤γn。每匹配按小或按典型且不困难可吸收。按 (1−10ε)n 分两种覆盖。 按小匹配或典型性分别求剩余度。伪随机性在这里并非必需。逐一选择扩充匹配，未覆盖集小的走跨部 Hall 条件，其余按奇偶配对，仅真正缺陷点受 S 限制。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_33": {
+   "id": "A3224.claim_33",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 7.13 · p.26 · efl.tex 3169-3183",
+   "original": "\\begin{lemma}\\label{difficult-edge-absorption}\n  Let $0 < 1/n_0 \\ll \\beta \\ll 1$, and let $n \\geq n_0$.  If $\\cH$ is an $n$-vertex linear hypergraph with no singleton edge, $G \\coloneqq \\cH^{(2)}$, and $M \\coloneqq \\{e\\}$ is a difficult matching where $e$ is huge,\n    then at least one of the following holds:\n    \\begin{enumerate}[(\\ref{difficult-edge-absorption}:a), topsep = 6pt]\n    \\item There is a matching $M'$ such that $M\\subseteq M'$, $M' \\setminus M \\subseteq E(G)$, and $M'$ covers every vertex of $V^{(n - 1)}(\\cH)$ and all but at most five vertices of $V^{(n - 2)}(\\cH)$, or\\label{difficult-edge-covering}\n    \\item $\\chi'(\\cH) \\leq n$.\\label{difficult-edge-extremal}\n    \\end{enumerate}\n\\end{lemma}",
+   "plain": "无单点边，巨大困难单边匹配。按定义保留 ε∈(0,1)，或扩展覆盖最高度及除至多五点外的次高度，或 n 着色。 ε 沿用定义 7.11 的开区间。取唯一一条包含全部点的边，U 为空，满足困难性。尚缺证明必能同时覆盖最高度与除至多五点外的次高度点，或得到 n 色。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "ε 沿用定义 7.11 的开区间。取唯一一条包含全部点的边，U 为空，满足困难性。尚缺证明必能同时覆盖最高度与除至多五点外的次高度点，或得到 n 色。"
+  },
+  "A3224.claim_34": {
+   "id": "A3224.claim_34",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 8.1 · p.27 · efl.tex 3239-3277",
+   "original": "\\begin{lemma}[Nibble Lemma]\\label{lem:pseudorandom_matching}\nLet $0 < 1/n_0\\ll 1/r , \\beta \\ll \\kappa , \\gamma \\ll 1$, let $n \\geq n_0$, and let $D \\in [n^{1/2} , n]$.  Let $\\cH$ be an $n$-vertex linear multi-hypergraph.\n\\begin{itemize}\n    \\item Let $\\cH' \\subseteq \\cH$ be a linear multi-hypergraph such that $V(\\cH) = V(\\cH')$, every $e \\in \\cH'$ satisfies $|e| \\leq r$, and for every $w \\in V(\\cH')$ we have $d_{\\cH'}(w) = (1 \\pm \\beta)D$,\n    \\item let $\\cF_V$ and $\\cF_E$ be a family of subsets in $V(\\cH')$ and $E(\\cH')$, respectively, such that $|\\cF_V|,|\\cF_E|  \\leq n^{\\log n}$, and\n    \\item let $M_1 , \\dots,  M_D \\subseteq \\cH \\setminus \\cH'$ be pairwise edge-disjoint matchings such that for every $i \\in [D]$, $|V(M_i)| \\leq \\beta D$, and for every edge $e \\in \\cH'$, we have\n    $|\\{ i \\in [D] \\: : \\: e \\cap V(M_i) \\neq \\varnothing \\}| \\leq \\beta D$.\n\\end{itemize}\nThen there exist pairwise edge-disjoint matchings $N_1 , \\dots , N_D$ in $\\cH$ such that for any $i \\in [D]$,\n\\begin{enumerate}\n    \\item[\\mylabel{NB1}{(\\ref{lem:pseudorandom_matching}.1)}] $N_i \\supseteq M_i$ and $N_i \\setminus M_i \\subseteq \\cH'$,\n    \\item[\\mylabel{NB2}{(\\ref{lem:pseudorandom_matching}.2)}] $N_i$ is $(\\gamma , \\kappa)$-pseudorandom with respect to $\\cF_V$, and\n    \\item[\\mylabel{NB3}{(\\ref{lem:pseudorandom_matching}.3)}] $|F \\setminus \\bigcup_{j=1}^{D} N_j| \\leq \\gamma |F| + \\kappa \\max(|F|,D)$ for each $F \\in \\cF_E$.\n\\end{enumerate}\n\\end{lemma}",
+   "plain": "D∈[√n,n]，两个测试族，D 个匹配，逐边冲突界。扩展、逐个伪随机和未用边三项同时成立。 D 是匹配编号总数，含两个端点。重复单点边可构造近正则多超图。尚未同时证明点测试族的伪随机性与边测试族的逐集遗留量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "D 是匹配编号总数，含两个端点。重复单点边可构造近正则多超图。尚未同时证明点测试族的伪随机性与边测试族的逐集遗留量。"
+  },
+  "A3224.claim_35": {
+   "id": "A3224.claim_35",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 8.2 · p.29 · efl.tex 3473-3515",
+   "original": "\\begin{lemma}[Main colouring lemma]\\label{lem:nibble2}\nLet $0 < 1/n_0 \\ll 1/r , \\xi , \\beta \\ll \\gamma \\ll \\varepsilon , \\rho \\ll 1$, let $n \\geq n_0$, and let $D \\in [n^{2/3} , n]$.  Let $\\cH$ be an $n$-vertex linear multi-hypergraph, let $G := \\cH^{(2)}$ and let $U := V_+^{(1-\\varepsilon)}(G)$.\n\\begin{enumerate}\n    \\item[\\mylabel{C1}{{\\bf C1}}] Let $S \\subseteq U$ satisfy $|S| \\geq D + \\gamma n$ if $|U| > (1-2\\eps)n$,\n    \\item[\\mylabel{C2}{{\\bf C2}}] let $R \\subseteq E(G)$ be a $(\\rho,\\gamma,\\xi,\\varepsilon)$-absorber for $\\mathcal{V}$ such that $U,V(\\cH) \\in \\cV$,\n    \\item[\\mylabel{C3}{{\\bf C3}}] let $\\cH' \\subseteq \\cH \\setminus R$ be\n    a linear multi-hypergraph such that $V(\\cH) = V(\\cH')$, every edge $e \\in \\cH'$ satisfies $|e| \\leq r$, and $d_{\\cH'}(w) = (1 \\pm \\beta)D$ for every vertex $w \\in V(\\cH')$, and\n    \\item[\\mylabel{C4}{{\\bf C4}}] let $\\cM = \\{M_1 , \\dots,  M_{D}\\}$ be a set of edge-disjoint matchings in $\\cH \\setminus (\\cH' \\cup R)$ such that $|V(M_i)| \\leq \\beta D$ for every $i \\in [D]$, and $|\\{ i \\in [D] \\: : \\: e \\cap V(M_i) \\neq \\varnothing \\}| \\leq \\beta D$ for every edge $e \\in \\cH'$.\n\\end{enumerate}\nThen there exists a set $\\cN := \\{N_1 , \\dots , N_{D} \\}$ of edge-disjoint matchings in $\\cH$ satisfying the following.\n\\begin{enumerate}\n    \\item[\\mylabel{N1}{(\\ref{lem:nibble2}.1)}] For every $i \\in [D]$, we have $N_i \\supseteq M_i$ and $N_i \\setminus M_i \\subseteq \\cH' \\cup R$.\n    \\item[\\mylabel{N2}{(\\ref{lem:nibble2}.2)}] For every vertex $w \\in V(\\cH)$, $|E_R(w) \\cap \\bigcup_{k=1}^{D} N_k| \\leq \\gamma D$ and  $|E_{\\cH'}(w) \\setminus \\bigcup_{k=1}^{D} N_k| \\leq \\gamma D$.\n    \\item[\\mylabel{N3}{(\\ref{lem:nibble2}.3)}]  If $|U| \\leq (1-2\\eps)n$, then $\\cN$ has perfect coverage of $U$. Otherwise, $\\cN$ has nearly-perfect coverage of $U$ with defects in $S$.\n\\end{enumerate}\n\\end{lemma}",
+   "plain": "D≥n^(2/3)，F 中含 U,V。C1–C4 全部保留，结论含逐点 R 的使用、H′ 的剩余及双分支覆盖。 在删去 R 后使用 C3、C4，C1 仅在严格大于分界时限制 S。U 可空。尚缺同时控制每点所用 R 边与未用子图边的扩充匹配。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "在删去 R 后使用 C3、C4，C1 仅在严格大于分界时限制 S。U 可空。尚缺同时控制每点所用 R 边与未用子图边的扩充匹配。"
+  },
+  "A3224.claim_36": {
+   "id": "A3224.claim_36",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 8.3 · p.31 · efl.tex 3675-3715",
+   "original": "\\begin{lemma}[Leftover colouring lemma]\\label{lem:leftover}\nLet $0 < 1/n_0 \\ll 1/r,\\xi \\ll \\gamma \\ll \\rho,\\eps \\ll 1$, let $n \\geq n_0$, and let $D \\in [n^{2/3} , n]$.  Let $\\cH$ be an $n$-vertex linear hypergraph, let $G := \\cH^{(2)}$, and let $U := V_+^{(1-\\eps)}(G)$.\n\\begin{enumerate}\n    \\item[\\mylabel{L1}{{\\bf L1}}] Let $C$ be a set of colours with $\\gamma D/2 \\leq |C| \\leq \\gamma D$,\n    \\item[\\mylabel{L2}{{\\bf L2}}] let $\\cM := \\{M_c \\: : \\: c \\in C \\}$ be a set of pairwise edge-disjoint matchings in $\\cH$, where $|V(M_c)| \\leq \\gamma n / 2$ for every $c \\in C$,\n    \\item[\\mylabel{L3}{{\\bf L3}}] let $R \\subseteq E(G) \\setminus \\bigcup_{c \\in C}M_c$ be a $(\\rho , 10\\gamma , \\xi , \\eps)$-absorber for $\\cV := \\{ V(\\cH) , U \\}$,\n    \\item[\\mylabel{L4}{{\\bf L4}}] let $\\cH_{\\rm rem} \\subseteq \\cH \\setminus (R \\cup \\bigcup_{c \\in C} M_c)$ such that $V(\\cH) = V(\\cH_{\\rm rem})$, $\\Delta(\\cH_{\\rm rem}) \\leq \\gamma^2 D / 20$, every edge $e \\in \\cH_{\\rm rem}$ satisfies $|e| \\leq r$ and $|\\{ c \\in C \\: : \\: e \\cap V(M_c) \\ne \\varnothing \\}| \\leq \\gamma^2 D / 100$,\n    \\item[\\mylabel{L5}{{\\bf L5}}] let $S \\subseteq U$ be a subset satisfying $|S| > (\\gamma + \\eps)n$ if $|U| > (1-10\\eps)n$.\n\\end{enumerate}\nThen there exists a set $\\cN := \\{ N_c \\: : \\: c \\in C \\}$ of pairwise edge-disjoint matchings such that the following hold.\n\\begin{enumerate}[(\\ref{lem:leftover}.1)]\n    \\item\\label{F1} For any $c \\in C$, we have $N_c \\supseteq M_c$ and $\\cH_{\\rm rem} \\subseteq \\bigcup_{c \\in C}(N_c \\setminus M_c) \\subseteq \\cH_{\\rm rem} \\cup R$.\n    \\item\\label{F2} If $|U| \\leq (1-10\\eps)n$, then $\\cN$ has perfect coverage of $U$. Otherwise, $\\cN$ has nearly-perfect coverage of $U$ with defects in $S$.\n\\end{enumerate}\n\\end{lemma}",
+   "plain": "颜色重标为 0 到 k−1，完整 L1–L5 条件，剩余边全部由增添边覆盖，双分支覆盖。 D 是实数尺度，颜色数为整数。保留 γ²D/20 和 γ²D/100 的不同作用，允许剩余边集为空。尚未证明既清空所有剩余边又满足双分支覆盖。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "D 是实数尺度，颜色数为整数。保留 γ²D/20 和 γ²D/100 的不同作用，允许剩余边集为空。尚未证明既清空所有剩余边又满足双分支覆盖。"
+  },
+  "A3224.claim_37": {
+   "id": "A3224.claim_37",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 9.1 · p.32 · efl.tex 3767-3771",
+   "original": "\\begin{proposition}\\label{obs:matching_A}\nLet $G$ be a bipartite graph with bipartition $\\{A,B \\}$, and let $\\delta_A$ and $\\delta_B$ be the minimum degrees of the vertices in $A$ and $B$, respectively. If $|A| \\leq |B|$ and $\\delta_A + \\delta_B \\geq |A|$, then $G$ has a matching covering $A$.\n\\end{proposition}",
+   "plain": "二部，两侧任意点度和≥|A| 等价于最小度和条件（A 为空则结论平凡）。结论匹配覆盖 A。 用两侧任一点的度和表达最小度和，空侧平凡。若 Hall 条件失败，从子集及另一侧邻集的补中各取一点即得矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_38": {
+   "id": "A3224.claim_38",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 9.2 · p.32 · efl.tex 3793-3817",
+   "original": "\\begin{lemma}\\label{hall-based-finishing-lemma}\nLet $\\delta \\in (0,1)$, let $H$ be an $n$-vertex graph, let $C$ be a set of colours satisfying $|C| \\geq 7 \\delta n$, and for every $w \\in V(H)$, let $C_w \\subseteq C$ such that the following hold.\n\\begin{enumerate}\n    \\item[\\mylabel{cond:hall1}{{\\rm (i)}}] For any $w \\in V(H)$, $d_H(w) \\leq |C|-|C_w|$.\n    \\item[\\mylabel{cond:hall2}{{\\rm (ii)}}] There is a set $U \\subseteq V(H)$ with $|U| \\leq \\delta n$ such that every edge of $H$ is incident to a vertex of $U$.\n    \\item[\\mylabel{cond:hall3}{{\\rm (iii)}}] For every vertex $w \\in V(H)$, $|C_w| \\le \\delta n$.\n    \\item[\\mylabel{cond:hall4}{{\\rm (iv)}}] For every $c \\in C$, $|\\{w \\in V(H) \\: : \\: c \\in C_w \\}| \\leq \\delta n$.\n\\end{enumerate}\nThen there exists a proper edge-colouring $\\phi : E(H) \\to C$ such that every edge $uv \\in E(H)$ satisfies $\\phi(uv) \\notin C_u \\cup C_v$.\n\\end{lemma}",
+   "plain": "所有顶点禁色集，四个约束同时保留，存在同一正常着色，边的两个端点均允许相应颜色。 小顶点覆盖集 U 满足每条边至少一端属于 U。按已使用颜色及顶点禁集建立二分匹配。逐点及逐色的限制分开使用，两个端点都检查。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_39": {
+   "id": "A3224.claim_39",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 9.4 · p.33 · efl.tex 3933-3947",
+   "original": "\\begin{proposition}[Robustness of lower regularity]\\label{obs:del_lowerreg}\nLet $\\alpha , \\xi , \\rho \\in (0,1)$, and let $G$ be a graph. Then the following hold.\n\\begin{enumerate}\n    \\item[\\mylabel{LR1}{(\\ref{obs:del_lowerreg}.1)}] If $R \\subseteq E(G)$ is lower $(\\rho,\\xi,G)$-regular and $R' \\subseteq R$ satisfies $\\Delta(R-R') \\leq \\alpha v(G)$, then $R'$ is lower $(\\rho,\\xi+\\alpha^{1/2},G)$-regular.\n    \\item[\\mylabel{LR2}{(\\ref{obs:del_lowerreg}.2)}] If $G$ is lower $(\\rho,\\xi)$-regular and $G \\subseteq H$ such that $v(H) \\leq (1 + \\alpha \\xi) v(G)$, then $H$ is lower $(\\rho(1-\\alpha)^2 , \\frac{\\xi}{1-\\alpha})$-regular.\n\\end{enumerate}\n\\end{proposition}",
+   "plain": "低正则性分别对删边和扩大顶点集稳健。保留两个新误差和密度参数。 同时处理删边和扩点两款。删边按顶点度界扣除，扩点把测试集限制回原点集。α∈(0,1)，新阈值超过 1 时仍按割定义读。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_39",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_40": {
+   "id": "A3224.claim_40",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 9.5 · p.33 · efl.tex 3967-3979",
+   "original": "\\begin{theorem}[Glock, K\\\"uhn, and Osthus \\cite{GKO2016}]\\label{thm:optcol}\nLet $0 < 1/n_0 \\ll \\nu , \\varepsilon \\ll p < 1$, and let $n \\geq n_0$.  Let $G$ be an $n$-vertex graph that is lower $(p,\\varepsilon)$-regular and satisfies $\\Delta(G) - \\delta(G) \\leq \\nu n$. Let $\\defi_G (v) := \\Delta(G) - d_G(v)$ for any $v \\in V(G)$. If $n$ is even and\n\\begin{equation}\\label{eqn:def_ineq}\n    \\defi_G (w) \\leq \\sum_{v \\in V(G) \\setminus \\{ w\\}} \\defi_G (v)\n\\end{equation}\nfor some vertex $w \\in V(G)$ with $d_G(w) = \\delta(G)$, then $\\chi'(G) = \\Delta(G)$.\n\\end{theorem}",
+   "plain": "n 偶，近正则、低正则，在最小度的某点满足亏损和不等式，边色数精确等于最大度。 按原文 ν 写作局部变量 η。最小度顶点只需有一个，偶阶完全图亏损为零。尚缺一般低正则图的最优着色等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "按原文 ν 写作局部变量 η。最小度顶点只需有一个，偶阶完全图亏损为零。尚缺一般低正则图的最优着色等式。"
+  },
+  "A3224.claim_41": {
+   "id": "A3224.claim_41",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 9.6 · p.33 · efl.tex 3987-3991",
+   "original": "\\begin{corollary}\\label{cor:optcol}\nLet $0 < 1/n_0 \\ll \\eta , \\varepsilon \\ll p < 1$, and let $n \\geq n_0$.  Let $G$ be an $n$-vertex graph that is lower $(p,\\varepsilon)$-regular and satisfies $\\Delta(G) - \\delta(G) \\leq \\eta n$. If there are at least $\\Delta(G)$ vertices in $G$ having degree less than $\\Delta(G)$, then $\\chi'(G) = \\Delta(G)$.\n\\end{corollary}",
+   "plain": "不假定偶数，度小于最大度的点至少有最大度那么多，结论是精确边色数。 对度严格低于最大度的点计数，不继承上一条的偶性要求。奇阶完全图删去避开一点的完美匹配可达到计数下限。尚缺统一的精确着色证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "对度严格低于最大度的点计数，不继承上一条的偶性要求。奇阶完全图删去避开一点的完美匹配可达到计数下限。尚缺统一的精确着色证明。"
+  },
+  "A3224.claim_42": {
+   "id": "A3224.claim_42",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 10.3 · p.34 · efl.tex 4167-4185",
+   "original": "\\begin{proposition}[The existence of a pseudorandom reservoir and an absorber]\\label{prop:pseudo_reservoir}\nLet $0 < 1 / n_0 \\ll \\xi , \\varepsilon , \\rho < 1$, and let $n \\geq n_0$. Let $\\cH$ be an $n$-vertex linear hypergraph, let $G \\coloneqq \\cH^{(2)}$, and let $G'$ be the spanning subgraph of $G$ consisting of the edges of $G$ incident to a vertex in $V_+^{(1-\\eps)}(G)$. If $\\cV$ is a collection of subsets of $V(\\cH)$ such that $|\\cV| \\leq n^{\\log n}$, then there exists $R_{\\rm rnd} \\subseteq E(G)$ such that\n\\begin{itemize}\n    \\item $R_{\\rm rnd} \\cap E(G')$ is a $(\\rho , \\xi , \\xi , \\eps)$-absorber for $\\cV$, and lower $(\\rho,\\xi,G')$-regular, and\n    \\item $R_{\\rm rnd}$ is a $(\\rho, \\xi , \\eps , \\cV)$-pseudorandom reservoir.\n\\end{itemize}\nIn particular, $R_{\\rm rnd}$ is a $(\\rho, \\xi, \\eps,\\cV)$-reservoir of Type~${\\rm A_1}$ and $R_{\\mathrm{rnd}} \\cap E(G')$ is a $(\\rho, \\xi, \\eps,\\cV)$-reservoir of Type~${\\rm B}$.\n\\end{proposition}",
+   "plain": "存在同一个 R，交 G′ 为吸收器且低正则，R 本身伪随机。A1、B 正是对应定义。 R 在全图选取，仅在接触 U 的边上取交验证吸收性和下正则。G 为空时可取空集。尚未在全体测试集及点上同时构造满足全部条件的同一 R。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "R 在全图选取，仅在接触 U 的边上取交验证吸收性和下正则。G 为空时可取空集。尚未在全体测试集及点上同时构造满足全部条件的同一 R。"
+  },
+  "A3224.claim_43": {
+   "id": "A3224.claim_43",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 10.4 · p.35 · efl.tex 4215-4219",
+   "original": "\\begin{lemma}[The existence of a regularising reservoir]\\label{lem:reg_reservoir}\nLet $0 < 1/n_0 \\ll \\xi \\ll \\varepsilon \\ll \\rho \\ll 1$, and let $n \\geq n_0$.  Let $\\cH$ be an $n$-vertex linear hypergraph, and let $G \\coloneqq \\cH^{(2)}$. If $\\cV$ is a collection of subsets of $V(\\cH)$ such that $|\\cV| \\leq n^{\\log n}$,   $V(\\cH) \\in \\cV$, and $\\cH$ is $(\\rho,\\varepsilon)$-full, then for any $(\\rho/2 , \\xi , \\xi ,  \\varepsilon)$-absorber $R_{\\rm abs}$ for $\\cV$, there exists a $(\\rho , \\xi , \\varepsilon , R_{\\rm abs} , \\cV)$-regularising reservoir $R_{\\rm reg} \\subseteq E(G) \\setminus R_{\\rm abs}$.\n\\end{lemma}",
+   "plain": "满性、测试族大小及 V 属于 F。任意半密度吸收器，存在补充的正则化蓄水池，按 U 内外分别给度界。 R_abs 密度为 ρ/2，新边来自 G 中其补。相同并集在 U 内满足双侧误差，外部满足两个下界和一个上界。满性并非空图条件。尚缺带指定度约束的选边构造。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "R_abs 密度为 ρ/2，新边来自 G 中其补。相同并集在 U 内满足双侧误差，外部满足两个下界和一个上界。满性并非空图条件。尚缺带指定度约束的选边构造。"
+  },
+  "A3224.claim_44": {
+   "id": "A3224.claim_44",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 10.6 · p.36 · efl.tex 4401-4425",
+   "original": "\\begin{lemma}[Regularising lemma]\\label{lem:degree-lemma}\nLet $0 < 1/n_0 \\ll \\xi , 1/r_1 \\ll \\beta , \\varepsilon , \\rho \\ll 1$, and let $n \\geq n_0$.  Let $\\cH$ be an $n$-vertex linear hypergraph, and let $\\cV$ be a collection of subsets in $V(\\cH)$ such that $V(\\cH) \\in \\cV$. If either\n\\begin{enumerate}[(i)]\n    \\item $R_{\\rm res}$ is a $(\\rho,\\xi,\\eps , \\cV)$-reservoir of Type $\\rm A_1$ or $\\rm A_2$, or\n    \\item $R_{\\rm res}$ is a $(\\rho,\\xi,\\eps , \\cV)$-reservoir of Type $\\rm B$ and $3 \\rho \\leq \\varepsilon$,\n\\end{enumerate}\nthen there exists a linear multi-hypergraph $\\cH' \\subseteq \\cH_{\\rm reg}$ such that\n\\begin{itemize}\n    \\item $\\cH'$ is obtained from $\\cH_{\\mathrm{small}} \\setminus R_{\\rm res}$ by adding singleton edges, and\n    \\item for every $w \\in V(\\cH)$, we have $d_{\\cH'}(w) =  (1-\\rho) (n-1 \\pm \\beta n)$.\n\\end{itemize}\n\\end{lemma}",
+   "plain": "A1、A2 或 B 且 3ρ≤ε。以新增单点边在每点不超过 max(0,n−3−d) 等价表达 H_reg 的子重集，度区间整体乘 1−ρ。 H_reg 在每点补入数为 max(0,n−3−d) 的单点副本，子多重集可重标。保留原有单点边。A₂ 含下正则要求，B 单独要求 3ρ≤ε。误差也乘 1−ρ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_45": {
+   "id": "A3224.claim_45",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 1 (Lemma 5.1) · p.12 · efl.tex 1485-1497",
+   "original": "\\begin{claim}\\label{claim:useful-pairs}\n    There are $2t$ distinct $e_1, \\dots, e_{2t} \\in A^{+}$ such that\n\\begin{enumerate}[(i)]\n\\item\\label{extremal-pairwise-intersecting} $e_1, \\dots, e_{2t}$ are pairwise intersecting and\n\\item\\label{extremal-useful-pairs} $\\{e_{2i - 1}, e_{2i}\\}$ is useful for $i\\in[t]$.\n\\end{enumerate}\n\\end{claim}",
+   "plain": "先选最小的正整数 k，保留 |A⁻|>300、A⁺ 严格大小门限；取按包含关系极大的匹配，大小<t，不要求基数最大。A⁺ 中 2t 条边互异、两两相交，每个顺次二元组有用。 在 e(H)>n 的当前分支，A⁻ 超过 300 且 A⁺ 超过严格阈值。用极大匹配剩余边两两相交及有用对条件构造所需 2t 条互异边，未假定基数最大。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_45",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_46": {
+   "id": "A3224.claim_46",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 1 · p.20 · efl.tex 2369-2373",
+   "original": "\\begin{claim}\\label{claim:sparse-colouring}\n      There is a $\\beta/5$-bounded proper edge-colouring $\\phi'$ of $W_2\\setminus\\cH_{\\mathrm{med}}$ using at most $(1 - \\zeta / 1000)n$ colours.\n  \\end{claim}",
+   "plain": "两次排序进入 W 分支，W₂ 极大，保留 r₃ 上界与 Case 2.1。W₂ 去中边，β/5 有界，颜色至多 (1−ζ/1000)n。 两次重排前度条件均失败，取极大 W₂ 及末边大小 r₃，严格落在 Case 2.1。ζ>δ。仅在满足这些分支条件时主张存在，尚未得到 W₂ 去中边后的给定色数界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "两次重排前度条件均失败，取极大 W₂ 及末边大小 r₃，严格落在 Case 2.1。ζ>δ。仅在满足这些分支条件时主张存在，尚未得到 W₂ 去中边后的给定色数界。"
+  },
+  "A3224.claim_47": {
+   "id": "A3224.claim_47",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 2 · p.20 · efl.tex 2387-2391",
+   "original": "\\begin{claim}\\label{claim:before-W-colouring}\n    There is a $\\beta/5$-bounded proper edge-colouring $\\phi''$ of $\\cH_3\\setminus\\cH_{\\mathrm{med}}$ using at most $(\\zeta / 1000 - 2\\sigma)n$ colours.\n  \\end{claim}",
+   "plain": "同 Case 2.1，H₃ 去中边，颜色上限 (ζ/1000−2σ)n。 同一分支中 H₃ 包含特大边，取 ζ/1000−2σ 的精确差，利用剩余体积和递减贪心界。阈值统一压小 σ 保证预算为正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_48": {
+   "id": "A3224.claim_48",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 3 · p.20 · efl.tex 2407-2419",
+   "original": "\\begin{claim}\\label{claim:bounded-colouring-extension}\n        There is a $\\beta/5$-bounded proper edge-colouring $\\phi_2$ of $(\\cH_2^{\\mathrm{good}}\\cup\\cH_1^{\\mathrm{good}})\\setminus \\cH_{\\mathrm{med}}$ such that every $e\\in (\\cH_2^{\\mathrm{good}}\\cup\\cH_1^{\\mathrm{good}})\\setminus \\cH_{\\mathrm{med}}$ satisfies\n        \\begin{itemize}\n            \\item $\\phi_2(e) \\in (C_1\\cup C_2)\\setminus C_{\\mathrm{huge}}$  and\n            \\item $\\phi_2(e)\\neq\\phi_1(f)$ for every $f\\in N_{\\cH_2^{\\mathrm{left}}\\setminus\\cH_{\\mathrm{med}}}(e)$.\n        \\end{itemize}\n    \\end{claim}",
+   "plain": "保留两个不同调色板的合并、Cmed、C₁、C₂ 及向下取整，右侧着色避免巨大边色且与左侧不冲突。 C₁、C₂、C_med 互斥，第二色集按总数下取整，去除由特大边实际使用的颜色。沿前序构造列表，逐条排除左部相邻边原色。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_48",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_50": {
+   "id": "A3224.claim_50",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 5 · p.21 · efl.tex 2473-2483",
+   "original": "\\begin{claim}\\label{claim:bounded-colouring-extension3}\n    There is a $\\gamma_1/2$-bounded proper edge-colouring $\\phi_3$ of $\\cH_1^{\\mathrm{good}}$ such that every $e\\in\\cH_1^{\\mathrm{good}}$ satisfies\n    \\begin{itemize}\n    \\item $\\phi_3(e) \\in C_{\\mathrm{med}}$ and\n    \\item $\\phi_3(e) \\neq \\phi_1(f)$ for every $f\\in N_{\\cH_2^{\\mathrm{left}}}(e)$ and $\\phi_3(e) \\neq \\phi_2(f)$ for every $f\\in N_{\\cH_2^{\\mathrm{good}}}(e)$.\\end{itemize}\n  \\end{claim}",
+   "plain": "在 Claim 4 给出的着色下，H₁good 用中边色集，须避免左部和第二批好边的邻色。 保留第20页 if 的单向读法及 Claim 4 已给出着色的前提。另证 allPalettesP，对任意满足其余调色板条件的 I 均可延拓，无须决定该歧义。γ₁/2 的覆盖界与同时避开两处邻色均保留。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_50",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_51": {
+   "id": "A3224.claim_51",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 1 (Lemma 7.8) · p.24 · efl.tex 2877-2883",
+   "original": "\\begin{claim}\n\\label{Ni_abs_claim}\n For each $i\\in[k]$ there exists $u_i \\in U_i$ and a matching $N^{\\mathrm{abs}}_i$ in $G_i$ such that the following holds.  The vertices $u_1, \\dots, u_k$ are distinct, the matchings $N^{\\mathrm{abs}}_1, N^{\\mathrm{abs}}_2, \\ldots, N^{\\mathrm{abs}}_k$ are pairwise edge-disjoint, and $N^{\\mathrm{abs}}_i$ covers every vertex of $U_i\\setminus\\{u_i\\}$ for each $i\\in[k]$.  Moreover, if $|U| \\leq (1 - 2\\eps)n$, then $N^{\\mathrm{abs}}_i$ covers every vertex of $U_i$ for each $i\\in [k]$, and otherwise $u_i \\in S$.\n \\end{claim}",
+   "plain": "每个 Uᵢ=U 去掉既有覆盖，匹配限在 Gᵢ 内。点互异、匹配互不共边，按两种总量给覆盖。 第24页初始没有先行匹配。先保证各 u_i 互异，再在奇数个点时视缺陷条件预留跨部边，用偶数诱导子图上的完美匹配补齐。未要求每个 u_i 实际遗漏。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_52": {
+   "id": "A3224.claim_52",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 1 (Lemma 7.12) · p.25 · efl.tex 3069-3073",
+   "original": "\\begin{claim}\\label{lem6.11claim}\n    There exist matchings $N_{s+1}^{\\rm abs}, \\dots, N_k^{\\rm abs}$ and distinct vertices $u_{s+1}, \\dots, u_k$ such that for each $i \\in \\{s+1, \\dots, k\\}$, $u_i \\in U_i$, $N_i^{\\rm abs}$ is a matching in $G_i$ covering all the vertices of $U_i \\setminus \\{ u_i \\}$, and the matchings $N_{1}^{\\rm abs}, \\dots, N_k^{\\rm abs}$ are pairwise edge-disjoint. Moreover, for each $i \\in \\{s+1, \\dots, k\\}$, if $|U| \\leq (1-10\\eps)n$, then $N_i^{\\rm abs}$ covers all vertices in $U_i$, and otherwise $u_i \\in S$.\n  \\end{claim}",
+   "plain": "按 |Uᵢ|≤n/100 排序，已有 s 个穿越匹配固定，剩下各点互异，全部 k 个匹配互不共边。 前 s 个匹配与选定的 P 逐项相同。余下的不重复缺陷点只在后缀选择。两类可吸收性各自保留，分界等号属于全覆盖一侧，含 s=k。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_52",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_53": {
+   "id": "A3224.claim_53",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 1 (Lemma 10.4) · p.35 · efl.tex 4271-4275",
+   "original": "\\begin{claim}\nThere exists a $(g,f)$-factor $R''$ in $H \\coloneqq G[U \\cup U'] - R_{\\rm abs} = G[U \\cup U'] - R_{\\rm abs} - R'$.\n\\end{claim}",
+   "plain": "按 U′ 度门限、S 的上取整、每点选 R′ 的上取整，保留 H 等式和 g=f−1 的下取整因子。 承接所有 S、T 的选取及正的上取整数。R′ 只跨出 W，f 是原式下取整，g=f−1。尚未完成对 W 上每个所需割条件和因子存在的证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "承接所有 S、T 的选取及正的上取整数。R′ 只跨出 W，f 是原式下取整，g=f−1。尚未完成对 W 上每个所需割条件和因子存在的证明。"
+  },
+  "A3224.claim_54": {
+   "id": "A3224.claim_54",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 1 (Theorem 1.1) · p.38 · efl.tex 4657-4679",
+   "original": "\\begin{claim}\\label{claim:easyobs}\nThe following hold.\n\\begin{enumerate}\n    \\item[\\mylabel{EP1}{(\\ref{claim:easyobs}.1)}] For any edge $e \\in \\cH$ such that $e \\cap U \\ne \\varnothing$, we have $|e| \\leq \\eps n$.\n    \\item[\\mylabel{EP2}{(\\ref{claim:easyobs}.2)}] For any edge $e \\in \\cH_{\\rm small}$, we have $|\\{f \\in \\cH_{\\rm large} : e \\cap f \\ne \\varnothing \\}| \\leq 2r_1 n/r_0$.\n    \\item[\\mylabel{EP3}{(\\ref{claim:easyobs}.3)}] If $\\phi$ is of Type B, then $|U| \\leq 2 \\delta n$, and there is no difficult colour class in $\\phi$.\n    \\item[\\mylabel{EP4}{(\\ref{claim:easyobs}.4)}] If $\\phi$ is of Type~${\\rm A}$, then there is at most one colour $c \\in [n]$ such that $\\phi^{-1}(c)$ contains a huge edge and $\\phi^{-1}(c)$ is difficult. Moreover, if such a colour $c$ exists, then $\\phi^{-1}(c) = \\{e\\}$ for some huge edge $e$.\n\\end{enumerate}\n\\end{claim}",
+   "plain": "主证明局部无单点边。按类型选 ε，保留 EP1–4 的逐边、计数、困难色是否存在、唯一与单边条件。 按第38页主证明的局部无单点边约定，保留全层级和两种着色。EP1、EP2 用线性点对计数，EP3、EP4 分别按体积及巨大色类的唯一性推出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_54",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_55": {
+   "id": "A3224.claim_55",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "EFL conjecture (i)–(iii), equivalence · p.1 · efl.tex 129-155",
+   "original": "In 1972, Erd\\H{o}s, Faber, and Lov\\'{a}sz conjectured (see~\\cite{erdos1981}) the following equivalent statements. Let $n \\in \\mathbb{N}$.\n\\begin{itemize}\n    \\item[(i)] If $A_1 , \\dots , A_n$ are sets of size $n$ such that every pair of them shares at most one element, then the elements of $\\bigcup_{i=1}^{n} A_i$ can be coloured by $n$ colours so that all colours appear in each $A_i$.\n    \\item[(ii)] If $G$ is a graph that is the union of $n$ cliques, each having at most $n$ vertices, such that every pair of cliques shares at most one vertex, then the chromatic number of $G$ is at most $n$.\n    \\item[(iii)] If $\\cH$ is a linear hypergraph with $n$ vertices, then the chromatic index of $\\cH$ is at most $n$.\n\\end{itemize}\n Here the \\textit{chromatic index} $\\chi'(\\cH)$ of a hypergraph $\\cH$ is the smallest number of colours needed to colour the edges of $\\cH$ so that any two edges that share a vertex have different colours. The formulation (iii) is the one that we will consider throughout the paper. This can be viewed as the dual version of (i) and (ii).\n For simplicity, we will refer to this conjecture as the EFL conjecture.",
+   "plain": "任意 n≥1，前两种有限集合重标为自然数，团并等价于各团上单射，三个版本逐 n 等价。 n 是正整数。用有限集合填充及反向取关联集合，消除重复的单点迹并补色。图由各团边的并给出，团内单射与正常着色等价。所证为三式等价，不推出猜想本身。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_55",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_56": {
+   "id": "A3224.claim_56",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "EFL implies Seymour matching bound · p.1 · efl.tex 165-165",
+   "original": "Seymour~\\cite{seymour1982} proved that every $n$-vertex linear hypergraph $\\cH$ has a matching of size at least $e(\\cH)/n$, where $e(\\cH)$ is the number of edges in $\\cH$. (Note that this immediately follows from the validity of the EFL conjecture, but it is already difficult to prove.) Kahn and Seymour~\\cite{KS1992} proved that every $n$-vertex linear hypergraph has fractional chromatic index at most $n$. Chang and Lawler~\\cite{chang1988} showed that every $n$-vertex linear hypergraph has chromatic index at most $\\lceil 3n/2 - 2 \\rceil$. A breakthrough of Kahn~\\cite{kahn1992coloring} yielded an approximate version of the conjecture, by showing that every $n$-vertex linear hypergraph has chromatic index at most $n + o(n)$. Recently Faber and Harris~\\cite{FH2019} proved the conjecture for linear hypergraphs whose edge sizes range between 3 and $cn^{1/2}$ for a small absolute constant $c>0$. More background and earlier developments related to the EFL conjecture are detailed in the surveys of Kahn~\\cite{kahn1995, kahn1997} and of Kayll~\\cite{kayll2016}.  See also the recent survey by the authors~\\cite{KKKMO2021survey}.",
+   "plain": "对所有正 n，由 EFL 推出每图存在匹配满足 n|M|≥e(H)。 本文此处援引 Seymour，并指出 EFL 蕴含匹配界。给定所有这些超图的 n 色结论，按颜色求和选最大一类。n>0，分式已交叉相乘。未将此前工作另计为新定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_56",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_57": {
+   "id": "A3224.claim_57",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Tightness for odd complete graphs · p.2 · efl.tex 185-185",
+   "original": "There are three constructions for which Theorem~\\ref{main-thm} is known to be tight: a complete graph $K_n$ for any odd integer $n$ (and minor modifications thereof), a finite projective plane of order $k$ on $n = k^2 + k + 1$ points, and a degenerate plane $\\{ \\{1,2\\},\\dots,\\{1,n\\},\\{2,\\dots,n\\} \\}$. Note that the first example has bounded edge size (two), while the other two examples have unbounded edge size as $n$ tends to infinity. This makes the conjecture particularly challenging.",
+   "plain": "奇数阶完全图边色数精确 n。保留 n=1 的字面边界。 逐字“任意奇数”含 n=1。K₁ 无边，零色可行。eflOdd57 同时证明每个奇数 n≥3 的精确边色数，eflTight57 给出边界分类。这不影响充分大 n 的结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "refute_claim_57",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_58": {
+   "id": "A3224.claim_58",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Projective plane tightness and its line graph · p.2 · efl.tex 185-185",
+   "original": "There are three constructions for which Theorem~\\ref{main-thm} is known to be tight: a complete graph $K_n$ for any odd integer $n$ (and minor modifications thereof), a finite projective plane of order $k$ on $n = k^2 + k + 1$ points, and a degenerate plane $\\{ \\{1,2\\},\\dots,\\{1,n\\},\\{2,\\dots,n\\} \\}$. Note that the first example has bounded edge size (two), while the other two examples have unbounded edge size as $n$ tends to infinity. This makes the conjecture particularly challenging.",
+   "plain": "非退化射影平面，k≥2，点对覆盖、边长 k+1、线性。推出边数 n、线图完全且精确边色数。 平面阶 k≥2，点数、每线点数、线性和两点共线给定。计数推出线数等于点数，任意异线相交，线图完全，故每线异色。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_58",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_59": {
+   "id": "A3224.claim_59",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Degenerate plane tightness · p.2 · efl.tex 185-185",
+   "original": "There are three constructions for which Theorem~\\ref{main-thm} is known to be tight: a complete graph $K_n$ for any odd integer $n$ (and minor modifications thereof), a finite projective plane of order $k$ on $n = k^2 + k + 1$ points, and a degenerate plane $\\{ \\{1,2\\},\\dots,\\{1,n\\},\\{2,\\dots,n\\} \\}$. Note that the first example has bounded edge size (two), while the other two examples have unbounded edge size as $n$ tends to infinity. This makes the conjecture particularly challenging.",
+   "plain": "选中心 v，星的二元边加补边 V 去 v，边色数精确等于点数。 顶点 v 为中心，边族精确等于所有辐条与删中心的余集。由边数及两两相交求出边色数。点集非空，含退化小阶。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_59",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_60": {
+   "id": "A3224.claim_60",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Near-projective edge count and pair coverage equivalence · p.2 · efl.tex 235-237",
+   "original": "Recall that in an $n$-vertex projective plane, every edge has size close to $\\sqrt{n}$, and every pair of its vertices is covered by an edge.\nIn an $n$-vertex linear hypergraph, it is easy to see that the fact that the number of edges of size $(1 \\pm o(1)) \\sqrt{n}$ is at least $(1-o(1))n$ is equivalent to the fact that $(1-o(1))\\binom{n}{2}$ pairs of vertices are covered by the edges of size $(1 \\pm o(1)) \\sqrt{n}$. Thus, Theorem~\\ref{main-thm-2} says that if an $n$-vertex linear hypergraph $\\cH$ is not too close to a projective plane and has maximum degree at most $(1-o(1))n$, then it has chromatic index at most $(1-o(1))n$.",
+   "plain": "按 n 给任意线性超图列，大小窗口和缺量各取任意正数，充分大时的边数比例与覆盖点对比例等价。 对任意正的窗口 δ 和亏损 ε 给出统一的最终阈值。线性保证被覆盖的点对只计一次，分别用上下边长比较两侧。等价保留 o(1) 随 n 趋零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_60",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_61": {
+   "id": "A3224.claim_61",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Randomized polynomial-time version · p.2 · efl.tex 253-255",
+   "original": "The proof of Theorem~\\ref{main-thm} can be turned into a randomized polynomial-time algorithm.\nThe necessary modifications are discussed in detail in~\\cite{KKKMO2021_focs}.",
+   "plain": "按作者 FOCS Theorem I.1 读成统一随机多项式算法。有限状态、二进制双向带、公平位流，所有种子多项式步停机，成功概率对输入一致趋 1。 FOCS 的算法说法按随机位和高概率成功展开。有限状态机读一元长度及关联矩阵，单一多项式步界约束所有随机种子，输出逐边独热颜色。空边族亦有输入。尚缺算法、运行时间及成功率一并实现的证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "FOCS 的算法说法按随机位和高概率成功展开。有限状态机读一元长度及关联矩阵，单一多项式步界约束所有随机种子，输出逐边独热颜色。空边族亦有输入。尚缺算法、运行时间及成功率一并实现的证明。"
+  },
+  "A3224.claim_62": {
+   "id": "A3224.claim_62",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Random half-reservoir degrees and leftover bounds · p.3 · efl.tex 327-355",
+   "original": "In this subsection, we fix constants satisfying the hierarchy\n\\begin{equation*}\n    0 < 1/n_0  \\ll \\xi \\ll 1 / r \\ll \\gamma \\ll \\eps \\ll \\rho \\ll 1,\n\\end{equation*}\nwe let $n \\geq n_0$, and we let $\\cH$ be an $n$-vertex linear hypergraph such that every $e\\in \\cH$ satisfies $2 \\leq |e| \\leq r$. We first describe the ideas which already lead to the near-optimal bound $\\chi'(\\cH) \\leq n + 1$.  A more detailed sketch of this proof is provided in the authors' survey~\\cite[Section 5.1]{KKKMO2021survey}.\nLet $G$ be the graph with $V(G) \\coloneqq V(\\cH)$ and $E(G) \\coloneqq \\{e \\in \\cH : |e| = 2\\}$.  The first step of the proof is to include every edge of $G$ in a `reservoir' $R$ independently with probability $1/2$ that we will use for `absorption'.  With high probability, each $v\\in V(\\cH)$ satisfies $d_{R}(v) = d_G(v)/2 \\pm \\xi n$.\nSince $\\cH$ is linear, this easily implies that $\\Delta(\\cH\\setminus R) \\leq (1/2 + \\xi)n$. So by the Pippenger--Spencer theorem~\\cite{PippengerSpencer}, we obtain the nearly optimal bound $\\chi'(\\cH\\setminus R) \\leq (1/2 + \\gamma)n$.  Now using $R$ as a `vertex-absorber', ideally, we would like to extend the colour classes of $\\cH \\setminus R$ to cover as many vertices of $U$ as possible, where  $U\\coloneqq\\{u\\in V(\\cH) : d_G(u) \\geq (1 - \\eps)n\\}$. This would allow us to control the maximum degree in the hypergraph consisting of uncoloured edges, so that it can then be coloured with few colours. To that end, we need the following important definition.",
+   "plain": "随机半蓄水池由所有子集等权，误差概率任意正，充分大后一致，逐点度近似推出剩余度界及边色数。 每个二元边子集等概率，以任意 η>0 的最终比例表达高概率。满足所有度界的 R 另需给出剩余度及着色两个界。空图时选取无障碍，尚未证明一般情形的完整联合结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "每个二元边子集等概率，以任意 η>0 的最终比例表达高概率。满足所有度界的 R 另需给出剩余度及着色两个界。空图时选取无障碍，尚未证明一般情形的完整联合结论。"
+  },
+  "A3224.claim_63": {
+   "id": "A3224.claim_63",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Near-perfect coverage construction (a)–(c) · p.4 · efl.tex 385-399",
+   "original": "We will construct some $\\cH'\\subseteq \\cH$ and a proper edge-colouring $\\psi : \\cH' \\rightarrow C$ such that\n\\begin{enumerate}[(a)]\n    \\item \\label{(a)} $\\cH'\\supseteq  \\cH\\setminus R$,\n    \\item $|C| = (1/2 + \\gamma)n$, and\n    \\item \\label{(c)} the set of colour classes $\\{\\psi^{-1}(c) : c\\in C\\}$ has nearly-perfect coverage of $U$ (with defects in $U$).\n\\end{enumerate}",
+   "plain": "存在满足半蓄水池度条件的 R 及覆盖 H 去 R 的子超图，其调色板恰 (1/2+γ)n 色且近完美。 只核查第4页概要中对每个足够大 n 的精确等式。固定 0<γ≤1/4，考虑相邻两阶无边图，色集势之差须严格在 0 和 1 之间。未取整的字面版本失败。省略取整或用辅助超图的实际构造不由此否定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "refute_claim_63",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_64": {
+   "id": "A3224.claim_64",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Degree and n+1 conclusion from (a)–(c) · p.4 · efl.tex 401-401",
+   "original": "Crucially, \\ref{(a)} means that $\\cH\\setminus \\cH'$ is a graph and \\ref{(a)} and \\ref{(c)} imply that it satisfies $\\Delta(\\cH \\setminus \\cH') \\leq n - |C|$. (Indeed, every vertex $u\\in U$ satisfies $d_\\cH(u) \\leq n - 1$ and $d_{\\cH'}(u) \\geq |C|-1$ as $u$ is covered by all but at most one of the colour classes of $\\psi$, and every vertex $v\\notin U$ satisfies $d_{\\cH \\setminus \\cH'}(v) \\leq d_{R}(v) \\leq ((1 - \\eps)/2 + \\xi)n < n - |C|$.)  Therefore, Vizing's theorem~\\cite{vizing1965} implies that $\\chi'(\\cH\\setminus \\cH') \\leq \\Delta(\\cH\\setminus \\cH') + 1 \\leq n - |C| + 1$, so altogether we have $\\chi'(\\cH) \\leq \\chi'(\\cH') + \\chi'(\\cH\\setminus \\cH') \\leq n + 1$, as claimed.",
+   "plain": "依赖 (a)–(c) 和半蓄水池度条件，保留分点度界、剩余图、Vizing 界和合并色数链。 已给出满足 (a)–(c) 的对象后分 U 内外。前者至多漏一次，后者用蓄水池子图上度界。余图二元且最大度不超过 n−k。应用第4.5定理，合并不交调色板并保留两个最小色数的和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_64",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_65": {
+   "id": "A3224.claim_65",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Improved leftover degree and colouring with defects in S · p.4 · efl.tex 413-413",
+   "original": "Let us now discuss how to improve the bound $\\chi'(\\cH) \\leq n + 1$ to $\\chi'(\\cH) \\leq n$.  Let $S \\coloneqq \\{u \\in U : d_G(u) < n - 1\\}$, and note that if $\\{\\psi^{-1}(c) : c \\in C\\}$ has either perfect coverage of $U$, or nearly-perfect coverage of $U$ with defects in $S$, then $\\Delta(\\cH\\setminus \\cH') \\leq n - 1 - |C|$.  In this case, we may use the same argument as before with Vizing's theorem to obtain $\\chi'(\\cH) \\leq n$.  However, it is not always possible to find such a colouring.  For example, if $\\cH$ is a complete graph $K_n$ for odd $n$ (which is one of the extremal examples for Theorem~\\ref{main-thm}), then $U = V(\\cH)$ and $S = \\varnothing$, so it is not possible for even a single colour class to have nearly-perfect coverage of $U$ with defects in $S$. However, we can adapt the above nibble-absorption-Vizing approach to work whenever $\\cH$ is not `close' to $K_n$ in the following sense.",
+   "plain": "S 用二元边图度，若完美或缺点限 S，剩余度加 1 加已用色数不超过 n，整体可 n 着色。 若逐点完整覆盖，直接取得多一单位的度余量。否则漏点属于 S，在二元度严格不足时线性又排除原度达到 n−1。Vizing 与调色板合并得 n 色。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_65",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_66": {
+   "id": "A3224.claim_66",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Odd clique obstruction to coverage with defects in S · p.4 · efl.tex 413-413",
+   "original": "Let us now discuss how to improve the bound $\\chi'(\\cH) \\leq n + 1$ to $\\chi'(\\cH) \\leq n$.  Let $S \\coloneqq \\{u \\in U : d_G(u) < n - 1\\}$, and note that if $\\{\\psi^{-1}(c) : c \\in C\\}$ has either perfect coverage of $U$, or nearly-perfect coverage of $U$ with defects in $S$, then $\\Delta(\\cH\\setminus \\cH') \\leq n - 1 - |C|$.  In this case, we may use the same argument as before with Vizing's theorem to obtain $\\chi'(\\cH) \\leq n$.  However, it is not always possible to find such a colouring.  For example, if $\\cH$ is a complete graph $K_n$ for odd $n$ (which is one of the extremal examples for Theorem~\\ref{main-thm}), then $U = V(\\cH)$ and $S = \\varnothing$, so it is not possible for even a single colour class to have nearly-perfect coverage of $U$ with defects in $S$. However, we can adapt the above nibble-absorption-Vizing approach to work whenever $\\cH$ is not `close' to $K_n$ in the following sense.",
+   "plain": "在本节参数层级下奇阶完全图 U=V，S 为空，任一单匹配不能近完美。 原节充分大参数下，奇阶完全图中 U=V、S 为空。匹配覆盖点数为偶数，不能在没有允许缺陷点的条件下覆盖全体。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_66",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_67": {
+   "id": "A3224.claim_67",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Line graph chromatic number equals chromatic index · p.4 · efl.tex 447-447",
+   "original": "Now we discuss how to prove Theorems~\\ref{main-thm} and~\\ref{main-thm-2} when all edges of $\\cH$ have size at least some large constant.  This case of Theorem~\\ref{main-thm} is also sketched in more detail in the authors' survey~\\cite[Section 5.2]{KKKMO2021survey}.  In this step it is often very useful to consider the line graph $L(\\cH)$ of $\\cH$ and use the fact that $\\chi(L(\\cH)) = \\chi'(\\cH)$.",
+   "plain": "对任意色数上界，线图顶点正常着色可行与原图边着色可行等价。 对每个色数 k 验证可行性双向对应。相邻精确指异边具有公共点。两侧标签同一，空族也满足。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_67",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_68": {
+   "id": "A3224.claim_68",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Size-order greedy bound · p.4 · efl.tex 463-463",
+   "original": "Consider an ordering $\\ordering$ of the edges of $\\cH$ according to their size, i.e., $e \\ordering e'$ if $|e| > |e'|$ for every $e,e' \\in \\cH$. For an edge $e \\in \\cH$, let $\\fwddeg_\\cH(e)$ denote the number of edges in $\\cH$ which intersect $e$ and precede $e$ in $\\ordering$. Clearly, a greedy colouring following this size-monotone ordering achieves a bound of $\\chi'(\\cH) \\leq \\max_i \\fwddeg_\\cH(e_i) + 1$ (this bound was also used in~\\cite{chang1988, kahn1992coloring}). Moreover, since $\\cH$ is linear, it is easy to see that if this greedy colouring algorithm fails to produce a colouring with at most $(1 - \\sigma)n$ colours, i.e., if an edge $e$ satisfies $\\fwddeg_\\cH(e) \\ge (1 - \\sigma) n$, then almost all of the corresponding edges that intersect $e$ and precede $e$ must have size close to $|e|$.",
+   "plain": "非增次序的最小可用色贪心，有前度加一界；每个相对偏差和例外比例下可取充分分离的层级得前邻居集中的比例结论。 保证每条边用最小可用颜色，并证明最大前度加一的界。对任意相对偏差 α 及例外比例 η，按大边层级选择阈值，有至少 (1−σ)n 个前邻居时，长达 (1+α)|e| 的比例至多 η。用点对计数控制总超额。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_68",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_69": {
+   "id": "A3224.claim_69",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Pair counting for large edges · p.5 · efl.tex 487-495",
+   "original": "If $|e^*| \\geq (1- \\delta) \\sqrt{n}$, then we first colour the edges of size at least $(1- \\delta) \\sqrt{n}$ (in particular, the edges of $W$) as follows. Let $\\cH' \\subseteq \\cH$ be the hypergraph consisting of these edges.\nSince each edge of size at least $(1-\\delta)\\sqrt{n}$ covers $\\binom{(1-\\delta)\\sqrt{n}}{2}$ pairs of the vertices among $\\binom{n}{2}$ pairs, by the linearity of $\\cH'$,\n\\begin{align*}\n    e(\\cH') \\leq \\binom{n}{2} \\binom{(1-\\delta)\\sqrt{n}}{2}^{-1} = \\frac{\\sqrt{n}(n-1)}{(1-\\delta)((1-\\delta)\\sqrt{n} - 1)} \\leq \\frac{n}{(1-\\delta)(1-1.5\\delta)} \\leq (1+3\\delta)n.\n\\end{align*}",
+   "plain": "每条过门限边覆盖点对下界，再给全部这种边的二项式比值、恒等变形和两级粗界。 只数达到 (1−δ)√n 的边，以实二项式展开下界。大 n 保证阈值超过 1，保留中间等式、1.5δ 和末项 1+3δ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_69",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_70": {
+   "id": "A3224.claim_70",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Partition by size (Figure 1) · p.5 · efl.tex 553-553",
+   "original": "Note that $\\cH_{\\rm small}, \\cH_{\\rm med}, \\cH_{\\rm large}$ form a partition of the edges of $\\cH$ (see Figure~\\ref{fig:size}). Also note that if $\\cH$ is an $n$-vertex linear hypergraph and $1/n \\ll \\alpha < 1$, then",
+   "plain": "对 r₁≤r₀ 的任意分界证明小、中、大边的互斥和完备性，覆盖 (2.1) 所用层级。 图1 的横轴为边长。小边含 r₁，中边左开右闭，大边不含 r₀。特大边另作筛选，不增设第四个互斥部分。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_70",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_71": {
+   "id": "A3224.claim_71",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Large edge count (2.2) · p.5 · efl.tex 553-559",
+   "original": "Note that $\\cH_{\\rm small}, \\cH_{\\rm med}, \\cH_{\\rm large}$ form a partition of the edges of $\\cH$ (see Figure~\\ref{fig:size}). Also note that if $\\cH$ is an $n$-vertex linear hypergraph and $1/n \\ll \\alpha < 1$, then\n\\begin{equation}\\label{eqn:huge-edge-bound}\n    |\\{e \\in \\cH : |e| \\geq \\alpha n\\}| \\leq 2 / \\alpha.\n\\end{equation}",
+   "plain": "1/n≪α<1，所有长度至少 αn 的边至多 2/α。 α 正且小于一。依 α 选出足够大阶，按线性限制控制大边重叠，计入恰好 αn 的边，保留 2/α。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_71",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_72": {
+   "id": "A3224.claim_72",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Every colour fibre is a matching · p.8 · efl.tex 893-893",
+   "original": "The \\emph{line graph} $L(\\cH)$ of a (multi-)hypergraph $\\cH = (V(\\cH), E(\\cH))$ is the graph whose vertex set is $E(\\cH)$, where two vertices in $L(\\cH)$ are adjacent if the corresponding edges in $E(\\cH)$ have a non-empty intersection. A \\emph{matching} $M$ in $\\cH$ is a subset of pairwise disjoint edges of $\\cH$. We often regard $M$ as a hypergraph with $V(M) \\coloneqq \\bigcup_{e \\in M}e$. For any vertex $u \\in V(\\cH)$, we say $u$ is \\textit{covered} by a matching $M$ if $u\\in e$ for some $e\\in M$. For any $X\\subseteq V(\\cH)$, we say that a matching $M$ \\textit{covers} $X$ if $M$ covers every vertex in $X$. For any integer $k \\geq 0$ and a (multi-)hypergraph $\\cH$, a map $\\phi : \\cH \\to [k]$ is a \\emph{proper edge-colouring} of $\\cH$ if $\\phi(e) \\ne \\phi(f)$ for any pair of distinct edges $e,f \\in \\cH$ such that $e \\cap f \\ne \\varnothing$. For any integer $i$ and a proper edge-colouring $\\phi : \\cH \\to [k]$, let $\\phi^{-1}(i)$ be the set of edges $e \\in \\cH$ with $\\phi(e) = i$. (Note that $\\phi^{-1}(i)$ is a matching, for any $i$.)",
+   "plain": "任意整数标号的着色纤维是匹配，包括调色板外标号。 多重边以指标区分。若同色异指标有交，则违反正常性。未使用颜色的逆像为空，仍为匹配。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_72",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_73": {
+   "id": "A3224.claim_73",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "No repeated non-singleton edge of size at least two · p.8 · efl.tex 899-899",
+   "original": "A (multi-)hypergraph $\\cH$ is \\emph{linear} if for any distinct $e,f \\in \\cH$, $|e \\cap f| \\leq 1$. A linear hypergraph may contain singleton edges (but no edge is repeated). A linear multi-hypergraph may contain multiple singleton edges incident to the same vertex but any edge of size at least two cannot be repeated (as that would contradict linearity). Given any linear multi-hypergraph $\\cH$ on $n$ vertices, and any $W \\subseteq \\cH$, the \\emph{normalised volume} of $W$ is defined as  $\\vol_\\cH(W) \\coloneqq \\sum_{e\\in W}\\binom{|e|}{2} / \\binom{n}{2}$. We sometimes omit the subscript and write $\\vol(W)$ instead of $\\vol_\\cH(W)$ when it is clear from the context. Note that since $\\cH$ is linear, $\\vol_\\cH(W) \\le 1$ for any $W \\subseteq \\cH$.",
+   "plain": "重超图中相同顶点集且至少两点的边索引必相等。 相同底集若含至少两点，则两个不同副本交集超过一点。允许单点边有多个副本。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_73",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_74": {
+   "id": "A3224.claim_74",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Normalised volume inequality · p.8 · efl.tex 899-899",
+   "original": "A (multi-)hypergraph $\\cH$ is \\emph{linear} if for any distinct $e,f \\in \\cH$, $|e \\cap f| \\leq 1$. A linear hypergraph may contain singleton edges (but no edge is repeated). A linear multi-hypergraph may contain multiple singleton edges incident to the same vertex but any edge of size at least two cannot be repeated (as that would contradict linearity). Given any linear multi-hypergraph $\\cH$ on $n$ vertices, and any $W \\subseteq \\cH$, the \\emph{normalised volume} of $W$ is defined as  $\\vol_\\cH(W) \\coloneqq \\sum_{e\\in W}\\binom{|e|}{2} / \\binom{n}{2}$. We sometimes omit the subscript and write $\\vol(W)$ instead of $\\vol_\\cH(W)$ when it is clear from the context. Note that since $\\cH$ is linear, $\\vol_\\cH(W) \\le 1$ for any $W \\subseteq \\cH$.",
+   "plain": "在 C(n,2) 非零时，每个边子重集的归一化体积≤1。 任意子多重集的各条边所含无序点对互不重叠。n≥2 时归一化分母正，单点边贡献零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_74",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_75": {
+   "id": "A3224.claim_75",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Steiner construction in sketch of Lemma 4.4 · p.9 · efl.tex 1091-1093",
+   "original": "The proof of Lemma~\\ref{lem:embed} is a straightforward modification of the proof of~\\cite[Lemma 8.1]{KKMO2020}. Here we briefly sketch the proof. First, let $\\cH^*$ be an $r$-uniform linear hypergraph obtained from $\\cH$ by adding $r - |e|$ new vertices to each $e \\in \\cH$. Let $T \\coloneqq (r-1)^2 D^2$. For every (sufficiently large) integer $d \\le D$, by considering Steiner systems, one can easily construct a linear $T$-vertex $r$-uniform hypergraph $\\cH_d$ such that every vertex of $\\cH_d$ has degree between $d-c_r$ and $d$ for some constant $c_r$ depending on $r$. We define our desired multi-hypergraph $\\cH_{\\rm unif}$ by taking the union of $T$ vertex-disjoint copies of $\\cH^*$, where the first copy is identified with $\\cH^*$. Then, for each $v \\in V(\\cH^*)$ with $d_{\\cH^*}(v) < D - C$, let $v^1 , \\dots , v^T$ be the $T$ clone vertices of $v \\in V(\\cH^*)$ in $\\cH_{\\rm unif}$, and extend $\\cH_{\\rm unif}$ by making $\\cH_{\\rm unif}[\\{v^1 , \\dots , v^T\\}]$ induce a copy of $\\cH_{D - d_{\\cH^*}(v)}$, which implies that $D - c_r \\leq d_{\\cH_{\\rm unif}}(v^i) \\leq D$ for $1 \\le i \\le T$.",
+   "plain": "固定 r≥3，存在只依赖 r 的常数和阈值，所有 D≥d≥阈值，存在指定 T 的一致线性超图，所有点度在 [d−c,d]。 r 固定，常数与下界均先于 D、d。用差值互异的标尺及循环平移，在精确 T=(r−1)²D² 个点上构造 r 元线性族，度为 r⌊d/r⌋，误差小于 r。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_75",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_76": {
+   "id": "A3224.claim_76",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Minimal k range (5.1) · p.10 · efl.tex 1263-1269",
+   "original": "Recall that a finite projective plane of order $k$ is a hypergraph on $k^2 + k + 1$ vertices in which the edges have size $k + 1$.  Thus, in the proof of Lemma~\\ref{extremal-case-lemma}, it is natural to  work with the minimum $k \\in \\mathbb N$ such that $k^2 + k + 1 \\geq n$.  Assuming $n \\in \\mathbb N$, we then have\n\\begin{equation}\\label{eqn:rangen}\n   k^2 - k + 2 \\leq n \\leq k^2 + k + 1,\n\\end{equation}",
+   "plain": "按正自然数解释 k,n 并保留 n=1，取 k 最小得完整区间。 仅核对 (5.1) 前独立写出的自然数范围。按正整数取 n=1、最小 k=1，左端等于 2。若自然数含零，取 k=0 左端也为 2。此处小阶现象不涉及 Lemma 5.1 的充分大参数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "refute_claim_76",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_77": {
+   "id": "A3224.claim_77",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Crude bounds (5.2) and (5.3) · p.10 · efl.tex 1271-1285",
+   "original": "where the left side of the above inequality holds by the minimality of $k$.  We will often use the following crude bounds that follow from \\eqref{eqn:rangen}; if \\eqref{eqn:rangen} holds, then since $(k + 1)^2 \\geq k^2 + k + 1 \\geq n$, we have\n\\begin{equation}\\label{eqn:rangen-crude-lower}\nk \\geq \\sqrt n - 1,\n\\end{equation}\nand since $(k - 1)^2 \\leq k^2 - k + 2$, we have\n\\begin{equation}\\label{eqn:rangen-crude-upper}\nk \\leq \\sqrt n + 1.\n\\end{equation}",
+   "plain": "任意满足区间的自然数 k,n，保留两个平方根粗界。 以 (5.1) 两端均已成立为前提，移项避免自然数截断。两次平方比较推出 (5.2) 和 (5.3)，不调用小阶失败的最小性蕴含。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_77",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_78": {
+   "id": "A3224.claim_78",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Forward bound and colouring estimates after Proposition 6.3 · p.14 · efl.tex 1755-1755",
+   "original": "If $\\ordering$ is an ordering of the edges of an $n$-vertex linear hypergraph $\\cH$ satisfying $e \\ordering f$ if $|e| > |f|$, then Proposition~\\ref{fwdnbr-prop}\\eqref{fwddeg-inequality} with $\\alpha_1, \\alpha_2, \\tau = 0$ implies that every $e\\in\\cH$ with $|e| \\geq 2$ satisfies $\\fwddeg(e) \\leq (1 + 1/(|e| - 1))n$.  This well-known fact immediately implies that every linear $n$-vertex hypergraph $\\cH$ satisfies $\\chi'(\\cH) \\leq 2n + 1$, and if all of its edges have size at least $r_1\\geq 2$, then $\\chi'(\\cH) \\leq (1 + 1/(r_1 - 1))n + 1$.",
+   "plain": "按序前度上界针对所有长至少二的边，保留一般色数与统一最小边长下两种上界。 至少二点的边才使用正的 |e|−1 分母。全图界另处理单点边和空边。统一最小边长 r≥2 时保留精确加一项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_78",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_79": {
+   "id": "A3224.claim_79",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Monotonicity of lower regularity · p.33 · efl.tex 3917-3927",
+   "original": "\\begin{definition}[Lower regularity]\nLet $\\rho,\\xi \\in (0,1)$, and let $G$ be an $n$-vertex graph. A set $R \\subseteq E(G)$ is \\textit{lower $(\\rho, \\xi, G)$-regular} if for every pair of disjoint sets $S, T\\subseteq V(G)$ with $|S|, |T| \\geq \\xi n$, we have $|E_{G}(S, T)\\cap R| \\geq \\rho e_{G}(S, T) - \\xi |S||T|$.\nIn particular, for $0 < \\rho' < \\rho$ and $\\xi < \\xi' < 1$, $R$ is also lower $(\\rho',\\xi',G)$-regular.\nA graph $H$ is \\textit{lower $(\\rho,\\xi)$-regular} if $E(H)$ is lower $(\\rho,\\xi,K_{v(H)})$-regular, i.e., for every pair of disjoint sets $S,T \\subseteq V(H)$ with $|S|,|T| \\geq \\xi v(H)$, we have $e_H(S,T) \\geq (\\rho-\\xi)|S||T|$.\n\\end{definition}",
+   "plain": "密度严格降低、误差严格增大后，任意合格的低正则边集仍合格。 固定原宿主图，增大测试阈值会缩小测试族，密度下降和误差增加均使下界变弱。参数仍在开区间内。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_79",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_80": {
+   "id": "A3224.claim_80",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Observation T1 in Step 3 · p.39 · efl.tex 4871-4871",
+   "original": "\\item[\\mylabel{T1}{\\bf T1}] If $\\phi$ is of Type~${\\rm A}$, then for any $c \\in C_{\\rm buff} \\cup C_{\\rm final}$, we have $\\phi^{-1}(c) = \\varnothing$.",
+   "plain": "A 支。按 D 和 D′ 及交集极大性质确定 main，并给未用两侧颜色，所有这些颜色纤维为空。 图2和第3步的 A 型分区。先排除中边、困难及特大色，再使主色集在可选范围内最大覆盖大边色。余下缓冲与最终色类都为空。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_80",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3224.claim_81": {
+   "id": "A3224.claim_81",
+   "form": "A3224",
+   "paper": "2101.04698",
+   "user": "wanghaoyu-hue",
+   "label": "Observation T2 in Step 3 · p.39 · efl.tex 4885-4885",
+   "original": "\\item[\\mylabel{T2}{\\bf T2}] If $\\phi$ is of Type~${\\rm B}$, then for any $c \\in C_{\\rm buff} \\cup C_{\\rm final}$, we have $\\phi^{-1}(c) \\subseteq \\cH_{\\rm large} \\setminus \\cH_{\\rm huge}$.",
+   "plain": "B 支。两套余色纤维均包含在大边去巨大边中。 B 型使用第二组 ε、ρ 和 γ₂。缓冲与最终色不含中边色或特大色，因此其原色类只能由非特大的大边组成，允许为空。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3224,
+    "at": "2026-12-13T12:42:45Z",
+    "module": "Audit.A3224",
+    "name": "prove_claim_81",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
     }
    }
   }
