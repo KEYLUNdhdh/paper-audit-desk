@@ -43532,7 +43532,37 @@
     "harness_version": "unknown",
     "effort": "xhigh"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 3",
+     "Lemma 4",
+     "Theorem 1",
+     "Theorem 2",
+     "Corollary 1",
+     "Example 1",
+     "Example 2",
+     "Corollary 2",
+     "Corollary 3",
+     "Example 3",
+     "Example 4",
+     "Corollary 4",
+     "Example 5",
+     "Corollary 5",
+     "Example 6",
+     "Corollary 6",
+     "Corollary 7",
+     "Example 7",
+     "Example 8",
+     "Example 9"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-13T10:28:38Z"
+   }
   },
   "A3050s11": {
    "id": "A3050s11",
@@ -226000,11 +226030,33 @@
    "label": "Lemma 1",
    "original": "Let $Q(x)$ be a quadratic form over $\\mathbb{F}_p$ of rank $r$ in $m$ variables. Then $Q(x)$ is equivalent (under a change of coordinates) to one of the following three standard types: Type I: $B_r(\\bar{x})$, $r$ even; Type II: $B_{r-1}(\\bar{x}) + \\mu x_m^2$, $r$ odd; Type III: $B_{r-2}(\\bar{x}) + x_{r-1}^2 - \\varsigma x_r^2$, $r$ even; where $\\mu \\in \\{1, \\varsigma\\}$ and $\\varsigma$ is a fixed nonsquare in $\\mathbb{F}_p$. Furthermore, for any $\\zeta \\in \\mathbb{F}_p$, the number of solutions $\\bar{x} \\in \\mathbb{F}_p^m$ to the equation $Q(\\bar{x}) = \\zeta$ is: Type I: $p^{m-1} + \\nu(\\zeta)p^{m-r/2-1}$; Type II: $p^{m-1} + \\eta(\\mu\\zeta)p^{m-(r+1)/2}$; Type III: $p^{m-1} - \\nu(\\zeta)p^{m-r/2-1}$; where $\\eta$ is the quadratic (multiplicative) character of $\\mathbb{F}_p$ and $\\eta(0)$ is assumed to be $0$.",
    "plain": "对任意奇素数 $p$、正整数 $m$ 及 $\\mathbb{F}_p$ 上 $m$ 元秩为 $r$ 的二次型 $Q$，固定 $\\mathbb{F}_p$ 中一个非平方元 $\\varsigma$，则 $Q$ 在线性坐标变换下必等价于 Type I（$r$ 偶，$B_r$）、Type II（$r$ 奇，$B_{r-1} + \\mu x_m^2$，注：原文印刷版写成 $x_m^2$ 与 $x_r^2$ 在坐标置换下等价，Lean 忠实按 $x_m^2$ 即最后坐标编码，对 $r \\le m$ 均合法）或 Type III（$r$ 偶，$r \\ge 2$，$B_{r-2} + x_{r-1}^2 - \\varsigma x_r^2$）之一，且对每个 $\\zeta \\in \\mathbb{F}_p$，方程 $Q(\\bar{x}) = \\zeta$ 的解数满足对应的精确公式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $Q(x)$ be a quadratic form over $\\gf_p$ of rank $r$ in $m$ variables. Then $Q(x)$ is equivalent (under a change of coordinates) to one of the following three standard types\". The Lean rank (finrank minus finrank of the polar kernel) is exactly the codimension of V in the paper, the three canonical forms use the printed coordinates (μ x_m², x_{r−1}²−ς x_r²), and all three counting formulas, including the minus sign in Type III and η(0)=0, are reproduced. The extra hypothesis 2 ≤ r in Type III only makes explicit the printed indices r−1, r; all natural-number exponents are provably non-negative here, so no truncation occurs.",
+     "readback": "For every odd prime p, every m ≥ 1, every fixed non-square ς ∈ ZMod p and every quadratic form Q on (ZMod p)^m, putting r = m − dim(radical of the polar bilinear map) (the paper's rank), Q is equivalent under an invertible linear change of coordinates to one of: (i) the hyperbolic form with r/2 pairs x_1x_2+…+x_{r−1}x_r (r even), with #{Q=ζ} = p^{m−1}+ν(ζ)p^{m−r/2−1}; (ii) that form with (r−1)/2 pairs plus μ·x_m² (r odd, μ ∈ {1,ς}), with #{Q=ζ} = p^{m−1}+η(μζ)p^{m−(r+1)/2}; (iii) (r−2)/2 pairs plus x_{r−1}² − ς x_r² (r even, r ≥ 2), with #{Q=ζ} = p^{m−1}−ν(ζ)p^{m−r/2−1}; here ν(0)=p−1, ν(ζ)=−1 otherwise and η is the quadratic character with η(0)=0.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -226018,7 +226070,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_2": {
    "id": "A3140.claim_2",
@@ -226028,11 +226081,33 @@
    "label": "Lemma 2",
    "original": "Let $Q(x)$ be a quadratic form from $\\mathbb{F}_{p^m}$ to $\\mathbb{F}_p$ with full rank $m$. Then $|\\sum_{x \\in \\mathbb{F}_{p^m}} \\omega_p^{Q(x) - \\mathrm{Tr}_1^m(\\lambda x)}| = p^{m/2}$ for any $\\lambda \\in \\mathbb{F}_{p^m}$.",
    "plain": "对任意奇素数 $p$、正整数 $m$、$p^m$ 元有限域 $F$ 及满秩（秩为 $m$）二次型 $Q : F \\to \\mathbb{F}_p$，对任意 $\\lambda \\in F$，其 Walsh 变换模长 $|\\sum_{x \\in F} \\omega_p^{Q(x) - \\mathrm{Tr}_1^m(\\lambda x)}|$ 等于 $p^{m/2}$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $Q(x)$ be a quadratic form from $\\gf_{p^m}$ to $\\gf_{p}$ with full rank $m$. Then $|\\sum_{x}\\omega_p^{Q(x)-\\tr^m_1(\\lambda x)}|=p^{m/2}$ for any $\\lambda\\in\\gf_{p^m}$.\" quadRadical is the kernel of the polar bilinear map, i.e. exactly the space V of the paper's rank definition, and quadRank is its codimension, so 'full rank m' is rendered correctly. omegaP, the trace and the real exponent p^{m/2} follow the paper's conventions (p odd, m ≥ 1); no division-by-zero or truncation arises.",
+     "readback": "For every odd prime p, every m ≥ 1, every finite field F of cardinality p^m viewed as a ZMod p-algebra, and every quadratic form Q over ZMod p on F whose rank (finrank F minus finrank of the radical of its polar bilinear form) equals m, the Walsh sum Σ_{x∈F} ω_p^{Q(x)-Tr(λx)} has complex absolute value p^{m/2} for every λ ∈ F.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -226046,7 +226121,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_3": {
    "id": "A3140.claim_3",
@@ -226056,11 +226132,33 @@
    "label": "Lemma 3",
    "original": "Let $Q(x)$ be a quadratic Bent function from $\\mathbb{F}_{p^m}$ to $\\mathbb{F}_p$. Define $D_Q = \\{x \\in \\mathbb{F}_{p^m}^* : Q(x) = 0\\}$. Then $|D_Q| = p^{m-1} - 1$ if $m$ is odd, and otherwise $|D_Q| = p^{m-1} + \\epsilon(p-1)p^{(m-2)/2} - 1$, where $\\epsilon = 1$ if $Q(x)$ is equivalent to Type I and $\\epsilon = -1$ if $Q(x)$ is equivalent to Type III.",
    "plain": "设 $Q : \\mathbb{F}_{p^m} \\to \\mathbb{F}_p$ 为二次 Bent 函数，$D_Q = \\{x \\in \\mathbb{F}_{p^m}^* : Q(x) = 0\\}$。若 $m$ 为奇数，则 $|D_Q| = p^{m-1} - 1$；若 $m$ 为偶数，则 $|D_Q| = p^{m-1} + \\epsilon (p-1) p^{(m-2)/2} - 1$，其中 $Q$ 等价于 Type I 时 $\\epsilon = 1$，等价于 Type III 时 $\\epsilon = -1$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"$|D_Q|=p^{m-1}-1$ if $m$ is odd, and otherwise $|D_Q|=p^{m-1}+\\epsilon(p-1)p^{\\frac{m-2}{2}}-1$, here and hereinafter $\\epsilon=1$ if $Q(x)$ is equivalent to Type I and $\\epsilon=-1$ if $Q(x)$ is equivalent to Type III.\" D_Q is filtered by x ≠ 0 ∧ Q x = 0, the sign convention and the Type I/III normal forms (0-based indices m-2, m-1 for x_{m-1}, x_m) match Lemma 1, and m ≥ 1 makes the truncated subtraction p^{m-1}-1 and (m-2)/2 harmless (m even ⇒ m ≥ 2).",
+     "readback": "For every odd prime p, every positive integer m, every field F with p^m elements as a ZMod p-algebra and every quadratic form Q on F over ZMod p that is bent (all Walsh transforms have absolute value p^{m/2}): if m is odd then the number of nonzero x with Q(x)=0 equals p^{m-1}-1 (as naturals), and if m is even then for ε = 1 when Q is equivalent to the full-rank Type I form B_m, resp. ε = -1 when Q is equivalent to the full-rank Type III form B_{m-2}+x_{m-1}^2-ς x_m^2 with ς a nonsquare, that number, cast to ℤ, equals p^{m-1}+ε(p-1)p^{(m-2)/2}-1.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -226074,7 +226172,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_4": {
    "id": "A3140.claim_4",
@@ -226084,11 +226183,33 @@
    "label": "Lemma 4",
    "original": "Let $Q(x)$ be a quadratic Bent function from $\\mathbb{F}_{p^m}$ to $\\mathbb{F}_p$. For any $b \\in \\mathbb{F}_{p^m}$, define $D_{Q,b} = \\{x \\in \\mathbb{F}_{p^m}^* : Q(x) = 0 \\text{ and } \\mathrm{Tr}_1^m(bx) = 0\\}$ and $N_b = |D_{Q,b}|$. Then $N_b$ has the distribution: for even $m$, $p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1$ ($1$ time), $p^{m-2}-1$ ($(p-1)(p^{m-1}-\\epsilon p^{(m-2)/2})$ times), $p^{m-2}+\\epsilon(p-1)p^{(m-2)/2}-1$ ($p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1$ times); for odd $m$, $p^{m-1}-1$ ($1$ time), $p^{m-2}-1$ ($p^{m-1}-1$ times), $p^{m-2}+(p-1)p^{(m-3)/2}-1$ ($\\frac{p-1}{2}(p^{m-1}+p^{(m-1)/2})$ times), $p^{m-2}-(p-1)p^{(m-3)/2}-1$ ($\\frac{p-1}{2}(p^{m-1}-p^{(m-1)/2})$ times).",
    "plain": "设 $Q : \\mathbb{F}_{p^m} \\to \\mathbb{F}_p$ 为二次 Bent 函数，$N_b = |\\{x \\in \\mathbb{F}_{p^m}^* : Q(x)=0, \\mathrm{Tr}_1^m(bx)=0\\}|$。当 $b$ 遍历 $\\mathbb{F}_{p^m}$ 时，$N_b$ 的多重集分布（在有理数 $\\mathbb{Q}$ 上以整数次幂表示以兼顾 $m=1$ 时 $p^{m-2}$ 和 $p^{(m-3)/2}$ 的边界）与引理 4 给出的偶 $m$ / 奇 $m$ 精确重数公式一致（即使 $m=1$ 时各项重数之和仍为 $p$，且非零重数对应的有理数值恰好相消为 $0$）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Then $N_b$ has the following distribution as $b$ runs through $\\gf_{p^m}$\" with the four/three rows quoted in the readback; all values and multiplicities agree, including (p-1)/2 written as (p-1)·(...)/2 (exact since p is odd). Using ℤ-exponents in ℚ for the odd case keeps the printed formula meaningful at m=1: there the multiplicities collapse to p copies of 0, which is the true distribution, so no default-value artefact is introduced. Multiplicities sum to p^m in both parities and all toNat arguments are nonnegative.",
+     "readback": "For every odd prime p, positive m, field F of size p^m and bent quadratic form Q on F, with N_b = #{x ≠ 0 : Q(x)=0 and Tr(bx)=0}: if m is even and ε = 1 (Type I) or ε = -1 (Type III), the multiset of N_b as b runs over all of F consists of one copy of p^{m-1}+ε(p-1)p^{(m-2)/2}-1, (p-1)(p^{m-1}-ε p^{(m-2)/2}) copies of p^{m-2}-1, and p^{m-1}+ε(p-1)p^{(m-2)/2}-1 copies of p^{m-2}+ε(p-1)p^{(m-2)/2}-1; if m is odd it consists of one copy of p^{m-1}-1, p^{m-1}-1 copies of p^{m-2}-1, (p-1)/2·(p^{m-1}+p^{(m-1)/2}) copies of p^{m-2}+(p-1)p^{(m-3)/2}-1 and (p-1)/2·(p^{m-1}-p^{(m-1)/2}) copies of p^{m-2}-(p-1)p^{(m-3)/2}-1, the powers being taken in ℚ with integer exponents.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -226102,7 +226223,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_5": {
    "id": "A3140.claim_5",
@@ -226112,11 +226234,33 @@
    "label": "Theorem 1",
    "original": "If $m$ is odd, then $\\mathcal{C}_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 1.",
    "plain": "对任意奇素数 $p$、正奇数 $m$ 及二次 Bent 函数 $Q : \\mathbb{F}_{p^m} \\to \\mathbb{F}_p$，线性码 $\\mathcal{C}_{D_Q}$ 是 $\\mathbb{F}_p$ 上长度为 $p^{m-1}-1$、维数为 $m$ 的三重量码，且其重量分布如表 1 所示。注：印刷版全局约定为任意正整数 $m$，遗漏了 $m \\ge 3$ 的条件；当 $m=1$ 时 $D_Q = \\emptyset$，码长与维数均为 $0$（非 $m=1$），非零重量数为 $0$（非三重量码），因此印刷版命题不成立并可证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"If $m$ is odd, then $\\C_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\gf_p$ with the weight distribution in Table 1.\" The Lean reproduces length, dimension, three-weight count and every Table 1 weight/multiplicity, with the global conventions (p odd prime, m>0, |F|=p^m, Q bent) all present. The printed theorem carries no lower bound such as m≥3, and the Lean deliberately keeps m=1 (where D_Q is empty and the statement degenerates — the file even refutes it); that is the printed text, not a translation error. Negative exponents p^{m-2}, p^{(m-3)/2} are taken as integer powers in ℚ, so no natural-subtraction truncation is introduced.",
+     "readback": "For every odd prime p, every positive odd natural number m, every finite field F with a ZMod p-algebra structure and cardinality p^m, and every quadratic form Q on F over ZMod p that is bent (every Walsh transform has norm p^{m/2}), the set D_Q of nonzero x with Q x = 0 has exactly p^{m-1}-1 elements, the trace code C_{D_Q} has ZMod p-dimension m, has exactly three distinct nonzero Hamming weights, and its multiset of codeword weights is exactly Table 1: one 0, (p-1)/2·(p^{m-1}+p^{(m-1)/2}) copies of (p-1)(p^{m-2}-p^{(m-3)/2}), p^{m-1}-1 copies of (p-1)p^{m-2}, and (p-1)/2·(p^{m-1}-p^{(m-3)/2}… i.e. -p^{(m-1)/2}) copies of (p-1)(p^{m-2}+p^{(m-3)/2}).",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -226130,7 +226274,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z",
+   "severity": "实质性"
   },
   "A3140.claim_6": {
    "id": "A3140.claim_6",
@@ -226140,11 +226286,33 @@
    "label": "Theorem 2",
    "original": "If $m$ is even, then $\\mathcal{C}_{D_Q}$ is a two-weight $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 2, where $\\epsilon=1$ if $Q(x)$ is equivalent to Type I and $\\epsilon=-1$ if $Q(x)$ is equivalent to Type III.",
    "plain": "对任意奇素数 $p$、正偶数 $m$ 及二次 Bent 函数 $Q : \\mathbb{F}_{p^m} \\to \\mathbb{F}_p$，线性码 $\\mathcal{C}_{D_Q}$ 是 $\\mathbb{F}_p$ 上长度为 $p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1$、维数为 $m$ 的两重量码，且其重量分布如表 2 所示。注：印刷版遗漏了当 $\\epsilon=-1$ 时需要 $m \\ge 4$ 的条件；当 $m=2$ 且 $Q$ 为 Type III（$\\epsilon=-1$）时 $|D_Q|=0$，码为 $0$ 维且无非零重量码字，故印刷版命题不成立并可证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"If $m$ is even, then $\\C_{D_Q}$ is a two-weight $[p^{m-1}+\\epsilon(p-1)p^{\\frac{m-2}{2}}-1, m]$ code over $\\gf_p$ with the weight distribution in Table 2, where $\\epsilon=1$ if $Q(x)$ is equivalent to Type I and $\\epsilon=-1$ if $Q(x)$ is equivalent to Type III.\" The ε-disjunction, the length formula (cast to ℤ so it cannot truncate), the dimension and both Table 2 rows match exactly. The extra `2 ≤ m` inside IsFullRankTypeIII is automatic for positive even m, and no m≥4 restriction is printed, so keeping the degenerate m=2, ε=-1 case (length 0, refuted in the file) is following the print.",
+     "readback": "For every odd prime p, every positive even m, every field F of size p^m over ZMod p, every bent quadratic form Q on F, and every integer ε such that either ε=1 and Q is equivalent to the full-rank Type I form or ε=-1 and Q is equivalent to a full-rank Type III form (with a nonsquare ς), the integer count of D_Q equals p^{m-1}+ε(p-1)p^{(m-2)/2}-1, the trace code has dimension m, exactly two distinct nonzero weights, and its weight multiset is Table 2: one 0, p^{m-1}+ε(p-1)p^{(m-2)/2}-1 copies of (p-1)p^{m-2}, and (p-1)(p^{m-1}-εp^{(m-2)/2}) copies of (p-1)(p^{m-2}+εp^{(m-2)/2}).",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -226158,7 +226326,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z",
+   "severity": "实质性"
   },
   "A3140.claim_7": {
    "id": "A3140.claim_7",
@@ -226168,11 +226338,33 @@
    "label": "Corollary 1",
    "original": "Let $\\pi(x)$ be any planar function listed above and $Q(x)=\\mathrm{Tr}_1^m(c\\pi(x))$, where $c \\in \\mathbb{F}_{p^m}^*$. Then (1) $\\mathcal{C}_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 1 if $m$ is odd; and (2) $\\mathcal{C}_{D_Q}$ is a two-weight $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 2 if $m$ is even. Furthermore, $\\epsilon=\\eta(c)(-1)^{((p-1)/2)^2 (m/2)+1}$ for the planar functions listed in (a) and (b).",
    "plain": "设 $\\pi(x)$ 为文中列出的五类平面函数 (a)–(e) 之一，$c \\in \\mathbb{F}_{p^m}^*$，$Q(x)=\\mathrm{Tr}_1^m(c\\pi(x))$。若 $m$ 为奇数，则 $\\mathcal{C}_{D_Q}$ 为表 1 的三重量 $[p^{m-1}-1, m]$ 码；若 $m$ 为偶数，则 $\\mathcal{C}_{D_Q}$ 为表 2 的两重量 $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ 码，且对 (a)、(b) 类有 $\\epsilon=\\eta(c)(-1)^{((p-1)/2)^2 (m/2)+1}$。注：印刷版允许 $m=1$（如 $p=3, m=1, \\pi(x)=x^2, c=1$），此时 $D_Q=\\emptyset$，维数为 $0 \\neq 1$，故印刷版命题不成立并可证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $\\pi(x)$ be any planar function listed above and $Q(x)=\\tr_1^m(c\\pi(x))$, where $c\\in\\gf_{p^m}^*$ … Furthermore, $\\epsilon=\\eta(c)(-1)^{(\\frac{p-1}{2})^2\\frac{m}{2}+1}$ for the planar functions listed in (a) and (b).\" All five listed planar families are encoded with their side conditions (p=3 and m odd for (c),(d); m=3k, gcd(k,3)=1, k≡s mod 3, s≠k, k/gcd(k,s) odd, u primitive for (e)), and the sign formula is restricted to (a),(b) exactly as printed. The existential ε∈{±1} is equivalent to the paper's type-determined ε since the length formula pins ε down uniquely; the small-m degeneracies of Theorems 1–2 are inherited, not introduced.",
+     "readback": "For every odd prime p, positive m, field F of size p^m, every map π belonging to the printed list (a) x², (b) x^{p^k+1} with m/gcd(m,k) odd, (c) p=3, m odd, x^10-x^6-x^2, (d) p=3, m odd, x^10-ux^6-u²x^2 with u≠0, (e) the Zha binomial with m=3k, gcd(k,3)=1, k≡s mod 3, s≠k, k/gcd(k,s) odd and u primitive, and every c≠0, putting Q(x)=Tr(cπ(x)): if m is odd then |D_Q|=p^{m-1}-1, the code has dimension m, three weights and Table 1; if m is even there exists ε∈{1,-1} with |D_Q|=p^{m-1}+ε(p-1)p^{(m-2)/2}-1, dimension m, two weights, Table 2, and moreover ε=η(c)(-1)^{((p-1)/2)²(m/2)+1} when π is of type (a) or (b).",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -226186,7 +226378,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z",
+   "severity": "实质性"
   },
   "A3140.claim_8": {
    "id": "A3140.claim_8",
@@ -226196,11 +226390,33 @@
    "label": "Example 1",
    "original": "Let $p=3$, $m=5$, and $Q(x)=\\mathrm{Tr}_1^m(x^{10}-x^6-x^2)$. The Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[80,5,48]$ and weight enumerator $1+90z^{48}+80z^{54}+72z^{60}$, which agrees with the result in Corollary 1.",
    "plain": "当 $p=3, m=5$ 且 $Q(x)=\\mathrm{Tr}_1^5(x^{10}-x^6-x^2)$ 时，对任意 $3^5$ 元域，线性码 $\\mathcal{C}_{D_Q}$ 具有参数 $[80,5,48]$ 且重量分布为 $1+90z^{48}+80z^{54}+72z^{60}$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $p=3$, $m=5$, and $Q(x)=\\tr_1^m(x^{10}-x^6-x^2)$. The Magma program shows that $\\C_{D_Q}$ has parameters $[80,5,48]$ and weight enumerator $1+90z^{48}+80z^{54}+72z^{60}$.\" Length 80, dimension 5, minimum distance 48 and the three multiplicities 90/80/72 are exactly the printed ones; stating the enumerator as a weight multiset carries the same information (1+90+80+72=243=3^5). Nothing is corrected or restricted.",
+     "readback": "Fixing p=3, for every field F of cardinality 3^5 over ZMod 3 and Q(x)=Tr_{F/F_3}(x^10-x^6-x^2), the set of nonzero zeros D_Q has 80 elements, the trace code C_{D_Q} has dimension 5, its minimum distance is exactly 48 (attained and a lower bound for all nonzero codewords), and its weight multiset consists of one 0, 90 codewords of weight 48, 80 of weight 54 and 72 of weight 60.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -226214,7 +226430,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_9": {
    "id": "A3140.claim_9",
@@ -226224,11 +226441,33 @@
    "label": "Example 2",
    "original": "Let $p=3$, $m=6$, $\\beta$ be a primitive element of $\\mathbb{F}_{3^6}$. When $Q(x)=\\mathrm{Tr}_1^m(x^{p^2+1})$, the Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[224,6,144]$ and weight enumerator $1+504z^{144}+224z^{162}$. When $Q(x)=\\mathrm{Tr}_1^m(\\beta x^{p^2+1})$, the Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[260,6,162]$ and weight enumerator $1+260^{162}+468z^{180}$. The computer experimental data agrees with the result in Corollary 1.",
    "plain": "当 $p=3, m=6$ 且 $\\beta$ 为 $\\mathbb{F}_{3^6}$ 的本原元时，原文声称 $Q_1(x)=\\mathrm{Tr}_1^6(x^{10})$ 给出参数 $[224,6,144]$、重量多项式 $1+504z^{144}+224z^{162}$ 的码，而 $Q_2(x)=\\mathrm{Tr}_1^6(\\beta x^{10})$ 给出参数 $[260,6,162]$、重量多项式 $1+260^{162}+468z^{180}$ 的码（原文第 537 行漏印了变量 $z$，Lean 用多项式 `weightEnumerator` 忠实按印刷版写作常数项 $1+260^{162}$ 加 $468z^{180}$，未做静默修正）。此外两个情形的参数也写反：由推论 1 公式 $c=1$ 对应 $\\epsilon=+1$，码长 $|D_{Q_1}|=260 \\neq 224$，故印刷版命题不成立并可证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"When $Q(x)=\\tr_1^m(x^{p^2+1})$ … parameters $[224,6,144]$ and weight enumerator $1+504z^{144}+224z^{162}$. When $Q(x)=\\tr_1^m(\\beta x^{p^2+1})$ … parameters $[260,6,162]$ and weight enumerator $1+260^{162}+468z^{180}$.\" The Lean keeps the printed assignment of parameters to c=1 and c=β (even though Corollary 1's sign rule makes them the other way round, which is why the file refutes the first component) and, crucially, keeps the evident misprint \"260^{162}\" literally as the constant Polynomial.C (260^162) rather than silently repairing it to 260z^162. β is required primitive, m=6 and p=3 as printed; no hypothesis or bound is altered.",
+     "readback": "Fixing p=3, for every field F of size 3^6 over ZMod 3 and every primitive β (orderOf β = 3^6-1), with Q₁(x)=Tr(x^{3²+1}) and Q₂(x)=Tr(βx^{3²+1}): |D_{Q₁}|=224, its code has dimension 6, minimum distance 144 and weight enumerator 1+504X^144+224X^162; and |D_{Q₂}|=260, its code has dimension 6, minimum distance 162 and weight enumerator 1 + (the constant 260^162) + 468X^180.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -226242,7 +226481,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z",
+   "severity": "实质性"
   },
   "A3140.claim_10": {
    "id": "A3140.claim_10",
@@ -226252,11 +226493,33 @@
    "label": "Corollary 2",
    "original": "Let $Q(x)$ be defined as $Q(x)=\\mathrm{Tr}_1^m(c x^{p^j+1})$ with $c=\\alpha^t$, $\\alpha$ primitive in $\\mathbb{F}_{p^m}$, $0\\le t\\le p^m-2$, $j\\in\\{1,\\dots,m\\}$, and $p^{\\gcd(2j,m)}-1 \\nmid \\frac{p^m-1}{2} - t(p^j-1)$. Then $\\mathcal{C}_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 1 if $m$ is odd, and for even $m$, $\\mathcal{C}_{D_Q}$ is a two-weight $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 2.",
    "plain": "对任意满足 Gold 类 Bent 条件 (8) 的 $Q(x)=\\mathrm{Tr}_1^m(\\alpha^t x^{p^j+1})$，若 $m$ 为奇数则 $\\mathcal{C}_{D_Q}$ 为表 1 的三重量 $[p^{m-1}-1,m]$ 码；若 $m$ 为偶数则存在 $\\epsilon \\in \\{1,-1\\}$ 使 $\\mathcal{C}_{D_Q}$ 为表 2 的两重量 $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1,m]$ 码。注：印刷版允许 $m=1$（如 $p=3, m=1, \\alpha=2, t=0, j=1$ 满足 $2 \\nmid 1$），此时 $|D_Q|=0$，码维数为 $0 \\neq 1$，故印刷版命题不成立并可证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $Q(x)$ be defined as \\eqref{eq-Qgold} and it satisfies \\eqref{eq-gold-condi}. Then $\\C_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\gf_p$ with the weight distribution in Table 1 if $m$ is odd, and for even $m$, ... a two-weight $[p^{m-1}+\\epsilon (p-1)p^{\\frac{m-2}{2}}-1, m]$ code\". The ranges 0 ≤ t ≤ p^m−2, 1 ≤ j ≤ m, the non-divisibility condition with gcd(2j,m), and both tables are transcribed exactly. The file refutes this claim at p=3, m=1, but that degenerate case is allowed by the printed statement (m a positive integer), so the Lean is faithful to the print rather than silently repaired.",
+     "readback": "For every odd prime p, m ≥ 1, every field F of size p^m, every primitive α (orderOf α = p^m−1), every t ≤ p^m−2 and 1 ≤ j ≤ m such that p^{gcd(2j,m)}−1 does not divide (p^m−1)/2 − t(p^j−1), the quadratic form Q(x)=Tr(α^t x^{p^j+1}) satisfies: if m is odd then |D_Q| = p^{m−1}−1, the trace code has dimension m, exactly three nonzero weights and weight multiset Table 1; if m is even then for ε = ±1 according as Q is of full-rank Type I or Type III, |D_Q| = p^{m−1}+ε(p−1)p^{(m−2)/2}−1, dimension m, two nonzero weights and weight multiset Table 2.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -226270,7 +226533,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z",
+   "severity": "实质性"
   },
   "A3140.claim_11": {
    "id": "A3140.claim_11",
@@ -226280,11 +226545,33 @@
    "label": "Corollary 3",
    "original": "Let $m$ be even and $Q(x)=\\mathrm{Tr}_1^m(cx^{p^{m/2}+1})$ with $c+c^{p^{m/2}}\\ne 0$. Then $\\mathcal{C}_{D_Q}$ is a two-weight $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 2 where $\\epsilon=-1$.",
    "plain": "对任意奇素数 $p$、正偶数 $m$ 及满足 $c+c^{p^{m/2}} \\neq 0$ 的 $c \\in \\mathbb{F}_{p^m}$，令 $Q(x)=\\mathrm{Tr}_1^m(c x^{p^{m/2}+1})$，则 $\\mathcal{C}_{D_Q}$ 为 $\\epsilon=-1$ 对应的表 2 两重量 $[p^{m-1}-(p-1)p^{(m-2)/2}-1, m]$ 码。注：当 $m=2$（如 $p=3, m=2, c=1$，$c+c^3=2 \\neq 0$）时 $|D_Q|=3-2-1=0$，码长为 $0$、维数为 $0 \\neq 2$ 且无非零重量，故印刷版遗漏 $m \\ge 4$ 条件而不成立，可证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $m$ be even and $Q(x)=\\tr_1^{m}(cx^{p^{m/2}+1})$ with $c+c^{p^{m/2}}\\ne 0$. Then $\\C_{D_Q}$ is a two-weight $[p^{m-1}+\\epsilon (p-1)p^{\\frac{m-2}{2}}-1, m]$ code over $\\gf_p$ with the weight distribution in Table 2 where $\\epsilon=-1$.\" The Lean fixes ε = −1 exactly as printed, uses m/2 (exact for even m) and the same hypothesis on c. It is refuted in the file at m=2 where D_Q is empty, but that failure is inherent to the printed corollary, not a translation change.",
+     "readback": "For every odd prime p, every even m ≥ 1 (so m ≥ 2), every field F of size p^m and every c ∈ F with c + c^{p^{m/2}} ≠ 0, the Kasami form Q(x)=Tr(c x^{p^{m/2}+1}) gives |D_Q| = p^{m−1} − (p−1)p^{(m−2)/2} − 1 (i.e. ε = −1), the trace code C_{D_Q} has dimension m, exactly two nonzero weights, and its weight multiset is Table 2 with ε = −1.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -226298,7 +226585,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z",
+   "severity": "实质性"
   },
   "A3140.claim_12": {
    "id": "A3140.claim_12",
@@ -226308,11 +226597,33 @@
    "label": "Example 3",
    "original": "Let $p=3$, $m=4$ and $Q(x)=\\mathrm{Tr}_1^m(x^{p^2+1})$. The Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[20,4,12]$ and weight enumerator $1+60z^{12}+20z^{18}$, which agrees with the result in Corollary 3. This code is optimal due to the Griesmer bound.",
    "plain": "当 $p=3, m=4$ 且 $Q(x)=\\mathrm{Tr}_1^4(x^{10})$ 时，线性码 $\\mathcal{C}_{D_Q}$ 具有参数 $[20,4,12]$ 及重量分布 $1+60z^{12}+20z^{18}$，且由 Griesmer 界（对 $d=13$ 有 $\\sum_{i=0}^3 \\lceil 13/3^i \\rceil = 13+5+2+1=21 > 20$）不存在任何 $\\mathbb{F}_3$ 上参数为 $[20,4,d]$（$d \\ge 13$）的线性码，故该码在 Griesmer 界意义下最优。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $p=3$, $m=4$ and $Q(x)=\\tr_1^m(x^{p^2+1})$. The Magma program shows that $\\C_{D_Q}$ has parameters $[20,4,12]$ and weight enumerator $1+60z^{12}+20z^{18}$ ... This code is optimal due to the Griesmer bound.\" Length 20, dimension 4, d = 12 and the multiplicities 60/20 are exactly as printed; the final universal clause is the printed Griesmer-optimality assertion (no [20,4] ternary code has d ≥ 13), not an added strengthening.",
+     "readback": "For p = 3 and any field F with 3^4 elements, with Q(x)=Tr(x^{3²+1}), the set D_Q has 20 elements, the trace code has dimension 4 and minimum distance 12, its weight multiset is one 0, sixty 12's and twenty 18's, and moreover every 4-dimensional ternary code of length 20 has minimum distance at most 12 (Griesmer optimality).",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -226326,7 +226637,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_13": {
    "id": "A3140.claim_13",
@@ -226336,11 +226648,33 @@
    "label": "Lemma 5",
    "original": "Let $H(x)$ be the HG function defined by $H(x)=\\mathrm{Tr}_1^m(\\sum_{i=0}^\\ell u_i x^{(p^{2i}+1)/2})$ where $m=2\\ell+1$, $1 \\le s \\le 2\\ell$, $\\gcd(s,2\\ell+1)=1$, $b_0=1$, $b_{is}=(-1)^i$, $b_i=b_{2\\ell+1-i}$, $u_0=b_0/2=(p+1)/2$, $u_i=b_{2i}$ for $i=1,\\dots,\\ell$ (indexes of $b$ taken mod $2\\ell+1$). Then $Q(x)=H(x^2)$ is a quadratic Bent function.",
    "plain": "设 $m=2\\ell+1$，$1 \\le s \\le 2\\ell$ 且 $\\gcd(s,2\\ell+1)=1$，系数 $b_k \\in \\mathbb{F}_p$ 满足 $b_0=1$、$b_{is \\bmod m}=(-1)^i$、$b_i=b_{m-i}$，$u_0=(p+1)/2$、$u_i=b_{2i \\bmod m}$（$1 \\le i \\le \\ell$），则 Helleseth–Gong 函数复合平方 $Q(x)=H(x^2)=\\mathrm{Tr}_1^m(\\sum_{i=0}^\\ell u_i x^{p^{2i}+1})$ 是 $\\mathbb{F}_{p^m} \\to \\mathbb{F}_p$ 上的二次 Bent 函数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $H(x)$ be the HG function defined by (\\ref{eqn-hg-function}). Then $Q(x)=H(x^2)$ is a quadratic Bent function.\" The Lean reproduces all HG parameter conditions (m=2ℓ+1, 1≤s≤2ℓ, gcd(s,2ℓ+1)=1, b_0=1, b_{is}=(−1)^i, b_i=b_{2ℓ+1−i}) and u_0=(p+1)/2, u_i=b_{2i}; the divisions (p+1)/2 and (p^{2i}+1)/2 are exact for odd p, so no nat-division junk. Existence of a QuadraticForm agreeing with H(x²) is the right reading of \"is a quadratic Bent function\".",
+     "readback": "For every odd prime p, m ≥ 1, l, s and every b : ZMod m → ZMod p satisfying m = 2l+1, 1 ≤ s ≤ 2l, gcd(s,2l+1)=1, b(0)=1, b(is) = (−1)^i and b(i) = b(2l+1−i) for 1 ≤ i ≤ l (indices mod m), and every field F of size p^m, there exists a genuine quadratic form Q over ZMod p on F with Q(x) = Tr(((p+1)/2)x + Σ_{i=1}^{l} b(2i) x^{(p^{2i}+1)/2}) evaluated at x², and Q is bent (all Walsh transforms have absolute value p^{m/2}).",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -226354,7 +226688,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_14": {
    "id": "A3140.claim_14",
@@ -226364,11 +226699,33 @@
    "label": "Corollary 4",
    "original": "Let $m$ be odd and $Q(x)=H(x^2)$ where $H(x)$ is the HG function defined by (10). Then $\\mathcal{C}_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 1.",
    "plain": "设 $m=2\\ell+1$ 为满足 HG 函数参数条件（含 $1 \\le s \\le 2\\ell$，从而自然蕴含 $\\ell \\ge 1$ 即 $m \\ge 3$）的奇数，$Q(x)=H(x^2)$，则 $\\mathcal{C}_{D_Q}$ 是 $\\mathbb{F}_p$ 上参数为 $[p^{m-1}-1, m]$ 且重量分布如表 1 所示的三重量线性码。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $m$ be odd and $Q(x)=H(x^2)$ where $H(x)$ is the HG function defined by (\\ref{eqn-hg-function}). Then $\\C_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\gf_p$ with the weight distribution in Table 1.\" The Lean uses the same HG-function definition and Table 1 multiplicities/weights; the surrounding prose misprint (\"follows immediately from Theorem \\ref{Th-Main2}\" for odd m) is not part of the statement and does not affect the proposition. Here the HG constraints force m = 2l+1 ≥ 3, so no degenerate m=1 case is smuggled in.",
+     "readback": "For every odd prime p, odd m ≥ 1, HG parameters (l,s,b) as in Lemma 5 and every field F of size p^m, the function Q(x)=H(x²) has |D_Q| = p^{m−1}−1, its trace code C_{D_Q} has dimension m, exactly three nonzero weights, and weight multiset equal to Table 1.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -226382,7 +226739,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_15": {
    "id": "A3140.claim_15",
@@ -226392,11 +226750,33 @@
    "label": "Example 5",
    "original": "Let $p=3$, $m=5$ and the HG function in (10) be given by $H(x)=\\mathrm{Tr}_1^5(2x+2x^5+x^{41})$. Then $Q(x)=\\mathrm{Tr}_1^5(2x^2+2x^{10}+x^{82})$. The Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[80,5,48]$ and weight enumerator $1+90z^{48}+80z^{54}+72z^{60}$, which agrees with the result in Corollary 4.",
    "plain": "当 $p=3, m=5$ 时，取 $s=2$ 得到的 HG 函数满足 $Q(x)=H(x^2)=\\mathrm{Tr}_1^5(2x^2+2x^{10}+x^{82})$，其对应线性码 $\\mathcal{C}_{D_Q}$ 具有参数 $[80,5,48]$ 及重量分布 $1+90z^{48}+80z^{54}+72z^{60}$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $p=3$, $m=5$ ... Then $Q(x)=\\tr_1^5(2x^2+2x^{10}+x^{82})$. The Magma program shows that $\\C_{D_Q}$ has parameters $[80,5,48]$ and weight enumerator $1+90z^{48}+80z^{54}+72z^{60}$\". The Lean polynomial, the length 80, dimension 5, minimum distance 48 and the three multiplicities/weights match exactly; HasMinDist encodes both attainment and the lower bound, so the '48' of [80,5,48] is not weakened. Quantifying over all fields of size 3^5 is harmless since they are all isomorphic as ZMod 3-algebras.",
+     "readback": "Fix p = 3. For every finite field F with 3^5 elements (as a ZMod 3-algebra), let Q(x) = Tr_{F/F_3}(2x^2 + 2x^10 + x^82); then the set D_Q of nonzero x with Q(x)=0 has exactly 80 elements, the trace code C_{D_Q} has F_3-dimension 5, its minimum distance is exactly 48 (attained by some nonzero codeword and bounding all nonzero codewords from below), and its full weight multiset consists of one word of weight 0, 90 of weight 48, 80 of weight 54 and 72 of weight 60.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -226410,7 +226790,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_16": {
    "id": "A3140.claim_16",
@@ -226420,11 +226801,33 @@
    "label": "Corollary 5",
    "original": "Let $Q(x)$ be defined as $Q(x)=\\sum_{i=0}^{\\lfloor m/2 \\rfloor} \\mathrm{Tr}_1^m(c_i x^{p^i+1})$ with $c_i \\in \\mathbb{F}_{p^m}$. If $Q(x)$ is Bent, then $\\mathcal{C}_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 1 if $m$ is odd, and for even $m$, $\\mathcal{C}_{D_Q}$ is a two-weight $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ code over $\\mathbb{F}_p$ with the weight distribution in Table 2.",
    "plain": "设多项式形式的二次函数 $Q(x)=\\sum_{i=0}^{\\lfloor m/2 \\rfloor} \\mathrm{Tr}_1^m(c_i x^{p^i+1})$ 为 Bent 函数，则 $m$ 为奇数时 $\\mathcal{C}_{D_Q}$ 为表 1 的三重量 $[p^{m-1}-1, m]$ 码，$m$ 为偶数时 $\\mathcal{C}_{D_Q}$ 为表 2 的两重量 $[p^{m-1}+\\epsilon(p-1)p^{(m-2)/2}-1, m]$ 码。注：印刷版未排除 $m=1$（如 $p=3, m=1, c_0=1$ 时 $Q(x)=x^2$ 是 Bent 函数但 $D_Q=\\emptyset$，维数为 $0 \\neq 1$），故印刷版不成立并可证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $Q(x)$ be defined as \\eqref{eq-quadr-poly}. If $Q(x)$ is Bent, then $\\C_{D_Q}$ is a three-weight $[p^{m-1}-1, m]$ code ... if $m$ is odd, and for even $m$ ... two-weight $[p^{m-1}+\\epsilon (p-1)p^{\\frac{m-2}{2}}-1, m]$ ... Table 2.\" The index range Fin (m/2+1) reproduces i=0..⌊m/2⌋, traceMonomialQuad c i is Tr(c x^{p^i+1}), and table1/table2 multisets reproduce Tables 1 and 2 verbatim. The statement is asserted for all m ≥ 1 as printed (including the degenerate small m where the file later refutes it); no silent restriction or correction was made.",
+     "readback": "For every odd prime p, every m ≥ 1, every field F of size p^m and every coefficient vector c indexed by i = 0,…,⌊m/2⌋, put Q = Σ_i Tr(c_i x^{p^i+1}); if Q is bent (all Walsh magnitudes equal p^{m/2}), then for odd m the code C_{D_Q} has length p^{m-1}-1, dimension m, exactly three nonzero weights with the Table 1 multiset, and for even m and for each sign ε forced by Q being equivalent to full-rank Type I (ε=1) or Type III (ε=-1), it has length p^{m-1}+ε(p-1)p^{(m-2)/2}-1, dimension m, exactly two nonzero weights with the Table 2 multiset.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -226438,7 +226841,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z",
+   "severity": "实质性"
   },
   "A3140.claim_17": {
    "id": "A3140.claim_17",
@@ -226448,11 +226853,33 @@
    "label": "Example 6",
    "original": "Let $p=3$, $m=5$ and $Q(x)=\\mathrm{Tr}_1^m(x^2+2x^{p+1}+x^{p^2+1})$. According to Corollary 11 in [LiNian], $Q(x)$ is a Bent function in $\\mathbb{F}_{3^5}$. The Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[80,5,48]$ and weight enumerator $1+90z^{48}+80z^{54}+72z^{60}$, which agrees with the result in Corollary 5.",
    "plain": "当 $p=3, m=5$ 时，$Q(x)=\\mathrm{Tr}_1^5(x^2+2x^4+x^{10})$ 是 $\\mathbb{F}_{3^5} \\to \\mathbb{F}_3$ 上的二次 Bent 函数，且其对应线性码 $\\mathcal{C}_{D_Q}$ 具有参数 $[80,5,48]$ 及重量分布 $1+90z^{48}+80z^{54}+72z^{60}$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $p=3$, $m=5$ and $Q(x)=\\tr_1^m(x^2+2x^{p+1}+x^{p^2+1})$. According to Corollary 11 in \\cite{LiNian}, $Q(x)$ is a Bent function ... $\\C_{D_Q}$ has parameters $[80,5,48]$ and weight enumerator $1+90z^{48}+80z^{54}+72z^{60}$\". The exponents 3+1 and 3^2+1 are exactly p+1 and p^2+1, and the extra IsBent conjunct is precisely what the printed example asserts via the cited corollary. All numerical parameters and multiplicities agree.",
+     "readback": "Fix p = 3 and any field F with 3^5 elements; for Q(x) = Tr_{F/F_3}(x^2 + 2x^{3+1} + x^{3^2+1}) = Tr(x^2+2x^4+x^10), Q is bent, D_Q has 80 elements, the trace code has dimension 5, minimum distance exactly 48, and weight multiset one 0, 90 words of weight 48, 80 of weight 54, 72 of weight 60.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -226466,7 +226893,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_18": {
    "id": "A3140.claim_18",
@@ -226476,11 +226904,33 @@
    "label": "Corollary 6",
    "original": "Let $m$ be odd and $Q(x)$ be any quadratic Bent functions from $\\mathbb{F}_{p^m}$ to $\\mathbb{F}_p$. Then $\\mathcal{C}_{\\overline{D}_Q}$ is a three-weight code over $\\mathbb{F}_p$ with parameters $[(p^{m-1}-1)/(p-1), m]$ and the weight distribution in Table 3.",
    "plain": "对任意奇素数 $p$、正奇数 $m$、二次 Bent 函数 $Q : \\mathbb{F}_{p^m} \\to \\mathbb{F}_p$ 以及满足 $D_Q = \\mathbb{F}_p^* \\overline{D}_Q$ 且不同元素之比不在 $\\mathbb{F}_p^*$ 中的子集 $\\overline{D}_Q$，删余码 $\\mathcal{C}_{\\overline{D}_Q}$ 是长度为 $(p^{m-1}-1)/(p-1)$、维数为 $m$、重量分布如表 3 所示的三重量线性码。注：印刷版遗漏 $m \\ge 3$ 条件，当 $m=1$ 时 $\\overline{D}_Q = \\emptyset$，维数为 $0 \\neq 1$，故印刷版命题不成立并可证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $m$ be odd and $Q(x)$ be any quadratic Bent functions ... Then $\\C_{\\overline{D}_Q}$ is a three-weight code over $\\gf_p$ with parameters $[\\frac{p^{m-1}-1}{p-1}, m]$ and the weight distribution in Table 3.\" IsPuncturedBase encodes exactly $D_Q=\\gf_p^*\\overline{D}_Q$ together with \"$z_i/z_j\\notin \\gf_p^*$ for each pair of distinct elements\"; quantifying over all admissible Dbar is faithful since any representative choice gives the same weights. p-1 divides p^{m-1}-1 and p-1 is even, so the natural divisions used are exact, and table3Multiset matches Table 3 line by line.",
+     "readback": "For every odd prime p, odd m ≥ 1, field F of size p^m and quadratic bent Q on F, and for every set Dbar of representatives such that D_Q = {y·z : y ∈ F_p^*, z ∈ Dbar} with no two distinct elements of Dbar differing by a nonzero F_p scalar, the punctured code C_Dbar has length (p^{m-1}-1)/(p-1) (exact natural division), dimension m, exactly three nonzero weights, and the Table 3 weight multiset: p^{m-2}-p^{(m-3)/2} with multiplicity (p-1)/2·(p^{m-1}+p^{(m-1)/2}), p^{m-2} with p^{m-1}-1, p^{m-2}+p^{(m-3)/2} with (p-1)/2·(p^{m-1}-p^{(m-1)/2}), plus one zero word.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -226494,7 +226944,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z",
+   "severity": "实质性"
   },
   "A3140.claim_19": {
    "id": "A3140.claim_19",
@@ -226504,11 +226956,33 @@
    "label": "Corollary 7",
    "original": "Let $m$ be even and $Q(x)$ be any quadratic Bent functions from $\\mathbb{F}_{p^m}$ to $\\mathbb{F}_p$. Then $\\mathcal{C}_{\\overline{D}_Q}$ is a two-weight code with parameters $[(p^{m-1}-1)/(p-1)+\\epsilon p^{(m-2)/2}, m]$ and the weight distribution in Table 4.",
    "plain": "对任意奇素数 $p$、正偶数 $m$、二次 Bent 函数 $Q : \\mathbb{F}_{p^m} \\to \\mathbb{F}_p$ 及射影代表集 $\\overline{D}_Q$，删余码 $\\mathcal{C}_{\\overline{D}_Q}$ 是长度为 $(p^{m-1}-1)/(p-1) + \\epsilon p^{(m-2)/2}$、维数为 $m$、重量分布如表 4 所示的两重量线性码。注：印刷版遗漏当 $\\epsilon=-1$ 时需要 $m \\ge 4$ 的条件，当 $m=2$ 且 $Q$ 为 Type III（$\\epsilon=-1$）时 $\\overline{D}_Q = \\emptyset$，维数为 $0 \\neq 2$，故印刷版命题不成立并可证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $m$ be even and $Q(x)$ be any quadratic Bent functions ... $\\C_{\\overline{D}_Q}$ is a two-weight code with parameters $[\\frac{p^{m-1}-1}{p-1}+\\epsilon p^{\\frac{m-2}{2}}, m]$ and the weight distribution in Table 4.\" The Lean length formula, the ε-convention (Type I ↔ +1, Type III ↔ -1), the dimension and table4Multiset all match the printed statement; the integer cast avoids truncation when ε = -1 makes the length small. As printed it is claimed for all even m ≥ 1, and the Lean does not quietly exclude the degenerate m = 2 case.",
+     "readback": "For every odd prime p, even m ≥ 1, field F of size p^m, quadratic bent Q, each sign ε determined by Q being equivalent to full-rank Type I (ε=1) or Type III (ε=-1), and each admissible representative set Dbar with D_Q = F_p^*·Dbar and pairwise non-proportional elements, the punctured code has length (p^{m-1}-1)/(p-1) + ε·p^{(m-2)/2} (as an integer), dimension m, exactly two nonzero weights, and the Table 4 multiset: p^{m-2} with multiplicity p^{m-1}+ε(p-1)p^{(m-2)/2}-1 and p^{m-2}+ε p^{(m-2)/2} with multiplicity (p-1)(p^{m-1}-ε p^{(m-2)/2}), plus one zero word.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "refute_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -226522,7 +226996,9 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z",
+   "severity": "实质性"
   },
   "A3140.claim_20": {
    "id": "A3140.claim_20",
@@ -226532,11 +227008,33 @@
    "label": "Example 8",
    "original": "Let $\\mathcal{C}_{D_Q}$ be the linear codes with parameters $[20,4,12]$ in Example 3. The Magma program shows that $\\mathcal{C}_{\\overline{D}_Q}$ has parameters $[10,4,6]$ and weight enumerator $1+60z^6+20z^9$ which agrees with the result in Corollary 7. This code is optimal due to the Griesmer bound.",
    "plain": "对例 3（$p=3, m=4, Q(x)=\\mathrm{Tr}_1^4(x^{10})$）对应的任意射影删余集 $\\overline{D}_Q$，删余线性码 $\\mathcal{C}_{\\overline{D}_Q}$ 具有参数 $[10,4,6]$ 及重量分布 $1+60z^6+20z^9$，且由 Griesmer 界（对 $d=7$ 有 $\\sum_{i=0}^3 \\lceil 7/3^i \\rceil = 7+3+1+1=12 > 10$）不存在任何 $\\mathbb{F}_3$ 上参数为 $[10,4,d]$（$d \\ge 7$）的线性码，故该码在 Griesmer 界意义下最优。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $\\C_{D_Q}$ be the linear codes with parameters $[20,4,12]$ in Example \\ref{example-kasa-even}. The Magma program shows that $\\C_{\\overline{D}_Q}$ has parameters $[10,4,6]$ and weight enumerator $1+60z^{6}+20z^{9}$ ... This code is optimal due to the Griesmer bound.\" The Lean uses exactly that Q (p=3, m=4, c=1), the length/dimension/weights match, and the optimality remark is rendered as the (true) Griesmer consequence d ≤ 6 for all [10,4]_3 codes (7+3+1+1=12>10). IsPuncturedBase matches the paper's D_Q = F_p^* \\bar D_Q with z_i/z_j ∉ F_p^*, and 1+60+20 = 3^4 codewords.",
+     "readback": "Fix p = 3 and let F be any field with 3^4 elements viewed as a ZMod 3-algebra, and let Q(x) = Tr_{F/F_3}(x^{3^2+1}); then for every finite subset Dbar of F which is a puncturing base of D_Q = {x ≠ 0 : Q(x)=0} (i.e. D_Q = F_3^*·Dbar and no two distinct elements of Dbar differ by a factor in F_3^*), the trace code C_Dbar has length 10, dimension 4 over F_3, minimum distance exactly 6, its multiset of Hamming weights is one 0, sixty 6's and twenty 9's, and moreover every 4-dimensional ternary code of length 10 has minimum distance at most 6.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -226550,7 +227048,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_21": {
    "id": "A3140.claim_21",
@@ -226560,11 +227059,33 @@
    "label": "Example 9",
    "original": "Let $\\mathcal{C}_{D_Q}$ be the linear codes with parameters $[104,4,80]$ in Example 4. The Magma program shows that $\\mathcal{C}_{\\overline{D}_Q}$ has parameters $[26,4,20]$ and weight enumerator $1+520z^{20}+104z^{25}$, which agrees with the result in Corollary 7. This code is optimal in the sense that it meets the Griesmer bound.",
    "plain": "对例 4（$p=5, m=4, Q(x)=\\mathrm{Tr}_1^4(x^{26})$）对应的任意射影删余集 $\\overline{D}_Q$，删余线性码 $\\mathcal{C}_{\\overline{D}_Q}$ 具有参数 $[26,4,20]$ 及重量分布 $1+520z^{20}+104z^{25}$，且达到 Griesmer 界（$\\sum_{i=0}^3 \\lceil 20/5^i \\rceil = 20+4+1+1=26$，从而不存在 $[26,4,d]$ 且 $d \\ge 21$ 的五元线性码），故该码最优。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"$\\C_{\\overline{D}_Q}$ has parameters $[26,4,20]$ and weight enumerator $1+520z^{20}+104z^{25}$, which agrees with the result in Corollary \\ref{cor-Main2-2}. This code is optimal in the sense that it meets the Griesmer bound.\" Both parts of the optimality remark are formalised: griesmerSum 5 4 20 = 20+4+1+1 = 26, and d ≤ 20 for all [26,4]_5 codes (d=21 gives 28>26). Length 26 = (5^3-1)/4 - 5 and 1+520+104 = 5^4 check out; divisions in griesmerSum are by 5^i ≠ 0.",
+     "readback": "Fix p = 5 and let F be any field with 5^4 elements, Q(x) = Tr_{F/F_5}(x^{5^2+1}); for every puncturing base Dbar of D_Q, the code C_Dbar has length 26, dimension 4 over F_5, minimum distance 20, weight multiset one 0, 520 copies of 20 and 104 copies of 25; in addition the Griesmer sum for q=5, k=4, d=20 equals 26, and every 4-dimensional code of length 26 over F_5 has minimum distance at most 20.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3140,
+    "at": "2026-12-13T10:28:38Z",
+    "module": "Audit.A3140",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "lizaixi01",
@@ -226578,7 +227099,8 @@
      "harness_version": "unknown",
      "effort": "xhigh"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_22": {
    "id": "A3140.claim_22",
@@ -226588,12 +227110,22 @@
    "label": "Example 4",
    "original": "Let $p=5$, $m=4$ and $Q(x)=\\mathrm{Tr}_1^m(x^{p^2+1})$. The Magma program shows that $\\mathcal{C}_{D_Q}$ has parameters $[104,4,80]$ and weight enumerator $1+520z^{80}+104z^{100}$, which agrees with the result in Corollary 3. This code is almost optimal since the best linear code of length 104 and dimension 4 over $\\mathbb{F}_5$ has minimal weight 81.",
    "plain": "当 $p=5, m=4$ 且 $Q(x)=\\mathrm{Tr}_1^4(x^{26})$ 时，线性码 $\\mathcal{C}_{D_Q}$ 具有参数 $[104,4,80]$ 及重量分布 $1+520z^{80}+104z^{100}$，并且 $\\mathbb{F}_5$ 上长为 $104$、维数为 $4$ 的最优线性码最小重量恰好为 $81$（存在 $[104,4,81]_5$ 线性码且任意 $[104,4,d]_5$ 线性码满足 $d \\le 81$），故 $\\mathcal{C}_{D_Q}$ 几乎最优。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $p=5$, $m=4$ and $Q(x)=\\tr_1^m(x^{p^2+1})$ ... $\\C_{D_Q}$ has parameters $[104,4,80]$ and weight enumerator $1+520z^{80}+104z^{100}$ ... This code is almost optimal since the best linear code of length 104 and dimension 4 over $\\gf_5$ has minimal weight 81.\" The existence of an 81-code plus the universal bound d ≤ 81 is exactly the printed 'best code has minimal weight 81' (not silently upgraded to the Griesmer value 82). |D_Q| = 125-4·5-1 = 104 and 1+520+104 = 5^4 are consistent.",
+     "readback": "Fix p = 5 and let F be any field with 5^4 elements, Q(x) = Tr_{F/F_5}(x^{5^2+1}); then D_Q = {x ≠ 0 : Q(x)=0} has 104 elements, the trace code C_{D_Q} has dimension 4 over F_5 and minimum distance 80, its weight multiset is one 0, 520 copies of 80 and 104 copies of 100; furthermore there exists a 4-dimensional code of length 104 over F_5 with minimum distance 81, and no 4-dimensional code of length 104 over F_5 has minimum distance greater than 81.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "码参数 [104,4,80] 与重量分布 1+520z^{80}+104z^{100} 已由 kasami_bent_and_typeIII 与 main_even_nonempty 直接确立，且已知存在 [104,4,81]_5 线性码（Grassl 码表）；证明卡在最后一步即不存在 [104,4,82]_5 线性码：Griesmer 界对 d=82 给出 82+17+4+1=104 无法排除，排除 [104,4,82]_5 需要 PG(3,5) 上强 (3 mod 5)-弧与 minihyper 分类（Kurz–Landjev–Pavese–Rousseva），Mathlib 缺少相应射影几何分类理论；已检索 Grassl 码表及文献确认 [104,4,81]_5 存在且 [104,4,82]_5 不存在，未找到反例。"
+   "open": "码参数 [104,4,80] 与重量分布 1+520z^{80}+104z^{100} 已由 kasami_bent_and_typeIII 与 main_even_nonempty 直接确立，且已知存在 [104,4,81]_5 线性码（Grassl 码表）；证明卡在最后一步即不存在 [104,4,82]_5 线性码：Griesmer 界对 d=82 给出 82+17+4+1=104 无法排除，排除 [104,4,82]_5 需要 PG(3,5) 上强 (3 mod 5)-弧与 minihyper 分类（Kurz–Landjev–Pavese–Rousseva），Mathlib 缺少相应射影几何分类理论；已检索 Grassl 码表及文献确认 [104,4,81]_5 存在且 [104,4,82]_5 不存在，未找到反例。",
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3140.claim_23": {
    "id": "A3140.claim_23",
@@ -226603,12 +227135,22 @@
    "label": "Example 7",
    "original": "Let $\\mathcal{C}_{D_Q}$ be the linear codes with parameters $[80,5,48]$ in Examples 1, 5 and 6. The Magma program shows that $\\mathcal{C}_{\\overline{D}_Q}$ has parameters $[40,5,24]$ and weight enumerator $1+90z^{24}+80z^{27}+72z^{30}$ which agrees with the result in Corollary 6. This code is optimal in the sense that any ternary code of length 40 and dimension 5 cannot have minimal distance 25 or more [Eupen].",
    "plain": "对例 1（$Q_1(x)=\\mathrm{Tr}_1^5(x^{10}-x^6-x^2)$）、例 5（$Q_2(x)=\\mathrm{Tr}_1^5(2x^2+2x^{10}+x^{82})$）和例 6（$Q_3(x)=\\mathrm{Tr}_1^5(x^2+2x^4+x^{10})$）中任一二次 Bent 函数 $Q$ 及任意射影删余集 $\\overline{D}_Q$，删余线性码 $\\mathcal{C}_{\\overline{D}_Q}$ 具有参数 $[40,5,24]$ 及重量分布 $1+90z^{24}+80z^{27}+72z^{30}$，且任意 $\\mathbb{F}_3$ 上长为 $40$、维数为 $5$ 的线性码不可能具有 $\\ge 25$ 的最小距离，故该码最优。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3140,
+     "verdict": "ok",
+     "note": "Paper: \"Let $\\C_{D_Q}$ be the linear codes with parameters $[80,5,48]$ in Examples \\ref{example-planar-odd}, \\ref{example-hg-odd} and \\ref{example-polynomial-odd} ... $\\C_{\\overline{D}_Q}$ has parameters $[40,5,24]$ and weight enumerator $1+90z^{24}+80z^{27}+72z^{30}$ ... any ternary code of length 40 and dimension 5 cannot have minimal distance 25 or more.\" The three Q's are exactly those of Examples 1, 5, 6 (Q₃ = x^2+2x^{p+1}+x^{p^2+1}), the weights are Table 3 at p=3, m=5, and ¬(25 ≤ d) is the printed optimality statement; 1+90+80+72 = 3^5.",
+     "readback": "Fix p = 3 and let F be any field with 3^5 elements; for each of the three functions Q₁ = Tr(x^10 - x^6 - x^2), Q₂ = Tr(2x^2 + 2x^10 + x^82), Q₃ = Tr(x^2 + 2x^4 + x^10), and for every puncturing base Dbar of D_Q, the code C_Dbar has length 40, dimension 5 over F_3, minimum distance 24, and weight multiset one 0, ninety 24's, eighty 27's and seventy-two 30's; moreover no 5-dimensional ternary code of length 40 has minimum distance ≥ 25.",
+     "at": "2026-12-13T10:28:38Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "三个例子的删余码参数 [40,5,24] 与重量分布 1+90z^{24}+80z^{27}+72z^{30} 均由 Corollary 6（例 1、5、6 的 Bent 性与 punctured_card_and_weight）确立；证明卡在最后一步即不存在三元 [40,5,25]_3 线性码：Griesmer 界给出 25+9+3+1+1=39 <= 40 无法排除，证明不存在性需要 van Eupen (IEEE Trans. Inform. Theory 41, 1995) 关于 5 维三元线性码重量谱与 MacWilliams 恒等式的专门分类论证，Mathlib 缺少相关编码分类基础设施；已核对 van Eupen 1995 定理与 Grassl 码表确认 d_max(40,5)_3=24，未找到反例。"
+   "open": "三个例子的删余码参数 [40,5,24] 与重量分布 1+90z^{24}+80z^{27}+72z^{30} 均由 Corollary 6（例 1、5、6 的 Bent 性与 punctured_card_and_weight）确立；证明卡在最后一步即不存在三元 [40,5,25]_3 线性码：Griesmer 界给出 25+9+3+1+1=39 <= 40 无法排除，证明不存在性需要 van Eupen (IEEE Trans. Inform. Theory 41, 1995) 关于 5 维三元线性码重量谱与 MacWilliams 恒等式的专门分类论证，Mathlib 缺少相关编码分类基础设施；已核对 van Eupen 1995 定理与 Grassl 码表确认 d_max(40,5)_3=24，未找到反例。",
+   "frozen_at": "2026-12-13T10:28:38Z"
   },
   "A3050s11.claim_1": {
    "id": "A3050s11.claim_1",
