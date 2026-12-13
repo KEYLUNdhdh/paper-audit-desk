@@ -140,6 +140,20 @@ describe('buildAiTodo', () => {
     expect(e.cost).toBeNull()
   })
 
+  it('surfaces latest 401/403 auth_errors and clears once recovered', () => {
+    const broken: AiUsageRow[] = [
+      ...laned,
+      { at: '2026-12-12T01:00:00Z', lane: 'fast', seconds: 30, auth_errors: { free: 'HTTP 401: invalid key' } },
+    ]
+    const b = buildAiTodo(lean, broken)
+    expect(b.authErrors).toEqual([{ provider: 'free', error: 'HTTP 401: invalid key', lane: 'fast', at: '2026-12-12T01:00:00Z' }])
+    const recovered: AiUsageRow[] = [
+      ...broken,
+      { at: '2026-12-12T01:20:00Z', lane: 'fast', seconds: 25 },
+    ]
+    expect(buildAiTodo(lean, recovered).authErrors).toEqual([])
+  })
+
   it('formats Beijing time', () => {
     expect(bjTime('2026-12-11T17:08:25Z')).toBe('12-12 01:08')
   })

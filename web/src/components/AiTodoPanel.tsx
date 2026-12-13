@@ -36,6 +36,22 @@ function AiTodoBody() {
 
   return (
     <div className="grid gap-[34px]">
+      {m.authErrors.length > 0 && (
+        <div
+          role="alert"
+          data-ai-auth-errors
+          className="border-l-2 border-vermilion bg-surface-2 px-[16px] py-[12px] text-xs leading-5 text-ink"
+        >
+          <p className="font-medium text-vermilion">模型密钥异常（401 / 403，请维护者更新对应 GitHub Secret）</p>
+          <ul className="mt-1 grid gap-0.5 text-dim">
+            {m.authErrors.map((e) => (
+              <li key={e.provider}>
+                <span className="num text-ink">{e.provider}</span>：{e.error}（{bjTime(e.at)}）
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div className="grid grid-cols-2 gap-[21px] md:grid-cols-4">
         <Readout value={m.total.toLocaleString('en-US')} label="件活排着等 AI 做" tone="amber" />
         <Readout value={laneTime(fast)} label={laneHint(fast)} />

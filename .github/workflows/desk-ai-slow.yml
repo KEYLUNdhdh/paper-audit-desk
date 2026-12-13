@@ -16,7 +16,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # 几秒看清本轮有多少慢车道待办：没活时 shards=0，直接跳过所有 Lean runner；活多时拆到最多 4 片并行跑（DESK_AI_SHARDS 可改）。
+  # 几秒看清本轮有多少慢车道待办：没活时 shards=0，直接跳过所有 Lean runner；活多时拆到最多 8 片并行跑（DESK_AI_SHARDS 可改）。
   plan:
     runs-on: ubuntu-latest
     permissions: {}
@@ -46,7 +46,7 @@ jobs:
     if: ${{ needs.plan.outputs.shards != '0' }}
     runs-on: ubuntu-latest
     permissions: {}
-    timeout-minutes: 300
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
@@ -69,15 +69,20 @@ jobs:
           META_API_KEY: ${{ secrets.META_API_KEY }}          # 免费池 3：Meta Model API（默认 muse-ember-1.1）
           META_BASE_URL: ${{ vars.META_BASE_URL }}
           META_MODEL: ${{ vars.META_MODEL }}
-          BACKUP_API_KEY: ${{ secrets.BACKUP_API_KEY }}      # 保底 / 性价比备用（默认阿里云百炼 qwen3.8-flash）；免费池或 Step 用完/出错自动切换
+          PEER_API_KEY: ${{ secrets.PEER_API_KEY }}          # 可选第二家强模型（默认百炼 glm-5.4），免费池停服后顶上第二票
+          PEER_BASE_URL: ${{ vars.PEER_BASE_URL }}
+          PEER_MODEL: ${{ vars.PEER_MODEL }}
+          BACKUP_API_KEY: ${{ secrets.BACKUP_API_KEY }}      # 阿里云百炼：判断类主模型 STRONG_MODEL（默认 qwen3.7-max），试错类 BACKUP_MODEL（默认 qwen3.8-flash）
           BACKUP_BASE_URL: ${{ vars.BACKUP_BASE_URL }}
           BACKUP_MODEL: ${{ vars.BACKUP_MODEL }}
-          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}         # 例如 review=20,hunt=40,second=80,proved=40,judge=20
+          STRONG_MODEL: ${{ vars.STRONG_MODEL }}
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}         # 例如 review=12,hunt=40,second=160,proved=80,judge=20
           DESK_AI_WORKERS: ${{ vars.DESK_AI_WORKERS }}       # 每片同时做几件，默认 4
+          DESK_AI_BUDGET: ${{ vars.DESK_AI_BUDGET }}         # 每片总时长上限（秒），慢车道默认 2400（40 分钟）
           LEAN_SANDBOX: sudo -u outsider env PATH=/opt/elan/bin:/usr/bin:/bin ELAN_HOME=/opt/elan HOME=/home/outsider
         run: python3 tools/ai_desk.py sweep out slow "${{ matrix.shard }}/${{ needs.plan.outputs.shards }}"
-        # 比整个 job 的 300 分钟早停：sweep 每做完一类活就写 out/ai.json，超时也把已经做完的交给 record 记下来
-        timeout-minutes: 280
+        # sweep 内置 40 分钟总时长上限，到点不再开新活；60 分钟硬超时兜底，已做完的照常交给 record 合并记录
+        timeout-minutes: 60
         continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}

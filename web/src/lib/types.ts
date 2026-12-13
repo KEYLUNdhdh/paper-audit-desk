@@ -303,8 +303,18 @@ export interface AiUsageRow {
   /** 这一轮每类活做成了几件（出错的不算）。 */
   done?: Record<string, number>
   errors?: number
-  /** 各模型调用次数：step 按量付费，free 是免费模型。 */
+  /** 各模型调用次数：step / strong / backup / free 等。 */
   calls?: Record<string, number>
+  /** 本轮出现的 401/403 密钥失效报错（按渠道名记）。 */
+  auth_errors?: Record<string, string>
+  /** 因缺少第二家独立模型（如免费池限流/冷却）推迟到下一轮的数量（按活的类型记）。 */
+  deferred?: Record<string, number>
+  /** 本轮记录后的核心积压快照，方便估算清空时间。 */
+  backlog?: { review?: number; judge?: number; second?: number; equiv?: number }
+  /** 是否触发了本轮总时长上限提前收尾。 */
+  budget_reached?: boolean
+  /** 本轮并行的分片数（快/慢车道多片并发时记录）。 */
+  shards?: number
   /** 服务商账单：本期已用、总额度（元）。 */
   used?: number
   total?: number

@@ -598,9 +598,12 @@ def incomplete(s, f, v):
                                     next='补齐漏掉的结论（或在 skipped 写明原因）后重新 formalise'))]
 
 
-TRANSIENT = re.compile(r'HTTP (401|402|403|408|429|5\d\d)|HTTP Error (401|402|403|408|429|5\d\d)|'
+# 401/403 是密钥失效或无权限，不归临时故障（会在 ai_usage 里单独记出来，免得静默卡死）；
+# 402（余额耗尽）、429（限流）、5xx、网络/超时以及「缺少第二家独立模型渠道」才算临时故障，不扣重试次数。
+TRANSIENT = re.compile(r'HTTP (402|408|429|5\d\d)|HTTP Error (402|408|429|5\d\d)|'
                        r'urlopen error|timed out|[Tt]imeout|Remote end closed|'
-                       r'Connection (reset|refused|aborted)|IncompleteRead|空回复|没有可用的模型渠道')
+                       r'Connection (reset|refused|aborted)|IncompleteRead|空回复|'
+                       r'缺少第二家独立模型渠道|没有可用的模型渠道')
 
 
 def transient(err):
@@ -767,8 +770,12 @@ def apply_ai(s, v, write=False):
         return notes + apply_differ(s, c, v, n, write)
     if kind == 'judge':
         c['judge_tries'] = c.get('judge_tries', 0) + n
-        if v.get('error') or not confirmed(c, s) or c.get('judge'):
+        if v.get('error'):
+            c['judge_error'] = str(v['error'])[:300]
             return notes
+        if not confirmed(c, s) or c.get('judge'):
+            return notes
+        c.pop('judge_error', None)
         j = {k: v.get(k) for k in ('severity', 'agree', 'reasons', 'version', 'recompute', 'fact')}
         j['at'] = ci.now()
         j['passed'] = bool((j.get('recompute') or {}).get('ok') and (j.get('version') or {}).get('ok'))
@@ -934,6 +941,48 @@ def _merge_timings(batches):
     return [merged[k] for k in order]
 
 
+def _ai_retryable(rec, limit=3):
+    r = rec or {}
+    if r.get('tries', 0) < limit:
+        return True
+    err = r.get('error') or ' '.join(str(x) for x in (r.get('errors') or []))
+    return transient(err)
+
+
+def _ai_backlog(s):
+    """本轮记录后四类核心待办还剩多少（review、judge、second、equiv），记进 ai_usage.json 便于算清空速度。"""
+    claims = list(s['claims'].values())
+    forms = s['forms']
+    by_form = {}
+    for c in claims:
+        by_form.setdefault(c['form'], []).append(c)
+    review = sum(
+        1 for f in forms.values()
+        if f.get('user') != AI_USER and _ai_retryable(f.get('ai_review'))
+        and any(c['status'] == 'pending' for c in by_form.get(f['id'], ()))
+        and not any(any(r['user'] == AI_USER for r in c.get('reviews', ())) for c in by_form.get(f['id'], ()))
+    ) + sum(
+        1 for c in claims
+        if (c.get('appeal') or {}).get('status') == 'open' and _ai_retryable(c.get('appeal'))
+    )
+    judge = sum(
+        1 for c in claims
+        if confirmed(c, s) and not c.get('judge') and not c.get('checked')
+        and (c.get('judge_tries', 0) < 3 or transient(c.get('judge_error')))
+    )
+    second = sum(
+        1 for c in claims
+        if needs_second(c, s) and not c.get('equiv')
+        and second_id(c['id']) not in forms and _ai_retryable(c.get('ai_second'))
+    )
+    equiv = sum(
+        1 for c in claims
+        if needs_second(c, s) and not c.get('equiv')
+        and second_id(c['id']) in forms and _ai_retryable(c.get('ai_equiv'))
+    )
+    return dict(review=review, judge=judge, second=second, equiv=equiv)
+
+
 def ai_record(out):
     """记录审计台 AI 一轮巡检的结果（<out>/ai.json 或多片 <out>/*/ai.json），回复写进 notes.json，
     由 tools/issue_notes.py 发出：要提交者处理的发评论，进度（带 key）写进 issue 正文。"""
@@ -953,6 +1002,15 @@ def ai_record(out):
         for v in batches:
             for k, n in (v.get('calls') or {}).items():
                 calls[k] = calls.get(k, 0) + n
+        auth_errors = {}
+        for v in batches:
+            for k, msg in (v.get('auth_errors') or {}).items():
+                auth_errors[k] = str(msg)[:300]
+        deferred = {}
+        for r in all_results:
+            if '缺少第二家独立模型渠道' in str(r.get('error') or ''):
+                k = r.get('kind') or 'unknown'
+                deferred[k] = deferred.get(k, 0) + 1
         secs = [v['seconds'] for v in batches if isinstance(v.get('seconds'), (int, float))]
         row = dict(at=ci.now(), lane=batches[0].get('lane', 'all'), seconds=max(secs) if secs else None,
                    limits=batches[0].get('limits'), timings=_merge_timings(batches),
@@ -960,8 +1018,15 @@ def ai_record(out):
                          for k in ('review', 'appeal', 'misformal', 'main', 'cover', 'hunt', 'second', 'differ', 'judge', 'screen')},
                    errors=sum(bool(r.get('error')) for r in all_results),
                    calls=calls,
+                   backlog=_ai_backlog(s),
                    used=e.get('used'), total=e.get('total'), currency=e.get('cost_currency'),
                    cost=round(e['used'] - b['used'], 4) if isinstance(e.get('used'), (int, float)) and isinstance(b.get('used'), (int, float)) else None)
+        if deferred:
+            row['deferred'] = deferred
+        if auth_errors:
+            row['auth_errors'] = auth_errors
+        if any(v.get('budget_reached') for v in batches):
+            row['budget_reached'] = True
         if len(batches) > 1:
             row['shards'] = len(batches)
         ci.save('ai_usage.json', (ci.load('ai_usage.json', []) + [row])[-1000:])

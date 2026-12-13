@@ -56,6 +56,13 @@ export interface TodoLane {
   costPerRound: number | null
 }
 
+export interface AiAuthError {
+  provider: string
+  error: string
+  lane: string
+  at: string
+}
+
 export interface AiTodoModel {
   lanes: TodoLane[]
   /** 两条车道的所有类，按巡检顺序。 */
@@ -65,6 +72,8 @@ export interface AiTodoModel {
   cost: number | null
   remaining: number | null
   lastRound: string | null
+  /** 各车道最近一轮出现的 401/403 密钥异常；恢复后新一轮无报错即自动消失。 */
+  authErrors: AiAuthError[]
 }
 
 const tries = (x: Rec | undefined, k = 'tries') => Number((x || {})[k] || 0)
@@ -234,6 +243,19 @@ export function buildAiTodo(
   const busy = lanes.filter((l) => l.rounds > 0)
   const cost = !busy.length || busy.some((l) => l.costPerRound == null) ? null : busy.reduce((a, l) => a + l.rounds * (l.costPerRound as number), 0)
 
+  const latestByLane = new Map<string, AiUsageRow>()
+  rows.forEach((r) => latestByLane.set(r.lane || 'all', r))
+  const authErrors: AiAuthError[] = []
+  const seenAuth = new Set<string>()
+  for (const [laneKey, r] of latestByLane.entries()) {
+    for (const [provider, err] of Object.entries(r.auth_errors || {})) {
+      if (!seenAuth.has(provider)) {
+        seenAuth.add(provider)
+        authErrors.push({ provider, error: String(err), lane: laneKey, at: r.at })
+      }
+    }
+  }
+
   return {
     lanes,
     stages: [...fast, ...slow],
@@ -241,6 +263,7 @@ export function buildAiTodo(
     cost,
     remaining: bill ? Math.max(0, (bill.total as number) - (bill.used as number)) : null,
     lastRound: last?.at || null,
+    authErrors,
   }
 }
 

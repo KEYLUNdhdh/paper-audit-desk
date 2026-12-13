@@ -359,6 +359,24 @@ class Mine(unittest.TestCase):
         # 过了自动关卡就是已公示，publish_at 在未来也不再等公示期
         self.assertIn(('A1.claim_3', 'published'), [(x.get('claim'), x['status']) for x in r['done']])
 
+    def test_mine_surfaces_ai_auth_errors(self):
+        base_data = {'lean.json': dict(claims={}, forms={}), 'claims.json': {}, 'lean_credits.json': [],
+                     'ai_usage.json': [
+                         dict(at='2026-12-13T01:00:00Z', lane='fast', auth_errors=dict(free='HTTP 401 free: invalid key')),
+                     ]}
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'get', lambda name: base_data[name]), mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
+            desk.mine('me')
+        r = json.loads(buf.getvalue())
+        self.assertEqual(r['ai_auth_errors'], [dict(provider='free', error='HTTP 401 free: invalid key',
+                                                    lane='fast', at='2026-12-13T01:00:00Z')])
+        # 同一车道下一轮恢复后不再报错
+        base_data['ai_usage.json'].append(dict(at='2026-12-13T01:20:00Z', lane='fast'))
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'get', lambda name: base_data[name]), mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
+            desk.mine('me')
+        self.assertNotIn('ai_auth_errors', json.loads(buf.getvalue()))
+
 
 class Coverage(unittest.TestCase):
     def test_mine_asks_owner_to_complete_and_todo_opens_gaps_later(self):

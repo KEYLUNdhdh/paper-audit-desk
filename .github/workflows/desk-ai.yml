@@ -18,10 +18,41 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sweep:
+  # 几秒看清本轮有多少快车道待办：没活时 shards=0，直接跳过全部审核 runner；活多时拆到最多 6 片并行跑（DESK_AI_FAST_SHARDS 可改）。
+  plan:
     runs-on: ubuntu-latest
     permissions: {}
-    timeout-minutes: 90
+    timeout-minutes: 5
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, persist-credentials: false }
+      - id: plan
+        env:
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}
+          DESK_AI_FAST_SHARDS: ${{ vars.DESK_AI_FAST_SHARDS }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          p = json.loads(subprocess.check_output(['python3', 'tools/ai_desk.py', 'plan', 'fast'], text=True))
+          print('plan:', p)
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+              f.write(f"shards={p['shards']}\n")
+              f.write(f"matrix={json.dumps(p['matrix'])}\n")
+          PY
+
+  sweep:
+    needs: plan
+    if: ${{ needs.plan.outputs.shards != '0' }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, persist-credentials: false }
@@ -41,29 +72,36 @@ jobs:
           META_API_KEY: ${{ secrets.META_API_KEY }}          # 免费池 3：Meta Model API（默认 muse-ember-1.1）
           META_BASE_URL: ${{ vars.META_BASE_URL }}
           META_MODEL: ${{ vars.META_MODEL }}
-          BACKUP_API_KEY: ${{ secrets.BACKUP_API_KEY }}      # 保底 / 性价比备用（默认阿里云百炼 qwen3.8-flash）；免费池或 Step 用完/出错自动切换
+          PEER_API_KEY: ${{ secrets.PEER_API_KEY }}          # 可选第二家强模型（默认百炼 glm-5.4），免费池停服后顶上第二票
+          PEER_BASE_URL: ${{ vars.PEER_BASE_URL }}
+          PEER_MODEL: ${{ vars.PEER_MODEL }}
+          BACKUP_API_KEY: ${{ secrets.BACKUP_API_KEY }}      # 阿里云百炼：判断类主模型 STRONG_MODEL（默认 qwen3.7-max），试错类 BACKUP_MODEL（默认 qwen3.8-flash）
           BACKUP_BASE_URL: ${{ vars.BACKUP_BASE_URL }}
           BACKUP_MODEL: ${{ vars.BACKUP_MODEL }}
-          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}         # 例如 review=20,hunt=40,second=80,proved=40,judge=20
-          DESK_AI_WORKERS: ${{ vars.DESK_AI_WORKERS }}       # 每类活同时做几件，默认 4
+          STRONG_MODEL: ${{ vars.STRONG_MODEL }}
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}         # 例如 review=48,hunt=32,second=160,proved=80,judge=24
+          DESK_AI_WORKERS: ${{ vars.DESK_AI_WORKERS }}       # 每片同时做几件，默认 4
+          DESK_AI_BUDGET: ${{ vars.DESK_AI_BUDGET }}         # 单片总时长上限（秒），快车道默认 900（15 分钟）
+          DESK_AI_REVIEW_CHUNK: ${{ vars.DESK_AI_REVIEW_CHUNK }}
           LEAN_SANDBOX: sudo -u outsider env PATH=/usr/bin:/bin HOME=/home/outsider
-        run: python3 tools/ai_desk.py sweep out fast
-        # 比整个 job 早停：sweep 每做完一类活就写 out/ai.json，超时也把已经做完的交给 record 记下来
-        timeout-minutes: 80
+        run: python3 tools/ai_desk.py sweep out fast "${{ matrix.shard }}/${{ needs.plan.outputs.shards }}"
+        # sweep 内置 15 分钟总时长上限，到点不再开新活；25 分钟硬超时兜底，已做完的照常交给 record 合并记录
+        timeout-minutes: 25
         continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
-        with: { name: ai, path: out/ai.json, if-no-files-found: ignore }
+        with: { name: 'ai-${{ matrix.shard }}', path: out/ai.json, if-no-files-found: ignore }
 
   record:
-    needs: sweep
+    needs: [plan, sweep]
+    if: ${{ always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.shards != '0' }}
     runs-on: ubuntu-latest
     permissions: { contents: write, issues: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         continue-on-error: true
-        with: { name: ai, path: out }
+        with: { pattern: 'ai-*', path: out, merge-multiple: false }
       - uses: ./.github/actions/commit-and-reply
         with: { run: 'python3 tools/lean_desk.py ai_record out && (python3 tools/activity.py || true)', message: 'lean: desk-ai review', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
       - name: reply on issues
@@ -73,10 +111,10 @@ jobs:
 
   # 过期领取释放（tools/ci.py expire）原本只靠 desk.yml 的整点定时，但 GitHub 的定时触发常被推迟或丢掉
   # （2026-12 实测 10–18 小时才跑一次）。快车道每 20 分钟以内就有一轮，所以每轮结束后顺带做一次；
-  # 巡检本身失败也照做。desk.yml 的定时保留作兜底。expire 只读 data/ 和时间，重复跑没有副作用。
+  # 巡检本身失败或没待办跳过也照做。desk.yml 的定时保留作兜底。expire 只读 data/ 和时间，重复跑没有副作用。
   expire:
-    needs: [sweep, record]
-    if: ${{ !cancelled() }}
+    needs: [plan, record]
+    if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:

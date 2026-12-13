@@ -167,6 +167,8 @@ class Helpers(unittest.TestCase):
                 raise RuntimeError('HTTP 429 free: rate limit')
             if provider in ('free', 'opencode', 'meta') and 'all_free_down' in prompt:
                 raise RuntimeError('free gone')
+            if provider == 'strong' and 'strong_down' in prompt:
+                raise RuntimeError('strong down')
             if provider == 'backup' and 'backup_down' in prompt:
                 raise RuntimeError('backup down')
             return provider
@@ -175,9 +177,9 @@ class Helpers(unittest.TestCase):
         with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, env):
             got3 = [ai_desk.free_llm('ok') for _ in range(3)]
             self.assertEqual(set(got3), {'free', 'opencode', 'meta'})   # 三个免费渠道轮询
-            self.assertEqual(ai_desk.free_llm('all_free_down'), 'backup')
-            self.assertEqual(ai_desk.free_llm('all_free_down backup_down'), 'step')
-            # chain 保持两档：免费池 → 百炼（不烧 Step，也不拖成 3 档 9 次编译）
+            self.assertEqual(ai_desk.free_llm('all_free_down'), 'strong')   # 判断类兜底走百炼强模型，不走 flash
+            self.assertEqual(ai_desk.free_llm('all_free_down strong_down'), 'step')
+            # chain 保持两档：免费池 → 百炼 flash（不烧 Step，也不拖成 3 档 9 次编译）
             self.assertEqual(len(ai_desk.chain(None)), 2)
             used.clear()
             r = ai_desk.retry_chain(ai_desk.chain(None), lambda fb: 'p', lambda text: dict(ok=text == 'backup', errors=['no']))
@@ -960,5 +962,338 @@ class Sharding(base.FlowBase):
         self.assertEqual(usage[-1]['shards'], 2)
         self.assertEqual(usage[-1]['done']['second'], 4)
         self.assertEqual(usage[-1]['done']['hunt'], 4)
+
+
+class ReliabilityAndFastSharding(base.FlowBase):
+    """两家独立投票、429/401 错误分类、主模型分档、分片快车道、时长上限、推迟与积压统计。"""
+
+    def test_429_with_quota_body_cools_down_without_tripping_dead(self):
+        import urllib.error
+        ai_desk.reset_providers()
+
+        class FakeResp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                pass
+
+        def fake_open(req, timeout=None):
+            if 'openrouter' in req.full_url:
+                raise urllib.error.HTTPError(
+                    req.full_url, 429, 'Too Many Requests', {},
+                    io.BytesIO(b'{"error": {"message": "Rate limit quota exhausted for free tier"}}'),
+                )
+            return FakeResp(json.dumps({'choices': [{'message': {'content': 'meta-ok'}}]}).encode())
+
+        env = {'FREE_API_KEY': 'f', 'OPENCODE_API_KEY': '', 'META_API_KEY': 'm', 'BACKUP_API_KEY': '', 'STEP_API_KEY': ''}
+        with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open), \
+                mock.patch.object(ai_desk.time, 'sleep'), mock.patch.dict(os.environ, env):
+            self.assertEqual(ai_desk.free_llm('hi'), 'meta-ok')
+        self.assertIn('free', ai_desk.COOLDOWN)
+        self.assertNotIn('free', ai_desk.DEAD)
+
+        # HTTP 402 或明确的欠费文案才会熔断
+        ai_desk.reset_providers()
+
+        def billing_open(req, timeout=None):
+            raise urllib.error.HTTPError(req.full_url, 400, 'Bad Request', {},
+                                         io.BytesIO(b'{"error": {"message": "Account overdue: insufficient balance"}}'))
+
+        with mock.patch.object(ai_desk.urllib.request, 'urlopen', billing_open), \
+                mock.patch.dict(os.environ, {'BACKUP_API_KEY': 'b'}):
+            with self.assertRaises(RuntimeError):
+                ai_desk.call('strong', 'hi')
+        self.assertIn('strong', ai_desk.DEAD)
+
+    def test_401_403_not_transient_and_recorded_in_auth_errors(self):
+        import urllib.error
+        self.assertFalse(lean_desk.transient('HTTP 401 free: invalid api key'))
+        self.assertFalse(lean_desk.transient('HTTP 403 strong: forbidden'))
+        ai_desk.reset_providers()
+
+        class FakeResp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                pass
+
+        def fake_open(req, timeout=None):
+            if 'openrouter' in req.full_url:
+                raise urllib.error.HTTPError(req.full_url, 401, 'Unauthorized', {},
+                                             io.BytesIO(b'{"error": {"message": "Invalid API key"}}'))
+            return FakeResp(json.dumps({'choices': [{'message': {'content': 'strong-ok'}}]}).encode())
+
+        env = {'FREE_API_KEY': 'bad', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'BACKUP_API_KEY': 'b', 'STEP_API_KEY': '', 'PEER_API_KEY': ''}
+        with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open), mock.patch.dict(os.environ, env):
+            self.assertEqual(ai_desk.free_llm('hi'), 'strong-ok')
+        self.assertIn('free', ai_desk.DEAD)
+        self.assertIn('free', ai_desk.AUTH_ERRORS)
+        self.assertIn('HTTP 401', ai_desk.AUTH_ERRORS['free'])
+
+    def _confirmed_claim(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        out1 = Path(self.tmp.name) / 'step1'
+        ai_desk.sweep(out1, fetch=lambda url: PAPER, ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}),
+                      workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out1)
+        out2 = Path(self.tmp.name) / 'step2'
+
+        def fake_check(n, src, names):
+            lean_check.module_path(f'Audit.A{n}').parent.mkdir(parents=True, exist_ok=True)
+            lean_check.module_path(f'Audit.A{n}').write_text(src, encoding='utf-8')
+            return dict(ok=True)
+
+        ai_desk.sweep(out2, fetch=lambda url: PAPER, ask=Model(), check=fake_check,
+                      check_sol=lambda *a: dict(ok=True), workers=1, lane='slow')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out2)
+
+    def test_judge_never_self_votes_when_free_pool_dead_and_records_models(self):
+        self._confirmed_claim()
+        calls_seen = []
+
+        def fake_call_only_bailian(provider, prompt, effort='high'):
+            calls_seen.append((provider, effort))
+            if provider == 'free':
+                ai_desk.DEAD.add('free')
+                raise RuntimeError('HTTP 402 free: quota gone')
+            if 'MISPRINT' in prompt or 'misprint' in prompt[:600]:
+                return '```json\n{"severity": "substantive", "reason": "Wrong bound."}\n```'
+            return ('```python\nprint("CONFIRMED")\n```\n```json\n'
+                    '{"fact": "按论文引理 2，在 n=4 时，n^2 应小于 10，实际是 16。"}\n```')
+
+        env = {'STEP_API_KEY': '', 'BACKUP_API_KEY': 'b', 'FREE_API_KEY': 'f',
+               'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': ''}
+        out_defer = Path(self.tmp.name) / 'defer'
+        with mock.patch.object(ai_desk, 'call', fake_call_only_bailian), mock.patch.dict(os.environ, env):
+            res = ai_desk.sweep(out_defer, fetch=lambda url: PAPER, run=lambda code: (0, 'CONFIRMED\n'),
+                                latest=lambda pid: 'v2', workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out_defer)
+        # 绝不两次用 strong（qwen），推迟到下一轮且不扣 judge_tries，并记进 deferred
+        self.assertEqual([p for p, _ in calls_seen], ['strong', 'free'])
+        self.assertEqual(len(res['results']), 1)
+        self.assertIn('缺少第二家独立模型渠道', res['results'][0]['error'])
+        self.assertIsNone(self.claim('A10.claim_2').get('judge'))
+        self.assertEqual(self.claim('A10.claim_2').get('judge_tries'), 0)
+        usage = ci.load('ai_usage.json', [])[-1]
+        self.assertEqual(usage['deferred'], {'judge': 1})
+        self.assertEqual(usage['backlog']['judge'], 1)
+
+        # 恢复免费池后，两票由不同家族模型完成，每票记下 provider 与 model，重算走 backup (effort=low)
+        calls_seen.clear()
+
+        def fake_call_two_families(provider, prompt, effort='high'):
+            calls_seen.append((provider, effort))
+            if 'MISPRINT' in prompt or 'misprint' in prompt[:600]:
+                return '```json\n{"severity": "substantive", "reason": "Wrong bound."}\n```'
+            return ('```python\nprint("CONFIRMED")\n```\n```json\n'
+                    '{"fact": "按论文引理 2，在 n=4 时，n^2 应小于 10，实际是 16。"}\n```')
+
+        out_ok = Path(self.tmp.name) / 'ok'
+        with mock.patch.object(ai_desk, 'call', fake_call_two_families), mock.patch.dict(os.environ, env):
+            ai_desk.sweep(out_ok, fetch=lambda url: PAPER, run=lambda code: (0, 'CONFIRMED\n'),
+                          latest=lambda pid: 'v2', workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out_ok)
+        j = self.claim('A10.claim_2')['judge']
+        self.assertTrue(j['passed'] and j['agree'])
+        self.assertEqual([(r['provider'], r['model']) for r in j['reasons']],
+                         [('strong', 'qwen4-max'), ('free', 'meta/muse-ember-1.1:free')])
+        self.assertEqual(calls_seen[:2], [('strong', 'high'), ('free', 'high')])
+        self.assertEqual(calls_seen[2][1], 'low')   # recompute 用 trial 档低 effort
+        usage = ci.load('ai_usage.json', [])[-1]
+        self.assertNotIn('deferred', usage)
+        self.assertEqual(usage['backlog']['judge'], 0)
+
+    def test_differ_records_models_and_defers_without_second_family(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        no = lambda *a: dict(ok=False, errors=['unsolved goals'])
+
+        def fake_check(n, src, names):
+            lean_check.module_path(f'Audit.A{n}').parent.mkdir(parents=True, exist_ok=True)
+            lean_check.module_path(f'Audit.A{n}').write_text(src, encoding='utf-8')
+            return dict(ok=True)
+
+        # 审核 + 3 轮等价都失败，产生一条待 differ 的命题
+        for i in range(4):
+            out = Path(self.tmp.name) / f'prep{i}'
+            ai_desk.sweep(out, fetch=lambda url: PAPER, ask=Model(review={'claim_2': REVIEW_OK}),
+                          check=fake_check, check_sol=no, workers=1,
+                          limits=dict(differ=0, hunt=0, judge=0))
+            with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+                lean_desk.ai_record(out)
+
+        # 只有百炼、没有第二家模型：differ 不判，记 deferred，不扣 ai_differ tries
+        env_one = {'STEP_API_KEY': '', 'BACKUP_API_KEY': 'b', 'FREE_API_KEY': '',
+                   'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': ''}
+        seen = []
+
+        def fake_call(provider, prompt, effort='high'):
+            seen.append(provider)
+            return '```json\n{"equivalent": false, "matches_paper": "second", "difference": "d", "why": "w"}\n```'
+
+        out_d1 = Path(self.tmp.name) / 'd1'
+        with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, env_one):
+            ai_desk.sweep(out_d1, fetch=lambda url: PAPER, workers=1, lane='slow', limits=dict(hunt=0, second=0))
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out_d1)
+        self.assertEqual(seen, ['strong'])   # 绝不再调一次 strong
+        self.assertEqual(self.claim('A10.claim_2')['ai_differ']['tries'], 0)
+        self.assertEqual(ci.load('ai_usage.json', [])[-1]['deferred'], {'differ': 1})
+
+        # 配上免费池后两家不同模型完成 differ，并记下各自 provider 和 model
+        seen.clear()
+        out_d2 = Path(self.tmp.name) / 'd2'
+        with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, {**env_one, 'FREE_API_KEY': 'f'}):
+            ai_desk.sweep(out_d2, fetch=lambda url: PAPER, workers=1, lane='slow', limits=dict(hunt=0, second=0))
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out_d2)
+        self.assertEqual(seen, ['strong', 'free'])
+        verdicts = self.claim('A10.claim_2')['differ']['verdicts']
+        self.assertEqual([(v['provider'], v['model']) for v in verdicts],
+                         [('strong', 'qwen4-max'), ('free', 'meta/muse-ember-1.1:free')])
+
+    def test_peer_reuses_bailian_key_only_across_different_families(self):
+        self._confirmed_claim()
+        seen = []
+
+        def fake_call(provider, prompt, effort='high'):
+            seen.append(provider)
+            if 'MISPRINT' in prompt or 'misprint' in prompt[:600]:
+                return '```json\n{"severity": "substantive", "reason": "Wrong bound."}\n```'
+            return ('```python\nprint("CONFIRMED")\n```\n```json\n'
+                    '{"fact": "按论文引理 2，在 n=4 时，n^2 应小于 10，实际是 16。"}\n```')
+
+        # 同家族（PEER_MODEL=qwen3.7-max，同为 alibaba）必须被拒绝，不能自投
+        env_same = {'STEP_API_KEY': '', 'BACKUP_API_KEY': 'b', 'FREE_API_KEY': '',
+                    'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': 'qwen3.7-max'}
+        with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, env_same):
+            res_same = ai_desk.sweep(None, fetch=lambda url: PAPER, run=lambda code: (0, 'CONFIRMED\n'),
+                                     latest=lambda pid: 'v2', workers=1, lane='fast')
+        self.assertEqual(seen, ['strong'])
+        self.assertIn('缺少第二家独立模型渠道', res_same['results'][0]['error'])
+
+        # 异家族（PEER_MODEL=glm-5.4，zai vs alibaba）复用 BACKUP_API_KEY 无缝顶上第二票
+        seen.clear()
+        env_diff = {**env_same, 'PEER_MODEL': 'glm-5.4'}
+        out = Path(self.tmp.name) / 'peer_ok'
+        with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, env_diff):
+            ai_desk.sweep(out, fetch=lambda url: PAPER, run=lambda code: (0, 'CONFIRMED\n'),
+                          latest=lambda pid: 'v2', workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out)
+        self.assertEqual(seen[:2], ['strong', 'peer'])
+        j = self.claim('A10.claim_2')['judge']
+        self.assertEqual([(r['provider'], r['model']) for r in j['reasons']],
+                         [('strong', 'qwen4-max'), ('peer', 'glm-5.4')])
+
+    def test_step_skipped_when_usage_exhausted(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        urls = []
+        inner = Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK})
+
+        class FakeResp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                pass
+
+        def fake_open(req, timeout=None):
+            urls.append(req.full_url)
+            body = json.loads(req.data.decode())
+            text = inner(body['messages'][0]['content'])
+            return FakeResp(json.dumps({'choices': [{'message': {'content': text}}]}).encode())
+
+        env = {'STEP_API_KEY': 's', 'STEP_BASE_URL': '', 'BACKUP_API_KEY': 'b', 'BACKUP_BASE_URL': '',
+               'FREE_API_KEY': '', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': ''}
+        out = Path(self.tmp.name) / 'nostep'
+        with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open), \
+                mock.patch.object(ai_desk, 'usage', return_value=dict(total=100, used=100, cost_currency='CNY')), \
+                mock.patch.dict(os.environ, env):
+            ai_desk.sweep(out, fetch=lambda url: PAPER, workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out)
+        self.assertEqual(len(urls), 1)
+        self.assertIn('dashscope', urls[0])
+        usage = ci.load('ai_usage.json', [])[-1]
+        self.assertNotIn('step_failed', usage['calls'])
+        self.assertEqual(usage['calls'].get('strong'), 1)
+
+    def test_review_chunks_large_formalisation(self):
+        claims_meta = [dict(name=f'claim_{i}', label=f'Theorem {i}', original=f'stmt {i}') for i in range(1, 9)]
+        lean_src = 'import Mathlib\n' + '\n'.join(f'def claim_{i} : Prop := True' for i in range(1, 9))
+        body = f'```json\n{json.dumps(dict(version="v2", claims=claims_meta))}\n```\n```lean\n{lean_src}\n```'
+        self.act('formalise 2501.00001', body, 'alice', 10)
+        prompts = []
+
+        def chunk_model(prompt):
+            prompts.append(prompt)
+            names = [f'claim_{i}' for i in range(1, 9) if f'claim_{i} = ' in prompt]
+            return '```json\n' + json.dumps(dict(
+                claims={n: REVIEW_OK for n in names},
+                coverage=dict(results=[f'Theorem {i}' for i in range(1, 9)], missing=[], main='Theorem 1'),
+            )) + '\n```'
+
+        with mock.patch.dict(os.environ, {'DESK_AI_REVIEW_CHUNK': '3'}):
+            res = ai_desk.review('A10', None, fetch=lambda url: PAPER, ask=chunk_model)
+        self.assertEqual(len(prompts), 3)   # 8 条按每批 3 条拆成 3 批（3 + 3 + 2）
+        self.assertEqual(sorted(res['reviews']), [f'claim_{i}' for i in range(1, 9)])
+        self.assertEqual(res['coverage']['main'], 'Theorem 1')
+
+    def test_budget_limit_stops_starting_new_work_and_keeps_completed(self):
+        for i in range(4):
+            self.act(f'formalise 2501.0000{i + 1}', ONE_SHOT, f'u{i}', 20 + i)
+        inner = Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK})
+
+        def slow_model(prompt):
+            time.sleep(0.06)
+            return inner(prompt)
+
+        out = Path(self.tmp.name) / 'budget'
+        res = ai_desk.sweep(out, fetch=lambda url: PAPER, ask=slow_model, workers=1, lane='fast', budget=0.05)
+        self.assertTrue(res.get('budget_reached'))
+        self.assertGreaterEqual(len(res['results']), 1)
+        self.assertLess(len(res['results']), 4)
+        saved = json.loads((out / 'ai.json').read_text(encoding='utf-8'))
+        self.assertEqual(len(saved['results']), len(res['results']))
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out)
+        usage = ci.load('ai_usage.json', [])[-1]
+        self.assertTrue(usage.get('budget_reached'))
+        self.assertEqual(usage['backlog']['review'], 4 - len(res['results']))
+
+    def test_fast_lane_sharding_is_disjoint_and_records_backlog(self):
+        self.assertEqual(ai_desk.plan('fast')['shards'], 0)
+        for i in range(6):
+            self.act(f'formalise 2501.0000{i + 1}', ONE_SHOT, f'u{i}', 20 + i)
+        p = ai_desk.plan('fast')
+        self.assertEqual((p['lane'], p['total'], p['shards'], p['matrix']), ('fast', 6, 2, [0, 1]))
+        with mock.patch.dict(os.environ, {'DESK_AI_FAST_SHARDS': '1'}):
+            self.assertEqual(ai_desk.plan('fast')['shards'], 1)
+
+        out_dir = Path(self.tmp.name) / 'fast_sharded'
+        r0 = ai_desk.sweep(out_dir / 'ai-0', fetch=lambda url: PAPER,
+                           ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}),
+                           workers=1, lane='fast', shard=0, shards=2)
+        r1 = ai_desk.sweep(out_dir / 'ai-1', fetch=lambda url: PAPER,
+                           ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}),
+                           workers=1, lane='fast', shard=1, shards=2)
+        f0 = {r['form'] for r in r0['results'] if r['kind'] == 'review'}
+        f1 = {r['form'] for r in r1['results'] if r['kind'] == 'review'}
+        self.assertEqual((len(f0), len(f1)), (3, 3))
+        self.assertEqual(f0 & f1, set())   # 同一份形式化绝不会落进两片
+        self.assertEqual(f0 | f1, {f'A{20 + i}' for i in range(6)})
+
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out_dir)
+        usage = ci.load('ai_usage.json', [])[-1]
+        self.assertEqual((usage['lane'], usage['shards'], usage['done']['review']), ('fast', 2, 6))
+        # 6 份形式化审完后，review 积压归 0，各自附带的证伪进入 second 积压
+        self.assertEqual(usage['backlog'], dict(review=0, judge=0, second=6, equiv=0))
 
 
