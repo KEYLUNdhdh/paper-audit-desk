@@ -36993,6 +36993,51 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3040": {
+   "id": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "issue": 3040,
+   "at": "2026-12-13T08:35:55Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Section 2.1 & 3.1, U(N)^d invariant theory and bijection with closed d-colored bipartite graphs (Eq. traceinv)",
+     "why": "该部分将 $U(N_1) \\times \\cdots \\times U(N_d)$ 在对称化张量幂 $W \\otimes \\bar{W}$ 上的酉不变子空间维数（在 $N > n$ 假设下）与闭 $d$-色二部多重图及双陪集 $\\mathrm{Diag}(S_n) \\setminus S_n^d / \\mathrm{Diag}(S_n)$ 建立双射，依赖酉群第一基本不变量定理 / Schur-Weyl 对偶与带平行边边着色二部多重图理论，Mathlib v4.36.0 缺少酉群表示论与 Schur-Weyl 对偶的形式化定义。"
+    },
+    {
+     "label": "Section 3.3 & 3.4, Connected colored invariants via Plethystic Logarithm (Eqs. z3x, plogz3, r3conX, r4conX)",
+     "why": "该部分使用形式幂级数上的 plethystic 对数 $\\mathrm{Plog}[Z_d(x)] = \\sum_{k=1}^\\infty \\frac{\\mu(k)}{k} \\log Z_d(x^k)$ 从不连通不变量生成函数提取连通不变量个数（以及第 5.1 节说明颜色对称化情形下 Plog 失效），依赖组合种（combinatorial species）/ 指数公式与形式幂级数对数-plethystic 变换理论，Mathlib v4.36.0 尚未建立此类组合生成函数框架。"
+    },
+    {
+     "label": "Section 4.1-4.4, Permutation-TFT partition functions on cell complexes and branched covers of S^2 (Eqs. defparTFT, partTor, TwoCoveringInterps)",
+     "why": "该节将对称群 delta 函数和解释为 CW 复形（$T^2, G_d \\times S^1, F_{d-1} \\times S^1$）上的二维拓扑格点规范理论（permutation-TFT）配分函数、基本群同态 $\\pi_1(X) \\to S_n$、Riemann 存在定理、Belyi 映射以及二维球面 $S^2$ 带 $d$ 个分支点的分歧覆盖空间计数，Mathlib v4.36.0 缺少 CW 复形格点规范理论、Riemann 存在定理及 Hurwitz 分歧覆盖空间的定义。"
+    },
+    {
+     "label": "Section 5.1, 5.2 & Appendix B, Multivariable exponential generating functions Z^(k)(t, x) (Eqs. Eff-formulae, Eff-forms-d4, Z3genfun, S2nKeyFormula, S3nKeyFormula, s431, s44, s422)",
+     "why": "这些公式将 $Z^{(k)}_p / n!$ 表达为无穷多变量形式指数幂级数 $Z^{(k)}(t, x_1, x_2, \\dots) = \\exp(\\sum_{i \\ge 1} t^i \\tilde{x}_i / i)$ 的单项式系数（注：印刷版 (B.6) 误写求和下界为 $i=0$，(Eff-forms-d4)/(s44) 系数提取漏写 $t^n$），而 Mathlib v4.36.0 缺少无穷多变量形式幂级数 `MvPowerSeries` 上的指数函数与变量替换恒等式库；底层有限群分拆求和公式已在 claim_16 中完整形式化并证明。"
+    },
+    {
+     "label": "Section 6.2, Symmetric non-colored tensor invariants and wreath-product generating function (Eqs. ssd2 & lines 1579-1591)",
+     "why": "该节将无色对称张量不变量计数 $\\mathcal{Z}_{d;\\mathrm{sym}}(n) = |S_n[S_d] \\setminus S_{dn} / S_n[S_d]|$ 用圈积（wreath product）$S_\\infty[S_d]$ 的无穷多变量轮换指标指数生成函数 $\\mathcal{Z}_d^{S_\\infty[S_d]}(t, \\vec{x})$ 表示，Mathlib v4.36.0 缺少一般圈积群的轮换指标定理与无穷多变量指数形式幂级数系数公式（其基础双陪集公式 ssd2 为 claim_4 的直接特例）。"
+    },
+    {
+     "label": "Section 7, 8.2.5 & Appendix C, Gaussian tensor/matrix model functional integrals and Wick derivation of correlators (Eq. corr2pt & App. C)",
+     "why": "第 7 节、第 8.2.5 节与附录 C 从复高斯张量模型与复矩阵模型路径积分 $\\int d\\Phi d\\bar{\\Phi} e^{-\\frac{1}{2}\\Phi\\bar{\\Phi}} \\mathcal{O}_\\sigma \\bar{\\mathcal{O}}_\\tau$ 出发，经由正规序 Wick 定理与图示拉直推导出两点关联函数公式 (corr2pt) 及大 $N$ 对角化性质，Mathlib v4.36.0 缺少复张量高斯泛函积分与正规序 Wick 收缩理论；(corr2pt) 的代数不变性及第 7 节化简公式的反例已在 claim_12 与 claim_13 中完整审计。"
+    },
+    {
+     "label": "Section 8.2.1, Equality of d=3 braid orbit count and color-symmetrized count (lines 1827-1830)",
+     "why": "该讨论段仅以文字口头声称对 $d=3$ 用 Burnside 引理与 GAP 计算辫轨道数与颜色对称化等价类数 $Z_{3;\\mathrm{sc}}(n)$ 相同，未给出显式公式推导或证明步骤，且需在同时共轭等价类商空间上严格定义 $S_3$-商作用（原文本节将辫生成元误写为三元组本身上的 $S_3$ 作用，该印刷错误已在 claim_15 中形式化证伪）。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -172068,6 +172113,454 @@
     "at": "2026-12-13T08:35:11Z",
     "module": "Audit.A3046",
     "name": "refute_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_1": {
+   "id": "A3040.claim_1",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Proposition 1 (Appendix A, Conjugacy class)",
+   "original": "\\begin{proposition}[Conjugacy class]\\label{prop:cc}\nTwo permutations $\\alpha$ and $\\alpha'$ have the same cycle type if and only if they are related to each other by conjugation, i.e $\\alpha' = \\sigma \\alpha \\sigma^{-1}$ for some $\\sigma$.\n\\end{proposition}",
+   "plain": "对任意自然数 $n$ 及对称群 $S_n$ 中的任意两个置换 $\\alpha, \\alpha' \\in S_n$，$\\alpha$ 与 $\\alpha'$ 具有相同的轮换型（即含 1-轮换在内的全部轮换长度构成的无序多重集 / 分拆相同）当且仅当它们共轭，即存在 $\\sigma \\in S_n$ 使得 $\\alpha' = \\sigma \\alpha \\sigma^{-1}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_2": {
+   "id": "A3040.claim_2",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Proposition 2 (Appendix A, Burnside's lemma)",
+   "original": "\\begin{proposition}[Burnside's lemma]\\label{prop:BL}\nThe number of orbits of the $G$-action on $X$, denoted $|X / G|$ is given by average number of fixed points of the group action. More explicitly,\n$|X / G| = \\frac{1}{|G|} \\sum_{g \\in G} X^g$\nwhere $X^g = \\{x \\in X,\\, gx = x\\}$ is the set of fixed point of $g$.\n\\end{proposition}",
+   "plain": "设有限群 $G$ 作用在有限集合 $X$ 上，则轨道数 $|X / G|$ 等于群作用不动点个数的平均值：$|X / G| = \\frac{1}{|G|} \\sum_{g \\in G} |X^g|$，其中 $X^g = \\{x \\in X \\mid g \\cdot x = x\\}$ 为 $g$ 的不动点集（注：原文公式用 $X^g$ 简记其基数 $|X^g|$，正文与证明均明确指不动点个数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_3": {
+   "id": "A3040.claim_3",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Proposition 3 (Appendix A, Size of conjugacy classes)",
+   "original": "\\begin{proposition}[Size of conjugacy classes]\\label{prop:ncc}\nConsider the conjugacy class $T_p$ in the symmetric group $G=S_n$ with cycle type entirely determined by the list $p = (p_1, p_2, \\dots, p_n)$, where $p_i$ gives the number of cycles of size $i$. This list forms a partition of $n$ since $n = \\sum_i i p_i$. Then the size of the conjugacy class $|T_p|$ is given by $|T_p| = \\frac{n!}{\\Sym~p}$, $\\Sym~p = \\prod_{i=1}^n (i^{p_i})(p_i!)$, where $\\Sym~p$ is the number of elements of $S_n$ commuting with any permutation in the conjugacy class $T_p$.\n\\end{proposition}",
+   "plain": "对任意自然数 $n$ 与 $n$ 的任意分拆 $p$（其中 $p_i$ 为长度为 $i$ 的轮换个数，满足 $\\sum_{i=1}^n i p_i = n$），记 $T_p = \\{\\sigma \\in S_n \\mid \\sigma \\text{ 的轮换型为 } p\\}$，$\\mathrm{Sym}(p) = \\prod_{i=1}^n i^{p_i} p_i!$，则共轭类大小 $|T_p| = n! / \\mathrm{Sym}(p)$，且对任意 $\\alpha \\in T_p$，在 $S_n$ 中与 $\\alpha$ 交换的元素个数恰为 $\\mathrm{Sym}(p)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_4": {
+   "id": "A3040.claim_4",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Section 3.2, Double coset counting formula (Eqs. (18)-(19) / hgh2 & doubcosdelta)",
+   "original": "For general subgroups $H_1 \\subset G, H_2 \\subset G$, the cardinality of this double coset is given by\n$|H_1 \\setminus G / H_2| = \\frac{1}{|H_1||H_2|} \\sum_C Z_C^{H_1 \\to G} Z_C^{H_2 \\to G} \\Sym(C)$\nThe fixed-point counting formula for the number of orbits becomes\n$|H_1 \\setminus G / H_2| = \\frac{1}{|H_1||H_2|} \\sum_{h_1 \\in H_1} \\sum_{h_2 \\in H_2} \\sum_{g \\in G} \\delta(h_1 g h_2 g^{-1})$.",
+   "plain": "对任意有限群 $G$ 及其任意两个子群 $H_1, H_2 \\le G$，双陪集空间 $H_1 \\setminus G / H_2$（等价关系 $g_1 \\sim g_2 \\iff \\exists h_1 \\in H_1, h_2 \\in H_2, g_2 = h_1 g_1 h_2$）的基数满足 $|H_1 \\setminus G / H_2| = \\frac{1}{|H_1||H_2|} \\sum_{h_1 \\in H_1} \\sum_{h_2 \\in H_2} \\sum_{g \\in G} \\delta(h_1 g h_2 g^{-1}) = \\frac{1}{|H_1||H_2|} \\sum_C Z_C^{H_1 \\to G} Z_C^{H_2 \\to G} \\mathrm{Sym}(C)$，其中求和遍及 $G$ 的所有共轭类 $C$，$Z_C^{H \\to G} = |H \\cap C|$，$\\mathrm{Sym}(C) = |G|/|C|$ 为 $C$ 中元素的中心化子大小。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_5": {
+   "id": "A3040.claim_5",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Section 3.2 & 3.4, Colored tensor invariant counting Z_d(n) (Eqs. sol3 & ncopdtens)",
+   "original": "$Z_3(n) = \\frac{1}{(n!)^2} \\sum_{p \\vdash n} (\\frac{n!}{\\Sym(p)})^2 (\\Sym(p))^3 = \\sum_{p \\vdash n} \\Sym(p)$, $\\Sym(p) := \\prod_{i=1}^n (i^{p_i})(p_i!)$.\nFor rank $d$ tensors, using $d$-tuples of permutations $(\\sigma_1, \\dots, \\sigma_d) \\in (S_n)^{\\times d}$ equivalent under the diagonal action $\\diag(S_n)$ such that $(\\sigma_1, \\dots, \\sigma_d) \\sim (\\gamma_1 \\sigma_1 \\gamma_2, \\dots, \\gamma_1 \\sigma_d \\gamma_2)$, ... $Z_d(n) = \\sum_{p \\vdash n} (\\Sym(p))^{d-2}$.",
+   "plain": "对任意阶数 $d \\ge 2$（按论文第 2.1 节全局约定 $d \\ge 2$）与任意自然数 $n$，双陪集空间 $\\mathrm{Diag}(S_n) \\setminus S_n^d / \\mathrm{Diag}(S_n)$ 的基数 $Z_d(n)$ 等于 $\\sum_{p \\vdash n} (\\mathrm{Sym}(p))^{d-2}$，其中 $p$ 遍历 $n$ 的所有分拆，$\\mathrm{Sym}(p) = \\prod_{i=1}^n i^{p_i} p_i!$（特例 $d=3$ 即 $Z_3(n) = \\sum_{p \\vdash n} \\mathrm{Sym}(p)$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_6": {
+   "id": "A3040.claim_6",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Section 4.2 & 4.3, Double coset to conjugation equivalence for d=3 (Eqs. gam1, gam2, triplesequivs)",
+   "original": "$Z_3(n) = \\frac{1}{(n!)^2} \\sum_{\\gamma_1, \\gamma_2 \\in S_n} \\sum_{\\sigma_1, \\sigma_2, \\sigma_3 \\in S_n} \\delta(\\gamma_1 \\sigma_1 \\gamma_2 \\sigma_1^{-1}) \\delta(\\gamma_1 \\sigma_2 \\gamma_2 \\sigma_2^{-1}) \\delta(\\gamma_1 \\sigma_3 \\gamma_2 \\sigma_3^{-1}) = \\frac{1}{n!} \\sum_{\\gamma \\in S_n} \\sum_{\\tau_1, \\tau_2 \\in S_n} \\delta(\\gamma \\tau_1 \\gamma^{-1} \\tau_1^{-1}) \\delta(\\gamma \\tau_2 \\gamma^{-1} \\tau_2^{-1}) = \\frac{1}{n!} \\sum_{\\gamma \\in S_n} \\sum_{\\tau_0, \\tau_1, \\tau_2 \\in S_n} \\delta(\\gamma \\tau_0 \\gamma^{-1} \\tau_0^{-1}) \\delta(\\gamma \\tau_1 \\gamma^{-1} \\tau_1^{-1}) \\delta(\\gamma \\tau_2 \\gamma^{-1} \\tau_2^{-1}) \\delta(\\tau_0 \\tau_1 \\tau_2)$, counting equivalence classes of triples $(\\tau_0, \\tau_1, \\tau_2)$ obeying $\\tau_0 \\tau_1 \\tau_2 = 1$ under simultaneous conjugation $\\tau_i \\sim \\gamma \\tau_i \\gamma^{-1}$.",
+   "plain": "对任意自然数 $n$，$Z_3(n) = |\\mathrm{Diag}(S_n) \\setminus S_n^3 / \\mathrm{Diag}(S_n)|$ 依次等于：(1) $\\frac{1}{(n!)^2} \\sum_{\\gamma_1,\\gamma_2,\\sigma_1,\\sigma_2,\\sigma_3 \\in S_n} \\prod_{k=1}^3 \\delta(\\gamma_1 \\sigma_k \\gamma_2 \\sigma_k^{-1})$；(2) $\\frac{1}{n!} \\sum_{\\gamma,\\tau_1,\\tau_2 \\in S_n} \\delta(\\gamma \\tau_1 \\gamma^{-1} \\tau_1^{-1}) \\delta(\\gamma \\tau_2 \\gamma^{-1} \\tau_2^{-1})$；(3) $\\frac{1}{n!} \\sum_{\\gamma,\\tau_0,\\tau_1,\\tau_2 \\in S_n} \\prod_{k=0}^2 \\delta(\\gamma \\tau_k \\gamma^{-1} \\tau_k^{-1}) \\delta(\\tau_0 \\tau_1 \\tau_2)$；(4) 满足 $\\tau_0 \\tau_1 \\tau_2 = 1$ 的三元组 $(\\tau_0,\\tau_1,\\tau_2) \\in S_n^3$ 在 $S_n$ 同时共轭作用下的等价类个数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_7": {
+   "id": "A3040.claim_7",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Section 5.1, Color-symmetrized d=3 delta-function decomposition (lines 1207-1212)",
+   "original": "$Z_{3;\\,\\col}(n) = \\frac{1}{6 n!} \\sum_{\\gamma \\in S_n} \\sum_{\\sigma_2, \\sigma_3 \\in S_n} \\delta(\\gamma^{-1} \\sigma_2 \\gamma \\sigma_2^{-1}) \\delta(\\gamma^{-1} \\sigma_3 \\gamma \\sigma_3^{-1}) + \\frac{1}{2 n!} \\sum_{\\gamma \\in S_n} \\sum_{\\sigma \\in S_n} \\delta(\\gamma^2 \\sigma \\gamma^{-2} \\sigma^{-1}) + \\frac{1}{3 n!} \\sum_{\\gamma, \\sigma \\in S_n} \\delta(\\gamma^3 \\sigma^3)$.",
+   "plain": "对任意自然数 $n$，按第 5.1 节式 (inter) 定义的 3 阶颜色对称化不变量计数 $Z_{3;\\mathrm{sc}}(n) = \\frac{1}{(3!)^2 (n!)^2} \\sum_{\\gamma_1,\\gamma_2 \\in S_n} \\sum_{\\sigma_1,\\sigma_2,\\sigma_3 \\in S_n} \\sum_{\\alpha,\\beta \\in S_3} \\prod_{k=1}^3 \\delta(\\gamma_1 \\sigma_{\\alpha(k)} \\gamma_2 \\sigma_{\\beta(k)}^{-1})$ 等于上述三项 $S_n$ 上 delta 函数之和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_8": {
+   "id": "A3040.claim_8",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Section 5.1, Eq. s1s2s3 (lines 1217-1221)",
+   "original": "\\be\nZ_{3;\\,\\col}(n) = \\frac{1}{6 n!} \\sum_{p \\vdash n} \\Sym(p) + \\frac{1}{2 n!} \\sum_{\\gamma \\in S_n} \\sum_{\\sigma \\in S_n} \\delta(\\gamma^2 \\sigma \\gamma^{-2} \\sigma^{-1}) + \\frac{1}{3 n!} \\sum_{\\gamma, \\sigma \\in S_n} \\delta(\\gamma^3 \\sigma^3)\n\\label{s1s2s3}\n\\ee",
+   "plain": "照印刷版 Eq. (s1s2s3) 逐字陈述：对任意自然数 $n$，$Z_{3;\\mathrm{sc}}(n) = \\frac{1}{6 n!} \\sum_{p \\vdash n} \\mathrm{Sym}(p) + \\frac{1}{2 n!} \\sum_{\\gamma,\\sigma \\in S_n} \\delta(\\gamma^2 \\sigma \\gamma^{-2} \\sigma^{-1}) + \\frac{1}{3 n!} \\sum_{\\gamma,\\sigma \\in S_n} \\delta(\\gamma^3 \\sigma^3)$。注：印刷版第一项多出了因子 $1/n!$（正确应为 $\\frac{1}{6}\\sum_{p \\vdash n} \\mathrm{Sym}(p)$，如紧随其后的式子所示），导致 $n=2$ 时左端为 $2$ 而右端为 $5/3$，原印刷版为假。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_9": {
+   "id": "A3040.claim_9",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Section 5.2, Color-symmetrized d=4 delta-function decomposition (Eq. z4scdeltas)",
+   "original": "$Z_{4;\\,\\col}(n) = \\frac{1}{24 n!} \\sum_{\\gamma, \\sigma_2, \\sigma_3, \\sigma_4 \\in S_n} \\delta(\\gamma^{-1}\\sigma_2\\gamma\\sigma_2^{-1})\\delta(\\gamma^{-1}\\sigma_3\\gamma\\sigma_3^{-1})\\delta(\\gamma^{-1}\\sigma_4\\gamma\\sigma_4^{-1}) + \\frac{1}{4 n!} \\sum_{\\gamma, \\sigma_1, \\sigma_2 \\in S_n} \\delta(\\gamma\\sigma_1\\gamma^{-1}\\sigma_1^{-1})\\delta(\\gamma^2\\sigma_2\\gamma^{-2}\\sigma_2^{-1}) + \\frac{1}{3 n!} \\sum_{\\gamma, \\sigma \\in S_n} \\delta(\\gamma^3\\sigma\\gamma^{-3}\\sigma^{-1}) + \\frac{1}{8 n!} \\sum_{\\gamma, \\sigma_1, \\sigma_2 \\in S_n} \\delta(\\sigma_1^2\\gamma^2)\\delta(\\gamma^2\\sigma_2\\gamma^{-2}\\sigma_2^{-1}) + \\frac{1}{4 n!} \\sum_{\\gamma, \\sigma \\in S_n} \\delta(\\sigma^4\\gamma^4)$.",
+   "plain": "对任意自然数 $n$，按第 5.2 节式 (interd) 定义的 4 阶颜色对称化不变量计数 $Z_{4;\\mathrm{sc}}(n)$ 等于 Eq. (z4scdeltas) 给出的五个 $S_n$ 上 delta 函数和（对应 $S_4$ 的五个共轭类 $[1^4], [2,1^2], [3,1], [2^2], [4]$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_10": {
+   "id": "A3040.claim_10",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Section 5.2 & Appendix B, Partition formula for S^(4)_{[2,1^2]}(n) (Eqs. Eff-forms-d4 & s4212)",
+   "original": "$S^{(4)}_{[2,1^2]}(n) = \\frac{1}{n!} \\sum_{\\gamma, \\sigma_1, \\sigma_2 \\in S_n} \\delta(\\gamma \\sigma_1 \\gamma^{-1} \\sigma_1^{-1}) \\delta(\\gamma^2 \\sigma_2 \\gamma^{-2} \\sigma_2^{-1}) = \\sum_{p \\vdash n} \\big[\\prod_{j=1}^{\\lfloor n/2 \\rfloor} (2j)^{2 p_{4j}} (2 p_{4j})!\\big]\\big[\\prod_{j=0}^{\\lfloor n/2 \\rfloor} (2j+1)^{p_{2j+1} + 2 p_{4j+2}} (p_{2j+1} + 2 p_{4j+2})!\\big]$.",
+   "plain": "对任意自然数 $n$，$S^{(4)}_{[2,1^2]}(n) = \\frac{1}{n!} \\sum_{\\gamma,\\sigma_1,\\sigma_2 \\in S_n} \\delta(\\gamma\\sigma_1\\gamma^{-1}\\sigma_1^{-1})\\delta(\\gamma^2\\sigma_2\\gamma^{-2}\\sigma_2^{-1})$ 等于对 $n$ 的全部分拆 $p$ 求和 $\\sum_{p \\vdash n} \\big(\\prod_{j=1}^{\\lfloor n/2 \\rfloor} (2j)^{2 p_{4j}} (2 p_{4j})!\\big)\\big(\\prod_{j=0}^{\\lfloor n/2 \\rfloor} (2j+1)^{p_{2j+1} + 2 p_{4j+2}} (p_{2j+1} + 2 p_{4j+2})!\\big)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_11": {
+   "id": "A3040.claim_11",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Section 6.1, Non-colored general tensor invariant counting (lines 1481-1497)",
+   "original": "Equivalently we are counting points in the double coset $S_n \\setminus S_{dn} / S_n$ [where $S_n = \\diag(S_n^{\\times d}) \\subset S_{dn}$]. ... We finally get $\\mathcal{Z}_{d;\\,\\ncol}(n) = \\sum_{p \\vdash n} \\frac{1}{(\\Sym(p))^2} \\prod_i i^{d p_i} (d p_i)! = \\sum_{p \\vdash n} \\prod_i \\frac{i^{(d-2) p_i} (d p_i)!}{(p_i!)^2}$.",
+   "plain": "对任意阶数 $d \\ge 2$ 与自然数 $n$，将 $S_n$ 对角嵌入 $S_{dn} \\cong \\mathrm{Perm}(\\mathrm{Fin}\\,d \\times \\mathrm{Fin}\\,n)$ 为 $g \\mapsto ((k, i) \\mapsto (k, g(i)))$，则无色一般张量不变量计数 $\\mathcal{Z}_{d;\\mathrm{noncolor}}(n) = |\\mathrm{Diag}(S_n^d) \\setminus S_{dn} / \\mathrm{Diag}(S_n^d)|$ 等于 $\\sum_{p \\vdash n} \\prod_{i=1}^n \\frac{i^{(d-2) p_i} (d p_i)!}{(p_i!)^2}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_12": {
+   "id": "A3040.claim_12",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Section 7, Simplified 2-point correlator identity (lines 1702-1709)",
+   "original": "The equation (\\ref{corr2pt}) can be further simplified by defining $\\alpha_2 = \\sigma_1^{-1}\\sigma_2, \\alpha_3 = \\sigma_1^{-1}\\sigma_3$ and $\\beta_2 = \\tau_1^{-1}\\tau_2, \\beta_3 = \\tau_1^{-1}\\tau_3$. $\\langle \\cO_{\\sigma_1,\\sigma_2,\\sigma_3} \\bar{\\cO}_{\\tau_1,\\tau_2,\\tau_3} \\rangle = n! \\sum_{\\mu \\in S_n} \\delta(\\beta_2^{-1} \\mu^{-1} \\alpha_2 \\mu \\Omega_1 \\Omega_2) \\delta(\\beta_3^{-1} \\mu^{-1} \\alpha_3 \\mu \\Omega_1 \\Omega_3)$.",
+   "plain": "照印刷版第 7 节（lines 1702-1709）陈述：对任意 $n \\ge 1$、满足 $N_1, N_2, N_3 > n$ 的正整数维数及 $\\sigma_i, \\tau_i \\in S_n$，记 $\\alpha_2=\\sigma_1^{-1}\\sigma_2, \\alpha_3=\\sigma_1^{-1}\\sigma_3, \\beta_2=\\tau_1^{-1}\\tau_2, \\beta_3=\\tau_1^{-1}\\tau_3$ 以及群代数元素 $\\Omega_a = \\sum_{\\sigma \\in S_n} N_a^{C_\\sigma - n} \\sigma \\in \\mathbb{Q}[S_n]$，则式 (corr2pt) 定义的两点关联函数等于 $n! \\sum_{\\mu \\in S_n} \\delta(\\beta_2^{-1}\\mu^{-1}\\alpha_2\\mu \\Omega_1 \\Omega_2) \\delta(\\beta_3^{-1}\\mu^{-1}\\alpha_3\\mu \\Omega_1 \\Omega_3)$。注：该式不仅遗漏前因子 $N_1^n N_2^n N_3^n$，更有实质性代数错误——作者在积分 $\\mu_1$ 时将群代数和 $\\Omega_1$ 当作单个群元素分别代入两个 $\\delta$ 函数，导致两处独立对 $\\Omega_1$ 求和；即使补回 $N_1^n N_2^n N_3^n$，在 $n=2, N_1=N_2=N_3=3, \\sigma_i=\\tau_i=1$ 时左端为 $1512$，右端为 $400/81$（乘 $729$ 后为 $3600 \\neq 1512$），原陈述为假。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_13": {
+   "id": "A3040.claim_13",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Section 7, Centrality of Omega_a and double-coset invariance of 2-point correlator (lines 1676-1689)",
+   "original": "A transformation $\\sigma_i \\to \\gamma_1 \\sigma_i \\gamma_2$, $\\tau_i \\to \\gamma'_1 \\tau_i \\gamma'_2$ can be absorbed by changing variables in the sums ... This shows that the correlator gives a pairing of the equivalence classes of permutation triples which we counted in Section \\ref{sect:Counting}. Note that $\\Omega_a$ commute with all permutations in $S_n$.",
+   "plain": "对任意自然数 $n$、任意 $N_1, N_2, N_3 \\in \\mathbb{Q}$ 及任意置换 $\\sigma_1,\\sigma_2,\\sigma_3,\\tau_1,\\tau_2,\\tau_3,\\gamma_1,\\gamma_2,\\gamma'_1,\\gamma'_2 \\in S_n$：(1) 群代数元素 $\\Omega_a = \\sum_{\\sigma \\in S_n} N_a^{C_\\sigma - n} \\sigma$ 位于 $\\mathbb{Q}[S_n]$ 的中心（与 $S_n$ 中任意置换交换）；(2) 式 (corr2pt) 定义的两点关联函数在左右对角平移 $\\sigma_i \\mapsto \\gamma_1 \\sigma_i \\gamma_2$ 与 $\\tau_i \\mapsto \\gamma'_1 \\tau_i \\gamma'_2$ 下保持不变。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_14": {
+   "id": "A3040.claim_14",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Section 8.2.1, Color-symmetrization S_3 action (C_1, C_2) on permutation triples (lines 1789-1807)",
+   "original": "Given a permutation triple, $(\\tau_1, \\tau_2, \\tau_3)$ obeying $\\tau_1 \\tau_2 \\tau_3 = 1$, Color-symmetrization proceeds by group actions generated by $(C_1, C_2)$: $C_1(\\tau_1, \\tau_2, \\tau_3) = (\\tau_2, \\tau_1, \\tau_1^{-1}\\tau_2^{-1})$, $C_2(\\tau_1, \\tau_2, \\tau_3) = (\\tau_1^{-1}, \\tau_1^{-1}\\tau_2, \\tau_2^{-1}\\tau_1^2)$. One checks that $C_1^2 = 1$, $C_2^2 = 1$, $C_1 C_2 C_1 = C_2 C_1 C_2$.",
+   "plain": "对任意自然数 $n$，在满足 $\\tau_1 \\tau_2 \\tau_3 = 1$ 的置换三元组集合 $T_n \\subseteq S_n^3$ 上，映射 $C_1(\\tau_1,\\tau_2,\\tau_3) = (\\tau_2, \\tau_1, \\tau_1^{-1}\\tau_2^{-1})$ 与 $C_2(\\tau_1,\\tau_2,\\tau_3) = (\\tau_1^{-1}, \\tau_1^{-1}\\tau_2, \\tau_2^{-1}\\tau_1^2)$ 均保持乘积为 $1$（映 $T_n$ 到自身），且在 $T_n$ 上满足 $S_3$ 生成元关系 $C_1^2 = \\mathrm{id}$、$C_2^2 = \\mathrm{id}$、$C_1 C_2 C_1 = C_2 C_1 C_2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_15": {
+   "id": "A3040.claim_15",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Section 8.2.1, Braid generators (B_1, B_2) relations on permutation triples (lines 1815-1822)",
+   "original": "There is another $S_3$ action on triples $\\tau_1, \\tau_2, \\tau_3$ which multiply to $1$, which is generated by two braiding generators $B_1, B_2$ which act as follows: $B_1(\\tau_1, \\tau_2, \\tau_3) = (\\tau_2, \\tau_2^{-1}\\tau_1\\tau_2, \\tau_3)$, $B_2(\\tau_1, \\tau_2, \\tau_3) = (\\tau_1, \\tau_3, \\tau_3^{-1}\\tau_2\\tau_3)$. Again we have $B_1^2 = B_2^2 = 1$ and $B_1 B_2 B_1 = B_2 B_1 B_2$, so that the group generated is $S_3$.",
+   "plain": "照印刷版第 8.2.1 节（lines 1815-1822）逐字陈述：在满足 $\\tau_1 \\tau_2 \\tau_3 = 1$ 的置换三元组集合 $T_n$ 上，辫群生成元 $B_1(\\tau_1,\\tau_2,\\tau_3) = (\\tau_2, \\tau_2^{-1}\\tau_1\\tau_2, \\tau_3)$ 与 $B_2(\\tau_1,\\tau_2,\\tau_3) = (\\tau_1, \\tau_3, \\tau_3^{-1}\\tau_2\\tau_3)$ 满足 $B_1^2 = \\mathrm{id}$、$B_2^2 = \\mathrm{id}$ 与 $B_1 B_2 B_1 = B_2 B_1 B_2$。注：虽然 $B_1 B_2 B_1 = B_2 B_1 B_2$ 在三元组上成立，且 $B_1^2, B_2^2$ 在同时共轭等价类上为恒等（$B_1^2(t) = (\\tau_1\\tau_2)^{-1} t (\\tau_1\\tau_2)$），但在原文所述三元组本身上 $B_1^2 \\neq \\mathrm{id}$（反例：$n=3, \\tau_1=(12), \\tau_2=(23), \\tau_3=(132)$ 时 $B_1^2(t) = ((13),(12),(132)) \\neq t$），原印刷版为假。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3040.claim_16": {
+   "id": "A3040.claim_16",
+   "form": "A3040",
+   "paper": "1307.6490",
+   "user": "lizaixi01",
+   "label": "Appendix B, Partition-sum identities for S^(3)_{[2,1]}, S^(3)_{[3]}, S^(4)_{[3,1]}, S^(4)_{[4]}, S^(4)_{[2^2]} (Eqs. S2nKeyFormula, B.12, s431, s44, s422)",
+   "original": "$S^{(3)}_{[2,1]} = \\frac{1}{n!} \\sum_{p \\vdash n} Z^{(2)}_p \\Sym(p)$; $S^{(3)}_{[3]} = \\frac{1}{(n!)^2} \\sum_{p \\vdash n} (Z^{(3)}_p)^2 \\Sym(p)$; $S^{(4)}_{[3,1]}(n) = \\frac{1}{n!} \\sum_{p \\vdash n} Z^{(3)}_p \\Sym(p)$; $S^{(4)}_{[4]}(n) = \\frac{1}{(n!)^2} \\sum_{p \\vdash n} (Z^{(4)}_p)^2 \\Sym(p)$; $S^{(4)}_{[2^2]}(n) = \\frac{1}{(n!)^2} \\sum_{p \\vdash n} (Z^{(2)}_p)^2 (\\Sym(p))^2$.",
+   "plain": "对任意自然数 $n$，记 $Z^{(k)}_p = |\\{\\gamma \\in S_n \\mid \\gamma^k \\in T_p\\}|$，则附录 B 的五个分拆求和恒等式均成立：(1) $\\frac{1}{n!} \\sum_{\\gamma,\\sigma} \\delta(\\gamma^2\\sigma\\gamma^{-2}\\sigma^{-1}) = \\frac{1}{n!} \\sum_{p \\vdash n} Z^{(2)}_p \\mathrm{Sym}(p)$；(2) $\\frac{1}{n!} \\sum_{\\gamma,\\sigma} \\delta(\\gamma^3\\sigma^3) = \\frac{1}{(n!)^2} \\sum_{p \\vdash n} (Z^{(3)}_p)^2 \\mathrm{Sym}(p)$；(3) $\\frac{1}{n!} \\sum_{\\gamma,\\sigma} \\delta(\\gamma^3\\sigma\\gamma^{-3}\\sigma^{-1}) = \\frac{1}{n!} \\sum_{p \\vdash n} Z^{(3)}_p \\mathrm{Sym}(p)$；(4) $\\frac{1}{n!} \\sum_{\\gamma,\\sigma} \\delta(\\gamma^4\\sigma^4) = \\frac{1}{(n!)^2} \\sum_{p \\vdash n} (Z^{(4)}_p)^2 \\mathrm{Sym}(p)$；(5) $\\frac{1}{n!} \\sum_{\\gamma,\\sigma_1,\\sigma_2} \\delta(\\sigma_1^2\\gamma^2)\\delta(\\gamma^2\\sigma_2\\gamma^{-2}\\sigma_2^{-1}) = \\frac{1}{(n!)^2} \\sum_{p \\vdash n} (Z^{(2)}_p)^2 (\\mathrm{Sym}(p))^2$。（注：附录 B 式 (B.1) 重述 $S^{(3)}_{[2,1]}$ 时漏写 $1/n!$，且式 (B.9) 所列数列 $1,2,5,17,59,\\dots$ 与正文式 (1247) 及 Mathematica code 2 的正确值 $1,2,5,13,31,\\dots$ 不符。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3040,
+    "at": "2026-12-13T08:35:55Z",
+    "module": "Audit.A3040",
+    "name": "prove_claim_16",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
