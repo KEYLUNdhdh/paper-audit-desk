@@ -64720,6 +64720,15 @@
      "note": "The paper states, “The following statements are equivalent when P is a poset,” listing unit interval order, semiorder, interval order not containing 1+3, and proper interval order. The order, semiorder, and forbidden-configuration definitions match the intended finite-poset statement, including the strict unit gap and the strict separation of representing intervals. However, claim_2 allows arbitrary infinite posets: the supplied refutation uses the discrete order on ℝ, which has a proper interval representation but is not a semiorder, so the omitted finiteness convention changes the claim.",
      "readback": "For every poset on an arbitrary type V, having a unit interval representation is equivalent to being a semiorder, being an interval order with no induced 1+3 configuration is equivalent to being a semiorder, and having a proper interval representation is equivalent to having no such 1+3 configuration; V is not required to be finite.",
      "at": "2026-12-12T13:14:44Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 2727,
+     "verdict": "problem",
+     "appeal": true,
+     "note": "The paper states: \"The following statements are equivalent when $P$ is a poset.\" It derives this by \"applying the Theorem above to incomparability graphs,\" in the paper's finite graph/poset setting where the proof processes intervals and iterates adjustments. The Lean instead quantifies over every type, including uncountable posets such as \\(\\mathbb{R}\\), which can be a proper interval order but not a semiorder, so its quantifier range and missing finiteness hypothesis differ from the printed result.",
+     "readback": "For every type V with a partial order, having a unit-length interval-order representation is equivalent to being a semiorder, which is equivalent to being an interval order with no 1+3 subposet, which is equivalent to having a proper interval-order representation.",
+     "at": "2026-12-13T01:27:01Z"
     }
    ],
    "equiv": [],
@@ -64739,12 +64748,13 @@
      "effort": "unknown"
     }
    },
-   "notified": "2026-12-12T13:14:44Z",
+   "notified": "2026-12-13T01:27:01Z",
    "appeal": {
     "user": "ZJYUESTC",
     "issue": 2727,
     "at": "2026-12-13T01:23:18Z",
-    "status": "open"
+    "status": "rejected",
+    "tries": 1
    }
   },
   "A2546s1.claim_1": {
