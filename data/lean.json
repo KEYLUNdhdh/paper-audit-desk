@@ -57832,6 +57832,24 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3370": {
+   "id": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "issue": 3370,
+   "at": "2026-12-13T15:29:56Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.1-sol",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -354273,6 +354291,561 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "unknown"
+    }
+   }
+  },
+  "A3370.claim_1": {
+   "id": "A3370.claim_1",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 4.7",
+   "original": "\\begin{lemma}\n\\label{convex}\n  Let $f$ be a convex function on $[0,1]$, say.\n  Consider the problem\n  \\begin{equation}\n    \\label{eq:max-convex}\n    f^* = \\max \\sum_{j = 1}^k f(x_j), \\quad \\text{subject to } x_j \\ge 0 \n\\text{ and } \\sum_{j = 1}^k x_j = 1.  \n  \\end{equation}\n  Then the maximum value $f^*$ is obtained by allocating one $x_j$ to\n  1 and all the others to 0, i.e. $f^* = (k-1) f(0) + f(1)$.\n\\end{lemma}",
+   "plain": "对所有正整数 k、闭区间 [0,1] 上的实凸函数 f 和非负且和为 1 的 k 个实数，函数值之和不超过 (k−1)f(0)+f(1)。同时明确存在一个顶点分配达到该值：一个坐标为 1，其余为 0。k 转换到实数后再减 1；无自然数截断歧义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_2": {
+   "id": "A3370.claim_2",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Corollary 4.8",
+   "original": "\\begin{corollary}\n  Suppose that $f = \\log F$ is a convex function on\n  $[0,1]$, say, and consider\n\\begin{equation}\n    \\label{eq:max-convex2}\nF^* = \\max \\prod_{j = 1}^k F(x_j), \n\\quad \\text{subject to } x_j \\ge 0 \\text{ and } \\sum_{j = 1}^k x_j = 1.  \n  \\end{equation}\n  Then the maximum value $F^*$ is obtained by allocating one $x_j$ to\n  1 and all the others to 0, i.e. $F^* = (F(0))^{k-1} F(1)$.\n\\end{corollary}",
+   "plain": "对所有正整数 k 和 [0,1] 上严格正值函数 F，若 log F 凸，则对所有非负且和为 1 的分配，乘积不超过 F(0)^(k−1)F(1)，并有顶点分配达到该值。正值前提是论文实对数的自然定义域，非额外强化结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_3": {
+   "id": "A3370.claim_3",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 4.1",
+   "original": "\\begin{lemma}[Inclusion-Exclusion principle for equivalence classes]  \n  Let $A$ and $G$ be non-empty finite sets.  For any equivalence class\n  $\\sim \\in {\\cal P}(A)$ on $\\bomega\\in G^{|A|}$, we have\n\\begin{equation}\\label{inclusion}\n \\sum_{\\bomega \\in \\Omega(\\sim)} f(\\bomega) = \n\\sum_{\\sim_1 \\in {\\cal P}: \\sim_1 \\leq \\sim}\n(-1)^{|A/\\sim| - |A/\\sim_1|} \n\\left(\\prod_{A' \\in A/\\sim_1} (|A'/\\sim|-1)!\\right) \n\\sum_{\\bomega \\in \\Omega_{\\leq}(\\sim_1)} f(\\bomega).\n\\end{equation}\n\\end{lemma}",
+   "plain": "A、G 为任意非空有限类型。blocks r 是 r 的非空等价类构成的有限集；numClasses 是其基数。isCoarser r1 r2 明确定义为 r2 相关蕴含 r1 相关，与 Mathlib Setoid 的序相反。omegaExact r 要求值相等当且仅当 r 相关；omegaLe r 只要求 r 相关蕴含值相等。numSubClasses B r 为 B 内包含的 r 类数。忠实保留原文容斥系数、阶乘及复数求和。已附 prove_claim_3：先按商集约化到离散等价关系，再对有限离散域作归纳，证明一般容斥公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_4": {
+   "id": "A3370.claim_4",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 4.2",
+   "original": "\\begin{lemma}\\label{poly}\nFor any $n \\geq 1$ and $0 \\leq \\tau < 1/2$, we have the identity\n\\begin{equation}\\label{tau-ident}\n\\sum_{k=1}^n (k-1)! S(n,k) (-1)^{n-k} \\tau^k = \\sum_{k=1}^\\infty (-1)^{n-k} \\frac{\\tau^k k^{n-1}}{(1-\\tau)^k}.\n\\end{equation}\nNote that the condition $0 \\leq \\tau < 1/2$ ensures that the right-hand side is convergent.\n\\end{lemma}",
+   "plain": "Stirling 第二类数采用 Mathlib Nat.stirlingSecond，递推为 S(n+1,k+1)=(k+1)S(n,k+1)+S(n,k)。F_poly 是原文从 1 至 n 的有限和。无限和以 k+1 为正指标，符号用 (−1)^(n+k+1)，与整数指数 n−(k+1) 同奇偶，避免自然数减法截断。对任意 n≥1、0≤τ<1/2，同时断言绝对可求和和恒等式。已附 prove_claim_4：使用 Mathlib 的幂乘几何级数 HasSum 公式，由 Stirling 递推证明有限和恒等式，再通过 u=−τ/(1−τ) 转换得到可求和性及原式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_5": {
+   "id": "A3370.claim_5",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 4.3",
+   "original": "\\begin{lemma}\\label{fn-bound}  \n  Let $n \\geq 1$ and $0 \\leq \\tau < 1/2$.  If $\\frac{\\tau}{1-\\tau}\n  \\leq e^{1-n}$, then we have $|F_n(\\tau)| \\leq \\frac{\\tau}{1-\\tau}$.\n  If instead $\\frac{\\tau}{1-\\tau} > e^{1-n}$, then\n  $$\n  |F_n(\\tau)| \\leq \\exp( (n-1) (\\log(n-1) - \\log \\log\n  \\frac{1-\\tau}{\\tau} - 1) ).\n$$\n\\end{lemma}",
+   "plain": "对任意 n≥1、0≤τ<1/2，按 u=τ/(1−τ) 是否不超过 exp(1−n) 分两种情况界定 |F_poly n τ|。第二种情况自动保证 τ>0、n≥2，以及内层对数 log((1−τ)/τ)>0；没有使用 log 0 的默认值。已附 prove_claim_5：由 prove_claim_4 转为交错级数，证明正项序列的比值递减及单峰交错和界。第一分支用 log 2≤1 得到全程递减；第二分支用 log y≤y−1 得到指数上界，无需导数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_6": {
+   "id": "A3370.claim_6",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 4.4",
+   "original": "\\begin{lemma}\n\\label{teo:combinatorics}\n\\begin{equation}\\label{combinatorics}\n%\\sum_{\\bomega \\in \\ZZ_N^{2n}} \\tau^{|A/\\sim_\\bomega|} f(\\bomega)\n\\sum_{\\sim\\in{\\cal P}(A)} \\tau^{|A/\\sim|}\n\\sum_{\\bomega\\in\\Omega(\\sim)} f(\\bomega)\n=  \\sum_{\\sim_1 \\in {\\cal P}(A)} \\left[ \n\\sum_{\\bomega \\in \\Omega_{\\leq}(\\sim_1)} f(\\bomega) \\right]\n \\prod_{A' \\in A/\\sim_1} F_{|A'|}(\\tau).\n\\end{equation}\n\\end{lemma}",
+   "plain": "忠实保留第 1930–1939 行 combinatorics 的分块因子 F_|B|(τ)，没有修正其符号。n≥1、N≥1、0<τ<1/2；N 的 NeZero 实例仅用于有限 ZMod，和 N≥1 相容。反例 n=1,N=2,τ=1/4,f恒为1：左边5/8，右边−1/8。第1953行在符号指数中把每个粗块贡献的1误作块大小，造成二点块 F_2=−τ+τ² 与正确系数 τ−τ² 符号相反。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_7": {
+   "id": "A3370.claim_7",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 4.5",
+   "original": "\\begin{lemma}\n\\label{expected1}\nFor every equivalence class $A' \\in A/\\sim$, let \n\\mbox{$t_{A'} := \\sum_{a \\in A'} (t_a - t_{a+1})$}. Then\n\\begin{equation}\n  \\label{eq:expected3}\n\\E[\\tr(H_0^{2n})]   =   \\sum_{\\sim \\in {\\cal P}(A)} \\,\\, \n\\sum_{t \\in T^{2n}: \\, t_j \\neq t_{j+1} \\text{ and }  t_{A'} = 0\n\\text{ for all } A'} N^{|A/\\sim|} \\prod_{A' \\in A/\\sim} F_{|A'|}(\\tau).\n\\end{equation}\n\\end{lemma}",
+   "plain": "DFT 定义为不归一化的负指数 ∑ f(t)exp(−2πikt/N)。H0_mat 以 T 的子类型为矩阵指标，对角为0，非对角为负的正指数频率和。E_bernoulli 直接枚举所有频率子集，权重为 τ^|Ω|(1−τ)^(N−|Ω|)。validTuples 要求所有坐标在 T，相邻循环坐标不同，且每块的差之和在 ZMod N 中为0。原式第2000–2004行沿用了错误分块系数；N=2（素数）、n=1、τ=1/4、T全集时，左右分别3/4和−3/4。Lean 反驳只需证明左边非负而右边等于−3/4：H0 的共轭对称性使平方迹实部非负，伯努利权重非负。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_8": {
+   "id": "A3370.claim_8",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 4.6",
+   "original": "\\begin{lemma}\n \\label{Pnk}\n  The numbers $P(n,k)$ obey \n  \\begin{equation}\n    \\label{eq:Pnk}\n    P(n,k) \\le \\lambda^{n} \\, (n-1) \\ldots (n - 2k + 1), \n\\quad \\forall \\lambda \\ge \\phi := \\frac{1 + \\sqrt{5}}{2}.  \n  \\end{equation}\n\\end{lemma}",
+   "plain": "P_no_singletons 是 Fin n 上恰有 k 个等价类且每个类至少2点的所有 Setoid 的精确计数，不用原文错误递推来定义。对任意1≤k、2k≤n和 L≥黄金比率，原式右边保留 L^n 乘 k 个奇数因子 n−1−2j；该定义域保证自然数减法不截断有效因子。第2037行 recurrence2 第一项漏了因子 k；第2071行归纳还出现错位指标。n=40,k=2 时精确数为2^39−41，超过印刷上界。已附 refute_claim_8：先对所有 n≥4 证明 2^(n−1)−n−1≤P_no_singletons n 2，再于 n=40、k=2 以有理数界控制黄金比率的40次幂，得到严格反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_9": {
+   "id": "A3370.claim_9",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 4.9",
+   "original": "\\begin{lemma}\n\\label{fdiscreteconvex}\n   For each $k \\le n-1$, $f$ obeys \n$$\nf(k+1) - f(k) \\ge f(k) - f(k-1). \n$$\n\\end{lemma}",
+   "plain": "G_u 完整保留 eq:G 的两个分支。f_conv 完整保留 eq:fk 的 N、|T|、奇数连乘及 G 因子；在1≤|T|≤N、n≥2、1≤k≤n−1、0<τ<1/2内断言离散凸性。取 N=577,|T|=1,n=3,k=2,τ=1/1001，则 u=1/1000 且 log u≤−5，所需三个 G 均为 u，二阶差为负。第2229行将2m±1错误地变成m±1，不能推出所需凸性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_10": {
+   "id": "A3370.claim_10",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Theorem 3.3",
+   "original": "\\begin{theorem}\n\\label{super-useful}\nAssume that $\\tau \\le .44$, say, and suppose that $T$ obeys\n\\eqref{eq:goodE}. Then \\eqref{eq:n-small} holds for any $n \\ge 4$, and\ntherefore\n  \\begin{equation}\n    \\label{eq:useful}\n\\P( \\|H_0^n\\|_F \\ge \\alpha^n \\cdot |\\tau N|^n) \\le 2 (\\alpha/\\gamma)^2 \\, \ne^{-n} \\, |\\tau N|.\n  \\end{equation}\n\\end{theorem}",
+   "plain": "完整保留 Theorem 3.3 的两个结论：eq:n-small 与 Frobenius 范数尾概率界。c_tau=e log((1−τ)/τ)，a_n、gamma_sq、eq_goodE 全部按原式定义；eq_goodE 有一个正的 αM≤α，使实数阈值落在 [|T|,|T|+1)。Frobenius 范数为平方范数和的平方根，尾概率按伯努利权重枚举事件。反例 N=1000,T为0至10的嵌入集合,n=4,τ=.44,α=αM=.99，满足 eq_goodE 而 eq:n-small 不成立，因此无需计算巨大频率子集空间。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_11": {
+   "id": "A3370.claim_11",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 2.1",
+   "original": "\\begin{lemma}\\label{duality}  \n  Let $\\Omega \\subset \\ZZ_N$.  For a vector $f\\in\\C^N$, define the\n  'sign' vector $\\sgn(f)$ by $\\sgn(f)(t) := f(t)/|f(t)|$ when $t \\in\n  \\supp(f)$ and $\\sgn(f) = 0$ otherwise.  Suppose there exists a\n  vector $P$ whose Fourier transform $\\hat P$ is supported in $\\Omega$\n  such that\n  $$ P(t) = \\sgn(f)(t) \\hbox{ for all } t \\in \\supp(f) $$\n  and\n  $$\n  |P(t)| < 1 \\hbox{ for all } t \\not \\in \\supp(f).  $$\n  \\begin{itemize}\n  \\item Then if ${\\cal F}_{\\supp(f) \\to \\Omega}$ is injective, the\n    minimizer $f^\\sharp$ to the problem $(P_1)$ \\eqref{g-l1} is unique\n    and is equal to $f$.\n  \\item Conversely, if $f$ is the unique minimizer of $(P_1)$, then\n    there exists a vector $P$ with the above properties.\n\\end{itemize}\n\\end{lemma}",
+   "plain": "完整陈述 Lemma 2.1 的充分条件与逆向结论。supp 为非零坐标的有限集；sgn_vec=f/‖f‖（零坐标值为0）；l1_norm 是坐标复数范数之和。受限 DFT 先把 T 上信号零延拓再限制频率。严格证书 P 的 DFT 在 Ω 外为0，支撑内等于符号，支撑外范数严格小于1。唯一最小化同时包括最小值和取等唯一性。复值反例 N=4,Ω={1,2,3},f=(1,−1,i,0) 唯一最小但不具严格证书。第964–968行扰动超平面的论证不能由唯一性推出，不能把严格不等号改成非严格来掩盖错误。已附 refute_claim_11：显式计算四点 DFT，将所有可行扰动化为常量；利用复数范数的实部、虚部严格不等式证明最小值及唯一性，再反证严格对偶证书存在。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_12": {
+   "id": "A3370.claim_12",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Theorem 3.1",
+   "original": "\\begin{theorem}\n\\label{moment-bound}\nPut $H_0 = \\iota^* H$ for short, where $H$ is the operator defined by\n\\eqref{T-def}. Set $c_\\tau := e \\log((1-\\tau)/\\tau)$ and let\n$$\na_n = (2n-1)^{2n} \\, c_\\tau^{-(2n-1)}\\, N \\, |T|^{2n}, \\quad b_n =\n\\frac{(2n)!}{n! \\, 2^n} \\, \\left(\\frac{\\tau}{1-\\tau}\\right)^n \\, N^n\n\\, |T|^{n+1}.\n$$\nThen\n  \\begin{equation}\n    \\label{eq:moment-bound}\n\\E[\\tr(H_0^{2n})] \\le n \\, \\left(\\frac{1+\\sqrt{5}}{2}\\right)^{2n} \\, \n\\max(a_n, b_n).\n\\end{equation}\n\\end{theorem}",
+   "plain": "对全部 N≥1、T⊆ZMod N（可为空）、n≥1、0<τ<1，保留 Theorem 3.1 的完整矩上界。左边是 H0^(2n) 迹的伯努利期望实部。右边 nφ^(2n) max(a_n,b_n)，a_n 与 b_n 的阶乘、各幂次和 c_tau=e log((1−τ)/τ) 与原文一致；τ>1/2 时 c_tau<0，但非空 T 下 b_n>0，max 不因 a_n 为负而变负。T可为空但无任何除以 |T|，并非空集下确界陷阱。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已恢复原文全局参数 0<τ<1。N=2、T={0}、n=1、τ=3/4 并不构成反例：H0=0，a_n<0 但 b_n=6，max 仍为正；24024 个有限浮点探索配置未发现反例。仍缺少不依赖已证伪分块公式的通用矩上界证明；数值探索不作为证明。"
+  },
+  "A3370.claim_13": {
+   "id": "A3370.claim_13",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 1.2",
+   "original": "\\begin{lemma}\\label{unc}(\\cite{tao:uncertainty}, Corollary 1.4)  \n    Let $N$ be a prime integer and $\\supf, \\Omega$ be subsets of\n    $\\ZZ_N$. Put $\\ell_2(\\supf)$ (resp.~$\\ell_2(\\Omega)$) to be the\n    space of signals that are zero outside of $\\supf$\n    (resp.~$\\Omega$).  The restricted Fourier transform ${\\cal\n      F}_{\\supf\\to\\Omega}: \\ell_2(\\supf)\\to \\ell_2(\\Omega)$ is defined\n    as\n    \\[\n    {\\cal F}_{\\supf\\to\\Omega} f := \\hat f|_\\Omega \n    \\hbox{ for all } f\\in \\ell_2(\\supf),\n    \\]\n    If $|\\supf| = |\\Omega|$, then ${\\cal F}_{\\supf\\to\\Omega}$ is a\n    bijection; as a consequence, we thus see that ${\\cal F}_{\\supf\\to\n      \\Omega}$ is injective for $|\\supf| \\leq |\\Omega|$ and surjective for\n    $|\\supf| \\geq |\\Omega|$.  \n    Clearly, the same claims hold if the\n    Fourier transform ${\\cal F}$ is replaced by the inverse Fourier\n    transform ${\\cal F}^{-1}$.\n  \\end{lemma}",
+   "plain": "对任意素数 N 及 ZMod N 的有限子集 T、Ω，将 T 上的复信号零延拓后取 Ω 上的 Fourier 系数。当 |T|=|Ω| 时受限 DFT 为双射，|T|≤|Ω| 时为单射，|Ω|≤|T| 时为满射。带 1/N 归一化、正指数的逆 DFT 同样满足这三项结论；包括空集情形。 已附 prove_claim_13：通过整系数交错多项式商的全 1 点取值公式与素数分圆障碍证明 Chebotarëv 定理，再推出受限 DFT 和 IDFT 的双射、单射与满射结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_14": {
+   "id": "A3370.claim_14",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Theorem 1.1",
+   "original": "\\begin{theorem}\\label{abstract-recover}  \n  Suppose that the signal length $N$ is a prime integer. Let $\\Omega$ be\n  a subset of $\\{0, \\ldots, N-1\\}$, and let $f$ be a vector supported\n  on $\\supf$ such that\n\\begin{equation}\\label{supp-omega}\n|\\supf| \\leq \\frac{1}{2} |\\Omega|.\n\\end{equation}\nThen $f$ can be reconstructed uniquely from $\\Omega$ and $\\hat\nf|_\\Omega$.  Conversely, if $\\Omega$ is not the set of all $N$\nfrequencies, then there exist distinct vectors $f, g$ such that\n$|\\supp(f)|, |\\supp(g)| \\leq \\frac{1}{2}|\\Omega|+1$ and such that\n$\\hat f|_\\Omega = \\hat g|_\\Omega$.\n\\end{theorem}",
+   "plain": "对任意素数 N 和频率集 Ω，若 f、g 的支撑大小各自满足 2|supp|≤|Ω|，且在 Ω 上 DFT 相同，则 f=g。反之，若 Ω 不为全频率集，则存在不同的 f、g，在 Ω 上 DFT 相同，且分别满足 2|supp|≤|Ω|+2。这是原文半整数界的精确整数表达。逆向构造的两个不交支撑取自 ZMod N，而非 Ω。 已附 prove_claim_14，由 audit_claim14_of_claim13 prove_claim_13 给出无条件证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_15": {
+   "id": "A3370.claim_15",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Theorem 1.3",
+   "original": "\\begin{theorem}\\label{main}  \n  Let $f \\in \\C^N$ be a discrete signal and $\\Omega$ be the random set\n  defined in \\eqref{omega-def}.  For a given accuracy parameter $M$,\n  if $f$ is supported on $\\supf$ and\n\\begin{equation}\\label{supp}\n |\\supf| \\leq \\alpha (M) \\cdot (\\log N)^{-1} \\cdot \\tau N, \n\\end{equation}\nthen with probability at least $1-O(N^{-M})$, the minimizer to the problem\n\\eqref{g-l1} is unique and is equal to $f$. \n\\end{theorem}",
+   "plain": "对每个实数 M>0，存在仅依赖 M 的正数 α、C，对所有 N≥2、0<τ<1 及固定复信号 f 一致成立：若支撑数≤α τN/log N，则伯努利随机频率集下唯一 ℓ1 恢复的概率≥1−C N^(−M)。C 在 N、τ、f 之前量化，不能随 N 或信号任意增大；对所有 N≥2 的表达与大 N 的 O 记号等价，可统一放大 C 覆盖有限起始值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "缺少完整的随机 Fourier 限制矩阵集中估计与严格对偶证书构造。现有分块恒等式及离散凸性反例使原证明链不能直接使用，仍需独立正确的高概率恢复证明。"
+  },
+  "A3370.claim_16": {
+   "id": "A3370.claim_16",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Corollary 1.4",
+   "original": "\\begin{corollary}\n  \\label{main-corollary}\n  Put $T = \\{t,\\, f(t) \\neq f(t-1)\\}$. Under the assumptions of\n  Theorem \\ref{main}, the minimizer to the problem \\eqref{eq:minTV-1D}\n  is unique and is equal $f$ with probability at least\n  $1-O(N^{-M})$---provided, of course, that $f$ be adjusted so that\n  $\\sum f(t) = \\hat f(0)$.\n\\end{corollary}",
+   "plain": "周期差分 Df(t)=f(t)−f(t−1)，TV(f)=∑|Df(t)|。对每个 M>0 存在对 N、τ、f 一致的正数 α、C，跳变点数≤α τN/log N 时，随机 Fourier 约束加均值约束 ∑g(t)=f̂(0) 下 f 是唯一 TV 极小解，成功概率≥1−C N^(−M)。均值是重建候选 g 的明确约束，不将恒等式 ∑f=f̂(0) 当作可替代约束。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需要先证明随机差分信号的 ℓ1 唯一恢复概率，再证明周期差分 Fourier 乘子关系及相同差分加均值确定唯一原信号；当前尚无前一概率结论的证明。"
+  },
+  "A3370.claim_17": {
+   "id": "A3370.claim_17",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Theorem 1.5",
+   "original": "\\begin{theorem}\\label{main2}  \n  Put $N = n^2$. We let $f(t_1, t_2), 1 \\le t_1, t_2 \\le n$ be a\n  discrete signal and $\\Omega$ be the random set defined as in\n  \\eqref{omega-def}. Assume that for a given accuracy parameter $M$,\n  $f$ is supported on $\\supf$ obeying \\eqref{supp}. Then with\n  probability at least $1-O(N^{-M})$, the minimizer to the problem\n  \\eqref{g-l1} is unique and is equal to $f$.\n\\end{theorem}",
+   "plain": "信号域为 ZMod n×ZMod n，n≥2 且 N=n²。二维 DFT 为双坐标内积的负指数 Fourier 和，分母为 n 而非 N；伯努利频率集取在同一个二维群上。∀M>0∃α>0∃C>0 对所有 n、τ、f 一致给出支撑界 α τn²/log(n²) 下的 ℓ1 唯一恢复概率≥1−C(n²)^(−M)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需要在二维有限乘积群上独立建立随机 Fourier 恢复定理；不能将二维 Fourier 矩阵替换为一维 ZMod(n²) 的矩阵，现有素数阶不确定性证明也不能直接用于此处。"
+  },
+  "A3370.claim_18": {
+   "id": "A3370.claim_18",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Corollary 3.2",
+   "original": "\\begin{corollary}\n  Suppose $|T| \\le (\\log |\\tau N|)^{-1} |\\tau N|$. Then for any\n  $\\epsilon > 0$, we have\n  $$\n  \\P\\left(\\|H_0\\| > (1 + \\epsilon) \\, \\gamma \\, \\sqrt{\\log|T|} \\,\n    \\sqrt{|T|\\, |\\tau N|}\\right) \\, \\goto 0 \\quad \\text{ as } |T|,\n  |\\tau N| \\goto \\infty.\n$$\n\\end{corollary}",
+   "plain": "用任意自然数索引参数族表达双参数渐近：每项 N≥2、0<τ<1、T⊆ZMod N，且 |T|≤τN/log(τN)；|T|及τN均趋于无穷。对每个 ε>0，H0 的 Euclidean ℓ2 算子范数超过 (1+ε)√gamma_sq(τ) √log|T| √(|T|τN) 的伯努利概率趋于零。τ允许随参数族变化，gamma 同步按原式变化；不是将有限 N 的数值小概率误作极限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未证明随支撑和采样均值同时增长的统一算子范数尾界。原文使用高阶矩和 Markov 不等式，但当前矩估计未独立建立；没有把 eq:n-small 额外加入该推论的假设。"
+  },
+  "A3370.claim_19": {
+   "id": "A3370.claim_19",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Corollary 3.4",
+   "original": "\\begin{corollary}\nTake $n = (M+1)\\log N$. We see from the Neumann series that the\noperator $\\iota^* \\iota - \\frac{1}{|\\Omega|} \\iota^* H$ is invertible\nwith probability at least $1 - (1 + 2/\\gamma^2) N^{-M}$ since $\\iota^*\n\\iota$ is the identity on vectors supported on $T$.\n\\end{corollary}",
+   "plain": "保留紧邻 Theorem 3.3 的 τ≤0.44、n≥4 以及全局架构假设 τN>M log N、0<α<1，支撑阈值使用原式 α_M=α(1−ε_M)，不额外要求 ε_M<1。将 n=(M+1)log N 直接代入实数支撑阈值的 eq:goodE，避免强加不可能对全部实数 M 成立的自然数等式，也不任意取整改变显式常数。结论是 Ω 非空且 I−H0/|Ω| 存在双侧矩阵逆的事件，概率≥1−(1+2/gamma_sq)N^(−M)；非空事件排除除零默认值。Neumann 级数是原文推导方法，不额外要求级数收敛作为结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未建立所需算子范数尾概率及与二项采样下偏差的合并界；同时原文将整数矩参数写成实数 (M+1)log N，严格证明还需处理整数矩阶与该实数阈值的衔接，不能默默取整。"
+  },
+  "A3370.claim_20": {
+   "id": "A3370.claim_20",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 3.5",
+   "original": "\\begin{lemma}\n\\label{second-moment}\nSet $n = k m$. Then $\\E|X_m(t_0)|^{2k}$ obeys the same estimate as\nthat in Theorem \\ref{moment-bound} (up to a multiplicative factor\n$|T|^{-1}$), namely,\n\\begin{equation}\n  \\label{eq:second-moment}\n  \\E|X_m(t_0)|^{2k} \\le \\frac{1}{|T|}\n\\cdot   n \\, \\phi^{2n} \\,  \\max(a_n, b_n). \n\\end{equation}\nIn particular, following \\eqref{eq:moment-bound2}\n\\begin{equation}\n    \\label{eq:second-moment-bound}\n    \\E|X_m(t_0)|^{2k}  \\le 2 \\, e^{-n} \\, \\gamma^{2n} \\, n^{n+1} \n\\cdot |T|^n |\\tau N|^{n}, \n  \\end{equation}\n  where $\\gamma$ is as before.\n\\end{lemma}",
+   "plain": "T 明确为非零信号 f 的支撑，t₀ 在支撑外；Hextend 从 T 上向量映射到全空间，矩阵对角为零，其余为频率指数和的负值。X_value 从 sgn(f) 出发反复施加 Hι*，故等于原文 X_m。对任意正整数 k,m 令 n=km，按伯努利权重枚举所有频率子集，断言原文第一式；第二式继承所引用 eq:moment-bound2 的 eq:n-small 适用条件。τ 仅要求 0<τ<1，没有加入 τ<1/2。T 非空用于 1/|T|；所有随机矩表达式本身没有 Ω 分母。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "未完成通用高阶矩估计。对 N≤8、正整数 k,m≤8 及多个 τ 值的数值枚举未找到反例，但该有限搜索不能代替证明。原文沿用已证伪的分块恒等式和分拆上界，需要独立的正确矩估计。"
+  },
+  "A3370.claim_21": {
+   "id": "A3370.claim_21",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 3.6",
+   "original": "\\begin{lemma}\n\\label{teo:P0(t)}\nFix $a_0 = .91$.  Suppose that $|T|$ obeys \\eqref{eq:goodE} and let\n$B_M$ be the set where $|\\Omega| < (1-\\epsilon_M) \\cdot |\\tau N|$\nwith $\\epsilon_M$ as in \\eqref{eq:tail-binomial2}.  For each $t \\in\n\\ZZ_N$, there is a set $A_t$ with the property\n\\[\n\\P(A_t) > 1 - \\epsilon_n, \\qquad \\epsilon_n = 2 (1 - \\epsilon_M)^{-2n}\n\\cdot n^2 \\, e^{-n} \\alpha^{2n} \\cdot (0.42)^{-2n},\n\\]\nand \n\\[\n|P_0(t)| < .91, \\quad |Q_0(t)| < .91 \\text{ on } A_t \\cap B_M^c.\n\\]\nAs a consequence, \n\\[\n\\P(\\sup_t |P_0(t)| > a_0) \\le N^{-M} + N \\epsilon_n,\n\\]\nand similarly for $Q_0$.\n\\end{lemma}",
+   "plain": "严格按印刷式 eq:goodE，另定义 eq_goodE_printed，只要求存在 αM≤α 使支撑阈值落在 [|T|,|T|+1)，不附加原文未写的 αM>0。τ∈(0,1)、M>0、α∈(0,1)、n≥1，继承架构条件 τN>M log N；仅排除 εM=1 的零分母，保留 εM>1。陈述包括每个 t 的事件 A_t 及 P0、Q0 的全 t 尾概率界。refute_claim_21 的合法字面反例：N=4，T全集，f恒1，n=1，τ=1/4，M=1/2，α=1/1000000，αM=−sqrt(4 gamma_sq(τ))，支撑阈值恰为4。四个单点 Ω 及三个含0的两点 Ω 均满足 |P0(0)|>0.91，总概率135/256；但原尾界≤1/2+4/10000，严格更小。εM=sqrt(log4)>1.1，所有涉及的分母非零；坏事件均为非空 Ω，反例不依赖除零或默认值。此反驳针对印刷域，不将它误作正调节参数版本的反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "refute_claim_21",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3370.claim_22": {
+   "id": "A3370.claim_22",
+   "form": "A3370",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 3.7",
+   "original": "\\begin{lemma}\n\\label{teo:P1(t)}\nFix $a_1 = .09$. Suppose that the pair $(\\alpha, N)$ obeys $|\\tau N|^{3/2}\n\\frac{\\alpha^n}{1 - \\alpha^n} \\le a_1/2$. Then\n$$\n\\|P_1\\|_\\infty \\le a_1\n$$\non the event $A \\cap \\{\\|\\iota^* H\\|_F \\le \\alpha |\\Omega|\\}$, for\nsome $A$ obeying $\\P(A) \\ge 1 - O(N^{-M})$.\n\\end{lemma}",
+   "plain": "对任意 M>0，存在与 N、信号 f、参数 τ、α、n 无关的正实常数 C，使得以下结论成立：N≥2，T=supp f，n≥1，0<τ<1、0<α<1，沿用第2.2节 architecture 的 τN>M log N 以及本节支撑条件 eq:goodE。严格按印刷式，eq_goodE_printed 仅要求存在 αM≤α 使 |T|≤αM² τN/(γ² n)<|T|+1，不擅加 αM>0。若 (τN)^(3/2) α^n/(1−α^n)≤0.09/2，则存在伯努利频率样本事件 A，概率至少为 1−C N^(−M)；在 A 与 Frobenius 条件 ‖H0‖F≤α|Ω| 的交上，P1 每个坐标范数≤0.09。Ω 非空是原式 1/|Ω| 的自然定义域，不是对事件 A 的额外概率限制。scaled_H0=H0/|Ω|；remainder22=(I−scaled_H0^n)^(-1)−I；sign_col22 是符号向量列；neumann_col22 是从0至n−1的几何多项式作用在该列上，已证明其坐标精确等于 sgn(f)+Q0；P1_value=|Ω|^(-1) H remainder22 neumann_col22。保留辅助定理 audit22_positive_parameter_version：它仅证明额外要求正的 αM 的受限版本，不能作为正式 claim_22 的证明。 新增 prove_claim_22 已证明正式版本：Fourier Gram 秩界给出 |T|≤|Ω|，零迹谱隙和内外坐标估计消去 n 因子，再由 |Ω|≤3τN 的上尾界及统一常数 C=exp(9) 完成概率结论；不使用 αM 的正号或大小。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3370,
+    "at": "2026-12-13T15:29:56Z",
+    "module": "Audit.A3370",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
     }
    }
   }
