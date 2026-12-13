@@ -3,8 +3,8 @@ description: 装好 Lean 和 Mathlib 缓存，建一个断网的系统用户 out
 inputs:
   # 巡检快车道（desk-ai.yml）只在沙箱里跑 Python、不编译 Lean：lean: 'false' 跳过装 Lean 和 Mathlib（省 7–8 分钟），只建断网用户
   lean: { required: false, default: 'true' }
-  # 多片并发跑慢车道时只有第 0 片需要保存缓存，避免多台 runner 重复上传
-  save_cache: { required: false, default: 'true' }
+  # lean-cache.yml 用：编译已冻结的形式化并保存缓存，不建沙箱用户。只在不跑任何不可信代码的 job 里设成 'true'
+  cache-only: { required: false, default: 'false' }
 runs:
   using: composite
   steps:
@@ -21,8 +21,9 @@ runs:
         curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
         ELAN_HOME=/opt/elan sh /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
         echo /opt/elan/bin >> "$GITHUB_PATH"
-    # 缓存只在下面「沙箱用户」之前保存：之后 lean/ 对 outsider 可写，不可信的 Lean 跑过以后的文件不能进缓存，
-    # 否则一份改过的 .olean 会被以后每次检查读到。所以用 restore/save 分开写，不用 actions/cache 的「job 结束时保存」。
+    # 跑不可信代码的 job（lean.yml、desk-ai-slow.yml）只恢复缓存、不保存：它们是 permissions: {}，token 没有写缓存的权限
+    # （2026-12-13 实测日志都是「Cache mode: read」，保存被拒），而且建沙箱用户后 lean/ 对 outsider 可写，改过的 .olean 不能进缓存。
+    # 保存由 lean-cache.yml 做（cache-only: 'true'）：那个 job 只编译 main 上已提交的文件，不跑 AI 或提交者的代码。
     - id: packages
       if: ${{ inputs.lean == 'true' }}
       uses: actions/cache/restore@v4
@@ -54,19 +55,18 @@ runs:
         fi
         lake exe cache get
         lake build Audit    # 已冻结的形式化先编译好
-    - if: ${{ inputs.lean == 'true' && inputs.save_cache == 'true' && steps.packages.outputs.cache-hit != 'true' }}
+    - if: ${{ inputs.cache-only == 'true' && steps.packages.outputs.cache-hit != 'true' }}
       uses: actions/cache/save@v4
-      continue-on-error: true
       with:
         path: lean/.lake/packages
         key: lean-packages-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}
-    - if: ${{ inputs.lean == 'true' && inputs.save_cache == 'true' && steps.audit.outputs.cache-hit != 'true' }}
+    - if: ${{ inputs.cache-only == 'true' && steps.audit.outputs.cache-hit != 'true' }}
       uses: actions/cache/save@v4
-      continue-on-error: true
       with:
         path: lean/.lake/build
         key: lean-audit-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}-${{ hashFiles('lean/Audit/**') }}
     - name: sandbox user, no network
+      if: ${{ inputs.cache-only != 'true' }}
       shell: bash
       run: |
         sudo useradd --system --create-home --shell /usr/sbin/nologin outsider
@@ -78,6 +78,7 @@ runs:
         chmod -R a+rwX lean
         mkdir -p out
     - name: sandbox self-test (the sandbox user can run Lean or Python, and has no network)
+      if: ${{ inputs.cache-only != 'true' }}
       shell: bash
       working-directory: lean
       env: { WITH_LEAN: '${{ inputs.lean }}' }

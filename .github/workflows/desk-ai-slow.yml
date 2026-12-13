@@ -55,8 +55,6 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main, persist-credentials: false }
       - uses: ./.github/actions/lean-sandbox
-        with:
-          save_cache: ${{ matrix.shard == 0 }}
       - name: sweep
         env:
           STEP_API_KEY: ${{ secrets.STEP_API_KEY }}
