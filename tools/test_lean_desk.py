@@ -428,6 +428,46 @@ class Guard(unittest.TestCase):
         self.assertTrue(lean_check.guard('import Lean\n'))
         self.assertEqual(lean_check.guard('import Mathlib\nimport Audit.A3\n', allowed_audit={'Audit.A3'}), [])
 
+    def test_check_solution_uses_single_lean_pass_and_batch_formalisation_checks_once(self):
+        cmds = []
+
+        def fake_run(args, seconds):
+            cmds.append(args)
+            if args[:3] == ['lake', 'env', 'lean']:
+                src = (lean_check.LEAN / args[3]).read_text(encoding='utf-8')
+                axioms = []
+                for m in re.finditer(r'#print axioms (\S+)', src):
+                    axioms.append(f"'{m.group(1)}' depends on axioms: [propext, Classical.choice, Quot.sound]")
+                return 0, '\n'.join(axioms), False
+            return 0, '', False
+
+        with mock.patch.object(lean_check, '_run', fake_run):
+            sol = lean_check.check_solution('10s1', 'True', 'import Mathlib\ntheorem solution : True := trivial\n', ['Audit.A10'])
+            self.assertTrue(sol['ok'])
+            # check_solution 是叶子模块，只跑 1 次 lake env lean，不再先跑 lake build
+            self.assertEqual(len(cmds), 1)
+            self.assertEqual(cmds[0][:3], ['lake', 'env', 'lean'])
+
+            cmds.clear()
+            b = lean_check.check_formalisations_batch([
+                ('10s1', 'import Mathlib\ndef claim_1 : Prop := True\n', ['claim_1']),
+                ('10s2', 'import Mathlib\ndef claim_1 : Prop := 1 = 1\n', ['claim_1']),
+            ])
+            self.assertTrue(b['ok'])
+            self.assertEqual(sorted(b['items']), ['10s1', '10s2'])
+            # 批量校验：1 次合并 lake env lean + 1 次并行 lake build，而不是 4 次独立冷启动
+            self.assertEqual(len(cmds), 2)
+            self.assertEqual(cmds[0][:3], ['lake', 'env', 'lean'])
+            self.assertEqual(cmds[1], ['lake', 'build', 'Audit.A10s1', 'Audit.A10s2'])
+            # guard 拦住作弊项时直接拒绝，不启动 Lean
+            cmds.clear()
+            bad = lean_check.check_formalisations_batch([
+                ('10s1', 'import Mathlib\ndef claim_1 : Prop := True\n', ['claim_1']),
+                ('10s2', 'import Mathlib\naxiom bad : False\ndef claim_1 : Prop := bad\n', ['claim_1']),
+            ])
+            self.assertFalse(bad['ok'])
+            self.assertEqual(cmds, [])
+
 
 @unittest.skipUnless(shutil.which('lake') and (lean_check.LEAN / '.lake' / 'packages' / 'mathlib').exists(), '本机没有 Lean/Mathlib')
 class RealLean(unittest.TestCase):

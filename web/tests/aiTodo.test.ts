@@ -154,6 +154,25 @@ describe('buildAiTodo', () => {
     expect(buildAiTodo(lean, recovered).authErrors).toEqual([])
   })
 
+  it('estimates rounds from actual saturated throughput instead of theoretical limit', () => {
+    const bigLean = structuredClone(lean) as unknown as { forms: Record<string, object>; claims: Record<string, object> }
+    for (let i = 10; i < 110; i++) {
+      bigLean.claims[`A1.claim_${i}`] = {
+        id: `A1.claim_${i}`, form: 'A1', paper: '2401.00001', user: 'alice',
+        status: 'refuted', reviews: [], equiv: [], result: { issue: i },
+      }
+    }
+    // 理论 limit=160，但实测在总时长上限内每轮只能做 25 条，且还有积压
+    const realistic: AiUsageRow[] = [
+      { at: '2026-12-13T08:00:00Z', lane: 'slow', seconds: 2400, limits: { second: 160, differ: 24 }, done: { second: 25 }, budget_reached: true, backlog: { second: 200, equiv: 10 } },
+      { at: '2026-12-13T09:00:00Z', lane: 'slow', seconds: 2400, limits: { second: 160, differ: 24 }, done: { second: 25 }, budget_reached: true, backlog: { second: 180, equiv: 10 } },
+    ]
+    const res = buildAiTodo(bigLean as unknown as LeanData, realistic)
+    const sec = res.stages.find((s) => s.key === 'second')!
+    expect(sec.limit).toBe(25)
+    expect(sec.rounds).toBe(Math.ceil(102 / 25))
+  })
+
   it('formats Beijing time', () => {
     expect(bjTime('2026-12-11T17:08:25Z')).toBe('12-12 01:08')
   })

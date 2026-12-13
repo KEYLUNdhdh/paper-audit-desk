@@ -31,6 +31,7 @@ jobs:
         env:
           DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}
           DESK_AI_SHARDS: ${{ vars.DESK_AI_SHARDS }}
+          DESK_AI_HUNT_PAUSE: ${{ vars.DESK_AI_HUNT_PAUSE }}
         run: |
           python3 - <<'PY'
           import json, os, subprocess
@@ -76,9 +77,11 @@ jobs:
           BACKUP_BASE_URL: ${{ vars.BACKUP_BASE_URL }}
           BACKUP_MODEL: ${{ vars.BACKUP_MODEL }}
           STRONG_MODEL: ${{ vars.STRONG_MODEL }}
-          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}         # 例如 review=12,hunt=40,second=160,proved=80,judge=20
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}         # 例如 review=48,hunt=32,second=160,proved=80,judge=24
           DESK_AI_WORKERS: ${{ vars.DESK_AI_WORKERS }}       # 每片同时做几件，默认 4
           DESK_AI_BUDGET: ${{ vars.DESK_AI_BUDGET }}         # 每片总时长上限（秒），慢车道默认 2400（40 分钟）
+          DESK_AI_SECOND_BATCH: ${{ vars.DESK_AI_SECOND_BATCH }}  # 同论文打包盲写每批条数，默认 5
+          DESK_AI_HUNT_PAUSE: ${{ vars.DESK_AI_HUNT_PAUSE }}      # second 积压达到该数时暂停 hunt，默认 50
           LEAN_SANDBOX: sudo -u outsider env PATH=/opt/elan/bin:/usr/bin:/bin ELAN_HOME=/opt/elan HOME=/home/outsider
         run: python3 tools/ai_desk.py sweep out slow "${{ matrix.shard }}/${{ needs.plan.outputs.shards }}"
         # sweep 内置 40 分钟总时长上限，到点不再开新活；60 分钟硬超时兜底，已做完的照常交给 record 合并记录

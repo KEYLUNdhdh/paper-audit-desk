@@ -192,9 +192,30 @@ export function buildAiTodo(
   }
   const bill = [...rows].reverse().find((r) => typeof r.used === 'number' && typeof r.total === 'number')
 
-  const stage = (lane: LaneKey, key: TodoStage['key'], label: string, what: string, items: TodoItem[], all: number, limit: number, keep = false): TodoStage => ({
-    key, lane, label, what, items: keep ? items : newest(items), gaveUp: all - items.length, limit, rounds: roundsOf(items.length, limit),
-  })
+  // 当每轮总时长上限把单轮实际完成件数截在理论配额以下时，按最近几轮真实完成量（饱和轮次）算轮数，避免预计时间过度乐观
+  const effectivePerRound = (laneKey: LaneKey, key: string, limit: number) => {
+    const rs = laneRows(laneKey)
+    const backlogKey = key === 'second' ? 'second' : key === 'review' ? 'review' : key === 'judge' ? 'judge' : null
+    const samples = rs
+      .filter((r) => {
+        const done = Number(r.done?.[key] || 0)
+        if (done <= 0) return false
+        const left = backlogKey
+          ? Number(r.backlog?.[backlogKey] || 0) + (key === 'second' ? Number(r.backlog?.equiv || 0) : 0)
+          : 0
+        return Boolean(r.budget_reached) || left > 0
+      })
+      .map((r) => Number(r.done?.[key] || 0))
+    const mean = avg(samples)
+    return mean == null ? limit : Math.max(1, Math.min(limit, Math.round(mean)))
+  }
+
+  const stage = (lane: LaneKey, key: TodoStage['key'], label: string, what: string, items: TodoItem[], all: number, limit: number, keep = false): TodoStage => {
+    const cap = effectivePerRound(lane, key, limit)
+    return {
+      key, lane, label, what, items: keep ? items : newest(items), gaveUp: all - items.length, limit: cap, rounds: roundsOf(items.length, cap),
+    }
+  }
 
   const reviewStage: TodoStage = {
     ...stage('fast', 'review', '审核新提交', '大家交的形式化：逐条对照原文，冻结或标为有争议；提交者申诉的命题换一家模型再看一次',
@@ -204,11 +225,13 @@ export function buildAiTodo(
   }
   const secondItems = refutedFirst(second)
   const differItems = refutedFirst(differ, '判两版不同')
+  const secondCap = effectivePerRound('slow', 'second', limits.second)
+  const differCap = effectivePerRound('slow', 'differ', limits.differ)
   const secondStage: TodoStage = {
     ...stage('slow', 'second', '第二版与等价', '已证伪的命题和审计包里证明成立的命题，AI 盲写独立第二版并证明等价；等价试满没证出的，两家模型对照原文判断哪一版读错了',
       [...secondItems, ...differItems], secondAll.length + differAll.length, limits.second, true),
-    rounds: Math.max(roundsOf(secondItems.length, limits.second), roundsOf(differItems.length, limits.differ)),
-    ...(differAll.length ? { sub: { label: '两版不同、判谁读错', count: differItems.length, limit: limits.differ } } : {}),
+    rounds: Math.max(roundsOf(secondItems.length, secondCap), roundsOf(differItems.length, differCap)),
+    ...(differAll.length ? { sub: { label: '两版不同、判谁读错', count: differItems.length, limit: differCap } } : {}),
   }
 
   const fast: TodoStage[] = [

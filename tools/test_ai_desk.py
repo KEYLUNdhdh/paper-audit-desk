@@ -1296,4 +1296,105 @@ class ReliabilityAndFastSharding(base.FlowBase):
         # 6 份形式化审完后，review 积压归 0，各自附带的证伪进入 second 积压
         self.assertEqual(usage['backlog'], dict(review=0, judge=0, second=6, equiv=0))
 
+    def test_second_batch_formalises_same_paper_in_one_call_and_falls_back_on_error(self):
+        claims_meta = [dict(name=f'claim_{i}', label=f'Lemma {i}', original=f'n^{i} < 10') for i in (1, 2, 3)]
+        lean_src = 'import Mathlib\n' + '\n'.join(
+            f'def claim_{i} : Prop := ∀ n : ℕ, n ^ {i} < 10\n'
+            f'theorem refute_claim_{i} : ¬ claim_{i} := fun h => absurd (h 10) (by norm_num)'
+            for i in (1, 2, 3)
+        )
+        body = f'```json\n{json.dumps(dict(version="v2", claims=claims_meta))}\n```\n```lean\n{lean_src}\n```'
+        self.act('formalise 2501.00001', body, 'alice', 10)
+        out_r = Path(self.tmp.name) / 'rev'
+        ai_desk.sweep(out_r, fetch=lambda url: PAPER,
+                      ask=Model(review={f'claim_{i}': REVIEW_OK for i in (1, 2, 3)}),
+                      workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out_r)
+
+        s = lean_desk.state()
+        cids = [f'A10.claim_{i}' for i in (1, 2, 3)]
+        # group_seconds 把同论文的 3 条新 second 聚进同一批
+        groups = ai_desk.group_seconds(s, [s['claims'][cid] for cid in cids], batch_size=5)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual([c['id'] for c in groups[0]], cids)
+
+        prompts, batch_checks = [], []
+
+        def batch_model(prompt):
+            prompts.append(prompt)
+            if prompt.startswith('Formalise the following 3 results'):
+                # 盲写：提示里不能出现原 Lean 代码
+                self.assertNotIn('refute_claim_1', prompt)
+                return ('```lean item_1\nimport Mathlib\ndef claim_1 : Prop := ∀ n : ℕ, n ^ 1 < 10\n```\n'
+                        '```lean item_2\nimport Mathlib\ndef claim_1 : Prop := ∀ n : ℕ, n ^ 2 < 10\n```\n'
+                        '```lean item_3\nimport Mathlib\ndef claim_1 : Prop := ∀ n : ℕ, n ^ 3 < 10\n```\n'
+                        '```json\n{"originals": {"item_1": "n^1<10", "item_2": "n^2<10", "item_3": "n^3<10"}}\n```')
+            if prompt.startswith('Two people formalised'):
+                return '```lean\nimport Mathlib\ntheorem solution : True := trivial\n```'
+            raise AssertionError(prompt[:80])
+
+        def fake_check_batch(items):
+            batch_checks.append([n for n, _, _ in items])
+            for n, src, _ in items:
+                p = lean_check.module_path(f'Audit.A{n}')
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_text(src, encoding='utf-8')
+            return dict(ok=True, items={n: dict(ok=True) for n, _, _ in items})
+
+        res = ai_desk.second_batch(s, cids, fetch=lambda url: PAPER, ask=batch_model,
+                                   check_sol=lambda *a: dict(ok=True), check_batch=fake_check_batch)
+        self.assertEqual(len(batch_checks), 1)   # 3 条只跑了 1 次批量 Lean 校验
+        self.assertEqual(batch_checks[0], ['10s1', '10s2', '10s3'])
+        self.assertEqual(sum(p.startswith('Formalise the following 3 results') for p in prompts), 1)   # 3 条只调了 1 次盲写 LLM
+        self.assertEqual([(r['claim'], r['ok'], r['equiv']['ok']) for r in res],
+                         [(cid, True, True) for cid in cids])
+
+        # 整批失败时自动回退到逐条 second()，不丢好命题
+        single_calls = []
+
+        def fallback_model(prompt):
+            if prompt.startswith('Formalise the following'):
+                return 'not valid lean'
+            if prompt.startswith('Formalise one result'):
+                single_calls.append(1)
+                return '```lean\nimport Mathlib\ndef claim_1 : Prop := True\n```\n```json\n{"original": "x"}\n```'
+            return '```lean\nimport Mathlib\ntheorem solution : True := trivial\n```'
+
+        res_fb = ai_desk.second_batch(
+            s, cids[:2], fetch=lambda url: PAPER, ask=fallback_model,
+            check=lambda n, src, names: dict(ok=True),
+            check_sol=lambda *a: dict(ok=True),
+            check_batch=lambda items: dict(ok=False, errors=['batch fail']),
+        )
+        self.assertEqual(len(single_calls), 2)
+        self.assertTrue(all(r['ok'] and r['equiv']['ok'] for r in res_fb))
+
+    def test_slow_lane_pauses_hunt_when_second_backlog_exceeds_threshold(self):
+        # 构造 2 条待 second + 2 条待 hunt，把 DESK_AI_HUNT_PAUSE 设为 2 验证自动暂停 hunt、优先清 second
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 20)
+        self.act('formalise 2501.00002', ONE_SHOT, 'bob', 21)
+        out_f = Path(self.tmp.name) / 'fast'
+        ai_desk.sweep(out_f, fetch=lambda url: PAPER,
+                      ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out_f)
+
+        def fake_check(n, src, names):
+            p = lean_check.module_path(f'Audit.A{n}')
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(src, encoding='utf-8')
+            return dict(ok=True)
+
+        with mock.patch.dict(os.environ, {'DESK_AI_HUNT_PAUSE': '2'}):
+            p = ai_desk.plan('slow')
+            self.assertEqual(p['counts']['hunt'], 0)
+            self.assertEqual(p['counts']['second'], 2)
+            out_s = Path(self.tmp.name) / 'slow_pause'
+            res = ai_desk.sweep(out_s, fetch=lambda url: PAPER, ask=Model(), check=fake_check,
+                                check_sol=lambda *a: dict(ok=True), workers=1, lane='slow')
+        kinds = [r['kind'] for r in res['results']]
+        self.assertEqual(kinds, ['second', 'second'])
+        self.assertNotIn('hunt', kinds)
+
 
