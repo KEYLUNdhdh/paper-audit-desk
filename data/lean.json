@@ -58195,6 +58195,43 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3385": {
+   "id": "A3385",
+   "paper": "1910.06416",
+   "user": "ff66ccff",
+   "issue": 3385,
+   "at": "2026-12-13T15:57:44Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Inductive tree consequence after Theorem 1 (unnumbered)",
+     "why": "Theorem 1 证明后的句子：对每个定义拆分与双射的树 (every tree defining splittings and bijections on a set of size m)，所有节点概率之积恒为 m!/m^m。逐字编码须先在 Lean 中定义任意深分裂树、节点概率乘积与递归归纳，而论文未给出可直接形式化的树归纳定义（树形由第 6 节实现细节与 splitting strategy 另行规定），Mathlib 无此现成概念；且这是 Theorem 1 的一步归纳后果、非编号结论。Theorem 1 本身已编码为 claim_1 并证明；写固定深度的版本会成为特例化，故点名 skipped 而不凑数。同类未编号句子亦见 5.4 节 lines 587-590 把树节点概率 p_i 乘积 = m!/m^m 当已知用于代价估算。"
+    },
+    {
+     "label": "Stirling asymptotics in (eq:probsplit), (eq:avgsplit) and two-part split display (unnumbered)",
+     "why": "式 (eq:probsplit) 末尾的 ~√(m/((2π)^{s-1}∏k_i))、式 (eq:avgsplit) 的平均试验次数 √( (2π)^{s-1}∏k_i/m )（正文为 asymptotically），以及 5.1 节二分拆分概率 multline 末尾的 ~√(m/(2πk(m-k)))：三处均系用 Stirling 近似得到的渐近式（印刷记号 ~ 与 asymptotically，非精确等式），且平均次数涉及几何分布期望。Mathlib 虽有 Stirling 公式，但把整条 ~ 链逐字编码须另建渐近等价与几何期望的概率模型，原文亦未断言精确等式；Theorem 1 证明只用 (eq:probsplit) 的精确等号部分（claim_2），故渐近式点名 skipped。"
+    },
+    {
+     "label": "Expected-work bound display in 5.1 (unnumbered multline*)",
+     "why": "5.1 节末以简化假设（拆分恒为 s 路、桶大小 s^h·ℓ）对 E[∑∑X^i_j s^{h-i}ℓ] 的估计链：链中混 ~ 近似与 ≤ 放大、X^i_j 为几何随机变量且须独立性，正文只称 upper bound 与线性期望的启发式计算，未断言精确恒等式。逐字形式化须先建概率空间、几何分布期望及该简化桶模型的期望计算，Mathlib 无可直接套用的现成链条；此为未编号启发式估计、非 Theorem 1 证明步骤（定理证明只用一行精确恒等式），点名 skipped。"
+    },
+    {
+     "label": "Golomb-Rice parameter formula (eq:gr) and tree storage-cost displays (unnumbered)",
+     "why": "式 (eq:gr) r(p)=max{0,⌈lg(-lgφ/lg(1-p))⌉} 系引用外部文献 [KieSGPRC] 的 Golomb-Rice 参数结果（论文未证），Mathlib 无 Golomb-Rice 码及其最优参数定义；其后代价显示（期望码长 c+lg(1/p)+O(p)、∑(c+lg(1/p_i)+O(p_i))=ct+m·lg e+O(lg m)）含未精确定义的 O(·) 与常数 c 的区间约定，无法照印刷版编码为精确命题。均为 5.4 节策略启发、非编号结论，点名 skipped。"
+    },
+    {
+     "label": "Splitting-strategy aggregation criteria (eq:firstaggr) and following displays (unnumbered)",
+     "why": "式 (eq:firstaggr) 及 5.4 节其后第二层聚合显示是启发式准则：所用两次每试验评估数估计原文明说 both estimations are approximations，整数最优 s、t 由数值计算得到（s=max{2,⌈0.35ℓ+0.5⌉} 等），不是精确数学断言。逐字编码须先形式化这些经验近似评估数假设，结论只是经验取值，无法照印刷版写成精确 Lean 命题；点名 skipped。此类数值/实验内容亦及第 7 节实验图表（实测 1.56 bits/key 等为特定 CPU/实现下的测量结果，非定理陈述）。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -362344,6 +362381,118 @@
     "at": "2026-12-13T15:56:22Z",
     "module": "Audit.A3384",
     "name": "prove_claim_13",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3385.claim_1": {
+   "id": "A3385.claim_1",
+   "form": "A3385",
+   "paper": "1910.06416",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "Given a set of $m$ elements, the probability of finding a minimal perfect hash on the set is equal to the probability of finding a split in $s$ parts $k_0,k_1,\\dots,k_{s-1}$, multiplied by the probabilities of finding a bijection on each part.",
+   "plain": "编码：probBij t := t!/t^t 为在 t 元集上找到双射的概率（5.2 节印刷版：m! 个双射、共 m^m 个函数，故概率 m!/m^m；极小完美哈希在叶上即此双射，5.3 节证明与定理亦用此数）。probSplit m k 按式 (eq:probsplit) 第二行编码：m!/(m^m·∏_{i<s} k_i!)·∏_{i<s} k_i^{k_i}。拆分定义（第 4 节）要求 ∑_{i<s} k_i=m，印刷版 Theorem 1 未显式写该和，故量词按对一切 m、s、k:Fin s→ℕ 且 ∑k_i=m 全称（此为采用的读法，已在 plain 声明；若不加此和则右侧拆分概率按定义无意义）。量词全称无特例化；k_i=0 时 Nat 幂 0^0=1、0!=1 与空部唯一空双射概率 1 相符，m=0 亦然。已 prove：由 claim_2 把 probSplit 写成 probBij m·∏(k_i^{k_i}/k_i!)，再由 claim_4 的印刷版一行恒等式重排，即论文证明本身。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3385,
+    "at": "2026-12-13T15:57:44Z",
+    "module": "Audit.A3385",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3385.claim_2": {
+   "id": "A3385.claim_2",
+   "form": "A3385",
+   "paper": "1910.06416",
+   "user": "ff66ccff",
+   "label": "Proof step: split probability formula (eq:probsplit)",
+   "original": "\\frac1{m^m}{m \\choose k_0,k_1,\\ldots, k_{s-1}}\\prod_{i=0}^{s-1}(k_i)^{k_i} = \\frac1{m^m}\\frac{m!}{\\prod_{i=0}^{s-1}k_i!}\\prod_{i=0}^{s-1}(k_i)^{k_i} = \\frac{m!}{m^m}\\prod_{i=0}^{s-1}\\frac{(k_i)^{k_i}}{k_i!}",
+   "plain": "式 (eq:probsplit) 前两个等号（精确等式部分；其后 ~ 的 Stirling 近似见 skipped）。编码为对一切 m、s、k 且 ∑k_i=m：probSplit m k = probBij m·∏_{i<s}((k_i)^{k_i}/k_i!)，其中 probSplit 按该式第二行定义、多项式系数按印刷版展开为 m!/∏k_i!。已 prove（乘积分配 + 分母非零约分）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3385,
+    "at": "2026-12-13T15:57:44Z",
+    "module": "Audit.A3385",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3385.claim_3": {
+   "id": "A3385.claim_3",
+   "form": "A3385",
+   "paper": "1910.06416",
+   "user": "ff66ccff",
+   "label": "Proof step: reciprocal part factors (Theorem 1 proof)",
+   "original": "In the proof of Theorem 1 the two products $\\prod_{i=0}^{s-1}(k_i)^{k_i}/k_i!$ and $\\prod_{i=0}^{s-1}k_i!/(k_i)^{k_i}$ are multiplied together.",
+   "plain": "编码为对一切 s 与 k:Fin s→ℕ：(∏_{i<s}((k_i)^{k_i}/k_i!))·(∏_{i<s} probBij (k_i)) = 1；第二乘积即 ∏(k_i!/k_i^{k_i})。已 prove（t^t≠0：t=0 时 0^0=1、正 t 时为正数；阶乘非零）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3385,
+    "at": "2026-12-13T15:57:44Z",
+    "module": "Audit.A3385",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3385.claim_4": {
+   "id": "A3385.claim_4",
+   "form": "A3385",
+   "paper": "1910.06416",
+   "user": "ff66ccff",
+   "label": "Proof step: printed proof equation (Theorem 1 proof)",
+   "original": "Immediate, as $\\frac{m!}{m^m}\\prod_{i=0}^{s-1}\\frac{\\bigl(k_i\\bigr)^{k_i}}{k_i!} \\prod_{i=0}^{s-1}\\frac{k_i!}{\\bigl(k_i\\bigr)^{k_i}} = \\frac{m!}{m^m}$.",
+   "plain": "编码为对一切 m、s、k 且 ∑k_i=m：probBij m·(∏_{i<s}((k_i)^{k_i}/k_i!))·(∏_{i<s} probBij (k_i)) = probBij m，与印刷版证明显示逐项对应（∏probBij(k_i) 即第二个连乘）。已 prove：两连乘由 claim_3 乘积为 1，再乘 probBij m。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3385,
+    "at": "2026-12-13T15:57:44Z",
+    "module": "Audit.A3385",
+    "name": "prove_claim_4",
     "agent": {
      "model": "muse-ember-1.1",
      "harness": "deepseek-harness",
