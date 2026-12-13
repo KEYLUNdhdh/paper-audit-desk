@@ -58162,6 +58162,39 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3384": {
+   "id": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "issue": 3384,
+   "at": "2026-12-13T15:56:22Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Equation (fs2) probabilistic display (unnumbered)",
+     "why": "引言中 i.i.d. 随机序列的 a.s. 公式 F(s)=2s∫g²（及非绝对连续时 F(s)=∞ a.s.）含概率空间、独立同分布随机变量与期望近似（≈），仅为 Thm 2 确定性版本的启发，未编号且非后续证明步骤；Mathlib 的独立性/a.s. 收敛 API 无法逐字编码这一未严格化展示（原文 expectation 链只写 ≈），故点名 skipped。Thm 2 本身已编码为 claim_2。"
+    },
+    {
+     "label": "Inequality (hnfn) geometric step (unnumbered)",
+     "why": "H_{N,M}(s)≤∑_n #{k: ‖x_k-x_n‖≤s/M} 的几何一步：两点落在环距 ℓ 的区间中推出 torus 距离 ≤s/M，需要小区数部分的圆周距离几何引理，Mathlib 无 fract/区间划分的圆周距离现成 API；claim_6 只证该链末尾的对角等式。此步是 claim_1、claim_2 证明的卡点，open 中已点名，故单列 skipped 而未另立弱化命题。"
+    },
+    {
+     "label": "Circulant eigenvalue formulas (vk), (eigenv) and Dirichlet kernel sum (unnumbered)",
+     "why": "Lemma 1 证明中的 circulant 矩阵特征向量、特征值 λ_m=∑c_ℓω^m 与 λ_m^(s)=sin((2s-1)πm/M)/sin(πm/M)：Mathlib 无 circulant 矩阵谱分解 API，且印刷版两处 ω^m 漏指数 ℓ 与所给 sin 公式不一致；Lemma 1 陈述已照印编码并用窗口单射独立证明（claim_3），故谱公式单列 skipped，不以笔误公式凑数。"
+    },
+    {
+     "label": "Arias de Reyna / Montgomery question (unnumbered discussion)",
+     "why": "引言末段只是提出的问题（Montgomery pair correlation 猜想的 R(s) 未在本文给出定义，结论本身即 open-ended question），不是论文断言的编号结论；逐字编码需先引入 R(s) 的外部定义，点名 skipped。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -361973,6 +362006,344 @@
     "at": "2026-12-13T15:55:40Z",
     "module": "Audit.A3387",
     "name": "prove_claim_7",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3384.claim_1": {
+   "id": "A3384.claim_1",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "Let (x_n)_{n≥1} be a sequence of real numbers in [0,1], and assume that the distribution of its pair correlation statistic is asymptotically Poissonian. Then the sequence is equidistributed.",
+   "plain": "编码：x n 表示 x_n（n≥1 项按 1≤n≤N 计数）。Int.fract 为小数部分；tdist a b = min (fract (a-b)) (1 - fract (a-b))，即到最近整数的距离 ‖a-b‖。pairFN x N s 为式(1) F_N(s)：满足 m≠n 且 tdist (x m) (x n) ≤ s/N 的有序对个数除以 N。Poissonian：对一切 s≥0 有 F_N(s)→2s。Equidistributed 照引言印刷定义：对一切 0≤a≤b≤1，前 N 项小数部分落入 [a,b] 的频率趋于 b-a。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：论文证明需 Lemma 1（已证，claim_3）与 Preliminaries 的 hnfn 不等式 H_{N,M}(s)≤N·F_N(sN/M)+N、Thm1 证明中的 E 邻域排除、子列极限 b（Bolzano-Weierstrass）、M1/M2 划分与平均得到的式 impl/fnse/fnr 组装；其中 claim_9 已证 b²/a+(1-b)²/(1-a)>1（b≠a）的纯代数部分，claim_6 只证 hnfn 链末尾含对角项的等式一步，几何不等式 H≤NF_N+N 本身未形式化（圆周上相邻区间两点距离≤s/M），Mathlib 无该几何引理与 circulant 谱下界的现成 API，无法在 Lean 内拼装完整证明。已试反例范围：常数序列 x_n=0 非等分布，其 F_N(s)=N-1→∞ 非 Poissonian，与结论相容；等分布的 (nα) 型序列无冲突迹象；一般情形无有限反例迹象。"
+  },
+  "A3384.claim_2": {
+   "id": "A3384.claim_2",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Theorem 2",
+   "original": "Let (x_n) be a sequence in [0,1] with asymptotic distribution function G(x)=lim (1/N) #{n≤N: x_n∈[0,x]} for x∈[0,1], and with F(s)=lim (1/N) #{1≤m,n≤N, m≠n: ‖x_m-x_n‖≤s/N} for s>0, F:[0,∞)→[0,∞]. Then: (i) if G is not absolutely continuous then F(s)=∞ for all s>0; (ii) if G is absolutely continuous with density g then limsup_{s→∞} F(s)/(2s) ≥ ∫_0^1 g(x)^2 dx.",
+   "plain": "编码：HasAsympCDF 为每 t∈[0,1] 经验频率（x_n∈[0,t]）趋于 G t。F 取 ENNReal 值，HasPairLimit 为对 s>0 有 ENNReal.ofReal (pairFN) 趋于 F s，从而 F(s)=∞ 照印刷版用 ⊤ 编码。AbsContCDF 编码为存在 Lebesgue 可积的 g 使一切 t∈[0,1] 有 G t = G 0 + ∫_{[0,t]} g，即 G 函数绝对连续的标准等价形式，g 为相应测度密度。(ii) 对一切这种 g 断言 ∫⁻_{[0,1]} ofReal(g²) ≤ limsup_{s→∞} F(s)/(2·ofReal s)（ENNReal 线积分，不可积时为 ∞，与印刷版一致）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：(i) 需把非绝对连续化为小区间大测度（ε-δ），再用 Lemma 1 与 rescaled hnfn 几何不等式得到 F(2δ^{1/2}) 下界；(ii) 论文走 dyadic σ-代数条件期望二阶矩、Lévy 收敛定理与截断 g_trunc，Mathlib 没有由 G 构造测度 μ_G/Stieltjes 测度并传递密度二阶矩下界的现成链条，hnfn 几何不等式亦未形式化（见 claim_1 open）。已试情形：等分布 G(t)=t、g≡1 且 Poissonian 时两边均为 1 相容；常数序列 x_n=0 有 G(t)=1（t≥0）、F(s)=∞，与 (i) 相容；未发现反例迹象。"
+  },
+  "A3384.claim_3": {
+   "id": "A3384.claim_3",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Lemma 1",
+   "original": "Let y_1,...,y_M be non-negative real numbers whose sum is N, assume (y_m) is extended periodically, and let H_{N,M}(s)=∑_{m=1}^M ∑_{-s+1≤ℓ≤s-1} y_m y_{m+ℓ}. Let S≥1 be an integer with 2S<M. Then (1/S)∑_{s=1}^S H_{N,M}(s) ≥ S N²/M.",
+   "plain": "编码：周期延拓直接用 ZMod M 指标，y:ZMod M→ℝ，HN y s=∑_m∑_ℓ y m·y(m+ℓ)，ℓ 在 [-(s-1), s-1] 的整数范围。量词对一切 M（NeZero）、S≥1、2S<M、非负 y 及和为 N 全称。已 prove，但未用论文的 circulant 特征值/Fejér 核路线：用窗口和 u_t=∑_{a<S} y_{t+a}，单射 (t,a,b)↦(max(a,b)+1, t+a, b-a) 加项非负给出 ∑_t u_t²≤∑_{s≤S}H(s)，再用 claim_11（∑u_t=SN）与 claim_12（Cauchy）得下界。注：论文证明中特征值公式 (eigenv) 与 λ_m^(s) 展开印刷为 ω^m（漏去指数 ℓ），定理陈述本身照印，此处证明未使用该公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3384,
+    "at": "2026-12-13T15:56:22Z",
+    "module": "Audit.A3384",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3384.claim_4": {
+   "id": "A3384.claim_4",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Proof step: torus distance properties",
+   "original": "‖·‖ denotes the distance to the nearest integer (definition used in (1) and throughout).",
+   "plain": "编码 tdist a b=min (fract(a-b)) (1-fract(a-b))。断言 tdist a a=0、整数平移不变 tdist(a+1)b=tdist a b 与对称性 tdist a b=tdist b a。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3384,
+    "at": "2026-12-13T15:56:22Z",
+    "module": "Audit.A3384",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3384.claim_5": {
+   "id": "A3384.claim_5",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Proof step: pair correlation counts monotone in s",
+   "original": "In the proof of Theorem 2 it is used that F(s) is monotonically increasing (the finite-N counts F_N(s) are increasing in s by definition).",
+   "plain": "编码为一切实数列 x、N 与 s≤t 有 pairFN x N s ≤ pairFN x N t（过滤集包含）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3384,
+    "at": "2026-12-13T15:56:22Z",
+    "module": "Audit.A3384",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3384.claim_6": {
+   "id": "A3384.claim_6",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Proof step: diagonal term in (hnfn)",
+   "original": "(hnfn) last step: ∑_{n=1}^N #{1≤k≤N, n≠k: ‖x_k-x_n‖≤s/M} + N is the count including the diagonal pairs.",
+   "plain": "编码为对 0≤s 与一切 x、N：N·pairFN x N s + N 等于满足 tdist≤s/N 的全部有序对（1≤m,n≤N，含对角）个数。已 prove（对角精确 N 对）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3384,
+    "at": "2026-12-13T15:56:22Z",
+    "module": "Audit.A3384",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3384.claim_7": {
+   "id": "A3384.claim_7",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Proof step: lambda_0 average (Lemma 1 proof)",
+   "original": "λ_0^(Σ) = (1/S)∑_{s=1}^S (2s-1) = S (computation before (non-neg) is applied).",
+   "plain": "编码为对 S≥1：(1/S)·∑_{s=1}^S (2s-1)=S。已 prove（奇数和 = S²）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3384,
+    "at": "2026-12-13T15:56:22Z",
+    "module": "Audit.A3384",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3384.claim_8": {
+   "id": "A3384.claim_8",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Proof step: square identity (Theorem 1 proof, (impl))",
+   "original": "For 0≤a,b≤1 the expression b²/a+(1-b)²/(1-a) in (impl) is compared with 1.",
+   "plain": "编码恒等式：0<a<1 时 b²/a+(1-b)²/(1-a)=1+(b-a)²/(a(1-a)) 对一切实 b。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3384,
+    "at": "2026-12-13T15:56:22Z",
+    "module": "Audit.A3384",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3384.claim_9": {
+   "id": "A3384.claim_9",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Proof step: strict square lower bound (Theorem 1 proof)",
+   "original": "For 0≤a,b≤1 we can only have b²/a+(1-b)²/(1-a)=1 if a=b; for all other pairs (a,b) we have b²/a+(1-b)²/(1-a)>1.",
+   "plain": "编码为 0<a<1、b≠a 时 b²/a+(1-b)²/(1-a)>1（由 claim_8 恒等式，多出正项）。论文中 a∈(0,1)、b 为子列极限，恒等式对一切实 b 成立。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3384,
+    "at": "2026-12-13T15:56:22Z",
+    "module": "Audit.A3384",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3384.claim_10": {
+   "id": "A3384.claim_10",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Proof step: averaging to a single s ((fnse) to (fnr))",
+   "original": "(fnse) (1/S)∑_{s=1}^S F_{N_r}(s) ≥ S(1+c_ε)(1+1/S) implies some s∈{1,...,S} has F_{N_r}(s)≥(1+c_ε)·2s, since otherwise (fnse) is impossible.",
+   "plain": "编码为对一切实数列 F、S≥1、c：若平均下界 S(1+c)(1+1/S)≤(1/S)∑_{s=1}^S F s，则存在 s∈[1,S] 使 (1+c)(2s)≤F s。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3384,
+    "at": "2026-12-13T15:56:22Z",
+    "module": "Audit.A3384",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3384.claim_11": {
+   "id": "A3384.claim_11",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Proof step: window sums total (Lemma 1 proof)",
+   "original": "In Lemma 1 proof the quadratic form is estimated through window sums; each y_m occurs in exactly S of the windows u_t=∑_{a=0}^{S-1} y_{t+a}.",
+   "plain": "编码为 ∑_t∑_{a<S} y(t+a)=S·∑_t y t（ZMod M 上按位移重排求和）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3384,
+    "at": "2026-12-13T15:56:22Z",
+    "module": "Audit.A3384",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3384.claim_12": {
+   "id": "A3384.claim_12",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Proof step: Cauchy lower bound for window squares (Lemma 1 proof)",
+   "original": "The m=0 eigenvalue term extraction in Lemma 1 proof: M·λ_0^(Σ)·ε_0² = SN²/M is obtained from the sum of the window squares.",
+   "plain": "编码为对一切 u:ZMod M→ℝ：(∑u)²≤M·∑u²。已 prove（Cauchy-Schwarz，另一因子取常数 1）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3384,
+    "at": "2026-12-13T15:56:22Z",
+    "module": "Audit.A3384",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3384.claim_13": {
+   "id": "A3384.claim_13",
+   "form": "A3384",
+   "paper": "1612.05495",
+   "user": "ff66ccff",
+   "label": "Proof step: partition counts sum to N (Preliminaries)",
+   "original": "With I_m=[m/M,(m+1)/M) and y_m=#{1≤n≤N: x_n∈I_m}, trivially ∑_{m=1}^M y_m = N.",
+   "plain": "编码：x_n∈[0,1)（n≤N）时按 ⌊x_n·M⌋₊=m 分组计数（与 x_n∈I_m 等价），对一切 N、M>0 有总和 = N。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3384,
+    "at": "2026-12-13T15:56:22Z",
+    "module": "Audit.A3384",
+    "name": "prove_claim_13",
     "agent": {
      "model": "muse-ember-1.1",
      "harness": "deepseek-harness",
