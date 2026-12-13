@@ -38836,6 +38836,55 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3070": {
+   "id": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "issue": 3070,
+   "at": "2026-12-13T08:52:09Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Lemma 2.3",
+     "why": "指数 2 情形的高斯周期公式（引自外部文献 [DY, My]）在原文中同时固定第 2 节任一本原元 α 与引理 2.3 中的 b > 0，但当 (g/N) = -1 时更换本原元 α ↦ α^g 会互换二次剩余类 (u/N)=1 与非剩余类 (u/N)=-1 的两个分支（等价于改变 b 的符号）；原文未指明本原元 α 与 b > 0 的定向匹配约定，全称量化 ∀ α 在 N=7, p=2 处不成立，存在量化 ∃ α 又偏离第 2 节固定 α 的记号约定，因此存在未言明约定歧义，且其证明依赖 Stickelberger 定理与虚二次域 Q(√(-N)) 类群分解（Mathlib v4.36.0 缺失）。"
+    },
+    {
+     "label": "Example 4.3",
+     "why": "仅为 Theorem 4.2（Table 1）在具体数值 (q, m, n_1, n_2) = (4, 2, 5, 3) 下的有限特例代入，一般定理已完整形式化并证明于 claim_6。"
+    },
+    {
+     "label": "Example 4.4",
+     "why": "仅为 Theorem 4.2（Table 1）在具体数值 (q, m, n_1, n_2) = (8, 2, 9, 7) 下的有限特例代入，一般定理已完整形式化并证明于 claim_6。"
+    },
+    {
+     "label": "Example 4.5",
+     "why": "仅为 Theorem 4.2（Table 1）在具体数值 (q, m, n_1, n_2) = (9, 2, 5, 16) 下的有限特例代入，一般定理已完整形式化并证明于 claim_6。"
+    },
+    {
+     "label": "Example 4.6",
+     "why": "仅为 Theorem 4.2（Table 1）在具体数值 (q, m, n_1, n_2) = (7, 2, 3, 16) 下的有限特例代入，一般定理已完整形式化并证明于 claim_6。"
+    },
+    {
+     "label": "Example 5.2",
+     "why": "仅为 Theorem 5.1（Table 3）在具体数值 (q, m, n_1, n_2) = (4, 2, 5, 3) 下的有限特例代入，一般定理已完整形式化并证明于 claim_8。"
+    },
+    {
+     "label": "Example 5.3",
+     "why": "仅为 Theorem 5.1（Table 3）在具体数值 (q, m, n_1, n_2) = (8, 2, 9, 7) 下的有限特例代入，一般定理已完整形式化并证明于 claim_8。"
+    },
+    {
+     "label": "Example 5.5",
+     "why": "仅为 Theorem 5.4（Table 4）在具体数值 (q, m, n_1, n_2) = (2, 4, 5, 3) 下的有限特例代入，一般定理已形式化并证伪于 claim_9。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -181982,6 +182031,232 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A3070.claim_1": {
+   "id": "A3070.claim_1",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Lemma 2.1",
+   "original": "When $N=2$, the Gauss periods are given by $\\eta_0^{(2, r)}=\\frac{-1+(-1)^{sm-1} \\sqrt r}{2}$ if $p \\equiv 1 \\pmod 4$, and $\\frac{-1+(-1)^{sm-1} (\\sqrt{-1})^{sm} \\sqrt r}{2}$ if $p \\equiv 3 \\pmod 4$, and $\\eta_1^{(2, r)}=-1-\\eta_0^{(2, r)}$.",
+   "plain": "当 N = 2、r = q^m = p^{sm} 且 2 ∣ (r - 1)（p 为奇素数）时，有限域 F_r^* 上 2 阶高斯周期满足：若 p ≡ 1 (mod 4) 则 η_0^{(2,r)} = (-1 + (-1)^{sm-1} √r) / 2；若 p ≡ 3 (mod 4) 则 η_0^{(2,r)} = (-1 + (-1)^{sm-1} i^{sm} √r) / 2；且 η_1^{(2,r)} = -1 - η_0^{(2,r)}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明需要素域 F_p 上二次高斯和的精确符号确定（Gauss 定理，Mathlib 仅含平方关系 gaussSum_sq 而未形式化其符号）以及扩域上的 Davenport-Hasse 提升关系；已在 F_3, F_5, F_7, F_9, F_11, F_13, F_25, F_27, F_49 上数值验证全部成立，未发现反例。"
+  },
+  "A3070.claim_2": {
+   "id": "A3070.claim_2",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Lemma 2.2",
+   "original": "Assume that there exists a least positive integer $e$ such that $p^e \\equiv -1\\pmod N$. Let $r=p^{2ef}$ for some positive integer $f$. (1) If $f, p$, and $\\frac{p^e+1}{N}$ are all odd, then $\\eta_{N/2}^{(N, r)}=\\frac{(N-1)\\sqrt r-1}{N}$, $\\eta_i^{(N, r)}=-\\frac{\\sqrt r+1}{N}$ for $i \\neq N/2$. (2) In all other cases, $\\eta_0^{(N, r)}=\\frac{(-1)^{f+1}(N-1)\\sqrt r-1}{N}$, $\\eta_i^{(N, r)}=\\frac{(-1)^f\\sqrt r-1}{N}$ for $i \\neq 0$.",
+   "plain": "半本原情形的高斯周期：设 e 为使 p^e ≡ -1 (mod N) 的最小正整数，r = p^{2ef}（f ≥ 1）。若 f, p 与 (p^e + 1)/N 均为奇数，则 η_{N/2}^{(N,r)} = ((N - 1)√r - 1)/N 且对 i ≠ N/2 有 η_i^{(N,r)} = -(√r + 1)/N；其余情形下 η_0^{(N,r)} = ((-1)^{f+1}(N - 1)√r - 1)/N 且对 i ≠ 0 有 η_i^{(N,r)} = ((-1)^f √r - 1)/N。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "半本原高斯周期（Stickelberger 定理）在 f > 1 时需借助 Davenport-Hasse 关系将 F_{p^{2e}} 上的特征和提升至 F_{p^{2ef}}，当前 Mathlib v4.36.0 尚无 Davenport-Hasse 定理；已在 9 组参数（覆盖奇偶两分支）上数值验证全部成立，未发现反例。"
+  },
+  "A3070.claim_3": {
+   "id": "A3070.claim_3",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Theorem 3.1",
+   "original": "Let each $g_i$ be of order $n_i$, $r-1=n_1N_1=\\cdots=n_uN_u$ and $\\gcd(n_i,n_j)=1$ for $1\\le i\\ne j\\le u$, then the weight of the codeword $c(a_1, a_2, \\ldots, a_u)$ as (1.2) is $\\frac{(q-1)n}{q}-\\frac{1}{q} \\sum_{y \\in \\mathbb F_q^\\ast} \\sum_{x_1 \\in C_0^{(N_1, r)}}\\psi(y a_1x_1) \\cdots \\sum_{x_u \\in C_0^{(N_u, r)}}\\psi(y a_ux_u)$.",
+   "plain": "设 r = q^m，每个 g_i ∈ F_r^* 的阶为 n_i，r - 1 = n_1 N_1 = ... = n_u N_u，且对 i ≠ j 有 gcd(n_i, n_j) = 1，n = n_1 ... n_u。则码字 c(a_1, ..., a_u) 的汉明重量等于 ((q-1)n)/q - (1/q) ∑_{y ∈ F_q^*} ∏_{j=1}^u ∑_{x_j ∈ C_0^{(N_j,r)}} ψ(y a_j x_j)。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3070.claim_4": {
+   "id": "A3070.claim_4",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Corollary 3.2",
+   "original": "The assumptions are as Theorem 3.1. If $q=2$, then the weight of codeword $c(a_1,\\ldots, a_u)$ is $\\frac{n}{2}-\\frac{1}{2}\\overline{\\eta}_{a_1}\\cdots \\overline{\\eta}_{a_u}$, where $\\overline{\\eta}_{a_i}=n_i$ if $a_i=0$ and $\\eta_j^{(N_i, r)}$ if $a_i\\in C_{j}^{(N_i, r)}$.",
+   "plain": "在 Theorem 3.1 的假设下且 q = 2 时，码字 c(a_1, ..., a_u) 的汉明重量为 n/2 - (1/2) ∏_{i=1}^u η̄_{a_i}，其中若 a_i = 0 则 η̄_{a_i} = n_i，若 a_i ∈ C_{j_i}^{(N_i, r)} 则 η̄_{a_i} = η_{j_i}^{(N_i, r)}。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3070.claim_5": {
+   "id": "A3070.claim_5",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "Let $H$ and $K$ be two subgroups of a finite Abelian group $G$. (1) Then $h_1K=h_2K$ if and only if $h_1(H \\cap K)=h_2(H \\cap K)$ for $h_1, h_2 \\in H$. Moreover, there is an isomorphism of groups: $HK/K \\cong H/(H \\cap K)$ and $[HK : K]=[H :(H \\cap K)]$, where $HK=\\{hk : h \\in H, k \\in K\\}$. (2) Then there is an isomorphism of groups: $(H \\times K)/\\Delta \\cong HK$, where $H \\times K=\\{(h, k) : h \\in H, k \\in K\\}$ and $\\Delta=\\{(h, h^{-1}) : h \\in H \\cap K\\}$. Moreover, $|H|\\cdot|K|=|HK|\\cdot|H\\cap K|$.",
+   "plain": "设 H, K 为有限阿贝尔群 G 的两个子群。(1) 对 h_1, h_2 ∈ H，h_1 K = h_2 K 当且仅当 h_1(H ∩ K) = h_2(H ∩ K)，且 HK/K ≅ H/(H ∩ K)、[HK : K] = [H : H ∩ K]；(2) (H × K)/Δ ≅ HK（其中 Δ = {(h, h^{-1}) : h ∈ H ∩ K}），且 |H| · |K| = |HK| · |H ∩ K|。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3070.claim_6": {
+   "id": "A3070.claim_6",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Theorem 4.2",
+   "original": "If $\\gcd(n_1, n_2)=1$, $N_0=\\frac{r-1}{q-1}$, $d_1=\\gcd(N_0, N_1)$, $d_2=\\gcd(N_0, N_2)$, and $d=\\gcd(\\frac{N_0N_2}{d_2}, N_1)$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2)}$ is given by Table 1.",
+   "plain": "设 r = q^m，r - 1 = n_1 N_1 = n_2 N_2，gcd(n_1, n_2) = 1（不附加额外下界），N_0 = (r-1)/(q-1)，d_1 = gcd(N_0, N_1)，d_2 = gcd(N_0, N_2)，d = gcd(N_0 N_2 / d_2, N_1)。按论文证明中的参数计数口径（对全部 r^2 个参数对 (a, b) ∈ F_r × F_r 统计码字 c(a, b) 的汉明重量频数，即文中证明每段“This value occurs ... times”的精确含义），其重量分布精确由 Table 1 给出。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3070.claim_7": {
+   "id": "A3070.claim_7",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Corollary 4.7",
+   "original": "Note that $c(a_1, b)=c(a_2, b)$ if $\\mathrm{Tr}_{r/q}(a_1)=\\mathrm{Tr}_{r/q}(a_2)$. Then the weight distribution of $\\mathcal C_{(q, m, 1, n_2)}$ is given by Table 2.",
+   "plain": "设 r = q^m，r - 1 = n_2 N_2（n_1 = 1，不附加 n_2 > 1），N_0 = (r-1)/(q-1)，d_2 = gcd(N_0, N_2)，α_q = α^{N_0} 为 F_q^* 生成元。按推论陈述与证明的迹参数计数口径（对全部 q r 个参数对 (ω, b) ∈ F_q × F_r 统计 (ω + Tr_{r/q}(b g_2^i))_i 的汉明重量频数；注：Table 2 标题误印为 C_{(q,m,n_1,1)}，依正文与表内行式采用 n_2, N_2, d_2），其重量分布精确由 Table 2 给出。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3070.claim_8": {
+   "id": "A3070.claim_8",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Theorem 5.1",
+   "original": "If $\\gcd(n_1, n_2)=1$, $N_0=\\frac{r-1}{q-1}$, $d_1=\\gcd(N_0, N_1)$, $d_2=\\gcd(N_0, N_2)$, and $d=\\gcd(\\frac{N_0N_2}{d_2}, N_1)$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2, 1)}$ is given by Table 3.",
+   "plain": "设 r = q^m，r - 1 = n_1 N_1 = n_2 N_2，gcd(n_1, n_2) = 1（不附加额外下界），N_0 = (r-1)/(q-1)，d_1 = gcd(N_0, N_1)，d_2 = gcd(N_0, N_2)，d = gcd(N_0 N_2 / d_2, N_1)，α_q = α^{N_0} 为 F_q^* 生成元。按第 5 节证明的迹参数计数口径（因 Tr_{r/q}(c_1) = Tr_{r/q}(c_2) 时码字相同，对全部 q r^2 个参数三元组 (a, b, ω) ∈ F_r × F_r × F_q 统计 (Tr_{r/q}(a g_1^i + b g_2^i) + ω)_i 的汉明重量频数），其重量分布精确由 Table 3 给出。已完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3070.claim_9": {
+   "id": "A3070.claim_9",
+   "form": "A3070",
+   "paper": "1306.5809",
+   "user": "lizaixi01",
+   "label": "Theorem 5.4",
+   "original": "If $q=2$ and $\\gcd(n_1, n_2)=1$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2, 1)}$ is given by Table 4.",
+   "plain": "设 q = 2，r = 2^m，r - 1 = n_1 N_1 = n_2 N_2 且 gcd(n_1, n_2) = 1（不附加额外下界），沿用与 Theorem 5.1 完全一致的迹参数三元组 (a, b, ω) ∈ F_r × F_r × F_2 计数口径（原文证明称 Table 4 直接由 Table 3 导出）。按印刷版忠实形式化并已证伪：Table 4 最后两行将频数误印为 (r - 1)/N_2（漏掉了因子 n_1 = (r - 1)/N_1，正确参数频数应为 (r - 1)^2 / (N_1 N_2)）。取论文自身 Example 5.5 的参数 (q, m, n_1, n_2) = (2, 4, 5, 3)（r = 16, N_1 = 3, N_2 = 5），Table 4 所有行频数之和为 152，而参数三元组总数为 2 r^2 = 512（即使按去重码字数亦为 2^7 = 128 ≠ 152），严格矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3070,
+    "at": "2026-12-13T08:52:09Z",
+    "module": "Audit.A3070",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
