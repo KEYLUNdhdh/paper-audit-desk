@@ -52942,6 +52942,37 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3272": {
+   "id": "A3272",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "issue": 3272,
+   "at": "2026-12-13T13:13:32Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Construction 2.2",
+     "why": "这是图族 F 的定义（对每个 i ∈ [d,D−1]，V_i 中恰有一个顶点在 V_{i+1} 里恰有一个邻居），不是命题。它已经被写成谓词 InFamily（见 claims.lean），供 Theorem 2.7（claim_4）的等号情形使用，所以不需要单独作 claim。"
+    },
+    {
+     "label": "Example 2.3",
+     "why": "Example 2.3 断言 Construction 2.2 的族非空（存在这样的 F_{d,D}）。它的构造依赖 V_i 取 K_1、补图 P_3 + (d−1)/2 K_2、K_{i+1} − e 这些具体图，并且最后一步『在 V_i 与 V_{i+1} 之间加边，使每个顶点的度正好是 j』没有指定唯一的配对方式；在 Lean 里既没有这些具体图的现成定义（Mathlib 无 P_3 + (d−1)/2 K_2 的补图），也无法把『加边使度正好为 j』唯一确定成一个构造，所以写不成忠实的命题。"
+    },
+    {
+     "label": "Introduction, cited results (Aouchiche-Hansen-Zheng, Shearer, Alon, Bollobas-Erdos, Caporossi-Gutman-Hansen-Pavlovic, Randic, Li-Shi survey)",
+     "why": "第 1 节引用的都是他人结果：Aouchiche-Hansen-Zheng 的 R(G) ≥ d/(d+D)·n（本文改进的对象）、Shearer 的 R(G) ≥ √|V|/2、Alon 的 √|V| − 8、Bollobas-Erdos 的 R(G) ≥ √(n−1)（星图取等）、Caporossi-Gutman-Hansen-Pavlovic 用线性规划给出的 Randic 指数刻画，以及 Randic 原始定义与 Li-Shi 综述。这些是引用而非本文结论。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -280506,6 +280537,141 @@
    "reports": [],
    "result": null,
    "open": "已完成算术投影定理与维数结论的独立陈述。原文引用 Bourgain 的离散切片估计来从投影上界推出两种维数界；尚缺从球覆盖到有限切片、再到 Hausdorff 覆盖的正式论证。"
+  },
+  "A3272.claim_1": {
+   "id": "A3272.claim_1",
+   "form": "A3272",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.4",
+   "original": "If $G$ is an $n$-vertex graph without isolated vertices, then $$R(G) = \\frac n2 - \\sum_{uv \\in E(G)} \\frac 12\\left(\\frac 1{\\sqrt{d(u)}} -\\frac 1{\\sqrt{d(v)}} \\right)^2.$$",
+   "plain": "照原文写。两点读法：(1) Lean 里 R 用有序对定义 R = (1/2) Σ_u Σ_{v∈N(u)} 1/√(d(u)d(v))，每条边被两个方向各算一次再乘 1/2，因此右边的 Σ_{uv∈E} ½(1/√d(u) − 1/√d(v))² 写成 (1/4) Σ_u Σ_{v∈N(u)} (1/√d(u) − 1/√d(v))²（同样每边算两次，系数 1/4 = ½·½）。(2) 无孤立点写成 ∀ v, d(v) ≠ 0。hgt v 记 1/√d(v)，d(v) = nb G v 的基数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3272,
+    "at": "2026-12-13T13:13:32Z",
+    "module": "Audit.A3272",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3272.claim_2": {
+   "id": "A3272.claim_2",
+   "form": "A3272",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Observation 2.6",
+   "original": "For $1 \\le x < y < z$, we have $$\\left(\\frac 1{\\sqrt{x}} - \\frac 1{\\sqrt{z}} \\right)^2 > \\left(\\frac 1{\\sqrt{x}} - \\frac 1{\\sqrt{y}} \\right)^2 + \\left(\\frac 1{\\sqrt{y}} - \\frac 1{\\sqrt{z}} \\right)^2.$$",
+   "plain": "原文只说 1 ≤ x < y < z，没写 x,y,z 是整数；论文里它们取度数（正整数），但两边只用到 1/√x 的单调性和代数恒等式，对实数同样成立，所以写成实数的 ∀（比只写整数更一般，不是弱化）。三个条件 1 ≤ x、x < y、y < z 与原文一致；不等号是严格的，与原文一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3272,
+    "at": "2026-12-13T13:13:32Z",
+    "module": "Audit.A3272",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3272.claim_3": {
+   "id": "A3272.claim_3",
+   "form": "A3272",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.1",
+   "original": "If $G$ is an $n$-vertex graph with minimum degree $d$ and maximum degree $D$, then $R(G) \\ge \\frac{\\sqrt{dD}}{d+D}n$. Equality holds only when $G$ is an $n$-vertex $(d,D)$-biregular.",
+   "plain": "「最小度 d、最大度 D」照原文拆成四条：∀v, d ≤ d(v)；∀v, d(v) ≤ D；存在度为 d 的顶点；存在度为 D 的顶点（论文的 d、D 是正整数且 d < D，见摘要，这里也带上了 0 < d 与 d < D）。(d,D)-biregular 照原文定义写成 IsBiregular：存在两个部分 A、B，互不相交、并集是全部顶点，A 上所有顶点度为 d、B 上所有顶点度为 D，且每条边都跨 A、B。等号情形是「等号成立 ⟹ biregular」这个单向蕴含，与原文的 Equality holds only when 一致。证明没走原文的 m_{ij} 记账，而是用逐边不等式：对 d ≤ i,j ≤ D 有 √(dD)(i+j) ≤ (d+D)√(ij)（等价于 (Di−dj)(di−Dj) ≤ 0），于是每条边 1/√(d(u)d(v)) ≥ √(dD)/(d+D)·(1/d(u)+1/d(v))，再用握手恒等式 Σ_u Σ_{v∈N(u)} 1/d(u) = n = Σ_u Σ_{v∈N(u)} 1/d(v) 求和，得到 R ≥ √(dD)/(d+D)·n；误差项逐项非负，等号成立迫使每条边两端度数为 d 与 D，从而 biregular。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3272,
+    "at": "2026-12-13T13:13:32Z",
+    "module": "Audit.A3272",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3272.claim_4": {
+   "id": "A3272.claim_4",
+   "form": "A3272",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.7",
+   "original": "If $G$ is an $n$-vertex connected graph with minimum degree $d$ and maximum degree $D$, then $$R(G) \\le \\frac n2- \\sum_{i=d}^{D-1}\\frac 12 \\left( \\frac 1{\\sqrt{i}} - \\frac 1{\\sqrt{i+1}}\\right)^2.$$ Equality holds only for $G \\in {\\cal F}$.",
+   "plain": "连通性用 G.Connected；最小/最大度同 claim_3 拆成四条存在性与界。等号情形里的族 F 照 Construction 2.2 的定义写成 InFamily：对每个 i ∈ [d,D−1]，恰有一个度为 i 的顶点在 V_{i+1} 中恰有一个邻居。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在把连通性变成路径、再沿路径做望远镜求和这一步，以及等号情形的族 F 判定。思路照原文并用更短的路线：由 Theorem 2.4 把 R 写成 n/2 减去全体边的误差和，取一条从度 d 顶点到度 D 顶点的路径 P，在 P 上用 1/sqrt(x) 的增量单调性把每段的 (1/sqrt(d(x_i)) - 1/sqrt(d(x_{i+1})))^2 与区间 [d(x_i), d(x_{i+1})] 上 ½(1/sqrt j - 1/sqrt(j+1))^2 之和比较（这一步是「区间和 ≤ 端点差平方」，即 (Σa)^2 ≥ Σa^2），再把区间用前缀和 F(t) = Σ_{i<t} ½(1/sqrt i - 1/sqrt(i+1))^2 与三角不等式串起来：Σ_k ½(...)^2 ≥ Σ_k |F(e_{k+1}) - F(e_k)| ≥ |F(D) - F(d)|。已完成并编译通过的部分（见同目录 thm27.lean）：1/sqrt 的单调性、相邻增量非负，以及核心的单步界 core : Σ_{i∈Icc p (q-1)} ½(gs i - gs (i+1))^2 ≤ ½(gs p - gs q)^2（用 Finset.sum_Icc_sub 与 Finset.sum_sq_le_sq_sum_of_nonneg，后者 Mathlib 里已有，不必手写）。剩余两块：(1) 前缀和望远镜（Finset.sum_range_sub + abs_sum_le_sum_abs + F 单调）；(2) 图管线 —— SimpleGraph.Connected.preconnected 给 Walk，Walk.toPath 得边不重复的路径，路径边 ⊆ G.edgeFinset，再用 Finset.sum_le_sum_of_subset_of_nonneg；卡点在「路径边两两不同 ⇒ Finset 单射 ⇒ sum_image」（备选：直接在 Walk.edges 这个 List/Multiset 上求和再证等于 edgeFinset 的和）。等号情形（只有 G ∈ F 才取等）是另一块：需要对误差项做等号分析（每条不在路径上的边两端度数相同、路径上相邻度差为 0 或 1），并用 Construction 2.2 的族 F（已写成 InFamily）收尾。没做系统的数值反例搜索；从文献与定理结构看这个上界应当成立，卡点纯在形式化。"
+  },
+  "A3272.claim_5": {
+   "id": "A3272.claim_5",
+   "form": "A3272",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Lemma 2.5",
+   "original": "If the graph $F_{d,D}$ in Example~\\ref{ex} has $n$ vertices, then $$R(F_{d,D})=\\frac n2- \\sum_{i=d}^{D-1}\\frac 12 \\left( \\frac 1{\\sqrt{i}} - \\frac 1{\\sqrt{i+1}}\\right)^2.$$",
+   "plain": "原文写的是 Example 2.3 构造出的图 $F_{d,D}$ 有 $n$ 个顶点时的等式。Example 2.3 的构造是「在 $V_i$ 与 $V_{i+1}$ 之间加边，使每个顶点的度正好是 $j$」，并没有指定唯一的配对方式，所以 $F_{d,D}$ 本身没有被原文唯一定义成一个图；本形式化用谓词 IsF 刻画该族的一般成员：(1) 最小度 $d$、最大度 $D$，且两者都取到；(2) 对每个 $i\\in[d,D-1]$ 有一条「相邻层」边 conn i，两端度数恰为 $i$ 与 $i+1$；(3) 每条两端度数不同的边都是某个 conn i 或它的反向。第 (3) 条正是原文 Lemma 2.5 证明里的那句话「恰有 $D-d$ 条两端度数不同的边，且对这样的边若 $d(v)>d(u)$ 则 $d(v)=d(u)+1$」；反过来 IsF 也蕴含 Construction 2.2 对族 $\\cal F$ 的刻画（每个 $i\\in[d,D-1]$ 恰有一个度为 $i$ 的顶点在 $V_{i+1}$ 中恰有一个邻居），这一步也证了（claims.lean 里的 isF_construction），所以 IsF 是「该族的一般成员」，不是把结论偷偷加强。等式的写法与原文逐字一致：$n$ 写成 Fintype.card V，$R$ 的定义与 claim_1 相同（有序对求和），右边是 $\\sum_{i\\in[d,D-1]}\\frac12(1/\\sqrt i-1/\\sqrt{i+1})^2$。证明路线：由 claim_1（Theorem 2.4 的恒等式）把待证等式化成计数等式 $\\sum_u\\sum_{v\\in N(u)}(gs\\,d(u)-gs\\,d(v))^2=2\\sum_{i\\in[d,D-1]}(gs\\,i-gs\\,(i+1))^2$（其中 $gs\\,t=1/\\sqrt t$）；两端度数不同的有序对恰好是 conn i 与它的反向（每个 $i$ 两个方向，共 $2(D-d)$ 个），其余有序对两端度数相同、贡献为 0，于是计数等式成立，再代回即得 Lemma 2.5。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3272,
+    "at": "2026-12-13T13:13:32Z",
+    "module": "Audit.A3272",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
   }
  }
 }
