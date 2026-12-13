@@ -1,6 +1,11 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight, FileCode, HandHeart, Megaphone, Scale, Server, Share2, Wrench } from 'lucide-react'
+import { useReturning, useVisitState } from '../lib/useVisit'
+import { useRowMotion } from '../lib/useRowMotion'
+import PreviewList from '../components/PreviewList'
+import { useSelectionRail } from '../lib/useSelectionRail'
+import { NoMatch } from '../components/Panel'
+import { useEffect, useMemo, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import { FileCode, HandHeart, Megaphone, Scale, Server, Share2, Wrench } from 'lucide-react'
 import { useData } from '../lib/useData'
 import { fmtDate, fmtInt, num, str, term } from '../lib/format'
 import { AI4MATH_NOTE, compositionFor, FAME_EXAMPLES, SCORE_RULES, type Composition } from '../lib/score'
@@ -13,11 +18,13 @@ import SearchInput from '../components/SearchInput'
 import Skeleton from '../components/Skeleton'
 import ErrorBar from '../components/ErrorBar'
 import ScoreBreakdown from '../components/ScoreBreakdown'
+import RankRow from '../components/RankRow'
 import PioneerBadge, { pioneerNo } from '../components/PioneerBadge'
 import RecentClaims from '../components/RecentClaims'
 import AgentBoard from '../components/AgentBoard'
 import { GITHUB, helpIssueUrl, SITE, userPath } from '../lib/site'
 import type { Badge, LeaderboardEntry } from '../lib/types'
+import '../styles/people-chapters.css'
 
 const HELPS: Array<{
   icon: typeof HandHeart
@@ -37,7 +44,7 @@ const HELPS: Array<{
   {
     icon: FileCode,
     title: 'Lean 形式化',
-    text: '把论文的结论写成 Lean 命题（不写证明），用 desk.py formalise 提交，有反例就一起附上。审核、第二版和等价都由审计台 AI 做。审完一篇 20 分、找到一个问题再加 30，都乘知名度倍数。',
+    text: '把论文的结论写成 Lean 命题，附上证明或反例。审计台会审核提交的内容、独立重写命题并验证等价。',
     href: SITE + '/prompt/lean-zh.md',
     label: '看 Lean 提示词',
   },
@@ -85,12 +92,31 @@ export default function Community() {
     ['leaderboard', 'badges', 'lean_credits', 'agents', 'activity'],
     ['leaderboard', 'badges'],
   )
-  const [rankQ, setRankQ] = useState('')
-  const [allQ, setAllQ] = useState('')
-  const [allRank, setAllRank] = useState(false)
+  const { hash, state } = useLocation()
+  // A profile links to the same cumulative position, even outside the top five.
+  const rankUser = typeof state?.rankUser === 'string' ? state.rankUser : ''
+  const returning = useReturning()
+  useEffect(() => {
+    if (loading || returning || (hash !== '#pioneers' && hash !== '#models')) return
+    const frame = requestAnimationFrame(() => {
+      const heading = document.getElementById(hash.slice(1) + '-title')
+      if (!heading) return
+      if (hash === '#pioneers') {
+        heading.tabIndex = -1
+        heading.focus({ preventScroll: true })
+      }
+      heading.scrollIntoView({ block: 'start', behavior: 'instant' })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [hash, loading, returning])
+  const [rankQ, setRankQ] = useVisitState('rankQ', rankUser)
+  const [allQ, setAllQ] = useVisitState('allQ', '')
+  const [allRank, setAllRank] = useVisitState('allRank', false)
   const [rulesOpen, setRulesOpen] = useState(false)
   // 默认看本月榜：每月从零比，后来的人也追得上；总榜一键切换
-  const [period, setPeriod] = useState<'month' | 'all'>('month')
+  const [period, setPeriod] = useVisitState<'month' | 'all'>('period', rankUser ? 'all' : 'month')
+  const rail = useSelectionRail(period)
+  const [leaders, captureOrder] = useRowMotion(':scope > .leader-row', period)
 
   const view = useMemo(() => {
     const month = ymd(cnToday()).slice(0, 7)
@@ -117,6 +143,7 @@ export default function Community() {
   }, [data, period])
 
   const { board, pioneers, pioneerByUser, compositionByUser } = view
+  const peak = Math.max(0, ...board.map(b => b.month ?? num(b.points)))
   const q = term(rankQ)
   const rankHits = board.filter((b) => !q || term(b.user).includes(q))
   // 抽屉里单独搜索：在抽屉里输入不该把背后的榜单也过滤掉。
@@ -129,38 +156,21 @@ export default function Community() {
   }
 
   return (
-    <div>
+    <div className="community-page">
       {error && <div className="wrap pt-6"><ErrorBar onRetry={retry} /></div>}
 
       <PageHero
         title="贡献榜"
-        lede={
-          <>
-            用 AI 把论文写成 Lean 就得分，按篇算：审完一篇 20 分，证出主定理再加 30，找到一个问题再加 30；全部乘论文的知名度倍数（√引用数 ÷ 3，1～50，里程碑论文保底 ×20，高引按实际更高算）。默认看本月榜，每月从零比。点名字看个人页。
-          </>
-        }
+        lede="月榜每月重置。点用户名看记录，点分数看明细。"
       />
 
       <div className="wrap">
         <Section
           id="rank"
-          title={period === 'month' ? '本月榜' : '总榜'}
-          hint={<span>{q ? rankHits.length + ' 条匹配' : board.length + ' 人上榜'}</span>}
+          title={period === 'month' ? '本月排名' : '总排名'}
+          hint={<span role="status">{q ? rankHits.length + ' 条匹配' : board.length + ' 人上榜'}</span>}
           actions={
             <>
-              <span role="group" aria-label="榜单周期" className="flex gap-2 text-base">
-                {(['month', 'all'] as const).map((p) => (
-                  <button
-                    key={p}
-                    type="button"
-                    aria-pressed={period === p}
-                    className={period === p ? 'text-ink underline underline-offset-4' : 'link-quiet'}
-                    onClick={() => setPeriod(p)}
-                  >
-                    {p === 'month' ? '本月' : '总榜'}
-                  </button>
-                ))}
-              </span>
               <button
                 type="button"
                 className="link-quiet text-base"
@@ -171,25 +181,33 @@ export default function Community() {
               </button>
               {board.length > 5 && (
                 <button type="button" className="link-quiet text-base" onClick={openAll}>
-                  查看全部 {board.length} 人 →
+                  查看全部 {board.length} 人
                 </button>
               )}
             </>
           }
         >
-          <SearchInput value={rankQ} onChange={setRankQ} label="搜索贡献榜" placeholder="搜索 GitHub 用户名" className="mb-4 max-w-md" />
+          <div className="rank-controls">
+            <div className="period-switch" ref={rail} role="group" aria-label="榜单周期">
+              <button type="button" aria-pressed={period === 'month'} onClick={() => { if (period !== 'month') { captureOrder(); setPeriod('month') } }}>本月</button>
+              <button type="button" aria-pressed={period === 'all'} onClick={() => { if (period !== 'all') { captureOrder(); setPeriod('all') } }}>总榜</button>
+            </div>
+            <SearchInput value={rankQ} onChange={setRankQ} label="搜索贡献榜" placeholder="搜索 GitHub 用户名" />
+          </div>
           {loading && !data.leaderboard ? <Skeleton rows={5} /> : (
-            <div>
-              {rankHits.slice(0, q ? undefined : 5).map((b: LeaderboardEntry & { rank?: number }) => (
+            <div ref={leaders} className="leader-list">
+              {rankHits.slice(0, q ? undefined : 5).map((b) => (
                 <LeaderRow
                   key={b.user}
                   entry={b}
+                  peak={peak}
                   pioneer={pioneerByUser.get(term(b.user))}
                   composition={compositionByUser.get(term(b.user))}
                 />
               ))}
               {rankHits.length === 0 && (
-                <p className="py-4 text-base text-dim">{q ? '没有匹配的用户。' : '还没有人上榜。交 Lean 形式化、审核、证明或证伪，就会出现在这里。'}</p>
+                q ? <NoMatch message="没有匹配的用户。" reset={() => setRankQ('')} />
+                  : <p className="py-4 text-base text-dim">还没有人上榜。提交 Lean 形式化、证明或反例后可以获得积分。</p>
               )}
             </div>
           )}
@@ -200,18 +218,18 @@ export default function Community() {
         <Section
           id="pioneers"
           title="审计先驱者"
-          hint={<span>{pioneers.length} 位 · 2026-12-10 前交过 Python 审计</span>}
+          hint={<span>{pioneers.length} 位</span>}
         >
           {pioneers.length ? (
-            <div className="grid min-w-0 grid-cols-1 gap-8 lg:grid-cols-[190px_minmax(0,1fr)] lg:items-start">
-              <p className="order-1 min-w-0 max-w-2xl text-pretty text-base leading-8 text-dim lg:col-start-2 lg:row-start-1">
-                2026-12-10 审计台改为只收 Lean。在这之前交过 Python 审计、或停收时正在审计的每一位，永久获得这个头衔；Python 时期的工作不再计分，以这枚勋章作为荣誉。
+            <div className="pioneers-view">
+              <p className="min-w-0 max-w-2xl text-pretty text-base leading-8 text-dim">
+                在 2026 年 12 月 10 日切换到 Lean 前提交过 Python 审计，或切换时正在审计的参与者，永久保留这枚勋章。早期贡献不计入当前得分。
               </p>
-              <div className="order-2 flex w-full min-w-0 flex-col items-center gap-3 border border-line bg-surface p-4 lg:col-start-1 lg:row-span-2 lg:row-start-1 lg:self-start">
+              <div className="pioneers-badge">
                 <PioneerBadge variant="large" />
                 <p className="num text-[11px] tracking-wide text-dim">2026-12-10 授予</p>
               </div>
-              <ul className="order-3 grid min-w-0 grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:col-start-2 lg:row-start-2">
+              <PreviewList className="pioneers-list" label="先驱者名单" unit="位先驱者">
                 {pioneers.map((b: Badge) => (
                   <li key={b.user} className="min-w-0 bg-bg">
                     <a
@@ -234,7 +252,7 @@ export default function Community() {
                     </a>
                   </li>
                 ))}
-              </ul>
+              </PreviewList>
             </div>
           ) : (
             <p className="text-base text-dim">暂无记录。</p>
@@ -245,19 +263,22 @@ export default function Community() {
 
         <Section id="help" title="一起来做" hint={<span>不只审计，下面每一项都缺人</span>}>
           <div className="grid gap-px bg-line md:grid-cols-2 xl:grid-cols-4">
-            {HELPS.map((h, i) => {
+            {HELPS.map((h) => {
               const Icon = h.icon
               return (
                 <article
                   key={h.title}
-                  className={`flex flex-col bg-bg p-5 ${i === HELPS.length - 1 ? 'md:col-span-2 xl:col-span-2' : ''}`}
+                  className="help-item"
                 >
-                  <Icon size={18} className="text-dim" aria-hidden="true" />
-                  <h3 className="mt-3 font-serif text-lg font-black">{h.title}</h3>
-                  <p className="mt-2 flex-1 text-base leading-7 text-dim">{h.text}</p>
+                  <details>
+                    <summary>
+                      <Icon size={19} aria-hidden="true" />
+                      <h3>{h.title}</h3>
+                    </summary>
+                    <p className="text-base leading-7 text-dim">{h.text}</p>
                   {h.to ? (
                     <Link className="mt-4 inline-flex items-center gap-1 text-base text-mineral hover:underline" to={h.to}>
-                      {h.label} <ArrowRight size={13} />
+                      {h.label}
                     </Link>
                   ) : (
                     <a
@@ -266,9 +287,10 @@ export default function Community() {
                       target="_blank"
                       rel="noreferrer"
                     >
-                      {h.label} <ArrowRight size={13} />
+                      {h.label}
                     </a>
                   )}
+                  </details>
                 </article>
               )
             })}
@@ -276,12 +298,15 @@ export default function Community() {
         </Section>
       </div>
 
-      <Drawer open={allRank} title={`贡献榜 · ${board.length} 人`} onClose={() => setAllRank(false)}>
-        <SearchInput value={allQ} onChange={setAllQ} label="搜索贡献榜" placeholder="搜索 GitHub 用户名" className="mb-3" />
+      <Drawer open={allRank} title={`贡献榜 · ${board.length} 人`} onClose={() => setAllRank(false)}
+        resetOn={allQ}
+        toolbar={<SearchInput value={allQ} onChange={setAllQ} label="搜索贡献榜" placeholder="搜索 GitHub 用户名" />}
+      >
         {allHits.map((b) => (
           <LeaderRow
             key={b.user}
             entry={b}
+            peak={peak}
             pioneer={pioneerByUser.get(term(b.user))}
             composition={compositionByUser.get(term(b.user))}
           />
@@ -298,38 +323,35 @@ export default function Community() {
 
 function LeaderRow({
   entry,
+  peak,
   pioneer,
   composition,
 }: {
-  entry: LeaderboardEntry & { rank?: number; month?: number }
+  entry: LeaderboardEntry & { rank: number; month?: number }
+  peak: number
   pioneer?: Badge
   composition?: Composition
 }) {
+  const showCumulative = entry.month !== undefined && entry.month !== num(entry.points)
+  const points = entry.month ?? num(entry.points)
+  const period = entry.month === undefined ? '累计' : '本月'
   return (
-    <div className="border-b border-line py-3">
-      <div className="flex items-center gap-3">
-        <span className="num w-8 shrink-0 text-right text-xs text-dim">{str(entry.rank)}</span>
-        <Avatar user={entry.user} />
-        <span className="flex min-w-0 flex-1 items-center gap-2">
-          <Link
-            className="min-w-0 truncate text-base hover:underline"
-            title={'@' + entry.user}
-            to={userPath(entry.user)}
-          >
-            @{entry.user}
+    <div className="leader-row">
+      <RankRow linked rank={entry.rank} label={'@' + entry.user} period={period} points={points}
+        identity={<>
+          <Link title={'@' + entry.user} to={userPath(entry.user)}>
+            <span className="leader-avatar" aria-hidden="true"><Avatar user={entry.user} size={38} /></span>
+            <span>@{entry.user}</span>
           </Link>
           {pioneer && <PioneerBadge no={pioneer.no} />}
-        </span>
-        <span className="num shrink-0 text-base">
-          {entry.month !== undefined && (
-            <span className="mr-2 text-xs text-dim">
-              本月 <b className="font-normal text-ink">{fmtInt(entry.month)}</b> · 总
-            </span>
-          )}
-          {fmtInt(entry.points)}<span className="ml-0.5 text-xs text-dim">分</span>
-        </span>
-      </div>
-      <ScoreBreakdown entry={entry} composition={composition} className="pl-11 sm:pl-[82px]" />
+        </>}
+        summary={<>
+          {points < peak && <span>{period}得分为榜首的 {Number((100 * points / peak).toFixed(1))}%</span>}
+          {showCumulative && <span>累计 {fmtInt(entry.points)} 分</span>}
+        </>}
+      >
+        <ScoreBreakdown entry={entry} composition={composition} showCumulative={showCumulative} />
+      </RankRow>
     </div>
   )
 }
@@ -340,7 +362,7 @@ function ScoreRules() {
   return (
     <div className="max-w-2xl">
       <p className="text-base leading-7 text-dim">
-        按篇计分：每人每篇论文每项只算一次，报自己的命题不加分。「找到问题」在审计台 AI 独立写的那一版和你的命题对上时就记分，不用等公示。审核和再写一版都由审计台 AI 做，不计分。全部历史已按这套规则重算（2026-12-12）。
+        按篇计分：每人每篇论文每项只算一次，报告形式化错误不再加分。「找到问题」在审计台 AI 独立写的那一版和你的命题对上时就记分，不用等公示。审核和再写一版都由审计台 AI 做，不计分。全部历史已按这套规则重算（2026-12-12）。
       </p>
       <table className="mt-5 w-full table-fixed border-collapse text-xs">
         <colgroup>
@@ -366,7 +388,7 @@ function ScoreRules() {
         </tbody>
       </table>
       <p className="mt-4 text-xs leading-6 text-dim">
-        倍数 = √引用数 ÷ 3，最低 1、最高 50（引用 {fame}）；里程碑论文保底 ×20（高引按实际更高算）。一篇论文的所有分都乘这个倍数。主定理由审计台 AI 从论文摘要和引言判断。
+        倍数 = √引用数 ÷ 3，最低 1、最高 50（引用 {fame}）。里程碑论文保底 ×20，引用量高时按更高倍数计。一篇论文的所有分都乘这个倍数。主定理由审计台 AI 从论文摘要和引言判断。
       </p>
       <p className="mt-1 text-xs leading-6 text-dim">
         分数按 data/lean_credits.json 明细累加，逐项之和等于榜单总分。{AI4MATH_NOTE}

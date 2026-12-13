@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useReturning, useVisitState } from '../lib/useVisit'
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useData } from '../lib/useData'
 import { fmtInt, relTime } from '../lib/format'
@@ -55,11 +56,12 @@ const newestFirst = (a: ClaimRow, b: ClaimRow): number => stamp(b.at) - stamp(a.
  * 避免首屏为下方区块拉取 claims/tasks/papers/directions。刻意不加载 submissions.json。
  */
 export default function RecentClaims({ ready = true }: { ready?: boolean }) {
+  const returning = useReturning()
   // 先等上方榜单/先驱者渲染出最终高度，否则初始页太短会把本区块错判为"接近视口"。
   const [ref, inView] = useInView<HTMLDivElement>('400px', ready)
   return (
-    <div ref={ref}>
-      {inView ? (
+    <div ref={ref} data-contents-anchor="" tabIndex={-1} aria-label="领取记录" role="group">
+      {inView || returning ? (
         <RecentClaimsBody />
       ) : (
         <Section
@@ -79,9 +81,9 @@ function RecentClaimsBody() {
     ['claims', 'tasks', 'papers', 'directions', 'overview'],
     ['claims'],
   )
-  const [open, setOpen] = useState(false)
-  const [q, setQ] = useState('')
-  const [page, setPage] = useState(1)
+  const [open, setOpen] = useVisitState('claimsOpen', false)
+  const [q, setQ] = useVisitState('claimsQ', '')
+  const [page, setPage] = useVisitState('claimsPage', 1)
 
   const rows = useMemo(() => {
     const titles = new Map<string, string>()
@@ -163,17 +165,18 @@ function RecentClaimsBody() {
         <div data-claim-list>{rows.slice(0, 5).map((row) => <ClaimLine key={row.id} row={row} />)}</div>
       ) : null}
 
-      <Drawer open={open} title={`领取记录 · ${fmtInt(rows.length)} 条`} onClose={() => setOpen(false)}>
-        <SearchInput
+      <Drawer open={open} title={`领取记录 · ${fmtInt(rows.length)} 条`} onClose={() => setOpen(false)}
+        resetOn={safePage + ':' + q}
+        toolbar={<SearchInput
           value={q}
           onChange={search}
           label="搜索领取记录"
           placeholder="搜索用户名、论文编号或标题"
-          className="mb-3"
-        />
+        />}
+        footer={<Pagination page={safePage} pages={pages} total={hits.length} unit="条" onChange={setPage} />}
+      >
         {pageRows.map((row) => <ClaimLine key={row.id} row={row} />)}
         {hits.length === 0 && <p className="py-3 text-base text-dim">没有匹配的记录。</p>}
-        <Pagination page={safePage} pages={pages} total={hits.length} unit="条" onChange={setPage} />
       </Drawer>
     </Section>
   )
@@ -186,8 +189,9 @@ function ClaimLine({ row }: { row: ClaimRow }) {
         <Avatar user={row.user} size={26} />
         <div className="min-w-0 flex-1">
           <Link
+            state={{ fromList: '领取记录' }}
             to={'/results?paper=' + encodeURIComponent(row.id)}
-            className="flex min-w-0 items-baseline gap-2 hover:underline"
+            className="activity-title flex min-w-0 items-baseline gap-2 hover:underline"
             title={row.title || row.id}
           >
             <span className="num shrink-0 text-xs text-dim">{row.id}</span>

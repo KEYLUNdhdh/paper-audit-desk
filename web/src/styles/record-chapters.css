@@ -1,0 +1,107 @@
+/* Match each heading to its sector of the review ring. */
+.published-heading { display:flex; align-items:center; justify-content:space-between; gap:8px; --mark:var(--signal); }
+#reviewing { --mark:var(--plot); }
+#misprint-title { scroll-margin-top:12px; }
+.desk-shell .results-page #lean-title {
+  font:600 clamp(1.25rem,1.8vw,1.625rem)/1.45 var(--sans);
+  letter-spacing:-.025em;
+  margin-block:clamp(48px,6vw,84px) 24px;
+}
+@media(max-width:560px) {
+  .published-heading { position:relative; flex-direction:column; align-items:start; gap:2px; }
+  .published-heading .stage-return { position:absolute; right:0; top:0; }
+  .published-total { padding-left:1.43rem; }
+}
+.findings-page :is(#lean-confirmed-title,.evidence-list h3) {
+  display:flex; align-items:center; min-height:44px;
+}
+.findings-page :is(#lean-confirmed-title,.evidence-list h3)::before {
+  content:""; flex:none; width:.44em; height:.44em; background:var(--mark); margin-right:.55em; border-radius:50%;
+}
+.findings-page .stage-return {
+  display:grid; place-items:center; width:44px; height:44px; border-radius:50%;
+  background:var(--surface); color:var(--ink-2); flex-shrink:0;
+}
+.evidence-list > .stage-return { float:right; margin-left:10px; }
+.findings-page .stage-return:is(:hover,:focus-visible) { color:var(--primary); background:var(--surface-2); }
+.findings-page .review-key button > svg { flex:none; color:var(--dim); }
+.findings-page .review-key button[data-active=true] > svg { color:var(--primary); }
+.findings-page .review-key button:disabled > svg { visibility:hidden; }
+.findings-page .review-ring svg { overflow:visible; }
+.findings-page .evidence-steps li[data-done=true] svg {
+  background:var(--primary); color:var(--bg); border-color:var(--primary);
+}
+.findings-page .review-papers li:is(:hover,:focus-within) > .num,
+.desk-shell .findings-page .evidence-item[open] summary .paper-link { color:var(--primary); }
+.desk-shell .findings-page .review-filters button { min-height:44px; }
+
+/* Keep the focusable filter buttons still; slide just the paper behind them. */
+@media(min-width:801px) {
+  .results-page .lean-views {
+    --gutter:clamp(12px,1.75vw,28px); gap:var(--gutter); position:relative; isolation:isolate;
+    grid-template-columns:repeat(var(--filter-count),minmax(0,1fr));
+  }
+  .results-page .lean-views::before {
+    content:""; position:absolute; z-index:-1; left:0; top:0; bottom:0; pointer-events:none;
+    width:calc((100% + var(--gutter)) / var(--filter-count) - var(--gutter));
+    background:color-mix(in srgb,var(--primary) 38%,var(--bg)); border-radius:18px;
+    transform:translate(calc((100% + var(--gutter)) * var(--filter-index)),5px) rotate(-3deg);
+  }
+  .desk-shell .results-page .lean-views button {
+    position:relative; padding:21px clamp(14px,1.5vw,24px); gap:12px;
+  }
+  .results-page .lean-views button > svg { position:absolute; bottom:25px; right:10%; color:var(--dim); }
+  .results-page .lean-views button[aria-pressed=true] > svg { color:var(--bg); }
+  .desk-shell .results-page .lean-views button[aria-pressed=true] {
+    background:color-mix(in srgb,var(--primary) 17%,var(--ink)); border-color:transparent;
+  }
+}
+.paper-options button > span:first-child,.results-page .claim-evidence { display:inline-flex; align-items:center; gap:10px; }
+.paper-options button > span:first-child svg { color:var(--primary); flex:none; }
+.results-page .claim-evidence {
+  font-size:.9125rem; min-height:40px; gap:6px; color:var(--primary); font-weight:540;
+}
+.desk-shell .results-page .lean-ledger details[open] .claim-count { color:var(--primary); }
+
+@media(max-width:800px) {
+  .desk-shell .results-page .density-switch button { height:44px; }
+  .desk-shell .results-page .claim-body a { display:inline-flex; align-items:center; min-height:40px; }
+  .desk-shell .results-page .claim-body .link-quiet { font-size:.875rem; }
+}
+@media(max-width:390px) {
+  .findings-page .review-key button > svg { display:none; }
+  .paper-options button { padding-inline:10px; gap:7px; }
+  .paper-options button > span:first-child { gap:7px; font-size:.9375rem; }
+}
+
+@media(prefers-reduced-motion:no-preference) {
+  .results-page .lean-views::before { transition:transform .38s var(--settle); }
+  .results-page .lean-views button > svg, .review-key button > svg,
+  .stage-return svg,.claim-evidence svg { transition:transform .25s var(--settle),color .2s; }
+  .results-page .lean-views button[aria-pressed=true] > svg { transform:rotate(-8deg) scale(1.13); }
+  .results-page .claim-evidence:is(:hover,:focus-visible) svg { transform:translateX(4px); }
+  .findings-page .review-key button[data-active=true] > svg { transform:translateY(3px); }
+  .stage-return:is(:hover,:focus-visible) svg { transform:translateY(-3px); }
+  .findings-page .review-ring circle[pathLength] { animation:trace-stage .7s var(--settle) backwards; }
+  .findings-page :is(#lean-confirmed-title:focus,.evidence-list:focus h3)::before {
+    animation:locate-stage 1.25s var(--settle) .32s;
+  }
+  .findings-page .review-papers { animation:none; }
+  .results-page .lean-summary strong { display:inline-block; }
+  .findings-page .review-papers > li:nth-child(-n+4),
+  .results-page .lean-summary strong,.results-page .phone-filter > svg:first-child,
+  .results-page .lean-ledger details[open] .claim-body > ul > li:nth-child(-n+4),
+  .findings-page .evidence-item[open] .evidence-steps li {
+    animation:show-record .32s calc(var(--order,0) * 55ms) var(--settle) backwards;
+  }
+  :is(.review-papers,.evidence-steps,.claim-body > ul) > li:nth-child(2) { --order:1; }
+  :is(.review-papers,.evidence-steps,.claim-body > ul) > li:nth-child(3) { --order:2; }
+  :is(.review-papers,.evidence-steps,.claim-body > ul) > li:nth-child(4) { --order:3; }
+  .findings-page .evidence-item[open] [data-done=true] svg path {
+    stroke-dasharray:24; animation:check-evidence .35s calc(.16s + var(--order,0) * 55ms) ease-out backwards;
+  }
+  @keyframes trace-stage { from { stroke-dasharray:0 1; } }
+  @keyframes check-evidence { from { stroke-dashoffset:24; } }
+  @keyframes locate-stage { 0%,100% { box-shadow:0 0 transparent; } 43% { box-shadow:0 0 0 8px color-mix(in srgb,var(--mark) 21%,transparent); } }
+  @keyframes show-record { from { opacity:.14; translate:0 9px; } }
+}

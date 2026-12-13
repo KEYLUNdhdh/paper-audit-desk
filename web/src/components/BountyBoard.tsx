@@ -65,7 +65,6 @@ export default function BountyBoard({
     <>
       <Section
         id="bounty"
-        className="scroll-mt-24"
         title={title}
         hint={hint}
         actions={
@@ -84,12 +83,12 @@ export default function BountyBoard({
               <BountyLedgerRow key={entry.id} entry={entry} onClaim={setPicked} />
             ))}
             {spot.length > 0 && (
-              <>
-                <p className="mt-6 mb-1 text-xs tracking-wide text-dim">知名作者与里程碑论文 · 优先审计</p>
+              <details className="bounty-extra">
+                <summary>知名作者与里程碑论文 · {spot.length} 篇</summary>
                 {spot.map((entry) => (
                   <BountyLedgerRow key={entry.id} entry={entry} onClaim={setPicked} className="ledger-spot" />
                 ))}
-              </>
+              </details>
             )}
           </div>
         ) : (
@@ -108,8 +107,8 @@ export default function BountyBoard({
           </>
         }
         onClose={closeList}
-      >
-        <SearchInput
+        resetOn={current + ':' + query}
+        toolbar={<SearchInput
           value={q}
           onChange={(v) => {
             setQ(v)
@@ -117,10 +116,10 @@ export default function BountyBoard({
           }}
           label="搜索赏金榜"
           placeholder="搜索编号、标题或作者标签"
-          className="mb-3"
-        />
+        />}
+        footer={<Pagination page={current} pages={pages} onChange={setPage} total={hits.length} unit="篇" />}
+      >
         <p className="mb-1 text-xs leading-6 text-dim">按引用数降序；有历史线索的在行尾标出。</p>
-        <Pagination page={current} pages={pages} onChange={setPage} total={hits.length} unit="篇" />
         {pageRows.length ? (
           <div>
             {pageRows.map((entry) => (

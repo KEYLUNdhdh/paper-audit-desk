@@ -1,15 +1,23 @@
-import { useDeferredValue, useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import Section from './Section'
+import { useVisitState } from '../lib/useVisit'
+import { useRowMotion } from '../lib/useRowMotion'
+import { useSelectionRail } from '../lib/useSelectionRail'
+import { NoMatch } from './Panel'
+import { useDeferredValue, useMemo, useRef, useState, type CSSProperties } from 'react'
+import Drawer from './Drawer'
+import { ArrowRight, Check, ChevronDown, CircleCheck, Clock3, Files, List, ScanSearch, Send, Rows3, SlidersHorizontal } from 'lucide-react'
+import { Link, useSearchParams } from 'react-router-dom'
 import SearchInput from './SearchInput'
 import Pagination from './Pagination'
 import Skeleton from './Skeleton'
 import Tag from './Tag'
 import MathText from './MathText'
 import PaperLink from './PaperLink'
-import { fmtInt, str } from '../lib/format'
-import { arxivUrl, issueUrl, LEAN_PROCESS, newIssueUrl } from '../lib/site'
+import { str } from '../lib/format'
+import { isLeanDone } from '../lib/desk'
+import { arxivUrl, issueUrl, newIssueUrl } from '../lib/site'
 import {
+  filterLeanEntries,
+  type LeanFilter,
   leanClaimNotices,
   leanFileUrl,
   leanFormEntries,
@@ -22,164 +30,230 @@ import {
 import type { LeanClaim, LeanData, LeanFormSkipped } from '../lib/types'
 
 const PAGE_SIZE = 20
+const all = { key: 'all', name: '全部记录', unit: '份', Icon: Files } as const
+const filters = [
+  { key: 'forms', name: '参与者提交', unit: '份', Icon: Send },
+  { key: 'frozen', name: '待证明', unit: '条', Icon: Clock3 },
+  { key: 'proved', name: '已证明', unit: '条', Icon: CircleCheck },
+  { key: 'done', name: '问题已公示', unit: '条', Icon: ScanSearch },
+] as const
+const densityKey = 'desk.lean.compact'
 
-export default function LeanPropositions({
-  lean,
-  titles,
-  loading = false,
-  heading = true,
-  title = 'Lean 命题',
-  hint = '参与者写成 Lean 的论文结论 · 审计台 AI 审核冻结，形式化者附的反例由 CI 自动判定',
-  initialQuery = '',
-}: {
+export default function LeanPropositions({ lean, titles, published, loading = false, emptyPaper }: {
+  emptyPaper?: React.ReactNode
   lean?: LeanData | null
   titles: Record<string, string>
+  published: ReadonlySet<string>
   loading?: boolean
-  /** 页面自己已有 h1 时传 false，只保留 KPI / 搜索 / 列表。 */
-  heading?: boolean
-  title?: React.ReactNode
-  hint?: React.ReactNode
-  /** 深链（?paper=编号）带进来的搜索词；变了就跟着换。 */
-  initialQuery?: string
 }) {
-  const [q, setQ] = useState(initialQuery)
-  const [seen, setSeen] = useState(initialQuery)
-  if (seen !== initialQuery) {
-    setSeen(initialQuery)
-    setQ(initialQuery)
+  const [params, setParams] = useSearchParams()
+  const [choosing, setChoosing] = useState(false)
+  const q = params.get('paper') ?? params.get('q') ?? ''
+  const filter: LeanFilter = filters.find(f => f.key === params.get('filter'))?.key ?? 'all'
+  const page = Math.max(1, Math.trunc(Number(params.get('page'))) || 1)
+  const sort = params.get('sort') === 'oldest' ? 'oldest' : 'newest'
+  const anchor = useRef<HTMLDivElement>(null)
+  const [compact, setCompact] = useState(() => {
+    try { return localStorage.getItem(densityKey) === '1' } catch { return false }
+  })
+  const [ledger, captureRows] = useRowMotion(':scope > details', [filter, sort, compact, page].join('-'))
+  function chooseDensity(value: boolean) {
+    if (value === compact) return
+    captureRows()
+    setCompact(value)
+    try { localStorage.setItem(densityKey, value ? '1' : '0') } catch { /* 本地存储不可用时只保留本次选择 */ }
   }
-  const [page, setPage] = useState(1)
+  function update(changes: Record<string, string>, replace = false) {
+    if ('filter' in changes || 'sort' in changes || 'page' in changes) captureRows()
+    const next = new URLSearchParams(params)
+    next.delete('section')
+    next.delete('page')
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value)
+      else next.delete(key)
+    }
+    setParams(next, { replace, state: { editingList: true } })
+  }
+
+  const rail = useSelectionRail(compact)
   const query = useDeferredValue(q)
   const kpis = useMemo(() => leanKpis(lean), [lean])
   const entries = useMemo(() => leanFormEntries(lean, titles), [lean, titles])
-  const hits = useMemo(() => searchLeanEntries(entries, query), [entries, query])
-
+  const filtered = useMemo(() => filterLeanEntries(entries, filter, lean), [entries, filter, lean])
+  const hits = useMemo(() => {
+    const matches = searchLeanEntries(filtered, query)
+    return sort === 'oldest' ? [...matches].sort((a, b) => a.issue - b.issue) : matches
+  }, [filtered, query, sort])
+  const activeIndex = filters.findIndex(f => f.key === filter)
+  const active = filters[activeIndex]
+  const ActiveIcon = active?.Icon ?? SlidersHorizontal
+  const byClaim = filter !== 'all' && filter !== 'forms'
   const pages = Math.max(1, Math.ceil(hits.length / PAGE_SIZE))
   const current = Math.min(page, pages)
   const pageRows = hits.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
 
-  const body = loading && !lean ? (
-    <Skeleton rows={5} height={88} />
-  ) : (
-    <>
-      <div className="grid grid-cols-2 gap-px bg-line sm:grid-cols-4" aria-label="Lean 命题读数">
-        <Kpi value={kpis.forms} label="份参与者提交" />
-        <Kpi value={kpis.frozen} label="条审核通过、等人证明" tone="amber" />
-        <Kpi value={kpis.proved} label="条已证明成立" tone="mineral" />
-        <Kpi value={kpis.done} label="条问题已公示" tone="vermilion" />
-      </div>
-
-      <SearchInput
-        value={q}
-        onChange={(v) => {
-          setQ(v)
-          setPage(1)
-        }}
-        label="搜索 Lean 命题"
-        placeholder="搜索编号、论文号、标题或结论"
-        className="mt-5 max-w-md"
-      />
-
-      {entries.length ? (
-        <>
-          {pageRows.length ? (
-            <div className="mt-4 border-t border-line">
-              {pageRows.map((entry) => (
-                <LeanFormRow key={entry.id} entry={entry} lean={lean} />
-              ))}
+  if (loading && !lean) return <Skeleton rows={5} height={88} />
+  return (
+    <section id="lean" aria-label="Lean 命题列表" data-density={compact ? 'compact' : 'comfortable'}>
+      <button className="phone-filter" type="button" aria-haspopup="dialog" aria-expanded={choosing}
+        onClick={() => setChoosing(true)}>
+        <ActiveIcon key={filter + '-icon'} size={18} aria-hidden="true" />
+        <span>{active?.name ?? '全部记录'}</span>
+        <b key={filter}>{active ? kpis[active.key] + ' ' + active.unit : entries.length + ' 份'}</b>
+        <ChevronDown size={16} aria-hidden="true" />
+      </button>
+      <aside className="lean-views" aria-label="筛选记录"
+        style={{ '--filter-index': activeIndex + 1, '--filter-count': filters.length + 1 } as CSSProperties}>
+        <h2 className="sr-only">提交记录</h2>
+        <button type="button" aria-pressed={!active} onClick={() => update({ filter: '' })}>
+          <Files size={19} aria-hidden="true" />全部记录 <span>{entries.length} 份</span>
+        </button>
+        <div role="group" aria-label="Lean 命题读数">
+          {filters.map(({ key, name, unit, Icon }) => (
+            <div key={key} className="lean-filter">
+              {key === 'frozen' && <h2 className="sr-only">按命题状态</h2>}
+              <button type="button" aria-pressed={filter === key}
+                onClick={() => update({ filter: filter === key ? '' : key })}>
+                <Icon size={19} aria-hidden="true" />{name} <span>{kpis[key]} {unit}</span>
+              </button>
             </div>
-          ) : (
-            <p className="mt-4 py-6 text-sm text-dim">没有匹配的 Lean 命题。</p>
+          ))}
+        </div>
+        <p className="sr-only">以上是全站统计。全部记录包含 AI 第二版和整篇跳过的提交。</p>
+      </aside>
+
+      <div className="lean-main">
+        <div className="lean-tools">
+          <SearchInput value={q} onChange={value => update({ paper: '', q: value }, true)}
+            label="搜索 Lean 命题" placeholder="编号、标题、命题或提交者" />
+          <select aria-label="按提交编号排序" value={sort}
+            onChange={e => update({ sort: e.target.value === 'newest' ? '' : 'oldest' })}>
+            <option value="newest">最新提交</option>
+            <option value="oldest">最早提交</option>
+          </select>
+          <div className="density-switch" ref={rail} role="group" aria-label="列表密度">
+            <button type="button" aria-label="标准视图" title="标准视图" aria-pressed={!compact} onClick={() => chooseDensity(false)}>
+              <Rows3 size={17} />
+            </button>
+            <button type="button" aria-label="紧凑视图" title="紧凑视图" aria-pressed={compact} onClick={() => chooseDensity(true)}>
+              <List size={18} />
+            </button>
+          </div>
+        </div>
+
+        <div ref={ledger} className="lean-ledger">
+          <div className="lean-summary" ref={anchor} tabIndex={-1}>
+            <span role="status">
+              <strong key={filter}>{active?.name ?? '全部记录'}</strong>
+              {hits.length} 份{byClaim && ' · ' + hits.reduce((sum, e) => sum + e.claims.length, 0) + ' 条命题'}
+            </span>
+            {hits.length > 0 && (active || q) && (
+              <button type="button" onClick={() => update({ filter: '', paper: '', q: '' })}>清除筛选</button>
+            )}
+          </div>
+          {pageRows.length > 0 && (
+            <div className="ledger-labels" aria-hidden="true">
+              <span>提交 / arXiv</span><span>论文与提交者</span><span>命题数</span>
+            </div>
           )}
-          <Pagination page={current} pages={pages} onChange={setPage} total={hits.length} unit="份" />
-        </>
-      ) : (
-        <p className="mt-4 text-sm text-dim">
-          还没有 Lean 命题。去<Link className="link-quiet" to="/join">加入页</Link>把 Lean 提示词交给 AI，交第一份形式化。
-        </p>
-      )}
-    </>
-  )
-
-  if (!heading) {
-    return (
-      <section id="lean" aria-label="Lean 命题列表" className="py-10 md:py-16">
-        {body}
-      </section>
-    )
-  }
-
-  return (
-    <Section
-      id="lean"
-      title={title}
-      hint={<span>{hint}</span>}
-      actions={<a className="link-quiet text-sm" href={LEAN_PROCESS} target="_blank" rel="noreferrer">流程说明 ↗</a>}
-    >
-      {body}
-    </Section>
+          {pageRows.map(entry => (
+            <LeanFormRow key={entry.id} entry={entry} lean={lean} byClaim={byClaim}
+              hasEvidence={published.has(entry.paper) && entry.claims.some(c => isLeanDone(c, lean))} />
+          ))}
+          {!pageRows.length && (emptyPaper ? (
+            <div className="no-match paper-pending">
+              {emptyPaper}
+              <button type="button" onClick={() => update({ filter: '', paper: '', q: '' })}>清除筛选</button>
+            </div>
+          ) : entries.length
+            ? <NoMatch message="没有匹配的 Lean 命题，请更换关键词或清除筛选。" reset={() => update({ filter: '', paper: '', q: '' })} />
+            : <p className="p-6 text-sm text-dim">还没有 Lean 命题。去<Link className="link-quiet" to="/join">加入页</Link>提交第一份形式化。</p>)}
+        </div>
+        <Pagination page={current} pages={pages} onChange={next => {
+          update({ page: next === 1 ? '' : String(next) })
+          anchor.current?.focus({ preventScroll: true })
+          anchor.current?.scrollIntoView({ block: 'start' })
+        }} total={hits.length} unit="份" />
+      </div>
+      <Drawer open={choosing} title="筛选论文" onClose={() => setChoosing(false)}>
+        <div className="paper-options">
+          {[all, ...filters].map(({ key, name, unit, Icon }) => (
+            <button key={key} type="button" aria-pressed={filter === key}
+              onClick={() => {
+                if (filter !== key) update({ filter: key === 'all' ? '' : key })
+                setChoosing(false)
+              }}>
+              <span><Icon size={17} aria-hidden="true" />{name}</span>
+              <span>{key === 'all' ? entries.length : kpis[key]} {unit}</span>
+              {filter === key && <Check size={18} aria-hidden="true" />}
+            </button>
+          ))}
+        </div>
+        <p className="paper-option-note">按提交记录统计份数，按 Lean 命题统计条数。</p>
+      </Drawer>
+    </section>
   )
 }
 
-function Kpi({ value, label, tone }: { value: number; label: string; tone?: 'amber' | 'mineral' | 'vermilion' }) {
-  const color = tone === 'amber' ? 'text-amber' : tone === 'mineral' ? 'text-mineral' : tone === 'vermilion' ? 'text-vermilion' : 'text-ink'
-  return (
-    <div className="bg-surface px-4 py-3">
-      <div className={'num text-xl font-medium ' + color}>{fmtInt(value)}</div>
-      <div className="mt-1 text-xs text-dim">{label}</div>
-    </div>
-  )
-}
-
-function LeanFormRow({ entry, lean }: { entry: LeanFormEntry; lean?: LeanData | null }) {
-  const skipped = entry.form.skipped || []
+function LeanFormRow({ entry, lean, byClaim, hasEvidence }: {
+  entry: LeanFormEntry
+  lean?: LeanData | null
+  byClaim: boolean
+  hasEvidence: boolean
+}) {
+  const [expanded, setExpanded] = useVisitState('form:' + entry.id, false)
+  const skipped = byClaim ? [] : entry.form.skipped || []
   const notices = leanFormNotices(entry.form, entry.allSkipped)
-  // 行首编号是这份形式化在 GitHub 上的提交与讨论；论文号、标题都在 arXiv 原文打开。
+  // 提交编号是这份形式化在 GitHub 上的提交与讨论；论文号、标题都在 arXiv 原文打开。
   // 三处都 stopPropagation：它们是 <summary> 里的链接，不能被当成「展开/收起」。
   const issueLabel = 'GitHub issue #' + entry.issue + '：这份形式化的提交与讨论'
   const paperLabel = '在 arXiv 打开 ' + entry.paper
   return (
-    <details className="group border-b border-line">
-      {/* 桌面按固定列对齐（编号/论文号/版本/标题/状态），手机折成「编号+论文号+版本+状态tag」一行、标题独占一行。 */}
-      <summary className="grid cursor-pointer list-none grid-cols-[4.5rem_6.5rem_2.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 px-1 py-3 transition-colors hover:bg-surface-2 max-sm:flex max-sm:flex-wrap max-sm:items-baseline max-sm:gap-x-3 max-sm:gap-y-1 [&::-webkit-details-marker]:hidden">
-        {entry.issue ? (
+    <details className="group border-b border-line" open={expanded} onToggle={e => setExpanded(e.currentTarget.open)}>
+      <summary>
+        <PaperLink id={entry.paper} title={entry.title} titleAttr={entry.title} />
+        <span className="lean-meta">
+          {entry.issue ? (
+            <a
+              className="num text-xs text-dim hover:text-ink hover:underline"
+              href={issueUrl(entry.issue)}
+              target="_blank"
+              rel="noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              title={issueLabel}
+              aria-label={issueLabel}
+            >
+              {entry.id}
+            </a>
+          ) : (
+            <span className="num text-xs text-dim">{entry.id}</span>
+          )}
           <a
             className="num text-xs text-dim hover:text-ink hover:underline"
-            href={issueUrl(entry.issue)}
+            href={arxivUrl(entry.paper)}
             target="_blank"
             rel="noreferrer"
             onClick={(e) => e.stopPropagation()}
-            title={issueLabel}
-            aria-label={issueLabel}
+            title={paperLabel}
+            aria-label={paperLabel}
           >
-            {entry.id}
+            {entry.paper}
           </a>
-        ) : (
-          <span className="num text-xs text-dim">{entry.id}</span>
-        )}
-        <a
-          className="num text-xs text-dim hover:text-ink hover:underline"
-          href={arxivUrl(entry.paper)}
-          target="_blank"
-          rel="noreferrer"
-          onClick={(e) => e.stopPropagation()}
-          title={paperLabel}
-          aria-label={paperLabel}
-        >
-          {entry.paper}
-        </a>
-        {/* 版本格即使为空也占位，否则后面的标题会左移、列对不齐 */}
-        <span className="num text-xs text-dim">{entry.version}</span>
-        {/* 密集列表不加 ↗：整行可点、标题 hover 下划线已够，箭头会把标题行挤歪。 */}
-        <PaperLink
-          id={entry.paper}
-          title={entry.title}
-          className="min-w-0 font-serif text-base font-black text-ink max-sm:order-last max-sm:basis-full max-sm:pt-0.5"
-        />
-        <Tag tag={entry.tag} className="shrink-0 justify-self-end max-sm:ml-auto" />
+        </span>
+        <span className="lean-author">
+          <span className="num">{entry.version}</span>
+          {entry.user && <span>@{entry.user}</span>}
+        </span>
+        <span className="claim-count">{entry.allSkipped ? '整篇跳过' : entry.claims.length + ' 条命题'}</span>
+        <ChevronDown className="lean-chevron" size={16} />
       </summary>
 
-      <div className="border-t border-line px-1 py-3">
+      <div className="claim-body border-t border-line px-1 py-3">
+        {hasEvidence && (
+          <Link className="claim-evidence" to={'/findings?paper=' + encodeURIComponent(entry.paper)}>
+            查看公示证据 <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        )}
         {entry.allSkipped ? (
           <SkippedList skipped={skipped} />
         ) : (
@@ -236,7 +310,7 @@ function ClaimRow({ claim, lean }: { claim: LeanClaim; lean?: LeanData | null })
         <Tag tag={leanStatusTag(claim, lean)} className="shrink-0" />
       </div>
       {claim.plain && (
-        <p className="mt-1 text-xs leading-6 text-dim">
+        <p className="mt-1 text-sm leading-6 text-dim">
           <MathText text={str(claim.plain)} />
         </p>
       )}

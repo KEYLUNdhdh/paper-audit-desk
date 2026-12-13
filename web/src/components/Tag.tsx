@@ -12,7 +12,7 @@ const TONE: Record<string, string> = {
 
 export default function Tag({ tag, className = '' }: { tag: TagType; className?: string }) {
   return (
-    <span className={cx('inline-flex items-center border px-2 py-0.5 font-mono text-[11px] leading-tight tracking-wide', TONE[tag.tone], className)}>
+    <span className={cx('status-tag inline-flex items-center border px-2.5 py-1 rounded-full text-sm leading-tight', TONE[tag.tone], className)}>
       {tag.label}
     </span>
   )

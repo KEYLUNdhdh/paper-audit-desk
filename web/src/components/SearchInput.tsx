@@ -1,5 +1,5 @@
 import { Search, X } from 'lucide-react'
-import { useId } from 'react'
+import { useId, useRef } from 'react'
 
 export default function SearchInput({
   value,
@@ -15,13 +15,19 @@ export default function SearchInput({
   className?: string
 }) {
   const id = useId()
+  const input = useRef<HTMLInputElement>(null)
   return (
-    <div className={'relative ' + className}>
+    <div className={'relative search-field ' + className}>
       <label htmlFor={id} className="sr-only">{label}</label>
       <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-dim" />
       <input
+        ref={input}
         id={id}
         type="search"
+        enterKeyHint="search"
+        autoCapitalize="none"
+        autoCorrect="off"
+        spellCheck={false}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder || label}
@@ -30,7 +36,7 @@ export default function SearchInput({
       {value && (
         <button
           type="button"
-          onClick={() => onChange('')}
+          onClick={() => { onChange(''); input.current?.focus() }}
           aria-label="清空搜索"
           className="absolute right-2 top-1/2 -translate-y-1/2 p-1 text-dim hover:text-ink"
         >

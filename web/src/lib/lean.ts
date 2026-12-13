@@ -1,5 +1,5 @@
 import type { LeanClaim, LeanData, LeanForm } from './types'
-import { bool, num, str, term } from './format'
+import { bool, num, paperQuery, str, term } from './format'
 import { hasOpenReport, isConfirmedClaim, isLeanDone, LEAN_STATUS, type Tag } from './desk'
 import { REPO } from './site'
 
@@ -14,11 +14,13 @@ export interface LeanKpis {
   done: number
 }
 
+export const participantForm = (form: LeanForm) => !bool(form.all_skipped) && term(form.user) !== 'desk-ai'
+
 export const leanKpis = (lean?: LeanData | null): LeanKpis => {
   const forms = Object.values(lean?.forms || {})
   const claims = Object.values(lean?.claims || {})
   return {
-    forms: forms.filter((f) => !bool(f.all_skipped) && term(f.user) !== 'desk-ai').length,
+    forms: forms.filter(participantForm).length,
     frozen: claims.filter((c) => str(c.status) === 'frozen').length,
     proved: claims.filter((c) => str(c.status) === 'proved').length,
     done: claims.filter((c) => isLeanDone(c, lean)).length,
@@ -99,15 +101,25 @@ export function leanFormEntries(lean?: LeanData | null, titles: Record<string, s
     .sort((a, b) => b.issue - a.issue)
 }
 
-/** 搜索编号 / 论文号 / 标题 / 结论。 */
+export type LeanFilter = 'all' | keyof LeanKpis
+
+/** 按命题筛选时，只列出匹配的命题，保留原表单用于跳转。 */
+export function filterLeanEntries(entries: LeanFormEntry[], filter: LeanFilter, lean?: LeanData | null) {
+  if (filter === 'all') return entries
+  if (filter === 'forms') return entries.filter(e => participantForm(e.form))
+  return entries.flatMap(entry => {
+    const claims = entry.claims.filter(c => filter === 'done' ? isLeanDone(c, lean) : c.status === filter)
+    return claims.length ? [{ ...entry, claims, tag: leanFormTag(false, claims.length, entry.user) }] : []
+  })
+}
+
+/** 搜索提交、论文号、标题、提交者或命题。 */
 export function searchLeanEntries(entries: LeanFormEntry[], query: string): LeanFormEntry[] {
-  const q = term(query)
+  const q = paperQuery(query)
   if (!q) return entries
   return entries.filter((entry) =>
-    [entry.id, entry.paper, entry.title, ...entry.claims.map((c) => str(c.label))]
-      .join(' ')
-      .toLowerCase()
-      .includes(q),
+    [entry.id, entry.paper, entry.title, entry.user].some(s => s.toLowerCase().includes(q)) ||
+    entry.claims.some(c => [c.id, str(c.label), str(c.plain)].some(s => s.toLowerCase().includes(q))),
   )
 }
 

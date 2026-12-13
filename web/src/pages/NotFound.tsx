@@ -1,12 +1,12 @@
-import { useEffect } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import { Link, Navigate, useLocation } from 'react-router-dom'
+import { legacyDashboard } from '../lib/router'
 
 /**
  * 旧静态站的页内锚点（QQ 群、issue 里流通过的地址，如 index.html#bounty）。
  * 入口脚本会先改写已知的 hash；这里再兜一层，避免老地址落到 404。
  */
 const LEGACY_ANCHORS: Record<string, string> = {
-  bounty: '/join?section=bounty',
+  bounty: '/results?section=bounty',
   dirs: '/join',
   hunt: '/join',
   branches: '/join',
@@ -16,23 +16,18 @@ const LEGACY_ANCHORS: Record<string, string> = {
 }
 
 export default function NotFound() {
-  const { pathname } = useLocation()
-  const navigate = useNavigate()
-  const legacy = LEGACY_ANCHORS[pathname.replace(/^\//, '')]
-
-  useEffect(() => {
-    if (legacy) navigate(legacy, { replace: true })
-  }, [legacy, navigate])
-
-  if (legacy) return null
+  const { pathname, search } = useLocation()
+  const anchor = pathname.replace(/^\//, '')
+  const legacy = Object.hasOwn(LEGACY_ANCHORS, anchor) ? LEGACY_ANCHORS[anchor] : legacyDashboard(search, '#' + anchor)
+  if (legacy) return <Navigate to={legacy} replace />
 
   return (
-    <div className="wrap flex min-h-[60vh] flex-col items-start justify-center py-20">
-      <h1 className="display mt-3 text-4xl">这条记录不在档案里。</h1>
+    <div className="wrap empty-page">
+      <h1 className="display mt-3 text-4xl">找不到这条记录</h1>
       <p className="mt-3 text-sm text-dim">地址可能写错了，或者这条结论已经被撤回。</p>
-      <div className="mt-6 flex gap-2">
-        <Link className="border border-vermilion bg-vermilion px-4 py-2 text-sm text-[color:var(--on-vermilion)]" to="/">回概览</Link>
-        <Link className="border border-line px-4 py-2 text-sm" to="/findings">看问题与证据</Link>
+      <div className="cover-actions">
+        <Link className="action-main" to="/">回首页</Link>
+        <Link className="action-alt" to="/findings">看问题与证据</Link>
       </div>
     </div>
   )

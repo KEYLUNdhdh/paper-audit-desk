@@ -68,6 +68,7 @@ export default defineConfig({
     rollupOptions: {
       output: {
         manualChunks(id: string) {
+          if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react-runtime'
           if (id.includes('node_modules/katex')) return 'katex'
           if (id.includes('node_modules/marked') || id.includes('node_modules/dompurify')) return 'markdown'
           return undefined

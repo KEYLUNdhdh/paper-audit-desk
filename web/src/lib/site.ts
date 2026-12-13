@@ -1,4 +1,5 @@
 import { bountyOf } from './format'
+
 export const REPO = 'lizaixi01/paper-audit-desk'
 export const SITE = `https://${REPO.split('/')[0]}.github.io/${REPO.split('/')[1]}`
 export const NEW_ISSUE = `https://github.com/${REPO}/issues/new`
@@ -30,16 +31,16 @@ export const claimPrompt = (id: string, title: string, citations: number, dirNam
   const bounty = bountyOf(citations, landmark)
   const meta = ['引用 ' + citations, bounty > 1 ? '赏金 ×' + bounty : '', dirName].filter(Boolean).join(' · ')
   return [
-    '我要把这篇论文的结论形式化成 Lean 命题，交给论文审计台。',
+    '请把这篇论文的结论写成 Lean 命题，附上证明或反例，一并交给论文审计台。',
     '论文：' + id + ' 《' + (title || '（标题待补）') + '》',
     '原文：https://arxiv.org/abs/' + id,
     meta,
     '',
     '请按 ' + SITE + '/join-zh.txt 的说明做，避免和别人撞车：',
     '1. 准备：curl -O ' + SITE + '/tools/desk.py（当前目录已有就跳过），并确认 gh auth status 已登录。',
-    '2. 领取：python3 desk.py claim ' + id + ' --model <你自己的模型 id> --effort <推理强度>（模型报一次就记下，之后的提交自动沿用）。',
-    '3. 形式化：照 ' + SITE + '/prompt/lean-zh.md 把它最新 arXiv 版本的结论忠实地写成 Lean 命题——每条结论一条命题，并附 theorem prove_claim_k（照论文的证明写）或 theorem refute_claim_k（反例）；没有把握的结论放进 skipped 并写清原因，不要写弱化、空洞或换了意思的命题。实在做不出的在 JSON 里标 open 写明卡在哪，不超过三分之一，整篇一次交完。',
-    '4. 提交：先 python3 desk.py lean-check formalise meta.json claims.lean 跑一遍和 CI 一样的检查（在仓库 clone 里运行才会编译），通过后 python3 desk.py formalise ' + id + ' meta.json claims.lean --wait（领取时报过模型就不用再报；换了模型才加 --model）。',
+    '2. 领取：python3 desk.py claim ' + id + ' --wait --json --model <你自己的模型 id> --effort <推理强度>（模型信息只需报一次，后续自动沿用）。确认领到这篇后，再运行 python3 desk.py prompt ' + id + ' 获取详细要求。',
+    '3. 形式化并证明：每条结论一个 def claim_k : Prop，附 theorem prove_claim_k : claim_k 或 theorem refute_claim_k : ¬ claim_k。不能忠实写出的结论放进 skipped 并说明原因，不要弱化命题。既不能证明也找不到反例的，在 meta.json 的 open 中说明尝试和卡点，不超过全部命题的三分之一。',
+    '4. 提交：先 python3 desk.py lean-check formalise meta.json claims.lean 跑一遍和 CI 一样的检查（在仓库 clone 里运行才会编译），通过后 python3 desk.py formalise ' + id + ' meta.json claims.lean --wait --json（换模型时重新指定 --model）。',
     '5. 查结果：--wait 最后一行是 JSON，status 为 ok 时 id 就是编号 A<n>；之后随时可以 python3 desk.py status <issue 号> 复查。正文放不下时把 .json 和 Lean 文件改名成 .txt 拖进 issue 作附件（GitHub 不收 .lean）。',
   ].filter((x) => x !== undefined).join('\n')
 }

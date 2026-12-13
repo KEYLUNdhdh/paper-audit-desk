@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState } from 'react'
-import { Check, Copy } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { Check, Copy, CircleAlert } from 'lucide-react'
 import { cx } from '../lib/cx'
 
 function legacyCopy(text: string): boolean {
@@ -47,6 +47,15 @@ export default function CopyButton({
   const [state, setState] = useState<'idle' | 'ok' | 'fail'>('idle')
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
 
+  const attempt = useRef(0)
+  useEffect(() => {
+    setState('idle')
+    return () => {
+      attempt.current++
+      if (timer.current) clearTimeout(timer.current)
+    }
+  }, [text])
+
   const flash = useCallback((s: 'ok' | 'fail') => {
     setState(s)
     if (timer.current) clearTimeout(timer.current)
@@ -54,26 +63,33 @@ export default function CopyButton({
   }, [])
 
   const copy = useCallback(async () => {
-    flash((await copyText(text)) ? 'ok' : 'fail')
+    const id = ++attempt.current
+    const ok = await copyText(text)
+    if (id === attempt.current) flash(ok ? 'ok' : 'fail')
   }, [text, flash])
 
   return (
     <button
       type="button"
       onClick={copy}
+      data-copy={state}
       aria-label={ariaLabel}
       className={cx(
-        'inline-flex items-center justify-center gap-2 border transition-colors',
+        'copy-action inline-flex items-center justify-center gap-2 border transition-colors',
         primary
-          ? 'border-vermilion bg-vermilion px-4 py-2.5 text-sm font-semibold text-[color:var(--on-vermilion)] hover:bg-vermilion/90'
+          ? 'primary-action'
           : compact
             ? 'border-line px-2.5 py-1.5 text-xs text-dim hover:text-ink'
             : 'border-line bg-surface px-3.5 py-2 text-sm hover:border-dim',
         className,
       )}
     >
-      {state === 'ok' ? <Check size={14} /> : <Copy size={14} />}
-      <span>{state === 'ok' ? '已复制' : state === 'fail' ? '复制失败' : label}</span>
+      <span className="copy-label" data-label={compact ? '复制失败' : label}>
+        <span className="copy-message" key={state}>
+          {state === 'ok' ? <Check size={14} /> : state === 'fail' ? <CircleAlert size={14} /> : <Copy size={14} />}
+          <span>{state === 'ok' ? '已复制' : state === 'fail' ? '复制失败' : label}</span>
+        </span>
+      </span>
       <span className="sr-only" role="status" aria-live="polite">{state === 'ok' ? '已复制' : state === 'fail' ? '复制失败，请手动选择文本' : ''}</span>
     </button>
   )

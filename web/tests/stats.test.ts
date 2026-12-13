@@ -43,6 +43,15 @@ describe('stats 口径', () => {
     expect([...auditedPapers(lean)]).toEqual(['p1'])
   })
 
+  it('有跳过记录的论文不列入可领取和赏金榜，空数组照常开放', () => {
+    const rows = [
+      task('a', 'nt', { skip_reports: [{ user: 'alice', issue: 42, form: 'A42' }] }),
+      task('b', 'nt', { skip_reports: [] }),
+    ]
+    expect(poolStats(rows, {}, sets).byTopic.nt).toMatchObject({ open: 1, other: 1 })
+    expect(bountyEntries(rows, {}).map(entry => entry.id)).toEqual(['b'])
+  })
+
   it('确认有问题只看过没过关卡，没有公示期', () => {
     expect([...confirmedPapers(lean)]).toEqual(['p1'])
     const future = { ...lean, claims: { ...lean.claims, b: { ...lean.claims!.b, judge: { passed: true, publish_at: '2999-01-01T00:00:00Z' } } } }

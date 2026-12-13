@@ -1,29 +1,57 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
-export type Theme = 'dark' | 'light'
+// 保留旧版的 light 和 dark 存储值。首屏由 index.html 在加载样式之前选好主题。
+export const themes = [
+  ['dark', '深色', 'Dark'],
+  ['light', '浅色', 'Light'],
+  ['newsprint', '新闻纸', 'Newsprint'],
+  ['mono', '黑白报', 'Gazette Mono'],
+  ['swiss', '瑞士海报', 'Swiss Poster'],
+  ['forest', '森林与赭石', 'Forest & Ochre'],
+  ['riso', '双色印刷', 'Riso Pastel'],
+] as const
 
-const read = (): Theme => {
-  try {
-    const t = localStorage.getItem('theme')
-    return t === 'light' ? 'light' : 'dark'
-  } catch {
-    return 'dark'
-  }
-}
+export type Theme = typeof themes[number][0]
 
-export function useTheme(): { theme: Theme; toggle: () => void } {
-  const [theme, setTheme] = useState<Theme>(read)
+export function useTheme() {
+  const [theme, setTheme] = useState<Theme>(() =>
+    themes.find(([id]) => id === document.documentElement.dataset.theme)?.[0] ?? 'dark',
+  )
+  const [day, setDay] = useState<Theme>(() => {
+    try {
+      const saved = localStorage.getItem('desk.day')
+      return themes.find(([id]) => id !== 'dark' && id === saved)?.[0] ?? 'light'
+    } catch {
+      return 'light'
+    }
+  })
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement
     root.classList.toggle('dark', theme === 'dark')
     root.dataset.theme = theme
-    // 移动端地址栏跟随主题底色，避免亮色主题下仍是深色状态栏。
-    const meta = document.querySelector('meta[name="theme-color"]')
-    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0b0e0d' : '#efeadc')
-    try { localStorage.setItem('theme', theme) } catch { /* ignore */ }
+    const band = getComputedStyle(root).getPropertyValue('--band').trim()
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', band)
+    try {
+      localStorage.setItem('theme', theme)
+      localStorage.setItem('desk.edition', '2')
+      if (theme !== 'dark') localStorage.setItem('desk.day', theme)
+    } catch { /* 禁用存储也可以切换主题 */ }
   }, [theme])
 
-  const toggle = useCallback(() => setTheme((t) => (t === 'dark' ? 'light' : 'dark')), [])
-  return { theme, toggle }
+  const select = (next: Theme) => {
+    if (theme === next) return
+    const apply = () => {
+      setTheme(next)
+      if (next !== 'dark') setDay(next)
+    }
+    if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      apply()
+      return
+    }
+    document.startViewTransition(() => flushSync(apply))
+  }
+
+  return { theme, select, toggle: () => select(theme === 'dark' ? day : 'dark') }
 }

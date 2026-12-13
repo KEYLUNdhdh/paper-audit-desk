@@ -1,8 +1,3 @@
-/*
- * Drawer 局部动效。只作用于 .drawer / .drawer-*，不改全局 token。
- * index.css 里还没有 --ease-spring，这里给抽屉一个局部兜底（含 220ms/170ms 两档）。
- */
-
 .drawer {
   --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --drawer-enter: 220ms;
@@ -46,7 +41,7 @@
   opacity: 1;
 }
 
-/* 出场：16px + 淡出，动画结束（或 220ms 兜底）后由 Drawer 调 close()。 */
+/* 动画结束后由 Drawer 调 close()。 */
 .drawer[data-state='closing'] .drawer-panel {
   transform: translateY(16px);
   opacity: 0;
@@ -64,7 +59,7 @@
   position: fixed;
   z-index: 0;
   inset: 0;
-  background: rgba(4, 6, 5, 0.62);
+  background: var(--scrim);
   opacity: 0;
   transition: opacity var(--drawer-enter) var(--ease-spring);
   /* 遮罩自己是个空滚动容器：滚轮/触摸落到遮罩上时由它吸收，
@@ -135,6 +130,14 @@
   overscroll-behavior: contain;
 }
 
+@media (min-width: 700px) and (prefers-reduced-motion: no-preference) {
+  .drawer { --drawer-enter: 200ms; --drawer-exit: 145ms; }
+  .drawer .drawer-panel, .drawer[data-state='closing'] .drawer-panel {
+    transform: scale(.965); opacity: 0;
+  }
+  .drawer[data-state='open'] .drawer-panel { transform: scale(1); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   /* 开合不做位移：index.css 已把过渡压到 0.001ms，这里再显式落位。
      拖拽仍跟手（由 JS 逐帧写 inline transform，优先级高于下面的选择器），
@@ -151,3 +154,203 @@
     transition: none;
   }
 }
+
+/* The heading, query and actions stay outside the scrolling result list.
+   The same dialog can be stacked inside another one without moving the page. */
+html:has(dialog.drawer[open]) { overflow:hidden; }
+.desk-shell .drawer {
+  --sheet-pad:clamp(20px,2.4vw,28px);
+  --sheet-bg:var(--panel-fill);
+  --sheet-room:calc(var(--drawer-height,100dvh) - 64px);
+}
+.desk-shell .drawer .drawer-panel {
+  background:var(--sheet-bg); max-height:var(--sheet-room);
+  border:1px solid var(--line); border-radius:22px;
+  box-shadow:0 22px 72px rgb(0 0 0 / .18);
+}
+.desk-shell .drawer .drawer-bar {
+  align-items:center; flex:none; padding:18px var(--sheet-pad) 14px;
+}
+.desk-shell .drawer .drawer-bar h2 { margin:0; letter-spacing:-.02em; }
+.desk-shell .drawer .drawer-bar button[aria-label="关闭"] {
+  width:42px; height:42px; margin-right:-4px; transition:color .16s,background-color .16s,scale .16s;
+}
+.drawer .drawer-bar button:active { scale:.94; }
+.desk-shell .drawer .drawer-scroll {
+  max-height:none; flex:1 1 auto; padding:var(--sheet-pad); overscroll-behavior:contain;
+  scroll-padding:12px; overflow-anchor:none;
+}
+.desk-shell .drawer[data-list] .drawer-panel { height:min(770px,var(--sheet-room)); }
+.desk-shell .drawer:is([data-list],:has(.pool-reader)) .drawer-bar { border-bottom:0; }
+.desk-shell .drawer .drawer-tools {
+  flex:none; padding:2px var(--sheet-pad) 18px; border-bottom:1px solid var(--line);
+}
+.desk-shell .drawer[data-list] .drawer-scroll { padding-block:0; }
+.desk-shell .drawer .drawer-footer:not(:empty) {
+  flex:none; padding:14px var(--sheet-pad); border-top:1px solid var(--line);
+}
+.desk-shell .drawer-footer :is(.page-steps,p) { padding:0; margin:0; }
+.desk-shell .drawer-footer > p { font-size:.875rem; line-height:2; }
+.desk-shell .drawer-footer .copy-action { min-height:48px; width:100%; font-size:1rem; }
+.desk-shell .drawer .drawer-scroll > p:first-child { margin-top:18px; }
+.desk-shell .drawer .drawer-scroll .claim-actions { gap:12px 24px; margin:12px 0 18px; }
+.desk-shell .drawer .claim-actions a { min-height:40px; }
+.desk-shell .drawer .claim-sheet h3 { font:570 1.25rem/1.5 var(--sans); overflow-wrap:anywhere; }
+.desk-shell .drawer .claim-sheet p { font-size:1rem; line-height:1.8; }
+.desk-shell .drawer .claim-sheet .prompt-box {
+  font-size:.9rem; line-height:1.85; background:var(--surface); border-radius:16px;
+  padding:18px; overflow-wrap:anywhere; max-height:none;
+}
+.desk-shell .drawer .search-field input {
+  border-radius:14px; height:48px; padding-right:42px; font-size:1rem;
+}
+.desk-shell .search-field input[type=search]::-webkit-search-cancel-button { display:none; }
+.desk-shell .search-field button[aria-label="清空搜索"] {
+  display:grid; place-items:center; width:40px; height:40px; right:3px; border-radius:12px;
+}
+.desk-shell .search-field button[aria-label="清空搜索"] svg { width:16px; height:16px; }
+.desk-shell .page-steps { gap:10px; font-variant-numeric:tabular-nums; }
+.desk-shell .page-steps p { line-height:1.55; font-size:.875rem; }
+.desk-shell .page-steps button {
+  min-width:44px; min-height:44px; border:1px solid var(--line); background:var(--panel-fill);
+  border-radius:13px; font:500 .9rem/1.3 var(--sans); gap:7px;
+  transition:background-color .16s,color .16s,border-color .16s,scale .14s var(--settle);
+}
+.desk-shell .page-steps button:enabled:active { background:var(--surface-2); scale:.96; }
+@media(hover:hover) {
+  .desk-shell :is(.page-steps button:enabled,.search-field button[aria-label="清空搜索"]):hover {
+    background:var(--surface); border-color:var(--dim); color:var(--ink);
+  }
+}
+.desk-shell .drawer-panel .drawer-scroll:has(.pool-reader) { padding:0 var(--sheet-pad); }
+.desk-shell .drawer .reader-toolbar,.desk-shell .drawer .command-help { background:var(--sheet-bg); }
+.desk-shell .drawer .reader-toolbar { padding:4px 0 16px; }
+.desk-shell .drawer .reader-query { gap:10px; }
+.desk-shell .drawer .reader-toolbar .saved-filter { gap:6px; }
+.desk-shell .drawer .reader-toolbar .saved-filter[aria-pressed=true] { background:var(--ink); color:var(--bg); }
+.desk-shell .drawer .reader-toolbar .saved-filter[aria-pressed=true] svg { fill:currentColor; }
+.desk-shell .drawer .reader-toolbar :is(.saved-filter,.search-filters) {
+  min-height:46px; border-radius:13px; font-size:.9rem;
+}
+.desk-shell .drawer .reader-controls { gap:10px; padding-block:14px; }
+.desk-shell .drawer .reader-controls :is(select,button) { min-height:44px; border-radius:12px; }
+.desk-shell .drawer .pool-reader :is(.reader-save,.reader-link) { min-height:44px; }
+.desk-shell .drawer .pool-reader .reader-save { min-width:44px; }
+.desk-shell .drawer .reader-meta { margin-bottom:8px; }
+.desk-shell .drawer .pool-reader .paper-link { overflow-wrap:anywhere; line-height:1.55; }
+.desk-shell .drawer .command-pages { padding:20px 0; margin:0; }
+.desk-shell .drawer .command-help { padding:12px 0; }
+.desk-shell .drawer .command-help button { min-height:40px; gap:10px; }
+.desk-shell .drawer .command-meta { padding:22px 0 4px; }
+.desk-shell .drawer .command-meta h3 { color:var(--ink); font-weight:550; }
+.desk-shell .drawer .pool-reader li { padding-block:20px; }
+.desk-shell .drawer .pool-reader[data-quick] li { margin:6px -6px; padding:16px 6px; }
+.desk-shell .drawer .pool-reader[data-quick] li + li { border-top:1px solid var(--line); border-radius:0; }
+.desk-shell .drawer .pool-reader .reader-empty { padding-block:32px; }
+.desk-shell .drawer[data-list] .ledger { padding-block:20px; }
+.desk-shell .drawer[data-list] .ledger-title { font-size:1rem; line-height:1.55; white-space:normal; overflow-wrap:anywhere; }
+.desk-shell .drawer[data-list] .ledger button { min-height:44px; font-size:.89rem; }
+.desk-shell .drawer[data-list] .leader-row:last-child { border-bottom:0; }
+.desk-shell .drawer .paper-options { gap:10px; }
+.desk-shell .drawer .paper-options button { border-radius:14px; }
+.desk-shell .drawer .paper-options [aria-pressed=true] { background:color-mix(in srgb,var(--primary) 9%,var(--sheet-bg)); }
+.desk-shell .drawer .paper-options [aria-pressed=true] span { color:var(--primary); }
+@media(max-width:700px) {
+  /* Native dialog keeps focus containment and Escape. Only the panel moves. */
+  .desk-shell dialog.drawer.dialog-panel {
+    --sheet-pad:clamp(16px,5.1vw,26px);
+    --sheet-room:calc(var(--drawer-height,100dvh) - max(30px,env(safe-area-inset-top)));
+    --sheet-safe:max(16px,env(safe-area-inset-bottom));
+    position:fixed; inset:auto 0 var(--drawer-bottom,0px); margin:0;
+    max-width:100%; width:100%; max-height:var(--sheet-room);
+  }
+  .desk-shell .drawer .drawer-panel {
+    border-radius:24px 24px 0 0; border:0; padding-bottom:var(--sheet-safe);
+  }
+  .desk-shell .drawer:is([data-list],:has(.pool-reader)) .drawer-panel {
+    height:min(var(--sheet-room),max(600px,90dvh));
+  }
+  .desk-shell .drawer .drawer-grip { opacity:1; background:var(--line); top:9px; width:38px; height:4px; }
+  .desk-shell .drawer .drawer-bar { padding:19px var(--sheet-pad) 12px; }
+  .desk-shell .drawer .drawer-bar h2 { font-size:1.16rem; line-height:1.4; }
+  .desk-shell .drawer .drawer-bar button[aria-label="关闭"] { width:44px; height:44px; background:var(--surface); }
+  .desk-shell .drawer .drawer-footer:not(:empty) { padding:12px var(--sheet-pad) 0; }
+  .desk-shell .drawer .drawer-tools { padding-bottom:16px; }
+  .desk-shell .drawer .drawer-tools .search-field input { background:var(--surface); }
+  .desk-shell .drawer .paper-option-note { margin-top:20px; padding:18px 8px 0; }
+  .desk-shell .drawer .paper-options button { min-height:58px; }
+  .desk-shell .drawer .pool-reader :is(.reader-toolbar,.command-help) { z-index:2; }
+  .desk-shell .drawer .command-help { padding:8px 0 0; }
+  .desk-shell .drawer .command-help button { min-height:44px; }
+  .desk-shell .drawer .command-pages {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; padding-block:20px;
+  }
+  .desk-shell .drawer .command-pages h3 { grid-column:1/-1; margin:0; padding:0; }
+  .desk-shell .drawer .command-pages a {
+    min-height:52px; background:var(--surface); color:var(--ink); border-radius:14px;
+    font-size:.92rem; padding:10px 13px; gap:10px; text-wrap:balance;
+  }
+  .desk-shell .drawer .command-link svg:first-child { width:16px; flex:none; color:var(--primary); }
+  .desk-shell .drawer .command-link svg:last-child { display:none; }
+  .desk-shell .drawer .pool-reader .reader-query { display:flex; flex-wrap:nowrap; gap:10px; }
+  .desk-shell .drawer .pool-reader .reader-query > .search-field { flex:1; }
+  .desk-shell .drawer .reader-toolbar .reader-query input[type=search] {
+    min-height:46px; padding-left:34px; padding-right:39px; background:var(--surface); font-size:16px;
+  }
+  .desk-shell .drawer .reader-toolbar .reader-query input:placeholder-shown { padding-right:7px; }
+  .desk-shell .drawer .reader-query > div > svg { display:block; left:10px; }
+  .desk-shell .drawer .reader-toolbar .reader-query .search-filters { width:46px; padding:0; flex-shrink:0; }
+  .desk-shell .drawer .reader-query .search-filters span { display:none; }
+  .desk-shell .drawer .reader-controls select { font-size:.87rem; padding:0 8px; }
+  .desk-shell .drawer .reader-toolbar p { font-size:.84rem; line-height:1.6; gap:6px 14px; flex-wrap:wrap; }
+  .desk-shell .drawer .reader-meta { font-size:.85rem; line-height:1.6; }
+  .desk-shell .drawer .pool-reader .paper-link { font-size:1.0625rem; }
+  .desk-shell .drawer .reader-save { justify-self:end; }
+  .desk-shell .drawer .reader-entry { min-width:0; }
+  .desk-shell .drawer .pool-reader li { gap:10px 4px; }
+  .desk-shell .drawer[data-list] .ledger { display:flex; flex-wrap:wrap; align-items:center; gap:14px 12px; padding:22px 0; }
+  .desk-shell .drawer[data-list] .ledger .ledger-cites { display:block; order:-1; margin-left:auto; }
+  .desk-shell .drawer[data-list] .ledger > .num:first-child { order:-1; }
+  .desk-shell .drawer[data-list] .ledger .ledger-title { flex-basis:100%; }
+  .desk-shell .drawer[data-list] .ledger button { padding-inline:16px; border-radius:13px; background:var(--surface); }
+  .desk-shell .drawer[data-list] .ledger > span:last-child { margin-left:auto; }
+  .desk-shell .drawer .drawer-scroll .claim-sheet .claim-actions { gap:12px 22px; }
+}
+@media(max-width:700px) and (prefers-reduced-motion:no-preference) {
+  .drawer { --drawer-enter:300ms; --drawer-exit:180ms; }
+  .drawer[data-state=entering] .drawer-panel,.drawer[data-state=closing] .drawer-panel {
+    transform:translateY(100%); opacity:1;
+  }
+  .drawer[data-state=closing] .drawer-panel { transition-timing-function:cubic-bezier(.45,0,.8,.44); }
+  .drawer[data-state=open] .paper-options button { animation:settle-in .23s var(--settle) backwards; }
+  .drawer .paper-options button:nth-child(2) { animation-delay:30ms; }
+  .drawer .paper-options button:nth-child(3) { animation-delay:60ms; }
+  .drawer .paper-options button:nth-child(n+4) { animation-delay:90ms; }
+}
+@media(max-width:520px) {
+  .desk-shell .drawer .reader-query .saved-filter { min-width:56px; padding:0 10px; gap:6px; }
+  .desk-shell .drawer .reader-query .saved-filter span { display:none; }
+  .desk-shell .drawer .reader-query .saved-filter svg { display:block; }
+  .desk-shell .drawer .page-steps { gap:6px; }
+  .desk-shell .page-steps button span { position:absolute; clip-path:inset(50%); overflow:hidden; width:1px; height:1px; }
+  .desk-shell .page-steps button { justify-content:center; padding:0; }
+  .desk-shell .page-steps button svg { width:18px; height:18px; }
+}
+@media(max-width:360px) {
+  .desk-shell .drawer .command-pages { gap:10px; }
+  .desk-shell .drawer .command-pages a { padding-inline:8px; font-size:.865rem; gap:5px; }
+  .desk-shell .drawer .reader-query .saved-filter { padding:0 7px; min-width:49px; }
+  .desk-shell .drawer .reader-controls[data-library=true] button { min-width:52px; padding-inline:4px; }
+  .desk-shell .drawer .reader-toolbar p span:last-child:not(:first-child) { display:none; }
+  .desk-shell .drawer .drawer-tools input::placeholder { font-size:.9rem; }
+  .desk-shell .drawer .page-steps p { font-size:.815rem; }
+}
+.desk-shell dialog.drawer[data-short] {
+  --sheet-room:calc(var(--drawer-height,100dvh) - 12px);
+  --sheet-safe:8px;
+}
+.desk-shell .drawer[data-short] .drawer-bar { padding-block:10px 4px; }
+.desk-shell .drawer[data-short] .drawer-tools { padding-bottom:8px; }
+.desk-shell .drawer[data-short] .drawer-footer:not(:empty) { padding-top:8px; }
+.desk-shell .drawer[data-short] .reader-toolbar, .desk-shell .drawer[data-short] .command-help { position:static; }
+.desk-shell .drawer[data-short] .drawer-grip { top:5px; }

@@ -6,7 +6,7 @@ import { fmtInt, num } from '../lib/format'
 import { cx } from '../lib/cx'
 
 /**
- * 贡献榜行内的分数组成。12px 辅助文字，逐项标出「动作 件数 单位 · 分数 分」。
+ * 贡献榜展开后的计分项。逐项列出动作、数量和得分。
  * 早期内部流水线（early_points）单独一行灰字，明说只作荣誉记录、不计分。
  * 测试钩子：容器 [data-score-breakdown]，每部分 [data-kind][data-points]，
  * 总分 [data-score-total]（纯数字，视觉上由右侧总分承担，这里给读屏与冒烟测试）。
@@ -15,10 +15,12 @@ import { cx } from '../lib/cx'
 export default function ScoreBreakdown({
   entry,
   composition,
+  showCumulative = false,
   className = '',
 }: {
   entry: LeaderboardEntry
   composition?: Composition
+  showCumulative?: boolean
   className?: string
 }) {
   const points = num(entry.points)
@@ -31,6 +33,7 @@ export default function ScoreBreakdown({
   return (
     <div data-score-breakdown aria-describedby={estimated ? noteId : undefined} className={cx('mt-1.5', className)}>
       <p className="flex flex-wrap items-baseline gap-x-3 gap-y-1 text-xs leading-6 text-dim">
+        {showCumulative && <span className="text-ink">累计明细</span>}
         {estimated && (
           <span
             className="border border-line bg-surface-2 px-1.5 text-[11px] leading-5 text-dim"
@@ -41,10 +44,10 @@ export default function ScoreBreakdown({
         )}
         {parts.length ? (
           parts.map((p) => (
-            <span key={p.kind} data-kind={p.kind} data-points={p.points} className="whitespace-nowrap">
-              {p.label} <span className="num">{fmtInt(p.count)}</span> {p.unit}
-              <span aria-hidden="true" className="mx-1 text-line">·</span>
-              <span className="num font-medium text-ink">{fmtInt(p.points)}</span> 分
+            <span key={p.kind} data-kind={p.kind} data-points={p.points}>
+              <span>{p.label}</span>
+              <span>{fmtInt(p.count)} {p.unit}</span>
+              <b>{fmtInt(p.points)} 分</b>
             </span>
           ))
         ) : (

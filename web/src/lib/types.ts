@@ -41,7 +41,7 @@ export interface Task {
   why?: string
   source?: string
   added_by?: string
-  skip_reports?: Bool
+  skip_reports?: Bool | Array<{ user?: string; issue?: Num; form?: string }>
   /** 醒目标签：知名作者或里程碑论文，只用于提示，不影响排序。 */
   spotlight?: string
 }
@@ -273,6 +273,8 @@ export interface AgentRow {
   audit?: Num
   /** 证出主定理的篇数 */
   main?: Num
+  formalise?: Num
+  prove?: Num
   problem?: Num
   users?: Num
   /** 按推理强度分的分数；全是 unknown 时省略。 */

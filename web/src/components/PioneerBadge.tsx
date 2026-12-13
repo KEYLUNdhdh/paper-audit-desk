@@ -1,9 +1,10 @@
+import { snapshot } from '../lib/content'
 import { useState } from 'react'
 import type { Num } from '../lib/types'
 import { num } from '../lib/format'
 
 /** 徽章在 public 之外，由发布分支的 badges/ 目录提供。 */
-const BADGE_SRC = import.meta.env.BASE_URL + 'badges/pioneer.svg'
+const BADGE_SRC = snapshot?.['badges/pioneer.svg'] ?? import.meta.env.BASE_URL + 'badges/pioneer.svg'
 
 /** No.001 —— 编号三位补零，与 data/badges.json 的 no 对齐。 */
 export const pioneerNo = (no?: Num): string => 'No.' + String(Math.max(0, Math.trunc(num(no)))).padStart(3, '0')

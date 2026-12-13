@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { APP_BASE, routerBasename } from '../src/lib/router'
+import { APP_BASE, dashboardSection, legacyDashboard, routerBasename } from '../src/lib/router'
 
 // 真实部署的构建期 base：GitHub Pages 项目站挂在 /paper-audit-desk/ 下，Cloudflare 镜像挂在站点根。
 // （vitest 里 import.meta.env.BASE_URL 是 '/'，所以这里显式传 base，不依赖测试环境的 env。）
@@ -37,5 +37,22 @@ describe('routerBasename', () => {
 
   it('APP_BASE 去掉结尾斜杠', () => {
     expect(APP_BASE.endsWith('/')).toBe(false)
+  })
+})
+
+describe('dashboard deep links', () => {
+  it('keeps the introduction and unrelated hashes on the home page', () => {
+    expect(legacyDashboard('?section=progress', '')).toBeNull()
+    expect(legacyDashboard('', '#journey')).toBeNull()
+    expect(legacyDashboard('?v=25', '#purpose')).toBeNull()
+    expect(dashboardSection('?section=constructor', '')).toBe('')
+  })
+
+  it('moves old paper filters and statistics anchors to the dashboard', () => {
+    expect(legacyDashboard('?pool=seq&state=audited', '')).toBe('/dashboard?pool=seq&state=audited')
+    expect(legacyDashboard('?direction=nt', '#directions')).toBe('/dashboard?direction=nt&section=directions')
+    expect(legacyDashboard('?section=desk-ai', '')).toBe('/dashboard?section=desk-ai')
+    expect(dashboardSection('', '#pool')).toBe('pool')
+    expect(dashboardSection('?section=trend', '#pool')).toBe('trend')
   })
 })

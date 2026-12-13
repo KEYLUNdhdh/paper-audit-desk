@@ -289,8 +289,8 @@ export function buildAiTodo(
     }
   }
   const lanes = [
-    lane('fast', '等着回复的', '审核、关卡、错误报告、推荐初筛，几分钟一轮', fast),
-    lane('slow', '要编译 Lean 的', '补清点、找反例、第二版，一轮一小时以上', slow),
+    lane('fast', '审核与反馈', '提交审核、自动复核、错误报告与推荐初筛', fast),
+    lane('slow', 'Lean 编译', '清点结论、查找反例与独立重写', slow),
   ]
   const busy = lanes.filter((l) => l.rounds > 0)
   const cost = !busy.length || busy.some((l) => l.costPerRound == null) ? null : busy.reduce((a, l) => a + l.rounds * (l.costPerRound as number), 0)

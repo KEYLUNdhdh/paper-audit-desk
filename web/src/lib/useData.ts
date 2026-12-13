@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
-import { cachedData, loadData } from './data'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { cachedData, loadData, snapshotData } from './data'
+import { bundledText, loadPart, partId, snapshot } from './content'
+import { refresh, useFileVersion } from './live'
 import type { DataMap, DataName } from './types'
 
 type Loaded<T extends readonly DataName[]> = {
@@ -22,6 +24,14 @@ export function useData<T extends readonly DataName[]>(
   required: readonly T[number][] = [],
 ): DataState<T> {
   const key = names.join('|')
+  const version = useFileVersion(names.map(n => 'data/' + n + '.json'))
+  const [nonce, setNonce] = useState(0)
+  const [settled, setSettled] = useState('')
+  const request = [key, version, nonce].join(':')
+  const local = useMemo(() => {
+    if (!snapshot) return null
+    return Object.fromEntries(names.map(n => [n, snapshotData(n)])) as Partial<Loaded<T>>
+  }, [key, version, settled])
   const namesRef = useRef(names)
   namesRef.current = names
   const requiredRef = useRef(required)
@@ -33,9 +43,21 @@ export function useData<T extends readonly DataName[]>(
     const missing = required.some((n) => !initial[n])
     return { data: initial as Partial<Loaded<T>>, loading: missing, error: false }
   })
-  const [nonce, setNonce] = useState(0)
+  // Fetch only files requested by the mounted view. A stale request may fill
+  // its content-addressed cache, but cannot replace a newer GitHub release.
+  const parts = useMemo(() => snapshot && local ? names.flatMap(name => {
+    const source = snapshot?.['data/' + name + '.json']
+    return source && partId(source) && bundledText(source) === undefined ? [source] : []
+  }) : [], [local])
+  useEffect(() => {
+    if (!parts.length || request === settled) return
+    let active = true
+    void Promise.allSettled(parts.map(loadPart)).then(() => { if (active) setSettled(request) })
+    return () => { active = false }
+  }, [parts, request, settled])
 
   useEffect(() => {
+    if (snapshot) return
     let alive = true
     const list = namesRef.current
     const req = requiredRef.current
@@ -53,5 +75,12 @@ export function useData<T extends readonly DataName[]>(
   }, [key, nonce])
 
   const retry = useCallback(() => setNonce((n) => n + 1), [])
+  if (local) {
+    const loading = parts.length > 0 && request !== settled
+    return {
+      data: local, loading, error: !loading && required.some(n => !local[n]),
+      retry: parts.length ? retry : () => { void refresh() },
+    }
+  }
   return { ...state, retry }
 }

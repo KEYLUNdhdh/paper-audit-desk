@@ -14,3 +14,22 @@ export const APP_BASE = import.meta.env.BASE_URL.replace(/\/$/, '')
 export function routerBasename(pathname: string, base: string = APP_BASE): string {
   return pathname.startsWith(base + '/') ? base : ''
 }
+
+export const dashboardSections = {
+  overview: '审计概览', pool: '论文分布', confirmed: '最新 Lean 确认', trend: '提交趋势',
+  directions: '方向进度', 'desk-ai': 'AI 待办', 'next-paper': '选一篇论文',
+}
+
+export function dashboardSection(search: string, hash: string) {
+  const section = new URLSearchParams(search).get('section') || hash.slice(1)
+  return Object.hasOwn(dashboardSections, section) ? section : ''
+}
+
+// Preserve shared links from when the home page also contained the dashboard.
+export function legacyDashboard(search: string, hash: string) {
+  const params = new URLSearchParams(search)
+  const section = dashboardSection(search, hash)
+  if (!section && !params.has('direction') && !params.has('pool')) return null
+  if (section) params.set('section', section)
+  return '/dashboard?' + params.toString()
+}

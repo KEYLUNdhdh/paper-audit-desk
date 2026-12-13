@@ -1,5 +1,9 @@
+import { useVisitState } from '../lib/useVisit'
+import { remember, useDefaultUser } from '../lib/useDefaultUser'
+import { NoMatch } from '../components/Panel'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
+import { ArrowDown, ArrowUpRight, ChevronDown } from 'lucide-react'
 import { useData } from '../lib/useData'
 import { fmtInt, num, relTime, str, term } from '../lib/format'
 import {
@@ -20,15 +24,13 @@ import SearchInput from '../components/SearchInput'
 import Pagination from '../components/Pagination'
 import Skeleton from '../components/Skeleton'
 import ErrorBar from '../components/ErrorBar'
-import Readout from '../components/Readout'
-import Heatmap from '../components/Heatmap'
+import Heatmap, { type HeatmapHandle } from '../components/Heatmap'
 import PioneerBadge, { pioneerNo } from '../components/PioneerBadge'
 import MathText from '../components/MathText'
 import { REPO } from '../lib/site'
 import type { LeaderboardEntry } from '../lib/types'
+import '../styles/people-chapters.css'
 
-/** 「这是我」记在本机：网站是静态的，认不出登录的 GitHub 账号。 */
-const ME_KEY = 'desk-me'
 const PAGE_SIZE = 20
 
 type RankedEntry = LeaderboardEntry & { rank: number }
@@ -40,22 +42,6 @@ interface DoingRowData {
   dirName: string
   status: string
   statusLabel: string
-}
-
-const readMe = (): string => {
-  try {
-    return localStorage.getItem(ME_KEY) || ''
-  } catch {
-    return '' // 隐私模式读不了，就当没有
-  }
-}
-
-const saveMe = (user: string): void => {
-  try {
-    localStorage.setItem(ME_KEY, user)
-  } catch {
-    // 隐私模式存不了，就算了
-  }
 }
 
 const stamp = (iso: string): number => {
@@ -73,12 +59,14 @@ export default function User() {
     ['activity'],
   )
   const [params, setParams] = useSearchParams()
-  const [me, setMe] = useState<string>(readMe)
-  const [peopleQ, setPeopleQ] = useState('')
+  const me = useDefaultUser()
+  const [peopleQ, setPeopleQ] = useVisitState('peopleQ', '')
   const [claimQ, setClaimQ] = useState('')
   const [page, setPage] = useState(1)
   const [allOpen, setAllOpen] = useState(false)
   const profileRef = useRef<HTMLElement | null>(null)
+  const heatmap = useRef<HeatmapHandle>(null)
+  const [breakdownOpen, setBreakdownOpen] = useState(false)
   const jumped = useRef(false)
 
   const people = useMemo(
@@ -150,14 +138,17 @@ export default function User() {
   const peopleHits = useMemo(() => filterPeople(people, peopleQ), [people, peopleQ])
   const isMe = !!name && !!term(me) && term(me) === term(name)
 
-  const remember = useCallback((user: string) => {
-    saveMe(user)
-    setMe(user)
-  }, [])
-
   const pick = useCallback(
     (user: string) => {
+      if (name && term(user) === term(name)) {
+        profileRef.current?.focus({ preventScroll: true })
+        profileRef.current?.scrollIntoView({ block: 'start' })
+        return
+      }
       jumped.current = true
+      setBreakdownOpen(false)
+      setClaimQ('')
+      setPage(1)
       setParams(
         (prev) => {
           const next = new URLSearchParams(prev)
@@ -167,7 +158,7 @@ export default function User() {
         { replace: true },
       )
     },
-    [setParams],
+    [setParams, name],
   )
 
   // 点选后选中的人要滚进视野；等新的人渲染出来再滚，否则滚的是旧高度。
@@ -175,6 +166,7 @@ export default function User() {
     if (!jumped.current || !name) return
     jumped.current = false
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    profileRef.current?.focus({ preventScroll: true })
     profileRef.current?.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' })
   }, [name])
 
@@ -202,12 +194,9 @@ export default function User() {
       {error && <div className="wrap pt-6"><ErrorBar onRetry={retry} /></div>}
 
       <PageHero
-        title={<>用户</>}
-        lede={
-          <>
-            每个格子是当天得的 Lean 分，全年加起来就是贡献榜上的总分。审完一篇在最后一条证明或证伪通过那天得分；主定理在证明通过那天得分；找到的问题在第二版证明等价那天到账。按北京时间计日，每小时更新。
-          </>
-        }
+        title="用户"
+        lede="查看得分和在审论文。得分按北京时间计日。"
+        actions={<Link to="/community" className="link-quiet">查看贡献榜</Link>}
       />
 
       <div className="wrap">
@@ -218,24 +207,18 @@ export default function User() {
             {current && heat && (
               <section
                 ref={profileRef}
-                className="scroll-mt-28 pt-10 md:pt-16"
+                tabIndex={-1} className="profile-summary"
                 aria-labelledby="profile-name"
                 data-user-profile={current.user}
               >
-                <div className="flex items-center gap-4 md:gap-5">
+                <div className="profile-head">
                   <Avatar user={current.user} size={64} />
                   <div className="min-w-0 flex-1">
                     <h2 id="profile-name" className="display flex min-w-0 items-center gap-2 text-2xl md:text-3xl">
-                      <span className="min-w-0 truncate" title={'@' + current.user}>@{current.user}</span>
+                      <span className="min-w-0" title={'@' + current.user}>@{current.user}</span>
                       {pioneer && <PioneerBadge no={pioneer.no} />}
                     </h2>
                     <p className="mt-2 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs leading-6 text-dim">
-                      {entry && (
-                        <>
-                          <span>贡献榜第 <span className="num">{num(entry.rank)}</span> 名</span>
-                          <span aria-hidden="true">·</span>
-                        </>
-                      )}
                       {pioneer && (
                         <>
                           <span>审计先驱者 <span className="num">{pioneerNo(pioneer.no)}</span></span>
@@ -254,34 +237,49 @@ export default function User() {
                       >
                         全部 issue
                       </a>
-                      <span aria-hidden="true">·</span>
+                    </p>
+                  </div>
+                  <div className="profile-default" aria-live="polite">
                       {isMe ? (
-                        <span>这是你，打开「用户」默认显示</span>
+                        <>
+                          <span>这是你，已设为本机默认用户</span>
+                          <button type="button" className="link-quiet" onClick={() => remember('')}>取消默认</button>
+                        </>
                       ) : (
-                        <button type="button" className="link-quiet" onClick={() => remember(current.user)}>
-                          这是我（以后默认显示）
+                        <button type="button" className="action-main" onClick={() => remember(current.user)}>
+                          这是我，设为本机默认
                         </button>
                       )}
-                    </p>
                   </div>
                 </div>
 
-                <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-                  <Readout value={fmtInt(entry ? num(entry.points) : current.total)} label="总分（Lean）" />
-                  <Readout value={entry ? '第 ' + num(entry.rank) + ' 名' : '未上榜'} label="贡献榜" />
-                  <Readout value={fmtInt(current.daysScored)} label="得分天数" />
-                  <Readout value={fmtScore(heat.max)} label="单日最高" />
+                <div className="profile-stats" key={current.user}>
+                  <ProfileMetric value={fmtInt(entry ? num(entry.points) : current.total)} label="总分（Lean）"
+                    expanded={breakdownOpen} action={partsText ? () => setBreakdownOpen(!breakdownOpen) : undefined} />
+                  <ProfileMetric value={entry ? '第 ' + num(entry.rank) + ' 名' : '未上榜'} label="贡献榜" rankUser={entry?.user} />
+                  <ProfileMetric value={fmtInt(current.daysScored)} label="得分天数" hint="定位过去一年最近的得分日"
+                    action={heat.activeDays ? () => heatmap.current?.showDay('latest') : undefined} />
+                  <ProfileMetric value={fmtScore(heat.max)} label="单日最高" hint="定位过去一年得分最高的一天"
+                    action={heat.activeDays ? () => heatmap.current?.showDay('peak') : undefined} />
                 </div>
 
-                <p className="mt-4 text-xs leading-6 text-dim">
-                  {partsText ? '得分构成：' + partsText : '还没有 Lean 得分：形式化要审核冻结之后才算分。'}
-                </p>
+                {partsText ? (
+                  <details className="profile-breakdown" id="profile-score" open={breakdownOpen}
+                    onToggle={event => setBreakdownOpen(event.currentTarget.open)}>
+                    <summary>得分构成</summary>
+                    <p><span className="sr-only">得分构成：</span>{partsText}</p>
+                  </details>
+                ) : <p className="mt-4 text-sm leading-6 text-dim">还没有 Lean 得分：形式化要审核冻结之后才算分。</p>}
               </section>
             )}
 
             {current && heat && (
               <Section id="heat" title="过去一年" hint={<span>过去一年得 {fmtScore(heat.total)} 分</span>}>
-                <Heatmap user={current.user} heat={heat} />
+                <Heatmap ref={heatmap} key={current.user} user={current.user} heat={heat} />
+                <details className="heat-help">
+                  <summary>每日得分怎么算</summary>
+                  <p>审完论文的分数记在最后一条证明或证伪通过当天。主定理按证明通过日记分，找到问题按第二版证明等价的日期记分。</p>
+                </details>
               </Section>
             )}
 
@@ -316,28 +314,22 @@ export default function User() {
             <Section
               id="people"
               title="所有用户"
+              actions={
+                <SearchInput value={peopleQ} onChange={setPeopleQ} label="搜索用户" placeholder="输入 GitHub 用户名" />
+              }
               hint={<span>{peopleQ ? peopleHits.length + ' 人匹配' : people.length + ' 人'}</span>}
             >
-              <SearchInput
-                value={peopleQ}
-                onChange={setPeopleQ}
-                label="搜索用户"
-                placeholder="输入 GitHub 用户名"
-                className="mb-4 max-w-md"
-              />
               {!current && people.length > 0 && (
-                <p className="mb-4 text-xs leading-6 text-dim">
-                  找到你自己，点名字选中，再点个人资料里的「这是我」，以后打开「用户」就默认显示你的热力图。
-                </p>
+                <p className="people-note">选中用户查看记录。点「这是我」设为本机默认。</p>
               )}
               {people.length === 0 ? (
                 <p className="py-4 text-base text-dim">
                   还没有人交过 Lean 形式化，也没有人上贡献榜。去加入页领一篇论文，你的第一个格子就从这里开始。
                 </p>
               ) : peopleHits.length === 0 ? (
-                <p className="py-4 text-base text-dim">没有匹配的用户。</p>
+                <NoMatch message="没有匹配的用户。" reset={() => setPeopleQ('')} />
               ) : (
-                <div className="flex flex-wrap gap-2">
+                <div className="people-grid">
                   {peopleHits.map((person) => (
                     <UserPick
                       key={person.user}
@@ -353,23 +345,51 @@ export default function User() {
         )}
       </div>
 
-      <Drawer open={allOpen} title={'@' + (name || '') + ' 正在领的论文 · ' + doing.length + ' 篇'} onClose={() => setAllOpen(false)}>
-        <SearchInput
+      <Drawer open={allOpen} title={'@' + (name || '') + ' 正在领的论文 · ' + doing.length + ' 篇'} onClose={() => setAllOpen(false)}
+        resetOn={safePage + ':' + claimQ}
+        toolbar={<SearchInput
           value={claimQ}
           onChange={searchClaims}
           label="搜索领取的论文"
           placeholder="搜索编号或标题"
-          className="mb-3"
-        />
+        />}
+        footer={<Pagination page={safePage} pages={pages} total={hits.length} unit="篇" onChange={setPage} />}
+      >
         {pageRows.map((row) => <DoingRow key={row.id} row={row} />)}
         {hits.length === 0 && <p className="py-3 text-base text-dim">没有匹配的论文。</p>}
-        <Pagination page={safePage} pages={pages} total={hits.length} unit="篇" onChange={setPage} />
       </Drawer>
     </div>
   )
 }
 
-/** 用户选择器的胶囊：点一下就是选中这个人，当前选中用 aria-pressed 标出来。 */
+/** Keep the summary values visible even when the corresponding records don't exist. */
+function ProfileMetric({ value, label, rankUser, action, expanded, hint }: {
+  value: string
+  label: string
+  rankUser?: string
+  action?: () => void
+  expanded?: boolean
+  hint?: string
+}) {
+  const Icon = rankUser ? ArrowUpRight : expanded === undefined ? ArrowDown : ChevronDown
+  const content = <>
+    <span className="readout-value">{value}</span>
+    <span className="readout-label mt-2 text-xs leading-5 text-dim">
+      {label}{(rankUser || action) && <Icon size={15} aria-hidden="true" />}
+    </span>
+  </>
+  if (rankUser) return <Link to="/community" state={{ rankUser }} className="readout" title="在总榜中查看">{content}</Link>
+  if (!action) return <div className="readout">{content}</div>
+  return (
+    <button type="button" className="readout" onClick={action} aria-expanded={expanded}
+      aria-controls={expanded === undefined ? 'heat' : 'profile-score'}
+      title={hint || '查看得分构成'} aria-label={label + ' ' + value + '，' + (hint || '得分构成')}>
+      {content}
+    </button>
+  )
+}
+
+/** 用户目录：点一下就是选中这个人，当前选中用 aria-pressed 标出来。 */
 function UserPick({ person, active, onPick }: { person: Person; active: boolean; onPick: (user: string) => void }) {
   return (
     <button
@@ -377,14 +397,14 @@ function UserPick({ person, active, onPick }: { person: Person; active: boolean;
       aria-pressed={active}
       data-user={person.user}
       onClick={() => onPick(person.user)}
-      className={
-        'flex items-center gap-2 rounded-full border py-1 pl-1 pr-3 text-sm transition-colors ' +
-        (active ? 'border-mineral bg-surface-2' : 'border-line bg-surface hover:bg-surface-2')
-      }
+      className="person-pick"
     >
-      <Avatar user={person.user} size={26} />
-      <span className="max-w-[9rem] truncate" title={'@' + person.user}>@{person.user}</span>
-      <span className="num text-[11px] text-dim">{fmtInt(person.total)} 分</span>
+      <Avatar user={person.user} size={40} />
+      <span className="person-label">
+        <b title={'@' + person.user}>@{person.user}</b>
+        <span>{person.daysScored ? '得分 ' + person.daysScored + ' 天' : '暂无得分记录'}</span>
+      </span>
+      <span className="person-total">{fmtScore(person.total)} 分</span>
     </button>
   )
 }
@@ -396,8 +416,9 @@ function DoingRow({ row }: { row: DoingRowData }) {
       <div className="flex items-start gap-3">
         <div className="min-w-0 flex-1">
           <Link
+            state={{ fromList: '在审论文' }}
             to={'/results?paper=' + encodeURIComponent(row.id)}
-            className="flex min-w-0 items-baseline gap-2 hover:underline"
+            className="activity-title flex min-w-0 items-baseline gap-2 hover:underline"
             title={row.title || row.id}
           >
             <span className="num shrink-0 text-xs text-dim">{row.id}</span>

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  filterLeanEntries,
   groupClaimsByForm,
   leanClaimNotices,
   leanFileUrl,
@@ -159,12 +160,36 @@ describe('leanFormEntries', () => {
   })
 })
 
+describe('按首页读数筛选命题', () => {
+  const data = sample()
+  data.forms!.A2.user = 'desk-ai'
+  const entries = leanFormEntries(data)
+  it('参与者提交排除第二版和整篇跳过', () => {
+    expect(filterLeanEntries(entries, 'forms', data).map(e => e.id)).toEqual(['A1'])
+    expect(filterLeanEntries(entries, 'all', data)).toBe(entries)
+  })
+  it.each(['proved', 'frozen', 'done'] as const)('%s 的条数和顶部读数一致，不混入同份提交的其他命题', key => {
+    const rows = filterLeanEntries(entries, key, data)
+    expect(rows.flatMap(row => row.claims)).toHaveLength(leanKpis(data)[key])
+    expect(rows[0].tag.label).toContain(rows[0].claims.length + ' 条')
+    expect(rows[0].claims.every(c => c.status === (key === 'done' ? 'refuted' : key))).toBe(true)
+    expect(entries[0].claims).toHaveLength(5)
+  })
+  it('筛选后可检索用户和命题编号', () => {
+    const rows = filterLeanEntries(entries, 'frozen', data)
+    expect(searchLeanEntries(rows, '@ALICE')).toHaveLength(1)
+    expect(searchLeanEntries(rows, 'A1.claim_2')).toHaveLength(1)
+    expect(searchLeanEntries(rows, 'A1.claim_3')).toHaveLength(0)
+  })
+})
+
 describe('searchLeanEntries', () => {
   const titles = { '1000.0001': 'Ness-Helleseth function', '1000.0003': 'Skipped paper' }
   const entries = leanFormEntries(sample(), titles)
 
   it('matches form id, paper id, title and claim label', () => {
     expect(searchLeanEntries(entries, 'a2').map((e) => e.id)).toEqual(['A2'])
+    expect(searchLeanEntries(entries, 'https://arxiv.org/abs/1000.0003v2').map(e => e.id)).toEqual(['A3'])
     expect(searchLeanEntries(entries, '1000.0003').map((e) => e.id)).toEqual(['A3'])
     expect(searchLeanEntries(entries, 'ness').map((e) => e.id)).toEqual(['A1'])
     expect(searchLeanEntries(entries, 'theorem 1').map((e) => e.id)).toEqual(['A1', 'A2'])

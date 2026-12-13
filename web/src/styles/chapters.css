@@ -1,0 +1,245 @@
+/* The header and its sliding selection stay on the desk. Only the outgoing
+   and incoming pages take part in the route animation. */
+:root {
+  --turn-ease:cubic-bezier(.2,.75,.18,1);
+  --page-offset:clamp(40px,7vw,104px);
+}
+:root:has(#main > [data-flow="back"]) { --page-offset:clamp(-104px,-7vw,-40px); }
+@keyframes page-in {
+  from { opacity:0; transform:translateX(var(--page-offset)); }
+  64% { opacity:1; }
+  to { opacity:1; transform:none; }
+}
+@keyframes page-out {
+  to { opacity:.16; transform:translateX(calc(var(--page-offset)*-.73)); }
+}
+@keyframes open-sheet {
+  from { clip-path:inset(0 0 0 100% round 30px 0 0 30px); }
+  to { clip-path:inset(0); }
+}
+@keyframes reopen-sheet {
+  from { clip-path:inset(0 100% 0 0 round 0 30px 30px 0); }
+  to { clip-path:inset(0); }
+}
+@media(prefers-reduced-motion:no-preference) {
+  @supports selector(::view-transition-new(*.chapter-in)) {
+    /* Keep the sticky navigation above both scrolled page snapshots. */
+    .desk-band { view-transition-name:desk-navigation; }
+    ::view-transition-group(desk-navigation) { z-index:5; pointer-events:none; animation:none; }
+    ::view-transition-old(desk-navigation) { display:none; }
+    ::view-transition-new(desk-navigation) { animation:none; }
+    ::view-transition-group(*.carry-mark) { z-index:3; animation-duration:.55s; animation-timing-function:var(--turn-ease); }
+    ::view-transition-group(*.chapter-in), ::view-transition-group(*.chapter-out) { pointer-events:none; }
+    :root { --page-reveal:open-sheet; }
+    :root:has(#main > [data-flow="back"]) { --page-reveal:reopen-sheet; }
+    ::view-transition-group(*.chapter-in) { z-index:1; }
+    ::view-transition-old(*.chapter-out) { animation:page-out .38s ease-out both; }
+    ::view-transition-new(*.chapter-in) {
+      background:var(--bg);
+      animation:var(--page-reveal) .46s var(--turn-ease) both;
+    }
+  }
+  @supports not selector(::view-transition-new(*.chapter-in)) {
+    .route-enter { animation:page-in .34s var(--turn-ease); }
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*) { animation:none !important; }
+}
+
+/* A different imprint on each opening page, carried onto the previous page's link. */
+.chapter-mark {
+  display:block; width:clamp(74px,6.9vw,112px); color:var(--primary);
+  --paper:var(--bg);
+  --mint:color-mix(in srgb,currentColor 23%,var(--paper));
+  overflow:visible;
+}
+.chapter-mark .paper { fill:var(--paper); }
+.chapter-mark .wash { fill:var(--mint); }
+.chapter-mark .solid { fill:currentColor; }
+.chapter-heading { min-width:0; }
+.chapter-heading .chapter-mark { margin:0 auto clamp(16px,1.4vw,24px); }
+.desk-shell .page-intro:not(.with-figure) {
+  padding-block:clamp(44px,4.2vw,72px) clamp(48px,5.2vw,84px);
+}
+@media(min-width:921px) {
+  .with-figure .chapter-mark { margin-left:-5px; }
+  .desk-shell .page-intro.with-figure { padding-block:clamp(64px,6vw,104px); }
+  .desk-shell .page-intro:not(.with-figure) .headline-line,
+  .desk-shell .findings-page .page-intro h1 { font-size:clamp(42px,4.2vw,66px); font-weight:620; }
+  .desk-shell .join-page .page-intro h1 { font-size:clamp(33px,3.24vw,53px); font-weight:620; }
+}
+@media(max-width:920px) {
+  .desk-shell main:has(.page-intro) .page-intro { padding-top:clamp(34px,7vw,50px); }
+  .chapter-mark { width:clamp(62px,15vw,82px); }
+  .chapter-heading .chapter-mark { margin-bottom:16px; }
+}
+@media(max-height:535px) {
+  .desk-shell main:has(.page-intro) .page-intro { padding-block:26px 34px; }
+  .chapter-heading .chapter-mark { width:48px; margin-bottom:10px; }
+}
+.next-chapter { margin-top:var(--section-space); }
+.next-chapter > a {
+  --cover:color-mix(in srgb,var(--primary) 17%,var(--ink));
+  --page:var(--bg);
+  display:flex; gap:clamp(22px,4vw,64px); align-items:center;
+  padding:clamp(40px,5.5vw,92px) clamp(36px,6vw,96px);
+  overflow:clip; border-radius:var(--panel-radius); color:var(--page);
+  background:var(--cover);
+}
+.dark .next-chapter > a { --cover:color-mix(in srgb,var(--primary) 12%,var(--surface)); --page:var(--ink); }
+.next-chapter .chapter-mark {
+  color:color-mix(in srgb,var(--primary) 28%,var(--page)); flex:none;
+  --paper:var(--cover); width:clamp(86px,10vw,168px);
+}
+.next-chapter strong {
+  display:block; letter-spacing:-.035em;
+  font:580 clamp(28px,3.05vw,48px)/1.3 var(--sans);
+}
+.next-chapter strong + span {
+  display:block; color:color-mix(in srgb,var(--page) 78%,var(--cover));
+  font-size:clamp(1rem,1.2vw,1.125rem); line-height:1.76; margin-top:12px; text-wrap:pretty;
+}
+.next-chapter .turn-arrow {
+  flex:none; display:grid; place-items:center; width:58px; aspect-ratio:1;
+  margin-left:auto; border-radius:50%; border:1px solid color-mix(in srgb,var(--page) 40%,transparent);
+}
+.next-chapter a:is(:hover,:focus-visible,:active) .turn-arrow { color:var(--cover); background:var(--page); }
+@media(max-width:680px) {
+  .next-chapter > a {
+    display:grid; grid-template-columns:1fr auto; gap:20px 12px;
+    padding:clamp(23px,7vw,38px);
+  }
+  .next-chapter .chapter-mark { width:74px; }
+  .next-chapter a > span:first-of-type { grid-column:1/-1; }
+  .next-chapter .turn-arrow { grid-area:1/2; width:44px; }
+  .next-chapter .turn-arrow svg { width:21px; }
+  .next-chapter strong { font-size:clamp(22px,6vw,30px); }
+  .next-chapter strong + span { font-size:.9375rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .chapter-mark { transform-origin:50% 60%; }
+  .chapter-heading .chapter-mark { animation:stamp .62s var(--turn-ease) backwards; }
+  .chapter-mark .pen { stroke-dasharray:35; animation:pen-stroke .54s .23s ease-out backwards; }
+  .chapter-mark .accent { animation:inspect .78s .07s var(--turn-ease) backwards; }
+  .desk-shell .page-intro .headline-line > span { animation:title-rise .6s .08s var(--turn-ease) backwards; }
+  .page-intro .intro-summary { animation:unfold .56s .15s var(--turn-ease) backwards; }
+  .page-intro.with-figure > :last-child { animation:sheet-settle .72s .13s var(--turn-ease) backwards; }
+  .page-intro .hero-actions { animation:unfold .46s .25s var(--turn-ease) backwards; }
+  .next-chapter a .chapter-mark,.next-chapter .turn-arrow,
+  .next-chapter .turn-arrow svg,.next-chapter strong {
+    transition:transform .38s var(--turn-ease),background-color .24s,color .24s;
+  }
+  .next-chapter a:is(:hover,:focus-visible) .chapter-mark { transform:translateY(-6px) rotate(-7deg); }
+  .next-chapter a:is(:hover,:focus-visible) .turn-arrow svg { transform:rotate(45deg); }
+  .next-chapter a:is(:hover,:focus-visible) strong { transform:translateX(4px); }
+  .next-chapter a:active .turn-arrow { transform:scale(.9); }
+  .desk-nav[data-rail]::before { transition:width .32s var(--turn-ease),transform .4s var(--turn-ease); }
+}
+@keyframes stamp {
+  from { opacity:0; transform:translateY(25px) rotate(-16deg) scale(.7); }
+  70% { transform:translateY(-2px) rotate(3deg) scale(1.04); }
+  to { transform:none; }
+}
+@keyframes pen-stroke { from { stroke-dashoffset:35; } }
+@keyframes inspect {
+  from { transform:translate(-21px,-14px); opacity:0; }
+  60% { transform:translate(-4px,-6px); }
+  to { transform:none; }
+}
+@keyframes title-rise { from { transform:translateY(110%); } }
+@keyframes unfold { from { opacity:0; transform:translateY(14px); } }
+@keyframes sheet-settle {
+  from { opacity:0; transform:translateY(34px) rotate(3deg) scale(.94); }
+  80% { transform:translateY(-2px); }
+  to { transform:none; }
+}
+
+/* Keep section anchors stationary. Animate the text and the individual papers
+   against their own distance to the viewport, including on upward scroll. */
+@media(prefers-reduced-motion:no-preference) {
+  @supports (animation-timeline:view()) and (animation-range:entry 0% entry min(80%,140px)) {
+    .page-intro {
+      view-timeline:--intro-sheet;
+      view-timeline-inset:var(--bar-height) 0px;
+    }
+    .chapter-heading .chapter-mark {
+      animation:stamp .62s var(--turn-ease) backwards, fold-away linear both;
+      animation-timeline:auto,--intro-sheet;
+      animation-range:normal, exit 0% exit 64%;
+    }
+    .page-intro:not(.with-figure) .intro-summary {
+      animation:unfold .56s .15s var(--turn-ease) backwards, recede linear both;
+      animation-timeline:auto,--intro-sheet;
+      animation-range:normal, exit 14% exit 88%;
+    }
+    .desk-shell main:has(.page-intro) :is(.desk-section:not(#rank) .section-head h2,
+      .published-heading h2, .evidence-list h3, #topics, #recommend-title, #tasks-title) {
+      animation:pass-heading var(--turn-ease) both;
+      animation-timeline:view();
+      animation-range:entry 0% entry 100%;
+    }
+    .desk-shell main:has(.page-intro) :is(
+      .step-sequence > li,.recommend-grid > *,#ai-rules li,
+      .review-papers,
+      .pioneers-list > li, .help-item,[data-claim-row],.people-grid > .person-pick,
+      #models > :not(.section-head),#bounty > :not(.section-head)
+    ) {
+      transform-origin:top center;
+      animation:place-leaf var(--turn-ease) backwards;
+      animation-timeline:view();
+      animation-range:entry 0% entry min(84%,146px);
+    }
+    .desk-shell main:has(.page-intro) :is(
+      .pioneers-list > li,.help-item,.recommend-grid > *,#ai-rules li
+    ):nth-child(even) { --leaf-angle:1.6deg; animation-range-end:entry min(97%,190px); }
+    .findings-page .evidence-rows {
+      animation:appear-record ease-out backwards;
+      animation-timeline:view();
+      animation-range:entry 0% entry min(64%,128px);
+    }
+    .next-chapter { view-timeline:--next-sheet; }
+    .next-chapter a {
+      animation:place-next var(--turn-ease) backwards;
+      animation-timeline:--next-sheet;
+      animation-range:entry 0% entry 92%;
+    }
+    .next-chapter a .chapter-mark {
+      animation:stamp var(--turn-ease) backwards;
+      animation-timeline:--next-sheet;
+      animation-range:entry 12% entry 94%;
+    }
+    .next-chapter .turn-arrow {
+      animation:unfold ease-out backwards;
+      animation-timeline:--next-sheet;
+      animation-range:entry 22% entry 90%;
+    }
+    .next-chapter:focus-within a,.next-chapter:focus-within a :is(.chapter-mark,.turn-arrow) { animation:none; }
+  }
+  /* Content controls are already live when the new page is mounting. */
+  .results-page :is(.lean-views,.phone-filter),.community-page .rank-controls,
+  [data-user-page] .profile-summary { animation:unfold .42s .17s var(--turn-ease) backwards; }
+  .results-page .lean-tools { animation:unfold .42s .24s var(--turn-ease) backwards; }
+  .results-page .lean-ledger { animation:unfold .46s .29s var(--turn-ease) backwards; }
+  .desk-shell main:has(.page-intro) :is(.list-more,.hero-actions button,.hero-actions a,
+    .topic-copy,.person-pick,.stage-return,.turn-arrow) { transition:scale .2s var(--turn-ease),background-color .18s,color .18s; }
+  .desk-shell main:has(.page-intro) :is(.list-more,.hero-actions button,.hero-actions a,
+    .topic-copy,.person-pick,.stage-return,.turn-arrow):active { scale:.97; }
+}
+.findings-page .evidence-item { scroll-margin-top:12px; }
+@keyframes appear-record { from { opacity:.25; } }
+@keyframes fold-away { to { translate:0 44px; scale:.72; opacity:0; } }
+@keyframes recede { to { translate:0 14px; opacity:.15; } }
+@keyframes pass-heading { from { translate:-24px 0; opacity:.24; } }
+@keyframes place-leaf {
+  from { translate:0 28px; rotate:var(--leaf-angle,-.9deg); scale:.966; opacity:.26; }
+  to { translate:none; rotate:none; scale:none; opacity:1; }
+}
+@keyframes place-next {
+  from { translate:0 36px; scale:.87; opacity:.38; }
+  to { translate:none; scale:none; opacity:1; }
+}
+@media(min-width:801px) {
+  .desk-shell .community-page #help .help-item:nth-child(even) { position:relative; top:20px; }
+  .desk-shell .community-page #help > .grid { padding-bottom:20px; }
+}

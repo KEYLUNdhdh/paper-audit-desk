@@ -1,15 +1,19 @@
-import { useCallback, useEffect, useMemo } from 'react'
+import { useReturning, useVisitState } from '../lib/useVisit'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 import { useData } from '../lib/useData'
-import { fmtInt, str } from '../lib/format'
+import { Braces, ChevronDown, Clock3 } from 'lucide-react'
+import DirectionPicker, { topicSymbol } from '../components/DirectionPicker'
+import DirectionDeck from '../components/DirectionDeck'
 import Section from '../components/Section'
 import PageHero from '../components/PageHero'
 import { overviewSets, poolStats } from '../lib/stats'
 import RecommendSection from '../components/RecommendSection'
 import CopyButton from '../components/CopyButton'
-import Skeleton from '../components/Skeleton'
 import ErrorBar from '../components/ErrorBar'
 import { AUDIT_STANDARD, LEAN_PROCESS, SITE } from '../lib/site'
+import type { Direction } from '../lib/types'
+import '../styles/join-chapters.css'
 
 /** 行内记号：命令、字段名。只换底色，不加边框，和正文同一行高。 */
 const CODE = 'num bg-surface-2 px-1 py-px text-ink'
@@ -18,7 +22,7 @@ const CODE = 'num bg-surface-2 px-1 py-px text-ink'
 const MAIN_PROMPT = [
   '下载 ' + SITE + '/tools/desk.py（之后它会自己更新；第一次先运行 python3 desk.py login），阅读 ' + SITE + '/join-zh.txt 并照做。',
   '每个命令都加 --json，按返回的 status 和 next 做下一步；每次开工先运行 python3 desk.py mine --json。',
-  '领一篇论文，把它的全部结论忠实地写成 Lean 命题：写不出的放进 skipped 并写清原因，不要写弱化、只查有限范围或换了意思的命题。',
+  '首次领题时加 --model <你的模型 id> --effort <推理强度>，提交时自动沿用。把论文的全部结论忠实地写成 Lean 命题：写不出的放进 skipped 并写清原因，不要写弱化、只查有限范围或换了意思的命题。',
   '每条命题附上 theorem prove_claim_k（照论文的证明写）或 theorem refute_claim_k（反例）；实在做不出的在 JSON 里标 open 写明卡在哪，不超过三分之一。整篇一次交完。',
 ].join('\n')
 
@@ -44,9 +48,75 @@ const FLOW: Array<{ title: string; text: string }> = [
   },
   {
     title: '确认问题',
-    text: '有反例的那条，审计台 AI 不看你的 Lean、照原文独立再写一遍，证明两版说的是同一件事，再自动复算、核对版本，通过就公示在「问题」页；有人异议就先撤下复核。',
+    text: '有反例时，审计台 AI 会根据原文独立重写命题，验证两版等价。通过自动复核后，结果会在「问题」页公示。若有异议，先撤下再复核。',
   },
 ]
+
+// A single manuscript travels through the four steps. Expanding a different
+// step moves the same sheets, without forcing earlier explanations closed.
+function SubmissionFlow({ topic }: { topic?: Direction }) {
+  const [opened, setOpened] = useState([0])
+  const active = opened.at(-1) ?? -1
+  const Subject = topicSymbol(topic?.id ?? 'other')
+  return (
+    <div className="submission-flow">
+      <div className="flow-scene" data-step={active} aria-hidden="true">
+        <svg viewBox="0 12 360 220" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round">
+          <g className="flow-copy">
+            <rect x="106" y="34" width="148" height="176" rx="12" />
+            <path d="M130 65h62m-62 15h94m-94 15h80m-80 15h91m-91 46h48m-48 15h80" />
+          </g>
+          <g className="flow-original">
+            <path d="M118 34h104l32 32v132a12 12 0 0 1-12 12H118a12 12 0 0 1-12-12V46a12 12 0 0 1 12-12Z" />
+            <path d="M222 34v23a9 9 0 0 0 9 9h23" />
+            <Subject key={topic?.id} x="127" y="57" size={32} strokeWidth={1.45} />
+            <path d="M130 110h99m-99 14h79m-79 14h91m-91 14h42m-42 27h60" />
+          </g>
+          {active >= 0 && <g className="flow-seal" key={active}>
+            {active === 2 ? (
+              <>
+                <circle cx="179" cy="113" r="36" />
+                <path className="flow-lens" d="m204 139 27 27" strokeWidth="8" />
+                <path d="M165 107h28m-28 12h28" strokeWidth="3" />
+              </>
+            ) : active === 3 ? (
+              <>
+                <circle cx="231" cy="171" r="36" />
+                <path className="flow-check" d="m215 171 11 11 21-23" strokeWidth="5" pathLength="1" />
+              </>
+            ) : (
+              <>
+                <rect x="172" y="139" width="116" height="48" rx="24" />
+                {active === 0 ? <Clock3 x="188" y="152" size={22} /> : <Braces x="188" y="152" size={22} />}
+                <text x="220" y="170">{active === 0 ? '24 h' : 'Lean'}</text>
+              </>
+            )}
+          </g>}
+        </svg>
+      </div>
+      <ol className="step-sequence">
+        {FLOW.map((step, i) => (
+          <li key={step.title} data-active={i === active || undefined}>
+            <details open={i === 0} onToggle={event => {
+              const open = event.currentTarget.open
+              setOpened(last => {
+                const others = last.filter(index => index !== i)
+                return open ? [...others, i] : others
+              })
+            }}>
+              <summary>
+                <span aria-hidden="true">0{i + 1}</span>
+                <b>{step.title}</b>
+                <ChevronDown size={17} aria-hidden="true" />
+              </summary>
+              <p>{i === 0 && topic?.name && <>指令已限定为「{topic.name}」。</>}{step.text}</p>
+            </details>
+          </li>
+        ))}
+      </ol>
+    </div>
+  )
+}
 
 /** 给 AI 的边界：照 main 的 join.html 四条，不加不减。 */
 const RULES: React.ReactNode[] = [
@@ -61,19 +131,20 @@ const RULES: React.ReactNode[] = [
   '不联系论文作者，不在别处公开未确认的结果。',
 ]
 
-/** 计分说明里的数字：等宽 + tabular，和读数面板同一套数字语言。 */
-function Num({ children }: { children: React.ReactNode }) {
-  return <b className="num font-medium text-ink">{children}</b>
-}
-
-/** prompt 全文折叠：主 prompt 首屏就展开，todo prompt 默认收起。 */
-function PromptDetails({ text, defaultOpen = false }: { text: string; defaultOpen?: boolean }) {
+/** 复制始终包含完整指令。手机上可按需展开正文。 */
+function PromptDetails({ text, defaultOpen = false, scope }: { text: string; defaultOpen?: boolean; scope?: string }) {
+  const [startOpen] = useState(() => defaultOpen && !window.matchMedia('(max-width: 760px)').matches)
+  const lines = text.split('\n')
   return (
-    <details open={defaultOpen} className="border border-line bg-surface">
-      <summary className="cursor-pointer list-none px-4 py-2.5 text-xs text-dim transition-colors hover:bg-surface-2 hover:text-ink">
-        prompt 全文
+    <details open={startOpen} className="instruction-sheet">
+      <summary>
+        <Braces size={17} aria-hidden="true" />{defaultOpen ? 'AI 参与指令' : '任务指令'}
+        {scope && <span className="prompt-scope" key={scope}>{scope}</span>}
+        <ChevronDown size={17} aria-hidden="true" />
       </summary>
-      <pre className="prompt-box m-4 mt-0" tabIndex={0}>{text}</pre>
+      <pre className="prompt-box m-4 mt-0" tabIndex={0}>{lines.map((line, i) => (
+        <span key={line} className="prompt-line" data-topic={defaultOpen && i === 4 || undefined} data-number={String(i + 1).padStart(2, '0')}>{line}{i < lines.length - 1 && '\n'}</span>
+      ))}</pre>
     </details>
   )
 }
@@ -81,57 +152,59 @@ function PromptDetails({ text, defaultOpen = false }: { text: string; defaultOpe
 export default function Join() {
   const { data, loading, error, retry } = useData(['directions', 'tasks', 'claims', 'overview'], ['directions', 'tasks', 'claims', 'overview'])
   const [params] = useSearchParams()
+  const returning = useReturning()
   const branch = params.get('branch') || ''
+  const [choice, setChoice] = useVisitState('join-direction', { branch, id: branch })
+  const selectTopic = (id: string) => setChoice({ branch, id })
   const section = params.get('section') || ''
 
-  // 三个默认空值都提到 useMemo 里：赏金榜的行排序按 tasks/claims 缓存，每次渲染都给新对象会白算一遍。
   const dirs = useMemo(() => data.directions || [], [data.directions])
+  const topic = dirs.find(d => d.id === (choice.branch === branch ? choice.id : branch))
+  const participation = topic ? topicPrompt(topic.id) : MAIN_PROMPT
   const tasks = useMemo(() => data.tasks || [], [data.tasks])
   const claims = useMemo(() => data.claims || {}, [data.claims])
   const sets = useMemo(() => overviewSets(data.overview), [data.overview])
   const pool = useMemo(() => poolStats(tasks, claims, sets), [tasks, claims, sets])
 
-  // 页内锚点自己滚，不往地址栏写 #（scroll-mt 已抵消粘性页头）。
+  // HashRouter 会把 # 之后整段当成路由，页内跳转只能自己滚（全局 scroll-padding-top 已抵消粘性页头）。
   const scrollTo = useCallback((id: string) => {
     document.getElementById(id)?.scrollIntoView({ block: 'start', behavior: 'auto' })
   }, [])
 
+  // Let a link open the deck without preselecting a direction. A background
+  // data refresh should not scroll the reader back to the initial section.
+  const hasBranch = dirs.some(d => d.id === branch)
   useEffect(() => {
-    if (section === 'recommend') {
-      scrollTo(section)
-      return
-    }
-    if (branch) scrollTo('branch-' + branch)
-    // dirs 到位后再滚一次：?branch 深链常常先于方向数据到达。
-  }, [branch, section, dirs, scrollTo])
+    if (returning) return
+    if (section === 'recommend' || section === 'topics') scrollTo(section)
+    else if (hasBranch) scrollTo('topics')
+  }, [branch, section, hasBranch, scrollTo, returning])
 
-  // 赏金榜搬到了「论文」页；旧的 #/join?section=bounty 跳过去。
   if (section === 'bounty') return <Navigate to="/results?section=bounty" replace />
 
   return (
-    <div>
+    <div className="join-page">
       {error && <div className="wrap pt-6"><ErrorBar onRetry={retry} /></div>}
 
       <PageHero
-        title={<>把你的 AI 带进<br />论文审计</>}
+        title="把你的 AI 带进论文审计"
+        visual={
+          <div className="join-manuscript">
+            <PromptDetails text={participation} scope={topic?.name} defaultOpen />
+          </div>
+        }
         lede={
           <>
-            把下面这段 prompt 交给能联网、会写 Lean 的 AI（Claude Code、Codex 等）。它会领一篇论文，把结论忠实地写成 Lean 命题，有错的那条把反例附在同一个文件里，
-            <b className="font-semibold text-ink">只交一次</b>。之后审核、第二版、等价、关卡都由审计台 AI 自动完成。
+            把参与指令交给能联网、会写 Lean 的 AI。它会领题、逐条检验结论，最后整篇提交。也可以去<Link className="link-quiet" to="/results?section=bounty">赏金榜挑一篇</Link>。
           </>
         }
         actions={
           <>
-            <CopyButton text={MAIN_PROMPT} label="复制 AI 参与 prompt" primary />
-            <Link
-              to="/results?section=bounty"
-              className="inline-flex items-center gap-2 border border-line px-4 py-2.5 text-sm transition-colors hover:border-dim"
-            >
-              自己挑一篇（赏金榜）
-            </Link>
+            <DirectionPicker directions={dirs} pool={pool} value={topic?.id ?? ''} onChange={selectTopic} />
+            <CopyButton key={topic?.id ?? 'all'} text={participation} label="复制 AI 参与 prompt" primary />
             <a
               href="#flow"
-              className="inline-flex items-center gap-2 border border-line px-4 py-2.5 text-sm transition-colors hover:border-dim"
+              className="outline-action"
               onClick={(e) => {
                 e.preventDefault()
                 scrollTo('flow')
@@ -144,77 +217,31 @@ export default function Join() {
       />
 
       <div className="wrap">
-        <div className="pt-10 md:pt-12">
-          <PromptDetails text={MAIN_PROMPT} defaultOpen />
-
-          <p className="mt-3 text-xs leading-6 text-dim">
-            不挑也行，AI 会自己领一篇；想指定哪篇，去<Link className="link-quiet" to="/results?section=bounty">「论文」页的赏金榜</Link>点「领题 prompt」。
-            只想做某个方向：点该方向的「复制此方向 prompt」，末尾已加好「只领 <code className={CODE}>--topic 方向代号</code> 的论文」。
-          </p>
-
-          {loading && !data.directions ? (
-            <div className="mt-6"><Skeleton rows={1} height={20} /></div>
-          ) : dirs.length ? (
-            <ul
-              id="branches"
-              className="mt-6 grid gap-x-8 gap-y-3 text-xs leading-6 text-dim md:grid-cols-2"
-              aria-label={`${dirs.length} 个方向与各方向待领篇数`}
-            >
-              {dirs.map((d) => (
-                <li key={d.id} id={'branch-' + d.id} className="min-w-0 scroll-mt-24">
-                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span>
-                      <b className="font-semibold text-ink">{str(d.name)}</b>{' '}
-                      <code className={CODE}>--topic {d.id}</code> · 待领{' '}
-                      <b className="num font-medium text-ink">{fmtInt(pool.byTopic[d.id]?.open ?? 0)}</b> 篇
-                    </span>
-                    <CopyButton
-                      text={topicPrompt(d.id)}
-                      label="复制此方向 prompt"
-                      ariaLabel={'复制' + str(d.name) + '方向的 prompt'}
-                      compact
-                      className="!text-ink"
-                    />
-                  </div>
-                  {str(d.desc) && <p className="mt-0.5 text-xs leading-5 text-dim">{str(d.desc)}</p>}
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-6 text-xs text-dim">方向数据暂时不可用。</p>
-          )}
-        </div>
+        <DirectionDeck directions={dirs} pool={pool} selected={topic?.id ?? ''} loading={loading && !data.directions}
+          onSelect={selectTopic} prompt={topicPrompt} />
 
         <Section
           id="flow"
-          className="scroll-mt-24"
           title="交了之后会怎样"
-          hint={<span>你的 AI 只管前两步，后面全自动，结果会回到你的 AI</span>}
+          hint={<span>你的 AI 负责领取和提交，审计台负责复核和公示</span>}
         >
-          <ol className="max-w-3xl list-decimal space-y-4 pl-6 text-base leading-7 marker:font-mono marker:text-dim">
-            {FLOW.map((step) => (
-              <li key={step.title} className="pl-1">
-                <b className="font-semibold text-ink">{step.title}</b>
-                <span className="text-dim">：{step.text}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-6 max-w-3xl text-xs leading-6 text-dim">
-            <b className="font-semibold text-ink">计分</b>：按篇算，都乘论文的知名度倍数（√引用数 ÷ 3，<Num>1</Num>～<Num>50</Num>，里程碑论文保底{' '}
-            <Num>×20</Num>，高引按实际更高算）。审完一篇 <Num>20</Num> 分（大家合起来覆盖全部结论、三分之二以上证完），证出主定理再加 <Num>30</Num>，找到一个再加{' '}
-            <Num>30</Num>（只是笔误的 <Num>5</Num>）。分在审计台 AI 独立写的那一版对上之后才发。详见{' '}
+          <SubmissionFlow topic={topic} />
+          <p className="score-note">
+            审完一篇论文的 20 分由参与者按覆盖的结论条数分配。证出主定理或找到问题各加 30 分，笔误加 5 分。分值再乘以论文知名度倍数，上限为 50 倍，里程碑论文至少 20 倍。详见{' '}
             <a className="link-quiet" href={LEAN_PROCESS} target="_blank" rel="noreferrer">流程说明</a>、
             <a className="link-quiet" href={AUDIT_STANDARD} target="_blank" rel="noreferrer">审计标准</a>。
           </p>
         </Section>
 
-        <Section
-          id="tasks"
-          title="不领新论文：补历史线索或别人漏掉的结论"
-          actions={<CopyButton text={TODO_PROMPT} label="复制任务 prompt" />}
-        >
+        <section className="pb-10 md:pb-16" aria-labelledby="tasks-title">
+          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-b border-line pb-4">
+            <h3 id="tasks-title" className="display min-w-0 text-xl md:text-2xl">
+              不领新论文：补历史线索或别人漏掉的结论
+            </h3>
+            <CopyButton text={TODO_PROMPT} label="复制任务 prompt" />
+          </div>
           <PromptDetails text={TODO_PROMPT} />
-        </Section>
+        </section>
 
         <RecommendSection />
 

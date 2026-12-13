@@ -6,11 +6,18 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/prerender.mjs",
+    "snapshot": "tsc -b && node snapshot.mjs",
+    "snapshot:live": "tsc -b && node snapshot.mjs --github",
+    "blocks:live": "pnpm run snapshot:live && node blocks.mjs",
+    "blocks": "pnpm run snapshot && node blocks.mjs",
+    "site": "pnpm run snapshot:live && node scripts/site.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
     "clsx": "^2.1.1",
     "dompurify": "^3.5.1",
     "katex": "^0.19.1",

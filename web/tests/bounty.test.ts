@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { bountyEntries, bountyTail, directionName } from '../src/lib/bounty'
+import { claimPrompt } from '../src/lib/site'
 import type { Claim, Direction, Task } from '../src/lib/types'
 
 const task = (id: string, citations: number | string, extra: Partial<Task> = {}): Task => ({
@@ -118,5 +119,23 @@ describe('bountyEntries 醒目标签', () => {
   it('高引里程碑论文按实际更高倍数算赏金，不封死在 ×20', () => {
     const [row] = bountyEntries([task('math/0409186', 17078, { spotlight: '里程碑 · X' })], {})
     expect(row.tail).toEqual({ label: '赏金 ×43.6 · 约 2180 分', tone: 'amber' })
+  })
+})
+
+describe('领题指令', () => {
+  it('按赏金榜的引用倍数和里程碑规则展示，不沿用旧倍率上限', () => {
+    expect(claimPrompt('A', '标题', 1011, '数论')).toContain('赏金 ×10.6')
+    expect(claimPrompt('B', '标题', 3, '编码', true)).toContain('赏金 ×20')
+    expect(claimPrompt('C', '标题', 3, '编码')).not.toContain('赏金 ×')
+  })
+
+  it('只领取所选题目，要求提交证明、反例或明确标记未解决的命题', () => {
+    const prompt = claimPrompt('math/0404188', '标题', 1011, '数论')
+    expect(prompt).toContain('desk.py claim math/0404188 --wait --json')
+    expect(prompt).toContain('desk.py prompt math/0404188')
+    expect(prompt).toContain('prove_claim_k')
+    expect(prompt).toContain('refute_claim_k')
+    expect(prompt).toContain('open')
+    expect(prompt).toContain('desk.py formalise math/0404188')
   })
 })

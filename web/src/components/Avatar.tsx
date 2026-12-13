@@ -1,154 +1,88 @@
 import { useEffect, useRef, useState } from 'react'
+import { snapshot } from '../lib/content'
+import { avatarKey, avatarUrl, githubLogin } from '../lib/githubAvatar'
 
-/**
- * GitHub 头像：两条源并发竞速，谁先成功用谁。
- *  1. github.com/<user>.png（官方头像，正常网络下最快）；
- *  2. wsrv.nl 图片代理（国内网络常阻断 github.com，代理仍可达）。
- * 两条源都用 new Image() 预载、不进 DOM，避免两份解码；命中后才把赢家交给唯一的 <img>。
- * 被阻断的 github.com 往往是长时间挂起而不是立刻报错，所以 8s 内都没成功才退回首字母。
- * 预载由 IntersectionObserver 在接近视口（rootMargin 400px）时才启动：保留懒加载，390px 下不会一次请求过多。
- *
- * 隐私取舍：只把 GitHub 用户名交给图片代理（不传 referrer / cookie，见 referrerPolicy="no-referrer"），
- * 代理仍会看到访客 IP 和这次查询的用户名。不接受这个取舍的访客看到的是首字母占位，功能不受影响。
- * 尺寸固定（width/height + style），加载前后不改变布局，避免 CLS。
- */
-const RACE_TIMEOUT = 8000
+// A name can occur in the ranking, a drawer, and the profile at once.
+// Share its in-flight request, including a short cooldown when GitHub is unreachable.
+const lookups = new Map<string, { request: Promise<string>; until: number }>()
 
-export default function Avatar({ user, size = 26 }: { user: string; size?: number }) {
-  const [src, setSrc] = useState('')
-  const [failed, setFailed] = useState(false)
-  const [visible, setVisible] = useState(false)
-  const holder = useRef<HTMLSpanElement | null>(null)
+function lookup(login: string): Promise<string> {
+  const cached = lookups.get(login)
+  if (cached && cached.until > Date.now()) return cached.request
+  const request = new Promise<string>(resolve => {
+    const url = avatarUrl(login)
+    const image = new Image()
+    image.referrerPolicy = 'no-referrer'
+    function finish(src: string) {
+      clearTimeout(timer)
+      image.onload = image.onerror = null
+      if (!src) image.removeAttribute('src')
+      resolve(src)
+    }
+    const timer = setTimeout(() => finish(''), 8000)
+    image.onload = () => finish(url)
+    image.onerror = () => finish('')
+    image.src = url
+  })
+  lookups.set(login, { request, until: Date.now() + 60_000 })
+  return request
+}
 
-  const px = Math.max(16, Math.round(size * 2))
-  const name = encodeURIComponent(user)
-  const githubSrc = `https://github.com/${name}.png?size=${px}`
-  const proxySrc = `https://wsrv.nl/?url=github.com/${name}.png&w=${px}&h=${px}&fit=cover&mask=circle`
+interface Props { user: string; size?: number }
 
-  // 换人时重置竞速状态，而不是沿用上一个人的结果。
+export default function Avatar({ user, size = 26 }: Props) {
+  const login = githubLogin(user)
+  // A profile switch must never show the previous participant, even for a frame.
+  return <Picture key={login} login={login} user={user} size={size} />
+}
+
+function Picture({ login, user, size }: { login: string; user: string; size: number }) {
+  const holder = useRef<HTMLSpanElement>(null)
+  const saved = snapshot?.[avatarKey(login)] ?? ''
+  const [src, setSrc] = useState(saved)
+
   useEffect(() => {
-    setSrc('')
-    setFailed(false)
-    setVisible(false)
-  }, [user])
+    // Standalone files and the block gallery work without contacting any host.
+    if (!login || !/^https?:$/.test(location.protocol)) return
+    let active = true
+    let observer: IntersectionObserver | undefined
 
-  // 接近视口才开始预载；没有 IntersectionObserver 时直接开始。
-  useEffect(() => {
-    if (!user) return
-    const el = holder.current
-    if (!el || typeof IntersectionObserver === 'undefined') {
-      setVisible(true)
-      return
+    async function start() {
+      observer?.disconnect()
+      const url = await lookup(login)
+      if (!active) return
+      if (url) setSrc(url)
+      // Hosted exports keep their saved avatar. Only the regular build
+      // falls back to the existing image proxy when GitHub is inaccessible.
+      else if (!snapshot) setSrc(`https://wsrv.nl/?url=github.com/${login}.png&w=128&h=128&fit=cover`)
     }
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries.some((entry) => entry.isIntersecting)) {
-          setVisible(true)
-          io.disconnect()
-        }
-      },
-      { rootMargin: '400px 0px' },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [user])
 
-  // 两条 URL 同时起步，先 load 的胜出；都失败或 8s 超时退首字母。
-  useEffect(() => {
-    if (!user || !visible || src || failed) return
-    const preloads = [githubSrc, proxySrc].map((url) => {
-      const img = new Image()
-      img.referrerPolicy = 'no-referrer'
-      return { url, img }
-    })
-    let settled = false
-    let misses = 0
-    let timer: ReturnType<typeof setTimeout> | undefined
-    const stop = () => {
-      if (timer) clearTimeout(timer)
-      for (const { img } of preloads) {
-        img.onload = null
-        img.onerror = null
-        img.src = '' // 落败方的请求立即撤销，只有赢家会进入 DOM
-      }
+    if (holder.current && typeof IntersectionObserver !== 'undefined') {
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(e => e.isIntersecting)) start()
+      }, { rootMargin: '400px 0px' })
+      observer.observe(holder.current)
+    } else {
+      start()
     }
-    const win = (url: string) => {
-      if (settled) return
-      settled = true
-      stop()
-      setSrc(url)
-    }
-    const miss = () => {
-      if (settled) return
-      misses += 1
-      if (misses === preloads.length) {
-        settled = true
-        stop()
-        setFailed(true)
-      }
-    }
-    for (const { url, img } of preloads) {
-      img.onload = () => win(url)
-      img.onerror = miss
-      img.src = url
-    }
-    timer = setTimeout(() => {
-      if (settled) return
-      settled = true
-      stop()
-      setFailed(true)
-    }, RACE_TIMEOUT)
     return () => {
-      settled = true
-      stop()
+      active = false
+      observer?.disconnect()
     }
-  }, [user, visible, src, failed, githubSrc, proxySrc])
+  }, [login])
 
-  if (!user || failed) {
-    return (
-      <span
-        className="inline-flex shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-[11px] uppercase text-dim"
-        style={{ width: size, height: size }}
-        aria-hidden="true"
-      >
-        {user.slice(0, 1)}
-      </span>
-    )
-  }
-
-  // 竞速期间用同尺寸的首字母占位：不产生布局跳动，也不提前发起第三条请求，
-  // 国内网络下 wsrv 要几秒，先看到人比看到空圆更有「已经在了」的感觉。
-  if (!src) {
-    return (
-      <span
-        ref={holder}
-        aria-hidden="true"
-        className="inline-flex shrink-0 items-center justify-center rounded-full border border-line bg-surface-2 text-[11px] uppercase leading-none text-dim"
-        style={{ width: size, height: size }}
-      >
-        {user.slice(0, 1)}
-      </span>
-    )
-  }
-
+  const title = login ? '@' + user.trim().replace(/^@/, '') : undefined
   return (
-    <img
-      key={user}
-      src={src}
-      alt=""
-      title={'@' + user}
-      width={size}
-      height={size}
-      loading="lazy"
-      decoding="async"
-      referrerPolicy="no-referrer"
-      onError={() => {
-        // 赢家在 DOM 里意外失败时，还有另一条源可用就换过去，再失败才退首字母。
-        if (src === githubSrc) setSrc(proxySrc)
-        else setFailed(true)
-      }}
-      className="shrink-0 rounded-full border border-line bg-surface-2 object-cover"
-      style={{ width: size, height: size }}
-    />
+    <span ref={holder} aria-hidden="true" title={title}
+      className="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-surface-2 uppercase leading-none text-dim"
+      style={{ width: size, height: size, fontSize: Math.max(12, Math.round(size * .39)) }}
+    >
+      {src ? (
+        <img src={src} alt="" title={title} width={size} height={size}
+          loading="lazy" decoding="async" referrerPolicy="no-referrer"
+          onError={() => setSrc(src === saved ? '' : saved)}
+          className="h-full w-full object-cover" />
+      ) : (login.charAt(0) || '?')}
+    </span>
   )
 }

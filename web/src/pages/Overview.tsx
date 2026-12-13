@@ -1,35 +1,59 @@
-import { useMemo } from 'react'
-import { ArrowRight, ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { useRowMotion } from '../lib/useRowMotion'
+import { useSelectionRail } from '../lib/useSelectionRail'
+import { useEffect, useMemo, useState } from 'react'
+import { CircleCheck, BookOpen, UsersRound, Award, Trophy, ChevronRight, ChevronDown, Search, SlidersHorizontal, ArrowDownUp } from 'lucide-react'
+import UpdateTime from '../components/UpdateTime'
+import SubmissionPulse from '../components/SubmissionPulse'
+import { Panel } from '../components/Panel'
+import { Link, useLocation, useOutletContext, useSearchParams } from 'react-router-dom'
 import { useData } from '../lib/useData'
-import { fmtInt, num, pct, str } from '../lib/format'
+import { fmtInt, num, str } from '../lib/format'
 import { earlyPapers, overviewSets, participants, poolStats, problemStages, type PoolCounts } from '../lib/stats'
-import type { Direction, Finding } from '../lib/types'
-import PageHero from '../components/PageHero'
+import type { Direction, Finding, Task } from '../lib/types'
+import { matrixGroups, states } from '../lib/matrix'
+import type { OpenLibrary } from '../components/Library'
+import PoolReader from '../components/PoolReader'
+import IssueTracker from '../components/IssueTracker'
+import PaperDeck from '../components/PaperDeck'
+import { jumpToSection } from '../components/Contents'
+import { dashboardSection } from '../lib/router'
+import { useReturning } from '../lib/useVisit'
+import AuditMatrix from '../components/AuditMatrix'
 import Section from '../components/Section'
 import Readout from '../components/Readout'
-import Tag from '../components/Tag'
 import Skeleton from '../components/Skeleton'
 import ErrorBar from '../components/ErrorBar'
-import MathText from '../components/MathText'
 import PaperLink from '../components/PaperLink'
 import Avatar from '../components/Avatar'
 import AiTodoPanel from '../components/AiTodoPanel'
 
-export default function Overview() {
+export default function Dashboard() {
+  const showLibrary = useOutletContext<OpenLibrary>()
+  const [params, setParams] = useSearchParams()
+  const location = useLocation()
+  const returning = useReturning()
+  const section = dashboardSection(location.search, location.hash)
+  const [metric, setMetric] = useState<Metric>('open')
+  const rail = useSelectionRail(metric)
   const { data, loading, error, retry } = useData(
     ['overview', 'directions', 'tasks', 'claims', 'findings', 'papers', 'badges', 'leaderboard'],
     ['overview', 'tasks', 'directions', 'claims'],
   )
+
+  const ready = !!data.overview && !!data.tasks && !!data.directions
+  useEffect(() => {
+    if (!section || !ready || returning || params.has('pool')) return
+    const frame = requestAnimationFrame(() => jumpToSection(section))
+    return () => cancelAnimationFrame(frame)
+  }, [section, ready, returning, location.key, params])
 
   const view = useMemo(() => {
     const tasks = data.tasks || []
     const claims = data.claims || {}
     const dirs = data.directions || []
     const ov = data.overview
-    // 展示厅只放本台流程确认的；早期结果在问题页单独列出，不算在数里
-    // 最新确认只列本台流程的实质性问题；只有笔误的（sev 是笔误）不算「找到问题」，在问题页单列
-    const findings = (data.findings || []).filter((f) => str(f.source) === 'desk' && str(f.sev) !== '笔误')
+    // 展示厅只放本台流程确认的；早期结果计入公示总数，在问题页标明来源
+    const findings = (data.findings || []).filter((f) => str(f.source) === 'desk' && f.sev !== '笔误')
 
     const titles: Record<string, string> = {}
     ;[...tasks, ...(data.papers || [])].forEach((p) => { titles[p.id] = str(p.title) })
@@ -44,7 +68,11 @@ export default function Overview() {
       findings,
       titles,
       dirRows,
+      sets,
+      outside: early.filter(id => !tasks.some(task => task.id === id)).length,
       pool,
+      tasks,
+      matrix: matrixGroups(tasks, claims, sets.audited, dirs),
       statements: num(ov?.statements),
       stages: problemStages(ov, early),
       misprints: num(ov?.misprints),
@@ -54,166 +82,180 @@ export default function Overview() {
   }, [data])
 
   const { dirs, findings, titles, dirRows, pool, statements, stages, misprints, pioneers, participants: people } = view
-  const { total, audited: done, doing, open: todo, other } = pool
-  const p = (n: number) => pct(n, total, 1)
+  const { audited: done, open: todo } = pool
+  const [sort, setSort] = useState<'default' | 'high' | 'low'>('default')
+  const focus = dirs.find(d => d.id === params.get('direction'))
+  const displayed = useMemo(() => {
+    if (!focus) return view
+    const tasks = view.tasks.filter(t => t.topic === focus.id)
+    return { tasks, matrix: matrixGroups(tasks, data.claims || {}, view.sets.audited, [focus]) }
+  }, [focus, view, data.claims])
+  const [directionList, captureOrder] = useRowMotion(':scope > .direction-row', sort + metric)
+  const visibleDirs = dirRows.filter(row => !focus || row.d.id === focus.id)
+  if (sort !== 'default') {
+    const ratio = (counts?: PoolCounts) => counts?.total ? counts[metric] / counts.total : 0
+    visibleDirs.sort((a, b) => (ratio(a.counts) - ratio(b.counts)) * (sort === 'high' ? -1 : 1))
+  }
+  const selected = dirs.find(d => d.id === params.get('pool'))
+  const branch = useMemo(() => {
+    if (!selected) return null
+    const tasks = view.tasks.filter(t => t.topic === selected.id)
+    return { tasks, matrix: matrixGroups(tasks, data.claims || {}, view.sets.audited, [selected]) }
+  }, [selected, view, data.claims])
+  const state = params.get('state') === 'audited' ? 'audited' : 'open'
 
   return (
-    <div>
+    <div className="overview data-dashboard">
       {error && <div className="wrap pt-6"><ErrorBar onRetry={retry} /></div>}
 
-      <PageHero
-        title={
-          <>
-            为人类最顶尖的数学<br className="md:hidden" />
-            与科学真理，建立<br className="md:hidden" />
-            <span className="whitespace-nowrap text-vermilion">零信任、内核级的</span>
-            <br className="md:hidden" />
-            <span className="whitespace-nowrap">自动化审计基础设施</span>。
-          </>
-        }
-        lede={
-          <>
-            同行评审长期依赖少数专家的肉眼与经验：昂贵、缓慢，无法复现。
-            我们把论文拆成机器可验证的原子命题，由 AI 形式化、Lean 内核判定；两份独立证明等价，才叫「Lean 确认」。
-          </>
-        }
-        actions={
-          <>
-            <Link
-              to="/join"
-              className="inline-flex items-center gap-2 border border-vermilion bg-vermilion px-5 py-3 text-sm font-semibold text-[color:var(--on-vermilion)] transition-colors hover:bg-vermilion/90"
-            >
-              带 AI 加入 <ArrowRight size={16} />
-            </Link>
-            <Link
-              to="/findings"
-              className="inline-flex items-center gap-2 border border-line px-5 py-3 text-sm transition-colors hover:border-dim"
-            >
-              看已确认的问题 <ArrowUpRight size={16} />
-            </Link>
-          </>
-        }
-        aside={
-          <aside className="w-full border border-line bg-surface p-[21px]" aria-label="审计池读数">
-            <div className="grid grid-cols-2 gap-[13px]">
-              <Readout value={fmtInt(done)} label="篇论文已审" />
-              <Readout value={fmtInt(statements)} label="条结论写成了 Lean" />
-              <Readout value={fmtInt(stages.total)} label="篇找到问题" tone="vermilion" />
-              <Link to="/results?section=bounty" className="block transition-opacity hover:opacity-80" aria-label={`${fmtInt(todo)} 篇等人来领，去赏金榜领题`}>
-                <Readout value={fmtInt(todo)} label="篇等人来领" tone="amber" />
-              </Link>
-              <Readout value={fmtInt(people)} label="位参与者" />
-              <Readout value={fmtInt(pioneers)} label="位审计先驱者" />
-            </div>
-
-            <Link to="/findings" className="mt-[13px] block text-[12px] leading-5 text-dim transition-colors hover:text-ink">
-              找到问题的 <b className="num font-medium text-ink">{fmtInt(stages.total)}</b> 篇里：已公示{' '}
-              <b className="num font-medium text-ink">{fmtInt(stages.published)}</b>
-              {stages.early > 0 && <>（含早期结果 <b className="num font-medium text-ink">{fmtInt(stages.early)}</b>）</>} · 等 AI 复核{' '}
-              <b className="num font-medium text-ink">{fmtInt(stages.pending)}</b>
-              {misprints > 0 && <>；另有 <b className="num font-medium text-ink">{fmtInt(misprints)}</b> 篇只有笔误</>} →
-            </Link>
-
-            <div className="mt-[21px]" role="group" aria-label="审计池进度">
-              <div className="flex h-2.5 overflow-hidden bg-[var(--surface-2)]">
-                <span className="h-full bg-mineral" style={{ width: p(done) }} />
-                <span className="h-full bg-amber" style={{ width: p(doing) }} />
-                <span className="h-full bg-line" style={{ width: p(todo) }} />
-                <span className="h-full bg-dim/30" style={{ width: p(other) }} />
-              </div>
-              <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 text-[12px] text-dim">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 bg-mineral" aria-hidden="true" />已审{' '}
-                  <b className="num font-medium text-ink">{fmtInt(done)}</b>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 bg-amber" aria-hidden="true" />进行中{' '}
-                  <b className="num font-medium text-ink">{fmtInt(doing)}</b>
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="h-2 w-2 bg-line" aria-hidden="true" />可领取{' '}
-                  <b className="num font-medium text-ink">{fmtInt(todo)}</b>
-                </span>
-                <span className="inline-flex items-center gap-1.5" title="旧流程审过、还没写成 Lean 的，或暂时没法形式化的">
-                  <span className="h-2 w-2 bg-dim/30" aria-hidden="true" />其他{' '}
-                  <b className="num font-medium text-ink">{fmtInt(other)}</b>
-                </span>
-                <span className="col-span-2">
-                  审计池共 <b className="num font-medium text-ink">{fmtInt(total)}</b> 篇
-                </span>
-              </div>
-            </div>
-
-            <div className="mt-[21px] border-t border-line pt-[13px]">
-              <Link
-                to="/results?section=bounty"
-                className="flex items-center justify-between gap-3 text-sm font-semibold text-amber transition-colors hover:text-ink"
-              >
-                <span className="inline-flex items-center gap-1.5">
-                  赏金榜 · 去「论文」页领题 <ArrowRight size={14} aria-hidden="true" />
-                </span>
-                <span className="num text-xs text-dim">
-                  待领 <b className="font-medium text-ink">{fmtInt(todo)}</b>
-                </span>
-              </Link>
-
-              <Link
-                to="/results"
-                className="mt-2 flex items-center justify-between gap-3 text-sm text-dim transition-colors hover:text-ink"
-              >
-                <span className="inline-flex items-center gap-1.5">
-                  论文 · 每篇写成了哪些 Lean 命题 <ArrowRight size={14} aria-hidden="true" />
-                </span>
-              </Link>
-            </div>
-          </aside>
-        }
-      />
-
       <div className="wrap">
-        <Section
-          id="confirmed"
-          title="最新 Lean 确认"
-          actions={<Link to="/findings" className="link-quiet text-sm">全部问题与证据 →</Link>}
-        >
-          {loading && !data.findings ? (
-            <Skeleton rows={2} height={96} />
-          ) : findings.length ? (
-            findings.slice(0, 2).map((f) => (
-              <FindingRow key={f.paper} finding={f} title={titles[f.paper] || str(f.paper_title) || str(f.title) || f.paper} />
-            ))
-          ) : (
-            <p className="text-[15px] text-dim">还没有经 Lean 确认的问题。</p>
-          )}
-        </Section>
+        <aside className="overview-data" aria-busy={loading} aria-label="审计池读数">
+          <div className="overview-heading">
+            <div className="overview-titles">
+              <h1 id="overview" tabIndex={-1}>数据看板</h1>
+              <Link className="published-link" to="/findings?stage=published">
+                <CircleCheck size={15} aria-hidden="true" />
+                {stages.published ? '已公示 ' + fmtInt(stages.published) + ' 篇' : '查看问题与证据'}
+                <ChevronRight size={14} aria-hidden="true" />
+              </Link>
+            </div>
+            <UpdateTime updated={data.overview?.updated} />
+          </div>
+          <div className="kpi-strip">
+            <Readout count={done} label="已审论文"
+              action={{ name: '查看已审论文', target: () => showLibrary('audited') }} />
+            <Readout count={statements} label="Lean 命题"
+              action={{ name: '查看 Lean 命题', target: '/results' }} />
+            <Readout count={stages.total} label="问题论文"
+              action={{ name: '查看问题与证据', target: '/findings' }} tone="vermilion" />
+            <Readout count={todo} label="可领取论文"
+              action={{ name: '浏览可领取论文', target: () => showLibrary('open') }} tone="mineral" />
+          </div>
+          <div className="community-line">
+            <Readout count={people} label="参与者" icon={<UsersRound size={17} aria-hidden="true" />}
+              action={{ name: '查看社区贡献榜', target: '/community' }} />
+            <Readout count={pioneers} label="审计先驱" icon={<Award size={17} aria-hidden="true" />}
+              action={{ name: '查看审计先驱者', target: '/community#pioneers' }} />
+          </div>
 
-        <Section
-          id="directions"
-          title="方向进度"
-          hint={<span>按方向看审计池 · 领题与复制 prompt 在加入页</span>}
-          actions={<Link to="/join" className="link-quiet text-sm">去加入页 →</Link>}
-        >
+          <section id="pool" aria-labelledby="pool-title">
+            <div className="insights-toolbar">
+              <h2 id="pool-title">论文分布</h2>
+              <label className="field-select">
+                <SlidersHorizontal size={15} />
+                <select aria-label="筛选研究方向" value={focus?.id || ''}
+                  onChange={e => setParams(e.target.value ? { direction: e.target.value } : {})}>
+                  <option value="">全部方向</option>
+                  {dirs.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+                </select>
+                <ChevronDown size={14} />
+              </label>
+              <button className="action-alt find-file" type="button" aria-haspopup="dialog" aria-label="查找论文" title="查找论文"
+                onClick={() => showLibrary('all', focus?.name || '')}>
+                <Search size={17} aria-hidden="true" /><span>查找论文</span>
+              </button>
+            </div>
+            <div className="insight-panels">
+              {displayed.tasks.length ? <AuditMatrix key={focus?.id || 'all'} data={displayed.matrix} tasks={displayed.tasks} /> : (
+                <div className="audit-chart">
+                  {loading ? <div className="matrix-plot skeleton" /> : <p className="text-dim">暂无审计池数据</p>}
+                </div>
+              )}
+              <IssueTracker stages={stages} misprints={misprints} />
+            </div>
+          </section>
+          <div className="dashboard-row">
+            <Panel id="confirmed" title="最新 Lean 确认"
+              actions={<Link to="/findings" className="link-quiet text-sm">全部证据 <ChevronRight size={15} /></Link>}>
+            {loading && !data.findings ? (
+              <Skeleton rows={2} height={96} />
+            ) : findings.length ? (
+              <div className="confirmation-list">
+                {findings.slice(0, 2).map((f) => (
+                  <FindingRow key={f.paper} finding={f} title={titles[f.paper] || str(f.paper_title) || str(f.title) || f.paper} />
+                ))}
+              </div>
+            ) : (
+              <p className="text-[15px] text-dim">还没有经 Lean 确认的问题。</p>
+            )}
+            </Panel>
+            <SubmissionPulse updated={data.overview?.updated} />
+          </div>
+          <div className="overview-links" aria-label="相关入口">
+            <Link to="/results?section=bounty"><Trophy size={16} /> 赏金榜</Link>
+            <Link to="/results"><BookOpen size={16} /> 论文 · 每篇写成了哪些 Lean 命题</Link>
+          </div>
+        </aside>
+        <section id="directions" aria-label="方向进度" className="audit-directions">
+          <div className="directory-tools">
+            <h2>方向进度</h2>
+            <span className="topic-key" role="status">{metrics[metric].numerator} ÷ 该方向总篇数</span>
+            <label className="field-select">
+              <ArrowDownUp size={15} />
+              <select aria-label="按占比排序" value={sort} onChange={event => { captureOrder(); setSort(event.target.value as typeof sort) }}>
+                <option value="default">默认顺序</option>
+                <option value="high">占比从高到低</option>
+                <option value="low">占比从低到高</option>
+              </select>
+              <ChevronDown size={14} />
+            </label>
+          </div>
           {loading && !data.directions ? (
             <Skeleton rows={3} height={56} />
           ) : dirs.length ? (
-            <div className="grid gap-px bg-line md:grid-cols-2">
-              {dirRows.map(({ d, counts, doing }) => (
-                <DirectionRow key={d.id} direction={d} counts={counts} doing={doing} />
-              ))}
-            </div>
+            <>
+              <div ref={directionList} className="directions-grid" data-metric={metric}>
+                <div className="directory-header">
+                  <span>{focus?.name || '全部研究方向'} · {fmtInt(displayed.tasks.length)} 篇</span>
+                  <fieldset className="segments" ref={rail}>
+                    <legend className="sr-only">选择要比较的论文占比</legend>
+                    {(Object.keys(metrics) as Metric[]).map(key => (
+                      <label key={key}>
+                        <input type="radio" name="topic-metric" value={key} className="sr-only" checked={metric === key}
+                          onChange={() => { captureOrder(); setMetric(key) }} />
+                        {metrics[key].label}
+                      </label>
+                    ))}
+                  </fieldset>
+                </div>
+                <div className="direction-head" aria-hidden="true">
+                  <span>研究方向</span><span>{metrics[metric].share}</span>
+                  <span>审计池论文</span><span>问题记录</span><span>参与情况</span><span>操作</span>
+                </div>
+                {visibleDirs.map(({ d, counts, doing }) => (
+                  <DirectionRow focus={focus?.id} key={d.id} direction={d} counts={counts} doing={doing} metric={metric} />
+                ))}
+              </div>
+              <p className="direction-note">
+                <span>池内有 {fmtInt(pool.problems)} 篇问题论文{view.outside > 0 && <>，另有 <Link to="/findings?topic=outside">{fmtInt(view.outside)} 篇早期结果</Link>未计入各方向</>}。</span>
+              </p>
+            </>
           ) : (
             <p className="text-[15px] text-dim">方向数据未加载。</p>
           )}
-        </Section>
+        </section>
+
+
+        {branch && selected && (
+          <DirectionReader key={selected.id + '/' + state} title={selected.name || selected.id}
+            tasks={branch.tasks} matrix={branch.matrix} state={state}
+            onClosed={() => setParams(focus ? { direction: focus.id } : {}, { replace: true })} />
+        )}
 
         <Section
           id="desk-ai"
+          number="04"
           title="审计台 AI 待办"
-          hint={<span>大家交上来、排着等审计台 AI 处理的活 · 分快慢两条车道 · 点一行看是哪几件</span>}
+          hint={<span>审核与 Lean 编译分开排队，点开阶段查看任务</span>}
           actions={<Link to="/results" className="link-quiet text-sm">论文 →</Link>}
         >
           <AiTodoPanel ready={!loading} />
         </Section>
+        {data.tasks && data.claims && (
+          <PaperDeck key={focus?.id || 'all'} tasks={displayed.tasks}
+            available={displayed.matrix.status.find(g => g.label === states.open)?.indices ?? []}
+            directions={dirs} claims={data.claims} />
+        )}
       </div>
     </div>
   )
@@ -221,82 +263,115 @@ export default function Overview() {
 
 function FindingRow({ finding, title }: { finding: Finding; title: string }) {
   return (
-    <article className="border-b border-line py-5 first:border-t">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="num text-xs text-dim">{finding.paper}</span>
-        <Tag tag={{ label: 'Lean 确认', tone: 'vermilion' }} />
-        <Link className="link-quiet ml-auto shrink-0 text-sm" to={`/findings?paper=${encodeURIComponent(finding.paper)}`}>
-          证据与详情 →
-        </Link>
+    <article>
+      <CircleCheck size={18} aria-hidden="true" />
+      <div>
+        <h3><PaperLink id={finding.paper} title={title} marker /></h3>
+        <div className="confirmation-meta">
+          <span className="num">{finding.paper}</span>
+          {finding.title && <span>{finding.title}</span>}
+        </div>
       </div>
-      <h3 className="mt-2 display min-w-0 text-lg md:text-xl">
-        <PaperLink id={finding.paper} title={title} marker />
-      </h3>
-      <p className="mt-2 line-clamp-2 max-w-[68ch] text-[15px] leading-7 text-dim">
-        <MathText text={finding.text} />
-      </p>
+      <Link className="link-quiet" to={`/findings?paper=${encodeURIComponent(finding.paper)}`}>
+        证据与详情 <ChevronRight size={15} />
+      </Link>
     </article>
   )
 }
 
-function DirectionRow({ direction, counts, doing }: { direction: Direction; counts?: PoolCounts; doing: string[] }) {
+function DirectionReader({ title, tasks, matrix, state, onClosed }: {
+  title: string
+  tasks: Task[]
+  matrix: ReturnType<typeof matrixGroups>
+  state: 'open' | 'audited'
+  onClosed: () => void
+}) {
+  const [open, setOpen] = useState(true)
+  const [reader, setReader] = useState(() => ({
+    group: matrix.status.findIndex(g => g.label === states[state]), offset: 0, query: '',
+  }))
+  return (
+    <PoolReader groups={matrix.status} statuses={matrix.status} topics={matrix.topic}
+      title={title} tasks={tasks} perCell={10} open={open} reading={reader}
+      onChange={setReader} onClose={() => setOpen(false)} onClosed={onClosed} />
+  )
+}
+
+const metrics = {
+  open: { label: '可领取', numerator: '可领取篇数', share: '可领取占比' },
+  audited: { label: '已审', numerator: '已审篇数', share: '已审占比' },
+  problems: { label: '发现问题', numerator: '发现问题的篇数', share: '问题论文占比' },
+}
+type Metric = keyof typeof metrics
+
+function DirectionRow({ direction, counts, doing, metric, focus }: {
+  focus?: string
+  direction: Direction
+  counts?: PoolCounts
+  doing: string[]
+  metric: Metric
+}) {
   const audited = counts?.audited ?? 0
   const open = counts?.open ?? 0
   const issues = counts?.problems ?? 0
   const total = counts?.total ?? 0
-  const value = total > 0 ? Math.round((100 * audited) / total) : 0
+  const count = counts?.[metric] ?? 0
+  const { label, share } = metrics[metric]
+  const topic = encodeURIComponent(direction.id)
+  const poolLink = '/dashboard?pool=' + topic + (focus ? '&direction=' + encodeURIComponent(focus) : '')
+  const name = direction.name || direction.id
+  const value = total ? 100 * count / total : undefined
+  const percentage = value === undefined ? '—' : value.toFixed(1) + '%'
+  const description = total ? `${label} ${fmtInt(count)} 篇，共 ${fmtInt(total)} 篇，占 ${percentage}` : '本方向暂无论文'
   return (
-    <div className="flex min-w-0 flex-col gap-2 bg-bg px-4 py-4">
-      <div className="flex min-w-0 items-center gap-x-3">
-        <span className="h-2.5 w-2.5 shrink-0" style={{ background: direction.color || 'var(--vermilion)' }} aria-hidden="true" />
-        <h3 className="min-w-0 flex-1 truncate font-serif text-base font-black">{direction.name}</h3>
-        {issues > 0 && <span className="num shrink-0 text-xs text-vermilion">{fmtInt(issues)} 篇有问题</span>}
-        <Link
-          to={`/join?branch=${encodeURIComponent(direction.id)}`}
-          className="ml-1 inline-flex shrink-0 items-center gap-1 text-sm text-mineral hover:underline"
-        >
-          领一篇 <ArrowRight size={13} />
-        </Link>
+    <div className="direction-row">
+      <div className="topic-label">
+        <h3><Link to={poolLink + '&state=open'} aria-haspopup="dialog">{direction.name}</Link></h3>
+        <div>共 {fmtInt(total)} 篇</div>
+        {direction.desc && <p className="mt-1 text-sm leading-6 text-dim">{direction.desc}</p>}
       </div>
-      {direction.desc && (
-        <p className="-mt-1 truncate text-xs text-dim" title={direction.desc}>
-          {direction.desc}
-        </p>
-      )}
-      <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+      <div className="topic-data">
         <div
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={100}
+          className="topic-progress" role="progressbar" title={description}
+          aria-label={direction.name + '的' + share}
+          aria-valuemin={0} aria-valuemax={100}
           aria-valuenow={value}
-          aria-label={direction.name + '审计进度'}
-          className="h-1.5 min-w-16 flex-1 bg-[var(--surface-2)]"
+          aria-valuetext={description}
         >
-          <span className="block h-full bg-mineral" style={{ width: value + '%' }} />
+          <div className="topic-ratio">
+            <span className="topic-measure" key={metric}>{share}</span>
+            <strong>{value === undefined ? '—' : <>{value.toFixed(1)}<small>%</small></>}</strong>
+          </div>
+          <div className="topic-track">
+            <span className="progress-fill" style={{ width: (value ?? 0) + '%', minWidth: count ? 1 : 0 }} />
+          </div>
         </div>
-        <span className="num shrink-0 whitespace-nowrap text-xs text-dim">
-          已审 <b className="font-medium text-ink">{fmtInt(audited)}</b> · 可领{' '}
-          <b className="font-medium text-ink">{fmtInt(open)}</b>
-        </span>
-        <span
-          className="ml-auto flex min-w-0 items-center gap-1.5 text-xs text-dim"
-          title={doing.length ? doing.join('、') : undefined}
-          aria-label={doing.length ? doing.map((u) => '@' + u).join('、') + ' 在做' : '还没人在做'}
-        >
-          {doing.length ? (
-            <>
-              <span className="flex -space-x-1" aria-hidden="true">
-                {doing.slice(0, 3).map((user) => (
-                  <Avatar key={user} user={user} size={20} />
-                ))}
-              </span>
-              <span className="whitespace-nowrap" aria-hidden="true">{doing.length} 人在做</span>
-            </>
-          ) : (
-            <span className="whitespace-nowrap">还没人在做</span>
-          )}
+        <span className="topic-counts">
+          <Link to={poolLink + '&state=audited'} aria-haspopup="dialog" aria-label={name + '已审 ' + audited + ' 篇'}>已审 <b>{fmtInt(audited)}</b></Link> · <Link to={poolLink + '&state=open'} aria-haspopup="dialog" aria-label={name + '可领取 ' + open + ' 篇'}>可领 <b>{fmtInt(open)}</b></Link>
         </span>
       </div>
+      <div className="topic-issues">
+        {issues ? <Link to={'/findings?topic=' + topic} aria-label={name + '的 ' + issues + ' 篇问题记录'} className="text-vermilion">{fmtInt(issues)} 篇有问题</Link> : '暂无记录'}
+      </div>
+      <span
+        className="topic-people"
+        title={doing.length ? doing.join('、') : undefined}
+        aria-label={doing.length ? doing.map((u) => '@' + u).join('、') + ' 在做' : '还没人在做'}
+      >
+        {doing.length ? (
+          <>
+            <span className="flex -space-x-1" aria-hidden="true">
+              {doing.slice(0, 3).map((user) => (
+                <Avatar key={user} user={user} size={23} />
+              ))}
+            </span>
+            <span aria-hidden="true">{doing.length} 人在做</span>
+          </>
+        ) : '还没人在做'}
+      </span>
+      <Link to={`/join?branch=${encodeURIComponent(direction.id)}`} className="claim-link" aria-label={direction.name + '，领一篇'}>
+        领一篇
+      </Link>
     </div>
   )
 }

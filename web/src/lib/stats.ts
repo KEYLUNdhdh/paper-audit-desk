@@ -73,7 +73,10 @@ export function problemStages(ov?: Overview | null, early: string[] = []): Probl
 export function poolState(task: Task, claims: Record<string, Claim>, audited: Set<string>): PoolState {
   if (audited.has(task.id)) return 'audited'
   if (claims[task.id]?.status === 'claimed') return 'doing'
-  if (isOpen(claims, task.id) && !bool(task.skip_reports)) return 'open'
+  // tasks.json 存报告数组，旧快照也可能只有布尔标记。
+  const reports = task.skip_reports
+  const skipped = Array.isArray(reports) ? reports.length > 0 : bool(reports)
+  if (isOpen(claims, task.id) && !skipped) return 'open'
   return 'other'
 }
 

@@ -1,0 +1,97 @@
+/* 炭黑工作台共用原有排版栅格，保留各页功能与响应式断点。 */
+.dark .desk-tools { --tool-hover: #212830; }
+.dark .library-trigger kbd { border-radius: 3px; }
+.dark .desk-band .nav-link { color: var(--ink-2); }
+.dark .desk-band .nav-link:is([aria-current="page"], :hover) { color: var(--ink); }
+.dark .scroll-progress { opacity: .45; }
+.dark .journal-contents .folio { color: var(--ink-2); }
+.dark .overview-intro h1 {
+  font-size: min(7.25vw, 104px);
+  line-height: 1.13;
+  letter-spacing: -.045em;
+  font-weight: 700;
+}
+.dark .overview-intro p {
+  max-width: 32em;
+  font-size: clamp(16px, 1.2vw, 18px);
+  margin-top: 24px;
+  border: 0;
+  padding: 0;
+  line-height: 1.85;
+}
+.dark .hero-actions { margin-top: 30px; }
+.dark .primary-action, .dark .outline-action, .dark .evidence-scope select,
+.dark .reader-toolbar :is(input, select, button), .dark .reader-reset, .dark input[type="search"] { border-radius: 6px; }
+.dark .primary-action { font-weight: 630; }
+
+.dark .outline-action { border-color: #495053; background: var(--surface); }
+.dark .outline-action:hover { background: var(--surface-2); border-color: var(--dim); }
+.dark .segments {
+  background: var(--surface-2);
+  padding: 3px;
+  border-radius: 7px;
+}
+.dark .segments :is(button, label) {
+  border-radius: 5px;
+  border: 0;
+  color: var(--ink-2);
+  min-height: 32px;
+  margin: 0;
+}
+.dark .segments :is(button, label):hover { color: var(--ink); background: #262c36; }
+.dark .segments :is([aria-pressed="true"], label:has(:checked)) {
+  background: #30363d;
+  color: #f0f6fc;
+}
+.dark .kpi-strip {
+  margin-top: clamp(34px, 3.6vw, 56px);
+  border-color: var(--line);
+  padding-block: 22px;
+}
+.dark .kpi-strip .readout { padding-block: 2px; }
+.dark .kpi-strip .readout::after { top: -23px; height: 2px; }
+.dark .kpi-strip .readout-value { font-size: clamp(36px, 3.65vw, 52px); font-weight: 490; letter-spacing: -.045em; }
+.dark .kpi-strip .readout-label { color: var(--ink-2); }
+.dark .kpi-strip .readout:is(:hover, :focus-within) { background: transparent; }
+.dark .kpi-strip .readout:is(:hover, :focus-within) .readout-value { color: var(--primary); }
+.dark .stage-link > span:first-child { color: var(--primary); }
+.dark .overview-links { padding-block: 18px; }
+
+.dark .feature-band .display { font-weight: 550; line-height: 1.22; letter-spacing: -.03em; }
+.dark .feature-band p, .dark .feature-band .text-dim { color: var(--ink-2); }
+.dark .section-head, .dark .page-intro, .dark .journal-footer, .dark .with-figure .intro-summary,
+.dark #branches, .dark .directions-grid, .dark .review-key, .dark .evidence-steps, .dark .join-manuscript details {
+  border-color: var(--line);
+}
+.dark .page-intro h1 { font-weight: 690; letter-spacing: -.04em; }
+.dark .section-head h2 { font-weight: 620; }
+.dark .reader-toolbar { border-bottom: 1px solid var(--line); }
+.dark .reader-save[aria-pressed=true] svg { stroke: var(--signal); }
+.dark .pool-reader .paper-link, .dark .review-papers li > a { font-size: 16px; font-weight: 510; line-height: 1.55; }
+.dark .drawer-panel { border-radius: 10px; }
+.dark .drawer-panel:has(.pool-reader) { border: 1px solid #43494b; }
+.dark .drawer-scroll:has(.pool-reader) { background: var(--surface); }
+.dark .reader-save { border-radius: 5px; }
+.dark .reader-meta [data-state="已审"] { color: var(--primary); }
+
+.dark .reader-meta [data-state="其他"]::before { background: var(--muted-cell); }
+.dark .review-figure { --stage-1: #728389; --stage-2: #c3cdce; }
+.dark .journal-footer { border-top-style: solid; border-top-width: 1px; }
+@media (max-width: 1050px) {
+  .dark .kpi-strip { padding-block: 0; }
+  .dark .kpi-strip .readout:nth-child(n) { padding-block: 16px; }
+  .dark .kpi-strip .readout::after { top: -1px; }
+}
+@media (max-width: 900px) {
+  .dark .overview-intro h1 { font-size: min(14vw, 87px); }
+  .dark .hero-actions { margin-top: 22px; }
+  .dark .overview-grid { padding-top: 30px; }
+}
+@media (max-width: 720px) {
+  .dark .overview-intro p { margin-top: 18px; line-height: 1.75; }
+  .dark .overview-intro h1 { font-size: clamp(46px, 14vw, 78px); }
+  .dark .segments :is(button, label) { min-height: 38px; }
+}
+@media (pointer: coarse) {
+  .dark .segments :is(button, label) { min-height: 40px; }
+}

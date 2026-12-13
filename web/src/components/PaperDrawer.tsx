@@ -1,3 +1,5 @@
+import { readContent } from '../lib/content'
+import { useFileVersion } from '../lib/live'
 import { useEffect, useMemo, useState } from 'react'
 import { ExternalLink, FileText } from 'lucide-react'
 import { Link } from 'react-router-dom'
@@ -40,13 +42,14 @@ export default function PaperDrawer({
     [id, data.submissions],
   )
   const known = !!paper || !!task || subs.length > 0
+  const reportVersion = useFileVersion(id ? ['reports/' + id + '.md'] : [])
   const [report, setReport] = useState<{ loading: boolean; error: boolean; html: string }>({ loading: false, error: false, html: '' })
 
   useEffect(() => {
     if (!id || !known) return
     const ctrl = new AbortController()
     setReport({ loading: true, error: false, html: '' })
-    fetch(`${import.meta.env.BASE_URL}reports/${encodeURIComponent(id)}.md`, { cache: 'no-store', signal: ctrl.signal })
+    readContent(`${import.meta.env.BASE_URL}reports/${encodeURIComponent(id)}.md`, { cache: 'no-store', signal: ctrl.signal })
       .then(async (res) => {
         if (!res.ok) return ''
         return await res.text()
@@ -57,7 +60,7 @@ export default function PaperDrawer({
         setReport({ loading: false, error: true, html: '' })
       })
     return () => ctrl.abort()
-  }, [id, known])
+  }, [id, known, reportVersion])
 
   const title = paper?.title || task?.title || ''
   const tag = id ? statusTag(data.claims, id) : null

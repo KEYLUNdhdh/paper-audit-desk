@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { X } from 'lucide-react'
 import '../styles/motion.css'
+import { useDrawerPosition } from '../lib/useVisit'
 import { useDragDismiss } from '../lib/useDragDismiss'
 
 /** 出场动画的兜底时长，与 motion.css 的 --drawer-exit 对齐。 */
@@ -11,12 +12,21 @@ export default function Drawer({
   title,
   label,
   onClose,
+  onClosed,
+  toolbar,
+  footer,
+  resetOn,
   children,
 }: {
   open: boolean
   title: React.ReactNode
   label?: string
   onClose: () => void
+  onClosed?: () => void
+  toolbar?: React.ReactNode
+  footer?: React.ReactNode
+  /** 列表翻页或检索时回到首行，打开子抽屉时保持原位。 */
+  resetOn?: string
   children: React.ReactNode
 }) {
   const dialogRef = useRef<HTMLDialogElement | null>(null)
@@ -36,6 +46,29 @@ export default function Drawer({
 
   useEffect(() => {
     if (open) setEverOpened(true)
+  }, [open])
+
+  const name = label || (typeof title === 'string' ? title : '详情')
+
+  // 移动端键盘弹出时可见区域可能小于布局视口。缩放时交给浏览器处理。
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current
+    const viewport = window.visualViewport
+    if (!open || !dialog || !viewport) return
+    const measure = () => {
+      const height = viewport.scale === 1 ? viewport.height : window.innerHeight
+      const covered = Math.max(0, window.innerHeight - height - viewport.offsetTop)
+      dialog.style.setProperty('--drawer-height', Math.round(height) + 'px')
+      dialog.style.setProperty('--drawer-bottom', Math.round(covered) + 'px')
+      dialog.toggleAttribute('data-short', height < 530)
+    }
+    measure()
+    viewport.addEventListener('resize', measure)
+    viewport.addEventListener('scroll', measure)
+    return () => {
+      viewport.removeEventListener('resize', measure)
+      viewport.removeEventListener('scroll', measure)
+    }
   }, [open])
 
   /** 清掉出场计时器与 transitionend 监听。 */
@@ -132,10 +165,10 @@ export default function Drawer({
       cancelDrag()
       if (!el.open) {
         trigger.current = document.activeElement as HTMLElement | null
-        if (scrollerRef.current) scrollerRef.current.scrollTop = 0
         el.setAttribute('data-state', 'entering')
         el.showModal()
-        // showModal() 之后下一帧才进 open，让 10px/.6 的起始态先落位。
+        // 先提交初始位置，再切换到打开状态。
+        void panelRef.current?.offsetHeight
         const frame = requestAnimationFrame(() => {
           if (el.open && el.dataset.state === 'entering') el.setAttribute('data-state', 'open')
         })
@@ -157,6 +190,8 @@ export default function Drawer({
     }
   }, [open, beginClose, cancelDrag, clearClose])
 
+  useDrawerPosition(scrollerRef, open, toolbar ? name : undefined, resetOn)
+
   useEffect(() => {
     const el = dialogRef.current
     if (!el) return
@@ -166,7 +201,7 @@ export default function Drawer({
     }
     const onClosed = () => {
       const target = trigger.current
-      if (target && document.contains(target)) target.focus({ preventScroll: true })
+      if (target?.isConnected && !el.open) target.focus({ preventScroll: true })
     }
     el.addEventListener('cancel', onCancel)
     el.addEventListener('close', onClosed)
@@ -180,7 +215,9 @@ export default function Drawer({
     <dialog
       ref={dialogRef}
       className="dialog-panel drawer"
-      aria-label={label || (typeof title === 'string' ? title : '详情')}
+      data-list={toolbar ? true : undefined}
+      onClose={onClosed}
+      aria-label={name}
       onClick={(event) => {
         if (event.target === dialogRef.current) onCloseRef.current()
       }}
@@ -202,12 +239,13 @@ export default function Drawer({
         >
           <span className="drawer-grip" aria-hidden="true" />
           <div className="min-w-0">
-            <h2 className="display mt-0.5 truncate text-xl">{title}</h2>
+            <h2 className="display mt-0.5 text-xl">{title}</h2>
           </div>
           <button type="button" onClick={() => onCloseRef.current()} className="p-1 text-dim hover:text-ink" aria-label="关闭">
             <X size={18} />
           </button>
         </div>
+        {toolbar && <div className="drawer-tools">{(open || everOpened) && toolbar}</div>}
         <div
           ref={scrollerRef}
           data-drawer-scroll
@@ -215,6 +253,7 @@ export default function Drawer({
         >
           {open || everOpened ? children : null}
         </div>
+        {footer && (open || everOpened) && <div className="drawer-footer">{footer}</div>}
       </div>
     </dialog>
   )

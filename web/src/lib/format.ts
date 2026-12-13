@@ -13,6 +13,13 @@ export const str = (v: unknown): string => (v == null ? '' : String(v))
 export const term = (v: unknown): string =>
   str(v).trim().toLowerCase().replace(/^@/, '')
 
+/** 论文编号可直接从 arXiv 的摘要或 PDF 地址粘贴，版本号不参与匹配。 */
+export function paperQuery(input: string) {
+  const value = term(input)
+  const match = /^(?:arxiv:\s*|https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\/)?(\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?(?:[?#].*)?$/.exec(value)
+  return match?.[1] ?? value
+}
+
 export const fmtDate = (iso?: string | null): string => {
   if (!iso) return '—'
   const t = Date.parse(iso)

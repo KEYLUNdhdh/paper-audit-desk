@@ -1,3 +1,4 @@
+import { Check, Minus, CircleHelp } from 'lucide-react'
 import type { FindingChecks } from '../lib/types'
 import { bool } from '../lib/format'
 
@@ -10,13 +11,17 @@ const STEPS: Array<[keyof FindingChecks, string]> = [
 
 export default function EvidenceStrip({ checks, className = '' }: { checks?: FindingChecks; className?: string }) {
   return (
-    <ul className={'flex flex-wrap gap-x-4 gap-y-1.5 ' + className} aria-label="核实进度">
+    <ul className={'evidence-steps ' + className} aria-label="核实进度">
       {STEPS.map(([key, label]) => {
         const on = bool(checks?.[key])
+        const unknown = checks?.[key] == null
+        const status = unknown ? '暂无记录' : on ? '已完成' : '未完成'
+        const Icon = unknown ? CircleHelp : on ? Check : Minus
         return (
-          <li key={key} className={'flex items-center gap-1.5 text-[12px] ' + (on ? 'text-ink' : 'text-dim')}>
-            <span aria-hidden="true" className={'inline-block h-2 w-2 border ' + (on ? 'border-mineral bg-mineral' : 'border-line')} />
+          <li key={key} data-done={on} aria-label={label + '，' + status}>
+            <Icon size={18} aria-hidden="true" />
             <span>{label}</span>
+            <span aria-hidden="true" data-status={status} />
           </li>
         )
       })}

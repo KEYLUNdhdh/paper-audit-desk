@@ -22,7 +22,7 @@ export default function Pagination({
     )
   }
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 py-4" role="navigation" aria-label="分页">
+    <div className="page-steps flex flex-wrap items-center justify-between gap-3 py-4" role="navigation" aria-label="分页">
       <p className="text-xs text-dim" aria-live="polite">
         第 <span className="num text-ink">{page}</span> / <span className="num">{pages}</span> 页 · 共{' '}
         <span className="num text-ink">{total}</span> {unit}
@@ -34,7 +34,7 @@ export default function Pagination({
           onClick={() => onChange(page - 1)}
           disabled={page <= 1}
         >
-          <ChevronLeft size={14} /> 上一页
+          <ChevronLeft size={16} aria-hidden="true" /><span>上一页</span>
         </button>
         <button
           type="button"
@@ -42,7 +42,7 @@ export default function Pagination({
           onClick={() => onChange(page + 1)}
           disabled={page >= pages}
         >
-          下一页 <ChevronRight size={14} />
+          <span>下一页</span><ChevronRight size={16} aria-hidden="true" />
         </button>
       </div>
     </div>

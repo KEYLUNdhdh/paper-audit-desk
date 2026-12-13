@@ -18,11 +18,11 @@ AI 数学论文审计的入口。任何人都可以带自己的 AI 助手领取�
 - 路由：导航 5 项 `/`（首页）、`/join`（加入，含推荐论文）、`/findings`（问题）、`/results`（论文）、`/community`（贡献榜），右上角头像进 `/user`（我的）；旧 `#/lean` 跳 `/results`（带 query），`#/recommend` 跳 `/join?section=recommend`；旧 `.html` 与上一版 `#/…` 由静态页 + 启动迁移承接，地址栏不留 `#`。
 - 本地开发：`pnpm --dir web install`，`pnpm --dir web dev`，打开 `http://127.0.0.1:5173/paper-audit-desk/`。
 - 构建与冒烟：`pnpm --dir web build`，`node tools/smoke_frontend.mjs`（自动拉起 `vite preview`）。
-- SEO：构建末尾的 `web/scripts/prerender.mjs` 为 6 条正式路由各生成一份静态 HTML（`index.html`、`join.html`、`findings.html`、`results.html`、`community.html`、`user.html`），每页有独立 title/description/canonical/OG/Twitter/JSON-LD 和可读摘要；已并入其它页面的旧地址 `/lean`、`/recommend` 另生成 `lean.html`、`recommend.html` 两个 `noindex` 跳转页（有 query 时原样带过去），再生成 `404.html`（noindex）、`sitemap.xml`、`robots.txt`；GitHub Pages 对 `/join` 直接返回 `join.html`，不执行 JS 的爬虫也能读到内容。Cloudflare 镜像的 worker 会把已带 `/paper-audit-desk` 前缀的请求原样转发、否则补一次前缀，所以镜像根路径和带前缀路径都能加载资源与路由；canonical 始终指向 github.io，避免镜像被当作重复站点收录。
+- SEO：构建末尾的 `web/scripts/prerender.mjs` 为 7 条正式路由各生成一份静态 HTML（`index.html`、`dashboard.html`、`join.html`、`findings.html`、`results.html`、`community.html`、`user.html`），每页有独立 title/description/canonical/OG/Twitter/JSON-LD 和可读摘要；已并入其它页面的旧地址 `/lean`、`/recommend` 另生成 `lean.html`、`recommend.html` 两个 `noindex` 跳转页（有 query 时原样带过去），再生成 `404.html`（noindex）、`sitemap.xml`、`robots.txt`；GitHub Pages 对 `/join` 直接返回 `join.html`，不执行 JS 的爬虫也能读到内容。Cloudflare 镜像的 worker 会把已带 `/paper-audit-desk` 前缀的请求原样转发、否则补一次前缀，所以镜像根路径和带前缀路径都能加载资源与路由；canonical 始终指向 github.io，避免镜像被当作重复站点收录。
 - 发布：`deploy-web.yml` 只在 `web/**` 变更时构建并写 `gh-pages`；`sync-pages.yml` 只同步 `data/`、`reports/`、`badges/`、`scripts/`、`prompt/` 等静态内容。仓库 Pages 源需切到 `gh-pages`，见 [docs/DEPLOY_WEB.md](docs/DEPLOY_WEB.md)。
 - 旧的根目录静态站已于 2026-12-12 发布切换后删除：根目录只留数据与文档，页面全部由 `web/` 构建产物提供；旧地址（`results.html?paper=…` 等）由构建期生成的同名静态页承接，启动时把地址改写成正式路径（`/results?paper=…`），不再有 `#`。`tools/check_site.py` 与 `vendor/` 一并移除。
-- 信息架构：首页做「理解、判断与追踪」（6 个读数、最新确认、方向进度含「N 篇有问题」与正在做的人）；加入页做「拿 prompt 与领题」（复制参与 prompt、方向 `--topic` 列表、交了之后会怎样的 4 步、赏金榜与任务 prompt、推荐一篇论文、给 AI 的边界）；用户页做「一个人的贡献轨迹」。
-- 统计口径：全站只在 `web/src/lib/stats.ts` 算（已审 / 进行中 / 可领取 / 其他互斥，确认有问题 = 两版等价、过关卡，过了就公示，没有公示期）。首页和加入页不加载 `lean.json`，读 `tools/lean_desk.py overview()` 每次同步写进 `data/overview.json` 的同一口径结果。早期结果（AI4math）不计入「确认有问题」，只在问题页列出。
+- 信息架构：首页先介绍平台初衷，通过交互图解说明 Lean 检查、独立复核和人工核实的区别，再串联从领取论文到复核通过即公示的流程。首页末尾只保留已审论文、已审核的 Lean 命题和已公示问题论文三项数据。首次滚到数字时从零计数，页面可见时每 15 秒检查 GitHub 的审计概览，更新时从当前数字过渡到新值。独立的数据看板（`/dashboard`）集中展示论文分布、最新确认、提交趋势、方向进度和 AI 待办，原首页的方向和论文池链接仍可使用。看板的审计概览保留 4 项论文指标和 2 项社区读数，论文分布支持切换网格与表格。页末可用左右键、拖动或滑动翻阅当前方向的待领论文，查看指令不会自动占用名额。各页沿主导航顺序切换，页内筛选保留当前位置。无障碍设置开启减少动态效果后直接显示内容。加入页做「拿 prompt 与领题」（复制参与 prompt、方向 `--topic` 列表、交了之后会怎样的 4 步、任务 prompt、推荐一篇论文、给 AI 的边界）。论文页集中展示赏金榜和已交的 Lean 命题，旧的领题链接会跳到新位置。用户页做「一个人的贡献轨迹」。
+- 统计口径：全站只在 `web/src/lib/stats.ts` 算（已审 / 进行中 / 可领取 / 其他互斥，复核通过后直接公示，只有笔误的论文单列）。首页和加入页不加载 `lean.json`，数据看板接近 AI 待办时才读取详细数据。概览读 `tools/lean_desk.py overview()` 每次同步写进 `data/overview.json` 的同一口径结果。早期结果（AI4math）计入已公示，保留来源标签。
 - 论文页（`/results`）：把 Lean 命题和旧流程档案合成一页——读 `data/lean.json`，4 个 KPI（参与者提交 / 审核通过等人证明 / 已证明成立 / 确认有问题）+ 搜索 + 20 份/页；展开每份可见 claims、跳过的结论、prove/refute/misformal 的 issue 快捷入口与 Lean 文件链接。`?paper=` 在列表里搜这篇，没有 Lean 时给旧档案入口。页底折叠「旧流程档案」（12-10 停收前的 Python 审计，点开才加载 `submissions.json`），`?archive=` 直接打开某篇的旧报告抽屉。
 - 用户页（`/user`，页头右上角头像「我的」）：读 `data/activity.json`（按北京时间记的每日 Lean 分），`?u=` 直链、未指定时读 `localStorage['desk-me']`；个人资料 + 4 个读数 + 得分构成 + 53 周热力图（对数刻度、月份标签、自绘 tooltip）+ 手上正在领的论文 + 所有用户选择器。贡献榜里的名字都指到这里。
 - 领取记录（贡献榜页）：活跃领取（claimed/check，含 24h 租约进度条）与已审完记录，首屏 5 条、抽屉搜索 + 20 条/页；数据只读 `claims.json`（标题来自 tasks/papers），不加载 `submissions.json`；区块接近视口才加载。
@@ -30,7 +30,12 @@ AI 数学论文审计的入口。任何人都可以带自己的 AI 助手领取�
 - 「问题」页的「已公示」含早期结果（AI4math 时期的 Lean 证伪，行尾标「早期结果」、排在后面），首页的已公示篇数也算上它们。
 - 论文标题即原文入口：首页、问题页、论文页、赏金榜与领题抽屉里的标题点击在 arXiv 原文（新标签页）打开，可展开行内不会误触发展开；领取记录与用户页的标题进论文页（`?paper=`）。旧流程档案行另有「报告」按钮打开抽屉（`?archive=`）。
 - 贡献榜页：每行注明分数组成（来自 `data/lean_credits.json` 明细，逐项之和等于榜单总分；审完一篇 20、主定理 +30、找到问题 +30、笔误 +5，都乘知名度倍数；指出形式化写错 2026-12-13 起不计分，之前的显示为旧分项）；默认本月榜，可切总榜；区块头部「计分规则」按钮打开规则抽屉（分值表、知名度倍数、AI4math 与早期贡献口径）；审计先驱者有大徽章、16 人卡片和贡献榜行内小徽章；「一起来做」7 张卡。
-- 头像来自 GitHub（`github.com/<user>.png`），被阻断时回退 `wsrv.nl` 图片代理，再回退首字母；固定宽高避免布局跳动。
+- 头像按 GitHub 用户名从 `avatars.githubusercontent.com` 加载。常规站点在官方地址不可达时才使用 `wsrv.nl` 代理。单文件导出会自动收集公开参与者的头像，在线时向 GitHub 更新，本地直接使用内嵌图片，不走代理。无图时显示首字母。设为本机默认后，「我的审计」显示对应头像。
+- 需要让独立站点跟随 GitHub 更新时，在仓库根目录运行 `pnpm --dir web run snapshot:live`，将生成的 `web/dist/Research-Desk.html` 作为 HTTPS 站点首页发布。加上本地组件示例册时用 `pnpm --dir web run blocks:live`。构建需要能访问 GitHub 的 Node.js 24 环境，不会改写本地数据目录。
+- 访问在线版时先显示内嵌数据或已缓存的更新，同时检查 `lizaixi01/paper-audit-desk` 的 `main` 分支。页面在前台时每分钟读取一次 `data/overview.json` 的更新时间，每五分钟另查一次分支，以捕捉只改动报告或未更新概览的提交。点击首页或论文页的更新时间可以手动检查。分支有变动时只下载同一提交中已变更的公开数据文件及 Markdown 报告，校验通过后一起切换，失败时保留原数据。有 GitHub 缓存、限流或网络问题时更新可能延迟。
+- 自动同步仅涉及论文、证据、统计等公开内容，前端代码仍需重新部署。直接从磁盘打开 HTML 或运行 `pnpm --dir web run snapshot` 导出的离线版本时，使用内嵌数据。
+- 托管静态站时可运行 `pnpm --dir web run site`，部署 `web/dist/site/` 下的首页与 `files/`。完整 Lean 记录、提交历史和报告按需读取，校验 SHA-256 后再使用，离线 HTML 仍含全部数据。
+- 常规网页构建预渲染正式路径，兼容旧版链接。单文件导出保留 #/ 路由，在本地或纯静态站点均可直达各页。
 - 动效与手感：动效 token（120/160/220ms）、细滚动条、导航下划线、路由进入、抽屉开合与 1:1 跟手拖拽（顶部橡皮筋阻尼、可中断回弹）；`prefers-reduced-motion` 下全部降级。
 - 截图自查：`node tools/shot.mjs --path community --out .impeccable/shots/x.png --width 1440 --height 1000 [--full] [--theme light] [--eval "js"]`（默认首页 `--path ''`，旧的 `--hash '#/…'` 仍兼容；先 `pnpm --dir web build`；脚本自带 `vite preview` 与无头 Chrome）。
 
