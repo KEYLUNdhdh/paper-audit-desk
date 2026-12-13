@@ -57985,6 +57985,35 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3378": {
+   "id": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "issue": 3378,
+   "at": "2026-12-13T15:52:48Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Equations Cl1-Cl3 (6)-(8)",
+     "why": "tex第422-433行的Cl1、Cl2、Cl3不是带编号环境结论，而是Theorem 1.4证明内部的三个中间断言，以w.l.p./<^*记号（tex第411-415行）写在证明段假设δ小、n>n_δ、p>ε^{-3}n^{-1}（tex第389-399行）之下，没有独立命题的完整量词形，无法照印刷版原样独立形式化；其证明链已并入claim_4以及claim_1、claim_3的open卡点说明。"
+    },
+    {
+     "label": "Definitions and notation",
+     "why": "G(m,p)、ξ、ξ'、三部图H、A'、B'与d(x)不是结论条目：这些定义已经编码进claims.lean开头的triProbGT、triProbGT3、disjointProb与degFailProb等定义中，口径见各条plain；w.l.p.按tex第411-415行读作概率至少1-p^{Tε^4n^2p^2}，已写入claim_7。"
+    },
+    {
+     "label": "Remarks on general H (jor/guess)",
+     "why": "tex第762-801行Remarks不是带编号环境结论：JOR结果的参数M(H,n,p)在tex第770行明言省略定义we omit the definition；guess式（tex第787-789行）是猜测而非已证断言，两者都无法照印刷版给出完整量词的忠实命题。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -359547,6 +359576,643 @@
     "at": "2026-12-13T15:47:01Z",
     "module": "Audit.A3376",
     "name": "prove_claim_16",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_1": {
+   "id": "A3378.claim_1",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "Theorem 1.1",
+   "original": "For any $\\eta>0$ and $p>m^{-1}\\ln m$, $\\Pr(\\xi>(1+\\eta)\\Cc{m}{3}p^3)<p^{\\Omega_{\\eta}(m^2p^2)}$.",
+   "plain": "Ω_η(m^2p^2)读作存在只依赖η的c>0使右端为p^(c·m^2·p^2)（实数幂）；ξ为G(m,p)的三角形数，Pr(ξ>阈值)在triProbGT中定义为对全部边子集ω按p^(ω中出现边数)·(1-p)^(缺失边数)加权、取ξ(ω)>阈值的概率和；p按概率惯例取(0,1]，m≥1以避开m=0时m^{-1}的Lean默认值0；量词顺序∀η∃c∀m∀p。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在Theorem 1.4经Cl1-Cl3（tex第422-433、525-691行）的三部图上尾链与Theorem 1.4到Theorem 1.1在p>m^{-1}ln m下的归约：需在三部图概率空间上使用Lemma 2.1与2.2的Chernoff界并处理w.l.p.交集，Mathlib无现成引理。反例试过m≤6的p网格精确枚举（numeric26c.py），比值log(1/Pr)/(m^2p^2·log(1/p))在η=0.05时下确界0.1219，未见反例。"
+  },
+  "A3378.claim_2": {
+   "id": "A3378.claim_2",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "Proposition 1.2",
+   "original": "For $p>1/m$, $\\Pr(\\xi>2\\Cc{m}{3}p^3)>\\exp[-O(m^3p^3)]$, unless the probability in question is zero (i.e. unless $2\\Cc{m}{3}p^3\\geq\\C{m}{3}$).",
+   "plain": "O(m^3p^3)读作存在绝对常数C>0使Pr>exp(-C·m^3·p^3)；印刷的unless子句读作蕴含前提¬(C(m,3)≤2·C(m,3)·p^3)（即2·C(m,3)·p^3<C(m,3)）；p>1/m写为(m:ℝ)⁻¹<p，p∈(0,1]、m≥1同claim_1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在小p区间的Proposition 3.1下界（claim_8）与大p下稠密子图下界（tex第214-215行exp_p[O(m^2p^2)]）的拼接（tex第694-757行）：Proposition 3.1的证明需Harris不等式与Scount计数，本包未形式化乘积测度上递减事件的Harris/FKG引理。反例试过m≤6、p>1/m且非零案例的精确枚举（numeric26c_fix.py），sup比值log(1/Pr)/(m^3p^3)=3.232（m=3、p=0.335），概率均为正，未见反例。"
+  },
+  "A3378.claim_3": {
+   "id": "A3378.claim_3",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "Theorem 1.3",
+   "original": "For any $\\eta>0$ and $p$, $\\Pr(\\xi>(1+\\eta)\\Cc{m}{3}p^3)<\\exp[-\\Omega_{\\eta}(\\min\\{m^2p^2\\log(1/p),m^3p^3\\})]$.",
+   "plain": "Ω_η(min{...})读作存在只依赖η的c>0使右端为exp(-c·min{m^2p^2·log(1/p),m^3p^3})；ξ与Pr同claim_1，阈值(1+η)·C(m,3)·p^3中C(m,3)为Nat.choose提升到ℝ；原文只写for any η>0 and p，p的(0,1]范围按G(m,p)概率参数惯例补齐以避开log(1/p)在p≤0或p>1时的Lean默认值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在经Theorem 1.4的归约（tex第306-336行）：δ=η/(2+η)换算与α界已证（claim_9、claim_10、claim_11、claim_25），但条件期望恒等式E[ξ'|G]=ρξ(G)与平衡划分均匀性未写成Lean证明，Theorem 1.4本身（claim_4）也未闭环。反例试过同claim_1的m≤6精确枚举，min比值在η=0.05时下确界0.1219。"
+  },
+  "A3378.claim_4": {
+   "id": "A3378.claim_4",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "Theorem 1.4",
+   "original": "For any $\\gd>0$ and $p$, $\\Pr(\\xi'>(1+\\gd)n^3p^3)<\\exp[-\\Omega_{\\gd}(\\min\\{n^2p^2\\log(1/p),n^3p^3\\})]$.",
+   "plain": "ξ'为三部随机图H的三角形数：三部各Fin n，跨部边独立以概率p出现（triProbGT3对三组二部边函数求和加权）；阈值(1+δ)n^3p^3即印刷的(1+δ)Eξ'（tex第295行Eξ'=n^3p^3）；Ω_δ与p范围同claim_3，量词∀δ∃c∀n∀p。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "主定理。卡在Cl1、Cl2、Cl3三段（tex第525-691行）：度数尾与A_K、B_K在条件∇(B,C)下的独立性（tex第569-630行）、Σd^2(c)的w.l.p.估计（tex第638-668行）以及用Lemma 2.2对Σξ_ab·d(a,b)作加权Chernoff（tex第672-691行），Mathlib缺这些引理链。反例试过n≤2的三部图精确枚举，δ=0.05时比值下确界0.837，未见反例。"
+  },
+  "A3378.claim_5": {
+   "id": "A3378.claim_5",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "Lemma 2.1",
+   "original": "There is a fixed $C>0$ so that for any $K>1+\\eps$, $m$ and $\\ga$, $\\Pr(B(m,\\ga)\\geq Km\\ga)<\\min\\{(e/K)^{Km\\ga},\\exp[-C\\eps^2Km\\ga]\\}$.",
+   "plain": "ε取证明段的ε=.02γ（γ=δ/3，tex第380-381行）语境，编码为0<ε≤1（ε无界时第二界exp(-Cε^2Kmα)对大ε不成立）；B(m,α)按binProb的二项概率和定义，α∈[0,1]含端点0，K>1+ε。照印刷版严格小于：α=0时Pr(B(m,0)≥0)=1而右端min{(e/K)^0,exp(0)}=1，等号而非严格小于，故refute（m=0同理）；疑为笔误（应为≤或α>0），定性待终审。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_6": {
+   "id": "A3378.claim_6",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "Lemma 2.2",
+   "original": "Suppose $w_1\\ldots w_m\\in[0,z]$. Let $\\xi_1\\ldots\\xi_m$ be independent Bernoullis, $\\xi=\\sum\\xi_iw_i$, and $\\E\\xi=\\mu$. Then for any $\\eta>0$ and $\\gl\\geq\\eta\\mu$, $\\Pr(\\zeta>\\mu+\\gl)<\\exp[-\\gO_\\eta(\\gl/z)]$.",
+   "plain": "印刷的ζ（tex第462行）照上下文读作ξ（ξ在tex第460行定义为Σξ_iw_i，ζ全文未定义）；independent Bernoullis读作各ξ_i独立、成功概率q_i∈[0,1]任意（原文未指定同一参数，结论只通过μ=Eξ=Σq_iw_i依赖分布）；Ω_η(λ/z)读作存在只依赖η的c>0使右端为exp(-c·λ/z)；wBernProb按子集和Σ_{i∈s}w_i>μ+λ的显式概率和定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在加权Bernoulli和的Bernstein型界：需把powerset子集和的显式概率（wBernProb）与独立Bernoulli乘积测度对应并估计指数矩，Mathlib的Chernoff界是矩生成函数形式，λ/z尺度的拼装未闭环。反例试过300组m≤6随机w∈[0,z]、q∈[0,1]的小枚举（numeric26c_fix.py），log(1/Pr)/(λ/z)最小1.85，未见反例；z=0时概率为0<exp(0)=1的边界亦成立。"
+  },
+  "A3378.claim_7": {
+   "id": "A3378.claim_7",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "Lemma 2.3",
+   "original": "For $K>1+\\eps$ and $X\\in\\{A,B,C\\}$, $|\\{x\\in X:d(x)\\geq Knp\\}|<^*r_K:=\\{3n\\cdot\\eps K^{-4}\\ \\text{if }q_K>n^{-2};\\ \\eps^2npt/(K\\ln K)\\ \\text{otherwise}\\}$.",
+   "plain": "X∈{A,B,C}读作Fin 3的三个部分；d(x)按tex第361-363行：x∈A时max(|N_B(x)|,|N_C(x)|)，x∈B、C时循环其余两部；q_K按tex第454行读作Lemma 2.1右端代入m=n、α=p（以claim_5的常数C经qKfun代入），r_K两分支按式(10)，n^{-2}写为((n:ℝ)^2)⁻¹；<^*按tex第411-415行w.l.p.定义读作失败事件{计数≥r_K}的概率≤p^(T·ε^4·n^2·p^2)，∃C∃T放在ε∈(0,1]与∀n、∀p、∀K>1+ε、∀X之前；d(x)≥Knp以实数不等式与整数计数的提升比较。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在Lemma 2.3的证明（tex第490-513行）：需把每个顶点的两组度数识别为B(n,p)的副本并以Lemma 2.1的q_K界处理B(2n,q)与上取整⌈r_K⌉，还需小ε条件ε<(Ce/4)^{4/3}（tex第507行）与plarge（tex第393-399行）；本包只编码命题，未完成二项尾到度数计数分布的对应。反例方向试过n=1时计数至多1与r_K两分支量级的对照，未发现确定性反例。"
+  },
+  "A3378.claim_8": {
+   "id": "A3378.claim_8",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "Proposition 3.1",
+   "original": "For $1/m<p<o(m^{-5/6})$, $\\Pr(\\GG\\text{ contains }2\\Cc{m}{3}p^3\\text{ disjoint triangles})>\\exp[-O(m^3p^3)]$.",
+   "plain": "o(m^{-5/6})读作存在M0使∀m≥M0且p<(m:ℝ)^(-5/6)（实数幂）时结论成立（little-o不能写成单个(m,p)上的不等式，tex第706行原文即以此渐近记号给出范围）；contains 2C(m,3)p^3 disjoint triangles读作存在两两不交且都是G(m,p)三角形的3-顶点集族、其卡数≥该实数阈值（证明中取M=⌈2C(m,3)p^3⌉，tex第728行）；O(m^3p^3)读作∃C>0，概率由disjointProb定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在Proposition 3.1的证明（tex第727-757行）：Scount的近似~用到p=o(m^{-5/6})，Pr(R_S)≥p^{3M}(1-p^2)^a(1-p^3)^b用到Harris不等式（tex第747-751行），a=3M(m-3)的边计数与exp[-O(m^3p^3)]拼装也未形式化，Mathlib无Harris不等式。数值试过m=4、6且p<m^{-5/6}附近时事件概率为正、log比≤1.359（numeric26c.py）；p超出该范围时如m=5、p=0.4事件概率为0，说明o范围不可省略。"
+  },
+  "A3378.claim_9": {
+   "id": "A3378.claim_9",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (δ conversion)",
+   "original": "Set $\\gd=\\eta/(2+\\eta)$ and noting $(1+\\gd)/(1-\\gd)=1+\\eta$ (lines 309, 336).",
+   "plain": "tex第309行取δ=η/(2+η)、第336行用(1+δ)/(1-δ)=1+η把Theorem 1.4归约到Theorem 1.3；本条证该代数恒等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_10": {
+   "id": "A3378.claim_10",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (δ range)",
+   "original": "With $\\gd=\\eta/(2+\\eta)$ (line 309).",
+   "plain": "δ=η/(2+η)在η>0时属于(0,1)，是归约中δ<1（tex第322-336行才有意义）的代数前提。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_11": {
+   "id": "A3378.claim_11",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (α bound)",
+   "original": "$\\E[\\xi'|G]\\leq\\ga(G)(1-\\gd)\\rho\\xi(G)+(1-\\ga(G))\\xi(G)$, whence $\\ga(G)\\leq1-\\rho\\gd/(1-\\rho+\\rho\\gd)$ (lines 322-328).",
+   "plain": "tex第322-328行：由E[ξ'|G]=ρξ(G)与上界式推出α(G)≤1-ρδ/(1-ρ+ρδ)；本条在ξ>0、0<ρ≤1、0<δ<1下证该线性代数步。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_12": {
+   "id": "A3378.claim_12",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (min factor)",
+   "original": "$\\min\\{m^2p^2\\log(1/p),m^3p^3\\}$ (Theorem 1.3).",
+   "plain": "把Theorem 1.3指数中的min提出因子m^2p^2，得m^2p^2·min{log(1/p),mp}，对应证明中s=min{t,np}（tex第380行）的用法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_13": {
+   "id": "A3378.claim_13",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (rpow-exp)",
+   "original": "$p^{\\Omega_{\\eta}(m^2p^2)}$ (Theorem 1.1).",
+   "plain": "Theorem 1.1的p的幂与exp(-(cX)log(1/p))形式互换（0<p<1），是把Theorem 1.1与Theorem 1.3的exp界对齐的代数步。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_14": {
+   "id": "A3378.claim_14",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (max bound 1)",
+   "original": "$p^\\gb\\ln(1/p)\\leq(e\\gb)^{-1}$ (equation max, line 518).",
+   "plain": "tex第518行式(max)第一式，用于Cl1、Cl2、Cl3证明中以(11)处理p的幂与log(1/p)（tex第563、580、616行引用）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_15": {
+   "id": "A3378.claim_15",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (max bound 2)",
+   "original": "$p^\\gb\\ln^2(1/p)\\leq4(e\\gb)^{-2}$ (equation max, line 519).",
+   "plain": "tex第519行式(max)第二式，同claim_14的用途（tex第563行using (max)）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_16": {
+   "id": "A3378.claim_16",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (corbds 1)",
+   "original": "$\\frac{\\eps^2npt}{K\\ln K}<2\\eps npt/K$ if $K>1+\\eps$ (equation corbds, lines 483-486).",
+   "plain": "Lemma 2.3之后的corbds第一式（证明中称(11)）：在ε∈(0,1]、K>1+ε下以非严格≤形式证，严格性来自log K>ε/2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_17": {
+   "id": "A3378.claim_17",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (corbds 2)",
+   "original": "$\\frac{\\eps^2npt}{K\\ln K}<\\eps np/K$ if $K>p^{-\\eps}$ (equation corbds, lines 483-487).",
+   "plain": "corbds第二式：取K>p^{-ε}推出log K>ε·log(1/p)=εt（此处t即log(1/p)），再约分得≤εnp/K。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_18": {
+   "id": "A3378.claim_18",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (triangle count bound)",
+   "original": "ξ is the number of triangles in G(m,p) (lines 198-199).",
+   "plain": "计数上界ξ≤C(m,3)：triSet是powersetCard 3的子集过滤，卡数≤C(m,3)；Proposition 1.2零案例（tex第226-227行）与阈值比较用此界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_19": {
+   "id": "A3378.claim_19",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (tripartite count bound)",
+   "original": "ξ' the number of triangles in H, so Eξ'=n^3p^3 (line 295).",
+   "plain": "ξ'≤n^3：三部三角形由(a,b,c)三元组决定，个数至多|Fin n|^3；Theorem 1.4证明中psmall归约（tex第386-388行）用此界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_20": {
+   "id": "A3378.claim_20",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (Proposition 1.2 zero case)",
+   "original": "unless $2\\Cc{m}{3}p^3\\geq\\C{m}{3}$ (line 227).",
+   "plain": "Proposition 1.2的unless条件C(m,3)≤2C(m,3)p^3蕴含ξ≤阈值2C(m,3)p^3，与印刷概率为零一致；由claim_18推出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_21": {
+   "id": "A3378.claim_21",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (psmall zero case)",
+   "original": "We may assume $p<(1+\\gd)^{-1/3}$ since otherwise the left side is zero (lines 385-388).",
+   "plain": "psmall归约的代数核心：(n^3≤(1+δ)n^3p^3)时ξ'≤(1+δ)n^3p^3，故Theorem 1.4左端事件概率为零；由claim_19推出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_22": {
+   "id": "A3378.claim_22",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (binomial total)",
+   "original": "Bin(m,α) binomial distribution (lines 436-437).",
+   "plain": "Lemma 2.1与Lemma 2.3所用二项分布的总概率为1：Σ_k C(m,k)α^k(1-α)^(m-k)=(α+(1-α))^m=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_23": {
+   "id": "A3378.claim_23",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (binomial tail ≤1)",
+   "original": "$\\Pr(B(m,\\ga)\\geq Km\\ga)$ (Lemma 2.1).",
+   "plain": "binProb是非负项的尾和、被claim_22的总和1控制，故≤1；Lemma 2.1的min界在K≤e等平凡情形用此界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_24": {
+   "id": "A3378.claim_24",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (Scount factor)",
+   "original": "$\\tfrac{1}{M!}\\prod_{i=0}^{M-1}\\Cc{m-3i}{3}$ (equation Scount, line 731).",
+   "plain": "Proposition 3.1证明的Scount乘积每个因子C(m-3i,3)≤C(m,3)（Nat.choose对下指标单调），是该乘积上界的第一步。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_25": {
+   "id": "A3378.claim_25",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (denominator positive)",
+   "original": "$1-\\rho+\\rho\\gd$ in $\\ga(G)\\leq1-\\rho\\gd/(1-\\rho+\\rho\\gd)$ (line 328).",
+   "plain": "α界中分母1-ρ+ρδ>0（ρ∈[0,1]、δ∈(0,1)），与claim_11配合。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3378.claim_26": {
+   "id": "A3378.claim_26",
+   "form": "A3378",
+   "paper": "1005.4471",
+   "user": "ff66ccff",
+   "label": "proof step (log nonnegative)",
+   "original": "$t=\\ln(1/p)$, $s=\\min\\{t,np\\}$ (line 380).",
+   "plain": "0<p≤1时log(1/p)≥0，即t≥0；式(max)与Cl3中s的讨论（tex第380、518行）用此符号前提。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3378,
+    "at": "2026-12-13T15:52:48Z",
+    "module": "Audit.A3378",
+    "name": "prove_claim_26",
     "agent": {
      "model": "muse-ember-1.1",
      "harness": "deepseek-harness",
