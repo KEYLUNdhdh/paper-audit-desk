@@ -45276,6 +45276,43 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3229": {
+   "id": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "issue": 3229,
+   "at": "2026-12-13T12:41:37Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Lemma 6",
+     "why": "印刷陈述是 n→∞ 的渐近纲式而非有限命题：假设 p≫1/n 与 (condition) 的两条 ≫/≪ 不等式、结论 |Y|∼pn 与 h(Z,b)≲pd·C(α,r) 中参数 (H,p,b,d,α) 全部随 n 变（§7 给出随 n 的选取），任何有限 n 编码都必须先把参数选择函数化并定量化 o(1) 速率，从而改变量化结构，无法逐字编码。其有限核心步已单独立条并证明：claim_16（截断计数界，Lemma 6 证明中 E(h)≤dp·C(α,r) 的计数部分）、claim_15（子图独立数单调性）；随机选取 X 后以高概率同时满足三条性质的论证（Lemma 3、Markov 与并集界）无现成 Mathlib 链。"
+    },
+    {
+     "label": "Section 3.1 blowup of a Steiner system (unnumbered)",
+     "why": "未编号构造展示：印刷的 B_e 由 {v_1,...,v_r} 与「恰 r 个 V_i」与 S_n 为 (r+1)-graph（边应有 r+1 元）及 α(H)=rα(S_n) 的参数互不一致，疑下标整体差一笔误；且核心输入 α(S_n)≤a_r(n log n)^{1/r} 是外部引用 [PR,RS] 的 Steiner 系统存在性结果。逐字编码需先裁定差一读法并引入外部定理，故点名 skipped，不以改版凑数。"
+    },
+    {
+     "label": "Section 3.2 random hypergraphs (unnumbered)",
+     "why": "未编号展示：结论为 with high probability / ≲ 的渐近纲式（期望代码数、Chernoff 均匀界、首矩 E<1 后转 α(H)≲...），且文字称 complete r-uniform hypergraph 选边却得 (r+1)-graph，r 与 r+1 用法不一致；依赖 Lemma 3 第 2 部分（其印刷常数已在 claim_4 被证伪）的均匀高概率形式。整体是渐近存在性纲式，无法逐字编码为有限命题。"
+    },
+    {
+     "label": "Introduction tightness paragraph and c_r display (unnumbered)",
+     "why": "引言 L114-119 的「Theorem 1 is close to best possible」段为未编号陈述，其内容即 §3 两个未编号构造（已分别 skipped）；其中显示公式 c_r=(r!/(r(3r-1)2^r log(1-2^{-r})))^{1/r} 印刷缺负号：log(1-2^{-r})<0 使括号内为负数，与 §7 式 (cr) 的 c_r^r=r!/[-r(3r-1)2^r log(1-2^{-r})] 矛盾，照印刷版在 Real.rpow 下落入负底数约定值，无法构成自洽命题；(cr) 式已在 claim_1 的 plain 中注明读法。"
+    },
+    {
+     "label": "Section 4 sketch proof (unnumbered outline)",
+     "why": "未编号轮廓：仅对 r=2、d=1 给出 Step 1-4 的略证（随机集、随机权、min(j,log n) 等参数均为该特例的选取），无编号结论；其各步的一般版本已包含在 Lemma 5（claim_6 与 claim_10-claim_13）与 Lemma 6 的 skipped 说明/claim_16 中，不再以特例命题重复立条。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -238425,6 +238462,402 @@
      "effort": "high",
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3229.claim_1": {
+   "id": "A3229.claim_1",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "Fix $r \\ge 2$. There exists $c_r > 0$ such that if $H$ is an $(r + 1)$-graph on $n$ vertices with maximum $r$-degree $d < n/(\\log n)^{3r^2}$, then $\\alpha(H) \\geq c_r \\Bigl(\\frac{n}{d}\\log \\frac{n}{d}\\Bigr)^{1/r}$ where $c_r > 0$ and $c_r \\sim r/e$ as $r \\rightarrow \\infty$.",
+   "plain": "编码：c 为随 r 变的正数列（存在性对每个 r），c_r~r/e 读作 c_k/(k/e)→1；d 读作实际最大 r 阶代码数 rDegMax（论文 wording 为 with maximum r-degree d；摘要另有 0<d，故加 0<d 以避开 n/d 的除零约定）；(r+1)-graph 按定义边基数均为 r+1；log 为自然对数；α 为 hyperAlpha（独立集最大基数）；幂为实数 rpow。式 (cr) 的 c_r^r 公式在证明内使用，未单独立条。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：证明需 §7 的参数选取 (first)(second)(third) 三个渐近不等式、Lemma 6 的随机子集纲式（已单列 skipped）与 Lemma 5 的条件期望计数拼装，及 c_r~r/e 由 (cr) 与 Stirling 渐近 ((r+1)!)^{1/r}~r/e 的推导，均未形式化；Mathlib 无随机选取 whp 链。已试方向：退化情形 E 为空时实际最大代码数 d=0 被 0<d 排除，无有限反例迹象；有限单调性步已证（claim_15）。"
+  },
+  "A3229.claim_2": {
+   "id": "A3229.claim_2",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Theorem 2",
+   "original": "Let $H$ be an $r$-graph on $n$ vertices with independent neighborhoods. Then for some constant $c$, $\\alpha(H) \\geq c(n\\log n)^{1/r}$. In particular, $R(T_r,K_t^{(r)}) = O\\Bigl(\\frac{t^r}{\\log t}\\Bigr)$.",
+   "plain": "读法：r≥2 为论文全局约定（Theorem 1 首句 Fix r≥2；r=1 时 1-一致独立邻域条件退化且结论假，故补 2≤r 并在此注明）；独立邻域按印刷定义：每个 (r-1) 元集 R 的 {e\\R} 并集是独立集（indepNbhd）；常数 c 先于一切 n,H 存在；Ramsey 部分：T_r 按 §1 定义的红子图（互不交 R、S，|R|=r、|S|=r-1，边 R 与 S∪{x}(x∈R) 为红），K_t^{(r)} 为全蓝 t 元集，R(T_r,K_t^{(r)}) 以 sInf（合格 N 集合）编码（集合非空为 Ramsey 定理事实，空集时 sInf=0 的约定在此注明），O(...) 为 t→∞ 的 IsBigO（r 固定）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：§8 证明仅一段：(r-1)-阶代码数≥t 时邻接顶点集独立且基数=t 的有限步已证（claim_14），但否则情形对 Theorem 1 的应用、以及由 α 下界得到 Ramsey 界的短计算（short computation，原文未写）均未形式化；且需 R 有限性与单调性才能把 α 界转成 O 界。已试：r=2 时与 AKS 三角无关图结果一致，无反例迹象。"
+  },
+  "A3229.claim_3": {
+   "id": "A3229.claim_3",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Lemma 3 (1)",
+   "original": "Let $U$ be a sum of independent random variables $U_1,U_2,\\dots,U_n$ such that $E(U) = \\mu$ and $U_i \\leq E(U_i) + b$ for all $i$. Let $V$ be the variance of $U$. Then for any $\\lambda>0$: 1. $P(U \\geq \\mu+ \\lambda) \\leq e^{-\\frac{\\lambda^2}{2V+ b\\lambda}}$.",
+   "plain": "编码：任意概率空间与相互独立（iIndepFun）、可积的 U_i；印刷的 μ 即期望总和；上界假设 U_i≤E(U_i)+b 按几乎处处成立读（∀ᵐ）；V 为总和的方差（ProbabilityTheory.variance）；尾概率为测度，右端以 ENNReal.ofReal 截断。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：Mathlib 没有 Bernstein 不等式（只有 Bernstein 多项式），独立和的 mgf 次指数界证明链缺失，无法在 Lean 内拼装；编码本身已给出。注：本引理第 2 部分的常数已被证伪（claim_4），第 1 部分的指数形式本身未发现反例。"
+  },
+  "A3229.claim_4": {
+   "id": "A3229.claim_4",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Lemma 3 (2)",
+   "original": "2. If $U \\sim \\mbox{binomial}(n,p)$, then $P(|U - \\mu| \\geq \\varepsilon \\mu) \\leq 2e^{-\\frac{\\varepsilon^2 \\mu}{2}}$.",
+   "plain": "读法：ε 在印刷引理中未量词化，按对一切 ε>0 编码；μ=np；binomial 分布按其显式权重和编码（binomProb 的有限和，尾集 |j-μ|≥εμ）。照印刷版常数 ε²μ/2 证伪：取 n=4000、p=1/20、ε=2（μ=200），单项 j=600 的概率已超过右端 2e^{-400}（由 Nat.pow_le_choose 下界、Stirling 上界估计 600!、以及 e>2.7 得到，见 refute_claim_4）。另注：精确有理尾概率在 ε=1、n=2000、p=1/10 时亦超过右端（数值核对），说明常数对 ε≤1 亦不成立；疑正确形式为 ε²μ/3（ε≤1）或 ε²μ/(2+ε)，此处照印刷版不改。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3229,
+    "at": "2026-12-13T12:41:37Z",
+    "module": "Audit.A3229",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3229.claim_5": {
+   "id": "A3229.claim_5",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Lemma 4",
+   "original": "Let $k,b$ be positive integers and $q \\in (0,1]$, and define $S := \\sum_{j = 0}^k {k \\choose j} q^j(1-q)^{k-j} \\min\\{j,b\\}$. Then as $k \\rightarrow \\infty$, $S \\sim \\min\\{qk,b\\}$.",
+   "plain": "读法：as k→∞ 按 b、q 固定、k→∞ 解读；S~min{qk,b} 编码为比值 Tendsto 到 1（最终 min=qk 或 b 的分母非零由趋限保证）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：论文证明一行：由 Lemma 3 第 2 部分得 Y~qk 的高概率结论——但该常数形式已被 claim_4 证伪，弱化版 Chernoff/Chebyshev 仍可给 Y/qk→1，Lean 内对显式二项和的方差-Chebyshev 估计未完成；余下 b−S→0 的估计亦未拼装。已证有限步：概率总和与均值恒等式（claim_8、claim_9）、S≤min{qk,b}（claim_7）。已核 q=1 与固定 b 的退化情形，无反例。"
+  },
+  "A3229.claim_6": {
+   "id": "A3229.claim_6",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Lemma 5",
+   "original": "Let $H$ be a linear triangle-free $(r + 1)$-graph with $m$ vertices, and let $Z$ be a uniformly randomly chosen independent set in $H$, and $b \\in \\mathbb R^+$. Then as $b \\rightarrow \\infty$, $E(h(Z,b)) + e^b E(|Z|) \\gtrsim \\frac{bm}{-2^r\\log(1 - 2^{-r})}$.",
+   "plain": "编码：ω_Z(v,b)=min(b, #{r 元集 s⊆Z: insert v s 为边})（omegaCount），hFun 为补集求和；期望为独立集族 indepFam 上的有限平均；≳ 读作对一切 ε∈(0,1) 最终 (1-ε)*bm/(-2^r log(1-2^{-r}))≤ 左端（右端为正时与 liminf 比值≥1 等价）；线性与三角无关逐字编码为边交条件。已 prove：照印刷量词（H 固定、b→∞），e^b·平均基数一项单独主导——平均基数≥n/2^n（单点集在族中、族大小≤2^n）、e^b≥b²/4、平均 h 项非负，取阈值即得。论文证明实际给出更强的逐点条件期望下界（§7 在 m≈pn→∞ 时使用），该加强版未在本条声称。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3229,
+    "at": "2026-12-13T12:41:37Z",
+    "module": "Audit.A3229",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3229.claim_7": {
+   "id": "A3229.claim_7",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Proof step: S ≤ min{qk,b} (Lemma 4 proof)",
+   "original": "Proof step：Lemma 4 证明中使用 E[min{Y,b}]≤min{qk,b}（由 min{Y,b}≤Y 且 ≤b 取期望）。",
+   "plain": "编码为 sSum 的有限和不等式，已证：逐项 min≤j 与 min≤b、概率非负、总和为 1、均值为 qk（claim_8、claim_9）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3229,
+    "at": "2026-12-13T12:41:37Z",
+    "module": "Audit.A3229",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3229.claim_8": {
+   "id": "A3229.claim_8",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Proof step: binomial mean identity (Lemma 4 proof)",
+   "original": "Proof step：∑_{j=0}^k j·C(k,j)q^j(1-q)^{k-j}=qk（二项均值）。",
+   "plain": "编码为对一切 k 与实数 q 的有限和恒等式，已证：j≥1 项用 (j+1)C(k+1,j+1)=(k+1)C(k,j) 平移求和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3229,
+    "at": "2026-12-13T12:41:37Z",
+    "module": "Audit.A3229",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3229.claim_9": {
+   "id": "A3229.claim_9",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Proof step: binomial probabilities sum to one (Lemma 4 proof)",
+   "original": "Proof step：∑_{j=0}^k C(k,j)q^j(1-q)^{k-j}=1。",
+   "plain": "编码为对一切 k 与实数 q 的有限和恒等式，已证：add_pow 展开 (q+(1-q))^k=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3229,
+    "at": "2026-12-13T12:41:37Z",
+    "module": "Audit.A3229",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3229.claim_10": {
+   "id": "A3229.claim_10",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Proof step: W decomposition (Lemma 5 proof)",
+   "original": "Proof step：W := ∑_{v}W_v = e^b|Z| + h(Z,b)（Lemma 5 证明开头，W_v 在 v∈Z 时为 e^b、否则为 ω_Z(v,b)）。",
+   "plain": "编码为有限集 V 与子集 Z 上的求和分解，已证：按 v∈Z 与否拆分、过滤集识别。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3229,
+    "at": "2026-12-13T12:41:37Z",
+    "module": "Audit.A3229",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3229.claim_11": {
+   "id": "A3229.claim_11",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Proof step: -log(1-x) > x",
+   "original": "Proof step：-log(1-x)>x（0<x<1）（Lemma 5 证明中使用的不等式）。",
+   "plain": "编码为对一切 0<x<1 的实数不等式，已证：1-x<e^{-x} 取对数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3229,
+    "at": "2026-12-13T12:41:37Z",
+    "module": "Audit.A3229",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3229.claim_12": {
+   "id": "A3229.claim_12",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Proof step: case e^b q^k > 2b (Lemma 5 proof)",
+   "original": "Proof step：情形 e^b q^k>2b 时，至多得 e^b q^k/(1+q^k)>b>b/(-2^r log q)，其中 q=1-2^{-r}（Lemma 5 证明）。",
+   "plain": "编码为对一切 r≥1、b>0、k 的实数不等式（q 按 1-(2^r)⁻¹ 内联），已证：-log q>2^{-r} 给分母>1，q^k≤1 给分母≤2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3229,
+    "at": "2026-12-13T12:41:37Z",
+    "module": "Audit.A3229",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3229.claim_13": {
+   "id": "A3229.claim_13",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Proof step: case e^b q^k ≤ 2b log bound (Lemma 5 proof)",
+   "original": "Proof step：e^b q^k≤2b 推出 k>(log 2b-b)/log q（Lemma 5 证明中由取对数得到的一步）。",
+   "plain": "编码为对一切 b>0、0<q<1、k 的不等式，已证：两边取对数后除以负的 log q。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3229,
+    "at": "2026-12-13T12:41:37Z",
+    "module": "Audit.A3229",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3229.claim_14": {
+   "id": "A3229.claim_14",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Proof step: neighbours cardinality (Theorem 2 proof)",
+   "original": "Proof step：Theorem 2 证明第一步：与 r 元集（代码数 t）相邻的顶点集恰有 t 个顶点——每个含 R 的边贡献恰一个新顶点（r-1 阶代码数计数）。",
+   "plain": "编码：对固定的 (r-1) 元集 R，全部含 R 的边之差 e\\R 的并的基数等于含 R 的边数，已证：每边差恰为单点集且两两不交（由 R⊆e 时 e=R∪(e\\R)）。结合 indepNbhd 定义即得该邻接集独立且基数=t。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3229,
+    "at": "2026-12-13T12:41:37Z",
+    "module": "Audit.A3229",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3229.claim_15": {
+   "id": "A3229.claim_15",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Proof step: independence number monotone in edges",
+   "original": "Proof step：删边不减小独立数（Lemma 6 与 §7 中在 H[Y] 中工作、再回到 H 的单调性）。",
+   "plain": "编码为 F⊆E 时 hyperAlpha E≤hyperAlpha F，已证：独立集族包含关系与 Finset.sup 单调。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3229,
+    "at": "2026-12-13T12:41:37Z",
+    "module": "Audit.A3229",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3229.claim_16": {
+   "id": "A3229.claim_16",
+   "form": "A3229",
+   "paper": "1106.3098",
+   "user": "ff66ccff",
+   "label": "Proof step: omega counting bound (Lemma 6 proof)",
+   "original": "Proof step：∑_{v∉Z}ω_Z(v) 的计数上界：每个 r 元子集 s⊆Z 至多在 d 条边中，合计至多 d·C(|Z|,r)（Lemma 6 证明中 E(h(Z,b))≤dp·C(α,r) 的有限核心，期望线性已在原文并入）。",
+   "plain": "编码为有限计数不等式（omegaCount 按 insert v s∈E 计数），已证：双重求和交换后每项用单射 v↦insert v s  bounded 最大代码数 d。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3229,
+    "at": "2026-12-13T12:41:37Z",
+    "module": "Audit.A3229",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
