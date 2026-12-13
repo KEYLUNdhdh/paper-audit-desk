@@ -485,6 +485,83 @@ class Guard(unittest.TestCase):
             self.assertFalse(bad_sb['ok'])
             self.assertEqual(cmds, [])
 
+    def test_lsp_fast_path_and_private_fallback(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lean_dir = Path(tmp) / 'lean'
+            lean_dir.mkdir()
+            cmds, lsp_calls = [], []
+
+            def fake_run(args, seconds):
+                cmds.append(args)
+                if args[:2] == ['lake', 'build']:
+                    for m in args[2:]:
+                        p = lean_dir / '.lake/build/lib/lean' / (m.replace('.', '/') + '.olean')
+                        p.parent.mkdir(parents=True, exist_ok=True)
+                        p.write_bytes(b'o')
+                    return 0, '', False
+                return 0, "'Sub.S70s1.solution' depends on axioms: [propext]\n", False
+
+            def fake_lsp(body, min_err_line=0):
+                lsp_calls.append((body, min_err_line))
+                out = '\n'.join(f"'{m}' depends on axioms: [propext]"
+                                for m in re.findall(r'#print axioms (\S+)', body))
+                return True, [], out, False
+
+            with mock.patch.object(lean_check, 'LEAN', lean_dir), \
+                    mock.patch.object(lean_check, '_run', fake_run), \
+                    mock.patch.object(lean_check, '_lsp_check_body', fake_lsp), \
+                    mock.patch.dict(os.environ, {'LEAN_LSP': '1'}):
+                # 1) 单条和批量形式化全走 LSP，0 次子进程 lake，且落盘 Audit.A*.lean 供后续内联
+                r1 = lean_check.check_formalisation('70', 'import Mathlib\ndef claim_1 : Prop := True\n', ['claim_1'])
+                self.assertTrue(r1['ok'])
+                self.assertTrue((lean_dir / 'Audit/A70.lean').exists())
+                rb = lean_check.check_formalisations_batch([
+                    ('70s1', 'import Mathlib\ndef claim_1 : Prop := True\n', ['claim_1']),
+                    ('70s2', 'import Mathlib\ndef claim_1 : Prop := 1 = 1\n', ['claim_1']),
+                ])
+                self.assertTrue(rb['ok'])
+                self.assertTrue((lean_dir / 'Audit/A70s1.lean').exists())
+                self.assertEqual(cmds, [])
+
+                # 2) 单条和批量 equiv 直接内联 Audit 模块进 LSP（带 min_err_line > 0），0 次子进程 lake
+                rs = lean_check.check_solution('70s1', 'Audit.A70.claim_1 ↔ Audit.A70s1.claim_1',
+                                               'import Mathlib\ntheorem solution : Audit.A70.claim_1 ↔ Audit.A70s1.claim_1 := Iff.rfl\n',
+                                               ['Audit.A70', 'Audit.A70s1'])
+                self.assertTrue(rs['ok'])
+                self.assertGreater(lsp_calls[-1][1], 3)
+                rsb = lean_check.check_solutions_batch([
+                    ('70s1', 'Audit.A70.claim_1 ↔ Audit.A70s1.claim_1',
+                     'import Mathlib\ntheorem solution : Audit.A70.claim_1 ↔ Audit.A70s1.claim_1 := Iff.rfl\n',
+                     ['Audit.A70', 'Audit.A70s1']),
+                    ('70s2', 'Audit.A70.claim_1 ↔ Audit.A70s2.claim_1',
+                     'import Mathlib\ntheorem solution : Audit.A70.claim_1 ↔ Audit.A70s2.claim_1 := by simp [Audit.A70.claim_1, Audit.A70s2.claim_1]\n',
+                     ['Audit.A70', 'Audit.A70s2']),
+                ])
+                self.assertTrue(rsb['ok'])
+                self.assertEqual(cmds, [])
+
+                # 3) Audit 含 private 时无法安全内联 → 自动回退 _ensure_oleans (lake build) + lake env lean
+                (lean_dir / 'Audit/A70.lean').write_text(
+                    'import Mathlib\nset_option autoImplicit false\nnamespace Audit.A70\nprivate def h : Nat := 1\ndef claim_1 : Prop := h = 1\nend Audit.A70\n',
+                    encoding='utf-8',
+                )
+                r_priv = lean_check.check_solution('70s1', 'Audit.A70.claim_1 ↔ Audit.A70s1.claim_1',
+                                                   'import Mathlib\ntheorem solution : Audit.A70.claim_1 ↔ Audit.A70s1.claim_1 := Iff.rfl\n',
+                                                   ['Audit.A70', 'Audit.A70s1'])
+                self.assertTrue(r_priv['ok'])
+                self.assertEqual(cmds[0][0:2], ['lake', 'build'])
+                self.assertEqual(cmds[1][0:3], ['lake', 'env', 'lean'])
+
+                # 4) LSP 返回 None（例如前缀冲突或进程异常）同样干净回退子进程
+                cmds.clear()
+                (lean_dir / 'Audit/A70.lean').write_text(r1['source'], encoding='utf-8')
+                with mock.patch.object(lean_check, '_lsp_check_body', lambda body, min_err_line=0: None):
+                    r_fb = lean_check.check_solution('70s1', 'Audit.A70.claim_1 ↔ Audit.A70s1.claim_1',
+                                                     'import Mathlib\ntheorem solution : Audit.A70.claim_1 ↔ Audit.A70s1.claim_1 := Iff.rfl\n',
+                                                     ['Audit.A70', 'Audit.A70s1'])
+                self.assertTrue(r_fb['ok'])
+                self.assertEqual(cmds[0][0:3], ['lake', 'env', 'lean'])
+
 
 @unittest.skipUnless(shutil.which('lake') and (lean_check.LEAN / '.lake' / 'packages' / 'mathlib').exists(), '本机没有 Lean/Mathlib')
 class RealLean(unittest.TestCase):

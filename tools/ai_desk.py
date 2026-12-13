@@ -76,7 +76,7 @@ REVIEW_CHUNK = 6            # 单份形式化超过这么多待审命题时拆�
 SECOND_BATCH = 5            # 同论文多条待写第二版的命题打包成一次盲写 + 一次 Lean 校验，减少论文重复输入和 Mathlib 冷启动
 HUNT_PAUSE = 50             # second/equiv 积压达到该阈值时，慢车道暂停 hunt、全力优先清 second 和 differ（DESK_AI_HUNT_PAUSE 可改）
 BUDGET_FAST = 900           # 快车道每轮总时长上限（15 分钟）；到点停止开新活，保留已完成结果
-BUDGET_SLOW = 2400          # 慢车道每片总时长上限（40 分钟）；避免长尾把整条慢车道堵几小时
+BUDGET_SLOW = 1200          # 慢车道每片总时长上限（20 分钟）；配合常驻 Lean LSP 高速推进并高频落盘，避免长尾堵车道
 CALLS = {}                  # 这一轮每个模型调用了几次（记进用量）
 CALLS_LOCK = threading.Lock()
 DEAD = set()                # 本轮已熔断的渠道（401/402/403 或明确余额不足/欠费）
@@ -658,6 +658,18 @@ def _unwrap_audit_source(text):
     return '\n'.join(out).strip() + '\n'
 
 
+def _unwrap_sub_source(text):
+    """把包装过的 lean/Sub/S*.lean 还原成原始证明源码（去掉 set_option autoImplicit false 与 namespace Sub.*）。"""
+    lines = text.replace('\r\n', '\n').split('\n')
+    out = []
+    for line in lines:
+        s = line.strip()
+        if s == 'set_option autoImplicit false' or re.match(r'^(?:namespace|end)\s+Sub\.S\S+$', s):
+            continue
+        out.append(line)
+    return '\n'.join(out).strip() + '\n'
+
+
 def _norm_ws(text):
     return re.sub(r'\s+', ' ', text or '').strip()
 
@@ -785,7 +797,7 @@ def review(fid, out, fetch=None, ask=None, s=None):
         return sub, reply
 
     if len(chunks) > 1 and ask is None:
-        with ThreadPoolExecutor(min(len(chunks), 4)) as ex:
+        with ThreadPoolExecutor(min(len(chunks), 12)) as ex:
             batches = list(ex.map(review_chunk, chunks))
     else:
         batches = [review_chunk(sub) for sub in chunks]
@@ -1101,6 +1113,69 @@ def _reusable_second(s, c):
     return None
 
 
+def _reusable_equiv(s, c, new_sid):
+    """同论文、同版本重交时，若旧形式化里存在 helpers 完全一致、该命题定义一字不差（且不引用其他 claim_j）、
+    label 相同且已由审计台 AI 证出过等价的命题，则直接把旧第二版与旧等价证明改写模块名后交给 Lean 内核复核：
+    0 次 LLM 调用、~0.2 秒完成第二版 + 等价证明。"""
+    f = s['forms'].get(c['form']) or {}
+    pid, ver, lbl = c.get('paper'), f.get('version'), c.get('label')
+    if not pid or not lbl:
+        return None
+    fp = _form_fingerprints(c['form'])
+    if not fp:
+        return None
+    new_name = c['id'].split('.')[1]
+    new_def = fp['claims'].get(new_name)
+    if not new_def:
+        return None
+    body_after = re.sub(r'^def\s+claim_\d+\b', '', new_def, count=1)
+    if re.search(r'\bclaim_\d+\b', body_after):
+        return None
+    candidates = sorted(
+        (of for of in s['forms'].values()
+         if of['id'] != c['form'] and of.get('user') != lean_desk.AI_USER
+         and of.get('paper') == pid and of.get('version') == ver),
+        key=lambda x: x.get('issue') or 0, reverse=True,
+    )
+    allowed_audit = {f'Audit.{c["form"]}', f'Audit.{new_sid}'}
+    for of in candidates:
+        ofp = _form_fingerprints(of['id'])
+        if not ofp or ofp['helpers'] != fp['helpers']:
+            continue
+        for oc in s['claims'].values():
+            if oc['form'] != of['id'] or not oc.get('equiv'):
+                continue
+            if (oc.get('differ') or {}).get('outcome') == 'second':
+                continue
+            if not ci.same(oc.get('label', ''), lbl):
+                continue
+            old_name = oc['id'].split('.')[1]
+            odef = ofp['claims'].get(old_name)
+            if not odef:
+                continue
+            old_body_after = re.sub(r'^def\s+claim_\d+\b', '', odef, count=1)
+            if old_body_after != body_after:
+                continue
+            for eq in reversed(oc.get('equiv') or []):
+                if eq.get('user') != lean_desk.AI_USER or not eq.get('module') or not eq.get('other'):
+                    continue
+                old_sid = str(eq['other']).split('.')[0]
+                p_sec = lean_check.module_path(f'Audit.{old_sid}')
+                p_sub = lean_check.module_path(eq['module'])
+                if not p_sec.exists() or not p_sub.exists():
+                    continue
+                sec_raw = _unwrap_audit_source(p_sec.read_text(encoding='utf-8'))
+                sub_raw = _unwrap_sub_source(p_sub.read_text(encoding='utf-8'))
+                # 精确替换旧形式化模块/命题名和旧第二版模块名为本次目标名
+                sub_raw = re.sub(rf'\bAudit\.{re.escape(of["id"])}\.{re.escape(old_name)}\b', f'Audit.{c["form"]}.{new_name}', sub_raw)
+                sub_raw = re.sub(rf'\bAudit\.{re.escape(of["id"])}\b', f'Audit.{c["form"]}', sub_raw)
+                sub_raw = re.sub(rf'\bAudit\.{re.escape(old_sid)}\b', f'Audit.{new_sid}', sub_raw)
+                if not lean_check.guard(sec_raw) and not lean_check.guard(sub_raw, allowed_audit):
+                    sc = s['claims'].get(f'{old_sid}.claim_1') or {}
+                    return sec_raw, str(sc.get('original') or ''), sub_raw
+    return None
+
+
 def _run_equiv_batch(s, items, asks, check_sol_batch=None):
     """把同论文一批 (cid, sid, second_src) 的等价证明打包成 1 次 LLM + 1 次合并 lake env lean 校验。
     返回 {cid: equiv_dict}（成功）或 None（失败，由调用方回退逐条 _run_equiv）。"""
@@ -1180,14 +1255,29 @@ def second(s, cid, fetch=None, ask=None, check=None, check_sol=None):
         asks = asks[k % len(asks):] + asks[:k % len(asks)]
         got['src'] = ''
     else:
-        reused = _reusable_second(s, c)
         v = None
-        if reused:
-            src_r, orig_r = reused
+        reused_eq = _reusable_equiv(s, c, sid)
+        if reused_eq:
+            src_r, orig_r, eq_r = reused_eq
             vr = check(sid[1:], src_r, ['claim_1'])
             if vr.get('ok'):
+                ma, mb = f'Audit.{c["form"]}', f'Audit.{sid}'
+                goal = f'{ma}.{cid.split(".")[1]} ↔ {mb}.claim_1'
+                er = check_sol(sid[1:], goal, eq_r, [ma, mb])
+                if er.get('ok'):
+                    return dict(kind='second', claim=cid, ok=True, attempts=0, errors=[],
+                                source=src_r, original=orig_r[:4000],
+                                equiv=dict(ok=True, attempts=0, errors=[], source=eq_r))
                 got['src'], got['original'] = src_r, orig_r
                 v = dict(ok=True, attempts=0, errors=[])
+        if v is None:
+            reused = _reusable_second(s, c)
+            if reused:
+                src_r, orig_r = reused
+                vr = check(sid[1:], src_r, ['claim_1'])
+                if vr.get('ok'):
+                    got['src'], got['original'] = src_r, orig_r
+                    v = dict(ok=True, attempts=0, errors=[])
         if v is None:
             paper = paper_source(c['paper'], f['version'], fetch)
             v = retry_chain(asks, lambda fb: SECOND_PROMPT.format(label=c['label'], pid=c['paper'], version=f['version'],
@@ -1202,7 +1292,7 @@ def second(s, cid, fetch=None, ask=None, check=None, check_sol=None):
 
 
 def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, check_batch=None, check_sol_batch=None):
-    """同论文多条待写第二版的命题打包成一次盲写 + 一次 Lean 批量校验（不给任何原 Lean，已有同结论盲写直接复用），
+    """同论文多条待写第二版的命题打包成一次盲写 + 一次 Lean 批量校验（不给任何原 Lean，已有同结论盲写或等价直接内核复核复用），
     通过后再尝试一次批量等价校验（失败自动回退逐条等价）；若整批盲写失败，自动回退逐条 second()，保证好命题不被单条卡住。"""
     if len(cids) == 1:
         return [second(s, cids[0], fetch, ask, check, check_sol)]
@@ -1213,9 +1303,52 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
     first_f = s['forms'][first_c['form']]
     pid, version = first_c['paper'], first_f['version']
 
-    # 先挑出同论文同结论已有独立盲写第二版可复用的条目，只把真正缺盲写的发给 LLM
-    reused_map, need_cids = {}, []
+    # 0) 优先复用重交未改动命题的「第二版 + 等价证明」：0 次 LLM，直接 Lean 内核批量核验
+    done_map = {}
+    eq_cands = {}
     for cid in cids:
+        r_eq = _reusable_equiv(s, s['claims'][cid], lean_desk.second_id(cid))
+        if r_eq:
+            eq_cands[cid] = r_eq
+    if eq_cands:
+        eq_cids = [cid for cid in cids if cid in eq_cands]
+        sec_items = [(lean_desk.second_id(cid)[1:], eq_cands[cid][0], ['claim_1']) for cid in eq_cids]
+        sol_items = [
+            (lean_desk.second_id(cid)[1:],
+             f'Audit.{s["claims"][cid]["form"]}.{cid.split(".")[1]} ↔ Audit.{lean_desk.second_id(cid)}.claim_1',
+             eq_cands[cid][2], [f'Audit.{s["claims"][cid]["form"]}', f'Audit.{lean_desk.second_id(cid)}'])
+            for cid in eq_cids
+        ]
+        sol_batch_fn = check_sol_batch or lean_check.check_solutions_batch
+        if check_batch(sec_items).get('ok') and sol_batch_fn(sol_items).get('ok'):
+            for cid in eq_cids:
+                src_r, orig_r, eq_r = eq_cands[cid]
+                done_map[cid] = dict(kind='second', claim=cid, ok=True, attempts=0, errors=[],
+                                     source=src_r, original=orig_r[:4000],
+                                     equiv=dict(ok=True, attempts=0, errors=[], source=eq_r))
+        else:
+            # 批量中个别没编过时逐条尝试，避免拖累其他可 0-LLM 秒过的条目
+            chk_one = check or lean_check.check_formalisation
+            for cid in eq_cids:
+                sid = lean_desk.second_id(cid)
+                src_r, orig_r, eq_r = eq_cands[cid]
+                ma, mb = f'Audit.{s["claims"][cid]["form"]}', f'Audit.{sid}'
+                goal = f'{ma}.{cid.split(".")[1]} ↔ {mb}.claim_1'
+                if chk_one(sid[1:], src_r, ['claim_1']).get('ok') and check_sol(sid[1:], goal, eq_r, [ma, mb]).get('ok'):
+                    done_map[cid] = dict(kind='second', claim=cid, ok=True, attempts=0, errors=[],
+                                         source=src_r, original=orig_r[:4000],
+                                         equiv=dict(ok=True, attempts=0, errors=[], source=eq_r))
+    rem_cids = [cid for cid in cids if cid not in done_map]
+    if not rem_cids:
+        return [done_map[cid] for cid in cids]
+    if len(rem_cids) == 1:
+        r_one = second(s, rem_cids[0], fetch, ask, check, check_sol)
+        done_map[rem_cids[0]] = r_one
+        return [done_map[cid] for cid in cids if cid in done_map]
+
+    # 1) 先挑出同论文同结论已有独立盲写第二版可复用的条目，只把真正缺盲写的发给 LLM
+    reused_map, need_cids = {}, []
+    for cid in rem_cids:
         r = _reusable_second(s, s['claims'][cid])
         if r:
             reused_map[cid] = r
@@ -1224,21 +1357,20 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
 
     verified = {}   # cid -> (src, orig, attempts)
     if reused_map:
-        r_items = [(lean_desk.second_id(cid)[1:], reused_map[cid][0], ['claim_1']) for cid in cids if cid in reused_map]
+        r_items = [(lean_desk.second_id(cid)[1:], reused_map[cid][0], ['claim_1']) for cid in rem_cids if cid in reused_map]
         vr = check_batch(r_items)
         if vr.get('ok'):
-            for cid in cids:
+            for cid in rem_cids:
                 if cid in reused_map:
                     verified[cid] = (reused_map[cid][0], reused_map[cid][1], 0)
         else:
-            need_cids = list(cids)
+            need_cids = list(rem_cids)
 
     if len(need_cids) == 1:
         # 只剩 1 条要新盲写：直接走单条 second()，复用条下面一起跑 equiv
         c_one = need_cids[0]
         r_one = second(s, c_one, fetch, ask, check, check_sol)
-        results = [r_one] if c_one == cids[0] else []
-        reused_cids = [cid for cid in cids if cid in verified]
+        reused_cids = [cid for cid in rem_cids if cid in verified]
         reused_res = []
         if reused_cids:
             eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in reused_cids]
@@ -1251,7 +1383,9 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
                     else _run_equiv(s, cid, sid, asks, src, check_sol)
                 )
                 reused_res.append(dict(kind='second', claim=cid, ok=True, attempts=att, errors=[], source=src, original=orig[:4000], equiv=eq))
-        by_cid = {r['claim']: r for r in ([r_one] + reused_res)}
+        by_cid = dict(done_map)
+        for r in [r_one] + reused_res:
+            by_cid[r['claim']] = r
         return [by_cid[cid] for cid in cids if cid in by_cid]
 
     if need_cids:
@@ -1281,30 +1415,30 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
             n=len(need_cids), pid=pid, version=version, items=items_text, feedback=fb, paper=paper), check_all)
         if not v.get('ok'):
             # 整批没编过：回退到逐条盲写，避免 1 条难命题拖垮同批其他命题
-            out = []
-            for cid in cids:
+            by_cid = dict(done_map)
+            for cid in rem_cids:
                 if _past_deadline():
                     break
                 if cid in verified:
                     sid = lean_desk.second_id(cid)
                     src, orig, att = verified[cid]
                     eq = _run_equiv(s, cid, sid, asks, src, check_sol)
-                    out.append(dict(kind='second', claim=cid, ok=True, attempts=att, errors=[], source=src, original=orig[:4000], equiv=eq))
+                    by_cid[cid] = dict(kind='second', claim=cid, ok=True, attempts=att, errors=[], source=src, original=orig[:4000], equiv=eq)
                 else:
-                    out.append(second(s, cid, fetch, ask, check, check_sol))
-            return out
+                    by_cid[cid] = second(s, cid, fetch, ask, check, check_sol)
+            return [by_cid[cid] for cid in cids if cid in by_cid]
         origs = got.get('originals') or {}
         for i, (cid, src) in enumerate(zip(need_cids, got['srcs']), 1):
             verified[cid] = (src, str(origs.get(f'item_{i}') or ''), v.get('attempts'))
 
-    # 全部第二版已就绪：先尝试 1 次批量 equiv（1 次 LLM + 1 次合并 lake env lean），失败再回退逐条 equiv
+    # 全部第二版已就绪：先尝试 1 次批量 equiv（1 次 LLM + 1 次合并 Lean 校验），失败再回退逐条 equiv
     eq_map = None
-    if len(cids) > 1 and not _past_deadline() and (ask is None or check_sol_batch is not None):
-        eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in cids]
+    if len(rem_cids) > 1 and not _past_deadline() and (ask is None or check_sol_batch is not None):
+        eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in rem_cids]
         eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch)
 
-    results = []
-    for cid in cids:
+    by_cid = dict(done_map)
+    for cid in rem_cids:
         sid = lean_desk.second_id(cid)
         src, orig, att = verified[cid]
         res = dict(kind='second', claim=cid, ok=True, attempts=att, errors=[], source=src, original=orig[:4000])
@@ -1315,8 +1449,28 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
             res['equiv'] = dict(ok=False, attempts=0, errors=['已到本轮时长上限，下轮再证等价'])
         else:
             res['equiv'] = _run_equiv(s, cid, sid, asks, src, check_sol)
-        results.append(res)
-    return results
+        by_cid[cid] = res
+    return [by_cid[cid] for cid in cids if cid in by_cid]
+
+
+def equiv_batch(s, cids, ask=None, check_sol=None, check_sol_batch=None):
+    """同论文多条已有第二版的命题（equiv_retry）打包成 1 次 LLM + 1 次合并 Lean 校验；
+    失败时自动回退到逐条 second()（按 tries 轮换模型），保证好命题不被单条卡住。"""
+    if len(cids) == 1:
+        return [second(s, cids[0], ask=ask, check_sol=check_sol)]
+    asks = chain(ask)
+    k = max(((s['claims'][cid].get('ai_equiv') or {}).get('tries', 0) for cid in cids), default=0) + 1
+    asks = asks[k % len(asks):] + asks[:k % len(asks)]
+    eq_items = [(cid, lean_desk.second_id(cid), '') for cid in cids]
+    eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch) if not _past_deadline() else None
+    if eq_map:
+        return [dict(kind='second', claim=cid, ok=True, existing=True, attempts=0, errors=[], equiv=eq_map[cid]) for cid in cids]
+    out = []
+    for cid in cids:
+        if _past_deadline():
+            break
+        out.append(second(s, cid, ask=ask, check_sol=check_sol))
+    return out
 
 
 DIFFER_PROMPT = """Two people formalised the same result of arXiv paper {pid}{version} ({label}) independently in Lean 4.
@@ -1658,18 +1812,17 @@ def resolve_limits(overrides=None):
 
 
 def group_seconds(s, sec_claims, batch_size=None):
-    """把待做第二版的命题分组成可执行单元：
-    - 已有第二版（只重试等价）的单条独立；
-    - 待新写第二版的按 (paper, version) 聚合，每组最多 batch_size 条，便于一次盲写 + 一次 Lean 校验，
-      同时分片时让同论文命题落在同一片内。"""
+    """把待做第二版/等价重试的命题分组成可执行单元：
+    按 (是否已有第二版, paper, version) 聚合，每组最多 batch_size 条，便于同论文批量盲写或批量 equiv 重试，
+    同时分片时让同论文命题落在同一片内。"""
     bs = max(1, int(batch_size if batch_size is not None else (os.environ.get('DESK_AI_SECOND_BATCH') or SECOND_BATCH)))
     chunks, by_paper = [], {}
     for c in sec_claims:
-        sid = lean_desk.second_id(c['id'])
-        if bs <= 1 or sid in s['forms']:
+        if bs <= 1:
             chunks.append([c])
             continue
-        key = (c['paper'], (s['forms'].get(c['form']) or {}).get('version', ''))
+        existing = lean_desk.second_id(c['id']) in s['forms']
+        key = (existing, c['paper'], (s['forms'].get(c['form']) or {}).get('version', ''))
         grp = by_paper.get(key)
         if grp is None or len(grp) >= bs:
             grp = []
@@ -1677,6 +1830,21 @@ def group_seconds(s, sec_claims, batch_size=None):
             chunks.append(grp)
         grp.append(c)
     return chunks
+
+
+def part_weighted(xs, shard, shards, weight):
+    """确定性 LPT（最长任务优先）负载均衡分片：
+    重任务（如含上百条命题的长论文或满批 second）按降序依次放入当前最轻的分片桶，消除长尾；
+    所有分片按相同输入确定性计算，严格互不重叠，返回归属本片的元素（保持原相对顺序）。"""
+    if shards <= 1 or not xs:
+        return list(xs)
+    loads = [0.0] * shards
+    buckets = [[] for _ in range(shards)]
+    for i in sorted(range(len(xs)), key=lambda idx: (-float(weight(xs[idx])), idx)):
+        k = min(range(shards), key=lambda b: (loads[b], b))
+        buckets[k].append(i)
+        loads[k] += max(0.0, float(weight(xs[i])))
+    return [xs[i] for i in sorted(buckets[shard])]
 
 
 def plan(lane='slow', limits=None, max_shards=None, s=None):
@@ -1761,7 +1929,7 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
         try:
             return fn(*a)
         except Exception as e:  # noqa: BLE001  拿不到原文、模型出错：记下原因，下一轮再试
-            if fn is second_batch:
+            if fn in (second_batch, equiv_batch):
                 return [dict(kind='second', claim=cid, error=str(e)[:300]) for cid in a[1]]
             return dict(kind={review_one: 'review', main_theorem: 'main'}.get(fn, fn.__name__), error=str(e)[:300],
                         **({'form': a[1]} if fn in (review_one, cover, main_theorem) else {'claim': a[1]}))
@@ -1838,10 +2006,16 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
     init_screens = screens() if (fast and shards > 1) else None
     if fast:
         if shards > 1:
-            # 多片并行时按快车道开工快照切分，确保各片完全不重叠，同一份形式化不会落进两片
+            # 多片并行时按快车道开工快照切分，审核按待审命题数做 LPT 负载均衡（避免长论文扎堆拖出长尾）
             init_misformals = misformal_todo(s)
+            pending_cnt = {}
+            for c in s['claims'].values():
+                if c.get('status') == 'pending':
+                    pending_cnt[c['form']] = pending_cnt.get(c['form'], 0) + 1
+            rev_slice = part_weighted(init_forms[:limits['review']], shard, shards,
+                                      lambda f: 1 if isinstance(f, tuple) else max(1, pending_cnt.get(f['id'], 1)))
             batch([(appeal, s, f[1]['id'], fetch, ask) if isinstance(f, tuple) else (review_one, s, f['id'], fetch, ask)
-                   for f in part(init_forms[:limits['review']])], 'review')
+                   for f in rev_slice], 'review')
             batch([(judge, s, c['id'], fetch, ask, run, latest) for c in part(init_judges[:judges_left()])], 'judge')
             batch([(misformal, s, c['id'], fetch, ask) for c in part(init_misformals[:limits['misformal']])], 'misformal')
         else:
@@ -1852,11 +2026,15 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
     if slow:
         hunt_pause = int(os.environ.get('DESK_AI_HUNT_PAUSE') or HUNT_PAUSE)
         use_batch_second = ask is None and check is None
+        use_batch_equiv = ask is None and check_sol is None
 
         def make_second_jobs(sec_chunks):
             jobs = []
             for grp in sec_chunks:
-                if use_batch_second and len(grp) > 1:
+                existing = all(lean_desk.second_id(c['id']) in s['forms'] for c in grp)
+                if len(grp) > 1 and existing and use_batch_equiv:
+                    jobs.append((equiv_batch, s, [c['id'] for c in grp], ask, check_sol))
+                elif len(grp) > 1 and not existing and use_batch_second:
                     jobs.append((second_batch, s, [c['id'] for c in grp], fetch, ask, check, check_sol))
                 else:
                     for c in grp:
@@ -1864,11 +2042,11 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
             return jobs
 
         if shards > 1:
-            # 多片并行时按慢车道开工快照切分，确保各片完全不重叠；同论文待写第二版聚合成批落到同一片
+            # 多片并行时按慢车道开工快照切分，确保各片完全不重叠；同论文待写第二版/等价聚合成批并按批大小 LPT 负载均衡
             _, init_seconds, _, init_hunts, init_covers, init_differs = todo(s)
             init_mains = main_todo(s)
             pause_hunt = len(init_seconds) >= hunt_pause
-            sec_chunks = list(part(group_seconds(s, pick_seconds(init_seconds, limits))))
+            sec_chunks = part_weighted(group_seconds(s, pick_seconds(init_seconds, limits)), shard, shards, len)
             seen_sec = {c['id'] for grp in sec_chunks for c in grp}
             if pause_hunt:
                 # second/equiv 积压高：优先全力清 second → differ → cover/main，暂停 hunt
@@ -1969,7 +2147,7 @@ def needed_modules(lane='slow', shard=0, shards=1, limits=None, s=None):
     hunt_pause = int(os.environ.get('DESK_AI_HUNT_PAUSE') or HUNT_PAUSE)
     part = (lambda xs: xs[shard::shards]) if shards > 1 else (lambda xs: xs)
     mods = set()
-    sec_chunks = list(part(group_seconds(s, pick_seconds(seconds, limits))))
+    sec_chunks = part_weighted(group_seconds(s, pick_seconds(seconds, limits)), shard, shards, len)
     for grp in sec_chunks:
         for c in grp:
             mods.add(f'Audit.{c["form"]}')

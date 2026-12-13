@@ -1559,4 +1559,106 @@ class ReliabilityAndFastSharding(base.FlowBase):
             self.assertEqual(asks[0]('p'), 'backup')
             self.assertEqual(asks[1]('p'), 'free')
 
+    def test_part_weighted_lpt_balances_heavy_forms(self):
+        # 即使重任务全排在偶数下标（轮询会把两个重任务塞进同一片），LPT 也会拆开分到不同分片，且严格互不重叠
+        items = [('H1', 120), ('S1', 5), ('H2', 100), ('S2', 5), ('S3', 4), ('S4', 4)]
+        p0 = ai_desk.part_weighted(items, 0, 2, lambda x: x[1])
+        p1 = ai_desk.part_weighted(items, 1, 2, lambda x: x[1])
+        names0, names1 = [x[0] for x in p0], [x[0] for x in p1]
+        self.assertEqual(set(names0) & set(names1), set())
+        self.assertEqual(set(names0) | set(names1), {x[0] for x in items})
+        self.assertIn('H1', names0)
+        self.assertIn('H2', names1)
+        self.assertLessEqual(abs(sum(x[1] for x in p0) - sum(x[1] for x in p1)), 10)
+
+    def test_reusable_equiv_and_batched_equiv_retry(self):
+        # A60 审核通过 + 记录 AI 第二版 A60s2 + AI 等价证明 Sub.S60s2
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 60)
+        out = Path(self.tmp.name) / 'rev60'
+        ai_desk.sweep(out, fetch=lambda url: PAPER, ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out)
+        eq_src_60 = (
+            'import Mathlib\n'
+            'import Audit.A60\n'
+            'import Audit.A60s2\n'
+            'theorem solution : Audit.A60.claim_2 ↔ Audit.A60s2.claim_1 := Iff.rfl\n'
+        )
+        out_sec = Path(self.tmp.name) / 'sec60'
+        ai_desk.write(out_sec, dict(kind='batch', lane='slow', results=[dict(
+            kind='second', claim='A60.claim_2', ok=True, attempts=1, errors=[],
+            source='import Mathlib\ndef claim_1 : Prop := ∀ n : ℕ, n < 3\n', original='orig',
+            equiv=dict(ok=True, attempts=1, errors=[], source=eq_src_60),
+        )]))
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out_sec)
+        self.assertTrue(lean_check.module_path('Sub.S60s2').exists())
+
+        # 重交 A61（定义与 A60 完全一致）：second() 0 次 LLM 调用直接内核复核改写后的第二版 + 等价证明
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 61)
+        out61 = Path(self.tmp.name) / 'rev61'
+        ai_desk.sweep(out61, fetch=lambda url: PAPER, ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out61)
+
+        m_zero = Model()
+        seen_sol_src = []
+
+        def fake_chk_sol(n, goal, src, mods):
+            seen_sol_src.append((n, goal, src, mods))
+            return dict(ok=True)
+
+        res61 = ai_desk.second(lean_desk.state(), 'A61.claim_2', fetch=lambda url: PAPER, ask=m_zero,
+                               check=lambda n, src, names: dict(ok=True), check_sol=fake_chk_sol)
+        self.assertTrue(res61['ok'] and res61['equiv']['ok'])
+        self.assertEqual(res61['attempts'], 0)
+        self.assertEqual(res61['equiv']['attempts'], 0)
+        self.assertEqual(m_zero.prompts, [])   # 彻底 0 次 LLM 调用
+        self.assertIn('Audit.A61.claim_2', seen_sol_src[0][2])
+        self.assertIn('Audit.A61s2', seen_sol_src[0][2])
+        self.assertNotIn('Audit.A60', seen_sol_src[0][2])
+
+        # 同论文已有第二版的 2 条 equiv_retry：group_seconds 聚成 1 批，equiv_batch 1 次 LLM + 1 次 check_solutions_batch
+        s = lean_desk.state()
+        for k in (1, 2):
+            sid = f'A61s{k}'
+            s['forms'][sid] = dict(id=sid, paper='2501.00001', version='v1', user=lean_desk.AI_USER, second_of=f'A61.claim_{k}')
+            s['claims'][f'{sid}.claim_1'] = dict(id=f'{sid}.claim_1', form=sid, paper='2501.00001', label=f'Claim {k}', status='second', equiv=[])
+            p = lean_check.module_path(f'Audit.{sid}')
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(f'import Mathlib\nset_option autoImplicit false\nnamespace Audit.{sid}\ndef claim_1 : Prop := True\nend Audit.{sid}\n', encoding='utf-8')
+        s['claims']['A61.claim_1']['status'] = 'refuted'
+        s['claims']['A61.claim_2']['status'] = 'refuted'
+        groups = ai_desk.group_seconds(s, [s['claims']['A61.claim_1'], s['claims']['A61.claim_2']], batch_size=5)
+        self.assertEqual(len(groups), 1)
+        self.assertEqual([c['id'] for c in groups[0]], ['A61.claim_1', 'A61.claim_2'])
+
+        batch_prompts, batch_sols = [], []
+
+        def eq_batch_model(prompt):
+            batch_prompts.append(prompt)
+            return ('```lean item_1\nimport Mathlib\ntheorem solution : True := trivial\n```\n'
+                    '```lean item_2\nimport Mathlib\ntheorem solution : True := trivial\n```')
+
+        res_eb = ai_desk.equiv_batch(
+            s, ['A61.claim_1', 'A61.claim_2'], ask=eq_batch_model,
+            check_sol=lambda *a: dict(ok=True),
+            check_sol_batch=lambda items: batch_sols.append([n for n, *_ in items]) or dict(ok=True, items={n: dict(ok=True) for n, *_ in items}),
+        )
+        self.assertEqual(len(batch_prompts), 1)
+        self.assertEqual(batch_sols, [['61s1', '61s2']])
+        self.assertTrue(all(r['existing'] and r['equiv']['ok'] for r in res_eb))
+
+        # 批量失败时自动回退逐条 second()
+        fallback_calls = []
+        res_fb = ai_desk.equiv_batch(
+            s, ['A61.claim_1', 'A61.claim_2'],
+            ask=lambda p: '```lean\nimport Mathlib\ntheorem solution : True := trivial\n```',
+            check_sol=lambda n, *a: fallback_calls.append(n) or dict(ok=True),
+            check_sol_batch=lambda items: dict(ok=False, errors=['batch fail']),
+        )
+        self.assertEqual(len(res_fb), 2)
+        self.assertTrue(all(r['existing'] and r['equiv']['ok'] for r in res_fb))
+        self.assertEqual(fallback_calls, ['61s1', '61s2'])
+
 
