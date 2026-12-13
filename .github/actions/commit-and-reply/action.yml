@@ -5,12 +5,21 @@ inputs:
   message: { required: true }
   close: { required: false, default: 'false' }
   label: { required: false, default: '' }
+  # 机器人自己的 GitHub App（desk-bot）。main 的规则集只放行这个 App 直推，PR 照样要 CI 全绿才能合。
+  # 没配（vars.DESK_APP_ID / secrets.DESK_APP_KEY 为空）时退回 GITHUB_TOKEN，和以前一样。
+  app-id: { required: false, default: '' }
+  app-key: { required: false, default: '' }
 runs:
   using: composite
   steps:
+    - id: app
+      if: inputs.app-id != '' && inputs.app-key != ''
+      uses: actions/create-github-app-token@v2
+      with: { app-id: '${{ inputs.app-id }}', private-key: '${{ inputs.app-key }}', permission-contents: write }
     - shell: bash
       env:
         GH_TOKEN: ${{ github.token }}
+        PUSH_TOKEN: ${{ steps.app.outputs.token }}
         MSG: ${{ inputs.message }}
         NUM: ${{ github.event.issue.number }}
         CMD: ${{ inputs.run }}
@@ -18,6 +27,10 @@ runs:
       # 推送被拒（别人先推了）就重来，所以不需要排队，也不会丢事件。命令只读 data/ 和环境变量，重跑结果一致。
       run: |
         git config user.name desk-bot; git config user.email desk-bot@users.noreply.github.com
+        if [ -n "$PUSH_TOKEN" ]; then   # 用 App 的 token 推送（换掉 checkout 留下的 GITHUB_TOKEN）
+          git config --local --unset-all http.https://github.com/.extraheader || true
+          git remote set-url origin "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+        fi
         for i in 1 2 3 4 5 6 7 8; do
           git fetch -q origin main && git reset -q --hard origin/main
           rm -f comment.md comment.quiet

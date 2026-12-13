@@ -25,7 +25,7 @@ jobs:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_USER: ${{ github.event.issue.user.login }}
-        with: { run: 'python3 tools/ci.py claim', message: "claim: ${{ github.event.issue.title }}", close: 'true' }
+        with: { run: 'python3 tools/ci.py claim', message: "claim: ${{ github.event.issue.title }}", close: 'true', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
 
   # 推荐论文：标题 add <arXiv 编号>。查重（待领池、已审、DeepMind formal-papers）后加入待领池
   add:
@@ -41,7 +41,7 @@ jobs:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_USER: ${{ github.event.issue.user.login }}
-        with: { run: 'python3 tools/ci.py add', message: "add: ${{ github.event.issue.title }}", close: 'true' }
+        with: { run: 'python3 tools/ci.py add', message: "add: ${{ github.event.issue.title }}", close: 'true', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
       # 进了待审区就马上叫审计台 AI 巡检一轮（判断能不能审计），不等整点定时（定时常被推迟好几个小时）
       - name: start desk-ai
         env: { GH_TOKEN: '${{ github.token }}' }
@@ -60,7 +60,7 @@ jobs:
       - uses: ./.github/actions/commit-and-reply
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
-        with: { run: 'python3 tools/ci.py stopped', message: 'submit stopped', close: 'true' }
+        with: { run: 'python3 tools/ci.py stopped', message: 'submit stopped', close: 'true', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
 
   # 审核按规则自动完成（见 tools/ci.py 开头）。只有维护者想推翻自动结果时才需要：
   # 在提交 issue 下评论 "/accept Theorem 3.2, Lemma 4"（指定确认哪些问题；不写就是没有确认问题）或 "/reject"（作废）
@@ -80,7 +80,7 @@ jobs:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_USER: ${{ github.event.issue.user.login }}
           COMMENT: ${{ github.event.comment.body }}
-        with: { run: 'python3 tools/ci.py review', message: "review: ${{ github.event.issue.title }}", close: 'true' }
+        with: { run: 'python3 tools/ci.py review', message: "review: ${{ github.event.issue.title }}", close: 'true', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
 
   expire:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
@@ -90,4 +90,4 @@ jobs:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/commit-and-reply
         # 顺带从 issue 重算用户页热力图（data/activity.json）
-        with: { run: 'python3 tools/ci.py expire && (python3 tools/activity.py || true)', message: 'expire stale claims, refresh review state and activity' }
+        with: { run: 'python3 tools/ci.py expire && (python3 tools/activity.py || true)', message: 'expire stale claims, refresh review state and activity', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }

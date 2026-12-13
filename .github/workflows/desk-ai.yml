@@ -65,7 +65,7 @@ jobs:
         continue-on-error: true
         with: { name: ai, path: out }
       - uses: ./.github/actions/commit-and-reply
-        with: { run: 'python3 tools/lean_desk.py ai_record out && (python3 tools/activity.py || true)', message: 'lean: desk-ai review' }
+        with: { run: 'python3 tools/lean_desk.py ai_record out && (python3 tools/activity.py || true)', message: 'lean: desk-ai review', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
       - name: reply on issues
         env: { GH_TOKEN: '${{ github.token }}' }
         # 要提交者处理的发评论；第二版、等价这类进度写进 issue 正文的进度区（改正文不发邮件）
@@ -82,4 +82,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/commit-and-reply
-        with: { run: 'python3 tools/ci.py expire && (python3 tools/activity.py || true)', message: 'expire stale claims, refresh review state and activity' }
+        with: { run: 'python3 tools/ci.py expire && (python3 tools/activity.py || true)', message: 'expire stale claims, refresh review state and activity', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }

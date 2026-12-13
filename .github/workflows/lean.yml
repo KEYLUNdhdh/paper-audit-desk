@@ -49,7 +49,7 @@ jobs:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_USER: ${{ github.event.issue.user.login }}
-        with: { run: 'python3 tools/lean_desk.py record out && (python3 tools/activity.py || true)', message: "lean: ${{ github.event.issue.title }}", close: 'true' }
+        with: { run: 'python3 tools/lean_desk.py record out && (python3 tools/activity.py || true)', message: "lean: ${{ github.event.issue.title }}", close: 'true', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
 
   # 审核（review A<n>）和形式化错误报告（misformal A<n>.claim_k）不需要编译
   review:
@@ -68,6 +68,8 @@ jobs:
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_USER: ${{ github.event.issue.user.login }}
         with:
+          app-id: '${{ vars.DESK_APP_ID }}'
+          app-key: '${{ secrets.DESK_APP_KEY }}'
           run: "python3 tools/lean_desk.py ${{ startsWith(github.event.issue.title, 'review') && 'review' || startsWith(github.event.issue.title, 'appeal') && 'appeal' || startsWith(github.event.issue.title, 'stuck') && 'stuck' || 'misformal' }} && (python3 tools/activity.py || true)"
           message: "lean: ${{ github.event.issue.title }}"
           close: "${{ startsWith(github.event.issue.title, 'review') || startsWith(github.event.issue.title, 'stuck') }}"
@@ -92,5 +94,5 @@ jobs:
           ISSUE_USER: ${{ github.event.issue.user.login }}
           COMMENT: ${{ github.event.comment.body }}
           COMMENTER: ${{ github.event.comment.user.login }}
-        with: { run: 'python3 tools/lean_desk.py maintain && (python3 tools/activity.py || true)', message: "lean: ${{ github.event.issue.title }}", close: 'true' }
+        with: { run: 'python3 tools/lean_desk.py maintain && (python3 tools/activity.py || true)', message: "lean: ${{ github.event.issue.title }}", close: 'true', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
 
