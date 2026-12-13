@@ -1,0 +1,28 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python3 -m unittest discover -s tools -p *)",
+      "Bash(pnpm --dir web typecheck)",
+      "Bash(pnpm --dir web test)",
+      "Bash(pnpm --dir web test *)",
+      "Bash(pnpm --dir web build)",
+      "Bash(node tools/smoke_frontend.mjs)",
+      "Bash(node --check *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(gh pr view *)",
+      "Bash(gh pr checks *)",
+      "Bash(gh run view *)",
+      "Bash(gh run list *)"
+    ],
+    "deny": [
+      "Edit(./data/**)",
+      "Edit(./lean/Audit/**)",
+      "Edit(./lean/Sub/**)",
+      "Bash(git push origin main)",
+      "Bash(git push origin main *)",
+      "Bash(git push origin HEAD:main*)"
+    ]
+  }
+}
