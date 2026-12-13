@@ -56442,6 +56442,73 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3332": {
+   "id": "A3332",
+   "paper": "1010.2955",
+   "user": "Zinczinc67",
+   "issue": 3332,
+   "at": "2026-12-13T14:22:35Z",
+   "version": "v6",
+   "skipped": [
+    {
+     "label": "Problem 1 (Subspace Clustering, pb:sp_recover)",
+     "why": "这是问题陈述（给定近似来自多个子空间的数据，分解为各子空间并纠错），不是带证明的数学结论；且依赖子空间聚类与误差修正的非形式化设定。Mathlib 无对应框架，无法忠实写成待证 Prop。"
+    },
+    {
+     "label": "Problem 2 (Subspace Clustering, pb:sp_recover_precise)",
+     "why": "问题陈述：从被 E_0 污染的数据 X=X_0+E_0 恢复行空间 V_0V_0^T 与 outlier 支撑。依赖子空间/行空间与污染模型的非形式化设定，非可证结论；Mathlib 无对应框架。"
+    },
+    {
+     "label": "Theorem 4.1 (theorem:unique:nonoise): X∈span(A) 时 Z*=A^†X 是 min||Z||_* s.t. X=AZ 的唯一最优解",
+     "why": "论文的核心量是核范数 ||·||_*、Frobenius/ℓ_{2,1} 范数、skinny SVD、矩阵伪逆 A^† 与凸优化最优解。Mathlib 有 LinearMap.singularValues，但没有核范数、ℓ_{2,1} 范数、矩阵伪逆、SVD 分解或凸优化最优性/KKT 的定义与定理，无法忠实写出该结论的 Prop。 本条还要用伪逆 A^† 表示唯一解，Mathlib 无矩阵伪逆定义。"
+    },
+    {
+     "label": "Corollary 4.1 (corollary:equal): 上述最优 Z* 满足 rank(Z*)=rank(X) 且是 min rank 的解",
+     "why": "论文的核心量是核范数 ||·||_*、Frobenius/ℓ_{2,1} 范数、skinny SVD、矩阵伪逆 A^† 与凸优化最优解。Mathlib 有 LinearMap.singularValues，但没有核范数、ℓ_{2,1} 范数、矩阵伪逆、SVD 分解或凸优化最优性/KKT 的定义与定理，无法忠实写出该结论的 Prop。 本条还依赖核范数最小解与秩最小的关系，Mathlib 无核范数。"
+    },
+    {
+     "label": "Theorem 4.2 (theorem:exact:nonoise): 独立子空间下 min||Z||_* s.t. X=AZ 的最优解块对角，且 rank(Z_i*)=rank(X_i)",
+     "why": "论文的核心量是核范数 ||·||_*、Frobenius/ℓ_{2,1} 范数、skinny SVD、矩阵伪逆 A^† 与凸优化最优解。Mathlib 有 LinearMap.singularValues，但没有核范数、ℓ_{2,1} 范数、矩阵伪逆、SVD 分解或凸优化最优性/KKT 的定义与定理，无法忠实写出该结论的 Prop。 本条还依赖独立子空间与采样充分的设定、块对角结构的证明，Mathlib 无相应框架。"
+    },
+    {
+     "label": "Lemma (lemma:solve_l2l1): min_W α||W|_{2,1}+0.5||W-Q||_F^2 的第 i 列为软阈值公式",
+     "why": "论文的核心量是核范数 ||·||_*、Frobenius/ℓ_{2,1} 范数、skinny SVD、矩阵伪逆 A^† 与凸优化最优解。Mathlib 有 LinearMap.singularValues，但没有核范数、ℓ_{2,1} 范数、矩阵伪逆、SVD 分解或凸优化最优性/KKT 的定义与定理，无法忠实写出该结论的 Prop。 本条是外部文献 cite 的 ℓ_{2,1}  proximal 算子闭式解，Mathlib 无 ℓ_{2,1} 范数与近端算子。"
+    },
+    {
+     "label": "Theorem (the:lrr:solution): LRR 问题任一最优解 (Z*,E*) 满足 Z*∈span(A^T)",
+     "why": "论文的核心量是核范数 ||·||_*、Frobenius/ℓ_{2,1} 范数、skinny SVD、矩阵伪逆 A^† 与凸优化最优解。Mathlib 有 LinearMap.singularValues，但没有核范数、ℓ_{2,1} 范数、矩阵伪逆、SVD 分解或凸优化最优性/KKT 的定义与定理，无法忠实写出该结论的 Prop。 本条是对带 ℓ_{2,1} 正则的凸优化最优解的结构断言，Mathlib 无法表达该优化问题。"
+    },
+    {
+     "label": "Theorem (line 280): skinny SVD X=UΣV^T 时 min||Z||_* s.t. X=XZ 的唯一解 Z*=VV^T",
+     "why": "论文的核心量是核范数 ||·||_*、Frobenius/ℓ_{2,1} 范数、skinny SVD、矩阵伪逆 A^† 与凸优化最优解。Mathlib 有 LinearMap.singularValues，但没有核范数、ℓ_{2,1} 范数、矩阵伪逆、SVD 分解或凸优化最优性/KKT 的定义与定理，无法忠实写出该结论的 Prop。 本条还需 skinny SVD 与 VV^T 行空间投影的闭式表达，Mathlib 无 skinny SVD。"
+    },
+    {
+     "label": "Theorem 5.1 (theorem:lrr:outlier, cite liu:2011:nips): 存在 γ*>0 使 λ=3/(7||X||√(γ*n)) 时 LRR 严格恢复行空间与 outlier 支撑",
+     "why": "论文的核心量是核范数 ||·||_*、Frobenius/ℓ_{2,1} 范数、skinny SVD、矩阵伪逆 A^† 与凸优化最优解。Mathlib 有 LinearMap.singularValues，但没有核范数、ℓ_{2,1} 范数、矩阵伪逆、SVD 分解或凸优化最优性/KKT 的定义与定理，无法忠实写出该结论的 Prop。 本条是外部文献 cite 的高概率/几何恢复定理，含 γ*、incoherence、outlier 比例等设定，证明不在本文且 Mathlib 无相应框架。"
+    },
+    {
+     "label": "Theorem 5.2 (the:lrr:robustness:general): 任一最优解满足 ||Z*-V_0V_0^T||_F ≤ min(d,n)+r_0",
+     "why": "论文的核心量是核范数 ||·||_*、Frobenius/ℓ_{2,1} 范数、skinny SVD、矩阵伪逆 A^† 与凸优化最优解。Mathlib 有 LinearMap.singularValues，但没有核范数、ℓ_{2,1} 范数、矩阵伪逆、SVD 分解或凸优化最优性/KKT 的定义与定理，无法忠实写出该结论的 Prop。 本条还依赖 V_0V_0^T 行空间投影与 Frobenius 范数界的证明，Mathlib 无相应框架。"
+    },
+    {
+     "label": "Lemma A.1 (lemma:basic): U,V 列正交时 ||M||_* = ||UMV^T||_*",
+     "why": "论文的核心量是核范数 ||·||_*、Frobenius/ℓ_{2,1} 范数、skinny SVD、矩阵伪逆 A^† 与凸优化最优解。Mathlib 有 LinearMap.singularValues，但没有核范数、ℓ_{2,1} 范数、矩阵伪逆、SVD 分解或凸优化最优性/KKT 的定义与定理，无法忠实写出该结论的 Prop。 核范数在 Mathlib 中不存在，无法写出该等式。"
+    },
+    {
+     "label": "Lemma A.2 (lemma:abcd:0condition): 分块矩阵核范数 ||[[B,C],[D,F]]||_* ≥ ||B||_*，等号当且仅当 C=D=F=0",
+     "why": "论文的核心量是核范数 ||·||_*、Frobenius/ℓ_{2,1} 范数、skinny SVD、矩阵伪逆 A^† 与凸优化最优解。Mathlib 有 LinearMap.singularValues，但没有核范数、ℓ_{2,1} 范数、矩阵伪逆、SVD 分解或凸优化最优性/KKT 的定义与定理，无法忠实写出该结论的 Prop。 核范数与分块矩阵核范数不等式在 Mathlib 中不存在。"
+    },
+    {
+     "label": "Lemma A.3 (lemma:unique:nonoise): U,V 列正交时 min||Z||_* s.t. U^TZV=M 的唯一解 Z*=UMV^T",
+     "why": "论文的核心量是核范数 ||·||_*、Frobenius/ℓ_{2,1} 范数、skinny SVD、矩阵伪逆 A^† 与凸优化最优解。Mathlib 有 LinearMap.singularValues，但没有核范数、ℓ_{2,1} 范数、矩阵伪逆、SVD 分解或凸优化最优性/KKT 的定义与定理，无法忠实写出该结论的 Prop。 核范数优化唯一解在 Mathlib 中不存在。"
+    },
+    {
+     "label": "Lemma A.4 (lemma:abcd): ||[[B,C],[D,F]]||_* ≥ ||[[B,0],[0,F]]||_* = ||B||_*+||F||_*",
+     "why": "论文的核心量是核范数 ||·||_*、Frobenius/ℓ_{2,1} 范数、skinny SVD、矩阵伪逆 A^† 与凸优化最优解。Mathlib 有 LinearMap.singularValues，但没有核范数、ℓ_{2,1} 范数、矩阵伪逆、SVD 分解或凸优化最优性/KKT 的定义与定理，无法忠实写出该结论的 Prop。 核范数与分块矩阵核范数不等式在 Mathlib 中不存在。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
