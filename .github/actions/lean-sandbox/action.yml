@@ -5,6 +5,8 @@ inputs:
   lean: { required: false, default: 'true' }
   # lean-cache.yml 用：编译已冻结的形式化并保存缓存，不建沙箱用户。只在不跑任何不可信代码的 job 里设成 'true'
   cache-only: { required: false, default: 'false' }
+  # 是否全量编译 lean/Audit/*（默认 true 给 lean-cache.yml 用）；慢车道分片和用户提交设为 false、只按需编译自己用到的模块，省 20+ 分钟启动时间
+  build_audit: { required: false, default: 'true' }
 runs:
   using: composite
   steps:
@@ -53,8 +55,12 @@ runs:
             [ -f "$m.lean" ] || rm -f .lake/build/lib/lean/"$m".* .lake/build/ir/"$m".*
           done
         fi
-        lake exe cache get
-        lake build Audit    # 已冻结的形式化先编译好
+        if [ "${{ steps.packages.outputs.cache-hit }}" != "true" ]; then
+          lake exe cache get
+        fi
+        if [ "${{ inputs.build_audit }}" = "true" ]; then
+          lake build Audit    # 已冻结的形式化先编译好（仅 lean-cache.yml 需要全量编）
+        fi
     - if: ${{ inputs.cache-only == 'true' && steps.packages.outputs.cache-hit != 'true' }}
       uses: actions/cache/save@v4
       with:

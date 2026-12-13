@@ -941,6 +941,54 @@ def _merge_timings(batches):
     return [merged[k] for k in order]
 
 
+def superseded_forms(s):
+    """同一提交者对同一篇论文重新交了新版后，较早的旧形式化编号集合（按 issue 号判断新旧）。"""
+    latest = {}
+    for f in s['forms'].values():
+        if f.get('user') == AI_USER or not f.get('paper'):
+            continue
+        k = (str(f.get('user') or '').lower(), f['paper'])
+        if k not in latest or (f.get('issue') or 0) > (latest[k].get('issue') or 0):
+            latest[k] = f
+    keep = {f['id'] for f in latest.values()}
+    return {fid for fid, f in s['forms'].items() if f.get('user') != AI_USER and f.get('paper') and fid not in keep}
+
+
+def dirty_forms(s):
+    """还有未解决 disputed 命题的形式化编号集合（半成品脏提交，作者需重交或 appeal 清零后才能算审完一篇）。"""
+    return {c['form'] for c in s['claims'].values() if c.get('status') == 'disputed'}
+
+
+def active_second_claims(s):
+    """真正需要排进慢车道 second / equiv 的命题：
+    - 证伪命题（refuted）：只要没被同一作者同论文新版里同 label 的证伪覆盖，一律立刻做；
+    - 审计包证明（proved）：跳过已被新版覆盖的旧提交（superseded）和还带 disputed 的脏提交（dirty），
+      避免反复改稿重交把慢车道算力全烧在作废草稿上。"""
+    sup = superseded_forms(s)
+    dirty = dirty_forms(s)
+    # 收集每个 (user, paper) 最新版里已经出现的 refuted label，避免旧版重复做同一条证伪
+    latest_refuted = set()
+    for c in s['claims'].values():
+        if c.get('status') == 'refuted' and c['form'] not in sup:
+            f = s['forms'].get(c['form']) or {}
+            if f.get('user') != AI_USER and f.get('paper'):
+                latest_refuted.add((str(f.get('user') or '').lower(), f['paper'], str(c.get('label') or '').strip().lower()))
+    out = []
+    for c in s['claims'].values():
+        if not needs_second(c, s) or c.get('equiv'):
+            continue
+        if c['status'] == 'proved':
+            if c['form'] in sup or c['form'] in dirty:
+                continue
+        elif c['status'] == 'refuted' and c['form'] in sup:
+            f = s['forms'].get(c['form']) or {}
+            key = (str(f.get('user') or '').lower(), f.get('paper', ''), str(c.get('label') or '').strip().lower())
+            if key in latest_refuted:
+                continue
+        out.append(c)
+    return out
+
+
 def _ai_retryable(rec, limit=3):
     r = rec or {}
     if r.get('tries', 0) < limit:
@@ -970,15 +1018,14 @@ def _ai_backlog(s):
         if confirmed(c, s) and not c.get('judge') and not c.get('checked')
         and (c.get('judge_tries', 0) < 3 or transient(c.get('judge_error')))
     )
+    active_sec = active_second_claims(s)
     second = sum(
-        1 for c in claims
-        if needs_second(c, s) and not c.get('equiv')
-        and second_id(c['id']) not in forms and _ai_retryable(c.get('ai_second'))
+        1 for c in active_sec
+        if second_id(c['id']) not in forms and _ai_retryable(c.get('ai_second'))
     )
     equiv = sum(
-        1 for c in claims
-        if needs_second(c, s) and not c.get('equiv')
-        and second_id(c['id']) in forms and _ai_retryable(c.get('ai_equiv'))
+        1 for c in active_sec
+        if second_id(c['id']) in forms and _ai_retryable(c.get('ai_equiv'))
     )
     return dict(review=review, judge=judge, second=second, equiv=equiv)
 

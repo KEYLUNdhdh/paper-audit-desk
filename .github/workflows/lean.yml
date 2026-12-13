@@ -21,6 +21,17 @@ jobs:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
       - uses: ./.github/actions/lean-sandbox
+        with: { build_audit: 'false' }
+      - name: build target Audit modules
+        env:
+          ISSUE_TITLE: ${{ github.event.issue.title }}
+          ELAN_HOME: /opt/elan
+        run: |
+          mods=$(python3 -c 'import os, re, pathlib; t=os.environ.get("ISSUE_TITLE",""); ms=sorted(set(re.findall(r"\b(A\d+(?:s\d+)?)\b", t))); print(" ".join("Audit."+m for m in ms if pathlib.Path("lean/Audit/"+m+".lean").exists()))')
+          echo "target modules: ${mods:-<none>}"
+          if [ -n "$mods" ]; then
+            cd lean && sudo -u outsider env PATH=/opt/elan/bin:/usr/bin:/bin ELAN_HOME=/opt/elan HOME=/home/outsider lake build $mods
+          fi
       - name: check
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}

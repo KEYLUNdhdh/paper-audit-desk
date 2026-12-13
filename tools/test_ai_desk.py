@@ -1397,4 +1397,166 @@ class ReliabilityAndFastSharding(base.FlowBase):
         self.assertEqual(kinds, ['second', 'second'])
         self.assertNotIn('hunt', kinds)
 
+    def test_superseded_and_dirty_forms_skip_wasted_proved_second_and_hunt(self):
+        # 构造带 package=True 的 3 条命题形式化：claim_1 证明、claim_2 证伪、claim_3 争议
+        pkg_meta = [dict(name=f'claim_{i}', label=f'Result {i}', original=f's{i}') for i in (1, 2, 3)]
+        pkg_lean = ('import Mathlib\n'
+                    'def claim_1 : Prop := True\n'
+                    'theorem prove_claim_1 : claim_1 := trivial\n'
+                    'def claim_2 : Prop := ∀ n : ℕ, n ^ 2 < 10\n'
+                    'theorem refute_claim_2 : ¬ claim_2 := fun h => absurd (h 4) (by norm_num)\n'
+                    'def claim_3 : Prop := True\n'
+                    'theorem prove_claim_3 : claim_3 := trivial\n')
+        body = f'```json\n{json.dumps(dict(version="v2", claims=pkg_meta))}\n```\n```lean\n{pkg_lean}\n```'
+        self.act('formalise 2501.00001', body, 'alice', 20)
+        s = lean_desk.state()
+        s['forms']['A20']['package'] = True
+        ci.save(lean_desk.STATE, s)
+        bad = dict(verdict='problem', checklist=dict(OK, as_printed=False), readback='x', note='漏了条件')
+        out1 = Path(self.tmp.name) / 'rev1'
+        ai_desk.sweep(out1, fetch=lambda url: PAPER,
+                      ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK, 'claim_3': bad}),
+                      workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out1)
+
+        # A20 仍带 disputed（claim_3）：proved(claim_1) 暂缓不进 second，refuted(claim_2) 照常立刻进 second
+        s = lean_desk.state()
+        sec_ids = [c['id'] for c in ai_desk.todo(s)[1]]
+        self.assertEqual(sec_ids, ['A20.claim_2'])
+
+        # alice 修好 claim_3 后重交干净新版 A21：A20 成为 superseded，A20 的旧 proved 与同 label refuted 都不再排，只排 A21
+        self.act('formalise 2501.00001', body, 'alice', 21)
+        s = lean_desk.state()
+        s['forms']['A21']['package'] = True
+        ci.save(lean_desk.STATE, s)
+        out2 = Path(self.tmp.name) / 'rev2'
+        ai_desk.sweep(out2, fetch=lambda url: PAPER,
+                      ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK, 'claim_3': REVIEW_OK}),
+                      workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out2)
+        s = lean_desk.state()
+        sec_ids = sorted(c['id'] for c in ai_desk.todo(s)[1])
+        self.assertEqual(sec_ids, ['A21.claim_1', 'A21.claim_2', 'A21.claim_3'])
+
+    def test_review_reuses_unchanged_claims_and_rechecks_when_helper_changes(self):
+        meta = [dict(name='claim_1', label='Theorem 1', original='x'), dict(name='claim_2', label='Lemma 2', original='y')]
+        lean1 = 'import Mathlib\ndef helper (n : ℕ) : ℕ := n + 1\ndef claim_1 : Prop := ∀ n, helper n > 0\ndef claim_2 : Prop := ∀ n, n < 3\n'
+        body1 = f'```json\n{json.dumps(dict(version="v2", claims=meta))}\n```\n```lean\n{lean1}\n```'
+        self.act('formalise 2501.00001', body1, 'alice', 30)
+        bad = dict(verdict='problem', checklist=dict(OK, bounds=False), readback='x', note='应为 n < 5')
+        out1 = Path(self.tmp.name) / 'r30'
+        ai_desk.sweep(out1, fetch=lambda url: PAPER, ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': bad}), workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out1)
+
+        # 重交 A31：helper 与 claim_1 完全没动，只修了 claim_2 → review 只把 claim_2 发给模型，直接复用 claim_1
+        lean2 = lean1.replace('n < 3', 'n < 5')
+        body2 = f'```json\n{json.dumps(dict(version="v2", claims=meta))}\n```\n```lean\n{lean2}\n```'
+        self.act('formalise 2501.00001', body2, 'alice', 31)
+        m2 = Model(review={'claim_2': REVIEW_OK})
+        res2 = ai_desk.review('A31', None, fetch=lambda url: PAPER, ask=m2)
+        self.assertEqual(len(m2.prompts), 1)
+        self.assertIn('claim_2 = Lemma 2', m2.prompts[0])
+        self.assertNotIn('claim_1 = Theorem 1', m2.prompts[0])
+        self.assertEqual(res2['reviews']['claim_1']['verdict'], 'ok')
+        self.assertEqual(res2['reviews']['claim_2']['verdict'], 'ok')
+
+        # 重交 A32：改了 helper（哪怕 claim_1 本身字面未改）→ 绝不复用，两条都重审
+        lean3 = lean2.replace('n + 1', 'n + 2')
+        body3 = f'```json\n{json.dumps(dict(version="v2", claims=meta))}\n```\n```lean\n{lean3}\n```'
+        self.act('formalise 2501.00001', body3, 'alice', 32)
+        m3 = Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK})
+        ai_desk.review('A32', None, fetch=lambda url: PAPER, ask=m3)
+        self.assertIn('claim_1 = Theorem 1', m3.prompts[0])
+        self.assertIn('claim_2 = Lemma 2', m3.prompts[0])
+
+    def test_second_reuses_existing_blind_second_and_batch_equiv_runs_once(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 40)
+        out1 = Path(self.tmp.name) / 'r40'
+        ai_desk.sweep(out1, fetch=lambda url: PAPER, ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out1)
+
+        # 放一份已编译好的独立盲写第二版 A40s2（对应 Lemma 2）
+        p = lean_check.module_path('Audit.A40s2')
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text('import Mathlib\n\nset_option autoImplicit false\n\nnamespace Audit.A40s2\n\ndef claim_1 : Prop := ∀ n : ℕ, n ^ 2 < 10\n\nend Audit.A40s2\n', encoding='utf-8')
+        s = lean_desk.state()
+        s['forms']['A40s2'] = dict(id='A40s2', paper='2501.00001', user=lean_desk.AI_USER, issue=40, version='v2', skipped=[], second_of='A40.claim_2', at=ci.now())
+        s['claims']['A40s2.claim_1'] = dict(id='A40s2.claim_1', form='A40s2', paper='2501.00001', user=lean_desk.AI_USER, label='Lemma 2', original='n^2<10', plain='', status='second', reviews=[], equiv=[], reports=[], result=None)
+        ci.save(lean_desk.STATE, s)
+
+        # 重交 A41：claim_2 仍是 Lemma 2 → second() 跳过盲写 LLM，直接复用 A40s2 进 equiv
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 41)
+        out2 = Path(self.tmp.name) / 'r41'
+        ai_desk.sweep(out2, fetch=lambda url: PAPER, ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out2)
+        m_eq = Model()
+        res = ai_desk.second(lean_desk.state(), 'A41.claim_2', fetch=lambda url: PAPER, ask=m_eq,
+                             check=lambda n, src, names: dict(ok=True), check_sol=lambda *a: dict(ok=True))
+        self.assertTrue(res['ok'] and res['equiv']['ok'])
+        self.assertEqual(res['attempts'], 0)
+        self.assertFalse(any(p.startswith('Formalise one result') for p in m_eq.prompts))   # 0 次盲写 LLM
+
+        # 批量 equiv：2 条命题一次 LLM + 一次 check_solutions_batch
+        s = lean_desk.state()
+        s['claims']['A41.claim_1']['status'] = 'refuted'
+        eq_batch_calls = []
+
+        def batch_eq_model(prompt):
+            if prompt.startswith('Formalise one result'):
+                return '```lean\nimport Mathlib\ndef claim_1 : Prop := True\n```\n```json\n{"original": "x"}\n```'
+            if prompt.startswith('Two people formalised 2 results'):
+                return ('```lean item_1\nimport Mathlib\ntheorem solution : True := trivial\n```\n'
+                        '```lean item_2\nimport Mathlib\ntheorem solution : True := trivial\n```')
+            return '```lean\nimport Mathlib\ntheorem solution : True := trivial\n```'
+
+        def fake_sol_batch(items):
+            eq_batch_calls.append([n for n, *_ in items])
+            return dict(ok=True, items={n: dict(ok=True) for n, *_ in items})
+
+        res_b = ai_desk.second_batch(
+            s, ['A41.claim_2', 'A41.claim_1'], fetch=lambda url: PAPER, ask=batch_eq_model,
+            check=lambda n, src, names: dict(ok=True),
+            check_sol=lambda *a: dict(ok=True),
+            check_batch=lambda items: dict(ok=True, items={n: dict(ok=True) for n, _, _ in items}),
+            check_sol_batch=fake_sol_batch,
+        )
+        self.assertEqual(len(res_b), 2)
+        self.assertTrue(all(r['ok'] and r['equiv']['ok'] for r in res_b))
+
+    def test_needed_modules_and_trial_paid_first(self):
+        for i in range(4):
+            self.act(f'formalise 2501.0000{i + 1}', ONE_SHOT, f'u{i}', 50 + i)
+        out = Path(self.tmp.name) / 'rev50'
+        ai_desk.sweep(out, fetch=lambda url: PAPER, ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out)
+        # A59 是全 disputed 脏提交，绝不能出现在 needed_modules 里
+        self.act('formalise 2501.00009', ONE_SHOT, 'u9', 59)
+        bad = dict(verdict='problem', checklist=dict(OK, bounds=False), readback='x', note='bad')
+        out_bad = Path(self.tmp.name) / 'rev59'
+        ai_desk.sweep(out_bad, fetch=lambda url: PAPER, ask=Model(review={'claim_1': bad, 'claim_2': bad}), workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out_bad)
+        m0 = set(ai_desk.needed_modules('slow', shard=0, shards=2, limits=dict(hunt=0)))
+        m1 = set(ai_desk.needed_modules('slow', shard=1, shards=2, limits=dict(hunt=0)))
+        self.assertEqual(m0 & m1, set())
+        self.assertEqual(m0 | m1, {f'Audit.A{50 + i}' for i in range(4)})
+        self.assertNotIn('Audit.A59', m0 | m1)
+
+        # DESK_AI_TRIAL_PAID_FIRST=1 时 chain 优先百炼 backup，不撞免费池
+        ai_desk.reset_providers()
+        used = []
+        env = {'FREE_API_KEY': 'f', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'BACKUP_API_KEY': 'b',
+               'STEP_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': '', 'DESK_AI_TRIAL_PAID_FIRST': '1'}
+        with mock.patch.object(ai_desk, 'call', lambda p, pr, effort='high': used.append(p) or p), \
+                mock.patch.dict(os.environ, env):
+            asks = ai_desk.chain(None)
+            self.assertEqual(asks[0]('p'), 'backup')
+            self.assertEqual(asks[1]('p'), 'free')
+
 

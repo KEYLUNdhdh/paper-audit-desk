@@ -173,6 +173,23 @@ describe('buildAiTodo', () => {
     expect(sec.rounds).toBe(Math.ceil(102 / 25))
   })
 
+  it('excludes superseded forms and dirty-form proved claims from second and hunt queues', () => {
+    const dup = structuredClone(lean) as unknown as { forms: Record<string, Record<string, unknown>>; claims: Record<string, Record<string, unknown>> }
+    // A5 旧版（issue 5）被同作者新版 A6（issue 6）覆盖；A7 带 disputed（脏提交）
+    dup.forms.A6 = { id: 'A6', paper: '2401.00005', user: 'erin', issue: 6, package: true, coverage: { results: [1] } }
+    dup.claims['A6.claim_1'] = { id: 'A6.claim_1', form: 'A6', paper: '2401.00005', user: 'erin', label: 'T1', status: 'proved', reviews: [], equiv: [], result: { issue: 6 } }
+    dup.forms.A7 = { id: 'A7', paper: '2401.00007', user: 'frank', issue: 7, package: true, coverage: { results: [1, 2, 3] } }
+    dup.claims['A7.claim_1'] = { id: 'A7.claim_1', form: 'A7', paper: '2401.00007', user: 'frank', label: 'T1', status: 'proved', reviews: [], equiv: [], result: { issue: 7 } }
+    dup.claims['A7.claim_2'] = { id: 'A7.claim_2', form: 'A7', paper: '2401.00007', user: 'frank', label: 'T2', status: 'refuted', reviews: [], equiv: [], result: { issue: 7 } }
+    dup.claims['A7.claim_3'] = { id: 'A7.claim_3', form: 'A7', paper: '2401.00007', user: 'frank', label: 'T3', status: 'disputed', reviews: [] }
+    const res = buildAiTodo(dup as unknown as LeanData, usage)
+    const secIds = res.stages.find((s) => s.key === 'second')!.items.map((x) => x.id)
+    expect(secIds).toContain('A6.claim_1')     // 干净新版进 second
+    expect(secIds).not.toContain('A5.claim_1') // 被覆盖旧版不进 second
+    expect(secIds).not.toContain('A7.claim_1') // 脏提交的 proved 暂缓
+    expect(secIds).toContain('A7.claim_2')     // 脏提交的 refuted 照常进 second
+  })
+
   it('formats Beijing time', () => {
     expect(bjTime('2026-12-11T17:08:25Z')).toBe('12-12 01:08')
   })

@@ -149,17 +149,46 @@ export function buildAiTodo(
     && (f.coverage || {}).results && !('main' in (f.coverage || {})))
   const main = mainAll.filter((f) => tries(f.ai_main) < TRIES)
 
-  // 找反例：冻结了、还没人证明或证伪的命题
-  const huntAll = cs.filter((c) => c.status === 'frozen' && !c.result && !c.attached && human(c))
+  // 与 lean_desk.superseded_forms / dirty_forms / active_second_claims 保持一致：
+  // 同一提交者重交新版后，旧版不再排进 hunt 和 proved second；仍带 disputed 的脏提交暂缓 proved second
+  const latestFormByOwnerPaper = new Map<string, Rec>()
+  fs.filter(human).forEach((f) => {
+    if (!f.paper) return
+    const k = `${lower(f.user)}|${f.paper}`
+    const prev = latestFormByOwnerPaper.get(k)
+    if (!prev || Number(f.issue || 0) > Number(prev.issue || 0)) latestFormByOwnerPaper.set(k, f)
+  })
+  const latestFormIds = new Set([...latestFormByOwnerPaper.values()].map((f) => f.id))
+  const superseded = new Set(fs.filter((f) => human(f) && f.paper && !latestFormIds.has(f.id)).map((f) => f.id))
+  const dirty = new Set(cs.filter((c) => c.status === 'disputed').map((c) => c.form))
+  const latestRefutedLabels = new Set(
+    cs.filter((c) => c.status === 'refuted' && !superseded.has(c.form))
+      .map((c) => {
+        const f = forms[c.form] || {}
+        return `${lower(f.user)}|${f.paper || ''}|${lower(c.label).trim()}`
+      }),
+  )
+
+  // 找反例：冻结了、还没人证明或证伪的命题（跳过已被新版覆盖的旧提交）
+  const huntAll = cs.filter((c) => c.status === 'frozen' && !c.result && !c.attached && human(c) && !superseded.has(c.form))
   const huntHolds = huntAll.filter((c) => (c.ai_hunt || {}).holds)
   const hunt = huntAll.filter((c) => !(c.ai_hunt || {}).holds && tries(c.ai_hunt) < HUNT_TRIES)
 
-  // 第二版与等价：证伪的命题，和审计包里证明成立的命题（等价了证明才计分），还差独立第二版等价的；证伪的先做
+  // 第二版与等价：证伪的命题，和审计包里干净最新版上证明成立的命题，还差独立第二版等价的；证伪的先做
   const needsSecond = (c: Rec) => c.status === 'refuted' || (c.status === 'proved' && !!(forms[c.form] || {}).package)
-  const secondAll = cs.filter((c) => needsSecond(c) && !(c.equiv || []).length)
+  const activeSecond = (c: Rec) => {
+    if (!needsSecond(c) || (c.equiv || []).length) return false
+    if (c.status === 'proved') return !superseded.has(c.form) && !dirty.has(c.form)
+    if (c.status === 'refuted' && superseded.has(c.form)) {
+      const f = forms[c.form] || {}
+      return !latestRefutedLabels.has(`${lower(f.user)}|${f.paper || ''}|${lower(c.label).trim()}`)
+    }
+    return true
+  }
+  const secondAll = cs.filter(activeSecond)
   const second = secondAll.filter((c) => (forms[secondId(c.id)] ? tries(c.ai_equiv) : tries(c.ai_second)) < TRIES)
   // 两版哪里不同：等价试满还没证出的，两家模型对照原文判断是哪一版读错了（differ()）。是第二版的后续，并进第二版这一类
-  const differAll = cs.filter((c) => needsSecond(c) && !(c.equiv || []).length && !c.differ
+  const differAll = cs.filter((c) => activeSecond(c) && !c.differ
     && !!forms[secondId(c.id)] && tries(c.ai_equiv) >= TRIES)
   const differ = differAll.filter((c) => tries(c.ai_differ) < TRIES)
 

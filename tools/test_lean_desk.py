@@ -468,6 +468,23 @@ class Guard(unittest.TestCase):
             self.assertFalse(bad['ok'])
             self.assertEqual(cmds, [])
 
+            # 批量等价证明校验：2 条叶子证明只跑 1 次合并 lake env lean
+            cmds.clear()
+            sb = lean_check.check_solutions_batch([
+                ('10s1', 'True', 'import Mathlib\ntheorem solution : True := trivial\n', ['Audit.A10']),
+                ('10s2', '1 = 1', 'import Mathlib\ntheorem solution : 1 = 1 := rfl\n', ['Audit.A10']),
+            ])
+            self.assertTrue(sb['ok'])
+            self.assertEqual(sorted(sb['items']), ['10s1', '10s2'])
+            self.assertEqual(len(cmds), 1)
+            self.assertEqual(cmds[0][:3], ['lake', 'env', 'lean'])
+            cmds.clear()
+            bad_sb = lean_check.check_solutions_batch([
+                ('10s1', 'True', 'import Mathlib\ntheorem solution : True := sorry\n', ['Audit.A10']),
+            ])
+            self.assertFalse(bad_sb['ok'])
+            self.assertEqual(cmds, [])
+
 
 @unittest.skipUnless(shutil.which('lake') and (lean_check.LEAN / '.lake' / 'packages' / 'mathlib').exists(), '本机没有 Lean/Mathlib')
 class RealLean(unittest.TestCase):
