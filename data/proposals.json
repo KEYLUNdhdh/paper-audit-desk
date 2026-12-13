@@ -810,12 +810,25 @@
   "year": 2026,
   "field": "math.NT",
   "topic": "nt",
-  "abstract": "We study sequences of natural numbers with $a_n = a_{n+1}/σ_b(a_{n+1})$ and $a_{n+1} \\neq a_n$, where $σ_b$ is the sum of digits in base $b$; each term after the first is therefore a Harshad (or Niven) number. We ask, for a starting value $a_0$ and base $b$, whether every such sequence must terminate. We show that if $σ_b(a_0)$ is a positive power of $b$ there is an infinite sequence obtained by repeatedly multiplying by that power. We also construct periodic sequences of a different kind, in which the digit sums alternate, in bases $6$ and $10$, and show that in base $10$ such a sequence with digit sums $6400$ and $15625$ requires a starting value with at least $1732$ digits. When $b-1$ is a prime power, we show that the terms of any sequence are eventually all congruent to $0$ or all to $1$ modulo $b-1$. By computation, we prove that every sequence starting at $a_0 = 1$ terminates in bases $2, 3, 4, 5, 6, 8, 9, 10, 12, 14$ and $18$. Finally, we give a heuristic argument, based on a critical branching process and supported by a Monte Carlo test, for the conjecture that every sequence starting at $a_0 = 1$ terminates in every base.",
   "note": "值得核对的结论：若初始自然数 a_0 在 b 进制下的数位和 σ_b(a_0) 是 b 的正整数次幂，则存在无限的 a_n = a_{n+1}/σ_b(a_{n+1}) 序列（每步反复乘以该幂）；数位和与整除都是 Nat 上的确定对象，这条存在性是自包含的有限/递归命题。",
   "user": "Zinczinc67",
   "issue": 3339,
   "at": "2026-12-13T14:29:55Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "数位和整除都是 Nat.digits 与 List.sum 上的自包含确定对象，该存在性定理有严格构造性证明（乘以 b 的幂只在末尾添零、数位和不变），5–30 行即可写出定义与命题，不依赖 Mathlib 缺失的大块理论；论文中的计算验证与启发式猜想不纳入形式化范围。",
+  "claim": "对任意底 b≥2 和起始值 a₀，若 b 进制数位和 σ_b(a₀)=(Nat.digits b a₀).sum 等于 b^k（k≥1），则存在无穷序列 a : ℕ → ℕ 满足 a 0 = a₀、a n = a (n+1) / σ_b(a (n+1)) 且 a (n+1) ≠ a n（显式取 a n = a₀ * b^(k*n)）。",
+  "mathlib": [
+   "Nat.digits",
+   "Nat.ofDigits",
+   "List.sum",
+   "Nat.pow_pos",
+   "Nat.mul_div_cancel",
+   "Nat.div_mul_cancel",
+   "Nat.ModEq",
+   "Nat.Prime"
+  ],
+  "decided_at": "2026-12-13T15:12:19Z"
  },
  {
   "id": "2612.15621",
