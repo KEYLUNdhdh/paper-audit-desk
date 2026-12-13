@@ -22596,6 +22596,27 @@
    "version": "v2",
    "skipped": [],
    "second_of": "A2584.claim_2"
+  },
+  "A2725": {
+   "id": "A2725",
+   "paper": "math/9806040",
+   "user": "ZJYUESTC",
+   "issue": 2725,
+   "at": "2026-12-13T01:49:53Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Remark (specific WZ recurrence)",
+     "why": "印刷版只指向外部 Maple 程序的调用，没有给出其生成的三阶递推系数或 WZ 证书。未把某个任意的齐次递推冒充论文所指的具体递推。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.2-sol",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -96122,6 +96143,62 @@
    ],
    "reports": [],
    "result": null
+  },
+  "A2725.claim_1": {
+   "id": "A2725.claim_1",
+   "form": "A2725",
+   "paper": "math/9806040",
+   "user": "ZJYUESTC",
+   "label": "Theorem",
+   "original": "If n is a positive integer, then $\\sum_{k=1}^n k\\binom{n}{k}^2\\binom{n+k}{k}^2(\\frac1{2k}+\\sum_{i=1}^{n+k}\\frac1i+\\sum_{i=1}^{n-k}\\frac1i-2\\sum_{i=1}^k\\frac1i)=0$.",
+   "plain": "对每个正整数 n，按印刷版求 k 从 1 到 n 的有理数加权和，结果为零。x 处的分子取 x 乘以所有负整数节点因子平方的乘积，分母节点取 0 到 n。Lean 证明用值与一阶导数的插值约束确定首项系数，再用阶乘和调和和化简这些约束。原文通过 WZ 递推论证；这里独立证明的是同一个恒等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2725,
+    "at": "2026-12-13T01:49:53Z",
+    "module": "Audit.A2725",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A2725.claim_2": {
+   "id": "A2725.claim_2",
+   "form": "A2725",
+   "paper": "math/9806040",
+   "user": "ZJYUESTC",
+   "label": "Remark (initial values)",
+   "original": "it holds for n=1,2,3 (check!)",
+   "plain": "正文注记要求核对的三个初值。逐个精确计算上述有理数和，n=1、2、3 均等于零；一般情形另在 Theorem 中完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2725,
+    "at": "2026-12-13T01:49:53Z",
+    "module": "Audit.A2725",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
   }
  }
 }
