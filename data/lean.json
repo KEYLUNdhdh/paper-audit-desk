@@ -58080,6 +58080,35 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3386": {
+   "id": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "issue": 3386,
+   "at": "2026-12-13T15:54:58Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Remark 2",
+     "why": "Remark 2 的完整例子断言（该环自身是自同同不变模但非自单射模、且 $R/J(R)=R$ 非右自单射环）无法照印刷版直接编码：需先认定其单射包 $E(R_R)=\\prod_{\\mathbb N}\\mathbb F_2$（单射性、本质性与自同构刚性都须对该具体环自建证明），Mathlib 虽有 Module.Injective 的定义但无此具体环的单射包构造与自同态决定定理，逐字编码须另建整套包证明而非引用现成概念；其初等部分（逐坐标幂等、$J(R)=0$、交换性）已单独立条为 claim_20 至 claim_23，本条点名 skipped。"
+    },
+    {
+     "label": "Introduction: ESS characterization of automorphism-invariant modules",
+     "why": "引言原句称自同同不变模当且仅当每个来自子模的单态可延拓为自同态，这是引用的 ESS 外部刻画定理（Johnson-Wong 型等价），Mathlib 无此定理；本文对自同同不变的一级印刷定义是不变性本身，已按原句一级定义编码入 AutoInv，故该等价刻画点名 skipped 而不凑数。"
+    },
+    {
+     "label": "Introduction: quasi-injective modules are automorphism-invariant",
+     "why": "引言句 every quasi-injective and hence injective module is automorphism-invariant 以 Clearly 带过，其深层内容是拟单射模在单射包中全不变的刻画，Mathlib 无此定理；该句非编号结论，命题本身的方向性初等部分（单射推出拟单射）之外无法照印刷版闭合证明，故点名 skipped。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -361142,6 +361171,559 @@
     "at": "2026-12-13T15:54:21Z",
     "module": "Audit.A3377",
     "name": "prove_claim_19",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_1": {
+   "id": "A3386.claim_1",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Proposition 1",
+   "original": "Let $M$ be an automorphism-invariant module. Then $\\Delta=J(R)$ is the Jacobson radical of $R$, $R/J(R)$ is a von Neumann regular ring and idempotents lift modulo $J(R)$. Here $R=\\End(M)$ and $\\Delta=\\{r \\in R: \\Ker(r)\\subseteq_e M\\}$.",
+   "plain": "编码读法：原文模均为右 $R$-模，Lean 以左 $R$-模的单型（$R$ 遍历所有环，右 $R$-模即左 $R^{op}$-模，全称陈述等价）编码。$\\Delta$ 按印刷定义取核本质的自同态集；$J(\\End M)$ 以标准刻画 $\\{a:\\forall b, 1-ba \\text{ 为单位}\\}$ 编码；$R/J(R)$ 正则与幂等提升在模 $J(R)$ 意义下逐元编码（$r-rtr\\in J$、$e^2=e$ 且 $e-e'\\in J$）。自同同不变性按印刷的一级定义编码：对一切单射包 $i:M\\to E$（$E$ 单射且 $i(M)$ 本质）与 $E$ 的一切自同构 $f$，恒有 $f(i(x))\\in i(M)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在 Proposition 1 的构造步：需在 Lean 中构造 $E(K),E(L)$ 分解与限制扩张，用 ESS 的单态扩张刻画把映射延拓为 $\\End(M)$ 元，并引用 Faith-Utumi 关于 $\\End(E)$ 的 Jacobson 根刻画（$J(S)$ 为核本质的自同态）等外部结论，Mathlib 均无现成定理；已逐项核对 $\\psi$ 单射推出 $rtr$ 一步与 $\\Delta\\subseteq J(R)$ 的本质核论证，未找到反例（命题与原文证明链一致）。"
+  },
+  "A3386.claim_2": {
+   "id": "A3386.claim_2",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Theorem 3",
+   "original": "An automorphism-invariant module satisfies the exchange property.",
+   "plain": "交换性质按引言印刷定义编码：对任意模 $A$、分解 $A=M'\\oplus N=\\oplus_{i\\in\\mathcal I}A_i$ 且 $M'\\simeq M$，存在 $C_i\\le A_i$ 使 $A=M'\\oplus(\\oplus_i C_i)$；内部直和以独立族加并为 $\\top$ 编码。量词对一切环、模、分解全称，无特例化。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在外部结论链：Nicholson 命题（半正则环是交换环）、ESS 定理 3 的方自由直和分解、Nielsen 定理（方自由模有限交换推出全交换）与 Fuchs 定理（拟单射模全交换），Mathlib 均无对应定理；已核对有限交换的定义特化（claim_18）与证明中直和分量的继承句，未找到反例。"
+  },
+  "A3386.claim_3": {
+   "id": "A3386.claim_3",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Corollary 4",
+   "original": "Automorphism-invariant modules are clean.",
+   "plain": "清洁模按印刷定义编码：$\\End(M)$ 的每个元可写为幂等元与单位之和。量词对一切环与自同同不变模全称。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在两处外部结论：CKLNZ 的连续模为清洁模（用于拟单射直和分量）与中心幂等交换环为清洁环（用于方自由分量），且需由 $\\End(P)/J$ 清洁性经幂等提升推出 $\\End(P)$ 清洁性（单位提升一步原文略写）；Mathlib 无清洁环理论，已核对 Proposition 1 的提升设想，未找到反例。"
+  },
+  "A3386.claim_4": {
+   "id": "A3386.claim_4",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Corollary 5",
+   "original": "Let $M$ be an automorphism-invariant module. If $M$ is a direct sum of indecomposable modules, then this decomposition complements direct summands.",
+   "plain": "分解可补直和项按原文引用 AF 第12.4节的定义编码：对 $M$ 的任一直和项 $N$，存在指标子集 $I'$ 使 $M=N\\oplus(\\oplus_{i\\in I'}M_i)$；不可分解直和项按只有平凡直和项编码，内部直和以独立族加并为顶编码。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖 AF 第12.4节唯一性表述与 MM 定理 2.25（各 $\\End(M_i)$ 为局部环时可补最大直和项当且仅当交换模），并需把 $\\End(M)/J$ 的正则性传到各 $\\End(M_i)$ 得出其局部性；Mathlib 无 Krull-Remak-Schmidt 补理论，已核对定义层编码，未找到反例。"
+  },
+  "A3386.claim_5": {
+   "id": "A3386.claim_5",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Lemma 6",
+   "original": "Let $M$ be an automorphism-invariant module. If $M$ is directly-finite, then so is $E=E(M)$.",
+   "plain": "直接有限按印刷定义编码：$M$ 不与自身真直和项同构，即任一分解 $M=A\\oplus B$ 且 $A\\simeq M$ 蕴含 $B=0$。单射包 $E$ 按一切满足单射且本质像的 $i:M\\to E$ 全称，结论对这样的 $E$ 陈述。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明是对 Proposition 1 的改编，需 ESS 单态扩张刻画、模 $J$ 的幂等分解 $(Re+J)/J=(Rr+J)/J$ 与 Proposition 1 的 $J(R)$ 刻画；逐项阅读后卡在幂等选取步的 Mathlib 依据缺失，另文中把 $s|_N$ 误写为 $s|_M$（记号笔误，不影响命题），未找到反例。"
+  },
+  "A3386.claim_6": {
+   "id": "A3386.claim_6",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Theorem 7",
+   "original": "Let $M$ be an automorphism-invariant module. If $M$ is directly-finite, then $R/J(R)$ is unit-regular.",
+   "plain": "单位正则按印刷定义在模 $J(R)$ 意义下逐元编码：对每个 $r$ 存在单位 $u$ 使 $r-rur\\in J(R)$（商环中的单位可提升为环中单位，此为采用的等价读法）。$J(R)$ 编码同 claim_1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明需 Lemma 6 的结论、直接有限单射模具内取消性（原文未标引用直接断言）与 Proposition 1 构造的改编（把限制映射取为 $E$ 上自同构）；已核对 $t\\circ g=u\\circ\\pi$ 显示与限制单性，卡在上述外部断言的 Mathlib 依据缺失，未找到反例。"
+  },
+  "A3386.claim_7": {
+   "id": "A3386.claim_7",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Corollary 8",
+   "original": "Let $M$ an automorphism-invariant module. Then the following are equivalent; (i) $M$ is directly finite. (ii) $M$ has the internal cancellation property. (iii) $M$ has the cancellation property. (iv) $M$ has the substitution property.",
+   "plain": "四性质均按引言印刷定义编码：直接有限见 claim_5；内取消为同一模的两个分解中一分量同构推出余分量同构；取消为 $M\\oplus A\\simeq M\\oplus B$ 推出 $A\\simeq B$（外直和以积编码）；替换性质按印刷句编码（对任意模 $X$ 的两个以同构于 $M$ 的分量开头的分解，存在同时补两余分量且同构于 $M$ 的分量，括号中 necessarily 同构于 $A$ 一并编码）。印刷 statement 中 Let 后缺 be，照原样转述于 original，不影响命题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "整条等价未闭合：已证方向为 (iii)到(i)、(iii)到(ii)、(ii)到(i)、(iv)到(iii)、(iv)到(ii)、(iv)到(i)（claim_12 至 claim_17，推理见 claim_8 至 claim_11）；剩余 (i)到(ii) 需 KL 的环内取消与 GL 的模内取消外部结论，(ii)到(iii) 需 Fuchs 有限交换模取消定理，(ii)到(iv) 需 Yu 的有限交换等价，Mathlib 均无，故整条记 open，未找到反例。"
+  },
+  "A3386.claim_8": {
+   "id": "A3386.claim_8",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Introduction hierarchy: substitution implies cancellation",
+   "original": "substitution$\\implies$ cancellation$\\implies$internal cancellation$\\implies$directly-finite",
+   "plain": "对应引言分级链的第一步，对任意环与模全称陈述：具替换性质的模具取消性质。证明为 compliment 投影给出两个补子同构的一般论证（见 Lean 辅助定理），再把外直和分解转入替换性质的定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_9": {
+   "id": "A3386.claim_9",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Introduction hierarchy: cancellation implies internal cancellation",
+   "original": "substitution$\\implies$ cancellation$\\implies$internal cancellation$\\implies$directly-finite",
+   "plain": "对应引言分级链的第二步，对任意环与模全称陈述，并与原文同页句 A module with the cancellation property always satisfies the internal cancellation property 一致。证明在 Lean 中由两个分解的外直和同构链重排并用取消性质得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_10": {
+   "id": "A3386.claim_10",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Introduction hierarchy: internal cancellation implies directly-finite",
+   "original": "substitution$\\implies$ cancellation$\\implies$internal cancellation$\\implies$directly-finite",
+   "plain": "对应引言分级链的第三步，对任意环与模全称陈述。证明取平凡分解 $M=M\\oplus 0$ 与真直和项分解比较，由内取消得余分量平凡。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_11": {
+   "id": "A3386.claim_11",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Introduction hierarchy: cancellation implies directly-finite",
+   "original": "substitution$\\implies$ cancellation$\\implies$internal cancellation$\\implies$directly-finite",
+   "plain": "分级链第二、三步的复合，对任意环与模全称陈述；Lean 证明为 claim_9 与 claim_10 两个辅助定理的复合。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_12": {
+   "id": "A3386.claim_12",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Corollary 8 (iii) implies (i)",
+   "original": "Let $M$ an automorphism-invariant module. Then the following are equivalent; (i) $M$ is directly finite. (ii) $M$ has the internal cancellation property. (iii) $M$ has the cancellation property. (iv) $M$ has the substitution property.",
+   "plain": "Corollary 8 中 (iii)到(i) 方向在自同同不变假设下陈述；该方向对一切模成立（经内取消），Lean 证明忽略自同同不变假设、调用一般辅助定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_13": {
+   "id": "A3386.claim_13",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Corollary 8 (iii) implies (ii)",
+   "original": "Let $M$ an automorphism-invariant module. Then the following are equivalent; (i) $M$ is directly finite. (ii) $M$ has the internal cancellation property. (iii) $M$ has the cancellation property. (iv) $M$ has the substitution property.",
+   "plain": "Corollary 8 中 (iii)到(ii) 方向在自同同不变假设下陈述；该方向对一切模成立，Lean 证明调用一般辅助定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_14": {
+   "id": "A3386.claim_14",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Corollary 8 (ii) implies (i)",
+   "original": "Let $M$ an automorphism-invariant module. Then the following are equivalent; (i) $M$ is directly finite. (ii) $M$ has the internal cancellation property. (iii) $M$ has the cancellation property. (iv) $M$ has the substitution property.",
+   "plain": "Corollary 8 中 (ii)到(i) 方向在自同同不变假设下陈述；该方向对一切模成立，Lean 证明调用一般辅助定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_15": {
+   "id": "A3386.claim_15",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Corollary 8 (iv) implies (iii)",
+   "original": "Let $M$ an automorphism-invariant module. Then the following are equivalent; (i) $M$ is directly finite. (ii) $M$ has the internal cancellation property. (iii) $M$ has the cancellation property. (iv) $M$ has the substitution property.",
+   "plain": "Corollary 8 中 (iv)到(iii) 方向在自同同不变假设下陈述；该方向对一切模成立，Lean 证明调用一般辅助定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_16": {
+   "id": "A3386.claim_16",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Corollary 8 (iv) implies (ii)",
+   "original": "Let $M$ an automorphism-invariant module. Then the following are equivalent; (i) $M$ is directly finite. (ii) $M$ has the internal cancellation property. (iii) $M$ has the cancellation property. (iv) $M$ has the substitution property.",
+   "plain": "Corollary 8 中 (iv)到(ii) 方向在自同同不变假设下陈述；经 (iv)到(iii) 与 (iii)到(ii) 的一般链复合得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_17": {
+   "id": "A3386.claim_17",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Corollary 8 (iv) implies (i)",
+   "original": "Let $M$ an automorphism-invariant module. Then the following are equivalent; (i) $M$ is directly finite. (ii) $M$ has the internal cancellation property. (iii) $M$ has the cancellation property. (iv) $M$ has the substitution property.",
+   "plain": "Corollary 8 中 (iv)到(i) 方向在自同同不变假设下陈述；经取消与内取消的一般链复合得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_18": {
+   "id": "A3386.claim_18",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Theorem 3 proof step: full exchange property implies finite exchange property",
+   "original": "If this hold only for $|\\mathcal I|<\\infty$, then $M$ is said to satisfy the finite exchange property.",
+   "plain": "对应 Theorem 3 证明中先得到有限交换性质、再升级为全交换性质的次序：有限交换是全交换在有限指标集上的特化。Lean 中有限交换按同一印刷定义只对有限指标集全称编码，本条由全交换直接特化得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_19": {
+   "id": "A3386.claim_19",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Introduction: directly-finite iff End(M) directly-finite",
+   "original": "It is well-known that a module $M$ is directly-finite if and only if its endomorphism ring $\\End(M)$ is directly-finite.",
+   "plain": "对应引言原句：模的直接有限性（按真直和项定义）等价于其自同态环的直接有限性（$xy=1$ 蕴含 $yx=1$）。Lean 中两个方向分别由限制到像的同构与直和项投影构造证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_20": {
+   "id": "A3386.claim_20",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Remark 2 (elementary part: elements of the eventually constant sequence ring are idempotent)",
+   "original": "let $R$ be the ring of all eventually constant sequences $(x_n)_{n \\in \\mathbb{N}}$ over $\\mathbb{F}_2$",
+   "plain": "Remark 2 例子的基本层：该环作为 $\\mathbb N\\to\\mathbb F_2$ 的子环编码（坐标最终常值），逐坐标由 $\\mathbb F_2$ 中 $z^2=z$ 得每个元自乘等于自身；这正是原文称其为 von Neumann 正则环的逐点理由。Remark 2 的完整断言见 skipped。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_21": {
+   "id": "A3386.claim_21",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Remark 2 (elementary part: Jacobson radical of the eventually constant sequence ring is zero)",
+   "original": "Also, as $R$ is von Neumann regular, $J(R)=0$.",
+   "plain": "编码同 claim_1 的 Jacobson 根刻画，环取上条的子环。证明由每个元幂等与 claim_22 的一般步得到：$a$ 在根中时 $1-a$ 为单位而 $a(1-a)=0$，故 $a=0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_22": {
+   "id": "A3386.claim_22",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Remark 2 (general step: an idempotent in the Jacobson radical is zero)",
+   "original": "Also, as $R$ is von Neumann regular, $J(R)=0$.",
+   "plain": "Remark 2 中 $J(R)=0$ 背后的一般环论步，对任意环与任意幂等元全称陈述：幂等元若在 Jacobson 根中必为零；证明用 $1-a$ 的逆与 $a(1-a)=a-a^2=0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3386.claim_23": {
+   "id": "A3386.claim_23",
+   "form": "A3386",
+   "paper": "1304.0056",
+   "user": "ff66ccff",
+   "label": "Remark 2 (elementary part: the eventually constant sequence ring is commutative)",
+   "original": "let $R$ be the ring of all eventually constant sequences $(x_n)_{n \\in \\mathbb{N}}$ over $\\mathbb{F}_2$",
+   "plain": "Remark 2 例子的基本层：子环的乘法逐坐标进行，交换性由 $\\mathbb F_2$ 的交换性直接得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3386,
+    "at": "2026-12-13T15:54:58Z",
+    "module": "Audit.A3386",
+    "name": "prove_claim_23",
     "agent": {
      "model": "muse-ember-1.1",
      "harness": "deepseek-harness",
