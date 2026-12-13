@@ -56792,6 +56792,61 @@
     }
    ],
    "all_skipped": true
+  },
+  "A3337": {
+   "id": "A3337",
+   "paper": "1111.0931",
+   "user": "Zinczinc67",
+   "issue": 3337,
+   "at": "2026-12-13T14:34:13Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1 (three-term relation (4) and analytic continuation via g_a, (5))",
+     "why": "ψ_a(z)=E_{a+1}(z)-z^{-(a+1)}E_{a+1}(-1/z) 依赖对任意复数 a 的 Eisenstein 级数 E_{a+1}=1+2S_a(z)/ζ(-a)，其中 S_a(z)=Σ_{n≥1}σ_a(n)e(nz) 仅在 Im(z)>0 收敛；三项关系 (4) 是 Lewis–Zagier 周期函数的模性。表示式把 ψ_a 解析延拓到 ℂ∖ℝ≤0，并用 g_a(z) 的竖直线 Mellin–Barnes 围道积分 ∫_{(-1/2-2M)} ζ(s)ζ(s-a)Γ(s)cos(πa/2)/sin(π(s-a)/2)(2πz)^{-s} ds 给出，且声明为关于 a 的亚纯函数恒等式。Mathlib 没有沿复平面竖直线的围道积分/留数–Mellin–Barnes 框架，没有复权 Eisenstein 级数或周期函数，也没有 ζ 对任意复数 a 的解析延拓与亚纯恒等式机制，无法忠实写出该结论（更无法证明）。"
+    },
+    {
+     "label": "Theorem 2 (Taylor coefficient (7) at τ=1 and asymptotic (8))",
+     "why": "(7) 给出 g_a^{(m)}(1)/m! 关于 Bernoulli 数 B_{2n}、ζ(1-2n-a)、Γ 比值的显式有限和；(8) 是 g_a^{(m)}(τ)/m! 作为 m→∞ 的渐近式，含 cos(πa/2)、复数次幂、e^{-2√(πτm)} 以及依赖复参数 τ,a 的隐式常数 O_{τ,a}(1/√m)。其中 g_a 本身由 Theorem 1 的竖直围道积分定义。Mathlib 缺少复参数 a,τ 的鞍点/最速下降渐近、Γ 比值渐近、隐式常数 big-O 理论以及 Mellin–Barnes 积分，无法忠实陈述该结论。"
+    },
+    {
+     "label": "Theorem 3 (exact formula for L_1(δ))",
+     "why": "L_1(δ)=∫_0^∞|ζ(1/2+it)|^2 e^{-δt}dt 是临界线上 ζ 模平方的积分；公式把 L_1 写成 (γ-log2πδ)/(2sin(δ/2)) + (πi/sin(δ/2))S_0(-1/(1-e^{-iδ})) + h(δ)+k(δ)，其中 h 在 ℂ''（去掉 x∈2πℤ,y≥0 的竖直射线）全纯、在 ℝ 上 C^∞，傅里叶系数 h_n=e^{-2√πn} 型乘 sin 加隐式 O 渐近，k 由围道积分定义。需要临界线 ζ 二阶矩积分、S_0 的解析延拓、鞍点法得到的 h_n 渐近；Mathlib 均无相应工具，无法忠实写出。"
+    },
+    {
+     "label": "Theorem 4 (reciprocity (17) for c_a(h/k))",
+     "why": "对 h,k≥1 互素，结论 c_a(h/k)-(k/h)^{1+a}c_a(-k/h)+k^a·aζ(1-a)/(πh)=-iζ(-a)ψ_a(h/k)，其中 c_a(h/k)=k^a Σ_{m=1}^{k-1} cot(πmh/k) ζ(-a,m/k) 是 Hurwitz zeta 加余切和，ψ_a 是周期函数。需要 Hurwitz zeta 对复数参数的特殊值/解析延拓、余切和的互反公式、ψ_a 在有理点的值及其解析延拓。Mathlib 的 Hurwitz zeta 缺少这里所需的特殊值与互反理论，没有余切和/Dedekind 和，也没有 ψ_a，无法忠实陈述或证明。"
+    },
+    {
+     "label": "Theorem 5 (shifted Vasyunin formula)",
+     "why": "对 (h,k)=1、h,k≥1、|Re(a)|<1，结论把 (1+a)/(2π)∫_{-∞}^{∞} ζ(1/2+a/2+it)ζ(1/2+a/2-it)(h/k)^{-it}/((1/2+a/2+it)(1/2+a/2-it)) dt 等于含 ζ(1+a)、ζ(a)/a、(1/hk)^{1/2+a/2}(2π)^a Γ(-a)sin(πa/2)(c_a(h̄/k)+c_a(k̄/h)) 的表达式。需要 ζ 在竖直线上带复移位 a 的 Mellin–Parseval/围道移动，以及 c_a 余切和。Mathlib 没有临界线 ζ 的此类积分恒等式、围道移动或余切和，无法忠实陈述。"
+    },
+    {
+     "label": "Lemma 1 (saddle-point asymptotic of J_n)",
+     "why": "对固定复数 A,α 且 n→∞，J_n=∫_0^∞ u^{n+α}e^{-A√u}e^{-u} du/u = √(2π)e^{A^2/8}e^{-A√n}e^{-n}n^{n+α-1/2}(1-C/√n+O(1/n))，其中 C=(4α-1)A/8+A^3/96。这是带显式二阶常数与隐式 big-O 的鞍点/Laplace 渐近。Mathlib 没有针对此类含参积分的鞍点法框架、复数幂渐近与隐式常数 O(1/n)，无法忠实写出该渐近结论。"
+    },
+    {
+     "label": "Lemma 2 (Estermann function analyticity, functional equation (26), value at s=0)",
+     "why": "D(s,a,h/k)=Σ_{n≥1}σ_a(n)e(nh/k)/n^s；结论含 D(s,a,h/k)-k^{1+a-2s}ζ(s-a)ζ(s) 整、函数方程 (26)（含 Γ(1-s+a)Γ(1-s)、cos(π(2s-a)/2)、cos(πa/2) 因子与 D(1-s,±a,±h̄/k)）以及 D(0,a,h/k)=(i/2)c_a(h/k)-(1/2)ζ(-a)。需要带加性特征的除子 Dirichlet 级数的解析延拓及 Γ/cos 函数方程。Mathlib 没有该 Estermann 型函数的延拓与函数方程，也没有相应余切和，无法忠实陈述。"
+    },
+    {
+     "label": "Section 2 — explicit polynomial expansion of a_20 and a_m = 1/m asymptotic (historical clue: typo)",
+     "why": "a_m 由 a_m=1/(n(n+1))+2b_n+2Σ_{j=0}^{n-2}C(n-1,j)b_{j+2}、b_n=ζ(n)B_n/n 定义（印刷版下标 n/m 混用，疑为笔误），并给出 a_20 关于 π² 的显式有理多项式与 a_m-1/m ~ 2^{5/4}π^{3/4}e^{-2√(πm)}/m^{3/4}(sin(...)+O(1/√m)) 的渐近。a_20 的多项式是有限可计算，但它是正文例示而非带编号定理；其渐近式含隐式常数与鞍点法，Mathlib 无法忠实写出。历史线索提示该展开可能有笔误，但印刷版无独立编号结论可形式化。"
+    },
+    {
+     "label": "Section 2 — Dedekind sum s(h/k) reciprocity (15) and c_{-n}(h/k) cotangent formulas (historical clue: minor)",
+     "why": "(15) s(h/k)+s(k/h)-1/(12hk)=(1/12)(h/k+k/h-3) 以及 c_{-1}(h/k)=2πs(h/k)、c_n 的 Bernoulli 多项式表达式都是正文引用的经典恒等式（无独立定理编号），依赖 s(h/k)=-1/(4k)Σcot(πm/k)cot(πmh/k) 的互反律、Stieltjes 常数、多伽马反射公式。Mathlib 没有 Dedekind 和、余切和、Stieltjes/多伽马在有理点的这些恒等式，无法忠实陈述或证明。"
+    },
+    {
+     "label": "Equation (21) — Σ d(n)e^{-(2πnδ)^2} expansion (historical clue: minor; clue calls it 'Equation (14)')",
+     "why": "Σ_{n≥1}d(n)e^{-(2πnδ)^2}=1/4+(-2log(4πδ)-3γ)/(4√πδ)+ReΣ c_m(√3/2+i(1/2-δ))^m，其中 c_m≪m^{-B}（任意 B）。这是 Theorem 2 渐近在 τ=(√3+i)/2 的代入结果，含隐式常数与 e^{-2√πm} 型鞍点渐近；Mathlib 缺少所需渐近理论，无法忠实写出。"
+    },
+    {
+     "label": "Voronoi summation formula (11)",
+     "why": "Σ d(n)f(n)=Σ d(n)f̂(n)+∫_0^∞ f(t)(log t+2γ)dt+f(0)/4，其中 f̂(x)=4∫_0^∞ f(t)(K_0(4π√(tx))-(π/2)Y_0(4π√(tx)))dt，f 为紧支光滑函数。Mathlib 的 Bessel 支持只有第一类 J（besselJ），没有第二类 K_0、Y_0，也没有该 Voronoi 求和公式所需的 Mellin 变换–留数框架，无法忠实写出核函数与恒等式。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
