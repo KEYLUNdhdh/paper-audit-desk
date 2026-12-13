@@ -57533,6 +57533,37 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3356": {
+   "id": "A3356",
+   "paper": "2608.04526",
+   "user": "Taylor-Lai",
+   "issue": 3356,
+   "at": "2026-12-13T15:08:47Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 2.4, both formulations",
+     "why": "Mathlib 4.36 的拟范畴和 Kan 复形基础定义尚不能直接给出空间的无穷范畴 Ani、保有限积的同伦相干函子无穷范畴 Fun× 和 Set → Ani 诱导的比较函子。没有建立这一模型及其等价谓词，无法忠实表达比较是无穷范畴等价以及小范畴时 An(Cᵒᵖ) 为 1-范畴的表述。只对群或普通函子证明结论不足以替代。"
+    },
+    {
+     "label": "Corollary 2.5",
+     "why": "该推论要求任意群胚 G 的 Fun(G, Fin)ᵒᵖ 的 animation 为静态，含 Finᵒᵖ 和等变特例。缺少 An 的同伦相干保积函子模型和其映射空间均为 0 截断的形式化。普通函子范畴里的对角线分解和分配律仅是前提。"
+    },
+    {
+     "label": "Example after Definition 2.1, Mod(A), non-distributivity",
+     "why": "原文未指定代数是否允许零代数。Lean 的 Ring 与 Algebra 允许零环，其含幺模均平凡，此时分配律成立。直接排除零代数会加假设，直接选用含零环的解释又可能改变原意，因此这句单列。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "CODEX_THREAD_ID",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -345591,6 +345622,216 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A3356.claim_1": {
+   "id": "A3356.claim_1",
+   "form": "A3356",
+   "paper": "2608.04526",
+   "user": "Taylor-Lai",
+   "label": "Lemma 2.3",
+   "original": "If C is decidable and distributive and if x ∈ C, then x admits a majority operation.",
+   "plain": "在有有限积与有限余积的任意范畴中，若每个对象的对角线有定义 2.1 意义的余积补对象，且积对余积分配，则每个 X 都有满足定义 2.2 的三个恒等式的态射 X × (X × X) → X。分配律用任意二元余积表示上的标准比较同构表达。三个等式对任意源对象的广义元素成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3356,
+    "at": "2026-12-13T15:08:48Z",
+    "module": "Audit.A3356",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3356.claim_2": {
+   "id": "A3356.claim_2",
+   "form": "A3356",
+   "paper": "2608.04526",
+   "user": "Taylor-Lai",
+   "label": "Theorem 2.4, group assertion in the proof",
+   "original": "Any group G admitting a majority operation (in the category of groups) μ : G³ → G, is necessarily trivial.",
+   "plain": "任意群若有一个从其三次直积到自身的群同态满足三条多数恒等式，就只有一个元素。这是证明中明确陈述的群论断言。无穷范畴主结论单列于 skipped。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3356,
+    "at": "2026-12-13T15:08:48Z",
+    "module": "Audit.A3356",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3356.claim_3": {
+   "id": "A3356.claim_3",
+   "form": "A3356",
+   "paper": "2608.04526",
+   "user": "Taylor-Lai",
+   "label": "Remark after Lemma 2.3",
+   "original": "If x ∈ Fin then we have defined a morphism μx : x³ → x by μx(a,b,c) = a if b ≠ c, c if b = c.",
+   "plain": "在任意有限集上，当后两项相等时返回第三项，否则返回第一项。验证该公式满足三条多数恒等式。DecidableEq 用于执行分支，任意有限集均可选取。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3356,
+    "at": "2026-12-13T15:08:48Z",
+    "module": "Audit.A3356",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3356.claim_4": {
+   "id": "A3356.claim_4",
+   "form": "A3356",
+   "paper": "2608.04526",
+   "user": "Taylor-Lai",
+   "label": "Example after Definition 2.1, Fin, FinG and Fun(G, Fin), decidability",
+   "original": "The previous example can be generalized to Fun(G, Fin), where G is a groupoid.",
+   "plain": "任意群胚上的有限集值函子都有对角线的余积补函子。逐对象给出非对角有序对的像、与对角线合成的双射及箭头自然性。有限集值函子用逐对象有限的类型值函子表示，积与余积逐对象计算。取单对象平凡群胚或 BG 分别得到有限集与有限 G 集的例子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3356,
+    "at": "2026-12-13T15:08:48Z",
+    "module": "Audit.A3356",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3356.claim_5": {
+   "id": "A3356.claim_5",
+   "form": "A3356",
+   "paper": "2608.04526",
+   "user": "Taylor-Lai",
+   "label": "Example after Definition 2.1, monoids",
+   "original": "If M is a monoid then the same construction need not work, indeed X≠ will in general not be preserved by the M-action, as it may collapse distinct points.",
+   "plain": "存在幺半群在有限集上的作用，使某个元素将两个不同点映成同一点，因此非对角补集不一定对作用封闭。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3356,
+    "at": "2026-12-13T15:08:48Z",
+    "module": "Audit.A3356",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3356.claim_6": {
+   "id": "A3356.claim_6",
+   "form": "A3356",
+   "paper": "2608.04526",
+   "user": "Taylor-Lai",
+   "label": "Example after Definition 2.1, Mod(A), decidability",
+   "original": "If A is an algebra then Mod(A) is decidable as for any module N the diagonal N → N × N ≃ N ⊕ N is split.",
+   "plain": "按含幺结合代数及左模理解。任意模 N 的二元直和以积坐标表示，存在从直和到直积的线性双射将第一余积注入变为对角线。这个构造对任意底环成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3356,
+    "at": "2026-12-13T15:08:48Z",
+    "module": "Audit.A3356",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3356.claim_7": {
+   "id": "A3356.claim_7",
+   "form": "A3356",
+   "paper": "2608.04526",
+   "user": "Taylor-Lai",
+   "label": "Example after Definition 2.1, Fin, FinG and Fun(G, Fin), distributivity",
+   "original": "Again, FinG is obviously distributive. The previous example can be generalized to Fun(G, Fin), where G is a groupoid.",
+   "plain": "任意群胚上的三个有限集值函子的标准分配映射逐对象为双射且在每条箭头下自然，因此是函子范畴的同构。空余积的情形逐对象为与空集的积。单对象平凡群胚和 BG 给出前两种例子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3356,
+    "at": "2026-12-13T15:08:48Z",
+    "module": "Audit.A3356",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
     }
    }
   }
