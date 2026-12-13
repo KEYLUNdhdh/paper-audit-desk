@@ -52607,6 +52607,83 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3265": {
+   "id": "A3265",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "issue": 3265,
+   "at": "2026-12-13T13:09:12Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Problem (TBS problem)",
+     "why": "原文第383-390行为待求任务而非命题：‘find the largest k subsets’未定义并列最大时的取舍以及少于 k 个极大 s-biplex 时的输出，且极大定义照第358行 ⊇ 包含等号情形而无实例。以谓词形式收录仍须伪造并列与不足时的约定，故不收，障碍已逐项点名。"
+    },
+    {
+     "label": "Theorem 1",
+     "why": "原文第403-405行只说 TBS problem is NP-hard，未在定理句内量化第384行的 k>0、s>0、θ_L,θ_R≥2s+1；Mathlib 无 NP-hard 与多项式归约框架。证明第448行 α′=α+(2s-1)n 与第478行 |P'|=α+2sn 不一致，且 BISPLEX 的精确尺寸决策问题与 TBS 的极大 top-k 优化问题不等价未建立，无法不加假设地忠实编码。"
+    },
+    {
+     "label": "Theorem 2",
+     "why": "主体第1177-1178行是 MVBP 运行时间 O(nΔγ_s^n) 的程序复杂度断言，依赖伪代码执行、分支树与时间模型，Mathlib 无此语义。其中 γ_s 的根句是依附于运行时间界的从属定义而非独立编号结论，按不分拆从句的口径不单独立项；且第1178行 γ_s=1.465 等等号为近似小数、非精确根值。"
+    },
+    {
+     "label": "Theorem 3",
+     "why": "主体第1986-1989行是 FastMVBP 运行时间 O(nΔ^{s+1}d_2^{s+1}γ_s^{d_2}) 的程序复杂度断言，依赖分解枚举、递归运行与时间模型，Mathlib 无此语义。γ_s 从属句不单独立项的理由同 Theorem 2，且第1990行小数等号仍为近似。"
+    },
+    {
+     "label": "PR1",
+     "why": "仅操作版：第656行在 X=C=∅ 时更新 S 并返回，依赖可变状态与递归调用。静态部分只是过程状态描述，不是独立数学结论，不分拆收录。"
+    },
+    {
+     "label": "PR2",
+     "why": "仅操作版：第658行以当前第 k 个解 S 为界返回，S 的更新规则未形式化。静态计数仅是包含关系，不作为独立 claim 分拆。"
+    },
+    {
+     "label": "PR3",
+     "why": "仅操作版：第661-662行满足条件即剪去全部分支，依赖递归覆盖语义；且正文第735行说反邻居 less than s 与算法第661行 ≤s 不一。静态加入性断言与 s-biplex 定义同源，不分拆为独立结论。"
+    },
+    {
+     "label": "PR4",
+     "why": "仅操作版：第665-668行在 P∪C 为 s-biplex 时更新并返回，并称由不触发 PR3 保证极大；依赖 PR3 流与第358行照印为空的极大定义，无独立静态语义。"
+    },
+    {
+     "label": "PR5",
+     "why": "仅操作版：第672行按运行中更新的 lb_L、lb_R 返回。静态部分是第717行包含关系的直接推论，与 Reduction 3 同源，不以分拆子句另立 claim。"
+    },
+    {
+     "label": "PR6",
+     "why": "仅操作版：第748行与第690行更新 P、参与 BR2 分支，依赖枢轴选择与过程状态；其‘必含反邻居集’静态读法还须使用严格极大性，而第358行极大定义照印为空，不能在不修定义的前提下独立成条。"
+    },
+    {
+     "label": "BR1",
+     "why": "仅操作版：第675-684行按任意排序 u_1..u_b（第767行）生成 s′+1 个递归分支。排序未定义为函数、分支为程序动作；不把依赖任意枚举的覆盖子句分拆成立项。"
+    },
+    {
+     "label": "BR2",
+     "why": "仅操作版：第685-691行选 C 中最大反邻居枢轴并分两支，含 PR6 更新；arg max 并列处理与递归语义未定义，不能以存在性句子替换程序行为。"
+    },
+    {
+     "label": "2-hop decomposition size and count assertions",
+     "why": "第1493-1494行断言子图大小 ≤d_2+s+1、数目 ≤(d_2Δ)^s。其前提第1494行 |N^3_{>η}(v_i)|+1≤d_2Δ 未证明，第1419行 d_2 定义印为集合而缺基数符号使指称不清，图距离与 2-跳退化序在轻量模块中无定义。修复定义即改变原文，故跳过。"
+    },
+    {
+     "label": "Progressive search covering assertion",
+     "why": "第1888行断言子区间并恰为 [θ_L,Δ_R^{(θ_R)}+s] 且覆盖全部极大 s-biplex。依赖第358行照印为空的极大定义、Δ^{(θ)} 的图论定义与第1876-1888行多次运行及早停语义，无静态独立命题可忠实替代。"
+    },
+    {
+     "label": "Diameter bound cited at line 379",
+     "why": "第379行的 Lemma 1 是引文 yu2023maximum 的直径 ≤3，不是本文自己的编号结论；仅注明排除，不计 claim。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -272147,6 +272224,258 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A3265.claim_1": {
+   "id": "A3265.claim_1",
+   "form": "A3265",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Hereditary property",
+   "original": "An s-biplex is hereditary -- any induced subgraph of the s-biplex remains an s-biplex. (line 354)",
+   "plain": "第262行有同一表述。第351行规定 s 为 positive integer，故限定 0<s。诱导子图即左右部各取子集 X'⊆X、Y'⊆Y。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3265,
+    "at": "2026-12-13T13:09:12Z",
+    "module": "Audit.A3265",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3265.claim_2": {
+   "id": "A3265.claim_2",
+   "form": "A3265",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Lemma 1",
+   "original": "Given a partial solution P=P_L∪P_R, each s-biplex induced by B⊇P satisfies |B_L|≤min_{u∈P_R}|N_G(u)|+s and |B_R|≤min_{u∈P_L}|N_G(u)|+s. (lines 1571-1574)",
+   "plain": "第351行给出 0<s。N_G(u) 为全图邻居集。min 上界在集合非空时等价于逐点全称上界；一边为空时原文 min 无定义，Lean 用 ∀ 的真空形式表达该读法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3265,
+    "at": "2026-12-13T13:09:12Z",
+    "module": "Audit.A3265",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3265.claim_3": {
+   "id": "A3265.claim_3",
+   "form": "A3265",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Lemma 2",
+   "original": "Given a partial solution P=P_L∪P_R and P_R (resp. P_L) is fixed, each s-biplex induced by B⊇P satisfies |B_L|≤|P_L|+|∩_{v∈P_R}N_{C_L}(v)|+Σ_{u_i∈P_R}min{s-|N̄_{P_L}(u_i)|,|N̄_{C_L}(u_i)|} (resp. |B_R|≤|P_R|+|∩_{v∈P_L}N_{C_R}(v)|+Σ_{u_i∈L}min{s-|N̄_{P_R}(u_i)|,|N̄_{C_R}(u_i)|}). (lines 1596-1602)",
+   "plain": "照印刷版审计：第二求和域的 L 按第305行是全图左部顶点集，Lean 以 Finset.univ 的 α 表示全图左部，不是 P_L，也不是当前子图内部的局部集；本条仅审计此字面结论，不能推广为 proof 第1611-1613行或 algorithm 中拟修的 P_L/Pμ∪Cμ 读法。第351行给出 0<s；第700行 P、C 不交写入左右两式；第1557行 ub 为 B 两侧有效上界写入 |B_L|≤ub_L、|B_R|≤ub_R；第1543-1546行与第717行给出 P⊆B⊆P∪C；第1589行给出 fixed 定义。整数减法不截断。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "KEYLUNdhdh",
+    "issue": 3265,
+    "at": "2026-12-13T13:09:12Z",
+    "module": "Audit.A3265",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3265.claim_4": {
+   "id": "A3265.claim_4",
+   "form": "A3265",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Lemma 3",
+   "original": "Given a partial solution P and a positive integer lb, each s-biplex induced by B⊇P such that |B|>lb satisfies |B_L|≥lb+1-ub_R, and |B_R|≥lb+1-ub_L. (lines 1632-1642)",
+   "plain": "第351行给出 0<s，第1634行给出 0<lb。|B|=|B_L|+|B_R|。ub_L、ub_R 按第1557行的定义即为单侧上界，其有效性 |B_L|≤ub_L、|B_R|≤ub_R 与证明第1647行一致，现写为前提。lb+1-ub 按整数表达。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3265,
+    "at": "2026-12-13T13:09:12Z",
+    "module": "Audit.A3265",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3265.claim_5": {
+   "id": "A3265.claim_5",
+   "form": "A3265",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Reduction 1",
+   "original": "If there exists a vertex u ∈ C_L (resp. u ∈ C_R) such that |N(u)|+s<lb_R (resp. |N(u)|+s<lb_L), then u is not included in any s-biplexes B with |B_R|≥lb_R (resp. |B_L|≥lb_L). (lines 1745-1749)",
+   "plain": "第351行给出 0<s。左右两版以合取表达。‘不被包含’等价于：B 为 s-biplex 且 u∈B 时对侧基数必小于相应 lb。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3265,
+    "at": "2026-12-13T13:09:12Z",
+    "module": "Audit.A3265",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3265.claim_6": {
+   "id": "A3265.claim_6",
+   "form": "A3265",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Reduction 3",
+   "original": "If |P_R|+|C_R|=lb_R (resp. |P_L|+|C_L|=lb_L), then P_R∪C_R (resp. P_L∪C_L) must be included by any s-biplex that contains P. (lines 1783-1785)",
+   "plain": "第351行给出 0<s。左端为两卡之和而非并集卡。按第700行 P、C 不交、 第717行分支语境和第1736行单侧界语境，B 满足 P⊆B⊆P∪C 且相关侧达到下界；每侧只要求相关下界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3265,
+    "at": "2026-12-13T13:09:12Z",
+    "module": "Audit.A3265",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3265.claim_7": {
+   "id": "A3265.claim_7",
+   "form": "A3265",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Reduction 4",
+   "original": "If either lb_L>ub_L or lb_R>ub_R, then there does not exist an s-biplex that contains P and meets the constraints. (lines 1799-1801)",
+   "plain": "第351行给出 0<s。满足约束按第1556-1558行译为两边基数分别在下界与上界之间，且 P⊆B、B 为 s-biplex。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3265,
+    "at": "2026-12-13T13:09:12Z",
+    "module": "Audit.A3265",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3265.claim_8": {
+   "id": "A3265.claim_8",
+   "form": "A3265",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Reduction 5",
+   "original": "Each pair of vertices u,v∈L (resp. u,v∈R) with |N(u)∩N(v)|<lb_R-2s (resp. |N(u)∩N(v)|<lb_L-2s) can not be simultaneously included in any s-biplex that meets the constraints. (lines 1804-1809)",
+   "plain": "第351行给出 0<s。左右两版合取。u、v 为任意一对同侧顶点，涵盖 u=v 的情形；公共邻居为全图交集过滤集；lb-2s 按整数表达。相关侧下界与 s-biplex 性是同节语境，不加无关上界或阈值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3265,
+    "at": "2026-12-13T13:09:12Z",
+    "module": "Audit.A3265",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3265.claim_9": {
+   "id": "A3265.claim_9",
+   "form": "A3265",
+   "paper": "2409.18473",
+   "user": "KEYLUNdhdh",
+   "label": "Reduction 2",
+   "original": "If there exists a vertex u∈P_L (resp. v ∈ P_R) such that |N(u)|=lb_R-s (resp. |N(v)|=lb_L-s), then N(u) (resp. N(v)) must be included in each s-biplex that contains P. Moreover, given that P⊇N(u), each vertex x∈C_L (resp. x ∈ C_R) such that |N̄_{P_R}(x)|>s is not included in any s-biplex that contains P. (lines 1752-1754)",
+   "plain": "一致读法：第1752行第一句是两个各自绑定的对称强制包含断言，左支以 u∈P_L、|N(u)|=lb_R-s 为前提并要求 |B_R|≥lb_R，右支以 v∈P_R、|N(v)|=lb_L-s 为前提并要求 |B_L|≥lb_L。Moreover 紧接附加在左点 u 分支：u 是第一句左支已绑定的见证，保留前件 P⊇N(u)，其后 x 取遍左右候选（Sum 的 inl∈C_L、inr∈C_R），两类都用明印的同一 P_R，不在 v 分支另造绑定、不改印下标。反邻居依第327行成员判据：w∈P_R 为 x 的反邻居当且仅当存在左点 l 使 x=inl l 且 e l w=false；故右点 x=inr 时该存在式恒假、前提恒假，此为推导结果而非硬编码空集。第351行 0<s，第700行 P∩C=∅，整数等式；排除结论由反邻居基数（第1759行）直接证出，不需要 lb 前提。本条不证明改印 P_L 的拟修版。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3265,
+    "at": "2026-12-13T13:09:12Z",
+    "module": "Audit.A3265",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
     }
    }
   }
