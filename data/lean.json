@@ -51841,6 +51841,35 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3259": {
+   "id": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "issue": 3259,
+   "at": "2026-12-13T12:55:10Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Conjecture 1.2",
+     "why": "著名的 Erdős–Turán 猜想（若 $\\sum_{n \\in A} 1/n = \\infty$ 则 $A$ 含任意长度等差数列），属于文中引言提及的未解决公开猜想，并非论文待证结论。"
+    },
+    {
+     "label": "Conjecture 9.1",
+     "why": "第 9 节末尾提出的高效非对称 Balog–Szemerédi–Gowers 公开猜想（作者明确作为未来改进 $\\epsilon$ 效率的开放问题留给读者），并非论文待证结论。"
+    },
+    {
+     "label": "Conjecture 9.2",
+     "why": "第 9 节末尾提出的无迭代直接获得 $N^{O(\\sigma)}$ 礼让度加法结构的公开猜想（作者明确作为开放问题留给读者），并非论文待证结论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -269182,6 +269211,658 @@
     "at": "2026-12-13T12:54:52Z",
     "module": "Audit.A3249",
     "name": "prove_claim_46",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_1": {
+   "id": "A3259.claim_1",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Theorem 1.1",
+   "original": "There exists an $\\epsilon > 0$, and $C < \\infty$ such that if $A \\subseteq F_3^N$ is a cap set, then $\\frac{|A|}{3^N} \\leq \\frac{C}{N^{1+\\epsilon}}$.",
+   "plain": "存在常数 $\\epsilon > 0$ 与实数 $C$，使得对任意正整数 $N \\ge 1$ 及 $\\mathbb{F}_3^N$ 中任意无三点共线子集（cap set，即不含两两互异且满足 $a+b+c=0$ 的三元组 $a,b,c \\in A$），均有 $|A|/3^N \\le C / N^{1+\\epsilon}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_2": {
+   "id": "A3259.claim_2",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Theorem 1.4",
+   "original": "There exists an $\\epsilon > 0$, and $C < \\infty$ such that if $A \\subseteq F_3^N$ is a cap set with no strong increments, then $\\frac{|A|}{3^N} \\leq \\frac{C}{N^{1+\\epsilon}}$.",
+   "plain": "存在常数 $\\epsilon > 0$ 与实数 $C$，使得对任意正整数 $N \\ge 1$ 及 $\\mathbb{F}_3^N$ 中任意按 Definition 1.3 印刷版无强增量（对每个余维数 $d \\le N/2$ 的线性子空间 $V \\le \\mathbb{F}_3^N$ 均有 $|A \\cap V|/|V| \\le \\rho + 20 d \\rho / N$，其中 $\\rho = |A|/3^N$，不含平移）的 cap set $A$，均有 $|A|/3^N \\le C / N^{1+\\epsilon}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_3": {
+   "id": "A3259.claim_3",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 2.1",
+   "original": "Let $S$ and $T$ be finite sets and $\\rho$ a map $\\rho: S \\longrightarrow T$. Let $P$ be the set of pairs $P = \\{(s_1, s_2): \\rho(s_1) = \\rho(s_2)\\}$. Then $|P| \\geq \\frac{|S|^2}{|T|}$.",
+   "plain": "设 $S, T$ 为有限集，$\\rho : S \\to T$ 为映射，$P = \\{(s_1, s_2) \\in S \\times S : \\rho(s_1) = \\rho(s_2)\\}$，则 $|P| \\ge |S|^2 / |T|$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_4": {
+   "id": "A3259.claim_4",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 2.2",
+   "original": "Let $(X,m)$ be a measure space with total measure $M$. Let $A_1, \\dots, A_k$ be measurable subsets of $X$ and $0 < \\rho < 1$ be a number (the density), so that $m(A_j) \\gtrsim \\rho M$ for each $j$. Suppose $k \\gg \\frac{1}{\\rho}$. Then $\\sum_{j=1}^k \\sum_{l \\neq j} m(A_j \\cap A_l) \\gtrsim k^2 \\rho^2 M$.",
+   "plain": "对任意下界系数 $c_1 > 0$，存在常数 $K > 0$ 与 $c_2 > 0$，使得对任意总测度有限的测度空间 $(X, m)$（总测度 $M = m(X)$）、任意 $0 < \\rho < 1$ 及任意满足 $k \\ge K/\\rho$ 的 $k$ 个可测子集 $A_1, \\dots, A_k \\subseteq X$，若每个 $A_j$ 满足 $m(A_j) \\ge c_1 \\rho M$，则 $\\sum_{j=1}^k \\sum_{l \\neq j} m(A_j \\cap A_l) \\ge c_2 k^2 \\rho^2 M$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_5": {
+   "id": "A3259.claim_5",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 2.3",
+   "original": "Let $M_1, \\dots, M_K > 0$ be real numbers and let $R > 0$ be a real number. Suppose that $M_j \\leq R N^\\mu$ for each $j$ and suppose that $\\sum_{j=1}^K M_j \\geq R K N^{-\\mu}$. Then there exists a subset $J$ of $\\{1, \\dots, K\\}$ with $|J| \\gtrsim N^{-O(\\mu)} K$ so that for each $j \\in J$, we have $M_j \\gtrsim N^{-O(\\mu)} R$.",
+   "plain": "存在通用正常数 $c_1, c_2, C_1, C_2 > 0$，使得对任意正实数 $N > 0, R > 0$、实数 $\\mu$、自然数 $K$ 及正实数 $M_1, \\dots, M_K > 0$，若对每个 $j$ 有 $M_j \\le R N^\\mu$ 且 $\\sum_{j=1}^K M_j \\ge R K N^{-\\mu}$，则存在子集 $J \\subseteq \\{1, \\dots, K\\}$ 满足 $|J| \\ge c_1 N^{-C_1 \\mu} K$ 且对每个 $j \\in J$ 有 $M_j \\ge c_2 N^{-C_2 \\mu} R$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_6": {
+   "id": "A3259.claim_6",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 4.2",
+   "original": "Let $x_1, x_2, x_3,$ and $x_4$ be non-zero elements of $F_3^N$. Then the expression $\\sum_{y \\in F_3^N} \\prod_{\\alpha=1}^4 (1_{H_{x_\\alpha}}(y) - \\frac{1}{3}) \\lesssim 3^N$. Moreover it vanishes unless an equality of the form $\\pm x_1 \\pm x_2 \\pm x_3 \\pm x_4 = 0$ holds.",
+   "plain": "存在通用正常数 $C > 0$，使得对任意 $N \\in \\mathbb{N}$、$\\mathbb{F}_3^N$ 中任意四个非零向量 $x_1, x_2, x_3, x_4$ 以及分别以 $x_\\alpha$ 为法向量的仿射超平面 $H_{x_\\alpha} = \\{y \\in \\mathbb{F}_3^N : y \\cdot x_\\alpha = c_\\alpha\\}$，和式 $\\sum_{y \\in \\mathbb{F}_3^N} \\prod_{\\alpha=1}^4 (1_{H_{x_\\alpha}}(y) - 1/3)$ 不超过 $C \\cdot 3^N$；并且若不存在符号选择 $s_1, s_2, s_3, s_4 \\in \\{1, -1\\}$ 使得 $\\sum_{\\alpha=1}^4 s_\\alpha x_\\alpha = 0$，则该和式严格等于 $0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_7": {
+   "id": "A3259.claim_7",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1",
+   "original": "Let $m > 2$. Then $\\frac{E_4(\\Delta)^{m-1}}{|\\Delta|^{m-2}} \\leq E_{2m}(\\Delta)$. Suppose $m > 3$. Then $\\frac{E_8(\\Delta)^{\\frac{m-1}{3}}}{|\\Delta|^{\\frac{m-4}{3}}} \\leq E_{2m}(\\Delta)$.",
+   "plain": "对任意 $N \\in \\mathbb{N}$、子集 $\\Delta \\subseteq \\mathbb{F}_3^N$ 及自然数 $m$（其中 $E_{2m}(\\Delta)$ 为满足 $x_1+\\dots+x_m = x_{m+1}+\\dots+x_{2m}$ 的 $2m$-元组个数）：若 $m > 2$，则 $E_4(\\Delta)^{m-1} / |\\Delta|^{m-2} \\le E_{2m}(\\Delta)$；若 $m > 3$，则 $E_8(\\Delta)^{(m-1)/3} / |\\Delta|^{(m-4)/3} \\le E_{2m}(\\Delta)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_8": {
+   "id": "A3259.claim_8",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 5.6",
+   "original": "A set $S$ of size $d$ and nullity $k$ has $E_{2m}(S) \\lesssim C_m k^{2m}$.",
+   "plain": "按印刷版形式化 Section 5 末尾无标号引理（Lemma 5.6）：对每个 $m \\ge 1$，存在仅依赖于 $m$ 的常数 $C_m$，使得 $\\mathbb{F}_3^N$ 中任意基数为 $d$、零化度为 $k$（即 $\\dim(\\operatorname{span}(S)) = d - k$）的子集 $S$ 满足 $E_{2m}(S) \\le C_m k^{2m}$。该印刷版陈述不成立：文中将 $E_{2m}(S)$ 定义为所有满足 $x_1+\\dots+x_m = x_{m+1}+\\dots+x_{2m}$ 的 $2m$-元组数（包含全部平凡对角元组 $(x_1,\\dots,x_m,x_1,\\dots,x_m)$），故恒有 $E_{2m}(S) \\ge |S|^m = d^m$；取 $m=2, k=1$ 以及 $S = \\{e_0, \\dots, e_{N-1}, 2e_0\\} \\subseteq \\mathbb{F}_3^N$（基数 $d=N+1$，张成维数 $N$，零化度 $k=1$），随着 $N$ 增大有 $E_4(S) \\ge (N+1)^2 \\to \\infty$，不可能被与 $d$ 无关的常数 $C_2 \\cdot 1^4 = C_2$ 所控制（在 $k=0$ 时更有 $E_{2m}(S) \\ge d^m > 0 = C_m \\cdot 0^{2m}$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_9": {
+   "id": "A3259.claim_9",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 8.1",
+   "original": "$\\sum_{x \\in F_3^N} |\\hat{A}(x)|^2 = 3^{-N} |A|$.",
+   "plain": "对任意 $N \\in \\mathbb{N}$ 及子集 $A \\subseteq \\mathbb{F}_3^N$，记 $\\hat{A}(x) = 3^{-N} \\sum_{a \\in A} e(a \\cdot x)$，则 Plancherel 恒等式 $\\sum_{x \\in \\mathbb{F}_3^N} |\\hat{A}(x)|^2 = 3^{-N} |A|$ 成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_10": {
+   "id": "A3259.claim_10",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 8.2",
+   "original": "$\\sum_{h \\in H} |\\hat{A}(h)|^2 = |H| 3^{-2N} \\sum_{v \\in V} |A_{H,v}|^2$. Moreover $\\sum_{h \\neq 0 \\in H} |\\hat{A}(h)|^2 = |H| 3^{-2N} \\sum_{v \\in V} (|A_{H,v}| - \\frac{|A|}{|H|})^2$.",
+   "plain": "设 $H \\le \\mathbb{F}_3^N$ 为线性子空间，$H^\\perp$ 为其零化子，$V \\le \\mathbb{F}_3^N$ 为与 $H$ 同维且满足 $V + H^\\perp = \\mathbb{F}_3^N$ 的子空间，纤维定义为 $A_{H,v} = A \\cap (H^\\perp + v)$。则对任意 $A \\subseteq \\mathbb{F}_3^N$ 有 $\\sum_{h \\in H} |\\hat{A}(h)|^2 = |H| 3^{-2N} \\sum_{v \\in V} |A_{H,v}|^2$，且 $\\sum_{h \\in H, h \\neq 0} |\\hat{A}(h)|^2 = |H| 3^{-2N} \\sum_{v \\in V} (|A_{H,v}| - |A|/|H|)^2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_11": {
+   "id": "A3259.claim_11",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 8.3",
+   "original": "With $H$, $K$, $V$, and $W$ as above, $\\sum_{k \\neq 0 \\in K} |\\hat{A}(k)|^2 = \\sum_{h \\neq 0 \\in H} |\\hat{A}(h)|^2 + \\frac{1}{|H|} \\sum_{v \\in V} \\sum_{k \\neq 0 \\in K / H} |\\hat{A}_{H,v}(k)|^2$.",
+   "plain": "设 $H \\le K \\le \\mathbb{F}_3^N$，$V$ 与 $H$ 同维且 $V + H^\\perp = \\mathbb{F}_3^N$，$W$ 与 $K$ 同维且 $W + K^\\perp = \\mathbb{F}_3^N$ 且 $V \\le W$。对 $v \\in V$ 及 $w \\in \\mathbb{F}_3^N / H$ 定义纤维傅里叶变换 $\\hat{A}_{H,v}(w) = (|H|/3^N) \\sum_{a \\in A_{H,v}} e((a - v) \\cdot w)$。则对任意 $A \\subseteq \\mathbb{F}_3^N$ 有 $\\sum_{k \\in K, k \\neq 0} |\\hat{A}(k)|^2 = \\sum_{h \\in H, h \\neq 0} |\\hat{A}(h)|^2 + |H|^{-1} \\sum_{v \\in V} \\sum_{k \\in K/H, k \\neq 0} |\\hat{A}_{H,v}(k)|^2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_12": {
+   "id": "A3259.claim_12",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 2.4",
+   "original": "Let $B,C \\subset F_3^N$ so that there are at least $N^{-\\eta} |B| |C|^2$ additive quadruples of the form $b_1+c_1=b_2+c_2$ with $b_1,b_2 \\in B$ and $c_1,c_2 \\in C$. Let $L = \\frac{|B|}{|C|}$, and assume $L \\lesssim N^{10}$. Then there exists $\\mu$ depending only on $\\eta$, with $\\mu \\rightarrow 0$ as $\\eta \\rightarrow 0$, and there exist an $\\mu$-additively closed set $K \\subset F_3^N$ and a set $X \\subset F_3^N$ with $|X| \\lesssim N^{O(\\mu)} \\frac{|B|}{|C|}$, so that $|B \\cap (X+K)| \\gtrsim N^{-O(\\mu)} |B|$, and an element $x \\in F_3^N$ so that $|C \\cap (x+K)| \\gtrsim N^{-O(\\mu)} |C|$. In particular, the last inequality implies $|K| \\gtrsim N^{-O(\\mu)} |C|$.",
+   "plain": "非对称 Balog–Szemerédi–Gowers 引理：对任意正常数 $C_L > 0$，存在非负函数 $f$（满足 $\\lim_{t \\to 0^+} f(t) = 0$）及通用正常数 $c_1, c_2, c_3, c_4, C_1, C_2, C_3, C_4 > 0$，使得对任意 $N \\ge 1$、$\\eta > 0$ 与非空子集 $B, C \\subseteq \\mathbb{F}_3^N$，若满足 $b_1 + c_1 = b_2 + c_2$ 的四元组数至少为 $N^{-\\eta} |B| |C|^2$ 且 $|B|/|C| \\le C_L N^{10}$，则取 $\\mu = f(\\eta)$，存在子集 $K, X \\subseteq \\mathbb{F}_3^N$ 与向量 $x \\in \\mathbb{F}_3^N$ 使得 $|K - K| \\le c_1 N^{C_1 \\mu} |K|$、$|X| \\le c_2 N^{C_2 \\mu} |B|/|C|$、$|B \\cap (X + K)| \\ge c_3 N^{-C_3 \\mu} |B|$、$|C \\cap (x + K)| \\ge c_4 N^{-C_4 \\mu} |C|$ 且 $|K| \\ge c_4 N^{-C_4 \\mu} |C|$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该引理为 Tao–Vu [TV06, Lemma 2.35] 的非对称 Balog–Szemerédi–Gowers 定理，正文未给证明且 Mathlib v4.36.0 尚无图论 Balog–Szemerédi–Gowers 路径计数与 Ruzsa 三角不等式覆盖工具；已检验 $N=1$ 及极端基数情形均成立，未发现反例。"
+  },
+  "A3259.claim_13": {
+   "id": "A3259.claim_13",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Theorem 2.5",
+   "original": "A $\\mu$ additively closed set is contained in a subspace of dimension $N^{O(\\mu)}$.",
+   "plain": "按印刷版形式化有限特征 Freiman 定理（Theorem 2.5）：对任意 $\\mu$-加法闭定义中的常数 $c_1, C_1 > 0$，存在常数 $c_2, C_2 > 0$，使得对任意 $N \\ge 1$、$0 < \\mu \\le 1$ 及满足 $|B - B| \\le c_1 N^{C_1 \\mu} |B|$ 的子集 $B \\subseteq \\mathbb{F}_3^N$，均存在线性子空间 $H \\le \\mathbb{F}_3^N$ 包含 $B$ 且 $\\dim H \\le c_2 N^{C_2 \\mu}$。该印刷版陈述不成立：原文漏写了 $|B|$ 的多项式上界条件或维数上界中的 $+ \\log_3 |B|$ 项；取 $c_1 = C_1 = 1$、$\\mu = \\min(1/(2C_2), 1)$、$N = \\lceil c_2^2 \\rceil + 2$ 以及全空间 $B = \\mathbb{F}_3^N$，则 $|B - B| = |B| \\le N^\\mu |B|$，但任何包含 $B$ 的子空间必为 $\\mathbb{F}_3^N$，其维数 $N > c_2 N^{1/2} \\ge c_2 N^{C_2 \\mu}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_14": {
+   "id": "A3259.claim_14",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 3.2",
+   "original": "If $A$ is a capset, then $\\sum_{x \\neq 0} |\\hat{A}(x)|^3 \\gtrsim \\rho^3$. Moreover, $\\sum_{x \\in \\Delta} |\\hat{A}(x)|^3 \\gtrsim \\rho^3$, and $N^3 \\lesssim |\\Delta| \\lesssim N^{3 + 3\\epsilon}$.",
+   "plain": "在 Section 3 全局约定下（$A \\subseteq \\mathbb{F}_3^N$ 为无强增量且满足 $|A|/3^N \\ge c_0 / N^{1+\\epsilon}$ 的大 cap set，$\\rho = |A|/3^N$），对任意 $\\epsilon > 0, c_0 > 0$，存在谱阈值常数 $c_\\Delta > 0$（对应正文第 447 行适当选取 $\\Delta = \\{x \\neq 0 : |\\hat{A}(x)| \\ge c_\\Delta \\rho^2\\}$ 中的隐含常数）与正常数 $c_1, c_2, c_3, C_3 > 0$，使得对所有 $N \\ge 1$ 及满足条件的 $A$ 均有 $\\sum_{x \\neq 0} |\\hat{A}(x)|^3 \\ge c_1 \\rho^3$、$\\sum_{x \\in \\Delta} |\\hat{A}(x)|^3 \\ge c_2 \\rho^3$ 与 $c_3 N^3 \\le |\\Delta| \\le C_3 N^{3 + 3\\epsilon}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_15": {
+   "id": "A3259.claim_15",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 3.3",
+   "original": "Let $A$ be a set without strong increments. Let $\\Delta$ be the spectrum, as in Definition 3.1. Then for any subspace $W$ of $F_3^N$ having dimension $d \\leq \\frac{N}{2}$, we have $|\\Delta \\cap W| \\lesssim d N^{1 + 2 \\epsilon}$. Moreover for such a subspace $W$, we have the estimate $\\sum_{w \\neq 0 \\in W} |\\hat{A}(w)|^2 \\lesssim \\rho^2 \\frac{d}{N}$.",
+   "plain": "按印刷版形式化 Proposition 3.3（结合第 403–404 行明确声明本命题不假设 $A$ 是 cap set，以及 Definition 1.3 印刷版仅对线性子空间 $V$ 限制无强增量）：对任意 $\\epsilon, c_0, c_\\Delta > 0$，存在正常数 $C_1, C_2 > 0$，使得对任意 $N \\ge 1$、无强增量且满足 $|A|/3^N \\ge c_0 / N^{1+\\epsilon}$ 的子集 $A \\subseteq \\mathbb{F}_3^N$ 以及任意维数 $d \\le N/2$ 的线性子空间 $W \\le \\mathbb{F}_3^N$，有 $|\\Delta \\cap W| \\le C_1 d N^{1+2\\epsilon}$ 且 $\\sum_{w \\in W, w \\neq 0} |\\hat{A}(w)|^2 \\le C_2 \\rho^2 d / N$。该印刷版陈述不成立：由于 Definition 1.3 漏写了仿射平移，取 $\\epsilon=1, c_0=1/3, c_\\Delta=1$、$N = \\lceil C_2 \\rceil + 2$、仿射超平面 $A = \\{y \\in \\mathbb{F}_3^N : y_0 = 1\\}$（密度 $\\rho = 1/3$）及一维子空间 $W = \\operatorname{span}\\{e_0\\}$（$d=1 \\le N/2$），对所有线性子空间 $V$ 均有 $|A \\cap V|/|V| \\in \\{0, 1/3\\} \\le \\rho + 20 d \\rho / N$，但 $|\\hat{A}(e_0)|^2 = 1/9 = \\rho^2 > C_2 \\rho^2 / N$，与第二条估计矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_16": {
+   "id": "A3259.claim_16",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 4.1",
+   "original": "Let $A$ be a large cap set. Let $\\Delta$ be the spectrum of $A$ and let $\\Delta'$ be any symmetric subset of $\\Delta$ with $|\\Delta'| \\geq \\frac{1}{2} |\\Delta|$. Let $E_4(\\Delta')$ be the number of additive quadruplets $x_1+x_2=x_3+x_4$ with $x_1,x_2,x_3,x_4 \\in \\Delta'$. Then $E(\\Delta') \\gtrsim \\frac{|\\Delta|^4}{N^{5 + 5 \\epsilon}}$.",
+   "plain": "对任意 $\\epsilon, c_0, c_\\Delta > 0$，存在正常数 $c > 0$，使得对任意 $N \\ge 1$ 及无强增量的大 cap set $A \\subseteq \\mathbb{F}_3^N$（$|A|/3^N \\ge c_0 / N^{1+\\epsilon}$），记其谱 $\\Delta = \\{x \\neq 0 : |\\hat{A}(x)| \\ge c_\\Delta \\rho^2\\}$，对任意满足 $|\\Delta'| \\ge |\\Delta|/2$ 的对称子集 $\\Delta' \\subseteq \\Delta$，其加法四元组能量满足 $E_4(\\Delta') \\ge c |\\Delta|^4 / N^{5 + 5\\epsilon}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_17": {
+   "id": "A3259.claim_17",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 5.3",
+   "original": "If $\\Delta$ is the spectrum of a large cap set without strong increments then $\\Delta$ is not additively smoothing.",
+   "plain": "按 Definition 5.2（存在 $\\sigma > 30\\epsilon$ 使 $E_8(\\Delta) \\gg N^{15+\\sigma}$ 称为加法平滑）取否定：对任意 $\\epsilon, c_0, c_\\Delta > 0$ 与任意 $\\sigma > 30\\epsilon$，存在正常数 $C > 0$，使得对所有 $N \\ge 1$ 及无强增量的大 cap set $A \\subseteq \\mathbb{F}_3^N$（$|A|/3^N \\ge c_0 / N^{1+\\epsilon}$），其谱 $\\Delta$ 的八元组加法能量满足 $E_8(\\Delta) \\le C N^{15 + \\sigma}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_18": {
+   "id": "A3259.claim_18",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 5.5",
+   "original": "A random selection $S$ of size $d$ from the spectrum $\\Delta$ has nullity at least $k$ with probability $\\lesssim 2^{-k}$.",
+   "plain": "对任意 $\\epsilon, c_0, c_\\Delta, c_d > 0$，存在正常数 $C > 0$，使得对所有 $N \\ge 1$、无强增量大 cap set $A \\subseteq \\mathbb{F}_3^N$（$|A|/3^N \\ge c_0 / N^{1+\\epsilon}$）的谱 $\\Delta$ 以及任意满足 $1 \\le d \\le c_d N^{1-\\epsilon}$ 且 $d \\le |\\Delta|$ 的 $d$ 和任意 $k \\in \\mathbb{N}$，从 $\\Delta$ 中无放回均匀随机抽取 $d$ 元子集 $S$ 时，其零化度至少为 $k$（即 $\\dim(\\operatorname{span}(S)) + k \\le d$）的概率不超过 $C \\cdot 2^{-k}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_19": {
+   "id": "A3259.claim_19",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 6.1",
+   "original": "Let $\\Delta$ be the spectrum of a large capset with no strong increments. There is a subset $\\Delta'$ of $\\Delta$ so that $\\Delta'$ is a robust additively non-smoothing set of strength $O(\\epsilon)$.",
+   "plain": "存在通用正常数 $C_{\\mathrm{str}} > 0$，使得对任意 $\\epsilon, c_0 > 0$，存在谱阈值 $c_\\Delta > 0$ 及稳健非加法平滑集参数 $p$，使得对所有 $N \\ge 1$ 及无强增量大 cap set $A \\subseteq \\mathbb{F}_3^N$（$|A|/3^N \\ge c_0 / N^{1+\\epsilon}$），其谱 $\\Delta$ 含有一个子集 $\\Delta' \\subseteq \\Delta$，该子集为强度 $C_{\\mathrm{str}} \\epsilon$ 的稳健非加法平滑集（满足对称性、基数界 $N^3 \\lesssim |\\Delta'| \\lesssim N^{3+\\delta}$、所有占 $3/5$ 以上对称子集的 $E_4$ 下界、$E_8$ 上界及每元素参与带符号四元组数上界）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3259.claim_20": {
+   "id": "A3259.claim_20",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 6.3",
+   "original": "Given a robust additively non-smoothing set $\\Delta$ of strength $\\delta$ we may find $G \\subset \\Delta \\times \\Delta$, and $D \\subset \\Delta - \\Delta$ and $\\alpha \\geq 0$ so that $(\\Delta, G, D)$ is an additive structure at height $\\alpha$ and ambiguity $O(\\delta)$.",
+   "plain": "对任意稳健非加法平滑集常数参数 $p$，存在通用正常数 $C_{\\mathrm{amb}} > 0$，使得对任意 $\\delta > 0$ 存在加法结构常数参数 $q$，对任意 $N \\ge 1$ 及强度 $\\delta$ 的稳健非加法平滑集 $\\Delta \\subseteq \\mathbb{F}_3^N$，均可找到 $G \\subseteq \\Delta \\times \\Delta$、$D \\subseteq \\mathbb{F}_3^N$ 与高度 $\\alpha \\ge 0$，使 $(\\Delta, G, D)$ 成为高度 $\\alpha$、模糊度 $C_{\\mathrm{amb}} \\delta$ 的加法结构（Definition 6.2）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明需要对差集重数 $m(x)$ 在 $\\log N$ 个二进尺度上作鸽巢分解、再调用大族原理（Lemma 2.3）并对 $D$ 做随机/抽样稀疏化以同时精确匹配 $|G| \\sim N^{6-\\alpha-\\eta}$ 与高度数元素数下界，当前形式化尚未完成二进分解与稀疏化引理；已检验 $N=1$ 及典型模型 $\\Delta = H + \\Lambda$，未发现反例。"
+  },
+  "A3259.claim_21": {
+   "id": "A3259.claim_21",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 6.5",
+   "original": "Given an additive structure $(\\Delta, G, D)$ at height $\\alpha$ and with ambiguity $\\eta$ either it has comity $\\mu$ or there is an additive structure $(\\Delta, G', D')$ with height $\\beta - 1 < \\alpha - \\mu$ and ambiguity $O(\\eta)$.",
+   "plain": "对任意输入加法结构参数 $p$，存在通用正常数 $C_{\\mathrm{amb}} > 0$，使得对任意 $\\eta > 0, \\mu > 0$ 存在输出加法结构参数 $q$ 与礼让度常数 $c_{\\mathrm{pair}}, c_{\\mathrm{int}} > 0$，对任意 $N \\ge 1$、$\\alpha \\ge 0$ 及高度 $\\alpha$、模糊度 $\\eta$ 的加法结构 $(\\Delta, G, D)$，要么它具有礼让度 $\\mu$（Definition 6.4），要么存在实数 $\\beta$（满足 $\\beta - 1 < \\alpha - \\mu$）与子集 $G', D'$ 使得 $(\\Delta, G', D')$ 为高度 $\\beta - 1$、模糊度 $C_{\\mathrm{amb}} \\eta$ 的加法结构。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明需对交集和 $K(\\Delta, G, D)$ 做二进鸽巢得到尺度 $\\beta$，再两次调用 Cauchy–Schwarz（Lemma 2.1）结合 $E_8(\\Delta) \\lesssim N^{15+\\eta}$ 排除 $\\beta < 1 - O(\\eta)$ 并导出新差集 $D'$ 与图 $G'$ 的精确重数和度数下界，构造过程繁复且尚未在 Lean 中完成；已检查结构模型 $\\Delta = H + \\Lambda$ 未见反例。"
+  },
+  "A3259.claim_22": {
+   "id": "A3259.claim_22",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Corollary 6.6",
+   "original": "Given an additive structure $(\\Delta, G, D)$ at height $\\alpha$ and with ambiguity $\\eta$ there is an additive structure $(\\Delta, G, D)$ at height $\\alpha' \\leq \\alpha$ with ambiguity $\\mu$ and comity $\\mu$ with $\\mu \\lesssim \\frac{1}{\\log(1/\\eta)}$.",
+   "plain": "对任意输入加法结构参数 $p$，存在正常数 $C_\\mu > 0$，使得对任意 $0 < \\eta < 1$ 存在 $0 < \\mu \\le C_\\mu / \\log(1/\\eta)$、输出加法结构参数 $q$ 与礼让度常数 $c_{\\mathrm{pair}}, c_{\\mathrm{int}} > 0$，对任意 $N \\ge 1$、$\\alpha \\ge 0$ 及高度 $\\alpha$、模糊度 $\\eta$ 的加法结构 $(\\Delta, G, D)$，均存在高度 $\\alpha' \\le \\alpha$、模糊度和礼让度均为 $\\mu$ 的加法结构 $(\\Delta, G', D')$（注：原文结论中将输出结构重名记为 $(\\Delta, G, D)$，此处按语义存在量词记为 $G', D'$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该推论通过最多 $O(1/\\mu)$ 次迭代调用未证的 Lemma 6.5（claim_21）得到，每步模糊度按固定常数倍增长并在 $O(\\log(1/\\eta))$ 步内终止；依赖未证的 claim_21，已核验参数范围 $0 < \\eta < 1$ 无对数边界问题，未发现反例。"
+  },
+  "A3259.claim_23": {
+   "id": "A3259.claim_23",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 6.7",
+   "original": "Let $(\\Delta, G, D)$ be an additive structure with height $\\alpha$ and ambiguity and comity $\\mu$. Then there is a subset $B \\subset \\Delta$ with $|B| \\gtrsim N^{3-\\alpha-O(\\mu)}$ so that there is a set $H \\subset B \\times B$ with $|H| \\gtrsim N^{-O(\\mu)} |B|^2$, so that for any $(b,c) \\in H$, the difference $b-c$ has $N^{1+\\alpha - O(\\mu)}$ representations in $\\Delta \\times \\Delta$.",
+   "plain": "对任意加法结构参数 $p$ 与礼让度常数 $c_{\\mathrm{pair}}, c_{\\mathrm{int}} > 0$，存在通用指数常数 $C_1, C_2, C_3 > 0$，使得对任意 $\\mu > 0$ 存在系数 $c_1, c_2, c_3 > 0$，对任意 $N \\ge 1$、$\\alpha \\ge 0$ 及高度 $\\alpha$、模糊度与礼让度均为 $\\mu$ 的加法结构 $(\\Delta, G, D)$，均存在子集 $B \\subseteq \\Delta$ 与 $H \\subseteq B \\times B$，满足 $|B| \\ge c_1 N^{3 - \\alpha - C_1 \\mu}$、$|H| \\ge c_2 N^{-C_2 \\mu} |B|^2$，且对任意 $(b, c) \\in H$，差 $b - c$ 在 $\\Delta \\times \\Delta$ 中至少有 $c_3 N^{1 + \\alpha - C_3 \\mu}$ 个表示。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明需在礼让度对集合上连续两次使用鸽巢原理固定 $x \\in D$ 与 $a \\in \\Delta$ 构造 $B = a - Y$，再在 $\\Delta_G[x]$ 上调用 Carbery 引理（Lemma 2.2）和大族原理（Lemma 2.3）抽取稠密对集 $H \\subseteq B \\times B$，形式化中的多重双计数与系数追踪尚未完成；在模型 $\\Delta = H + \\Lambda$ 上验证无反例。"
+  },
+  "A3259.claim_24": {
+   "id": "A3259.claim_24",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 6.8",
+   "original": "Let $\\Delta$ be a robust additively non-smoothing set of strength $\\delta$. Choose $\\mu \\sim \\frac{1}{\\log(1/\\delta)}$. Then for some $0 \\leq \\alpha \\leq 1$, there is an additive structure $(\\Delta, G, D)$ of height $\\alpha$ and ambiguity $\\mu$ and disjoint subsets $B_1, \\dots, B_K$ of $\\Delta$ with each $B_j$ satisfying $|B_j| \\lesssim N^{3-\\alpha + O(\\mu)}$ so that $G \\subset \\bigcup_{j=1}^K B_j \\times B_j$. Note that since we are requiring that $(\\Delta, G, D)$ be an additive structure, this requires $|G| \\gtrsim N^{6-\\alpha - O(\\mu)}$ which implies $K \\gtrsim N^{\\alpha - O(\\mu)}$.",
+   "plain": "对任意稳健非加法平滑集参数 $p$，存在通用正常数 $c_\\mu, C_\\mu, C_1, C_2 > 0$，使得对任意 $0 < \\delta < 1$，存在 $\\mu \\in [c_\\mu / \\log(1/\\delta), C_\\mu / \\log(1/\\delta)]$、加法结构参数 $q$ 及正常数 $C_B, c_K > 0$，对任意 $N \\ge 1$ 及强度 $\\delta$ 的稳健非加法平滑集 $\\Delta \\subseteq \\mathbb{F}_3^N$，均存在高度 $0 \\le \\alpha \\le 1$、高度 $\\alpha$ 且模糊度 $\\mu$ 的加法结构 $(\\Delta, G, D)$ 与两两不交子集 $B_1, \\dots, B_K \\subseteq \\Delta$，满足 $|B_j| \\le C_B N^{3 - \\alpha + C_1 \\mu}$、$G \\subseteq \\bigcup_{j=1}^K B_j \\times B_j$ 且 $K \\ge c_K N^{\\alpha - C_2 \\mu}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖在 $\\Delta \\setminus (B_1 \\cup -B_1)$ 上反复贪心迭代调用尚未证出的 Proposition 6.3（claim_20）、Corollary 6.6（claim_22）与 Lemma 6.7（claim_23），并对不同块的高度 $\\alpha$ 做二进鸽巢统一；已检验 $0 < \\delta < 1$ 与典型分块模型未发现反例。"
+  },
+  "A3259.claim_25": {
+   "id": "A3259.claim_25",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 6.9",
+   "original": "There is a function $f:[0,1] \\longrightarrow [0,\\infty)$ with $\\lim_{t \\longrightarrow 0} f(t)=0$, so that the following holds. Let $(\\Delta',G,D)$ be a $\\mu$-full stylized $\\rho$-structure which is $\\tau$-energetic and has ambiguity and comity $\\mu$. Then there is an $f(\\mu)$ additively closed set $K$ with $|K| \\gtrsim N^{\\tau-f(\\mu)}$ and a set $X$ so that $|X| \\lesssim N^{f(\\mu)} \\frac{|\\Delta'|}{|K|}$, so that $|\\Delta' \\cap (X+K)| \\gtrsim N^{\\rho-f(\\mu)}$.",
+   "plain": "对任意风格化结构参数 $p$，存在非负函数 $f$（满足 $\\lim_{t \\to 0^+} f(t) = 0$）及正常数 $c_{\\mathrm{ac}}, C_{\\mathrm{ac}}, c_K, C_X, c_{\\mathrm{cov}} > 0$，使得对任意 $N \\ge 1$、$\\rho > 0$、$\\tau \\ge 0$、$0 < \\mu \\le 1$ 及具有模糊度与礼让度 $\\mu$ 的 $\\mu$-满、$\\tau$-energetic 风格化 $\\rho$-结构 $(\\Delta', G, D)$，均存在 $f(\\mu)$-加法闭子集 $K \\subseteq \\mathbb{F}_3^N$ 与子集 $X \\subseteq \\mathbb{F}_3^N$，满足 $|K - K| \\le c_{\\mathrm{ac}} N^{C_{\\mathrm{ac}} f(\\mu)} |K|$、$|K| \\ge c_K N^{\\tau - f(\\mu)}$、$|X| \\le C_X N^{f(\\mu)} |\\Delta'| / |K|$ 且 $|\\Delta' \\cap (X + K)| \\ge c_{\\mathrm{cov}} N^{\\rho - f(\\mu)}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明先经鸽巢原理与 Cauchy–Schwarz 在 $\\Delta'$ 与 $\\Delta'_G[x]$ 间构造 $N^{\\rho + 2\\tau - O(\\mu)}$ 个加法四元组，随后直接调用未在 Mathlib 中形式化的非对称 Balog–Szemerédi–Gowers 引理（Lemma 2.4 / claim_12）；已检验 $\\Delta' = X + K$ 典型模型未发现反例。"
+  },
+  "A3259.claim_26": {
+   "id": "A3259.claim_26",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Theorem 6.10",
+   "original": "Let $\\Delta$ be a robust additively non-smoothing set of strength $\\delta$. As before choose $\\mu \\sim \\frac{1}{\\log(1/\\delta)}$. There is $f:[0,1] \\longrightarrow [0,\\infty)$ with $\\lim_{t \\longrightarrow 0} f(t) =0$, so that for some $\\gamma \\geq 0$, there is an $f(\\mu)$-additively closed set $K$ with $|K| \\gtrsim N^{1+\\gamma - f(\\mu)}$, contained in $\\Delta$. In the event that we must have $\\gamma=O(f(\\mu))$, for some $0 \\leq \\alpha \\leq 1$, we may find pairwise disjoint subsets $B_1,\\dots,B_M \\subset \\Delta$ with $M \\gtrsim N^{\\alpha - O(\\mu)}$ so that for each integer $1 \\leq j \\leq m$, we have $N^{3-\\alpha - O(\\mu)} \\lesssim |B_j| \\lesssim N^{3-\\alpha + O(\\mu)}$, and moreover we find for each $j$ a $\\mu$-additively closed set $K_j$ with $N^{1 - f(\\mu)} \\lesssim |K_j| \\lesssim N^{1 + f(\\mu)}$, together with a set $X_j$ with $N^{2-\\alpha - f(\\mu)} \\lesssim |X_j| \\lesssim N^{2-\\alpha+ f(\\mu)}$, so that $|B_j \\cap (X_j+K_j)| \\gtrsim N^{3-\\alpha-f(\\mu)}$. Further, there is a set $D$ with $|D| \\gtrsim N^{5-2\\alpha - f(\\mu)}$ so that each element of $D$ has at least $N^{1+\\alpha-f(\\mu)}$ representations as a difference of elements of $\\Delta$ and so that for each $j$, the set of 4-tuples $Q_j=\\{(k_1,d_1,k_2,d_2): k_1,k_2 \\in K_j,d_1,d_2 \\in D: k_1-d_1=k_2-d_2\\}$ satisfies $|Q_j|\\gtrsim N^{7-2\\alpha-f(\\mu)}$. Moreover we may choose $K_j$ to be contained in the set of differences having at least $N^{5-2\\alpha-f(\\mu)}$ representations as a difference between elements of $D$.",
+   "plain": "稳健非加法平滑集的主结构定理：对任意稳健非加法平滑集参数 $p$，存在非负函数 $f$（$\\lim_{t \\to 0^+} f(t) = 0$）及通用指数常数，使得对任意 $0 < \\delta < 1$ 存在 $\\mu \\sim 1/\\log(1/\\delta)$ 与相应系数常数，对任意 $N \\ge 1$ 及强度 $\\delta$ 的稳健非加法平滑集 $\\Delta \\subseteq \\mathbb{F}_3^N$：（1）存在 $\\gamma \\ge 0$ 与含于 $\\Delta$ 的 $f(\\mu)$-加法闭子集 $K$ 使 $|K| \\gtrsim N^{1+\\gamma-f(\\mu)}$；（2）若 $\\Delta$ 中任何 $f(\\mu)$-加法闭子集的基数均不超过 $C_{K0} N^{1 + C_\\gamma f(\\mu)}$（即必须有 $\\gamma = O(f(\\mu))$），则存在 $0 \\le \\alpha \\le 1$、两两不交子集 $B_1, \\dots, B_M \\subseteq \\Delta$（注：原文局部笔误写为 $1 \\le j \\le m$）、每个 $j$ 对应的 $\\mu$-加法闭集 $K_j$ 与集合 $X_j$ 以及差集 $D$，同时满足 $M, |B_j|, |K_j|, |X_j|, |B_j \\cap (X_j + K_j)|, |D|$ 的上下界、$D$ 元素在 $\\Delta - \\Delta$ 中的重数下界、四元组数 $|Q_j| \\gtrsim N^{7-2\\alpha-f(\\mu)}$，以及每个 $K_j$ 的元素均在 $D - D$ 中至少有 $N^{5-2\\alpha-f(\\mu)}$ 个表示。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理为全文第 6 节核心结构定理，证明长达四页且依次依赖未证的 Lemma 6.8（claim_24）、Lemma 6.9（claim_25）与非对称 Balog–Szemerédi–Gowers 引理（Lemma 2.4 / claim_12）以及贪心覆盖论证；已对照分块加和模型 $\\Delta = \\bigcup (X_j + K_j)$ 核验各项指数匹配，未发现反例。"
+  },
+  "A3259.claim_27": {
+   "id": "A3259.claim_27",
+   "form": "A3259",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Theorem 7.1",
+   "original": "Let $\\Delta$ be the spectrum of large capset without strong increments. There is a function $f:[0,1] \\longrightarrow [0,\\infty]$ with $\\lim_{t \\longrightarrow 0} f(t)=0$ so that the following holds. There is a subspace $H$ of $F_3^N$ of dimension $N^{f(\\epsilon)}$ and a set $\\Lambda \\subset F_3^N$ of size $N^{2-f(\\epsilon)}$ so that for each element $\\lambda \\in \\Lambda$, there is a subset $H_\\lambda \\subset H$ with the properties that $|H_\\lambda| \\gtrsim N^{1-f(\\epsilon)}$, and the sets $\\lambda+H_\\lambda$ are pairwise disjoint subsets of $\\Delta$. For any subspace $W \\subset F_3^N$ of dimension $d$, we have that $W$ contains at most $d N^{f(\\epsilon)}$ elements of $\\Lambda$.",
+   "plain": "无强增量大 cap set 谱的结构定理：存在非负函数 $f : [0,1] \\to [0,\\infty)$（满足 $\\lim_{t \\to 0^+} f(t) = 0$），使得对任意密度常数 $c_0 > 0$，存在谱阈值 $c_\\Delta > 0$ 与正常数 $C_H, c_\\Lambda, c_H, C_W > 0$，对任意 $0 < \\epsilon \\le 1$、$N \\ge 1$ 及无强增量大 cap set $A \\subseteq \\mathbb{F}_3^N$（$|A|/3^N \\ge c_0 / N^{1+\\epsilon}$），记其谱为 $\\Delta$，存在线性子空间 $H \\le \\mathbb{F}_3^N$（$\\dim H \\le C_H N^{f(\\epsilon)}$）、集合 $\\Lambda \\subseteq \\mathbb{F}_3^N$（$|\\Lambda| \\ge c_\\Lambda N^{2 - f(\\epsilon)}$）以及对每个 $\\lambda \\in \\Lambda$ 的子集 $H_\\lambda \\subseteq H$（$|H_\\lambda| \\ge c_H N^{1 - f(\\epsilon)}$），使各平移集 $\\lambda + H_\\lambda$ 为 $\\Delta$ 的两两不交子集，且任意 $d$ 维子空间 $W \\le \\mathbb{F}_3^N$ 至多包含 $C_W d N^{f(\\epsilon)}$ 个 $\\Lambda$ 中的元素。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3259,
+    "at": "2026-12-13T12:55:10Z",
+    "module": "Audit.A3259",
+    "name": "prove_claim_27",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
