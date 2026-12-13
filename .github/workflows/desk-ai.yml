@@ -59,14 +59,8 @@ jobs:
         with: { run: 'python3 tools/lean_desk.py ai_record out && (python3 tools/activity.py || true)', message: 'lean: desk-ai review' }
       - name: reply on issues
         env: { GH_TOKEN: '${{ github.token }}' }
-        run: |
-          [ -f notes.json ] || exit 0
-          python3 - <<'PY'
-          import json, subprocess
-          for n in json.load(open('notes.json')):
-              body = '**审计台 AI**：' + n['text']
-              subprocess.run(['gh', 'issue', 'comment', str(n['issue']), '--body', body], check=False)
-          PY
+        # 要提交者处理的发评论；第二版、等价这类进度写进 issue 正文的进度区（改正文不发邮件）
+        run: python3 tools/issue_notes.py notes.json
 
   # 过期领取释放（tools/ci.py expire）原本只靠 desk.yml 的整点定时，但 GitHub 的定时触发常被推迟或丢掉
   # （2026-12 实测 10–18 小时才跑一次）。快车道每 20 分钟以内就有一轮，所以每轮结束后顺带做一次；

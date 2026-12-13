@@ -498,8 +498,15 @@ def second_id(cid):
     return f'{fid}s{name.split("_")[1]}'
 
 
+def progress(issue, cid, text):
+    """不需要提交者做什么的进度（第二版、等价）：不发评论（每条一封邮件），由 tools/issue_notes.py 写进 issue 正文里
+    一块按命题编号覆盖的进度区，改正文不发通知。返回 (issue 号, 回复, 命题编号)。"""
+    return issue, text, cid
+
+
 def add_ai_equiv(s, c, sid, e, write, last):
-    """审计台 AI 证出了原形式化和第二版等价：写进 Sub、记 equiv；没证出就留言。last：这是最后一次重试。"""
+    """审计台 AI 证出了原形式化和第二版等价：写进 Sub、记 equiv；试满了还没证出写进进度。last：这是最后一次重试。
+    中间某一轮没证出不报：之后几轮还会再试，报了只会多一条马上过时的消息。"""
     notes, f, b = [], s['forms'][c['form']], f'{sid}.claim_1'
     if e.get('ok') and not lean_check.guard(e['source'], allowed_audit={f'Audit.{c["form"]}', f'Audit.{sid}'}):
         if write:
@@ -510,17 +517,14 @@ def add_ai_equiv(s, c, sid, e, write, last):
             path.write_text(lean_check.wrap(f'Sub.S{sid[1:]}', list(dict.fromkeys(imports + mods)), body), encoding='utf-8')
         c['equiv'].append(dict(other=b, user=AI_USER, issue=f['issue'], module=f'Sub.S{sid[1:]}'))
         s['claims'][b]['equiv'].append(dict(other=c['id'], user=AI_USER, issue=f['issue'], module=f'Sub.S{sid[1:]}'))
-        notes.append((c['result']['issue'], f'审计台 AI 没看 `{c["id"]}` 的 Lean，按原文盲写了第二版 `{b}`，并证明了两版等价'
-                      f'（内核核对）。' + ('这条的证明现在生效（算进「审完一篇」，是主定理的另加分）。' if c['status'] == 'proved'
-                                         else '这条现在是 Lean 确认，接着自动定性、核对版本、重算反例。')))
+        notes.append(progress(c['result']['issue'], c['id'], f'审计台 AI 没看 `{c["id"]}` 的 Lean，按原文盲写了第二版 `{b}`，并证明了两版等价'
+                              f'（内核核对）。' + ('这条的证明现在生效（算进「审完一篇」，是主定理的另加分）。' if c['status'] == 'proved'
+                                                 else '这条现在是 Lean 确认，接着自动定性、核对版本、重算反例。')))
     elif last:
-        notes.append((c['result']['issue'], f'审计台 AI 换了模型、每次从头开始又试了几轮，还是没证出 `{c["id"]}` 和第二版 `{b}` 等价。'
-                      + ('这条的证明不计分：多半是命题比原文弱（少了条件、换成了特例），或者某一版读错了原文。'
-                         if c['status'] == 'proved' else
-                         f'这条停在「未确认」，不进问题页，也不计分。多半是某一版读错了原文；觉得是原来的形式化写错了，可以开 `misformal {c["id"]}`。')))
-    elif not c.get('ai_equiv'):
-        notes.append((c['result']['issue'], f'审计台 AI 没看 `{c["id"]}` 的 Lean，按原文盲写了第二版 `{b}`（已编译），'
-                      f'这次没证出两版等价；之后几轮巡检会换模型、从头再试。'))
+        notes.append(progress(c['result']['issue'], c['id'], f'审计台 AI 换了模型、每次从头开始又试了几轮，还是没证出 `{c["id"]}` 和第二版 `{b}` 等价。'
+                              + ('这条的证明不计分：多半是命题比原文弱（少了条件、换成了特例），或者某一版读错了原文。'
+                                 if c['status'] == 'proved' else
+                                 f'这条停在「未确认」，不进问题页，也不计分。多半是某一版读错了原文；觉得是原来的形式化写错了，可以开 `misformal {c["id"]}`。')))
     return notes
 
 
@@ -551,8 +555,8 @@ def apply_differ(s, c, v, n, write):
             c.pop(k, None)
         c['ai_second'] = dict(tries=0)
         c['second_redone'] = ci.now()
-        notes.append((issue, f'审计台 AI 写的第二版 `{b}` 和 `{c["id"]}` 一直证不出等价。两家模型分别对照原文，都认为是第二版读错了原文'
-                             f'（{gist[:400]}）。已删掉第二版，之后的巡检会重新盲写一次。'))
+        notes.append(progress(issue, c['id'], f'审计台 AI 写的第二版 `{b}` 和 `{c["id"]}` 一直证不出等价。两家模型分别对照原文，都认为是第二版读错了原文'
+                                             f'（{gist[:400]}）。已删掉第二版，之后的巡检会重新盲写一次。'))
         return notes
     outcome = 'original' if agree and says == {'second'} else 'unclear'
     c['differ'] = dict(outcome=outcome, verdicts=vs, at=ci.now())
@@ -565,8 +569,8 @@ def apply_differ(s, c, v, n, write):
                       result_tag('ai-differ', 'original', claims={c['id']: c['status']}, why={c['id']: gist[:500]},
                                  next='照 why 改好后重新 formalise')))
     else:
-        notes.append((issue, f'`{c["id"]}` 和审计台 AI 盲写的第二版 `{b}` 证不出等价，两家模型对照原文也没有一致地指出是哪一版读错了'
-                             + (f'（{gist[:400]}）' if gist else '') + '。这条停在「未确认」，等人来看。'))
+        notes.append(progress(issue, c['id'], f'`{c["id"]}` 和审计台 AI 盲写的第二版 `{b}` 证不出等价，两家模型对照原文也没有一致地指出是哪一版读错了'
+                                             + (f'（{gist[:400]}）' if gist else '') + '。这条停在「未确认」，等人来看。'))
     return notes
 
 
@@ -689,8 +693,8 @@ def apply_ai(s, v, write=False):
         if not v.get('ok'):
             info['errors'] = (v.get('errors') or [])[:5]
             if info['tries'] >= 3:
-                notes.append((c['result']['issue'], f'审计台 AI 试了 3 轮也没写出 `{c["id"]}` 的第二版。'
-                              + ('这条的证明暂不计分。' if c['status'] == 'proved' else '这条停在「未确认」，不进问题页，也不计分。')))
+                notes.append(progress(c['result']['issue'], c['id'], f'审计台 AI 试了 3 轮也没写出 `{c["id"]}` 的第二版。'
+                                      + ('这条的证明暂不计分。' if c['status'] == 'proved' else '这条停在「未确认」，不进问题页，也不计分。')))
             return notes
         if lean_check.guard(v['source']):
             return notes
@@ -908,7 +912,8 @@ def apply_misformal(s, c, v):
 
 
 def ai_record(out):
-    """记录审计台 AI 一轮巡检的结果（<out>/ai.json），回复写进 notes.json，由工作流逐条评论到对应的 issue。"""
+    """记录审计台 AI 一轮巡检的结果（<out>/ai.json），回复写进 notes.json，由 tools/issue_notes.py 发出：
+    要提交者处理的发评论，进度（带 key）写进 issue 正文。"""
     f = Path(out) / 'ai.json'
     v = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {'results': []}
     s, notes = state(), []
@@ -927,7 +932,7 @@ def ai_record(out):
                    cost=round(e['used'] - b['used'], 4) if isinstance(e.get('used'), (int, float)) and isinstance(b.get('used'), (int, float)) else None)
         ci.save('ai_usage.json', (ci.load('ai_usage.json', []) + [row])[-1000:])
     sync(s)
-    (ci.ROOT / 'notes.json').write_text(json.dumps([dict(issue=i, text=t) for i, t in notes], ensure_ascii=False), encoding='utf-8')
+    (ci.ROOT / 'notes.json').write_text(json.dumps([dict(issue=n[0], text=n[1], **({'key': n[2]} if len(n) > 2 else {})) for n in notes], ensure_ascii=False), encoding='utf-8')
 
 
 def squash(text):

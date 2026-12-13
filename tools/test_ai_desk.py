@@ -278,12 +278,13 @@ class OneShot(base.FlowBase):
         no = lambda n, goal, src, mods: dict(ok=False, errors=['unsolved goals'])
         _, notes = self.sweep(Model(review={'claim_2': REVIEW_OK}), check_sol=no)
         self.assertFalse(lean_desk.confirmed(self.claim('A10.claim_2'), lean_desk.state()))
-        self.assertTrue(any('换模型、从头再试' in n['text'] for n in notes))
+        self.assertFalse(any('A10s2' in n['text'] for n in notes))   # 中间某轮没证出不报：之后还会再试
         for i in range(3):                                       # 之后 3 轮只重试等价，不重写第二版
             res, notes = self.sweep(Model(), check_sol=no)
             self.assertEqual([r.get('existing') for r in res['results']][:1], [True])
         self.assertEqual(self.claim('A10.claim_2')['ai_equiv']['tries'], 3)
         self.assertTrue(any('未确认' in n['text'] for n in notes))
+        self.assertTrue(all(n.get('key') == 'A10.claim_2' for n in notes if 'A10s2' in n['text']))   # 第二版进度写正文，不发评论
         self.assertEqual([r['kind'] for r in res['results']], ['second', 'differ'])   # 第 3 次也没证出：同一轮接着问两版哪里不同
         self.assertEqual(self.claim('A10.claim_2')['differ']['outcome'], 'unclear')   # 两次都没说清是哪一版
         self.assertTrue(any('等人来看' in n['text'] for n in notes))
