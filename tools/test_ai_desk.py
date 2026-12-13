@@ -97,6 +97,7 @@ class Helpers(unittest.TestCase):
         self.assertNotIn('P' * 50, calls[1])     # 修复时不再带论文
 
     def test_free_model_first_then_step(self):
+        ai_desk.reset_providers()
         used = []
 
         def fake_call(provider, prompt, effort='high'):
@@ -104,19 +105,145 @@ class Helpers(unittest.TestCase):
             if provider == 'free' and 'boom' in prompt:
                 raise OSError('429')
             return provider
-        with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, {'FREE_API_KEY': 'x'}):
+        clean = {'FREE_API_KEY': 'x', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'BACKUP_API_KEY': '', 'STEP_API_KEY': ''}
+        with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, clean):
             self.assertEqual(ai_desk.free_llm('ok'), 'free')
             self.assertEqual(ai_desk.free_llm('boom'), 'step')          # 免费模型出错就用 Step
             self.assertEqual(len(ai_desk.chain(None)), 2)
             got = ai_desk.retry_chain(ai_desk.chain(None), lambda fb: 'p', lambda text: dict(ok=text == 'step', errors=['no']))
             self.assertTrue(got['ok'])
             self.assertEqual(used[-4:], ['free', 'free', 'free', 'step'])   # 免费模型试 3 次不行，换 Step
-        with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, {'FREE_API_KEY': ''}):
+        with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, {**clean, 'FREE_API_KEY': ''}):
             used.clear()
             self.assertEqual(ai_desk.free_llm('ok'), 'step')            # 没配免费模型
             self.assertEqual(used, ['step'])
 
+    def test_step_quota_exhausted_auto_switches_to_bailian(self):
+        """Step 余额耗尽（402 / quota）时立即熔断并自动切到百炼保底，后续调用不再撞 Step。"""
+        import urllib.error
+        ai_desk.reset_providers()
+        hits = []
+
+        class FakeResp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                pass
+
+        def fake_open(req, timeout=None):
+            hits.append(req.full_url)
+            if 'stepfun' in req.full_url:
+                raise urllib.error.HTTPError(req.full_url, 402, 'Payment Required', {},
+                                             io.BytesIO(b'{"error": {"message": "insufficient balance"}}'))
+            return FakeResp(json.dumps({'choices': [{'message': {'content': 'from-bailian'}}]}).encode())
+
+        env = {'STEP_API_KEY': 's', 'STEP_BASE_URL': '', 'BACKUP_API_KEY': 'b', 'BACKUP_BASE_URL': '',
+               'FREE_API_KEY': '', 'OPENCODE_API_KEY': '', 'META_API_KEY': ''}
+        with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open), mock.patch.dict(os.environ, env):
+            self.assertEqual(ai_desk.llm('p1'), 'from-bailian')
+            self.assertIn('step', ai_desk.DEAD)
+            self.assertEqual(ai_desk.llm('p2'), 'from-bailian')
+        # 第一次撞到 Step 后熔断并立刻切百炼，第二次直接打百炼，总共只打过 1 次 Step
+        self.assertEqual(sum('stepfun' in u for u in hits), 1)
+        self.assertEqual(sum('dashscope' in u for u in hits), 2)
+        # 没配 Step、只配百炼也能直接跑
+        ai_desk.reset_providers()
+        hits.clear()
+        with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open), \
+                mock.patch.dict(os.environ, {**env, 'STEP_API_KEY': ''}):
+            self.assertEqual(ai_desk.llm('p3'), 'from-bailian')
+        self.assertEqual(len(hits), 1)
+        self.assertIn('dashscope', hits[0])
+
+    def test_free_pool_round_robin_failover_and_chain_prefers_bailian(self):
+        """多个免费渠道轮询分摊，出错即时切下一个，全挂切百炼再切 Step；chain 两档（免费池 → 百炼）不烧 Step。"""
+        ai_desk.reset_providers()
+        used = []
+
+        def fake_call(provider, prompt, effort='high'):
+            used.append(provider)
+            if provider == 'free' and 'free_down' in prompt:
+                raise RuntimeError('HTTP 429 free: rate limit')
+            if provider in ('free', 'opencode', 'meta') and 'all_free_down' in prompt:
+                raise RuntimeError('free gone')
+            if provider == 'backup' and 'backup_down' in prompt:
+                raise RuntimeError('backup down')
+            return provider
+
+        env = {'FREE_API_KEY': 'f', 'OPENCODE_API_KEY': 'o', 'META_API_KEY': 'm', 'BACKUP_API_KEY': 'b', 'STEP_API_KEY': 's'}
+        with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, env):
+            got3 = [ai_desk.free_llm('ok') for _ in range(3)]
+            self.assertEqual(set(got3), {'free', 'opencode', 'meta'})   # 三个免费渠道轮询
+            self.assertEqual(ai_desk.free_llm('all_free_down'), 'backup')
+            self.assertEqual(ai_desk.free_llm('all_free_down backup_down'), 'step')
+            # chain 保持两档：免费池 → 百炼（不烧 Step，也不拖成 3 档 9 次编译）
+            self.assertEqual(len(ai_desk.chain(None)), 2)
+            used.clear()
+            r = ai_desk.retry_chain(ai_desk.chain(None), lambda fb: 'p', lambda text: dict(ok=text == 'backup', errors=['no']))
+            self.assertTrue(r['ok'])
+            self.assertEqual(used[-1], 'backup')
+            self.assertNotIn('step', used)
+
+    def test_429_fast_fail_and_reasoning_effort_strip(self):
+        """429 在有备选时直接冷却快切（不睡 90 秒）；不认 reasoning_effort 的渠道自动去掉并记住。"""
+        import urllib.error
+        ai_desk.reset_providers()
+        bodies = []
+
+        class FakeResp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                pass
+
+        def fake_open(req, timeout=None):
+            payload = json.loads(req.data.decode())
+            bodies.append((req.full_url, payload))
+            if 'openrouter' in req.full_url:
+                raise urllib.error.HTTPError(req.full_url, 429, 'Too Many Requests', {}, io.BytesIO(b'rate limit'))
+            if 'api.meta.ai' in req.full_url and 'reasoning_effort' in payload:
+                raise urllib.error.HTTPError(req.full_url, 400, 'Bad Request', {},
+                                             io.BytesIO(b'{"error": {"message": "Unknown parameter: reasoning_effort"}}'))
+            return FakeResp(json.dumps({'choices': [{'message': {'content': 'meta-ok'}}]}).encode())
+
+        env = {'FREE_API_KEY': 'f', 'OPENCODE_API_KEY': '', 'META_API_KEY': 'm', 'BACKUP_API_KEY': '', 'STEP_API_KEY': ''}
+        with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open), \
+                mock.patch.object(ai_desk.time, 'sleep') as slp, mock.patch.dict(os.environ, env):
+            self.assertEqual(ai_desk.free_llm('hi'), 'meta-ok')
+            self.assertFalse(slp.called)                            # 429 有备选渠道：直接快切，不 sleep
+            self.assertIn('free', ai_desk.COOLDOWN)
+            self.assertIn('meta', ai_desk.NO_EFFORT)
+            bodies.clear()
+            self.assertEqual(ai_desk.free_llm('hi2'), 'meta-ok')    # free 还在冷却，直接走 meta 且不再带 reasoning_effort
+            self.assertEqual(len(bodies), 1)
+            self.assertNotIn('reasoning_effort', bodies[0][1])
+
+    def test_paper_source_caches_downloads(self):
+        """同一篇论文多条命题共用缓存，不重复下载 arXiv 源文件。"""
+        ai_desk._PAPER_CACHE.clear()
+        hits = []
+
+        class FakeResp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                pass
+
+        def fake_open(req, timeout=None):
+            hits.append(req.full_url)
+            return FakeResp(PAPER)
+
+        with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open):
+            t1 = ai_desk.paper_source('2501.00001', 'v2')
+            t2 = ai_desk.paper_source('2501.00001', 'v2')
+        self.assertEqual(t1, t2)
+        self.assertEqual(len(hits), 1)
+
     def test_http_error_keeps_body_and_400_is_not_retried(self):
+        ai_desk.reset_providers()
         import urllib.error
         calls = []
 
@@ -132,16 +259,22 @@ class Helpers(unittest.TestCase):
         self.assertEqual(len(calls), 1)                          # 400 重试也没用
 
     def test_transient_errors_do_not_use_up_tries(self):
-        for err in ('HTTP 503 step: busy', 'HTTP 429 free: rate limited', '<urlopen error [Errno 104] Connection reset by peer>',
+        for err in ('HTTP 503 step: busy', 'HTTP 429 free: rate limited', 'HTTP 402 step: Budget pool quota has been exhausted',
+                    '<urlopen error [Errno 104] Connection reset by peer>',
                     'The read operation timed out', 'HTTP Error 502: Bad Gateway'):
             self.assertTrue(lean_desk.transient(err), err)
         for err in ('HTTP 400 step: prompt is too long', 'HTTP Error 400: Bad Request', '回复里没有 JSON', '', None):
             self.assertFalse(lean_desk.transient(err), err)
-        s = dict(forms={'A1': dict(id='A1')}, claims={})
+        s = dict(forms={'A1': dict(id='A1'), 'A2': dict(id='A2', ai_review=dict(tries=3, error='HTTP 402 step: quota exhausted'))},
+                 claims={'A2.claim_1': dict(id='A2.claim_1', form='A2', status='pending', reviews=[])})
         lean_desk.apply_ai(s, dict(kind='review', form='A1', error='HTTP 503 step: busy'))
         self.assertEqual(s['forms']['A1']['ai_review'], dict(tries=0, error='HTTP 503 step: busy'))
+        lean_desk.apply_ai(s, dict(kind='review', form='A1', error='HTTP 402 step: quota exhausted'))
+        self.assertEqual(s['forms']['A1']['ai_review']['tries'], 0)
         lean_desk.apply_ai(s, dict(kind='review', form='A1', error='HTTP 400 step: prompt is too long'))
         self.assertEqual(s['forms']['A1']['ai_review']['tries'], 1)
+        # 之前被 402 打满 tries=3 的形式化，换上保底模型后仍会被 todo 重新捞出来审核
+        self.assertEqual([f['id'] for f in ai_desk.todo(s)[0]], ['A2'])
 
     def test_fame_multiplier(self):
         got = [ci.fame(c) for c in (None, 0, 9, 50, 100, 1000, 3000, 10 ** 6)]
@@ -771,4 +904,57 @@ class Quotas(unittest.TestCase):
                       attempts=3, final='FINAL')
         self.assertEqual(['FINAL' in s for s in seen], [False, False, True])
         self.assertIn('exactly one of', seen[1])
+
+
+class Sharding(base.FlowBase):
+    """慢车道动态分片并发：plan 计算片数，各片互不重叠，ai_record 合并记录。"""
+
+    def test_plan_and_sharded_slow_sweep_merge(self):
+        # 没活时 shards=0，但 matrix 仍非空（[0]）避免 GitHub Actions 报错
+        empty = ai_desk.plan('slow')
+        self.assertEqual((empty['total'], empty['shards'], empty['matrix']), (0, 0, [0]))
+
+        # 提交 4 份各自附带证伪的形式化，先用快车道审核冻结，产生 4 条待写第二版的命题
+        for i in range(4):
+            self.act(f'formalise 2501.0000{i + 1}', ONE_SHOT, 'alice', 20 + i)
+        out_fast = Path(self.tmp.name) / 'fast'
+        ai_desk.sweep(out_fast, fetch=lambda url: PAPER, ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}),
+                      workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out_fast)
+
+        # 4 条 hunt + 4 条 second = 8 件慢车道待办 → 拆成 2 片
+        p = ai_desk.plan('slow', limits=dict(hunt=4, second=4))
+        self.assertEqual((p['total'], p['shards'], p['matrix']), (8, 2, [0, 1]))
+
+        out_dir = Path(self.tmp.name) / 'sharded'
+
+        def fake_check(n, src, names):
+            lean_check.module_path(f'Audit.A{n}').parent.mkdir(parents=True, exist_ok=True)
+            lean_check.module_path(f'Audit.A{n}').write_text(src, encoding='utf-8')
+            return dict(ok=True)
+
+        fake_sol = lambda n, goal, src, mods: dict(ok=True)
+        r0 = ai_desk.sweep(out_dir / 'ai-0', fetch=lambda url: PAPER, ask=Model(), check=fake_check, check_sol=fake_sol,
+                           workers=1, limits=dict(hunt=4, second=4), lane='slow', shard=0, shards=2)
+        r1 = ai_desk.sweep(out_dir / 'ai-1', fetch=lambda url: PAPER, ask=Model(), check=fake_check, check_sol=fake_sol,
+                           workers=1, limits=dict(hunt=4, second=4), lane='slow', shard=1, shards=2)
+        s0 = {r['claim'] for r in r0['results'] if r['kind'] == 'second'}
+        s1 = {r['claim'] for r in r1['results'] if r['kind'] == 'second'}
+        self.assertEqual(len(s0), 2)
+        self.assertEqual(len(s1), 2)
+        self.assertEqual(s0 & s1, set())                                # 两片完全不重叠
+        self.assertEqual(s0 | s1, {f'A{20 + i}.claim_2' for i in range(4)})
+
+        # ai_record 一次合并两片目录
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out_dir)
+        for i in range(4):
+            self.assertTrue(self.claim(f'A{20 + i}.claim_2').get('equiv'))
+        usage = ci.load('ai_usage.json', [])
+        self.assertEqual(usage[-1]['lane'], 'slow')
+        self.assertEqual(usage[-1]['shards'], 2)
+        self.assertEqual(usage[-1]['done']['second'], 4)
+        self.assertEqual(usage[-1]['done']['hunt'], 4)
+
 

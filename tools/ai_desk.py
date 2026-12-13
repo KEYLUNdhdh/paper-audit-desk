@@ -10,8 +10,10 @@
        列出要用的 Mathlib 名字并在本地 Mathlib 源码里逐个核对；能写才进待领池。
   每一步都先在内存里记下，同一轮接着做下一步；失败的最多重试 3 轮。
 
-模型走 OpenAI 兼容的 chat/completions 接口：STEP_API_KEY（GitHub secret）、STEP_BASE_URL、STEP_MODEL（GitHub variable）。
-没配 STEP_API_KEY 时什么都不做。Lean 和 Python 都用 LEAN_SANDBOX 前缀（单独的系统用户、断网、环境里没有密钥）运行。
+模型走 OpenAI 兼容的 chat/completions 接口：主模型 Step（STEP_API_KEY）、免费池（OpenRouter FREE_API_KEY、
+OpenCode OPENCODE_API_KEY、Meta Model API META_API_KEY）、保底模型阿里云百炼（BACKUP_API_KEY，默认 qwen3.8-flash）。
+任意渠道额度用完、限流或出错会自动熔断/冷却并切换；只要配了任意一个模型密钥就能跑。
+Lean 和 Python 都用 LEAN_SANDBOX 前缀（单独的系统用户、断网、环境里没有密钥）运行。
 """
 import copy, gzip, io, json, os, re, shlex, subprocess, sys, tarfile, tempfile, threading, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -35,23 +37,79 @@ LANES = ('all', 'fast', 'slow')   # 巡检车道，见 sweep
 
 # ---- 模型 ----
 PROVIDERS = dict(
-    # 主模型：审核（冻结的关口）、第一次定性、写不出时的兜底。按量付费
+    # 主模型：Step（按量付费）；没配、额度耗尽或出错时自动切到百炼保底，再不行用免费池
     step=('STEP_API_KEY', 'STEP_BASE_URL', 'https://api.stepfun.com/v1', 'STEP_MODEL', 'step-5'),
-    # 免费模型：另一家的模型，用在要"换一个人看"的地方（复审、第二次定性），和先试的活（第二版、等价、重算、核对版本）。
-    # 没配 FREE_API_KEY，或者它出错、限流，就改用主模型
+    # 免费池（多渠道轮询 + 限流/出错即时切换，不花付费额度）：没配对应密钥的直接跳过
     free=('FREE_API_KEY', 'FREE_BASE_URL', 'https://openrouter.ai/api/v1', 'FREE_MODEL', 'meta/muse-ember-1.1:free'),
+    opencode=('OPENCODE_API_KEY', 'OPENCODE_BASE_URL', 'https://opencode.ai/zen/v1', 'OPENCODE_MODEL', 'muse-ember-1.1-free'),
+    meta=('META_API_KEY', 'META_BASE_URL', 'https://api.meta.ai/v1', 'META_MODEL', 'muse-ember-1.1'),
+    # 保底 / 性价比备用模型（阿里云百炼 qwen3.8-flash：¥0.8/¥2.7 per 1M 不分阶梯、1M 上下文、支持 reasoning）
+    # 既给免费池兜底，也给 Step 额度耗尽时保底；可用变量 BACKUP_MODEL 换模型
+    backup=('BACKUP_API_KEY', 'BACKUP_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'BACKUP_MODEL', 'qwen3.8-flash'),
 )
-CALLS = {}   # 这一轮每个模型调用了几次（记进用量）
+FREE_PROVIDERS = ('free', 'opencode', 'meta')
+# 命中这些错误说明本轮该渠道不可用（余额/额度耗尽、密钥失效、模型下线）：本轮熔断跳过，不再反复撞墙
+FATAL_BODY = re.compile(
+    r'insufficient|quota|balance|credit|arrearage|freeusagelimit|billing|exhausted|invalid_api_key|'
+    r'model.{0,20}(not found|unavailable|does not exist|deprecated)',
+    re.I,
+)
+EFFORT_BODY = re.compile(r'reasoning_effort', re.I)
+COOLDOWN_SECONDS = 45       # 429 限流时短冷却，让并发线程立刻切去别的渠道，不原地死等 90 秒
+SHARDS_MAX = 4              # 慢车道默认最多拆几片并发跑（DESK_AI_SHARDS 可改）
+CALLS = {}                  # 这一轮每个模型调用了几次（记进用量）
 CALLS_LOCK = threading.Lock()
+DEAD = set()                # 本轮已熔断的渠道
+COOLDOWN = {}               # {provider: 解封时间戳}
+NO_EFFORT = set()           # 不接受 reasoning_effort 字段的渠道（例如 Meta Model API）
+_RR = 0                     # 免费池轮询游标，把并发分散到多个免费渠道
+_TLS = threading.local()    # 标记本次 call 后面还有没有备选渠道（有就快切，别原地睡 90 秒）
+
+
+def reset_providers():
+    """清空本轮渠道熔断 / 冷却 / 参数适配状态（每轮 sweep 开头和测试用）。"""
+    global _RR
+    with CALLS_LOCK:
+        DEAD.clear()
+        COOLDOWN.clear()
+        NO_EFFORT.clear()
+        _RR = 0
+
+
+def configured(provider):
+    return bool(os.environ.get(PROVIDERS[provider][0]))
+
+
+def _free_rotation():
+    """已配置的免费渠道，每次调用轮转起点，把并发均摊到 OpenRouter / OpenCode / Meta。"""
+    global _RR
+    avail = [p for p in FREE_PROVIDERS if configured(p)]
+    if len(avail) <= 1:
+        return avail
+    with CALLS_LOCK:
+        i = _RR % len(avail)
+        _RR += 1
+    return avail[i:] + avail[:i]
 
 
 def call(provider, prompt, effort='high'):
     key, base, base_default, model, model_default = PROVIDERS[provider]
-    body = dict(model=os.environ.get(model) or model_default, messages=[dict(role='user', content=prompt)], reasoning_effort=effort)
-    req = urllib.request.Request((os.environ.get(base) or base_default).rstrip('/') + '/chat/completions',
-                                 data=json.dumps(body).encode('utf-8'),
-                                 headers={'Authorization': 'Bearer ' + os.environ[key], 'Content-Type': 'application/json'})
-    for i in range(3):
+    url = (os.environ.get(base) or base_default).rstrip('/') + '/chat/completions'
+    headers = {'Authorization': 'Bearer ' + os.environ[key], 'Content-Type': 'application/json', 'User-Agent': 'paper-audit-desk'}
+    fast_fail = bool(getattr(_TLS, 'fast_fail', False))
+    tries = 2 if fast_fail else 3
+
+    def make_req(with_effort):
+        body = dict(model=os.environ.get(model) or model_default, messages=[dict(role='user', content=prompt)])
+        if with_effort and effort:
+            body['reasoning_effort'] = effort
+        return urllib.request.Request(url, data=json.dumps(body).encode('utf-8'), headers=headers)
+
+    with CALLS_LOCK:
+        use_effort = bool(effort) and provider not in NO_EFFORT
+    req = make_req(use_effort)
+    i = 0
+    while i < tries:
         try:
             with urllib.request.urlopen(req, timeout=1200) as r:
                 text = json.load(r)['choices'][0]['message']['content']
@@ -66,30 +124,73 @@ def call(provider, prompt, effort='high'):
                 body = e.read().decode('utf-8', 'replace')
             except Exception:  # noqa: BLE001
                 body = ''
+            # 某些渠道（如 Meta Model API）不认 reasoning_effort：去掉再试一次并记住，不浪费下次调用
+            if e.code == 400 and use_effort and EFFORT_BODY.search(body):
+                with CALLS_LOCK:
+                    NO_EFFORT.add(provider)
+                use_effort = False
+                req = make_req(False)
+                continue
             err = RuntimeError(f'HTTP {e.code} {provider}: {" ".join(body.split())[:300]}')
-            if i == 2 or (400 <= e.code < 500 and e.code not in (408, 429)):
+            if e.code in (401, 402, 403) or FATAL_BODY.search(body):
+                with CALLS_LOCK:
+                    DEAD.add(provider)
                 raise err from None
-            time.sleep(30 * (i + 1))
-        except Exception:  # noqa: BLE001  网络或限流：等一会儿重试
-            if i == 2:
+            if e.code == 429:
+                with CALLS_LOCK:
+                    COOLDOWN[provider] = time.time() + COOLDOWN_SECONDS
+                if fast_fail or i == tries - 1:
+                    raise err from None
+                time.sleep(10 * (i + 1))
+                i += 1
+                continue
+            if i == tries - 1 or (400 <= e.code < 500 and e.code != 408):
+                raise err from None
+            time.sleep(5 if fast_fail else 10 * (i + 1))
+            i += 1
+        except Exception:  # noqa: BLE001  网络或临时故障：有备选就快切，最后兜底才多等一会儿
+            if i == tries - 1:
                 raise
-            time.sleep(30 * (i + 1))
+            time.sleep(5 if fast_fail else 10 * (i + 1))
+            i += 1
+
+
+def _call_order(order, prompt, effort='high', allow_cooled=True):
+    """按顺序尝试渠道列表：跳过已熔断的；429 冷却中的排到健康渠道之后（或由上层切换）。"""
+    order = list(dict.fromkeys(order))
+    now = time.time()
+    with CALLS_LOCK:
+        healthy = [p for p in order if p not in DEAD and COOLDOWN.get(p, 0) <= now]
+        cooled = [p for p in order if p not in DEAD and COOLDOWN.get(p, 0) > now]
+    plan = healthy + (cooled if allow_cooled and not healthy else [])
+    if not plan:
+        raise RuntimeError(f'没有可用的模型渠道（{", ".join(order)} 已熔断或冷却）')
+    last_err = None
+    prev_fast = getattr(_TLS, 'fast_fail', False)
+    try:
+        for idx, p in enumerate(plan):
+            _TLS.fast_fail = idx < len(plan) - 1
+            try:
+                return call(p, prompt, effort)
+            except Exception as e:  # noqa: BLE001
+                last_err = e
+                with CALLS_LOCK:
+                    CALLS[p + '_failed'] = CALLS.get(p + '_failed', 0) + 1
+    finally:
+        _TLS.fast_fail = prev_fast
+    raise last_err
 
 
 def llm(prompt, effort='high'):
-    """主模型（Step）。"""
-    return call('step', prompt, effort)
+    """主模型：优先 Step；没配、额度用完或出错自动切百炼保底，再不行用免费池。"""
+    order = ([p for p in ('step', 'backup') if configured(p)] + _free_rotation()) or ['step']
+    return _call_order(order, prompt, effort)
 
 
 def free_llm(prompt, effort='high'):
-    """免费模型（默认 OpenRouter 上的 meta/muse-ember-1.1:free）；没配或出错就用主模型。"""
-    if os.environ.get('FREE_API_KEY'):
-        try:
-            return call('free', prompt, effort)
-        except Exception:  # noqa: BLE001
-            with CALLS_LOCK:
-                CALLS['free_failed'] = CALLS.get('free_failed', 0) + 1
-    return llm(prompt, effort)
+    """另一家模型：先免费池（OpenRouter / OpenCode / Meta 轮询），再百炼保底，最后 Step。"""
+    order = _free_rotation() + ([p for p in ('backup', 'step') if configured(p)] or ['step'])
+    return _call_order(order, prompt, effort)
 
 
 def json_block(text):
@@ -128,8 +229,29 @@ def lean_block(text):
 
 
 # ---- 论文原文 ----
+_PAPER_CACHE = {}           # {(pid, version): text}，同一轮多条命题共用一篇论文，免得反复从 arXiv 重复下载
+_PAPER_LOCKS = {}           # {(pid, version): threading.Lock()}
+_PAPER_META_LOCK = threading.Lock()
+
+
 def paper_source(pid, version, fetch=None):
     """形式化依据的那个 arXiv 版本的 LaTeX 源文件（e-print：tar.gz 或单个 .gz）。拿不到 LaTeX 时报错。"""
+    if fetch is None:
+        key = (pid, version)
+        if key in _PAPER_CACHE:
+            return _PAPER_CACHE[key]
+        with _PAPER_META_LOCK:
+            lock = _PAPER_LOCKS.setdefault(key, threading.Lock())
+        with lock:
+            if key in _PAPER_CACHE:
+                return _PAPER_CACHE[key]
+            text = _fetch_paper_source(pid, version, None)
+            _PAPER_CACHE[key] = text
+            return text
+    return _fetch_paper_source(pid, version, fetch)
+
+
+def _fetch_paper_source(pid, version, fetch):
     fetch = fetch or (lambda url: urllib.request.urlopen(
         urllib.request.Request(url, headers={'User-Agent': 'paper-audit-desk'}), timeout=120).read())
     data = fetch(f'https://arxiv.org/e-print/{pid}{version}')
@@ -323,7 +445,7 @@ def main_todo(s):
     alive = {c['form'] for c in s['claims'].values() if c['status'] in ('frozen', 'proved', 'refuted')}
     xs = [f for f in s['forms'].values() if f.get('user') != lean_desk.AI_USER and not f.get('second_of')
           and f['id'] in alive and (f.get('coverage') or {}).get('results') and 'main' not in f['coverage']
-          and (f.get('ai_main') or {}).get('tries', 0) < TRIES]
+          and _retryable(f.get('ai_main'))]
     return sorted(xs, key=lambda f: f.get('issue') or 0, reverse=True)
 
 
@@ -371,7 +493,7 @@ def misformal_todo(s):
     def first_open(c):
         return min((r['issue'] for r in c['reports'] if r.get('status') == 'open'), default=None)
     xs = [c for c in s['claims'].values() if c['status'] != 'retired' and first_open(c) is not None
-          and (c.get('ai_misformal') or {}).get('tries', 0) < TRIES]
+          and _retryable(c.get('ai_misformal'))]
     return sorted(xs, key=first_open)
 
 
@@ -534,10 +656,19 @@ def hunt(s, cid, fetch=None, ask=None, check_sol=None, run=None):
 
 
 def chain(ask):
-    """先试的活（结果由内核或沙箱核对，答错了不会算数）：先用免费模型试，不行再用主模型。测试里传 ask 就只用它。"""
+    """先试的活（结果由内核或沙箱核对，答错了不会算数）：第一档用免费池（OpenRouter / OpenCode / Meta 轮询 + 故障切换），
+    不行再用第二档（优先性价比高的百炼保底，没配或出错才用 Step），保持两档不拖慢速度、也不拿慢车道重试消耗 Step 剩余额度。
+    没配免费池但同时配了百炼和 Step 时，先百炼再 Step。测试里传 ask 就只用它。"""
     if ask:
         return [ask]
-    return ([lambda p: call('free', p)] if os.environ.get('FREE_API_KEY') else []) + [llm]
+    free_avail = [p for p in FREE_PROVIDERS if configured(p)]
+    paid_avail = [p for p in ('backup', 'step') if configured(p)]
+    if not free_avail:
+        if len(paid_avail) == 2:
+            return [lambda p: _call_order(['backup'], p, allow_cooled=False), lambda p: _call_order(['step'], p)]
+        return [lambda p: _call_order(paid_avail or ['step'], p)]
+    paid = paid_avail or ['step']
+    return [lambda p: _call_order(_free_rotation(), p, allow_cooled=False), lambda p: _call_order(paid, p)]
 
 
 def retry_chain(asks, make, check):
@@ -886,32 +1017,41 @@ def screen(p, ask=None, names=None):
 
 
 # ---- 巡检 ----
+def _retryable(rec, limit=TRIES):
+    """没试满次数，或者上次是因为平台/额度/网络故障（如 HTTP 402 余额耗尽）失败的，继续重试。"""
+    r = rec or {}
+    if r.get('tries', 0) < limit:
+        return True
+    err = r.get('error') or ' '.join(str(x) for x in (r.get('errors') or []))
+    return lean_desk.transient(err)
+
+
 def todo(s):
     """这一轮要做的事：(审核的形式化, 要写第二版的命题, 要过关卡的命题, 要找反例的冻结命题, 要补清点覆盖率的形式化,
     等价试满、要判断两版哪里不同的命题)。新的优先；失败过 TRIES 轮的不再试。"""
     claims = s['claims'].values()
     forms = [f for f in s['forms'].values() if f.get('user') != lean_desk.AI_USER
-             and (f.get('ai_review') or {}).get('tries', 0) < TRIES
+             and _retryable(f.get('ai_review'))
              and any(c['form'] == f['id'] and c['status'] == 'pending' for c in claims)
              and not any(c['form'] == f['id'] and any(r['user'] == lean_desk.AI_USER for r in c['reviews']) for c in claims)]
     seconds = [c for c in claims if lean_desk.needs_second(c, s) and not c.get('equiv') and (
-        (c.get('ai_equiv') or {}).get('tries', 0) < TRIES if lean_desk.second_id(c['id']) in s['forms']   # 第二版有了，重试等价
-        else (c.get('ai_second') or {}).get('tries', 0) < TRIES)]
+        _retryable(c.get('ai_equiv')) if lean_desk.second_id(c['id']) in s['forms']   # 第二版有了，重试等价
+        else _retryable(c.get('ai_second')))]
     alive = {c['form'] for c in claims if c['status'] in ('frozen', 'proved', 'refuted')}
     covers = [f for f in s['forms'].values() if f.get('user') != lean_desk.AI_USER and not f.get('second_of')
               and not f.get('all_skipped') and f['id'] in alive and not (f.get('coverage') or {}).get('results')
-              and (f.get('ai_cover') or {}).get('tries', 0) < TRIES]
+              and _retryable(f.get('ai_cover'))]
     hunts = [c for c in claims if c['status'] == 'frozen' and not c.get('result') and not c.get('attached')
              and c.get('user') != lean_desk.AI_USER and not (c.get('ai_hunt') or {}).get('holds')
-             and (c.get('ai_hunt') or {}).get('tries', 0) < HUNT_TRIES]
+             and _retryable(c.get('ai_hunt'), HUNT_TRIES)]
     judges = [c for c in claims if lean_desk.confirmed(c, s) and not c.get('judge') and not c.get('checked')
-              and c.get('judge_tries', 0) < TRIES]
-    appeals = [c for c in claims if (c.get('appeal') or {}).get('status') == 'open' and c['appeal'].get('tries', 0) < TRIES]
+              and (c.get('judge_tries', 0) < TRIES or lean_desk.transient(c.get('judge_error')))]
+    appeals = [c for c in claims if (c.get('appeal') or {}).get('status') == 'open' and _retryable(c.get('appeal'))]
     newest = lambda xs: sorted(xs, key=lambda x: x.get('issue') or (x.get('result') or {}).get('issue') or 0, reverse=True)
     seconds = newest([c for c in seconds if c['status'] == 'refuted']) + newest([c for c in seconds if c['status'] == 'proved'])   # 证伪的先做
     differs = [c for c in claims if lean_desk.needs_second(c, s) and not c.get('equiv') and not c.get('differ')
-               and lean_desk.second_id(c['id']) in s['forms'] and (c.get('ai_equiv') or {}).get('tries', 0) >= TRIES
-               and (c.get('ai_differ') or {}).get('tries', 0) < TRIES]
+               and lean_desk.second_id(c['id']) in s['forms'] and not _retryable(c.get('ai_equiv'))
+               and _retryable(c.get('ai_differ'))]
     differs = newest([c for c in differs if c['status'] == 'refuted']) + newest([c for c in differs if c['status'] == 'proved'])
     return newest(forms) + [('appeal', c) for c in appeals], seconds, oldest_first(judges), newest(hunts), newest(covers), differs
 
@@ -933,7 +1073,36 @@ def oldest_first(claims):
     return sorted(claims, key=lambda c: ((c.get('result') or {}).get('at') or '', c['id']))
 
 
-def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, latest=None, limits=None, workers=None, lane='all'):
+def resolve_limits(overrides=None):
+    env = dict(x.split('=') for x in os.environ.get('DESK_AI_LIMITS', '').replace(' ', '').split(',') if '=' in x)
+    return dict(LIMITS, **{k: int(v) for k, v in env.items() if k in LIMITS}, **(overrides or {}))
+
+
+def plan(lane='slow', limits=None, max_shards=None, s=None):
+    """规划本轮拆成几片并发跑（desk-ai-slow.yml 的 plan job 用，不装 Lean、几秒跑完）：
+    没活时 shards=0 直接跳过全部慢车道 runner；活多时拆到最多 SHARDS_MAX 片（默认 4 片，DESK_AI_SHARDS 可改）。"""
+    if lane not in LANES:
+        raise ValueError(f'lane 只能是 {"、".join(LANES)}，不是 {lane}')
+    s = s or lean_desk.state()
+    limits = resolve_limits(limits)
+    forms, seconds, judges, hunts, covers, differs = todo(s)
+    counts = {}
+    if lane in ('all', 'fast'):
+        counts.update(review=len(forms[:limits['review']]), judge=len(judges[:limits['judge']]),
+                      misformal=len(misformal_todo(s)[:limits['misformal']]), screen=len(screens()[:limits['screen']]))
+    if lane in ('all', 'slow'):
+        counts.update(cover=len(covers[:limits['cover']]), main=len(main_todo(s)[:limits['main']]),
+                      hunt=len(hunts[:limits['hunt']]), second=len(pick_seconds(seconds, limits)),
+                      differ=len(differs[:limits['differ']]))
+    total = sum(counts.values())
+    cap = max(1, int(max_shards or os.environ.get('DESK_AI_SHARDS') or SHARDS_MAX))
+    shards = 0 if total == 0 else min(cap, max(1, (total + 5) // 6))
+    # GitHub Actions 的 matrix 不允许空数组：没活时给 [0]，由 job 上的 if: shards != '0' 跳过
+    return dict(lane=lane, total=total, shards=shards, matrix=list(range(shards)) or [0], counts=counts)
+
+
+def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, latest=None, limits=None, workers=None, lane='all',
+          shard=0, shards=1):
     """巡检一轮：审核 → 积压的自动关卡 → 补清点覆盖率 → 找反例 → 第二版和等价 → 本轮新确认的自动关卡，
     每一步的结果先记进内存里的状态，同一轮接着做下一步。积压的关卡放在找反例前面：找反例一轮要几个小时，
     排在它后面的关卡常常轮不到。每做完一类活就把已有结果写进 out/ai.json，整轮超时也不丢已经做完的。
@@ -942,17 +1111,25 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
     自动关卡、推荐初筛），几分钟一轮；slow 是要编译 Lean、一轮一小时以上的活（补清点、主定理、找反例、第二版和等价、
     判两版哪里不同）。2026-12-12 以前只有一条车道，新交的形式化要等找反例做完（1–2.5 小时）才轮到审核。
     两条车道做的活不重叠，各自从 main 上的最新状态开始，结果由记录 job 在最新状态上重放，所以并发跑不会互相覆盖。
-    lane='all' 两条都做（本地和测试用）。"""
+    lane='all' 两条都做（本地和测试用）。
+
+    shard / shards 把同一轮的慢车道拆成多台 runner 并行跑（0 <= shard < shards）：每类活按初始快照切出互不重叠的
+    [shard::shards] 子集，各片各自产出 ai.json，最后由单个 record job 一起合并记录。"""
     fast, slow = lane in ('all', 'fast'), lane in ('all', 'slow')
     if lane not in LANES:
         raise ValueError(f'lane 只能是 {"、".join(LANES)}，不是 {lane}')
-    env = dict(x.split('=') for x in os.environ.get('DESK_AI_LIMITS', '').replace(' ', '').split(',') if '=' in x)
-    limits = dict(LIMITS, **{k: int(v) for k, v in env.items() if k in LIMITS}, **(limits or {}))
+    if shards < 1 or not (0 <= shard < shards):
+        raise ValueError(f'分片参数非法：shard={shard}, shards={shards}')
+    limits = resolve_limits(limits)
     workers = workers or int(os.environ.get('DESK_AI_WORKERS') or WORKERS)
     before, started = usage(), time.time()
     CALLS.clear()
+    reset_providers()
+    _PAPER_CACHE.clear()
     s = copy.deepcopy(lean_desk.state())
     results, timings = [], []
+    tag = f'{lane}:{shard}/{shards}' if shards > 1 else lane
+    part = (lambda xs: xs[shard::shards]) if shards > 1 else (lambda xs: xs)
 
     def one(fn, *a):
         try:
@@ -970,15 +1147,23 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
         with ThreadPoolExecutor(max(1, workers)) as ex:
             rs = list(ex.map(lambda j: one(*j), jobs))
         timings.append(dict(kind=name, n=len(jobs), seconds=round(time.time() - t0)))
-        print(f'[{lane}] {name}: {len(jobs)} 件，{timings[-1]["seconds"]} 秒', flush=True)
+        print(f'[{tag}] {name}: {len(jobs)} 件，{timings[-1]["seconds"]} 秒', flush=True)
         for r in rs:
             results.append(r)
             lean_desk.apply_ai(s, r)
         snapshot()
 
+    def payload(after, partial=False):
+        d = dict(kind='batch', lane=lane, results=results, limits=limits, seconds=round(time.time() - started),
+                 timings=timings, usage_before=before, usage_after=after, calls=dict(CALLS))
+        if shards > 1:
+            d.update(shard=shard, shards=shards)
+        if partial:
+            d['partial'] = True
+        return d
+
     def snapshot():
-        write(out, dict(kind='batch', lane=lane, results=results, limits=limits, seconds=round(time.time() - started),
-                        timings=timings, usage_before=before, usage_after=before, calls=dict(CALLS), partial=True))
+        write(out, payload(before, partial=True))
 
     def judges_left():
         return max(0, limits['judge'] - sum(1 for r in results if r.get('kind') == 'judge'))
@@ -986,16 +1171,38 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
     forms, *_ = todo(s)
     if fast:
         batch([(appeal, s, f[1]['id'], fetch, ask) if isinstance(f, tuple) else (review_one, s, f['id'], fetch, ask)
-               for f in forms[:limits['review']]], 'review')
-        batch([(judge, s, c['id'], fetch, ask, run, latest) for c in todo(s)[2][:judges_left()]], 'judge')   # 积压的先做
-        batch([(misformal, s, c['id'], fetch, ask) for c in misformal_todo(s)[:limits['misformal']]], 'misformal')   # 形式化错误报告：AI 判，不等维护者
+               for f in part(forms[:limits['review']])], 'review')
+        batch([(judge, s, c['id'], fetch, ask, run, latest) for c in part(todo(s)[2][:judges_left()])], 'judge')   # 积压的先做
+        batch([(misformal, s, c['id'], fetch, ask) for c in part(misformal_todo(s)[:limits['misformal']])], 'misformal')   # 形式化错误报告：AI 判，不等维护者
     if slow:
-        batch([(cover, s, f['id'], fetch, ask) for f in todo(s)[4][:limits['cover']]], 'cover')   # 早期没清点覆盖率的形式化：补清点后才能算审完
-        batch([(main_theorem, s, f['id'], fetch, ask) for f in main_todo(s)[:limits['main']]], 'main')   # 补标主定理（统一积分要用）
-        batch([(hunt, s, c['id'], fetch, ask, check_sol, run) for c in todo(s)[3][:limits['hunt']]], 'hunt')   # 找到反例的，同一轮接着写第二版
-        _, seconds, *_ = todo(s)
-        batch([(second, s, c['id'], fetch, ask, check, check_sol) for c in pick_seconds(seconds, limits)], 'second')
-        batch([(differ, s, c['id'], fetch, ask) for c in todo(s)[5][:limits['differ']]], 'differ')   # 等价试满的：两版哪里不同、谁读错了原文
+        if shards > 1:
+            # 多片并行时按慢车道开工快照切分，确保各片完全不重叠；本片 hunt 新找到的反例只由本片接着写第二版
+            _, init_seconds, _, init_hunts, init_covers, init_differs = todo(s)
+            init_mains = main_todo(s)
+            batch([(cover, s, f['id'], fetch, ask) for f in part(init_covers[:limits['cover']])], 'cover')
+            batch([(main_theorem, s, f['id'], fetch, ask) for f in part(init_mains[:limits['main']])], 'main')
+            batch([(hunt, s, c['id'], fetch, ask, check_sol, run) for c in part(init_hunts[:limits['hunt']])], 'hunt')
+            sec_jobs = list(part(pick_seconds(init_seconds, limits)))
+            seen_sec = {c['id'] for c in sec_jobs}
+            for r in results:
+                if r.get('kind') == 'hunt' and r.get('ok') and r['claim'] not in seen_sec and r['claim'] in s['claims']:
+                    sec_jobs.insert(0, s['claims'][r['claim']])
+                    seen_sec.add(r['claim'])
+            batch([(second, s, c['id'], fetch, ask, check, check_sol) for c in sec_jobs], 'second')
+            dif_jobs = list(part(init_differs[:limits['differ']]))
+            seen_dif = {c['id'] for c in dif_jobs}
+            for c in todo(s)[5]:
+                if c['id'] in seen_sec and c['id'] not in seen_dif:
+                    dif_jobs.append(c)
+                    seen_dif.add(c['id'])
+            batch([(differ, s, c['id'], fetch, ask) for c in dif_jobs], 'differ')
+        else:
+            batch([(cover, s, f['id'], fetch, ask) for f in todo(s)[4][:limits['cover']]], 'cover')   # 早期没清点覆盖率的形式化：补清点后才能算审完
+            batch([(main_theorem, s, f['id'], fetch, ask) for f in main_todo(s)[:limits['main']]], 'main')   # 补标主定理（统一积分要用）
+            batch([(hunt, s, c['id'], fetch, ask, check_sol, run) for c in todo(s)[3][:limits['hunt']]], 'hunt')   # 找到反例的，同一轮接着写第二版
+            _, seconds, *_ = todo(s)
+            batch([(second, s, c['id'], fetch, ask, check, check_sol) for c in pick_seconds(seconds, limits)], 'second')
+            batch([(differ, s, c['id'], fetch, ask) for c in todo(s)[5][:limits['differ']]], 'differ')   # 等价试满的：两版哪里不同、谁读错了原文
     if lane == 'all':   # 本轮新确认的，用剩下的额度；分车道跑时由快车道下一轮做（慢车道每轮结束都会叫它）
         batch([(judge, s, c['id'], fetch, ask, run, latest) for c in todo(s)[2][:judges_left()]], 'judge')
 
@@ -1006,14 +1213,13 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
             return dict(kind='screen', paper=p['id'], error=str(e)[:300])
     if fast:   # 推荐初筛：推荐的人在等
         with ThreadPoolExecutor(max(1, workers)) as ex:
-            results.extend(ex.map(screen_one, screens()[:limits['screen']]))
-    return write(out, dict(kind='batch', lane=lane, results=results, limits=limits, seconds=round(time.time() - started),
-                           timings=timings, usage_before=before, usage_after=usage() if results else before, calls=dict(CALLS)))
+            results.extend(ex.map(screen_one, part(screens()[:limits['screen']])))
+    return write(out, payload(usage() if results else before))
 
 
 def screens():
-    """待审区里还没判、失败没超过 TRIES 轮的推荐，先推荐的先判。"""
-    return [p for p in ci.load('proposals.json', []) if p.get('status') == 'pending' and p.get('tries', 0) < TRIES]
+    """待审区里还没判、失败没超过 TRIES 轮（或上次是平台临时/额度故障）的推荐，先推荐的先判。"""
+    return [p for p in ci.load('proposals.json', []) if p.get('status') == 'pending' and _retryable(p)]
 
 
 def review_one(s, fid, fetch=None, ask=None):
@@ -1031,10 +1237,13 @@ def write(out, res):
 
 if __name__ == '__main__':
     a = sys.argv[1:]
-    if not os.environ.get('STEP_API_KEY'):
-        print('没有配置 STEP_API_KEY，跳过')
-    elif a and a[0] == 'sweep':   # sweep <out> [fast|slow|all]
-        r = sweep(a[1], lane=a[2] if len(a) > 2 else 'all')
+    if a and a[0] == 'plan':   # plan [slow|fast|all]
+        print(json.dumps(plan(a[1] if len(a) > 1 else 'slow'), ensure_ascii=False))
+    elif not any(configured(p) for p in PROVIDERS):
+        print('没有配置任何模型密钥，跳过')
+    elif a and a[0] == 'sweep':   # sweep <out> [fast|slow|all] [shard/shards]
+        shard, shards = (int(x) for x in a[3].split('/', 1)) if len(a) > 3 and '/' in a[3] else (0, 1)
+        r = sweep(a[1], lane=a[2] if len(a) > 2 else 'all', shard=shard, shards=shards)
         print(json.dumps([{k: v for k, v in x.items() if k in ('kind', 'form', 'claim', 'paper', 'ok', 'error')} for x in r['results']],
                          ensure_ascii=False))
     else:

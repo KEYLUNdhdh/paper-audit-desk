@@ -3,6 +3,8 @@ description: 装好 Lean 和 Mathlib 缓存，建一个断网的系统用户 out
 inputs:
   # 巡检快车道（desk-ai.yml）只在沙箱里跑 Python、不编译 Lean：lean: 'false' 跳过装 Lean 和 Mathlib（省 7–8 分钟），只建断网用户
   lean: { required: false, default: 'true' }
+  # 多片并发跑慢车道时只有第 0 片需要保存缓存，避免多台 runner 重复上传
+  save_cache: { required: false, default: 'true' }
 runs:
   using: composite
   steps:
@@ -52,13 +54,13 @@ runs:
         fi
         lake exe cache get
         lake build Audit    # 已冻结的形式化先编译好
-    - if: ${{ inputs.lean == 'true' && steps.packages.outputs.cache-hit != 'true' }}
+    - if: ${{ inputs.lean == 'true' && inputs.save_cache == 'true' && steps.packages.outputs.cache-hit != 'true' }}
       uses: actions/cache/save@v4
       continue-on-error: true
       with:
         path: lean/.lake/packages
         key: lean-packages-${{ hashFiles('lean/lake-manifest.json', 'lean/lean-toolchain') }}
-    - if: ${{ inputs.lean == 'true' && steps.audit.outputs.cache-hit != 'true' }}
+    - if: ${{ inputs.lean == 'true' && inputs.save_cache == 'true' && steps.audit.outputs.cache-hit != 'true' }}
       uses: actions/cache/save@v4
       continue-on-error: true
       with:

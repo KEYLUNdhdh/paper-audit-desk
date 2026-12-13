@@ -8,7 +8,7 @@ on:
     workflows: [lean]
     types: [completed]
   schedule:
-    - cron: '17 * * * *'
+    - cron: '*/20 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -16,42 +16,85 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 几秒看清本轮有多少慢车道待办：没活时 shards=0，直接跳过所有 Lean runner；活多时拆到最多 4 片并行跑（DESK_AI_SHARDS 可改）。
+  plan:
+    runs-on: ubuntu-latest
+    permissions: {}
+    timeout-minutes: 5
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, persist-credentials: false }
+      - id: plan
+        env:
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}
+          DESK_AI_SHARDS: ${{ vars.DESK_AI_SHARDS }}
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          p = json.loads(subprocess.check_output(['python3', 'tools/ai_desk.py', 'plan', 'slow'], text=True))
+          print('plan:', p)
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as f:
+              f.write(f"shards={p['shards']}\n")
+              f.write(f"matrix={json.dumps(p['matrix'])}\n")
+          PY
+
   sweep:
+    needs: plan
+    if: ${{ needs.plan.outputs.shards != '0' }}
     runs-on: ubuntu-latest
     permissions: {}
     timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJson(needs.plan.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
         with: { ref: main, persist-credentials: false }
       - uses: ./.github/actions/lean-sandbox
+        with:
+          save_cache: ${{ matrix.shard == 0 }}
       - name: sweep
         env:
           STEP_API_KEY: ${{ secrets.STEP_API_KEY }}
           STEP_BASE_URL: ${{ vars.STEP_BASE_URL }}
           STEP_MODEL: ${{ vars.STEP_MODEL }}
-          FREE_API_KEY: ${{ secrets.FREE_API_KEY }}      # 免费模型（默认 OpenRouter 的 meta/muse-ember-1.1:free），没配就全用 Step
+          FREE_API_KEY: ${{ secrets.FREE_API_KEY }}          # 免费池 1：OpenRouter（默认 meta/muse-ember-1.1:free）
           FREE_BASE_URL: ${{ vars.FREE_BASE_URL }}
           FREE_MODEL: ${{ vars.FREE_MODEL }}
-          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}   # 例如 review=3,cover=10,hunt=3,second=1,judge=1：控制每轮花多少额度
-          DESK_AI_WORKERS: ${{ vars.DESK_AI_WORKERS }}   # 每类活同时做几件，默认 4
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}  # 免费池 2：OpenCode Zen（默认 muse-ember-1.1-free）
+          OPENCODE_BASE_URL: ${{ vars.OPENCODE_BASE_URL }}
+          OPENCODE_MODEL: ${{ vars.OPENCODE_MODEL }}
+          META_API_KEY: ${{ secrets.META_API_KEY }}          # 免费池 3：Meta Model API（默认 muse-ember-1.1）
+          META_BASE_URL: ${{ vars.META_BASE_URL }}
+          META_MODEL: ${{ vars.META_MODEL }}
+          BACKUP_API_KEY: ${{ secrets.BACKUP_API_KEY }}      # 保底 / 性价比备用（默认阿里云百炼 qwen3.8-flash）；免费池或 Step 用完/出错自动切换
+          BACKUP_BASE_URL: ${{ vars.BACKUP_BASE_URL }}
+          BACKUP_MODEL: ${{ vars.BACKUP_MODEL }}
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}         # 例如 review=20,hunt=40,second=80,proved=40,judge=20
+          DESK_AI_WORKERS: ${{ vars.DESK_AI_WORKERS }}       # 每片同时做几件，默认 4
           LEAN_SANDBOX: sudo -u outsider env PATH=/opt/elan/bin:/usr/bin:/bin ELAN_HOME=/opt/elan HOME=/home/outsider
-        run: python3 tools/ai_desk.py sweep out slow
+        run: python3 tools/ai_desk.py sweep out slow "${{ matrix.shard }}/${{ needs.plan.outputs.shards }}"
         # 比整个 job 的 300 分钟早停：sweep 每做完一类活就写 out/ai.json，超时也把已经做完的交给 record 记下来
         timeout-minutes: 280
         continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
-        with: { name: ai, path: out/ai.json, if-no-files-found: ignore }
+        with: { name: 'ai-${{ matrix.shard }}', path: out/ai.json, if-no-files-found: ignore }
 
   record:
-    needs: sweep
+    needs: [plan, sweep]
+    if: ${{ always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.shards != '0' }}
     runs-on: ubuntu-latest
     permissions: { contents: write, issues: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         continue-on-error: true
-        with: { name: ai, path: out }
+        with: { pattern: 'ai-*', path: out, merge-multiple: false }
       - uses: ./.github/actions/commit-and-reply
         with: { run: 'python3 tools/lean_desk.py ai_record out && (python3 tools/activity.py || true)', message: 'lean: desk-ai sweep' }
       - name: reply on issues

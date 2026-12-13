@@ -32,11 +32,20 @@ jobs:
           STEP_API_KEY: ${{ secrets.STEP_API_KEY }}
           STEP_BASE_URL: ${{ vars.STEP_BASE_URL }}
           STEP_MODEL: ${{ vars.STEP_MODEL }}
-          FREE_API_KEY: ${{ secrets.FREE_API_KEY }}      # 免费模型（默认 OpenRouter 的 meta/muse-ember-1.1:free），没配就全用 Step
+          FREE_API_KEY: ${{ secrets.FREE_API_KEY }}          # 免费池 1：OpenRouter（默认 meta/muse-ember-1.1:free）
           FREE_BASE_URL: ${{ vars.FREE_BASE_URL }}
           FREE_MODEL: ${{ vars.FREE_MODEL }}
-          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}   # 例如 review=3,cover=10,hunt=3,second=1,judge=1：控制每轮花多少额度
-          DESK_AI_WORKERS: ${{ vars.DESK_AI_WORKERS }}   # 每类活同时做几件，默认 4
+          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}  # 免费池 2：OpenCode Zen（默认 muse-ember-1.1-free）
+          OPENCODE_BASE_URL: ${{ vars.OPENCODE_BASE_URL }}
+          OPENCODE_MODEL: ${{ vars.OPENCODE_MODEL }}
+          META_API_KEY: ${{ secrets.META_API_KEY }}          # 免费池 3：Meta Model API（默认 muse-ember-1.1）
+          META_BASE_URL: ${{ vars.META_BASE_URL }}
+          META_MODEL: ${{ vars.META_MODEL }}
+          BACKUP_API_KEY: ${{ secrets.BACKUP_API_KEY }}      # 保底 / 性价比备用（默认阿里云百炼 qwen3.8-flash）；免费池或 Step 用完/出错自动切换
+          BACKUP_BASE_URL: ${{ vars.BACKUP_BASE_URL }}
+          BACKUP_MODEL: ${{ vars.BACKUP_MODEL }}
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}         # 例如 review=20,hunt=40,second=80,proved=40,judge=20
+          DESK_AI_WORKERS: ${{ vars.DESK_AI_WORKERS }}       # 每类活同时做几件，默认 4
           LEAN_SANDBOX: sudo -u outsider env PATH=/usr/bin:/bin HOME=/home/outsider
         run: python3 tools/ai_desk.py sweep out fast
         # 比整个 job 早停：sweep 每做完一类活就写 out/ai.json，超时也把已经做完的交给 record 记下来

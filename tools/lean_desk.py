@@ -598,8 +598,9 @@ def incomplete(s, f, v):
                                     next='补齐漏掉的结论（或在 skipped 写明原因）后重新 formalise'))]
 
 
-TRANSIENT = re.compile(r'HTTP (408|429|5\d\d)|HTTP Error (408|429|5\d\d)|urlopen error|timed out|[Tt]imeout|Remote end closed|'
-                       r'Connection (reset|refused|aborted)|IncompleteRead|空回复')
+TRANSIENT = re.compile(r'HTTP (401|402|403|408|429|5\d\d)|HTTP Error (401|402|403|408|429|5\d\d)|'
+                       r'urlopen error|timed out|[Tt]imeout|Remote end closed|'
+                       r'Connection (reset|refused|aborted)|IncompleteRead|空回复|没有可用的模型渠道')
 
 
 def transient(err):
@@ -911,25 +912,58 @@ def apply_misformal(s, c, v):
     return notes
 
 
+def _load_ai_batches(out):
+    """读取巡检产出：兼容单文件 <out>/ai.json 和多片并发下载到 <out>/ai-*/ai.json。"""
+    p = Path(out)
+    files = [p / 'ai.json'] if (p / 'ai.json').exists() else sorted(p.glob('*/ai.json'))
+    return [json.loads(f.read_text(encoding='utf-8')) for f in files if f.exists()]
+
+
+def _merge_timings(batches):
+    merged, order = {}, []
+    for v in batches:
+        for t in v.get('timings') or []:
+            k = t.get('kind')
+            if not k:
+                continue
+            if k not in merged:
+                merged[k] = dict(kind=k, n=0, seconds=0)
+                order.append(k)
+            merged[k]['n'] += int(t.get('n') or 0)
+            merged[k]['seconds'] = max(merged[k]['seconds'], int(t.get('seconds') or 0))
+    return [merged[k] for k in order]
+
+
 def ai_record(out):
-    """记录审计台 AI 一轮巡检的结果（<out>/ai.json），回复写进 notes.json，由 tools/issue_notes.py 发出：
-    要提交者处理的发评论，进度（带 key）写进 issue 正文。"""
-    f = Path(out) / 'ai.json'
-    v = json.loads(f.read_text(encoding='utf-8')) if f.exists() else {'results': []}
+    """记录审计台 AI 一轮巡检的结果（<out>/ai.json 或多片 <out>/*/ai.json），回复写进 notes.json，
+    由 tools/issue_notes.py 发出：要提交者处理的发评论，进度（带 key）写进 issue 正文。"""
+    batches = _load_ai_batches(out)
+    all_results = [r for v in batches for r in v.get('results', [v])]
     s, notes = state(), []
-    for r in v.get('results', [v]):
+    for r in all_results:
         notes += apply_ai(s, r, write=True)
     notes += notify(s)
     ci.save(STATE, s)
-    if v.get('results'):   # 每轮巡检的用量，给维护者算额度（data/ai_usage.json，最近 1000 轮）
-        b, e = v.get('usage_before') or {}, v.get('usage_after') or {}
-        row = dict(at=ci.now(), lane=v.get('lane', 'all'), seconds=v.get('seconds'), limits=v.get('limits'), timings=v.get('timings') or [],
-                   done={k: sum(r.get('kind') == k and not r.get('error') for r in v['results'])
+    if all_results:   # 每轮巡检的用量，给维护者算额度（data/ai_usage.json，最近 1000 轮）
+        befores = [v['usage_before'] for v in batches if isinstance((v.get('usage_before') or {}).get('used'), (int, float))]
+        afters = [v['usage_after'] for v in batches if isinstance((v.get('usage_after') or {}).get('used'), (int, float))]
+        b = min(befores, key=lambda u: u['used']) if befores else {}
+        e = max(afters, key=lambda u: u['used']) if afters else {}
+        calls = {}
+        for v in batches:
+            for k, n in (v.get('calls') or {}).items():
+                calls[k] = calls.get(k, 0) + n
+        secs = [v['seconds'] for v in batches if isinstance(v.get('seconds'), (int, float))]
+        row = dict(at=ci.now(), lane=batches[0].get('lane', 'all'), seconds=max(secs) if secs else None,
+                   limits=batches[0].get('limits'), timings=_merge_timings(batches),
+                   done={k: sum(r.get('kind') == k and not r.get('error') for r in all_results)
                          for k in ('review', 'appeal', 'misformal', 'main', 'cover', 'hunt', 'second', 'differ', 'judge', 'screen')},
-                   errors=sum(bool(r.get('error')) for r in v['results']),
-                   calls=v.get('calls') or {},
+                   errors=sum(bool(r.get('error')) for r in all_results),
+                   calls=calls,
                    used=e.get('used'), total=e.get('total'), currency=e.get('cost_currency'),
                    cost=round(e['used'] - b['used'], 4) if isinstance(e.get('used'), (int, float)) and isinstance(b.get('used'), (int, float)) else None)
+        if len(batches) > 1:
+            row['shards'] = len(batches)
         ci.save('ai_usage.json', (ci.load('ai_usage.json', []) + [row])[-1000:])
     sync(s)
     (ci.ROOT / 'notes.json').write_text(json.dumps([dict(issue=n[0], text=n[1], **({'key': n[2]} if len(n) > 2 else {})) for n in notes], ensure_ascii=False), encoding='utf-8')
