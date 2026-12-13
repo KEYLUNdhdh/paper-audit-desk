@@ -57850,6 +57850,63 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3371": {
+   "id": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "issue": 3371,
+   "at": "2026-12-13T15:31:13Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Definition 7",
+     "why": "带编号的 matroid flats 公理化定义本身：Mathlib 的 Matroid 以独立集为本原，flats 是 closure 的像，与论文 flats 公理族的对应及 626-627 行秩等于极大链长这一定义未在 Mathlib 建立；直接以公理谓词编码只能得到定义同义反复，无可证内容。claim_4 以 ℱ 满足这些公理为假设使用。"
+    },
+    {
+     "label": "Example 9 second part (line 650)",
+     "why": "有限子集 E∩S 的 flats 族构成 matroid 这一断言依赖 Definition 7 的公理框架与 projective space 的 subspace 定义；Mathlib 无 projective space 对象，且 Definition 7 已按上条跳过。claim_13 只取前半部分的三点推论。"
+    },
+    {
+     "label": "Dawson conjecture (lines 889-899)",
+     "why": "一般 matroid 的 h_i(M) 对数凹性猜想，论文 899 行自述一般情形未解决；h_i(M) 经 884 行由 Definition 7 意义下 matroid 的 f_i(M) 定义，该框架已按 Definition 7 跳过，证明需要尚不存在于 Mathlib 的组合 Hodge-Riemann 关系。"
+    },
+    {
+     "label": "Rota unimodality conjecture (line 910)",
+     "why": "w_k(M) 数 Definition 7 的 flats 族中秩 k 的 flats，秩的定义（626-627 行极大链长）与 Mathlib Matroid 的对应未建立；且论文在 Unsolved problems 小节将其列为未解决猜想。"
+    },
+    {
+     "label": "Welsh log-concavity conjecture (line 911)",
+     "why": "同上：秩 k flats 的计数依赖 Definition 7 的 flats 框架与秩的极大链定义，Mathlib 无对应建立。"
+    },
+    {
+     "label": "Fox trapezoidal conjecture (lines 912-914)",
+     "why": "alternating knot 的 Alexander 多项式系数形态：Mathlib 没有 Alexander 多项式与 knot 不变量的定义。"
+    },
+    {
+     "label": "Kazhdan-Lusztig polynomials of matroids (line 915)",
+     "why": "matroid 的 Kazhdan-Lusztig 多项式（Elias-Proudfoot-Wakefield 版本）未在 Mathlib 建立；Mathlib 的 Kazhdan-Lusztig 多项式针对 Coxeter 群，与此处对象不同。"
+    },
+    {
+     "label": "Section 1 PD HL HR schema (lines 117-136)",
+     "why": "对任意数学对象 X 给出的纲领性期望（PD/HL/HR 三性质清单），A(X)、P、K 没有统一的 Mathlib 定义，无法写成单一命题；具体实例由 Theorem 12（claim_4）覆盖。"
+    },
+    {
+     "label": "Chromatic coefficients a_i(G) (lines 451-462)",
+     "why": "任意连通图 χ_G(q)/q 展开为 a_0 q^d - ... 且 a_i 为正整数，这是 Whitney 的计数多项式定理；Mathlib 的 SimpleGraph 没有 chromatic polynomial 与计数函数的多项式身份，无可引用的对应结果。C_4 实例由 claim_7 覆盖。"
+    },
+    {
+     "label": "Reliability identity (line 884)",
+     "why": "Σh_i(G)x^i = Σf_i(M)x^i(1-x)^{d-i} 涉及 graphic matroid 的对偶 M、对偶 matroid 的 flats 框架与 Definition 7 的对应未在 Mathlib 建立（同 Definition 7 跳过理由）。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -354846,6 +354903,318 @@
      "effort": "high",
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3371.claim_1": {
+   "id": "A3371.claim_1",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "Let $\\mathbf{P}=(\\mathrm{P}_1,\\ldots,\\mathrm{P}_{d-2})$ be a collection of $d\\times d$ positive semidefinite matrices and $\\mathrm{HR}(\\mathbf{P})(\\eta_1,\\eta_2)=D(\\eta_1,\\eta_2,\\mathrm{P}_1,\\ldots,\\mathrm{P}_{d-2})$ on $\\mathrm{Sym}_d$, supposed not identically zero. Any matrix representing $\\mathrm{HR}(\\mathbf{P})$ has exactly one positive eigenvalue.",
+   "plain": "参数化读法：d 记为 m+2（P 有 d-2 个矩阵，故 d≥2）；mixedDisc 按行置换和定义（det 按行多线性展开后 t_1...t_d 的系数即 243 行的混合偏导）；representing 矩阵读作 Sym_d 子模在任意基下的 Gram 矩阵（A_ij = D(b_i, b_j, P_1,...,P_{d-2})），并显式要求 A 对称；非零假设（253 行）读作存在对称 X、Y 使 D(X,Y,P)≠0。结论 ExactlyOnePosEig 即特征值计数恰一正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：这就是 Aleksandrov 定理本身（Aleksandrov 1938，252 行引文）。证明需 C^d 上 HR（273 行 Timorin/Gromov）的 primitive 分解与签名论证，Mathlib 无 mixed discriminant 与 HR 形式签名理论。已试方向：claim_5 给出 interlacing 的一步（签名一且二次型非负推出 AF 不等式），但从 HR 在 primitive 超平面上的正定性推出签名恰一需 PD/HL 结构，未完成。反例方向：无，正文 253 行的非零假设已编码。"
+  },
+  "A3371.claim_2": {
+   "id": "A3371.claim_2",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Theorem 2",
+   "original": "For convex bodies $\\mathbf{P}=(\\mathrm{P}_1,\\ldots,\\mathrm{P}_d)$ in $\\mathbb{R}^d$ let $V(\\mathrm{P}_1,\\ldots,\\mathrm{P}_d)$ be the mixed volume (the mixed partial derivative of $\\mathrm{vol}(t_1\\mathrm{P}_1+\\cdots+t_d\\mathrm{P}_d)$ at $0$). For another collection $\\eta_1,\\ldots,\\eta_n$ let $\\mathrm{AF}_{ij}=V(\\eta_i,\\eta_j,\\mathrm{P}_1,\\ldots,\\mathrm{P}_{d-2})$. If $\\mathrm{AF}\\ne 0$, the matrix AF has exactly one positive eigenvalue.",
+   "plain": "参数化读法：Vfun 读作 mixed volume 函数，假设包括对称性（306 行）与多项式恒等式（301-303 行 Minkowski 的多项式观察，系数 1/d! 使 V 与 303 行偏导定义一致）；minkSum 为 Minkowski 和的直接定义；convex bodies 读作紧凸非空集；AF 按 310 行定义，AF≠0 为 312 行假设，AF 对称由 V 对称性得到并作为前提显式列出；环境维数记为 m+2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：这就是 Aleksandrov-Fenchel 定理。论文 335-336 行把证明归约到简单多面体的 McMullen polytope algebra 的 HR，Mathlib 无 mixed volume、Minkowski 多项式定理与多面体代数。已试方向：claim_5 给出签名一步的 linear algebra 部分（det≤0 的推论在 318-324 行），但 AF 签名恰一本身需 HR 输入，未完成。反例方向：无。"
+  },
+  "A3371.claim_3": {
+   "id": "A3371.claim_3",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Theorem 4",
+   "original": "Let $\\mathrm{M}$ be a finite spanning subset of a vector space over a field, $\\dim V\\ge 2$, and let $\\mathrm{HR}(\\mathrm{M})$ be the symmetric matrix with zero diagonal and $b_{ij}$ off the diagonal, where $b_{ij}$ is the number of bases of $\\mathrm{M}$ containing the distinct nonzero vectors $i$ and $j$. The matrix $\\mathrm{HR}(\\mathrm{M})$ has exactly one positive eigenvalue.",
+   "plain": "采用 382 行上下文：M 为 finite spanning subset，i、j 为 distinct nonzero vectors；基数计数 basisCountWithin 数 M 中生成全空间的极大无关子集；HR(M) 按 402 行定义；dim V≥2 为 404 行假设（避免 HR(M)=0 的 trivial 情形），字段 k 任意。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：428 行称此结论由 Theorem 12（claim_4）在文献 [HW] 中推出，434 行并称对任意 matroid 成立（[HW] Remark 15）；需要 matroid Chow 环 HR 在次数 q=1 的特例，Mathlib 无此结果。已试方向：434-440 行的 interlacing 与 3x3 行列式论证给出相关常数≤2 的推论路径，但 HR(M) 签名一本身依赖 claim_4。反例方向：无，388-389 行 Seymour-Welsh 的 36/35 例子与结论相容。"
+  },
+  "A3371.claim_4": {
+   "id": "A3371.claim_4",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Theorem 12",
+   "original": "Let $q$ be a nonnegative integer $\\le \\frac{d}{2}$ and $\\mathrm{L}_0,\\ldots,\\mathrm{L}_{d-2q}\\in\\mathrm{K}(\\mathrm{M})$, where $d+1$ is the rank of $\\mathrm{M}$. (PD) The product in $A(\\mathrm{M})$ defines a nondegenerate pairing $A^q(\\mathrm{M})\\times A^{d-q}(\\mathrm{M})\\to\\mathbb{R}$, $(\\eta,\\xi)\\mapsto\\mathrm{deg}(\\eta\\xi)$. (HL) Multiplication by $\\prod_{i=1}^{d-2q}\\mathrm{L}_i$ defines a linear bijection $A^q(\\mathrm{M})\\to A^{d-q}(\\mathrm{M})$. (HR) The form $(\\eta_1,\\eta_2)\\mapsto(-1)^q\\mathrm{deg}((\\prod_{i=1}^{d-2q}\\mathrm{L}_i)\\eta_1\\eta_2)$ is positive definite on the kernel of multiplication by $\\prod_{i=0}^{d-2q}\\mathrm{L}_i$. Here deg maps every maximal chain monomial $x_{F_1}\\cdots x_{F_d}$ to $1$.",
+   "plain": "参数化读法：ℱ 满足 Definition 7 的 flats 公理并 loopless（622-625 行，空集为 flat）；d 为 rank-1（772 行 rank=d+1），deg 按 773-778 行由极大链单项式取 1 刻画，其存在唯一性本身是 AHK Prop 5.10（778 行引文），作为参数化假设承接；q≤d/2 读作 2q≤d；L_i∈K(M) 读作 L_i=L_{c_i}（764-768 行），c_i 严格次模；A^q 为次数 q 单项式在 Chow 环中的张成（744 行）；PD 写左非退化方向（右方向由乘法交换性同理）；HL 写为单射与满射的量词形式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：这是 AHK Theorem 8.9（779 行引文），matroid Chow 环的 PD/HL/HR 在 Mathlib 完全缺失，无 Poincaré 对偶与硬 Lefschetz 的证明设施，deg 的存在唯一性本身也引用 AHK Prop 5.10。已试方向：claim_11 验证商环的 incomparable monomial 关系，claim_12 给出 K(M) 锥元的一个具体例子，但完整证明需要 AHK 的组合 Hodge 理论，超出 Mathlib。反例方向：无。"
+  },
+  "A3371.claim_5": {
+   "id": "A3371.claim_5",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Proof step: signature implies the two-by-two determinant inequality",
+   "original": "Most known applications only use the following immediate consequence of HR in degrees $q\\le 1$: any matrix representing the bilinear form $(\\eta_1,\\eta_2)\\mapsto\\mathrm{P}(\\eta_1,(\\prod_{i=0}^{d-2}\\mathrm{L}_i)\\eta_2)$ has exactly one positive eigenvalue; and it follows from Cauchy eigenvalue interlacing that the resulting two-by-two determinant is $\\le 0$ (the Aleksandrov-Fenchel inequality).",
+   "plain": "194-199 行的推论与 259-265、318-324、820-824 行行列式推论的 linear algebra 一步：签名恰一正的对称矩阵，在二次型值非负的两个向量上满足 AF 不等式。论文中非负性来自 PSD 输入（245 行 D 对 PSD 矩阵非负，306 行 V 非负）。已 prove：谱分解后在唯一正特征方向的坐标湮灭向量上得到二次型非正，与行列式假设推出二次型为正矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3371,
+    "at": "2026-12-13T15:31:13Z",
+    "module": "Audit.A3371",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3371.claim_6": {
+   "id": "A3371.claim_6",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Definition 3",
+   "original": "The correlation constant of a field $k$ is the supremum of $\\frac{b\\,b_{ij}}{b_i b_j}$ over all pairs of distinct vectors $i$ and $j$ in finite vector configurations in vector spaces over $k$.",
+   "plain": "采用 382 行上下文：M 为 spanning 的 finite 配置，i、j 为 distinct nonzero vectors，b、b_i、b_j、b_ij 为包含相应向量的 bases 计数；相关常数按 393 行定义为所有 ambient 空间上 ratioSetAll 的 sSup。本条为 sup 的定义性质：在 ratioSetAll 有上界时每个 ratio 不超过 corrConst。常数本身的有界性由 claim_3 与 434-440 行的 interlacing 论证得到（397-440 行），本条不声称无条件有限。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3371,
+    "at": "2026-12-13T15:31:13Z",
+    "module": "Audit.A3371",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3371.claim_7": {
+   "id": "A3371.claim_7",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Example 5",
+   "original": "The cycle $C_4$ with $4$ vertices and $4$ edges has the chromatic polynomial $\\chi_{C_4}(q)=q^4-4q^3+6q^2-3q$, where $\\chi_G(q)$ is the number of proper $q$-colorings of $G$.",
+   "plain": "χ_G(q) 按 453 行定义为 proper q-colorings 计数；C4 顶点取 Fin 4，边为 01、12、23、30；对所有 q∈ℕ 成立，q=0、1 时两边均为 0。已 prove：按 (f0,f1,f3) 分组的纤维计数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3371,
+    "at": "2026-12-13T15:31:13Z",
+    "module": "Audit.A3371",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3371.claim_8": {
+   "id": "A3371.claim_8",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Example 6",
+   "original": "Let $\\mathrm{F}$ be the set of all nonzero vectors in the three-dimensional vector space over the field with two elements. The numbers of independent subsets are $f_0(\\mathrm{F})=1$, $f_1(\\mathrm{F})=7$, $f_2(\\mathrm{F})=21$, $f_3(\\mathrm{F})=28$.",
+   "plain": "f_i 按 549-550 行定义为大小 i 的 independent subsets 计数；F 为 (ZMod 2)^3 的非零向量集；独立性用 LinearIndependent。三元以下的无关性等价于具体判据（无零向量、无二元和回落、无三元和为零）后逐例核验计数。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3371,
+    "at": "2026-12-13T15:31:13Z",
+    "module": "Audit.A3371",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3371.claim_9": {
+   "id": "A3371.claim_9",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Example 13",
+   "original": "The complete graph on $4$ vertices has the reliability polynomial $R_{K_4}(q)=16q^3(1-q)^3+15q^2(1-q)^4+6q(1-q)^5+(1-q)^6=(1-q)^3(6q^3+6q^2+3q+1)$, where $R_G(q)=\\sum_i o_i(G)(1-q)^iq^{n-i}$ and $o_i(G)$ is the number of $i$-edge operational states.",
+   "plain": "reliability 按 851-858 行：operational 指任意两点由保留边连通，n=6；o_0,...,o_6 逐例计数为 0,0,0,16,15,6,1（其中 o_3=16 对应 854 行 spanning trees 计数）；第一等式由求和展开得到，第二等式为多项式恒等。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3371,
+    "at": "2026-12-13T15:31:13Z",
+    "module": "Audit.A3371",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3371.claim_10": {
+   "id": "A3371.claim_10",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Example 8",
+   "original": "Let $E$ be the set of edges of a finite graph $G$. Call a subset $F$ of $E$ a flat when there is no edge in $E\\setminus F$ whose endpoints are connected by a path in $F$. This defines a graphic matroid on $E$.",
+   "plain": "graphic flat 按 632 行定义：边端点之间的 path 只用 F 中的边。本条为其直接推论：两个 graphic flats 的交仍为 flat（交中的 path 必在每个 F_i 中），空集为 flat（SimpleGraph 无 loop，边的端点相异）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3371,
+    "at": "2026-12-13T15:31:13Z",
+    "module": "Audit.A3371",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3371.claim_11": {
+   "id": "A3371.claim_11",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Definition 10",
+   "original": "The Chow ring $A(\\mathrm{M})$ is the quotient of $\\mathbb{R}[x_F]_{F\\ne\\varnothing,F\\ne E}$ by the ideal generated by the linear forms $\\sum_{i_1\\in F}x_F-\\sum_{i_2\\in F}x_F$ (one for each pair of distinct elements $i_1,i_2$ of $E$) and the quadratic monomials $x_{F_1}x_{F_2}$ (one for each pair of incomparable nonempty proper flats).",
+   "plain": "变量对应 nonempty proper flats（子类型 {F // F∈ℱ ∧ F≠∅ ∧ F≠univ}）；商理想按 730-739 行由两个生成元族张成。本条第一部分为商理想的定义展开，第二部分为 incomparable monomial 关系在商环中的结论。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3371,
+    "at": "2026-12-13T15:31:13Z",
+    "module": "Audit.A3371",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3371.claim_12": {
+   "id": "A3371.claim_12",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Definition 11",
+   "original": "A real-valued function $c$ on $2^E$ is strictly submodular if $c_\\varnothing=0$, $c_E=0$, and $c_{I_1}+c_{I_2}>c_{I_1\\cap I_2}+c_{I_1\\cup I_2}$ for any two incomparable subsets $I_1,I_2\\subseteq E$. A strictly submodular $c$ defines $\\mathrm{L}_c=\\sum_F c_Fx_F\\in A^1(\\mathrm{M})$, and $\\mathrm{K}(\\mathrm{M})$ is the set of all such elements.",
+   "plain": "本条验证截断函数 c_I=|I|·|E∖I|（I⊆E）的严格次模性：∅ 与 E 处为 0，incomparable 对的不等式由 |∩|<|I_i|<|∪| 与该函数关于基数的严格凹性得到。此函数给出 K(M) 的一个具体元素 L_c（claim_4 中以严格次模函数参数化 K(M)）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3371,
+    "at": "2026-12-13T15:31:13Z",
+    "module": "Audit.A3371",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3371.claim_13": {
+   "id": "A3371.claim_13",
+   "form": "A3371",
+   "paper": "1711.11176",
+   "user": "ff66ccff",
+   "label": "Example 9",
+   "original": "A projective space $\\mathbb{P}$ is a set with distinguished subsets, called lines, satisfying: (1) every line contains more than two points; (2) if $x,y$ are distinct points, there is exactly one line $xy$ containing $x$ and $y$; (3) if $x,y,z,w$ are distinct points, no three collinear, then the line $xy$ intersects the line $zw$ implies the line $xz$ intersects the line $yw$.",
+   "plain": "三条公理全部作为假设列出；第三公理以任意的 containing 子线存在性形式陈述，在唯一性公理下与印刷版的 line xy 表述等价。本条取公理 (1)(2) 的直接推论：过两点的 line 含第三个异于两点的点。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3371,
+    "at": "2026-12-13T15:31:13Z",
+    "module": "Audit.A3371",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
