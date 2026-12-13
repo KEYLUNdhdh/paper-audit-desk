@@ -45085,6 +45085,24 @@
     "main": "",
     "at": "2026-12-13T10:41:10Z"
    }
+  },
+  "A3221": {
+   "id": "A3221",
+   "paper": "1607.00133",
+   "user": "gengmj",
+   "issue": 3221,
+   "at": "2026-12-13T12:37:54Z",
+   "version": "v2",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.1-sol",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -231944,6 +231962,141 @@
    "result": null,
    "open": "证不出，也找不到反例。障碍在解析层，与 Theorem 2 不同（这里系数 $C(m)=\\frac{1}{2m+1}-\\frac{(2m-1)!!}{(m+1)!2^m}$ 从 $m=1$ 起确实正、严格递减、趋于 0，我用高精度验证过，所以 Leibniz 那一步本身没问题）：要证 $\\arctan x-\\frac{2x}{1+\\sqrt{1+x^2}}=\\sum_{m\\ge1}(-1)^mC(m)x^{2m+1}$，需要 (a) $\\arctan$ 的幂级数与 (b) $\\frac{2x}{1+\\sqrt{1+x^2}}=\\frac{2(\\sqrt{1+x^2}-1)}{x}$ 的展开（即 $\\sqrt{1+x^2}$ 的二项级数与几何级数的复合），再把两者相减。Mathlib 有 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^nx^{2n+1}/(2n+1)=\\arctan x$），但**只在 $\\|x\\|<1$ 成立**，而本定理的区间 $(0,1]$ 含端点 $x=1$：那里级数只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理，并且要在端点重新论证复合后的级数收敛。所以缺的是「端点 $x=1$ 的过渡 + 级数复合的绝对收敛性」，不是「arctan 的级数展开」（这是常见误判，特此更正）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 $10^{-3}$ 到 $10^{-1}$ 的高精度扫描（120 位精度），未找到反例。",
    "notified": "2026-12-13T10:41:10Z"
+  },
+  "A3221.claim_1": {
+   "id": "A3221.claim_1",
+   "form": "A3221",
+   "paper": "1607.00133",
+   "user": "gengmj",
+   "label": "Theorem 1",
+   "original": "\\begin{thm}\\label{thm:main}\nThere exist constants $c_1$ and $c_2$ so that given the sampling probability $q=L/N$ and the number of steps $T$, for any $\\eps < c_1 q^2T$,  Algorithm~\\ref{alg:privsgd} is $(\\eps,\\delta)$-differentially private for any $\\delta>0$ if we choose \n\\begin{align*}\n\\sigma \\geq c_2\\frac{q \\sqrt{T \\log(1/\\delta)}}{\\eps}\\,.\n\\end{align*}\n\\end{thm}",
+   "plain": "存在两个统一正常数，使所有合法维度、步数、批量大小、可测梯度、正裁切阈值与正学习率的 Algorithm 1 满足给定隐私保证。以固定公开容量 N 的 Option 数据槽表示增删邻接；空槽不贡献梯度，抽样概率固定为 L/N。每步独立伯努利抽样，逐坐标独立高斯噪声方差 sigma²C²，按 1/L 缩放并更新，输出最终参数。采用 0<ε、0<δ<1 等标准良定义前提。原文邻接是增加或删除一条记录，不能直接把两个普通实记录的替换称作原文邻接。 已由 refute_claim_1 严格证伪：取 N=2、L=p=C=1、q=1/2、δ=1/2、恒定学习率与 g(θ,x)=−x，使用 (some 1,some 0) 与 (none,some 0) 的严格增删邻接。对任意正 c₁、c₂ 选择足够大的有限 T，使 Tσ²=16c₂²log(2)/c₁²；事件 v₀≥T/4 在前一输入上概率大于 3/4，而 DP 右侧严格小于 5/8。证明从 auditRun 和 auditTape 导出有限高斯和分布与伯努利和的 Chebyshev 界，仅依赖标准三公理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3221,
+    "at": "2026-12-13T12:37:54Z",
+    "module": "Audit.A3221",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3221.claim_2": {
+   "id": "A3221.claim_2",
+   "form": "A3221",
+   "paper": "1607.00133",
+   "user": "gengmj",
+   "label": "Theorem 2",
+   "original": "\\begin{thm}\\label{thm:property}\nLet $\\alpha_\\M(\\lambda)$ defined as above. Then\n\n\\begin{enumerate}\n\\item\\label{thm:partone} \\textbf{[Composability]}\nSuppose that a mechanism $\\M$ consists of a sequence of adaptive mechanisms $\\M_1, \\ldots, \\M_k$ where $\\M_i\\colon \\prod_{j=1}^{i-1}\\Range_j\\times \\Domain \\to\\Range_i$. Then, for any $\\lambda$\n\\[\\alpha_\\M(\\lambda) \\leq \\sum_{i=1}^k \\alpha_{\\M_i}(\\lambda)\\,.\\]\n\n\\item\\label{thm:parttwo} \\textbf{[Tail bound]}\nFor any $\\eps>0$, the mechanism $\\M$ is $(\\eps, \\delta)$-differentially private for\n\\[\\delta=\\min_{\\lambda} \\exp(\\alpha_\\M(\\lambda) -\\lambda \\eps)\\,.\\]\n\\end{enumerate}\n\\end{thm}",
+   "plain": "对所有有限输出类型及严格正概率分布建模。任意有限深度自适应协议以递归概率核表达，后续核可依赖全部此前公开输出，各层统一对数矩上界可累加，矩阶 t 可为任意实数。尾界对所有数据库、辅助输入和合法有向邻接同时成立：对所有正矩阶的统一对数矩上界 A，机制满足 δ=inf_{t>0} exp(A(t)-tε) 的差分隐私。取精确最大矩即为原文记号。没有把输出大小、轮数或机制族固定为具体实例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3221,
+    "at": "2026-12-13T12:37:54Z",
+    "module": "Audit.A3221",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3221.claim_3": {
+   "id": "A3221.claim_3",
+   "form": "A3221",
+   "paper": "1607.00133",
+   "user": "gengmj",
+   "label": "Lemma 3",
+   "original": "\\begin{lem}\n\\label{lem:sampled_gaussian_mgf}\nSuppose that $f\\colon D \\rightarrow \\R^p$ with $\\|f(\\cdot)\\|_2 \\leq 1$. Let $\\sigma \\geq 1$ and let $J$ be a sample from $[n]$ where each $i \\in [n]$ is chosen independently with probability $q < \\frac{1}{16\\sigma}$. Then for any positive integer $\\lambda \\leq \\sigma^2\\ln \\frac{1}{q\\sigma}$, the mechanism $\\M(d) = \\sum_{i \\in J}f(d_i) + \\calN(0,\\sigma^2 \\Id)$ satisfies  %$(\\alpha, \\lambda)$-logmgf bounded for any positive integer $\\lambda \\leq \\sigma/4q$, where\n\\begin{align*}\n\\alpha_{\\M}(\\lambda) &\\leq \\frac{q^2\\lambda(\\lambda+1)}{(1-q)\\sigma^2} + O(q^3\\lambda^3/\\sigma^3).\n  \\end{align*}\n\\end{lem}",
+   "plain": "存在统一正常数 K，对任意记录域、维度、数据槽数及逐记录欧氏范数不超过 1 的函数，sigma≥1、0<q<1/(16sigma)、正整数 lambda≤sigma²log(1/(q sigma)) 时，伯努利子采样求和加独立高斯噪声机制的所有有向增删邻接对，其对数矩上界为 q²lambda(lambda+1)/((1-q)sigma²)+Kq³lambda³/sigma³。使用 Radon–Nikodym 密度和非负扩张实积分表达指数化矩界。已由 prove_claim_3 严格证明：双向二项逐点上界经可积控制函数积分，分离零、一、二阶并调用统一高阶余项求和界；高维高斯密度提出后以一维投影处理正范数位移，零范数位移单独处理；邻接位配对、混合幂商积分不等式及公共平移消去将结论接入实际机制。证明仅依赖标准三公理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3221,
+    "at": "2026-12-13T12:37:54Z",
+    "module": "Audit.A3221",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3221.claim_4": {
+   "id": "A3221.claim_4",
+   "form": "A3221",
+   "paper": "1607.00133",
+   "user": "gengmj",
+   "label": "Lemma C.1",
+   "original": "\\begin{lem_appendix}\n  \\label{lem:pure_dp_to_logmgf}\n  Let $\\M$ be $\\eps$-differentially private. Then for any $\\lambda > 0$, $\\M$ satisfies\n\\begin{align*}\n\\alpha_{\\lambda} \\leq \\lambda\\eps(e^{\\eps}-1) + \\lambda^2\\eps^2e^{2\\eps}/2.\n\\end{align*}\n  \\end{lem_appendix}",
+   "plain": "在任意有限输出类型和共同严格正支撑上，双向纯 ε-DP（ε≥0）推出所有 λ>0 的隐私损失对数矩不超过 λε(exp ε-1)+λ²ε²exp(2ε)/2。先证反向 KL 非负及 KL 上界，再应用 Mathlib 的 Hoeffding 引理。任意机制的最大矩界由对所有合法有向邻接对应用本命题得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3221,
+    "at": "2026-12-13T12:37:54Z",
+    "module": "Audit.A3221",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3221.claim_5": {
+   "id": "A3221.claim_5",
+   "form": "A3221",
+   "paper": "1607.00133",
+   "user": "gengmj",
+   "label": "Theorem D.1",
+   "original": "\\begin{thm_appendix}[Gupta et al.~\\cite{GuptaLMRT10}]\n\\label{thm:hyperparameters}\nLet $M$ be an $\\eps$ -differentially private mechanism\nsuch that for a query function $q$ with sensitivity 1,\nand a parameter $Q$, it holds that $\\Pr_{r \\sim M(d)}[q(d, r) \\geq Q] \\geq p$ for\nsome $p \\in (0, 1)$. Then for any $\\delta  > 0$ and any $\\eps' \\in\n(0,\\frac 1 2)$, there is a mechanism $M'$ which satisfies the following\nproperties:\n\\begin{itemize}\n\\item $\\Pr_{r \\sim M'(d)}\\left[q(d, r) \\geq Q - \\frac{4}{\\eps'}\\log\n(\\frac{1}{\\eps'\\delta p})\\right] \\geq 1 - \\delta$.\n\\item $M'$ makes $(\\frac{1}{\\eps'\\delta p})^2 \\log\n(\\frac{1}{\\eps'\\delta p})$ calls to $M$.\n\\item $M'$ is $(\\eps + 8 \\eps')$-differentially private.\n\\end{itemize}\n\\end{thm_appendix}",
+   "plain": "对任意可测输出空间、对称邻接、纯 ε-DP 机制和敏感度 1 的可测评分，若每个数据库的成功概率至少 p∈(0,1)，则任意 0<δ<1、0<ε′<1/2 下存在搜索机制，成功阈值损失为 (4/ε′)log(1/(ε′δp))，成功概率至少 1−δ，隐私为 ε+8ε′。搜索机制由原机制的独立调用及独立高斯随机种子构成，数据库依赖只通过原机制输出及评分函数输入。调用次数采用 Nat.ceil 向上取整读法：m = Nat.ceil ((1/(ε′δp))² log(1/(ε′δp)))。原文的实数调用次数在此按整数预算解释，避免要求自然数与一般实数表达式精确相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该结果引自 Gupta 等 Theorem 10.2。尚缺独立的随机停止及指数机制采样器形式化；当前采用 Nat.ceil 整数调用预算，仍需证明相应成功率及隐私保证。"
   }
  }
 }
