@@ -2660,9 +2660,11 @@ function buildExpected() {
   // 只有笔误的（desk 来源、sev 是笔误）不算「找到问题」，问题页单列「只有笔误」
   const isDeskMisprint = f => String(f.source == null ? '' : f.source) === 'desk' && String(f.sev || '') === '笔误';
   const deskFindings = findings.filter(f => String(f.source == null ? '' : f.source) === 'desk' && !isDeskMisprint(f)).map(f => f.paper);
-  const misprintFindings = findings.filter(isDeskMisprint).map(f => f.paper);
+  // 另有实质性问题在等 AI 复核的（overview.found 里）不算「只有笔误」，和首页 misprints 同一口径，放进「复核中」
+  const foundPapers = new Set(found.map(f => String(f.paper)));
+  const misprintFindings = findings.filter(f => isDeskMisprint(f) && !foundPapers.has(String(f.paper))).map(f => f.paper);
   const earlyFindings = findings.filter(f => String(f.source == null ? '' : f.source) !== 'desk').map(f => f.paper);
-  const shown = new Set([...findingPapers, ...queueConfirmed]);
+  const shown = new Set([...deskFindings, ...misprintFindings, ...earlyFindings, ...queueConfirmed]);
   const reviewing = found.filter(f => f.stage === 'pending' && !shown.has(f.paper)).map(f => ({ paper: String(f.paper), stage: f.stage }));
 
   // Lean 命题读数与 Overview 的 leanKpis / leanFormEntries 口径一致。

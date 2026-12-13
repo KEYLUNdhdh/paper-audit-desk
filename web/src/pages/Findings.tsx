@@ -100,13 +100,16 @@ export default function Findings() {
     // 本台流程里只有笔误的论文（findings.json 每篇取最重的一条，sev 是笔误就说明没有实质性错误）不算「找到问题」，
     // 和首页「另有 N 篇只有笔误」同一口径，单列在下面「只有笔误」
     const isEarly = (f: (typeof confirmed)[number]) => f.kind === 'finding' && f.source !== 'desk'
+    // 笔误已公示、但另有实质性问题在等 AI 复核的论文（在 overview.json 的 found 里）不算「只有笔误」，和首页 misprints 同一口径；
+    // 它们放到下面「复核中」
+    const found = new Set((data.overview?.found || []).map((f) => f.paper))
     const isMisprint = (f: (typeof confirmed)[number]) => f.kind === 'finding' && f.source === 'desk' && f.sev === '笔误'
     const problems = confirmed.filter((f) => !isMisprint(f))
     const published = [...problems.filter((f) => !isEarly(f)), ...problems.filter(isEarly)]
-    const misprints = confirmed.filter(isMisprint)
+    const misprints = confirmed.filter((f) => isMisprint(f) && !found.has(f.paper))
     const earlyCount = confirmed.filter(isEarly).length
     // 找到了、还在等 AI 复核的（overview.json 的 found 里 pending 的；过了关卡就公示，没有公示期）
-    const shown = new Set(confirmed.map((f) => f.paper))
+    const shown = new Set([...published, ...misprints].map((f) => f.paper))
     const reviewing = (data.overview?.found || []).filter((f) => f.stage === 'pending' && !shown.has(f.paper))
     return { titles, published, misprints, earlyCount, reviewing, leads, groups, queued, running }
   }, [data])
