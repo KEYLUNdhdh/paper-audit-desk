@@ -541,12 +541,27 @@
   "year": 2024,
   "field": "math.CO",
   "topic": "graph",
-  "abstract": "For non-negative integers $n$, $m$, $a$ and $b$, we write $\\left( n,m \\right) \\rightarrow \\left( a,b \\right)$ if for every family $\\mathcal{F}\\subseteq 2^{[n]}$ with $|\\mathcal{F}|\\geqslant m$ there is an $a$-element set $T\\subseteq [n]$ such that $\\left| \\mathcal{F}_{\\mid T} \\right| \\geqslant b$, where $\\mathcal{F}_{\\mid T}=\\{ F \\cap T : F \\in \\mathcal{F} \\}$. A longstanding problem in extremal set theory asks to determine $m(s)=\\lim_{n\\rightarrow +\\infty}\\frac{m(n,s)}{n}$, where $m(n,s)$ denotes the maximum integer $m$ such that $\\left( n,m \\right) \\rightarrow \\left( n-1,m-s \\right)$ holds for non-negatives $n$ and $s$. In this paper, we establish the exact value of $m(2^{d-1}-c)$ for all $1\\leqslant c\\leqslant d$ whenever $d\\geqslant 50$, thereby solving an open problem posed by Piga and Schülke. To be precise, we show that $$m(n,2^{d-1}-c)=\\frac{2^{d}-c}{d}n \\mbox{ for } 1\\leq c\\leq d-1 \\mbox{ and } d\\mid n, \\mbox{ and } m(n,2^{d-1}-d)=\\frac{2^{d}-d-0.5}{d}n \\mbox{ for } 2d\\mid n $$ holds for $d\\geq 50$. Furthermore, we provide a proof that confirms a conjecture of Frankl and Watanabe from 1994, demonstrating that $m(11)=5.3$.",
   "note": "Theorem 1.1：集合迹问题的精确值 m(n,2^{d-1}-c)=((2^d-c)/d)n（d≥50,1≤c≤d-1 且 d|n），这条关于有限集族基数的等式值得用 Lean 4 核对",
   "user": "Zinczinc67",
   "issue": 3288,
   "at": "2026-12-13T13:17:49Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "核心对象只是 [n] 的有限集族、交迹 {F∩T} 与基数，用 Mathlib 的 Finset 幂集/像/基数加十几行自包含定义即可写出箭头关系与 m(n,s)，主结论是带整除条件的有限组合精确等式，无需缺失的前置理论。",
+  "claim": "对 d≥50、1≤c≤d−1 且 d∣n，迹极值函数满足 d·m(n,2^{d−1}−c) = (2^d−c)·n，即 m(n,2^{d−1}−c)=((2^d−c)/d)·n，其中 m(n,s) 是使 (n,m)→(n−1,m−s) 成立的最大 m。",
+  "mathlib": [
+   "Finset",
+   "Finset.powerset",
+   "Finset.card",
+   "Finset.image",
+   "Finset.filter",
+   "Finset.range",
+   "Finset.mem_inter",
+   "Finset.mem_powerset",
+   "Finset.sup",
+   "Nat.find"
+  ],
+  "decided_at": "2026-12-13T13:56:49Z"
  },
  {
   "id": "2404.07500",
