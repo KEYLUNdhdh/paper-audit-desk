@@ -56126,6 +56126,35 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3322": {
+   "id": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "issue": 3322,
+   "at": "2026-12-13T14:13:24Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 12",
+     "why": "Mathlib v4.36.0 缺少复杂性理论框架（非确定性图灵机、NP 复杂性类、多项式时间 Karp 归约及 3-SAT 的 NP 完全性定理），无法忠实形式化 EDIM 判定问题的 NP 完全性声明；但该定理证明中的全部组合归约核心（Claim 13、Claim 14、Corollary 15、Lemma 16、Lemma 17）均已在 claim_12 至 claim_16 中完整形式化并证明。"
+    },
+    {
+     "label": "Corollary 18",
+     "why": "Mathlib v4.36.0 缺少 NP-hard 复杂性类及多项式时间图灵归约的形式化基础设施，无法忠实表述求连通图边度量维数问题的 NP 难性。"
+    },
+    {
+     "label": "Theorem 19",
+     "why": "Mathlib v4.36.0 缺少多项式时间算法运行时间复杂度模型及集合覆盖（Set Cover）的 O(log m) 因子多项式时间近似算法库，无法忠实形式化 edim(G) 在多项式时间内可被 O(log m) 近似的结论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -321060,6 +321089,650 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "high"
+    }
+   }
+  },
+  "A3322.claim_1": {
+   "id": "A3322.claim_1",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Remark 1",
+   "original": "For any integer $n\\ge 2$, $edim(P_n)=dim(P_n)=1$, $edim(C_n)=dim(C_n)=2$ and $edim(K_n)=dim(K_n)=n-1$. Moreover, $edim(G)=1$ if and only if $G$ is a path $P_n$.",
+   "plain": "对任意 n>=2，路图 P_n 的边度量维数与度量维数均为 1，完全图 K_n 均为 n-1；对任意 n>=3，圈图 C_n 均为 2；且有限连通简单图 G 满足 edim(G)=1 当且仅当 G 同构于路图 P_{|V|}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_2": {
+   "id": "A3322.claim_2",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Remark 2",
+   "original": "For any complete bipartite graph $K_{r,t}$ different from $K_{1,1}$, $edim(K_{r,t}) =dim(K_{r,t}) = r+t-2$.",
+   "plain": "对任意不同于 K_{1,1} 的完全二部图 K_{r,t} (r,t>=1)，其边度量维数和度量维数均为 r+t-2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_3": {
+   "id": "A3322.claim_3",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Remark 3",
+   "original": "Let $T =(V,E)$ be a tree which is not a path. Then $edim(T) = dim(T) = \\sum_{v \\in V, \\ l_v > 1} (l_v - 1)$.",
+   "plain": "对任意不同构于路图的有限树 T，其边度量维数等于度量维数，且等于所有腿数 l_v > 1 的顶点 v 上 (l_v - 1) 之和（其中 l_v 按文中等价关系 R_v 诱导的桥类中同构于路图的个数定义）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_4": {
+   "id": "A3322.claim_4",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Proposition 4",
+   "original": "Let $G$ be the grid graph $G=P_r\\Box P_t$, with $r\\geq t\\geq 2$. Then $edim(G)=dim(G)=2$.",
+   "plain": "对任意 r>=t>=2，网格图 P_r □ P_t 的边度量维数与度量维数均为 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_5": {
+   "id": "A3322.claim_5",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Proposition 5",
+   "original": "Let $W_{1,n}$ be a wheel graph. Then $edim(W_{1,n}) = n$ for $n=3,4$, and $n-1$ for $n\\ge 5$.",
+   "plain": "对任意 n>=3 的轮图 W_{1,n}，当 n=3,4 时 edim=n，当 n>=5 时 edim=n-1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_6": {
+   "id": "A3322.claim_6",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Proposition 6",
+   "original": "Let $F_{1,n}$ be a fan graph. Then $edim(F_{1,n}) = n$ for $n=1,2,3$, and $n-1$ for $n\\ge 4$.",
+   "plain": "对任意 n>=1 的扇图 F_{1,n}，当 n=1,2,3 时 edim=n，当 n>=4 时 edim=n-1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_7": {
+   "id": "A3322.claim_7",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Theorem 7",
+   "original": "For any integers $r,t$, $edim(C_{4r}\\Box C_{4t})=3$.",
+   "plain": "对任意正整数 r,t，环面图 C_{4r} □ C_{4t} 的边度量维数为 3。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_8": {
+   "id": "A3322.claim_8",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Remark 8",
+   "original": "Let $G_{a,b,c}\\in \\mathcal{F}$. Then $dim(G_{a,b,c})=a+b-1$ and $edim(G_{a,b,c})=2a+b-2$.",
+   "plain": "对任意满足 a>=1, b>=2, c>=0 的整数 a,b,c，图族 F 中的图 G_{a,b,c} 满足 dim(G_{a,b,c}) = a+b-1 且 edim(G_{a,b,c}) = 2a+b-2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_9": {
+   "id": "A3322.claim_9",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Theorem 9",
+   "original": "For any $r,t,n$ such that $2\\le r\\le t\\le 2r\\le n-2$, there exists a connected graph $G$ of order $n$ such that $dim(G)=r$ and $edim(G)=t$.",
+   "plain": "对任意满足 2<=r<=t<=2r<=n-2 的整数 r,t,n，存在阶数为 n 的连通图 G 使得 dim(G)=r 且 edim(G)=t。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_10": {
+   "id": "A3322.claim_10",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Example 10",
+   "original": "Let us take the wheel graph $W_{1,6}$. In Section \\ref{dim-less-edim} we recall the formulae for the metric dimension (from \\cite{buczkowski}) and compute the edge metric dimension of wheel graphs, which gives for instance, $edim(W_{1,6})=5$ and $dim(W_{1,6})=2$. Thus, it follows that $edim(W_{1,6}) > 2dim(W_{1,6})$.",
+   "plain": "印刷版宣称轮图 W_{1,6} 满足 edim(W_{1,6})=5、dim(W_{1,6})=2 且 edim(W_{1,6}) > 2*dim(W_{1,6})；实际上 Buczkowski 公式对 n=6 不成立，真实值 dim(W_{1,6})=3（从而 5 不大于 6），故该例按印刷版为假。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_11": {
+   "id": "A3322.claim_11",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Proposition 11",
+   "original": "For any integer $q\\ge 1$, there exists a connected graph $G$ such $edim(G)-dim(G)\\ge q$.",
+   "plain": "对任意整数 q>=1，存在连通图 G 使得 edim(G)-dim(G) >= q。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_12": {
+   "id": "A3322.claim_12",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Claim 13",
+   "original": "Let $u_i$ be an arbitrary variable in $U$. Any edge metric generator must contain at least one of the vertices $\\{a_i^1,a_i^2,b_i^1,b_i^2\\}$.",
+   "plain": "在 3-SAT 归约构造的图 G（m>=1 且每个子句含 3 个不同变量）中，对任意变量 u_i，任何边度量生成集必包含真值设定部件 X_i 中的至少一个顶点 a_i^1, a_i^2, b_i^1, b_i^2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_13": {
+   "id": "A3322.claim_13",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Claim 14",
+   "original": "Let $c_j$ be an arbitrary clause in $C$. Any edge metric generator must contain at least one of the vertices $\\{c_j^6,c_j^7\\}$ and at least one of the vertices $\\{c_j^9,c_j^{10}\\}$.",
+   "plain": "在 3-SAT 归约构造的图 G（m>=1 且每个子句含 3 个不同变量）中，对任意子句 c_j，任何边度量生成集必包含 {c_j^6, c_j^7} 中至少一个顶点以及 {c_j^9, c_j^{10}} 中至少一个顶点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_14": {
+   "id": "A3322.claim_14",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Corollary 15",
+   "original": "The edge metric dimension of the graph $G$ is at least $r=2m+n$.",
+   "plain": "在 3-SAT 归约构造的图 G（m>=1 且每个子句含 3 个不同变量）中，其边度量维数满足 edim(G) >= 2m+n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_15": {
+   "id": "A3322.claim_15",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Lemma 16",
+   "original": "If $C$ is satisfiable, then the edge metric dimension of graph $G$ is $r$.",
+   "plain": "在 3-SAT 归约构造的图 G（m>=1 且每个子句含 3 个不同变量）中，若 3-SAT 子句集 C 可满足，则 edim(G) = 2m+n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_16": {
+   "id": "A3322.claim_16",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Lemma 17",
+   "original": "If the edge metric dimension of graph $G$ is $r$, then $C$ is satisfiable.",
+   "plain": "在 3-SAT 归约构造的图 G（m>=1 且每个子句含 3 个不同变量）中，若 edim(G) = 2m+n，则 3-SAT 子句集 C 可满足。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_17": {
+   "id": "A3322.claim_17",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Proposition 20",
+   "original": "Let $G$ be a connected graph of order $n$ and $edim(G)=n-1$. Then for every $u, v \\in V(G)$, $u \\neq v$ it holds $N(u) \\cap N(v) \\neq \\emptyset$.",
+   "plain": "印刷版未限定 n>=3：在本文式 (1)（1<=edim(G)<=n-1，即非空边度量生成集）约定下，阶数 n=2 的连通图 K_2 满足 edim(K_2)=1=n-1，但其两不同顶点无公共邻点（证明中 S=V\\{u,v} 在 n=2 时为空集而失效），故印刷版为假。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "refute_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_18": {
+   "id": "A3322.claim_18",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Proposition 21",
+   "original": "Let $G$ be a connected graph of order $n$. If there is a vertex $v \\in V(G)$ of degree $n-1$, then either $edim(G) = n-1$ or $edim(G)=n-2$.",
+   "plain": "若阶数 n>=2 的连通图存在度为 n-1 的顶点，则 edim(G)=n-1 或 edim(G)=n-2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_19": {
+   "id": "A3322.claim_19",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Proposition 22",
+   "original": "Let $G$ be a connected graph of order $n$. If there are two distinct vertices $u, v \\in V(G)$ of degree $n-1$, then $edim(G) = n-1$.",
+   "plain": "若连通图存在两个不同的度为 n-1 的顶点，则 edim(G)=n-1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_20": {
+   "id": "A3322.claim_20",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Proposition 23",
+   "original": "Let $G$ be connected graph and let $\\Delta(G)$ be the maximum degree of $G$. Then, $edim(G) \\geq \\lceil \\log_2 \\Delta(G) \\rceil$.",
+   "plain": "对任意阶数 n>=2 的连通图 G，edim(G) >= ceil(log_2(Delta(G)))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_21": {
+   "id": "A3322.claim_21",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Proposition 24",
+   "original": "Let $G$ be a connected graph and let $S$ be an edge metric basis with $|S|=k$. Then $S$ does not contain a vertex with degree greater than $2^{k-1}$.",
+   "plain": "若 S 是连通图 G 的大小为 k 的边度量基，则 S 中任意顶点的度不超过 2^{k-1}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_22": {
+   "id": "A3322.claim_22",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Proposition 25",
+   "original": "Let $G$ be a connected graph. If $edim(G)=k$ and $G$ has diameter $D$, then $|E(G)| \\leq (D+1)^k$.",
+   "plain": "若连通图 G 直径为 D 且 edim(G)=k，则边数不超过 (D+1)^k。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3322.claim_23": {
+   "id": "A3322.claim_23",
+   "form": "A3322",
+   "paper": "1602.00291",
+   "user": "lizaixi01",
+   "label": "Theorem 26",
+   "original": "Let $n$ be a positive integer and let $Q_n$ the $n$-dimensional hypercube. Then $edim(Q_n) \\leq n$.",
+   "plain": "对任意正整数 n，n 维超立方体 Q_n 满足 edim(Q_n) <= n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3322,
+    "at": "2026-12-13T14:13:24Z",
+    "module": "Audit.A3322",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
