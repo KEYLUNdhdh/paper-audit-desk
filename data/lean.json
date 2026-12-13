@@ -38086,6 +38086,47 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A3067": {
+   "id": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "issue": 3067,
+   "at": "2026-12-13T08:47:08Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Proposition 2.5",
+     "why": "Cited background theorem from Jing (1991) expressing the transformed Hall-Littlewood polynomials Q'_lambda[X;q] via Jing vertex operators; Mathlib v4.36.0 lacks Hall-Littlewood polynomials Q'_lambda[X;q] and Kostka-Foulkes polynomials K_{lambda,mu}(q) needed for an independent definition, and the paper's Section 2 text (lines 521-523) omits dominance-order triangularity so its stated orthogonality and normalization do not uniquely characterize Q'_lambda[X;q]."
+    },
+    {
+     "label": "Proposition 4.1",
+     "why": "Concerns the q=1 specialization nabla^{q=1} of the Macdonald eigenoperator nabla on B_alpha[X;1] and C_alpha[X;1]; formalizing and proving this statement requires the existence of the modified Macdonald polynomial basis Htilde_mu[X;q,t], the multiplicativity of nabla^{q=1}, and the Garsia-Haglund q,t-Catalan evaluation theorem <nabla(e_n), e_n> = C_n(q,t), none of which are available in Mathlib v4.36.0."
+    },
+    {
+     "label": "Conjecture 4.2",
+     "why": "Explicitly stated as an open conjecture (not a theorem proved in the paper) giving a Dyck-path formula for <nabla(B_alpha[X;q]), e_n[X]>; establishing the existence and action of the Macdonald eigenoperator nabla on modified Macdonald polynomials Htilde_mu[X;q,t] is not available in Mathlib v4.36.0."
+    },
+    {
+     "label": "Conjecture 4.3",
+     "why": "Explicitly stated as an open conjecture (not a theorem proved in the paper) giving a Dyck-path formula for <nabla(C_alpha[X;q]), e_n[X]>; establishing the existence and action of the Macdonald eigenoperator nabla on modified Macdonald polynomials Htilde_mu[X;q,t] is not available in Mathlib v4.36.0."
+    },
+    {
+     "label": "Conjecture 4.4",
+     "why": "Explicitly stated as an open conjecture (the compositional shuffle conjecture for nabla(B_alpha[X;q]), later proved by Carlsson-Mellit 2018); establishing the existence and action of the Macdonald eigenoperator nabla on modified Macdonald polynomials Htilde_mu[X;q,t] is not available in Mathlib v4.36.0."
+    },
+    {
+     "label": "Conjecture 4.5",
+     "why": "Explicitly stated as an open conjecture (the compositional shuffle conjecture for nabla(C_alpha[X;q]), later proved by Carlsson-Mellit 2018); establishing the existence and action of the Macdonald eigenoperator nabla on modified Macdonald polynomials Htilde_mu[X;q,t] is not available in Mathlib v4.36.0."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -179477,6 +179518,357 @@
      "effort": "high",
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
+    }
+   }
+  },
+  "A3067.claim_1": {
+   "id": "A3067.claim_1",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Proposition 3.2",
+   "original": "For $m, n \\in \\mathbb{Z}$, we have $q \\mathbb{C}_m \\mathbb{C}_n - \\mathbb{C}_{m+1} \\mathbb{C}_{n-1} = \\mathbb{C}_n \\mathbb{C}_m - q \\mathbb{C}_{n-1} \\mathbb{C}_{m+1}$. In particular for $m \\in \\mathbb{Z}$, $\\mathbb{C}_m \\mathbb{C}_{m+1} = \\frac{1}{q} \\mathbb{C}_{m+1} \\mathbb{C}_m$.",
+   "plain": "对任意整数 $m, n \\in \\mathbb{Z}$ 及对称函数 $P \\in \\Lambda$，算子 $\\mathbb{C}_m$ 满足交换关系 $q \\mathbb{C}_m(\\mathbb{C}_n(P)) - \\mathbb{C}_{m+1}(\\mathbb{C}_{n-1}(P)) = \\mathbb{C}_n(\\mathbb{C}_m(P)) - q \\mathbb{C}_{n-1}(\\mathbb{C}_{m+1}(P))$；特别地，对任意 $m \\in \\mathbb{Z}$，有 $\\mathbb{C}_m(\\mathbb{C}_{m+1}(P)) = q^{-1} \\mathbb{C}_{m+1}(\\mathbb{C}_m(P))$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_2": {
+   "id": "A3067.claim_2",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Corollary 3.4",
+   "original": "For $m \\in \\mathbb{Z}$, $\\mathbb{B}_m \\mathbb{B}_n - q \\mathbb{B}_{m+1} \\mathbb{B}_{n-1} = q \\mathbb{B}_n \\mathbb{B}_m - \\mathbb{B}_{n-1} \\mathbb{B}_{m+1}$. In particular, letting $n = m+1$ gives $\\mathbb{B}_m \\mathbb{B}_{m+1} = q \\mathbb{B}_{m+1} \\mathbb{B}_m$.",
+   "plain": "对任意整数 $m, n \\in \\mathbb{Z}$（原文隐含 $n \\in \\mathbb{Z}$）及对称函数 $P \\in \\Lambda$，算子 $\\mathbb{B}_m$ 满足 $\\mathbb{B}_m(\\mathbb{B}_n(P)) - q \\mathbb{B}_{m+1}(\\mathbb{B}_{n-1}(P)) = q \\mathbb{B}_n(\\mathbb{B}_m(P)) - \\mathbb{B}_{n-1}(\\mathbb{B}_{m+1}(P))$；特别地，取 $n = m + 1$ 有 $\\mathbb{B}_m(\\mathbb{B}_{m+1}(P)) = q \\mathbb{B}_{m+1}(\\mathbb{B}_m(P))$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_3": {
+   "id": "A3067.claim_3",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Proposition 3.5",
+   "original": "If $m + n > 0$, then $\\mathbb{B}_n \\mathbb{C}_m = q \\mathbb{C}_m \\mathbb{B}_n$.",
+   "plain": "对任意满足 $m + n > 0$ 的整数 $m, n \\in \\mathbb{Z}$ 及对称函数 $P \\in \\Lambda$，有 $\\mathbb{B}_n(\\mathbb{C}_m(P)) = q \\mathbb{C}_m(\\mathbb{B}_n(P))$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_4": {
+   "id": "A3067.claim_4",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Proposition 3.6",
+   "original": "For $m \\in \\mathbb{Z}$, $\\mathbb{S}_m = (-q)^{m-1} \\sum_{i \\geq 0} \\mathbb{C}_{m+i} e_i^{\\perp}$.",
+   "plain": "对任意整数 $m \\in \\mathbb{Z}$ 及对称函数 $P \\in \\Lambda$，Bernstein 算子 $\\mathbb{S}_m$ 满足 $\\mathbb{S}_m(P) = (-q)^{m-1} \\sum_{i \\ge 0} \\mathbb{C}_{m+i}(e_i^{\\perp}(P))$（由于对固定 $P$ 当 $i > \\deg(P)$ 时 $e_i^{\\perp}(P) = 0$，该求和有限支集）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_5": {
+   "id": "A3067.claim_5",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Proposition 5.2",
+   "original": "$e_n[X] = \\sum_{\\alpha \\models n} C_\\alpha[X;q]$.",
+   "plain": "对任意自然数 $n \\ge 0$，初等对称函数 $e_n[X]$ 等于所有 $n$ 的合成 $\\alpha \\models n$ 对应的广义 Hall-Littlewood 对称函数 $C_\\alpha[X;q]$ 之和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_6": {
+   "id": "A3067.claim_6",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Proposition 5.3",
+   "original": "For $0 \\leq k < n$, $s_{(n-k,1^k)}[X] = (-q)^{n-k-1}\\sum_{\\substack{\\alpha \\models n\\\\\\alpha_1 \\geq n-k}} C_\\alpha[X;q]$.",
+   "plain": "对任意满足 $0 \\le k < n$ 的自然数 $k, n$，钩形 Schur 函数 $s_{(n-k, 1^k)}[X]$ 等于 $(-q)^{n-k-1}$ 乘以所有首项 $\\alpha_1 \\ge n - k$ 的合成 $\\alpha \\models n$ 上 $C_\\alpha[X;q]$ 的和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_7": {
+   "id": "A3067.claim_7",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Proposition 5.4",
+   "original": "For $0 \\leq k < n$, $E_{n,k}[X;q] = \\sum_{\\substack{\\mu \\vdash n\\\\\\ell(\\mu) = k}} q^{-n(\\mu)-k + M(\\mu)} \\begin{bmatrix}k\\\\m(\\mu)\\end{bmatrix}_q C_\\mu[X;q]$, where $M(\\mu)=\\sum_{i=1}^n {m_i(\\mu)+1 \\choose 2}$ and $\\begin{bmatrix}k\\\\m(\\mu)\\end{bmatrix}_q=(q;q)_k/\\prod_{i=1}^n (q;q)_{m_i(\\mu)}$.",
+   "plain": "对任意满足 $0 \\le k < n$ 的自然数 $k, n$，由 $e_n[X(1-z)/(1-q)] = \\sum_{j=0}^n ((z;q)_j/(q;q)_j) E_{n,j}[X;q]$ 唯一确定的对称函数 $E_{n,k}[X;q]$（当 $k=0<n$ 时 $E_{n,0}=0$）等于所有长度为 $k$ 的分拆 $\\mu \\vdash n$ 上 $q^{-n(\\mu)-k+M(\\mu)} \\begin{bmatrix}k\\\\m(\\mu)\\end{bmatrix}_q C_\\mu[X;q]$ 的和，其中 $M(\\mu) = \\sum_{i=1}^n \\binom{m_i(\\mu)+1}{2}$，$\\begin{bmatrix}k\\\\m(\\mu)\\end{bmatrix}_q = (q;q)_k / \\prod_{i=1}^n (q;q)_{m_i(\\mu)}$。（注：该等式在 $k = n$ 时同样成立。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "经 Python 精确有理函数符号计算验证，对所有 $1 \\le n \\le 7$、$0 \\le k < n$ 该恒等式均严格成立（无反例）。证明瓶颈在于原文证明依赖修正 Macdonald 多项式 $\\tilde{H}_\\mu[X;q,t]$ 在 $t=0$ 处的特化恒等式（包括 $e_n[X(1-z)/(1-q)]$ 的 Macdonald 展开、对偶对称性 $\\tilde{H}_\\mu[X;q,t]=\\tilde{H}_{\\mu'}[X;t,q]$、特化 $\\tilde{H}_\\mu[1-z;q,0]=(z;q)_{\\mu_1}$ 以及 $\\tilde{H}_\\mu[X;0,q]=(-1)^{n-\\ell(\\mu)}q^{n(\\mu)+n-\\ell(\\mu)}C_\\mu[X;q]$），Mathlib v4.36.0 尚无 Macdonald 多项式库；若改由已证的推论 5.5（claim_8）与命题 3.2（claim_1）做纯代数整直，还需完整建立多元多项式商空间上 Hall-Littlewood 轨道的 $q$-多项式系数恒等式与交替算子线性无关性。"
+  },
+  "A3067.claim_8": {
+   "id": "A3067.claim_8",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Corollary 5.5",
+   "original": "For $0 \\leq k < n$, $E_{n,k}[X;q] = \\sum_{\\substack{\\alpha \\models n\\\\ \\ell(\\alpha)=k}} C_\\alpha[X;q]$.",
+   "plain": "对任意满足 $0 \\le k < n$ 的自然数 $k, n$，$E_{n,k}[X;q]$ 等于所有长度为 $k$ 的合成 $\\alpha \\models n$ 上 $C_\\alpha[X;q]$ 的和。（注：该等式在 $k = n$ 时同样成立。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_9": {
+   "id": "A3067.claim_9",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Theorem 5.6",
+   "original": "For $n \\geq 0$ and any composition $\\alpha \\models n$, $B_{\\alpha}[X;q] = \\sum_{\\beta \\leq \\alpha} q^{\\mathrm{doff}_\\alpha(DP(\\beta))} C_\\beta[X;q]$.",
+   "plain": "对任意 $n \\ge 0$ 及 $n$ 的合成 $\\alpha \\models n$，$B_\\alpha[X;q]$ 等于所有比 $\\alpha$ 更细的合成 $\\beta \\le \\alpha$ 上 $q^{\\mathrm{doff}_\\alpha(DP(\\beta))} C_\\beta[X;q]$ 的和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_10": {
+   "id": "A3067.claim_10",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Lemma 5.7",
+   "original": "Let $\\gamma, \\alpha$ be compositions with $\\gamma \\le \\alpha$. Then $\\sum_{\\gamma \\leq \\beta \\leq \\alpha} (-1)^{\\ell(\\alpha) - \\ell(\\beta)} q^{\\ell(\\alpha) - \\ell(\\beta)+\\mathrm{doff}_{\\beta}(DP(\\gamma)) - \\mathrm{doff}_{\\overleftarrow{\\alpha}}(DP(\\overleftarrow{\\beta}))} = \\begin{cases} 0 & \\text{if } \\gamma < \\alpha \\\\ 1 & \\text{if } \\gamma = \\alpha \\end{cases}$.",
+   "plain": "设 $\\gamma, \\alpha \\models n$ 为满足 $\\gamma \\le \\alpha$ 的合成。则对所有满足 $\\gamma \\le \\beta \\le \\alpha$ 的合成 $\\beta$ 求和 $\\sum (-1)^{\\ell(\\alpha)-\\ell(\\beta)} q^{\\ell(\\alpha)-\\ell(\\beta) + \\mathrm{doff}_\\beta(DP(\\gamma)) - \\mathrm{doff}_{\\overleftarrow{\\alpha}}(DP(\\overleftarrow{\\beta}))}$，当 $\\gamma = \\alpha$ 时等于 $1$，当 $\\gamma < \\alpha$ 时等于 $0$。（注：原文证明第 1456 行写 $r > 1$，当 $i_1 < \\alpha_1$ 时应为 $r \\ge 1$，引理本身成立。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_11": {
+   "id": "A3067.claim_11",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Theorem 5.8",
+   "original": "For $n \\geq 0$ and for any composition $\\alpha \\models n$, $C_{\\alpha}[X;q] = \\sum_{\\beta \\leq \\alpha} (-q)^{\\ell(\\alpha)-\\ell(\\beta)} q^{-\\mathrm{doff}_{\\overleftarrow\\alpha}(DP(\\overleftarrow\\beta))} B_\\beta[X;q]$.",
+   "plain": "对任意 $n \\ge 0$ 及合成 $\\alpha \\models n$，$C_\\alpha[X;q]$ 等于所有满足 $\\beta \\le \\alpha$ 的合成 $\\beta$ 上 $(-q)^{\\ell(\\alpha)-\\ell(\\beta)} q^{-\\mathrm{doff}_{\\overleftarrow{\\alpha}}(DP(\\overleftarrow{\\beta}))} B_\\beta[X;q]$ 的和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_12": {
+   "id": "A3067.claim_12",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Theorem 5.9",
+   "original": "Conjecture 4.5 is true if and only if Conjecture 4.4 is true.",
+   "plain": "对由 Haiman-Macdonald 条件唯一刻画的修正 Macdonald 多项式基 $\\tilde{H}_\\mu[X;q,t]$ 及其特征算子 $\\nabla$（$\\nabla \\tilde{H}_\\mu = t^{n(\\mu)} q^{n(\\mu')} \\tilde{H}_\\mu$），猜想 4.5（所有 $n$ 与 $\\alpha \\models n$ 上 $\\nabla(C_\\alpha[X;q])$ 的停车函数展开）成立当且仅当猜想 4.4（所有 $n$ 与 $\\alpha \\models n$ 上 $\\nabla(B_\\alpha[X;q])$ 的停车函数展开）成立。（注：原文猜想 4.4 式 (4.5) 印作 $t^{\\mathrm{area}(w)}$，按上下文及定理 5.9 证明第 1527 行即 $t^{\\mathrm{area}(D)}$；左右两边作为 $n$ 次齐次对称函数通过前 $n$ 个变量 $x_1,\\dots,x_n$ 的求值同构比较。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3067.claim_13": {
+   "id": "A3067.claim_13",
+   "form": "A3067",
+   "paper": "1008.0828",
+   "user": "lizaixi01",
+   "label": "Corollary 5.10",
+   "original": "Conjecture 4.2 is true if and only if Conjecture 4.3 is true.",
+   "plain": "对修正 Macdonald 多项式基 $\\tilde{H}_\\mu[X;q,t]$ 及其特征算子 $\\nabla$，猜想 4.2（所有 $n$ 与 $\\alpha \\models n$ 上 $\\langle \\nabla(B_\\alpha[X;q]), e_n[X] \\rangle$ 的 Dyck 路展开）成立当且仅当猜想 4.3（所有 $n$ 与 $\\alpha \\models n$ 上 $\\langle \\nabla(C_\\alpha[X;q]), e_n[X] \\rangle$ 的 Dyck 路展开）成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3067,
+    "at": "2026-12-13T08:47:08Z",
+    "module": "Audit.A3067",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
