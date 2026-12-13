@@ -39673,6 +39673,57 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3077": {
+   "id": "A3077",
+   "paper": "2006.12438",
+   "user": "ZJYUESTC",
+   "issue": 3077,
+   "at": "2026-12-13T09:04:06Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 2.2",
+     "why": "φ_k 的平均阶渐近式：$\\sum_{n\\le x}\\varphi_k(n)=\\frac{C_k}{k+1}x^{k+1}+O(x^k(\\log x)^{k+1})$，$C_k=\\prod_p(1+\\frac{1}{p^{k+1}}((1-\\frac1p)((p-1)^k-(-1)^k)-p^k))$。陈述级障碍：(a) $C_k$ 是无穷素数乘积，原文既没有证明它收敛、也没有把它定义成部分乘积的极限，只是当成一个绝对常数并给出数值；Mathlib 的 tprod 对不可乘族返回 0（junk 值），任何忠实写法要么额外加「该乘积收敛」这一原文没有的假设，要么写成 junk 值命题，都不等于印刷版；(b) 证明还依赖 Piltz 除数估计 $\\sum_{d\\le x}\\tau_{k+1}(d)/d\\ll(\\log x)^{k+1}$ 与 $\\sum_{d>x}\\tau_{k+1}(d)/d^2\\ll(\\log x)^k/x$（原文引 [Tot2002] Lemma 3），Mathlib 没有 τ_{k+1} 及这两条估计。弱化成有限和或去掉 O 项都属于改变原意。"
+    },
+    {
+     "label": "Corollary 2.3",
+     "why": "k=2 的特例：$\\sum_{n\\le x}X(n)=\\frac{C_2}{3}x^3+O(x^2(\\log x)^3)$，$C_2=\\prod_p(1-\\frac{3}{p^2}+\\frac{2}{p^3})\\approx0.286747$。陈述级障碍：印刷版里的 $\\approx0.286747$ 是数值近似、不是命题，忠实写必须给出原文没有的误差界（例如 $|C_2-0.286747|<10^{-6}$）；而 $C_2$ 同样是无穷素数乘积（原文未证收敛、未定义成极限，Mathlib 的 tprod 对不可乘族是 junk 0）。此外它整体依赖定理 2.2 的 Piltz 估计。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "外部结果：原文没有证明它，作者原话是「Lemma 3.1 is known in the literature, usually proved by the inclusion-exclusion principle. See, e.g., [Apo1976, Th. 5.32]」。内容是 #{a≤n : (a,n)=1, a≡r (mod d)} = φ(n)/φ(d)（(r,d)=1 时）或 0，等价于「模 n 的单位群到模 d 的单位群的纤维大小为 φ(n)/φ(d)」这条计数结论；Mathlib 只有 ZMod.unitsMap 的满射性，没有纤维大小结论，也没有非互素模数的同余计数。按「本文未证明的转引结果」处理。"
+    },
+    {
+     "label": "Lemma 3.2",
+     "why": "外部结果：原文标明引自作者前作 [Tot2019, Lemma 2.1]，本文未给证明。它要求把两个同余 a≡r (mod d)、a≡s (mod e) 在 (d,e)|(r−s) 时合并为模 lcm(d,e) 的单个同余，并给出计数 φ(n)(d,e)/φ(de)；Mathlib 没有非互素模数的 CRT 计数结论，也没有恒等式 φ(lcm(d,e))·(d,e)=φ(de) 的现成形式。"
+    },
+    {
+     "label": "Lemma 3.3",
+     "why": "（$\\varphi_k(n,m)$ 的递推，原文 \\label{Lemma_recursion_varphi}）陈述本身可写，但证明唯一的输入是 Lemma 3.1：把 k 元组按最后一个坐标拆开后，内层 $\\sum_{a_k}$ 的计数正是 Lemma 3.1 的结论 #{a≤n : (a,n)=1, a≡−a_1−⋯−a_{k−1} (mod d)} = φ(n)/φ(d)（或 0）。而 Lemma 3.1 在本文里没有证明（作者只引 [Apo1976, Th. 5.32]），Mathlib 也没有「模 n 单位群到模 d 单位群的纤维大小 = φ(n)/φ(d)」这条对象（只有 ZMod.unitsMap 的满射性）。缺这个计数对象，这条递推在 Lean 里推不出来。"
+    },
+    {
+     "label": "Lemma 4.1",
+     "why": "（$N_k(n,d,\\delta)$ 的递推）陈述可写，但证明唯一的输入是 Lemma 3.2（引自作者前作 [Tot2019, Lemma 2.1]，本文未证明）：用 (d,δ)=1 把 $a_k$ 的两个同余合并成一个模 lcm(d,δ) 的同余，并给出计数 φ(n)/(φ(d)φ(δ))。Mathlib 没有非互素模数的 CRT 计数，也没有 φ(lcm(d,δ))·(d,δ)=φ(dδ) 这条恒等式的现成形式，缺这两个对象，这条递推在 Lean 里推不出来。"
+    },
+    {
+     "label": "Lemma 4.2",
+     "why": "（$N_k$ 的闭式求值）陈述可写，但证明对 k 归纳、用 Lemma 4.1 的递推与 $\\prod_{p\\mid d}(1-\\frac{\\mu(p)}{\\varphi(p)}(\\cdots))$ 形式的乘积恒等式，因此依赖 Lemma 4.1 → Lemma 3.2（外部转引 [Tot2019]）；Mathlib 缺 Lemma 3.2 那条非互素 CRT 计数，这条闭式同样推不出来。另外 Theorem 2.4 本身已由 claim_4 用不经过 $N_k$ 的独立路线证完。"
+    },
+    {
+     "label": "Quoted identities (1) and (2)",
+     "why": "第 1 节的两个编号恒等式：(1) Nageswara Rao 关于 $J_k$ 的 Menon 型恒等式（原文说 obtained by Nageswara Rao, [Nag1972]），(2) Sita Ramaiah 恒等式（原文说 was deduced by Sita Ramaiah, [Sit1978, Cor. 10.4]）。两者都是本文转引的外部结果、本文未给证明，故不作为本文结论形式化。(3) 式是 $\\varphi_k$ 的定义，已编码进 claim_1 的 phiK。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -188894,6 +188945,81 @@
    "reports": [],
    "result": null,
    "open": "证不出，也找不到反例。障碍在解析层，与 Theorem 2 不同（这里系数 $C(m)=\\frac{1}{2m+1}-\\frac{(2m-1)!!}{(m+1)!2^m}$ 从 $m=1$ 起确实正、严格递减、趋于 0，我用高精度验证过，所以 Leibniz 那一步本身没问题）：要证 $\\arctan x-\\frac{2x}{1+\\sqrt{1+x^2}}=\\sum_{m\\ge1}(-1)^mC(m)x^{2m+1}$，需要 (a) $\\arctan$ 的幂级数与 (b) $\\frac{2x}{1+\\sqrt{1+x^2}}=\\frac{2(\\sqrt{1+x^2}-1)}{x}$ 的展开（即 $\\sqrt{1+x^2}$ 的二项级数与几何级数的复合），再把两者相减。Mathlib 有 $\\texttt{Real.hasSum\\_arctan}$（$\\sum_n(-1)^nx^{2n+1}/(2n+1)=\\arctan x$），但**只在 $\\|x\\|<1$ 成立**，而本定理的区间 $(0,1]$ 含端点 $x=1$：那里级数只是条件收敛，要过渡到端点得另用 Leibniz 或 Abel 极限定理，并且要在端点重新论证复合后的级数收敛。所以缺的是「端点 $x=1$ 的过渡 + 级数复合的绝对收敛性」，不是「arctan 的级数展开」（这是常见误判，特此更正）。反例方向：$x$ 在 $(0,1]$ 取 500 个点、$k=1..14$，另加 $k$ 到 60、$x$ 取 $10^{-3}$ 到 $10^{-1}$ 的高精度扫描（120 位精度），未找到反例。"
+  },
+  "A3077.claim_1": {
+   "id": "A3077.claim_1",
+   "form": "A3077",
+   "paper": "2006.12438",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.1",
+   "original": "For every $k,n\\in \\mathbb{N}$, $$\\varphi_k(n) = \\varphi(n)^k \\prod_{p\\mid n} \\left(1- \\frac1{p-1}+\\frac1{(p-1)^2}-\\cdots +(-1)^{k-1} \\frac1{(p-1)^{k-1}}\\right)$$ $$= n^k \\prod_{p\\mid n} \\left(1-\\frac1{p} \\right) \\left(\\left(1-\\frac{1}{p}\\right)^k - \\frac{(-1)^{k}}{p^k} \\right).$$",
+   "plain": "原文是「For every $k,n\\in\\mathbb{N}$」。论文的 ℕ 指正整数，所以 Lean 写 ∀ k n : ℕ，带假设 1 ≤ k 与 0 < n（不含 n = 0；$\\sum_{a_i=1}^{n}$ 与 $\\prod_{p\\mid n}$ 本来只为正 n 定义）。φ_k(n) 是满足 1≤a_i≤n、(a_1⋯a_k,n)=1、(a_1+⋯+a_k,n)=1 的 k 元组个数——原文 (3) 式对 φ_k 的定义已编码成 phiK k n = #{a : Fin k → Fin n | Nat.Coprime (∏ i, (a i).val+1) n ∧ Nat.Coprime (∑ i, (a i).val+1) n}（Fin n 的元素 x 代表 [1,n] 中的 x.val+1）。乘积取遍 n 的所有不同素因子 p：第一式是 φ(n)^k∏(1−1/(p−1)+1/(p−1)^2−⋯+(−1)^{k−1}/(p−1)^{k−1})（第 i 项分母 (p−1)^i，共 k 项），第二式是 n^k∏(1−1/p)((1−1/p)^k−(−1)^k/p^k)。两式都在 ℚ 中表述（两边本来都是整数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "命题按原文完整写出（两个乘积公式都在，∀ k n 且 1≤k、0<n），但没给出 Lean 证明。卡在两处具体缺口：(1) φ_k 关于 n 的乘性——要把模 n 的 k 元组按中国剩余定理分解到各素数幂，并证明「乘积互素」与「和互素」这两个条件都逐素数分解，Mathlib 有 ZMod.chineseRemainder，但没有这种「同时约束乘积与和」的计数乘性引理；(2) 素数幂处的局部计数 φ_k(p^ν) = φ(p^ν)^k·(1−1/(p−1)+⋯)，等价于在 ZMod p 上数「所有分量非零且和不为零」的 k 元组，其值为 Σ_{i=0}^{k−1}(−1)^i(p−1)^{k−i}，需要容斥或对「和为零」的 k 元组个数做递推。反例没有：命题在数值上核对过（k=1 退化为 φ(n)，k=2 与引言中 X(n)=n^2∏(1−1/p)(1−2/p) 一致），不应证伪。"
+  },
+  "A3077.claim_4": {
+   "id": "A3077.claim_4",
+   "form": "A3077",
+   "paper": "2006.12438",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.4",
+   "original": "Let $f$ be an arbitrary arithmetic function. Then for every $k,n\\in\\mathbb{N}$, $$\\sum_{\\substack{a_1,\\ldots, a_k=1 \\\\ (a_1\\cdots a_k,n)=1 \\\\ (a_1+\\cdots+a_k,n)=1}}^n f((a_1+\\cdots +a_k-1,n)) = \\varphi_k(n)\\sum_{d\\mid n} \\frac{(\\mu \\ast f)(d)}{\\varphi(d)}.$$",
+   "plain": "原文是「Let $f$ be an arbitrary arithmetic function. Then for every $k,n\\in\\mathbb{N}$」。算术函数按惯例是复值，所以 Lean 取 f : ℕ → ℂ（不是有理值特例），并带假设 1 ≤ k 与 0 < n（论文的 ℕ 指正整数；n = 0 时右边的 $\\sum_{d\\mid n}$ 与 φ(d) 分母不是原文的对象）。左边是满足 (a_1⋯a_k,n)=1 与 (a_1+⋯+a_k,n)=1 的所有 k 元组（1≤a_i≤n）上 f(gcd(a_1+⋯+a_k−1,n)) 的和；右边是 φ_k(n)·Σ_{d|n}(μ*f)(d)/φ(d)，μ 是 ArithmeticFunction.moebius，(μ*f) 是 Dirichlet 卷积，Lean 写成反对角形式 (μ*f)(d)=Σ_{x·y=d} μ(x)•f(y)（与论文 Σ_{e|d}μ(e)f(d/e) 相同）。证明走了一条不依赖论文 N_k 引理的路线：令 T 为模 n 的「各分量是单位、和是单位」的 k 元组集合，用单位群 (ℤ/n)^* 在 T 上的乘法作用证明：对每个 d|n，T 中「和 ≡1 (mod d)」的元组个数乘 φ(d) 等于 |T|（乘法作用把 φ(d) 个纤维变成同一大小、且它们填满 T）；再对每个元组用 Möbius 反演 f(m)=Σ_{d|m}(μ*f)(d) 展开 f(gcd(...))，交换求和即得。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3077,
+    "at": "2026-12-13T09:04:06Z",
+    "module": "Audit.A3077",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3077.claim_5": {
+   "id": "A3077.claim_5",
+   "form": "A3077",
+   "paper": "2006.12438",
+   "user": "ZJYUESTC",
+   "label": "Corollary 2.5",
+   "original": "($f(n)=n$) For every $k,n\\in\\mathbb{N}$, $$\\sum_{\\substack{a_1,\\ldots, a_k=1 \\\\ (a_1\\cdots a_k,n)=1 \\\\ (a_1+\\cdots+a_k,n)=1}}^n (a_1+\\cdots +a_k-1,n) = \\varphi_k(n)\\tau(n).$$",
+   "plain": "原文是「($f(n)=n$) For every $k,n\\in\\mathbb{N}$」。Lean 写 ∀ k n : ℕ，带假设 1 ≤ k 与 0 < n（论文的 ℕ 指正整数，τ(n) 对 n = 0 不在原文范围）。取 f(n)=n 的特例：满足两个互素条件的 k 元组上 gcd(a_1+⋯+a_k−1,n) 的和等于 φ_k(n)·τ(n)，τ(n) 是 n 的正因子个数（Lean 中 n.divisors.card）。命题按原文写成自然数等式（corSum k n = phiK k n * n.divisors.card，其中 corSum k n = Σ_{a : Fin k → Fin n, 好元组} gcd(Σ(a_i.val+1)−1,n)）。证明：在定理 2.4 中取 f(n)=n，由 Möbius 反演 Σ_{d|n}φ(d)=n 得 (μ*id)(d)=φ(d)，故右端 Σ_{d|n}φ(d)/φ(d)=τ(n)；两边先在 ℂ 中相等，再用 ℕ→ℂ 的单射得自然数等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3077,
+    "at": "2026-12-13T09:04:06Z",
+    "module": "Audit.A3077",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
   }
  }
 }
