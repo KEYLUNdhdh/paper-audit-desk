@@ -55928,6 +55928,93 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3310": {
+   "id": "A3310",
+   "paper": "1107.1052",
+   "user": "Karl-Friedich",
+   "issue": 3310,
+   "at": "2026-12-13T13:58:32Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Conjecture 1",
+     "why": "该猜想断言 metric TSP 上 SER（subtour elimination relaxation）的 integrality gap α(TSP) = 4/3。Mathlib 没有线性规划松弛、LP 最优值或 integrality gap 的定义，也没有 χ^E 的特征向量语言；只能写成换意或代入特例的命题，无法忠实形式化。"
+    },
+    {
+     "label": "Theorem 1",
+     "why": "Petersen 定理：任意 bridgeless cubic graph 可划分为 cycle cover 与 perfect matching。论文第 2 节明确约定 graph 允许平行边（multigraph），而 Mathlib 只有 SimpleGraph，没有 multigraph、cycle cover（2-factor）或边集划分的定义；若改成 SimpleGraph 会缩小量词范围，属于弱化。"
+    },
+    {
+     "label": "Theorem 2",
+     "why": "结论涉及 graph-TSP tour 的长度至多 4n/3−2。论文把 tour 定义为访问全部顶点的闭游走，等价于 spanning Eulerian multi-subgraph；Mathlib 没有 graph-TSP tour、metric completion 或 tour 长度的定义，写出的命题必然换意。"
+    },
+    {
+     "label": "Lemma 1",
+     "why": "需要 3-cut perfect matching、x* = (1/3)χ^E、边特征向量、实数凸组合与有限和 ∑ λᵢχ^{Mᵢ}。Mathlib 没有 3-cut、边特征向量、matching 多面体或相应 LP 凸组合语言，且论文此处 graph 含平行边，SimpleGraph 无法表达。"
+    },
+    {
+     "label": "Lemma 2",
+     "why": "H₃ 定义为 H₁ 与 H₂ 的边数相加，可能产生平行边；Mathlib 的 SimpleGraph.Subgraph 只能表达边集并，不能表达带重数的边求和，也没有 spanning Eulerian subgraph 的定义，无法忠实写出「删两条边后仍连通且 Eulerian」。"
+    },
+    {
+     "label": "Lemma 3",
+     "why": "结论需要带平行边的 spanning Eulerian subgraph（G''∪u''v'' 以及两个子图的边数求和）和把 G′、G′′ 的 Eulerian 子图粘接成 G 的构造；Mathlib 缺少 multigraph 及带重数的子图求和操作。"
+    },
+    {
+     "label": "Observation 1",
+     "why": "zᵢ(v)、𝒞ᵢ、operation (i)/(ii) 以及 h = min{t,10} 的分段上界都是论文第 3 节算法专用的量；Mathlib 没有这些定义，也没有 (h+2)/h 与 13/10 所依赖的构造，无法忠实写出。"
+    },
+    {
+     "label": "Observation 2",
+     "why": "结论依赖 chordless cycle（无弦圈）和算法构造出的 𝒞ᵢ。Mathlib 虽有 SimpleGraph.IsCycle，但没有 chordless（无弦）圈的定义，也没有该算法产生的 𝒞ᵢ 概念。"
+    },
+    {
+     "label": "Corollary 1",
+     "why": "需要表达「simple bridgeless cubic graph 上的 graph-TSP 存在多项式时间 4/3 近似算法」。Mathlib 的可计算性与复杂度框架没有图输入规模 n 上的多项式时间近似算法、近似比 4/3 的定义。"
+    },
+    {
+     "label": "Corollary 2",
+     "why": "需要表达 SER 的 integrality gap 至多 4/3；同 Conjecture 1，Mathlib 没有 LP 松弛与 integrality gap 的定义。"
+    },
+    {
+     "label": "Lemma 4",
+     "why": "结论依赖 DFS 生成树 T、back edge 集合 B、配对 t_b∈T_B、partner back edge 与 R = B∪T_B 的专门构造；Mathlib 没有 DFS 树、回边或配对边的数据结构，无法忠实写出「任意配对交换后仍是 spanning tree」。"
+    },
+    {
+     "label": "Lemma 5",
+     "why": "同样依赖 DFS 树的回边配对 P、T_B、R = B∪T_B 以及删除 K∩R 后的连通性；Mathlib 缺少这些定义，无法忠实写出条件「每对中至多一条边属于 K」。"
+    },
+    {
+     "label": "Theorem 3",
+     "why": "Naddef–Pulleyblank 定理针对 k-正则、(k−1)-边连通 multigraph 且 |V| 为偶数（论文明确写 multigraph）。Mathlib 没有 multigraph，也没有把实权向量 w 与 perfect matching 权重 w(M) ≤ w(E)/k 比较的相应定义；改成 SimpleGraph 属于弱化。"
+    },
+    {
+     "label": "Theorem 4",
+     "why": "需要表达 O(n² log n) 算法与 spanning Eulerian multi-subgraph（允许平行边）的至多 4n/3−2/3 条边；Mathlib 没有 multi-subgraph 概念，也没有可用于此结论的算法复杂度记号。"
+    },
+    {
+     "label": "Corollary 3",
+     "why": "需要 cycle cover（2-factor）以及圈数至多 ⌊n/6+2/3⌋ 的计数；Mathlib 没有 cycle cover 定义，且论文此处为 bridgeless cubic multigraph，SimpleGraph 无法表达。"
+    },
+    {
+     "label": "Theorem 5",
+     "why": "与 Theorem 4 同：bridgeless subcubic multigraph 上的 spanning Eulerian multi-subgraph 与 O(n² log n) 算法；Mathlib 缺少 multi-subgraph 与相应复杂度定义。"
+    },
+    {
+     "label": "Theorem 6",
+     "why": "结论需要 graph-TSP tour 的长度上界 (4/3)(n+h)−(2/3)(s+1)；Mathlib 没有 graph-TSP tour 定义，且 s 的含义依赖第 5 节桥分解算法的上下文，缺少相应定义。"
+    },
+    {
+     "label": "Corollary 4",
+     "why": "同时需要 SER 的 integrality gap 至多 4/3 与多项式时间 4/3 近似算法；这两个概念 Mathlib 均无定义。"
+    },
+    {
+     "label": "Lemma 6",
+     "why": "需要 optimal graph-TSP tour 长度的下界 11n/9−8/9，并构造任意大的 cubic bridgeless graph 族；Mathlib 没有 optimal tour 长度定义，也没有对应构造与下界定理。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
