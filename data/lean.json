@@ -57508,6 +57508,31 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3355": {
+   "id": "A3355",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "issue": 3355,
+   "at": "2026-12-13T15:06:25Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Section 4.2, Table 3 summary (intended/bold-only reading)",
+     "why": "同一汇总句的印刷版已照印刷版立为 claim_9 并证伪（指 Table 3 全部 24 项，含 46、37、34 等非加粗项）；只取每行加粗最佳项的意图版不是印刷版所指范围，不另立仅取加粗子集的 claim（上一轮意图版 A2685.claim_9 已按审计台 why 删除）。"
+    },
+    {
+     "label": "Theorem 1 (thm:pfp)",
+     "why": "Theorem 1 断言存在算法在 workspace 与 |P| 加各短语长度之和成正比、内部内存时 O(n) 时间内算出 T$ 的 BWT；论文未给出机器模型，Lean/Mathlib 没有 RAM 时间与空间复杂度的模型来表达这个存在性结论，硬编码复杂性模型会改变原命题含义。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -345355,6 +345380,219 @@
    "reports": [],
    "result": null,
    "open": "卡点：须先有 Lemma le-mocss 的 φ 分块分解（claim_14 open，原文引用未展开），且 P=A^{2k},Q=A^{2k+1} 仅满足偶移位正交（claim_15），须用弱化版分块论证；并集跨族正交（不同 k 的 S^i 之间）亦无现成引理。已用 Python 在 q=2、M1=M2=2、L1,L2≤2 共576组小参数搜索，未见反例（结论恒成立、仅正交假设为偶移位版）；一般参数证明未闭环。原文证明仅引 Shen-Yang-2021 定理6（tex:486）。"
+  },
+  "A3355.claim_1": {
+   "id": "A3355.claim_1",
+   "form": "A3355",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 1 (lem:prefix-free)",
+   "original": "$S$ is a prefix-free set.",
+   "plain": "按 occurrence 读法写：D 是 #T$^w 中相邻两个 E' occurrence 之间（从第一个开始处到第二个结束处）的短语全体，S 是 D 中元素长度大于 w 的后缀全体；E' 中以短语结尾的 occurrence 在 #T$^w 里起点大于 0，不可能是只出现在第 0 位的 #，故其长度为 w。结论：S 中任何元素都不是另一元素的真前缀。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3355,
+    "at": "2026-12-13T15:06:25Z",
+    "module": "Audit.A3355",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3355.claim_2": {
+   "id": "A3355.claim_2",
+   "form": "A3355",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 2 (lem:comparable)",
+   "original": "Suppose $s, s' \\in S$ and $s \\prec s'$. Then $s x \\prec s' x'$ for any strings $x, x' \\in (\\Sigma \\cup \\{\\#, \\$\\})^*$.",
+   "plain": "\\prec 是扩展字母表上的字典序（List.Lex）。x、x' 取任意扩展字符串。证明用 Lemma 1 的前缀自由性：s、s' 互不为真前缀，首次不同的位置在 min(|s|,|s'|) 之内，拼接任意后缀不改变比较。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3355,
+    "at": "2026-12-13T15:06:25Z",
+    "module": "Audit.A3355",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3355.claim_3": {
+   "id": "A3355.claim_3",
+   "form": "A3355",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 3 (lem:mapping)",
+   "original": "For any suffix $x$ of $\\#\\,T\\,\\$^w$ with $|x| > w$, exactly one prefix $s$ of $x$ is in $S$.",
+   "plain": "对 #T$^w 的每个长度大于 w 的后缀 x，恰好有一个 S 中元素是 x 的前缀（存在且唯一）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在存在性一半：要在 #T$^w 里取出起点不大于 x 起点的最后一个 E' occurrence 与其后的第一个 occurrence，并用 take/drop 段恒等式证明所得短语属于 D、再截出 x 的 S 前缀；Mathlib 没有 occurrence 列表选择与这组段拼接的现成引理，Finset 取最大值与 drop/take 恒等式未拼通。唯一性可由 Lemma 1 得到。Python 小枚举（字母表两符号、T 长度至多 6、w=1 和 2、全部 E 子集，共 2540 例）逐例核对每个长于 w 的后缀恰有一个 S 前缀，未发现反例。"
+  },
+  "A3355.claim_4": {
+   "id": "A3355.claim_4",
+   "form": "A3355",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 4 (lem:truncate)",
+   "original": "Let $x$ and $x'$ be suffixes of $\\#\\,T\\,\\$^w$ with $|x|, |x'| > w$. Then $f(x) \\prec f(x')$ implies $x \\prec x'$.",
+   "plain": "f 是 Lemma 3 之后定义的函数（长于 w 的后缀映到其唯一的 S 前缀）；命题中用 f 的定义性质（值在 S 中且是该后缀的前缀）作假设。结论由 Lemma 2 直接得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3355,
+    "at": "2026-12-13T15:06:25Z",
+    "module": "Audit.A3355",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3355.claim_5": {
+   "id": "A3355.claim_5",
+   "form": "A3355",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 5 (lem:permutation)",
+   "original": "The permutation that lexicographically sorts $T[0..n-1]\\,\\$^w, \\ldots, T[n-1]\\,\\$^w, \\#\\,T\\,\\$^w$ also lexicographically sorts $T'[0..n], \\ldots, T'[n-1..n], T'[n]$.",
+   "plain": "采用的读法：排序置换相同当且仅当两个列表中对应下标的任意一对元素字典序同向（即对所有下标 i、j，第一组中第 i 项 < 第 j 项当且仅当第二组中第 i 项 < 第 j 项）。第一组最后一项是 #T$^w，第二组最后一项是 $；其余项分别是 T 的后缀加 $^w 与 T'=T$ 的后缀。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3355,
+    "at": "2026-12-13T15:06:25Z",
+    "module": "Audit.A3355",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3355.claim_6": {
+   "id": "A3355.claim_6",
+   "form": "A3355",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 6 (lem:subsequence)",
+   "original": "Suppose $\\beta$ maps $k$ copies of $a$ to $s \\in S$ and maps no other characters to $s$, and maps a total of $t$ characters to elements of $S$ lexicographically less than $s$. Then the $(t+1)$st through $(t+k)$th characters of the BWT of $T'$ are copies of $a$.",
+   "plain": "β 的秩用等值/序等价刻画：β(i) 等于 s 的秩当且仅当 f(g(跟随位置 i 的字符之后到结尾的后缀)) 等于 s，β(i) 小于该秩当且仅当对应 f(g(...)) 字典序小于 s（i=n 时跟随的后缀循环为整个 T'）；no other characters 一句写成：β(i) 等于该秩的位置其字符必为 a。BWT(T') 用排序后缀下标加循环前字符刻画；(t+1)st..(t+k)th 换算成 0 基位置 t..t+k-1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在把 β 的偏序（Lemma 4、5 给出 f(g(y))<f(g(y')) 蕴含 y<y'）扩展到 BWT 全序后的连续段计数：需要对排序下标列表按 f∘g 键做小于段与等值段的切分并与 countP 计数对齐，Mathlib 只有 Sorted/Pairwise 基础 API，没有 BWT 与 β 排序扩展的现成引理，这一段列表计数未拼通。Python 小枚举（两符号字母表、T 长度至多 6、w=1 和 2、全部 E 子集，共 2540 例）在原命题全部前提下逐例核对结论，未发现反例。"
+  },
+  "A3355.claim_7": {
+   "id": "A3355.claim_7",
+   "form": "A3355",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Lemma 7 (lem:parse)",
+   "original": "Consider two suffixes $t$ and $t'$ of $\\mathtt{\\#}\\,T\\,\\mathtt{\\$}^w$ starting with occurrences of $s \\in S$, and let $q$ and $q'$ be the suffixes of $P$ encoding the last $w$ characters of those occurrences of $s$ and the remainders of $t$ and $t'$. If $t \\prec t'$ then $q \\prec q'$.",
+   "plain": "按 parse 的 occurrence 读法写：phr 是 #T$^w 的 parse 短语序列（依次为 D 中短语的 occurrence，相邻短语重叠 w 个字符，joinPhrases 把各短语按重叠拼回 #T$^w）；rk 是 D 的 lexicographic rank（rk d < rk d' 当且仅当 d≺d'）。两次 occurrence 用 phr 的分解 pre++d::post 与 pre'++d'::post' 表示：s∈S 是 d、d' 的后缀（s 的该 occurrence 在相应短语末尾结束），t=s++post 各短语 drop w 后拼接（后继短语与前一短语重叠 w，其新字符为 drop w 部分），即从 s 的 occurrence 起到 #T$^w 末尾的后缀；q=post.map rk 是 P 中 d 之后（d' 之后）的后缀，其首短语以 s 的最后 w 字符开头，与论文后文 suffix following 的用法一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明卡在第一不同字符到第一不同 rank 的对齐：需对 post、post' 沿公共前缀归纳，并处理 drop w 拼接中短语边界错位（相邻短语共享 w 前缀，但某一短语的 drop w 部分可为另一短语 drop w 部分的前缀，此时 t 的下一字符来自再下一短语，而 q 的比较在该短语 rank 处已决定）；Mathlib 无 flatMap (drop w) 拼接的 Lex 与 map rk 后 Lex 对齐的现成引理，论文证明也只有 that character forces q≺q' 一句。Python 小枚举（两符号字母表、|T|≤5、w=1,2、全部 E 子集、实际 parse）中同 s 且 t≺t' 的 238 例均有 q≺q'，未发现反例。"
+  },
+  "A3355.claim_8": {
+   "id": "A3355.claim_8",
+   "form": "A3355",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Section 2, backward-search update",
+   "original": "to compute $I_{P[i-1..m-1]}$ from $I_{P[i..m-1]}$, we perform a rank query for $P[i-1]$ immediately before the beginning of $I_{P[i..m-1]}$ and add $C[P[i+1]]+1$ to the result, to find the beginning of $I_{P[i-1..m-1]}$; and we perform a rank query for $P[i-1]$ at the end of $I_{P[i..m-1]}$ and add $C[P[i+1]]$ to the result, to find the end.",
+   "plain": "照印刷版写（C 的下标是 P[i+1]，未改成 P[i-1]；疑似笔误，见 plain 末）。采用 0 基约定：文本为 T$（$ 是最小的特殊符号，编码为 0，其余字符为正整数，全称量词覆盖所有这种文本与模式），区间 I_Q=[lo,hi) 为后缀数组中以 Q 为前缀的后缀位置区间，rank_c(k) 是 BWT 前 k 项中 c 的个数，C[c] 是 T$ 中小于 c 的字符个数。原文 SA 位置为 1 基：其开始公式 rankBefore + C[P[i+1]] + 1 给出的是 1 基开始位置，译成 0 基 lo 时减去 1，即 lo = rankBefore + C[P[i+1]]；其结束公式给出 1 基结束位置，恰等于 0 基 hi（排他上界）。反例：T=P=[1,1,2]、i=1 时印刷版开始公式给出 3，实际 lo=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3355,
+    "at": "2026-12-13T15:06:25Z",
+    "module": "Audit.A3355",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3355.claim_9": {
+   "id": "A3355.claim_9",
+   "form": "A3355",
+   "paper": "1803.11245",
+   "user": "ff66ccff",
+   "label": "Section 4.2, Table 3 summary",
+   "original": "The dictionaries and parses occupy between 5 and 31 percent of the space of the uncompressed files. (Table 3: percentages are the sums of the sizes of the dictionaries and parses, divided by the sizes of the uncompressed files.)",
+   "plain": "照印刷版：Table 3 的 % 列共 24 个数（8 个文件乘 3 组参数），汇总句按字面断言它们全都在 5 到 31 之间。表中 cere 行 w=8、p=50 的 % 是 46，超出 31，反例即此数。每行加粗最佳项全在 5..31 内的意图读法不另立 claim（见 skipped）：汇总句按印刷版指全部 24 项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3355,
+    "at": "2026-12-13T15:06:25Z",
+    "module": "Audit.A3355",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
