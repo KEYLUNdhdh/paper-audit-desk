@@ -57186,6 +57186,33 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3350": {
+   "id": "A3350",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "issue": 3350,
+   "at": "2026-12-13T14:42:55Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Construction 2.2",
+     "why": "这是图族 F 的定义（对每个 i ∈ [d,D−1]，V_i 中恰有一个顶点在 V_{i+1} 里恰有一个邻居），不是命题。它已经被写成谓词 InFamily（见 claims.lean），供 Theorem 2.7 的等号情形（claim_6）使用，所以不需要单独作 claim。"
+    },
+    {
+     "label": "Introduction, cited results (Aouchiche-Hansen-Zheng, Shearer, Alon, Bollobas-Erdos, Caporossi-Gutman-Hansen-Pavlovic, Randic, Li-Shi survey)",
+     "why": "第 1 节引用的都是他人结果：Aouchiche-Hansen-Zheng 的 R(G) ≥ d/(d+D)·n（本文改进的对象）、Shearer 的 R(G) ≥ √|V|/2、Alon 的 √|V| − 8、Bollobas-Erdos 的 R(G) ≥ √(n−1)（星图取等）、Caporossi-Gutman-Hansen-Pavlovic 用线性规划给出的 Randic 指数刻画，以及 Randic 原始定义与 Li-Shi 综述。这些是引用而非本文结论。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-flash",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "DSH_SESSION_ID",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -338576,6 +338603,156 @@
      "effort": "high"
     }
    }
+  },
+  "A3350.claim_1": {
+   "id": "A3350.claim_1",
+   "form": "A3350",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.4",
+   "original": "If $G$ is an $n$-vertex graph without isolated vertices, then $$R(G) = \\frac n2 - \\sum_{uv \\in E(G)} \\frac 12\\left(\\frac 1{\\sqrt{d(u)}} -\\frac 1{\\sqrt{d(v)}} \\right)^2.$$",
+   "plain": "照原文写。两点读法：(1) Lean 里 R 用有序对定义 R = (1/2) Σ_u Σ_{v∈N(u)} 1/√(d(u)d(v))，每条边被两个方向各算一次再乘 1/2，因此右边的 Σ_{uv∈E} ½(1/√d(u) − 1/√d(v))² 写成 (1/4) Σ_u Σ_{v∈N(u)} (1/√d(u) − 1/√d(v))²（同样每边算两次，系数 1/4 = ½·½）。(2) 无孤立点写成 ∀ v, d(v) ≠ 0。hgt v 记 1/√d(v)，d(v) = nb G v 的基数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3350,
+    "at": "2026-12-13T14:42:55Z",
+    "module": "Audit.A3350",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3350.claim_2": {
+   "id": "A3350.claim_2",
+   "form": "A3350",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Observation 2.6",
+   "original": "For $1 \\le x < y < z$, we have $$\\left(\\frac 1{\\sqrt{x}} - \\frac 1{\\sqrt{z}} \\right)^2 > \\left(\\frac 1{\\sqrt{x}} - \\frac 1{\\sqrt{y}} \\right)^2 + \\left(\\frac 1{\\sqrt{y}} - \\frac 1{\\sqrt{z}} \\right)^2.$$",
+   "plain": "原文只说 1 ≤ x < y < z，没写 x,y,z 是整数；论文里它们取度数（正整数），但两边只用到 1/√x 的单调性和代数恒等式，对实数同样成立，所以写成实数的 ∀（比只写整数更一般，不是弱化）。三个条件 1 ≤ x、x < y、y < z 与原文一致；不等号是严格的，与原文一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3350,
+    "at": "2026-12-13T14:42:55Z",
+    "module": "Audit.A3350",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3350.claim_3": {
+   "id": "A3350.claim_3",
+   "form": "A3350",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.1",
+   "original": "If $G$ is an $n$-vertex graph with minimum degree $d$ and maximum degree $D$, then $R(G) \\ge \\frac{\\sqrt{dD}}{d+D}n$. Equality holds only when $G$ is an $n$-vertex $(d,D)$-biregular.",
+   "plain": "「最小度 d、最大度 D」照原文拆成四条：∀v, d ≤ d(v)；∀v, d(v) ≤ D；存在度为 d 的顶点；存在度为 D 的顶点（论文的 d、D 是正整数且 d < D，见摘要，这里也带上了 0 < d 与 d < D）。(d,D)-biregular 照原文定义写成 IsBiregular：存在两个部分 A、B，互不相交、并集是全部顶点，A 上所有顶点度为 d、B 上所有顶点度为 D，且每条边都跨 A、B。等号情形是「等号成立 ⟹ biregular」这个单向蕴含，与原文的 Equality holds only when 一致。证明没走原文的 m_{ij} 记账，而是用逐边不等式：对 d ≤ i,j ≤ D 有 √(dD)(i+j) ≤ (d+D)√(ij)（等价于 (Di−dj)(di−Dj) ≤ 0），于是每条边 1/√(d(u)d(v)) ≥ √(dD)/(d+D)·(1/d(u)+1/d(v))，再用握手恒等式 Σ_u Σ_{v∈N(u)} 1/d(u) = n = Σ_u Σ_{v∈N(u)} 1/d(v) 求和，得到 R ≥ √(dD)/(d+D)·n；误差项逐项非负，等号成立迫使每条边两端度数为 d 与 D，从而 biregular。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3350,
+    "at": "2026-12-13T14:42:55Z",
+    "module": "Audit.A3350",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3350.claim_4": {
+   "id": "A3350.claim_4",
+   "form": "A3350",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.7 (upper bound)",
+   "original": "If $G$ is an $n$-vertex connected graph with minimum degree $d$ and maximum degree $D$, then $$R(G) \\le \\frac n2- \\sum_{i=d}^{D-1}\\frac 12 \\left( \\frac 1{\\sqrt{i}} - \\frac 1{\\sqrt{i+1}}\\right)^2.$$",
+   "plain": "只取 Theorem 2.7 的不等式那一半（等号情形单列为 claim_6）。连通性用 G.Connected；最小/最大度照原文拆成四条：∀v, d ≤ d(v)；∀v, d(v) ≤ D；存在度为 d 的顶点；存在度为 D 的顶点（另带 0 < d、d < D）。证明：由 claim_1（Theorem 2.4 的恒等式）把 R 写成 n/2 减去有序相邻对的误差和 Dsum 的四分之一；连通给出一条从度为 d 的顶点到度为 D 的顶点的简单路径，路径上每条边在 Dsum 里出现两次，路径顶点不重复保证这些有序对互不相同，于是 4·Σ_k ½(gs e_k − gs e_{k+1})² ≤ Dsum；再用前缀和 F(t) = Σ_{i<t} ½(gs i − gs (i+1))² 和 core（区间增量的平方和 ≤ 端点差平方的一半，即 (Σa)² ≥ Σa²），沿路径做望远镜：Σ_k ½(...)² ≥ Σ_k |F(e_{k+1}) − F(e_k)| ≥ |F(D) − F(d)| = F(D) − F(d) = Σ_{i=d}^{D−1} ½(1/√i − 1/√(i+1))²。两个方向合起来就得到上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 3350,
+    "at": "2026-12-13T14:42:55Z",
+    "module": "Audit.A3350",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "deepseek-flash",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "DSH_SESSION_ID",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3350.claim_5": {
+   "id": "A3350.claim_5",
+   "form": "A3350",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Lemma 2.5",
+   "original": "If the graph $F_{d,D}$ in Example~\\ref{ex} has $n$ vertices, then $$R(F_{d,D})=\\frac n2- \\sum_{i=d}^{D-1}\\frac 12 \\left( \\frac 1{\\sqrt{i}} - \\frac 1{\\sqrt{i+1}}\\right)^2.$$",
+   "plain": "照 Example 2.3 把具体的图 F_{d,D} 定义出来（claims.lean 里的 Fgraph）：d、D 是奇数，顶点按层 V_i（i = d..D）组织；V_d 当 d = 1 时是 K_1，否则与 V_D 一样是 P_3 + ((i−1)/2)K_2 的补图（i+2 个点），中间层 V_i（d<i<D）是 K_{i+1} − e；相邻两层之间各加一条边，使每个顶点的度数正好等于它所在的层号。这实现了原文的三块钱块（K_1、补图、K_{i+1}−e）和「加边使度为 j」的配对，不再用先前那个更大的 IsF 类。原文对 V_D 写的是 (d−1)/2 K_2，但同一段又说 V_i 里每个顶点度数是 i，故 V_D 只能按 (D−1)/2 K_2 读，这里按自洽读法写并在注释里说明。等式右边与原文逐字一致；R 的定义与 claim_1 相同。证明路线（已想好、尚未落地）：先证每个顶点 v=⟨i,j⟩ 的度数等于 i（层内 K_{i+1}−e 或补图 P_3 块去掉 1 或 2 条边的计数，加上至多一条层间边），于是整张图满足 IsF，再用已证的 lemma25（一般 IsF 成员上的计数）收尾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "具体图 Fgraph 已经按 Example 2.3 定义出来、陈述也是对它的，卡在最后一步计数：要证每个顶点 ⟨i,j⟩ 的度数等于层号 i，需要逐类数层内邻居——中间层 K_{i+1}−e 去掉边 {0,1} 后，j∈{0,1} 的层内度数是 i−1、其余是 i；端点层（补图 P_3 + ((i−1)/2)K_2）去掉的是 {0,1}、{1,2} 和 {2k+1,2k+2} 这些对，只有 j=1 的层内度数是 i−1、其余是 i；再检查每条层间边只挂在缺度的顶点上。把这些 Finset 势的计数（含奇偶分支）在 Lean 里补齐后即可用已证的 lemma25 得到结论。"
+  },
+  "A3350.claim_6": {
+   "id": "A3350.claim_6",
+   "form": "A3350",
+   "paper": "1705.05963",
+   "user": "ZJYUESTC",
+   "label": "Theorem 2.7 (equality case)",
+   "original": "Equality holds only for $G \\in {\\cal F}$.",
+   "plain": "Theorem 2.7 的等号情形（原文只说单向：取等 ⟹ G 属于 Construction 2.2 的族 F）。族 F 照 Construction 2.2 写成 InFamily：对每个 i ∈ [d, D−1]，恰有一个度为 i 的顶点在 V_{i+1} 中恰有一个邻居。这里如实保留原文的「only for」方向；反方向（F 中的图确实取等）由 claim_5（Lemma 2.5）对 IsF 成员给出，二者合起来才是完整的等号刻画。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "等号情形的证明完全没做：需要在 Theorem 2.7 上界证明的每一步做等号分析——(1) 路径外的边两端度数必须相同；(2) 路径上相邻顶点的度数差只能是 0 或 1，且从 d 一路走到 D 必须每步加 1（否则某一步的区间和严格小于该步的差平方，等号不成立）；(3) 把这些度数条件拼起来，判定整张图落在 Construction 2.2 的族 F_{d,D} 里（即每个 i 恰有一个度为 i 的顶点在 V_{i+1} 中恰有一个邻居）。这三步都还没在 Lean 里开始。"
   }
  }
 }
