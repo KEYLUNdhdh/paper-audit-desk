@@ -160,16 +160,21 @@ _TOP_DECL_RE = re.compile(
 _PROOF_DECL_RE = re.compile(
     r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|local|scoped)\s+)*(?:theorem|lemma)\s+([A-Za-z_][\w\'\.]*)'
 )
+_NAMED_DECL_RE = re.compile(
+    r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|unsafe|partial|local|scoped)\s+)*'
+    r'(?:def|abbrev|structure|class|inductive|theorem|lemma)\s+([A-Za-z_][\w\'\.]*)'
+)
 _CLAIM_DEF_RE = re.compile(
     r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable)\s+)*def\s+(claim_\d+)\b'
 )
 
 
-def strip_unused_proofs(text, extra_refs='', target_claims=None):
-    """裁剪 Audit.* 中未被定义或目标证明引用的 theorem / lemma 证明体（不替换为 sorry/axiom，直接省略，100% 保持内核健全性）。
-    大型审计包 90%+ 字节是 prove_claim_* 与辅助证明（如 A3046 147KB → 9.5KB，A3024 1.39MB → 121KB）：
-    - 用于 LSP 内联时把单次核验从 ~19s 压到 ~0.25s；
-    - 用于 EQUIV / REVIEW / DIFFER 提示词时把输入体积压小 10–100×（target_claims 非空时顺带滤掉无关 claim_j）。"""
+def strip_unused_proofs(text, extra_refs='', target_claims=None, prune_defs=False):
+    """按依赖闭包裁剪 Audit.* 中未被目标命题或目标证明引用的声明（直接省略，不替换为 sorry/axiom，100% 保持内核健全性）：
+    - 默认（prune_defs=False）：裁剪所有未被 def/目标引用的 theorem/lemma 证明体；
+    - prune_defs=True 且指定 target_claims 时：仅保留 target_claims 与其传递依赖锥（含被依赖的 def/structure/inductive/lemma）
+      及环境指令（open/variable/universe/instance/namespace/end 等），大型多命题审计包可再缩 10–3500×
+      （实测 A2581 2.05MB → 584B、A3234 628KB → 5.7KB、A3138 324KB → 1.3KB）。"""
     lines = text.replace('\r\n', '\n').split('\n')
     blocks, cur = [], []
     for line in lines:
@@ -182,13 +187,22 @@ def strip_unused_proofs(text, extra_refs='', target_claims=None):
     if cur:
         blocks.append('\n'.join(cur))
 
-    # 识别每个顶层块：proof 块按需保留，非 proof 块（def/structure/open/namespace/end/...）默认保留
-    # target_claims 指定时，非目标的 claim_j 定义先标为候选（若被目标命题引用再拉回）
     kept = [False] * len(blocks)
     candidates = {}   # idx -> short_name
     for i, blk in enumerate(blocks):
         s = blk.strip()
         if not s:
+            kept[i] = True
+            continue
+        if prune_defs and target_claims:
+            nm_m = _NAMED_DECL_RE.match(s)
+            if nm_m and not re.match(r'^@\[[^\]]*simp\b', s):
+                short = nm_m.group(1).split('.')[-1]
+                if short in target_claims:
+                    kept[i] = True
+                else:
+                    candidates[i] = short
+                continue
             kept[i] = True
             continue
         pm = _PROOF_DECL_RE.match(s)
@@ -223,8 +237,8 @@ def strip_unused_proofs(text, extra_refs='', target_claims=None):
     return '\n'.join(blocks[i] for i, ok in enumerate(kept) if ok)
 
 
-def _unwrap_audit_for_inline(module, extra_refs=''):
-    """读取已落盘的 Audit.* 模块正文用于 LSP 内联校验；裁剪未被引用的证明体以加速核验。
+def _unwrap_audit_for_inline(module, extra_refs='', target_claims=None):
+    """读取已落盘的 Audit.* 模块正文用于 LSP 内联校验；按目标命题依赖锥裁剪无关定义与证明体以加速核验。
     若含 private 或非 Mathlib import 则返回 None 触发子进程回退。"""
     p = module_path(module)
     if not p.exists():
@@ -236,17 +250,28 @@ def _unwrap_audit_for_inline(module, extra_refs=''):
     if re.search(r'\bprivate\b', rest):
         return None
     lines = [l for l in rest.split('\n') if l.strip() != 'set_option autoImplicit false']
-    return strip_unused_proofs('\n'.join(lines).strip(), extra_refs=extra_refs)
+    return strip_unused_proofs('\n'.join(lines).strip(), extra_refs=extra_refs,
+                               target_claims=target_claims, prune_defs=bool(target_claims))
 
 
-def _inline_audit_blocks(audit_modules, extra_refs=''):
+def _inline_audit_blocks(audit_modules, extra_refs='', target_by_mod=None):
     blocks = []
+    target_by_mod = target_by_mod or {}
     for m in dict.fromkeys(audit_modules):
-        b = _unwrap_audit_for_inline(m, extra_refs=extra_refs)
+        b = _unwrap_audit_for_inline(m, extra_refs=extra_refs, target_claims=target_by_mod.get(m))
         if b is None:
             return None
         blocks.append(b)
     return '\n\n'.join(blocks)
+
+
+def _target_claims_by_module(audit_modules, text):
+    out = {}
+    for m in dict.fromkeys(audit_modules):
+        hits = set(re.findall(rf'\b{re.escape(m)}\.(claim_\d+)\b', text or ''))
+        if hits:
+            out[m] = hits
+    return out
 
 
 def _ensure_oleans(modules):
@@ -662,7 +687,9 @@ def check_solution(n, goal, src, audit_modules):
     queries = [f'example : {goal} := {module}.solution', f'#print axioms {module}.solution']
     wrapped = wrap(module, imports, body)
     if _lsp_enabled() and all(m == 'Mathlib' or m in audit_modules for m in imports):
-        inlined = _inline_audit_blocks(audit_modules, extra_refs=body + '\n' + goal)
+        ref_txt = body + '\n' + goal
+        inlined = _inline_audit_blocks(audit_modules, extra_refs=ref_txt,
+                                       target_by_mod=_target_claims_by_module(audit_modules, goal))
         if inlined is not None:
             lsp_body = f'{inlined}\n\nnamespace {module}\n\n{body.strip()}\n\nend {module}\n\n' + '\n'.join(queries) + '\n'
             min_line = LSP_HEADER.count('\n') + inlined.count('\n') + 2
@@ -718,7 +745,9 @@ def check_solutions_batch(items):
         parsed.append((n, module, wrapped))
     audit_all = [m for m in all_imports if m.startswith('Audit.')]
     if _lsp_enabled() and all(m == 'Mathlib' or m.startswith('Audit.') for m in all_imports):
-        inlined = _inline_audit_blocks(audit_all, extra_refs='\n'.join(blocks) + '\n' + '\n'.join(queries))
+        ref_txt = '\n'.join(blocks) + '\n' + '\n'.join(queries)
+        inlined = _inline_audit_blocks(audit_all, extra_refs=ref_txt,
+                                       target_by_mod=_target_claims_by_module(audit_all, '\n'.join(queries)))
         if inlined is not None:
             lsp_body = f'{inlined}\n\n' + '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
             min_line = LSP_HEADER.count('\n') + inlined.count('\n') + 2

@@ -60,6 +60,8 @@ FREE_PROVIDERS = ('free', 'opencode', 'meta')
 # 按活的类型分档：判断类高推理、长超时；试错类有内核/沙箱兜底，低推理、短超时、快切提吞吐
 PROFILES = dict(
     judge=dict(effort='high', timeout=480),
+    review=dict(effort='medium', timeout=240),
+    equiv=dict(effort='medium', timeout=120),
     trial=dict(effort='low', timeout=90),
     repair=dict(effort='low', timeout=60),
 )
@@ -71,9 +73,9 @@ BILLING_BODY = re.compile(
 )
 EFFORT_BODY = re.compile(r'reasoning_effort', re.I)
 COOLDOWN_SECONDS = 45       # 429 限流时短冷却，让并发线程立刻切去别的渠道
-FAST_SHARDS_MAX = 6         # 快车道默认最多拆 6 片并发跑（DESK_AI_FAST_SHARDS 可改）
+FAST_SHARDS_MAX = 12        # 快车道默认最多拆 12 片并发跑（DESK_AI_FAST_SHARDS 可改）
 SHARDS_MAX = 18             # 慢车道默认最多拆 18 片并发跑（DESK_AI_SHARDS 可改；留 2 槽给快车道与用户 lean.yml）
-REVIEW_CHUNK = 6            # 单份形式化超过这么多待审命题时拆批并行审，避免长论文单次调用拖慢快车道
+REVIEW_CHUNK = 10           # 单份形式化超过这么多待审命题时拆批并行审（配合依赖锥裁剪，10 条体积更小、更快）
 SECOND_BATCH = 8            # 同论文多条待写第二版/等价打包每批条数（配合部分成功樱桃采摘，不怕单条拖垮整批）
 HUNT_PAUSE = 50             # second/equiv 积压达到该阈值时，慢车道暂停 hunt、全力优先清 second 和 differ（DESK_AI_HUNT_PAUSE 可改）
 BUDGET_FAST = 900           # 快车道每轮总时长上限（15 分钟）；到点停止开新活，保留已完成结果
@@ -433,10 +435,9 @@ def _prune_paper(text, drop_proofs=False):
 
 
 def _lean_statements(module, target_claims=None):
-    """读取 Audit.* 去注释后裁剪掉未被定义引用的 theorem/lemma 证明体（大型审计包可缩 10–100×）；
-    指定 target_claims 时顺带滤掉无关的 claim_j 定义。"""
+    """读取 Audit.* 去注释后按目标命题传递依赖锥裁剪（去掉无关证明体与无关辅助定义，大型审计包可缩 30–3500×）。"""
     raw = strip_comments(lean_check.module_path(module).read_text(encoding='utf-8'))
-    return lean_check.strip_unused_proofs(raw, target_claims=target_claims)
+    return lean_check.strip_unused_proofs(raw, target_claims=target_claims, prune_defs=bool(target_claims))
 
 
 def strip_comments(src):
@@ -827,7 +828,8 @@ def review(fid, out, fetch=None, ask=None, s=None):
         paper_source(f['paper'], f['version'], None)   # 预热论文缓存，避免多批同时下载同一篇
 
     def review_chunk(sub):
-        reply = ask_json(ask or llm, review_prompt(f, sub, fetch, s=s))
+        who = ask or (lambda p: llm(p, profile='review'))
+        reply = ask_json(who, review_prompt(f, sub, fetch, s=s))
         return sub, reply
 
     if len(chunks) > 1 and ask is None:
@@ -1018,6 +1020,30 @@ def chain(ask):
     paid = (paid_trial + [p for p in paid_avail if p != 'backup']) if 'backup' in paid_avail else (paid_avail or ['step'])
     return [lambda p: _call_order(_free_rotation(), p, allow_cooled=False, profile='trial'),
             lambda p: _call_order(paid, p, profile='trial')]
+
+
+def equiv_chain(ask, retry_round=0):
+    """等价证明专用模型链（Lean 4 证明由内核严格核对，既需要推理能力又要快）：
+    - 首轮（retry_round == 0）：先试高速轻量模型（medium effort，简单/中等等价 ~20s 秒过），不行立刻升级到强模型（qwen4-max / glm-5.4）攻克难证明；
+    - 复试（retry_round >= 1，首轮已失败）：直接切强模型（按轮次轮换 strong / peer），避免轻量模型反复空转 12 次后掉进 differ。"""
+    if ask:
+        return [ask]
+    strong_avail = [p for p in ('strong', 'peer', 'step') if configured(p)]
+    fast_avail = (['backup'] + (['backup_alt'] if configured('backup') and provider_model('backup_alt') != provider_model('backup') else [])) if configured('backup') else []
+    free_avail = [p for p in FREE_PROVIDERS if configured(p)]
+    if retry_round >= 1 and strong_avail:
+        rot = strong_avail[retry_round % len(strong_avail):] + strong_avail[:retry_round % len(strong_avail)]
+        t1 = lambda p, r=rot: _call_order(r, p, allow_cooled=False, profile='equiv')
+        rest = fast_avail + free_avail + rot
+        return [t1, lambda p, r=rest: _call_order(r, p, profile='equiv')]
+    if fast_avail and strong_avail:
+        return [
+            lambda p, r=fast_avail: _call_order(r, p, allow_cooled=False, profile='equiv'),
+            lambda p, r=strong_avail: _call_order(r, p, profile='equiv'),
+        ]
+    if strong_avail:
+        return [lambda p, r=strong_avail: _call_order(r, p, profile='equiv')]
+    return chain(None)
 
 
 def retry_chain(asks, make, check, attempts=ATTEMPTS):
@@ -1359,12 +1385,13 @@ def second(s, cid, fetch=None, ask=None, check=None, check_sol=None, attempts=AT
             got['original'] = ''
         return check(sid[1:], src, ['claim_1'])
     if sid in s['forms']:
-        # 第二版已经写好、编译过，只是上一轮没证出等价：这轮只重试等价，换一个模型先来，上下文从头开始（不带上一轮的失败记录）
+        # 第二版已经写好、编译过，只是上一轮没证出等价：直接升级到强推理等价链，按 tries 轮换模型
         res = dict(kind='second', claim=cid, ok=True, existing=True, attempts=0, errors=[])
         k = (c.get('ai_equiv') or {}).get('tries', 0) + 1
-        asks = asks[k % len(asks):] + asks[:k % len(asks)]
+        eq_asks = equiv_chain(ask, retry_round=k)
         got['src'] = ''
     else:
+        eq_asks = equiv_chain(ask, retry_round=0)
         v = None
         reused_eq = _reusable_equiv(s, c, sid)
         if reused_eq:
@@ -1400,7 +1427,7 @@ def second(s, cid, fetch=None, ask=None, check=None, check_sol=None, attempts=AT
         if not v.get('ok'):
             return res
         res.update(source=got['src'], original=got.get('original', '')[:4000])
-    res['equiv'] = _run_equiv(s, cid, sid, asks, got['src'], check_sol, attempts=attempts)
+    res['equiv'] = _run_equiv(s, cid, sid, eq_asks, got['src'], check_sol, attempts=attempts)
     return res
 
 
@@ -1410,6 +1437,7 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
     if len(cids) == 1:
         return [second(s, cids[0], fetch, ask, check, check_sol)]
     asks = chain(ask)
+    eq_asks = equiv_chain(ask, retry_round=0)
     check_sol = check_sol or lean_check.check_solution
     check_batch = check_batch or lean_check.check_formalisations_batch
     first_c = s['claims'][cids[0]]
@@ -1487,13 +1515,13 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
         reused_res = []
         if reused_cids:
             eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in reused_cids]
-            eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch, check_sol=check_sol) if (len(eq_items) > 1 and not _past_deadline()) else None
+            eq_map = _run_equiv_batch(s, eq_items, eq_asks, check_sol_batch, check_sol=check_sol) if (len(eq_items) > 1 and not _past_deadline()) else None
             for cid in reused_cids:
                 sid = lean_desk.second_id(cid)
                 src, orig, att = verified[cid]
                 eq = eq_map[cid] if (eq_map and cid in eq_map) else (
                     dict(ok=False, attempts=0, errors=['已到本轮时长上限，下轮再证等价']) if _past_deadline()
-                    else _run_equiv(s, cid, sid, asks, src, check_sol)
+                    else _run_equiv(s, cid, sid, eq_asks, src, check_sol)
                 )
                 reused_res.append(dict(kind='second', claim=cid, ok=True, attempts=att, errors=[], source=src, original=orig[:4000], equiv=eq))
         by_cid = dict(done_map)
@@ -1577,14 +1605,14 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
         eq_map = None
         if len(ready_cids) > 1 and not _past_deadline() and (ask is None or check_sol_batch is not None):
             eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in ready_cids]
-            eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch, check_sol=check_sol)
+            eq_map = _run_equiv_batch(s, eq_items, eq_asks, check_sol_batch, check_sol=check_sol)
         unsolved_eq = [cid for cid in ready_cids if not (eq_map and cid in eq_map) and not _past_deadline()]
         fb_eq = {}
         if unsolved_eq:
             eq_att = fb_attempts if eq_map is not None else ATTEMPTS
             fb_eq = dict(zip(
                 unsolved_eq,
-                _map_deadline(unsolved_eq, lambda cid: _run_equiv(s, cid, lean_desk.second_id(cid), asks, verified[cid][0], check_sol, attempts=eq_att)),
+                _map_deadline(unsolved_eq, lambda cid: _run_equiv(s, cid, lean_desk.second_id(cid), eq_asks, verified[cid][0], check_sol, attempts=eq_att)),
             ))
         for cid in ready_cids:
             src, orig, att = verified[cid]
@@ -1602,7 +1630,7 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
     eq_map = None
     if len(rem_cids) > 1 and not _past_deadline() and (ask is None or check_sol_batch is not None):
         eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in rem_cids]
-        eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch, check_sol=check_sol)
+        eq_map = _run_equiv_batch(s, eq_items, eq_asks, check_sol_batch, check_sol=check_sol)
 
     by_cid = dict(done_map)
     unsolved_eq = [cid for cid in rem_cids if not (eq_map and cid in eq_map) and not _past_deadline()]
@@ -1611,7 +1639,7 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
         eq_att = min(ATTEMPTS, 2) if eq_map is not None else ATTEMPTS
         fb_eq = dict(zip(
             unsolved_eq,
-            _map_deadline(unsolved_eq, lambda cid: _run_equiv(s, cid, lean_desk.second_id(cid), asks, verified[cid][0], check_sol, attempts=eq_att)),
+            _map_deadline(unsolved_eq, lambda cid: _run_equiv(s, cid, lean_desk.second_id(cid), eq_asks, verified[cid][0], check_sol, attempts=eq_att)),
         ))
     for cid in rem_cids:
         src, orig, att = verified[cid]
@@ -1629,12 +1657,11 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
 
 def equiv_batch(s, cids, ask=None, check_sol=None, check_sol_batch=None):
     """同论文多条已有第二版的命题（equiv_retry）打包成 1 次 LLM + 1 次合并 Lean 校验（支持部分成功樱桃采摘）；
-    只把没过批量的条目并行回退到逐条 second()（按 tries 轮换模型），保证好命题不被单条卡住。"""
+    已有第二版的重试直接走强推理等价链，只把没过批量的条目并行回退到逐条 second()，保证好命题不被单条卡住。"""
     if len(cids) == 1:
         return [second(s, cids[0], ask=ask, check_sol=check_sol)]
-    asks = chain(ask)
     k = max(((s['claims'][cid].get('ai_equiv') or {}).get('tries', 0) for cid in cids), default=0) + 1
-    asks = asks[k % len(asks):] + asks[:k % len(asks)]
+    asks = equiv_chain(ask, retry_round=k)
     eq_items = [(cid, lean_desk.second_id(cid), '') for cid in cids]
     eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch, check_sol=check_sol) if not _past_deadline() else None
     unsolved = [cid for cid in cids if not (eq_map and cid in eq_map) and not _past_deadline()]

@@ -588,6 +588,20 @@ class Guard(unittest.TestCase):
         # extra_refs 引用了 unused_proof_helper 时自动保留它
         with_ref = lean_check.strip_unused_proofs(src, extra_refs='exact Audit.A80.unused_proof_helper')
         self.assertIn('lemma unused_proof_helper', with_ref)
+        # prune_defs=True 时仅保留目标命题的传递依赖锥，无关的辅助 def 也会一并裁掉
+        src_multi = (
+            'namespace Audit.A81\n'
+            'def usedHelper : ℕ := 7\n'
+            'def claim_1 : Prop := usedHelper = 7\n'
+            'def unrelatedHeavyHelper : ℕ := 999\n'
+            'def claim_2 : Prop := unrelatedHeavyHelper = 999\n'
+            'end Audit.A81\n'
+        )
+        cone = lean_check.strip_unused_proofs(src_multi, target_claims={'claim_1'}, prune_defs=True)
+        self.assertIn('def usedHelper', cone)
+        self.assertIn('def claim_1', cone)
+        self.assertNotIn('def unrelatedHeavyHelper', cone)
+        self.assertNotIn('def claim_2', cone)
 
 
 @unittest.skipUnless(shutil.which('lake') and (lean_check.LEAN / '.lake' / 'packages' / 'mathlib').exists(), '本机没有 Lean/Mathlib')

@@ -5,12 +5,14 @@ name: desk-ai
 # lean 工作流每跑完一次、慢车道每跑完一轮就巡检一轮，另外每 20 分钟一轮兜底（没活时几十秒就结束，不调模型）。
 # AI 跑在没有仓库权限的 job 里，只拿 STEP_API_KEY；它写的 Python 由断网、没有密钥的 outsider 用户运行。
 # 结果（ai.json）交给有写权限的 job，按和人工提交一样的规则校验后记录，回复评论到对应的 issue。
+# 高并发提交时 lean.yml 每几秒就会完成一次，如果绑定 workflow_run: [lean]，新事件会不断取消 pending 队列里的快车道造成活锁饥饿；
+# 因此改用每 5 分钟定时巡检 + 慢车道完成后立刻触发（没活时 plan 6 秒跳过，不占 runner）。
 on:
   workflow_run:
-    workflows: [lean, desk-ai-slow]
+    workflows: [desk-ai-slow]
     types: [completed]
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 concurrency:

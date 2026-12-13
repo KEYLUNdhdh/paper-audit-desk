@@ -1791,4 +1791,24 @@ class ReliabilityAndFastSharding(base.FlowBase):
                           ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), workers=1, lane='fast')
         self.assertIn(1, snaps)   # 第 1 份审核完成时就已经落盘了一次 partial snapshot
 
+    def test_equiv_chain_escalates_to_strong_models_on_retry(self):
+        ai_desk.reset_providers()
+        seen = []
+        env = {'FREE_API_KEY': 'f', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'BACKUP_API_KEY': 'b',
+               'BACKUP_MODEL': 'MiniMax/MiniMax-M3.1-Flash', 'BACKUP_FALLBACK_MODEL': 'qwen3.8-flash',
+               'STRONG_MODEL': 'qwen4-max', 'PEER_MODEL': 'glm-5.4', 'STEP_API_KEY': ''}
+        with mock.patch.object(ai_desk, 'call', lambda p, pr, effort='high': seen.append((p, effort)) or p), \
+                mock.patch.dict(os.environ, env):
+            # 首轮（retry_round=0）：先高速轻量模型（medium），不行第二档升级到强模型 strong
+            c0 = ai_desk.equiv_chain(None, retry_round=0)
+            self.assertEqual(c0[0]('p'), 'backup')
+            self.assertEqual(c0[1]('p'), 'strong')
+            self.assertEqual([e for _, e in seen], ['medium', 'medium'])
+            # 复试（retry_round>=1）：直接从强模型链起手并按轮次轮换 strong / peer
+            seen.clear()
+            c1 = ai_desk.equiv_chain(None, retry_round=1)
+            c2 = ai_desk.equiv_chain(None, retry_round=2)
+            self.assertEqual(c1[0]('p'), 'peer')
+            self.assertEqual(c2[0]('p'), 'strong')
+
 

@@ -3,12 +3,11 @@ name: desk-ai-slow
 # 要编译 Lean，一轮一小时以上。审核、自动关卡这些有人在等的活在快车道 desk-ai.yml；这里每跑完一轮就叫快车道一次，
 # 本轮新确认的问题马上过自动关卡。lean 工作流每跑完一次就巡检一轮，另外每小时一轮兜底。
 # AI 跑在没有仓库权限的 job 里，只拿 STEP_API_KEY；它写的 Lean 和 Python 由断网、没有密钥的 outsider 用户运行。
+# 高并发提交时 lean.yml 每几秒完成一次，绑定 workflow_run: [lean] 会不断取消 pending 里的慢车道导致活锁饥饿；
+# 改用每 5 分钟定时巡检（没活时 plan 6 秒结束、shards=0 跳过所有 Lean runner）。
 on:
-  workflow_run:
-    workflows: [lean]
-    types: [completed]
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 concurrency:
