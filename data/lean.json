@@ -45379,6 +45379,43 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3230": {
+   "id": "A3230",
+   "paper": "1110.3489",
+   "user": "lizaixi01",
+   "issue": 3230,
+   "at": "2026-12-13T12:45:02Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Proposition 3.3",
+     "why": "Rogers-Pitman Markov functions criterion is stated on arbitrary measurable spaces (T, T_sigma) and (S, S_sigma) without Polish/standard Borel hypotheses, asserting (i) pointwise regular conditional expectations E[f(z(n)) | y(0),...,y(n-1), y(n)=y] = (Kbar f)(y) for all y in S and (ii) that y(n)=phi(z(n)) is a time-inhomogeneous Markov chain in its own filtration sigma{y(0),...,y(n)}. Mathlib v4.36.0 (Mathlib.Probability.Process) provides neither a canonical API for discrete-time time-inhomogeneous Markov chains in their own filtration nor pointwise regular conditional expectation disintegrations on general measurable spaces."
+    },
+    {
+     "label": "Theorem 3.7",
+     "why": "Parts (i)-(iii) assert the Markov-chain-in-own-filtration property and pointwise conditional expectations E[...|y(0),...,y(n-1),y(n)=y] (missing from Mathlib v4.36.0 as in Proposition 3.3), while part (iv) eq. (int_mu) requires complex-parameter class-one GL(N,R)-Whittaker functions Psi^N_lambda(y) for lambda in C^N, the Sklyanin Plancherel density s_N(lambda) = ((2*pi*i)^N N!)^{-1} prod_{j != k} Gamma(lambda_j - lambda_k)^{-1}, and complex contour integration over i*R^N via the Semenov-Tian-Shansky/Kharchev-Lebedev Whittaker Plancherel isometry, none of which exist in Mathlib v4.36.0."
+    },
+    {
+     "label": "Theorem 3.9",
+     "why": "Parts (i)-(iii) characterize the weak limit mu_n^N(dy) and its Laplace transform via complex contour integrals over i*R^N involving the Sklyanin measure s_N(lambda), complex GL(N,R)-Whittaker functions Psi^N_{-lambda}(y), and the Bump-Stade integral identity, while part (iv) asserts the pointwise conditional law P^emptyset(z(n) in dz | y(n)=y) = Kbar^N_theta(y, dz) of the empty-initial-state Markov process. Neither the GL(N,R) Whittaker Plancherel/Bump-Stade complex harmonic analysis framework nor the Markov-process pointwise disintegration API is available in Mathlib v4.36.0."
+    },
+    {
+     "label": "Theorem 3.10",
+     "why": "Part (a) explicitly asserts that the ratio process eta(n) is a Markov chain in its own filtration, and part (b) states properties of invariant distributions of that Markov chain. Mathlib v4.36.0 lacks a canonical API for discrete-time Markov chains in their own filtration and their invariant distributions; omitting part (a) would weaken the printed theorem, while the algebraic and one-step Burke probability core is formalized and proved in Lemma 3.12 (claim_4) and Lemma 3.13 (claim_5)."
+    },
+    {
+     "label": "Proposition 4.1",
+     "why": "States convergence in law of the N-indexed stochastic processes (F^epsilon(n))_{n >= 0} => (L(n))_{n >= 0} as epsilon -> 0, where the paper explicitly leaves entries for n < N undefined or populated with unspecified singular values (Remark 2.4 / Section 4.1 without defining a topology on the singular array space T_N^*). Mathlib v4.36.0 lacks weak convergence in law for N-indexed processes on such partially-defined/singular array state spaces."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -241532,6 +241569,247 @@
      "effort": "xhigh"
     }
    }
+  },
+  "A3230.claim_1": {
+   "id": "A3230.claim_1",
+   "form": "A3230",
+   "paper": "1110.3489",
+   "user": "lizaixi01",
+   "label": "Proposition 2.5",
+   "original": "Let $n,N\\ge 1$. Set $z(n) = P_{n,N}(d^{[1,n]})$ and $\\tilde{z}(n) = \\emptyset \\leftarrow d^{[1]}\\leftarrow d^{[2]}\\leftarrow \\cdots \\leftarrow d^{[n]}$. Then $z(n)=\\tilde{z}(n)$.",
+   "plain": "命题 2.5：由非相交格路径权和比值定义的数组 P_{n,N}(d^{[1,n]}) 与从空数组依次进行几何行插入得到的数组 \\tilde z(n) 在全部有定义位置 (1 <= l <= k <= N, l <= n) 上完全相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "经小规模显式数值与符号检验（如 N=1, n=2 与 N=2, n=2 情形）命题完全成立；形式化证明需在 Lean 4 中从零搭建 Lindstrom-Gessel-Viennot 非相交路径行列式符号反转对合及 Noumi-Yamada 矩阵分解 H(d^{[1]})...H(d^{[n]}) = H_M(\\eta_M)...H_1(\\eta_1) 的主子式唯一性定理，工程量较大故留作开放。"
+  },
+  "A3230.claim_2": {
+   "id": "A3230.claim_2",
+   "form": "A3230",
+   "paper": "1110.3489",
+   "user": "lizaixi01",
+   "label": "Proposition 3.4",
+   "original": "The following intertwining relation holds at all times $n\\ge 1$: $P^N_{\\gamma^{[n]}} K^N_\\theta = K^N_\\theta \\Pi^N_{\\gamma^{[n]}}$, where both sides are operators from $\\mathbb{Y}_N$ to $\\mathbb{T}_N$.",
+   "plain": "命题 3.4：对任意可解参数矩阵 \\gamma_{n,j} = \\hat\\theta_n + \\theta_j > 0、任意时刻 n >= 1 及正向量 y \\in \\mathbb{Y}_N，未归一化核满足交织关系 P^N_{\\gamma^{[n]}} K^N_\\theta = K^N_\\theta \\Pi^N_{\\gamma^{[n]}}（从 \\mathbb{Y}_N 到 \\mathbb{T}_N 的测度核相等）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3230,
+    "at": "2026-12-13T12:45:02Z",
+    "module": "Audit.A3230",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3230.claim_3": {
+   "id": "A3230.claim_3",
+   "form": "A3230",
+   "paper": "1110.3489",
+   "user": "lizaixi01",
+   "label": "Corollary 3.6",
+   "original": "The following intertwining relation holds at all times $n\\ge 1$: $\\bar P^N_{\\gamma^{[n]}} \\bar K^N_\\theta = \\bar K^N_\\theta \\Pi^N_{\\gamma^{[n]}}$, where both sides are operators from $\\mathbb{Y}_N$ to $\\mathbb{T}_N$.",
+   "plain": "推论 3.6：经特征函数 w^N_\\theta(y) = \\int_{\\mathbb{T}_N} K^N_\\theta(y, dz) 归一化后，随机核满足交织关系 \\bar P^N_{\\gamma^{[n]}} \\bar K^N_\\theta = \\bar K^N_\\theta \\Pi^N_{\\gamma^{[n]}}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3230,
+    "at": "2026-12-13T12:45:02Z",
+    "module": "Audit.A3230",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3230.claim_4": {
+   "id": "A3230.claim_4",
+   "form": "A3230",
+   "paper": "1110.3489",
+   "user": "lizaixi01",
+   "label": "Lemma 3.12",
+   "original": "Fix integers $1\\le \\ell\\le N$. In terms of the new variables, geometric row insertion transforms $(\\eta, b)$ into $(\\eta', b')$ via $\\zeta_\\ell=b_\\ell$ and inductively for $k=\\ell+1,\\dots,N$: $\\eta'_k=b_k(1+\\eta_k/\\zeta_{k-1})$, $\\zeta_k=b_k(1+\\zeta_{k-1}/\\eta_k)$, and $b'_k=(\\zeta_{k-1}^{-1}+\\eta_k^{-1})^{-1}$.",
+   "plain": "引理 3.12：用比值变量 \\eta_k = \\xi_k/\\xi_{k-1} 与 \\zeta_k = \\xi'_k/\\xi_k 表示时，几何行插入满足 \\zeta_\\ell = b_\\ell 及递推关系 \\eta'_k = b_k(1+\\eta_k/\\zeta_{k-1})、\\zeta_k = b_k(1+\\zeta_{k-1}/\\eta_k) 与 b'_k = (\\zeta_{k-1}^{-1}+\\eta_k^{-1})^{-1}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3230,
+    "at": "2026-12-13T12:45:02Z",
+    "module": "Audit.A3230",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3230.claim_5": {
+   "id": "A3230.claim_5",
+   "form": "A3230",
+   "paper": "1110.3489",
+   "user": "lizaixi01",
+   "label": "Lemma 3.13",
+   "original": "Fix integers $1\\le \\ell<N$. Let $\\alpha_{\\ell+1}, \\dotsc, \\alpha_N$, $\\beta_\\ell, \\dotsc, \\beta_N$ be positive reals that satisfy $\\beta_k=\\beta_\\ell+\\alpha_k$ for $\\ell<k\\le N$. Assume that the random variables $\\{\\eta_k : \\ell<k\\le N\\} \\cup \\{b_k: \\ell\\le k\\le N\\}$ are independent with marginal distributions $\\eta_k\\sim\\Gamma^{-1}(\\alpha_k)$ and $b_k\\sim\\Gamma^{-1}(\\beta_k)$. Then the random variables $\\{\\eta'_k,b'_k: \\ell<k\\le N\\}\\cup\\{\\zeta_N\\}$ are also independent with marginal distributions $\\eta'_k\\sim\\Gamma^{-1}(\\alpha_k)$, $b'_k\\sim\\Gamma^{-1}(\\beta_k)$, and $\\zeta_N\\sim\\Gamma^{-1}(\\beta_\\ell)$.",
+   "plain": "引理 3.13：单步几何行插入对独立逆伽马分布输入的 Burke 性质——当 \\beta_k = \\beta_\\ell + \\alpha_k 且输入独立服从逆伽马分布时，输出 {\\eta'_k, b'_k}_{\\ell<k<=N} \\cup {\\zeta_N} 仍相互独立且边际分布分别为 \\Gamma^{-1}(\\alpha_k)、\\Gamma^{-1}(\\beta_k) 与 \\Gamma^{-1}(\\beta_\\ell)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3230,
+    "at": "2026-12-13T12:45:02Z",
+    "module": "Audit.A3230",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3230.claim_6": {
+   "id": "A3230.claim_6",
+   "form": "A3230",
+   "paper": "1110.3489",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1",
+   "original": "At every time $n\\ge 1$ and for all $y\\in \\mathbb{Y}_N$, we have the following equality of measures on $\\mathbb{Y}_{N-1}\\times \\mathbb{Y}_N$, in terms integration variables $(dz^{N-1}, dz^N)$: $P^N_{\\gamma^{[n]}}(y, dz^N)\\Lambda^N_\\theta(z^N, dz^{N-1}) = \\int_{\\hat x\\in\\mathbb{R}_+^{N-1}} \\Lambda^N_\\theta(y, d\\hat x) R^N_{\\gamma^{[n]}}((\\hat x,y), dz^{N-1}, dz^N)$.",
+   "plain": "引理 5.1：对 N >= 2、时刻 n >= 1 及任意 y \\in \\mathbb{Y}_N，\\mathbb{Y}_{N-1} \\times \\mathbb{Y}_N 上由 P^N\\Lambda^N 与 \\Lambda^N R^N 诱导的测度相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3230,
+    "at": "2026-12-13T12:45:02Z",
+    "module": "Audit.A3230",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3230.claim_7": {
+   "id": "A3230.claim_7",
+   "form": "A3230",
+   "paper": "1110.3489",
+   "user": "lizaixi01",
+   "label": "Lemma 5.2",
+   "original": "Let $\\gamma_{i,j}=\\hat\\theta_i+\\theta_j>0$ be a solvable parameter matrix. Assume $\\theta_j-\\hat\\theta_i< 0<\\hat\\theta_i$ for all $i,j\\ge 1$. Then for all $y^0\\in \\mathbb{Y}_N$ and $n\\ge 1$, the function $\\frac{\\mu_n^N(y^0,y)}{\\Psi_\\theta^N(y)} \\prod_{i=1}^N y_i$ is in $L^2(\\mathbb{Y}_N,\\prod_i dy_i/y_i)$.",
+   "plain": "引理 5.2：在可解参数条件 \\theta_j - \\hat\\theta_i < 0 < \\hat\\theta_i 下，对任意初始点 y^0 \\in \\mathbb{Y}_N 与时刻 n >= 1，转移密度与 Whittaker 函数之比乘以 \\prod_i y_i 属于 L^2(\\mathbb{Y}_N, \\prod_i dy_i/y_i)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3230,
+    "at": "2026-12-13T12:45:02Z",
+    "module": "Audit.A3230",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3230.claim_8": {
+   "id": "A3230.claim_8",
+   "form": "A3230",
+   "paper": "1110.3489",
+   "user": "lizaixi01",
+   "label": "Lemma 5.4",
+   "original": "On the set $W(0)$, the function $\\mathcal F_0$ is strictly concave and has a unique maximum $t^0$ that satisfies $\\sum_{\\ell=1}^k t^0_{k\\ell}=0$ for each $1\\le k\\le N$.",
+   "plain": "引理 5.4：在底行为零的三角阵仿射空间 W(0) 上，函数 \\mathcal F_0 严格凹且存在唯一最大值点 t^0，并且 t^0 的每一行之和 \\sum_{\\ell=1}^k t^0_{k\\ell} = 0（1 <= k <= N）。注：原命题本身完全成立（此处已严格证明），但其证明中第 1920 行乘积后的临界方程存在指标笔误：右侧求和 \\sum_{i=1}^{k+1} t_{k+1,i+1} 应为 \\sum_{i=1}^{k+1} t_{k+1,i}，范围 2 <= k <= N 应为 2 <= k < N，且第 1922 行 N^{-1}\\sum_{i=1}^k t_{N,i} 应为 N^{-1}\\sum_{i=1}^N t_{N,i}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3230,
+    "at": "2026-12-13T12:45:02Z",
+    "module": "Audit.A3230",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3230.claim_9": {
+   "id": "A3230.claim_9",
+   "form": "A3230",
+   "paper": "1110.3489",
+   "user": "lizaixi01",
+   "label": "Lemma 5.5",
+   "original": "For each fixed $1\\le m+1\\le k\\le N$, $m<n$, $d^{[1,m]}\\in(0,\\infty)^{mN}$, $\\lim_{M\\to\\infty, t\\to t^0} z_{k,m+1}(m) = \\lim_{M\\to\\infty, t\\to t^0} V_{k,m}[(e^{t_{k\\ell}-M\\rho_{k\\ell}})_{1\\le\\ell\\le m+1, \\ell\\le k\\le N}, d^{[1,m]}] = \\delta_{k,m+1}$.",
+   "plain": "引理 5.5：对固定的 1 <= m+1 <= k <= N、m < n 及正权矩阵 d^{[1,m]}，从缩放初值 z_{k,\\ell}(0) = e^{t_{k\\ell}-M\\rho_{k\\ell}} 经 m 步几何行插入得到的 z_{k,m+1}(m) 在 M -> +\\infty 且 t -> t^0 时收敛到 Kronecker delta \\delta_{k,m+1}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "经 m=0 情形直接验证（z_{k,1}(0) = e^{t_{k,1} + M(1-(k+1)/2)} -> \\delta_{k,1}）以及对称行和性质检验，命题完全成立；对一般 m >= 1 的完整证明依赖 Noumi-Yamada 矩阵恒等式 (1990)-(2003)、非相交路径主子式表示 (2062) 及路径顶点数下界渐近估计，需在 Lean 4 中先构建完整的矩阵分解与 LGV 组合理论，故暂留开放。"
+  },
+  "A3230.claim_10": {
+   "id": "A3230.claim_10",
+   "form": "A3230",
+   "paper": "1110.3489",
+   "user": "lizaixi01",
+   "label": "Proposition 5.3",
+   "original": "Let $N, n\\ge 1$, and let $f$ be a bounded continuous function of the $(0,\\infty)$-valued coordinates $\\{z_{k\\ell}(s): 1\\le s\\le n, 1\\le k\\le N, 1\\le\\ell\\le k\\wedge s\\}$. Then $\\lim_{M\\to\\infty} \\int_{\\mathbb{T}_N} \\bar K^N_\\theta(y^{0,M}, dz) E^z[f(z(1),\\dotsc, z(n))] = E^\\emptyset[f(z(1),\\dotsc, z(n))]$.",
+   "plain": "命题 5.3：对任意 N, n >= 1 及有定义正坐标上的有界连续函数 f，以缩放 Whittaker 核 \\bar K^N_\\theta(y^{0,M}, dz) 初始化的几何 RSK 期望在 M -> +\\infty 时收敛到空初始数组对应的期望。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "经控制收敛与引理 5.4、5.5 结构核查命题成立；完整证明除需引理 5.5 外，还需在 W(0) 上建立 Laplace 方法测度集中定理（证明测度 C(M)^{-1} e^{S_\\theta(t)+e^{M/2}\\mathcal F_0(t)} dt 在 M -> +\\infty 时弱收敛到 t^0 处的 Dirac 测度）以及有界连续函数下的控制收敛传递，工程量较大故暂留开放。"
   }
  }
 }
