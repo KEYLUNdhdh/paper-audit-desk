@@ -38059,6 +38059,33 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3066": {
+   "id": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "issue": 3066,
+   "at": "2026-12-13T08:45:11Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "S4, observation following Theorem 7",
+     "why": "此段把第二个下界的右侧印为 cfp(h̃t)，另用 δcal 却未给出它和算法两个输入误差、可用分类器最优性之间的条件。无法确定该观察的量词与假设，不能直接替换为 cfn 或自行增加最优性前提。"
+    },
+    {
+     "label": "Section 5 and supplementary experimental results",
+     "why": "各数据集上的经验比较依赖具体训练输出、样本划分及随机抽样；文中没有给出可唯一还原逐样本分数与标签的完整数据，不能将实验表中观察写成总体定理。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "CODEX_THREAD_ID",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -179084,6 +179111,366 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A3066.claim_1": {
+   "id": "A3066.claim_1",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Theorem 1 (also restated in S5.1)",
+   "original": "Let h1 and h2 be calibrated classifiers for G1 and G2 with equal cost with respect to gt. If μ1 ≠ μ2, and if h1 and h2 also have equal cost with respect to a different cost function g′t, then h1 and h2 must be perfect classifiers.",
+   "plain": "两组基率不同，均已校准，同时满足两种不同的等成本约束，则两组两类错误率都为零。按 S5.1 用约束不等价定义不同，按式 (2) 允许权重随组改变。Law 用分数分布 m 和正类子测度 y 表示任意分数与标签的联合分布。条件错误率有定义要求 0<μ<1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_2": {
+   "id": "A3066.claim_2",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Lemma 2",
+   "original": "If ε(ht) ≤ δcal, then |μt cfn(ht) − (1 − μt) cfp(ht)| ≤ 2δcal.",
+   "plain": "校准差距至多 d 时，两种错误率按类别概率加权的差的绝对值至多 2d。S1 按分数分布积分。gap 是残差测度 y−p m 对所有绝对值至多 1 的可测函数积分的最大值，取条件正类概率减分数的符号即达到，等于 S1 的绝对偏差期望。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_3": {
+   "id": "A3066.claim_3",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Corollary 2.1",
+   "original": "cfp(h*t) = (E[ht(x)] − E[ht(x)²])/(1−μt), cfn(h*t) = (E[ht(x)] − E[ht(x)²])/μt. (S5–S6)",
+   "plain": "任意完全校准分类器的两种错误率，分别等于分数一阶矩减二阶矩后除以负类、正类概率。右侧 ht 按本段同一个分类器理解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_4": {
+   "id": "A3066.claim_4",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Corollary 2.2",
+   "original": "For a group Gt, any perfectly calibrated classifier h*t satisfies cfn(h*t) = ((1−μt)/μt) cfp(ht). (S7)",
+   "plain": "完全校准时，假阴性率等于假阳性率乘以负正类概率比。按式 (1) 和 S7 的上下文，无星号的 ht 与左侧指同一分类器。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_5": {
+   "id": "A3066.claim_5",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Lemma 3",
+   "original": "For any cost function gt that follows the form of (2), the trivial classifier hμt is the calibrated classifier for Gt with maximum cost.",
+   "plain": "对每组非负且不全为零的权重，恒输出基率的分类器完全校准，成本不低于该组任意完全校准的分类器。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_6": {
+   "id": "A3066.claim_6",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Lemma 4",
+   "original": "Let h̃2 be the classifier derived from (3) with interpolation parameter α ∈ [0, 1]. The cost of h̃2 is given by g2(h̃2) = (1−α)g2(h2) + αg2(hμ2).",
+   "plain": "式 (3) 以概率 α 独立改报基率，成本也按相同比例混合。mixS 对所有有界可测测试函数描述分数分布和正类子测度的混合，含两端点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_7": {
+   "id": "A3066.claim_7",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Lemma 5",
+   "original": "Let ht be a classifier with ε(ht) = δcal and cost gt(ht). For any other classifier h′t, if cfp(h′t) < cfp(ht) − 4δcal/(1−μt) or cfn(h′t) < cfn(ht) − 4δcal/μt, then gt(h′t) < gt(ht) or ε(ht) > δcal.",
+   "plain": "同组另一个分类器若任一错误率下降超过指定量，则成本严格下降或原分类器校准差距严格大于 d。照印刷版保留末项无撇号的 ht，证明中考察的却是 h′t。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_8": {
+   "id": "A3066.claim_8",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Lemma 6",
+   "original": "Let ht and h′t be perfectly calibrated classifiers with cost gt(ht) ≤ gt(h′t) for some cost function gt. Then cfp(ht) ≤ cfp(h′t) and cfn(ht) ≤ cfn(h′t), with equality only if gt(ht) = gt(h′t).",
+   "plain": "同组完全校准分类器按成本排序，两类错误率均同序，其中任一相等则成本相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_9": {
+   "id": "A3066.claim_9",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Theorem 7",
+   "original": "Given h̃2, which is the classifier produced by Algorithm 1, we have that ε(h̃2) ≤ (1−α) ε(h2), where α ∈ [0, 1] is the interpolation parameter in (3).",
+   "plain": "对式 (3) 的任意插值参数，混合后的校准差距至多为原差距乘以 1−α。算法选出的参数也是其中之一。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_10": {
+   "id": "A3066.claim_10",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Theorem 8",
+   "original": "Algorithm 1 produces the classifiers h1 and h̃2 that satisfy both perfect calibration and the equal-cost constraint with the lowest possible generalized false positive and false negative rates.",
+   "plain": "按正文 Feasibility 的可获得分类器集合与最优输入假设，算法给出的两组输出完全校准、等成本，对每一可获得的校准等成本竞争对逐组逐项最优。使用算法印出的比值，分母非零才有定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_11": {
+   "id": "A3066.claim_11",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Theorem 9",
+   "original": "Let h1 and h2 be classifiers with calibration δcal and cost difference at most δcost with respect to distinct cost functions gt and g′t. Furthermore, assume that every entry of A is rational with some common denominator D and is upper bounded by some maximum value M. Then, there is a constant L that depends on D and M such that cfp(ht), cfn(ht) ≤ L · max{2δcal/(1−μ1), 2δcal/(1−μ2), δcost} for t = 1, 2.",
+   "plain": "在两组基率不同的背景下，校准差距和两种不同约束的成本差均有给定上界。矩阵 A 每项有公分母 D 且不超过 M，则存在只依赖 D、M 的统一常数同时控制四个错误率。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3066.claim_12": {
+   "id": "A3066.claim_12",
+   "form": "A3066",
+   "paper": "1709.02012",
+   "user": "Taylor-Lai",
+   "label": "Section 4, Feasibility",
+   "original": "Definition 4 can be achieved if and only if h1 incurs less cost than group G2’s trivial classifier hμ2; i.e. if g1(h1) ≤ g2(hμ2).",
+   "plain": "在正文最优输入及成本排序的假设下，可获得的分类器中存在校准等成本解，恰当且仅当第一组的最优成本不超过第二组恒报基率的成本。可实施式 (3) 用对任意混合概率均可得到相应输出表示。等号按原文公式处理，成本区间退化时直接取原输入。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Taylor-Lai",
+    "issue": 3066,
+    "at": "2026-12-13T08:45:11Z",
+    "module": "Audit.A3066",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
     }
    }
   }
