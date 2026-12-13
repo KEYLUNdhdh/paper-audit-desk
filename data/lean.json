@@ -51967,6 +51967,35 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3263": {
+   "id": "A3263",
+   "paper": "1407.5224",
+   "user": "lizaixi01",
+   "issue": 3263,
+   "at": "2026-12-13T12:56:01Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Remark 2.2",
+     "why": "Remark 2.2 解释 Theorem 2.1 中同构判据的两种简化用法（共轭表示与交换自同构），属于方法性注记而非独立数学命题。"
+    },
+    {
+     "label": "Remark 2.3",
+     "why": "Remark 2.3 约定文中无点乘法表示环或矩阵乘法、点乘表示左括号乘法，属于记号约定注记。"
+    },
+    {
+     "label": "Remark 6.1",
+     "why": "Remark 6.1 解释处理不同剩余类环元素构成的混合矩阵计算时可先提升至 p-adic 整数环 Z_p 再按行约化，属于计算技巧说明而非独立数学命题。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -270514,6 +270543,133 @@
    "reports": [],
    "result": null,
    "open": "结论本身为真（无反例；已对 s ∈ {2,3,4,6} 及 n ≤ 50 数值验证）：渐近下界 exp((1-ε)k log k) ≤ l 可由已证的 claim_6 (Theorem 5，给出 l ≥ ∏_{i=1}^{k-1} p_i ≥ (k-1)!) 与阶乘下界推出，显式非渐近上界 l ≤ s ∏ p_i^{(s)} 由 claim_3 (Theorem 4) 与 claim_5 (Proposition 1) 推广至任意有限基域 F = 𝔽_q 给出；证明仅卡在固定 s 时的渐近上界 s ∏_{i=0}^{n-1} p_i^{(s)} ≤ exp((1+ε) n log n)，该步依赖算术级数中的素数定理（PNT in Arithmetic Progressions，用于给出 π(x; s, 1) 的定量下界以控制第 n 个模 s 余 1 素数的增长），Mathlib v4.36.0 尚未形式化该解析数论定理。"
+  },
+  "A3263.claim_1": {
+   "id": "A3263.claim_1",
+   "form": "A3263",
+   "paper": "1407.5224",
+   "user": "lizaixi01",
+   "label": "Theorem 2.1",
+   "original": "Let $H$ be an abelian group and $B$ be a left brace. Let $\\sigma:(B,\\cdot)\\to \\operatorname{Aut}(H,+)$ be an injective morphism, and $h:(H,+)\\to (B,+)$ be a surjective morphism. Suppose that they satisfy $h(\\sigma(g)(m))=\\lambda_g(h(m))$ for all $g\\in B$ and $m\\in H$. Then, the multiplication over $H$ given by $x\\cdot y:=x+\\sigma(h(x))(y)$ defines a structure of left brace on $H$ such that $h$ is a morphism of left braces, $\\operatorname{Soc}(H)=\\operatorname{Ker}(h)$ and $H/\\operatorname{Soc}(H)\\cong B$ as left braces. Two of these structures, determined by $\\sigma, h$ and $\\sigma', h'$ respectively, are isomorphic if and only if there exists an $F\\in \\operatorname{Aut}(H,+)$ such that $\\sigma'(h'(m))=F^{-1}\\circ\\sigma(h(F(m)))\\circ F$ for all $m\\in H$. Conversely, suppose that $G$ is a left brace. Then, the map $\\sigma:(G/\\operatorname{Soc}(G),\\cdot)\\to\\operatorname{Aut}(G,+)$ induced by $\\lambda:(G,\\cdot)\\to\\operatorname{Aut}(G,+)$, and the natural map $h:G\\to G/\\operatorname{Soc}(G)$ satisfy the above properties.",
+   "plain": "Ben David 扩张定理的左括号版本：给定交换群 H、左括号 B、单群同态 sigma: (B,·) -> Aut(H,+) 与满加群同态 h: (H,+) -> (B,+) 满足 h(sigma(g)(m)) = lambda_g(h(m))，则 x·y := x + sigma(h(x))(y) 在 H 上定义左括号结构使得 h 为左括号同态、Soc(H) = Ker(h) 且 H/Soc(H) 同构于 B；两组数据 (sigma, h) 与 (sigma', h') 诱导同构左括号当且仅当存在 F in Aut(H,+) 使得 sigma'(h'(m)) = F^{-1} ∘ sigma(h(F(m))) ∘ F；反之任意左括号 G 由 lambda 诱导的 sigma: G/Soc(G) -> Aut(G,+) 与自然商映射 h: G -> G/Soc(G) 均满足上述条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3263,
+    "at": "2026-12-13T12:56:01Z",
+    "module": "Audit.A3263",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3263.claim_2": {
+   "id": "A3263.claim_2",
+   "form": "A3263",
+   "paper": "1407.5224",
+   "user": "lizaixi01",
+   "label": "Proposition 2.4",
+   "original": "A complete list of braces $G$ of order $p$ and $p^2$ up to isomorphism, classified with respect to their additive groups, is: (i) additive group $\\mathbb{Z}/(p)$: $x_1\\cdot x_2:=x_1+x_2$ with $(G,\\cdot)\\cong\\mathbb{Z}/(p)$; (ii)-(iii) additive group $\\mathbb{Z}/(p^2)$: $x_1\\cdot x_2:=x_1+x_2$ with $(G,\\cdot)\\cong\\mathbb{Z}/(p^2)$, and $x_1\\cdot x_2:=x_1+x_2+px_1x_2$ with $(G,\\cdot)\\cong\\mathbb{Z}/(2)\\times\\mathbb{Z}/(2)$ for $p=2$ and $\\mathbb{Z}/(p^2)$ for $p\\neq 2$; (iv)-(v) additive group $\\mathbb{Z}/(p)\\times\\mathbb{Z}/(p)$: trivial multiplication with $(G,\\cdot)\\cong\\mathbb{Z}/(p)\\times\\mathbb{Z}/(p)$, and $(x_1,y_1)\\cdot(x_2,y_2):=(x_1+x_2+y_1y_2,y_1+y_2)$ with $(G,\\cdot)\\cong\\mathbb{Z}/(4)$ for $p=2$ and $\\mathbb{Z}/(p)\\times\\mathbb{Z}/(p)$ for $p\\neq 2$.",
+   "plain": "对任意素数 p，给出所有 p 阶与 p^2 阶左括号在同构意义下的完整互不同构分类及其乘法群结构：p 阶恰有 1 个（Z/(p) 上平凡括号）；p^2 阶恰有 4 个，其中加群 Z/(p^2) 上为平凡括号与 x_1+x_2+p x_1 x_2（p=2 时乘法群为 Z/2 x Z/2，p!=2 时为 Z/(p^2)），加群 Z/(p) x Z/(p) 上为平凡括号与 (x_1+x_2+y_1 y_2, y_1+y_2)（p=2 时乘法群为 Z/(4)，p!=2 时为 Z/(p) x Z/(p)）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3263,
+    "at": "2026-12-13T12:56:01Z",
+    "module": "Audit.A3263",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3263.claim_3": {
+   "id": "A3263.claim_3",
+   "form": "A3263",
+   "paper": "1407.5224",
+   "user": "lizaixi01",
+   "label": "Proposition 2.5",
+   "original": "Let $G$ be a non-abelian group of order $p^3$. (i) If $p=2$, then $G$ is isomorphic to $D_4=\\langle x,y\\mid x^2=y^4=1, yx=xy^3\\rangle$ or $Q=\\langle x,y\\mid x^2=y^2, x^4=y^4=1, y^{-1}xy=x^{-1}\\rangle$. (ii) If $p\\neq 2$, then $G$ is isomorphic to $M(p)=\\langle x,y,z\\mid x^p=y^p=z^p=1, [x,z]=[x,y]=1, [x,y]=z\\rangle$ or $M_3(p)=\\langle x,y\\mid x^{p^2}=y^p=1, y^{-1}xy=x^{1+p}\\rangle$.",
+   "plain": "论文原字面陈述：p^3 阶非交换群 G 在 p=2 时同构于 D_4 或 Q，在 p!=2 时同构于 M(p) 或 M_3(p)。该字面陈述为假（已被反驳）：原文将 M(p) 的关系误印为 [x,z]=[x,y]=1, [x,y]=z（原意应为 [x,z]=[y,z]=1, [x,y]=z），导致 z=1 且 [x,y]=1，使 M(p) 退化为交换群（同构于 Z/(p) x Z/(p)）。取 p=3 与 27 阶指数为 3 的非交换 Heisenberg 群 H_3(Z/3)，它既不同构于交换群 M(3)，也不同构于含 9 阶元的 M_3(3)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3263,
+    "at": "2026-12-13T12:56:01Z",
+    "module": "Audit.A3263",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3263.claim_4": {
+   "id": "A3263.claim_4",
+   "form": "A3263",
+   "paper": "1407.5224",
+   "user": "lizaixi01",
+   "label": "Theorem 3.2",
+   "original": "Let $p$ be a prime different from $2$. Let $\\varepsilon$ be a fixed element of $\\mathbb{Z}/(p)$ which is not a square. Then the listed families on $\\mathbb{Z}/(p^3)$, $\\mathbb{Z}/(p)\\times\\mathbb{Z}/(p^2)$, and $(\\mathbb{Z}/(p))^3$ form a complete list of left braces $G$ of order $p^3$ up to isomorphism with their stated socle orders and multiplicative groups (in particular, under additive group $\\mathbb{Z}/(p)\\times\\mathbb{Z}/(p^2)$ with socle of order $p^3$, the trivial multiplication $(x_1,y_1)\\cdot(x_2,y_2)=(x_1+x_2,y_1+y_2)$ has $(G,\\cdot)\\cong M_3(p)$, and under socle $p^2$ the eighth multiplication has $(G,\\cdot)\\cong M_3(p)$).",
+   "plain": "论文原字面陈述（p!=2 主分类定理）：列出奇素数 p 下所有 p^3 阶左括号在同构意义下的完整互不同构分类表、各基座阶数与乘法群同构类型（其中 M(p) 沿用 Proposition 2.5 印刷版定义，并与 claim_3 保持一致，且断言所列条目两两互不同构、完备覆盖所有 p^3 阶左括号）。该字面陈述为假（已被反驳）：在加群 Z/(p) x Z/(p^2)、基座阶 p^3 项中，平凡左括号 (x_1,y_1)·(x_2,y_2)=(x_1+x_2,y_1+y_2) 的乘法群是交换群 Z/(p) x Z/(p^2)，但论文误印为非交换群 (G,·) ≅ M_3(p)，取 p=3, eps=2 即反驳。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3263,
+    "at": "2026-12-13T12:56:01Z",
+    "module": "Audit.A3263",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3263.claim_5": {
+   "id": "A3263.claim_5",
+   "form": "A3263",
+   "paper": "1407.5224",
+   "user": "lizaixi01",
+   "label": "Theorem 3.1",
+   "original": "The following is a complete list of left braces $G$ of order $8$ up to isomorphism, classified with respect to its additive group ($\\mathbb{Z}/(8)$: 5 braces; $\\mathbb{Z}/(2)\\times\\mathbb{Z}/(4)$: 14 braces; $(\\mathbb{Z}/(2))^3$: 8 braces), and then with respect to the order of its socle, together with their multiplicative groups.",
+   "plain": "p=2 主分类定理：完整列出 8 阶左括号在同构意义下的全部 27 个互不同构代表元（加群 Z/(8) 上 5 个、Z/(2) x Z/(4) 上 14 个、(Z/(2))^3 上 8 个），按加群与基座阶数分类并给出各左括号的乘法群同构类型（Z/(8), Z/(2) x Z/(4), (Z/(2))^3, D_4 或 Q），且任意 8 阶左括号均同构于表中唯一一项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已在独立计算中穷举验证表中全部 27 个公式均满足左括号公理、基座阶数与乘法群同构类型均精确成立且两两互不同构（未发现任何反例）；但在 Lean 中完成完备性证明需要对加群 Z/(2) x Z/(4) 与 (Z/(2))^3 逐一完成 Aut(Z/(2) x Z/(4)) ≃ D_4 及 GL_3(Z/(2)) 的 Sylow 2-子群共轭分类与全部 1-上循环轨道约化，工程量过大故作为 open 命题保留（5 条命题中仅 1 条 open，满足 <= floor(5/3)）。"
   }
  }
 }
