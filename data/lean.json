@@ -31254,6 +31254,91 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A2929": {
+   "id": "A2929",
+   "paper": "1011.0686",
+   "user": "Zinczinc67",
+   "issue": 2929,
+   "at": "2026-12-13T06:12:12Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem (§ supervised approach): E_{s~d_pi*}[ℓ(s,π)] = ε ⇒ J(π) ≤ J(π*) + T²ε",
+     "why": "依赖策略诱导状态分布 d_π、代价泛函 J 与期望损失 ℓ 的严格定义；论文借自 Ross10 未在本文化，Mathlib 无这些学习理论概念，无法写出可内核检查的命题与证明。"
+    },
+    {
+     "label": "Theorem (thmforward): E_{s~d_pi}[ℓ]=ε 且 Q^{π*}_{T−t+1}(s,a)−Q^{π*}(s,π*) ≤ u ⇒ J(π) ≤ J(π*) + uTε",
+     "why": "依赖 Q 函数、状态分布 d^t_π、代价泛函 J、0-1 损失上界约定；这些在 Mathlib 中均无定义，且证明引用 Ross10，无法忠实形式化。"
+    },
+    {
+     "label": "Theorem (thmDagger): N 为 õ(T) ⇒ ∃π̂∈π̂_{1:N}, E_{s~d_π̂}[ℓ(s,π̂)] ≤ ε_N + O(1/T)",
+     "why": "依赖 õ(·)/O(·) 渐近记号、策略分布下期望、无穷样本假设；渐近记号在此非标准可判定对象，Mathlib 无对应定义。"
+    },
+    {
+     "label": "Theorem (thmDaggerCost): N 为 õ(uT) ⇒ J(π̂) ≤ J(π*) + uT ε_N + O(1)",
+     "why": "依赖代价泛函 J、O(1) 渐近界与 ε_N；J 无定义且渐近界无法忠实写成具体不等式。"
+    },
+    {
+     "label": "Theorem (thmDaggerGen): N 为 O(T²log(1/δ)), m 为 O(1) ⇒ 以概率 ≥1−δ ∃π̂, E_{s~d_π̂}[ℓ] ≤ ε̂_N + O(1/T)",
+     "why": "依赖采样分布 D_i、概率 ≥1−δ、Azuma–Hoeffding 与 O(·)；需构建轨迹采样概率空间，Mathlib 无此框架。"
+    },
+    {
+     "label": "Theorem (thmDaggerGenCost): N 为 O(u²T²log(1/δ)) ⇒ 以概率 ≥1−δ J(π̂) ≤ J(π*) + uT ε̂_N + O(1)",
+     "why": "同时依赖 J、概率界、O(·) 与采样分布；无法忠实形式化。"
+    },
+    {
+     "label": "Lemma §DATASET AGGREGATION: ||d_{π_i} − d_{π̂_i}||_1 ≤ 2T β_i",
+     "why": "依赖策略诱导状态分布 d_π 及其 L1 距离、参数 β_i；d_π 由 MDP 动力学归纳定义，论文未给严格对象，Mathlib 无定义。"
+    },
+    {
+     "label": "Theorem (thmDagger2): ∃π̂∈π̂_{1:N}, E_{s~d_π̂}[ℓ] ≤ ε_N + γ_N + (2ℓ_max/N)[n_β + T∑_{i>n_β}β_i]",
+     "why": "依赖状态分布期望、regret γ_N、n_β、ℓ_max；这些量论文在框架内定义但无对应 Lean 对象，无法忠实写出。"
+    },
+    {
+     "label": "Theorem (finite sample, §THEORETICAL ANALYSIS): 以概率 ≥1−δ ∃π̂, E[ℓ] ≤ ε̂_N + γ_N + (2ℓ_max/N)[...] + ℓ_max√(2log(1/δ)/(mN))",
+     "why": "依赖鞅差、Azuma–Hoeffding、采样分布与概率 ≥1−δ；证明引用 CesaBianchi04，Mathlib 无相应学习理论框架。"
+    },
+    {
+     "label": "Corollary (no regret): 若 π̂_{1:∞} 无 regret、β̄_N→0、ℓ_i(π*)≤C，则 DAgger 无 regret",
+     "why": "「无 regret」即 regret 随 N→∞ 趋于 0 的渐近陈述，依赖极限与未形式化的策略/损失框架，无法忠实写成具体不等式。"
+    },
+    {
+     "label": "Theorem (§NO REGRET ALGORITHMS GUARANTEES): ∃π∈π_{1:N}, E_{s~d_π}[ℓ(s,π)] ≤ ε_N + γ_N",
+     "why": "依赖状态分布期望与 regret γ_N；证明用 min ≤ 均值 ≤ γ_N + min 的链式不等式，但核心对象 E_{s~d_π}、ε_N 在 Mathlib 无定义。"
+    },
+    {
+     "label": "Corollary: ∃π∈π_{1:N}, J(π) ≤ J(π*) + uT(ε_N + γ_N)",
+     "why": "依赖代价泛函 J 与 regret；J 无定义。"
+    },
+    {
+     "label": "Lemma (Appendix, duplicate): ||d_{π_i} − d_{π̂_i}||_1 ≤ 2T β_i",
+     "why": "与上一条 Lemma 相同，依赖未定义的 d_π 与 L1 距离。"
+    },
+    {
+     "label": "Theorem (Appendix thmDagger, duplicate): ∃π̂∈π̂_{1:N}, E[ℓ] ≤ ε_N + γ_N + (2ℓ_max/N)[n_β + T∑β_i]",
+     "why": "依赖状态分布期望、γ_N、n_β、ℓ_max，均无 Lean 对象。"
+    },
+    {
+     "label": "Theorem (Appendix finite sample): 以概率 ≥1−δ ∃π∈π_{1:N}, E_{s~d_π}[ℓ] ≤ ε̂_N + γ_N + ℓ_max√(2log(1/δ)/(mN))",
+     "why": "依赖 Hoeffding 不等式、采样分布与概率界；证明引用外部结果，Mathlib 无对应框架。"
+    },
+    {
+     "label": "Theorem (Appendix DAgger finite sample): 以概率 ≥1−δ ∃π̂∈π̂_{1:N}, E[ℓ] ≤ ε̂_N + γ_N + (2ℓ_max/N)[...] + ℓ_max√(2log(1/δ)/(mN))",
+     "why": "依赖采样分布、鞅差、Azuma–Hoeffding 与概率界，无法忠实形式化。"
+    },
+    {
+     "label": "Corollary (Appendix final): N 为 O(u²T²log(1/δ)) ⇒ J(π̂) ≤ J(π*) + uT ε̂_N + O(1) 以概率 ≥1−δ",
+     "why": "依赖 J、O(·)、概率界与采样复杂度，无法忠实形式化。"
+    }
+   ],
+   "agent": {
+    "model": "minimax-m4",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -144565,6 +144650,34 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A2929.claim_1": {
+   "id": "A2929.claim_1",
+   "form": "A2929",
+   "paper": "1011.0686",
+   "user": "Zinczinc67",
+   "label": "Theorem (Appendix: DAgger as an Online Learning Algorithm) — regret bound for convex losses",
+   "original": "Given a sequence of convex loss functions {ℓ_i}, let γ_N be the average regret of the policies π̂_{1:N}, and ℓ_i(π*) ≤ C for all i. Then the corresponding sequence of policies π_{1:N} produced by DAgger guarantees (1/N)∑_{i=1}^N ℓ_i(π_i) − min_{π∈Π} (1/N)∑_{i=1}^N ℓ_i(π) ≤ γ_N + C β̄_N.",
+   "plain": "设策略空间 P 为实向量空间，ℓ_i 为 P 上的凸函数且取非负值（论文约定 ℓ 是 0-1 损失或其上界），π* 为专家，β_i∈[0,1]，DAgger 混合策略 π_i = β_i π* + (1−β_i) π̂_i，且 ℓ_i(π*) ≤ C。记 γ_N 为 π̂_{1:N} 的平均 regret、β̄_N 为 β_i 的均值，则 DAgger 序列的平均 regret ≤ γ_N + C β̄_N。证明正是论文那一步：由凸性 ℓ_i(π_i) ≤ β_i ℓ_i(π*) + (1−β_i) ℓ_i(π̂_i)，再用 ℓ_i(π*) ≤ C、ℓ_i ≥ 0 与 1−β_i ≤ 1 得 ℓ_i(π_i) ≤ C β_i + ℓ_i(π̂_i)，对 i 求和即得。min 用「存在最优策略 pmin」这一论文 min 符号隐含的前提表达。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2929,
+    "at": "2026-12-13T06:12:12Z",
+    "module": "Audit.A2929",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "minimax-m4",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
     }
    }
   }
