@@ -64666,6 +64666,15 @@
      "note": "The paper states, “The following statements are equivalent when G is a simple graph,” with (A) unit interval graph, (B) interval graph with no induced K₁,₃, and (C) proper interval graph. The three representation and claw conditions are translated faithfully, but claim_1 quantifies over all vertex types, including infinite ones, omitting the finiteness convention of the finite-graph setting in which the printed theorem is valid. The supplied refutation uses the infinite edgeless graph on ℝ: it is a proper interval graph but has no unit interval representation, so this is a substantive scope mismatch rather than a vacuous case.",
      "readback": "For every vertex type V and every simple graph G on V, G has a unit interval representation exactly when it has an interval representation with no induced K₁,₃, and the latter holds exactly when G has a proper interval representation; no finiteness assumption is imposed on V.",
      "at": "2026-12-12T13:14:44Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 2726,
+     "verdict": "problem",
+     "appeal": true,
+     "note": "The paper states: 'The following statements are equivalent when $G$ is a simple graph.' Its proof proceeds by 'Repeating this until no more pairs of intervals are related by inclusion,' reflecting the finite-graph convention. The Lean instead quantifies over all `V : Type` with no `Finite V` hypothesis, thus including V=ℝ with the empty graph, for which proper point intervals exist but pairwise disjoint unit intervals do not. The interval, unit, proper, and claw definitions otherwise match, but the widened domain changes the printed statement and makes the Lean proposition false as written.",
+     "readback": "For every type V and every simple graph G on V, with no finiteness restriction on V, G has intervals [l_v,l_v+1] representing adjacency by nonempty intersection if and only if G has some interval representation and no induced claw K_{1,3}, and this claw-free interval property holds if and only if G has an interval representation in which no interval strictly contains another.",
+     "at": "2026-12-13T01:24:32Z"
     }
    ],
    "equiv": [],
@@ -64685,12 +64694,13 @@
      "effort": "unknown"
     }
    },
-   "notified": "2026-12-12T13:14:44Z",
+   "notified": "2026-12-13T01:24:32Z",
    "appeal": {
     "user": "ZJYUESTC",
     "issue": 2726,
     "at": "2026-12-13T01:22:44Z",
-    "status": "open"
+    "status": "rejected",
+    "tries": 1
    }
   },
   "A2564.claim_2": {
