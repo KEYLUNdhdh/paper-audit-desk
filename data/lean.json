@@ -55114,6 +55114,55 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3292": {
+   "id": "A3292",
+   "paper": "1810.00826",
+   "user": "Zinczinc67",
+   "issue": 3292,
+   "at": "2026-12-13T13:35:47Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Definition 1 (Multiset)",
+     "why": "这是多重集的定义而不是可判定真假的结论；Mathlib 已有 Multiset 类型，无需也没有命题可形式化。"
+    },
+    {
+     "label": "Lemma 2",
+     "why": "结论依赖两个论文未给出精确形式定义的对象：图神经网络 A : G -> R^d 这一类架构，以及 Weisfeiler-Lehman 图同构检验。论文只作非正式描述，Mathlib 也没有 WL 检验的定义。在不改变原意的前提下无法在 Lean 4 + Mathlib 中写出对应 Prop。"
+    },
+    {
+     "label": "Theorem 3",
+     "why": "结论依赖非形式化的 GNN 架构、Weisfeiler-Lehman 检验以及「f 与 phi 注入」「读出注入」等只对一般架构口头描述的条件，且 ℝ^n 的维数 n 未定。这些对象在 Mathlib 中均无定义，无法忠实写成一般形式的 Lean 命题。"
+    },
+    {
+     "label": "Lemma 4",
+     "why": "「由 GNN 第 k 层参数化的函数 g^(k)」依赖论文未形式化的 GNN 层语义，且「bounded size」没有给出明确的界；论文没有把 g^(k) 定义成可编码的数学对象，故无法忠实表达该命题。"
+    },
+    {
+     "label": "Lemma 5",
+     "why": "断言对可数 X 存在 f : X -> ℝ^n 使多重集求和编码单射并把任意多重集函数分解；其中 n 未指定、「bounded size」无明确的界，存在性依赖实数中取无限精度编码的构造（论文仅给概要），Mathlib 无相应实体，无法忠实写出一般 n 与一般界的命题。"
+    },
+    {
+     "label": "Corollary 6",
+     "why": "在 Lemma 5 之上再要求对无穷多个 ε（含全部无理数）成立并给出二元组分解；同样受制于未指定的 n、未定的界与实数高精度编码构造，无法忠实形式化为一般命题。"
+    },
+    {
+     "label": "Corollary 8",
+     "why": "断言存在 f : X -> ℝ^n 使均值编码刻画「相同分布」（|X2| ≥ |X1| 且 X2 = (S, k·m)）；「相同分布」关系、未指定的 n 与未定的界均未在论文中精确定义，无法忠实表达为 Mathlib 中的 Prop。"
+    },
+    {
+     "label": "Corollary 9",
+     "why": "断言存在 f : X -> ℝ^∞ 使逐坐标最大值编码刻画「相同底层集合」；ℝ^∞ 不是 Mathlib 中的类型，且空多重集上的 max 没有定义，论文亦未给出维数与约定，无法忠实写出该命题。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -302763,6 +302812,34 @@
    "reports": [],
    "result": null,
    "open": "卡在双侧 brace 的两种刻画要对上：原文的双侧条件是 (a+b)c+c=ac+bc，在乘法群记号下变成 (ab)·c·c=(ac)·(bc)，我从 brace 条件推出这个等价形式后，与原式的 λ 判据之间还差一整轮计算（每条都要用 λ_{ab}=λ_aλ_b 与 a∘(bc)=aλ_a(b)λ_{a∘b}(c) 展开到同型），我只证到了判据中两边都可写成 λ 的复合式，双向蕴含没做完；也没有找到反例。"
+  },
+  "A3292.claim_1": {
+   "id": "A3292.claim_1",
+   "form": "A3292",
+   "paper": "1810.00826",
+   "user": "Zinczinc67",
+   "label": "Lemma 7",
+   "original": "There exist finite multisets X1 ≠ X2 so that for any linear mapping W, sum_{x in X1} ReLU(W x) = sum_{x in X2} ReLU(W x). (Paper proof: X1 = {1,1,1,1,1}, X2 = {2,3}, W an arbitrary linear transform mapping x into R^n.)",
+   "plain": "存在两个不相等的有限多重集 X1、X2，使得对任意维数 n 与任意线性映射 W : R → R^n，把 ReLU 逐坐标作用在 W x 后按多重集求和，两者相同。按论文证明取一维特征：X1 为五个 1，X2 为 2 和 3；由 W 线性得 W 2 = 2·W 1、W 3 = 3·W 1，而 x ≥ 0 时 ReLU(x·v) = x·ReLU(v)，故两边均为 5·ReLU(W 1)。特征取一维正是论文所给具体构造。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3292,
+    "at": "2026-12-13T13:35:47Z",
+    "module": "Audit.A3292",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
   }
  }
 }
