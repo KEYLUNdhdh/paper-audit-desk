@@ -836,12 +836,30 @@
   "year": 2026,
   "field": "cs.DM",
   "topic": "graph",
-  "abstract": "A local identifying code dominates a graph and distinguishes the endpoints of each edge by their intersections with the code in their closed neighborhoods. In the binary eight-cube, Duong constructed a 40-word code and proved that 40 is optimal among antipodal codes. We prove that every local identifying code has at least 40 words. Exactly two optimal codes occur up to coordinate permutations and translations. One is total dominating and has 645,120 labelled copies. The other has sixteen isolated codewords and is precisely the orbit that Duong enumerated for his construction, with 26,880 labelled copies. The proof separates a code into its two parity halves and bounds the cost of completing a half to a cover. This reduction permits an exhaustive search that excludes size 39 and classifies the solutions at size 40. The accompanying archive reproduces the searches and checks the SAT contradictions by reverse unit propagation.",
   "note": "值得核对的结论：在二进制八维超立方图 Q_8 中，任何局部识别码至少有 40 个顶点（字），且在坐标置换与平移下恰有两个达到 40 的识别码；Q_8、闭邻域、边端点可区分性都能用 Fin 8 → Bool 与 Finset 自包含定义，是确定的有限下界与分类命题。",
   "user": "Zinczinc67",
   "issue": 3341,
   "at": "2026-12-13T14:30:04Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "主结论是有限图上的确定下界加精确分类定理，超立方图、闭邻域、支配性与边端点可区分性均可用 Fin 8 → Bool 与 Finset 在数十行内自包含定义，不依赖 Mathlib 缺失的大块理论（穷举/SAT 只影响证明验证成本，不影响命题的忠实表述）。",
+  "claim": "在八维二进制超立方图 Q_8（顶点为 Fin 8 → Bool，相邻当且仅当恰有一位不同）中，任何局部识别码（支配集，且每条边两端点的闭邻域与码的交集互不相同）至少含 40 个顶点；且在坐标置换与平移作用下，恰好存在两个大小为 40 的局部识别码等价类。",
+  "mathlib": [
+   "SimpleGraph",
+   "SimpleGraph.Adj",
+   "SimpleGraph.neighborFinset",
+   "Finset",
+   "Finset.card",
+   "Finset.filter",
+   "Finset.image",
+   "Finset.Nonempty",
+   "Fintype",
+   "Fintype.card",
+   "Equiv.Perm",
+   "Fin",
+   "Bool"
+  ],
+  "decided_at": "2026-12-13T14:49:57Z"
  },
  {
   "id": "2612.07795",
@@ -849,11 +867,28 @@
   "year": 2026,
   "field": "cs.IT",
   "topic": "code",
-  "abstract": "An $[n,3]$ code is $\\mathrm{MDS}(3)$ if the columns of a generator matrix form an arc of the projective plane such that no three secant lines with pairwise disjoint pairs of endpoints are concurrent. This is the strongest of the higher order MDS conditions in dimension three; these codes and their duals arise from maximally recoverable tensor codes and from optimally list-decodable codes. Explicit Reed--Solomon codes with this property over fields of size $O(n^3)$ were known in characteristic at least five. We show that, for every prime power $q$, suitable points of a hyperbola or of an ellipse of the affine plane $\\mathbb{F}_q+θ\\mathbb{F}_q\\subseteq\\mathbb{F}_{q^3}$ are the evaluation points of an $\\mathrm{MDS}(3)$ Reed--Solomon code of dimension three, of length $(q\\pm1)/2$ for $q$ odd and $(q\\pm1)/3$ for $q$ even. These codes remain $\\mathrm{MDS}(3)$ when the point at infinity is added to the evaluation points. This gives explicit $\\mathrm{MDS}(3)$ Reed--Solomon codes of dimension three and length $n$ over fields of size $O(n^3)$ in every characteristic, and of size $(8+o(1))n^3$ when the characteristic is not prescribed. We also show that the known construction, which is based on a parabola, extends to characteristic three. In the other direction, we prove that an $\\mathrm{MDS}(3)$ Reed--Solomon code of dimension three and length $n$ over $\\mathbb{F}_q$ exists only if $q\\ge n^2-7n+11$, which is asymptotically twice the bound known for arbitrary codes, and that a set of evaluation points contained in a two-dimensional $\\mathbb{F}_q$-subspace has at most $2q$ elements, and fewer than $\\sqrt3\\,q+2$ if $q$ is odd.",
   "note": "值得核对的结论：对每个素数幂 q，有限域 F_{q^3} 中双曲线或椭圆线上取点作为求值点，可得到维数 3、长度 (q±1)/2 的 MDS(3) Reed–Solomon 码（生成矩阵列构成射影平面中满足无三条割线共点的弧）；有限域、Reed–Solomon 码与矩阵列都是可用 Mathlib 表达的确定对象。",
   "user": "Zinczinc67",
   "issue": 3342,
   "at": "2026-12-13T14:30:10Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "结论是精确的存在性与不等式定理，核心对象仅为有限域、点集与 3×3 行列式（共线/共点即行列式为零），MDS(3) 条件可用二十行内的行列式非零条件自包含写出，Mathlib 已有有限域、矩阵行列式与子空间维数。",
+  "claim": "对每个素数幂 q，F_{q^3} 中双曲线/椭圆上适当选取的 (q±1)/2（q 奇）或 (q±1)/3（q 偶）个点作为求值点给出维数 3 的 MDS(3) Reed–Solomon 码（任意三条端点两两不交的割线不共点），且此类码存在必须 q ≥ n²−7n+11。",
+  "mathlib": [
+   "ZMod",
+   "Nat.Prime",
+   "GaloisField",
+   "Fintype.card",
+   "Finset.card",
+   "Matrix.det",
+   "Matrix.det_fin_three",
+   "Matrix.of",
+   "Polynomial.eval",
+   "Submodule",
+   "Module.finrank",
+   "Real.sqrt"
+  ],
+  "decided_at": "2026-12-13T14:49:57Z"
  }
 ]
