@@ -2,8 +2,8 @@
 import { readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
-import { AI4MATH_NOTE, SCORE_KINDS, SCORE_RULES, compositionFor, shownTotal } from '../src/lib/score'
-import { num } from '../src/lib/format'
+import { AI4MATH_NOTE, FAME_EXAMPLES, SCORE_KINDS, SCORE_RULES, compositionFor, shownTotal } from '../src/lib/score'
+import { bountyOf, num } from '../src/lib/format'
 import type { LeaderboardEntry, LeanCredit } from '../src/lib/types'
 
 const load = async <T>(name: string): Promise<T> =>
@@ -34,6 +34,19 @@ describe('score rules', () => {
   it('publishes four per-paper rules, all times the fame multiplier', () => {
     expect(SCORE_RULES).toHaveLength(4)
     expect(SCORE_RULES.map((r) => r.points)).toEqual(['20 × 倍数', '+30 × 倍数', '+30 × 倍数', '+5 × 倍数'])
+  })
+
+  it('keeps FAME_EXAMPLES consistent with bountyOf up to 50', () => {
+    expect(FAME_EXAMPLES).toEqual([
+      { cites: 100, mult: 3.3 },
+      { cites: 1000, mult: 10.5 },
+      { cites: 3600, mult: 20 },
+      { cites: 10000, mult: 33.3 },
+      { cites: 22500, mult: 50 },
+    ])
+    for (const { cites, mult } of FAME_EXAMPLES) {
+      expect(bountyOf(cites)).toBe(mult)
+    }
   })
 })
 

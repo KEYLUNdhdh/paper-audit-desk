@@ -69,6 +69,10 @@ describe('bountyTail 赏金与状态标记', () => {
     expect(bountyTail(undefined, 100)).toEqual({ label: '赏金 ×3.3 · 约 165 分', tone: 'amber' })
     expect(bountyTail(undefined, 50)).toEqual({ label: '赏金 ×2.4 · 约 120 分', tone: 'amber' })
     expect(bountyTail(undefined, 3, true)).toEqual({ label: '赏金 ×20 · 约 1000 分', tone: 'amber' })
+    expect(bountyTail(undefined, 3600)).toEqual({ label: '赏金 ×20 · 约 1000 分', tone: 'amber' })
+    expect(bountyTail(undefined, 10000)).toEqual({ label: '赏金 ×33.3 · 约 1665 分', tone: 'amber' })
+    expect(bountyTail(undefined, 17078, true)).toEqual({ label: '赏金 ×43.6 · 约 2180 分', tone: 'amber' })
+    expect(bountyTail(undefined, 1e6)).toEqual({ label: '赏金 ×50 · 约 2500 分', tone: 'amber' })
   })
 
   it('待交叉复核是琥珀色，其余可领取是矿物绿', () => {
@@ -109,5 +113,10 @@ describe('bountyEntries 醒目标签', () => {
   it('标签不影响排序：仍按引用数', () => {
     const tasks = [task('famous-10', 10, { spotlight: '里程碑 · X' }), task('plain-90', 90)]
     expect(bountyEntries(tasks, {}).map((r) => r.id)).toEqual(['plain-90', 'famous-10'])
+  })
+
+  it('高引里程碑论文按实际更高倍数算赏金，不封死在 ×20', () => {
+    const [row] = bountyEntries([task('math/0409186', 17078, { spotlight: '里程碑 · X' })], {})
+    expect(row.tail).toEqual({ label: '赏金 ×43.6 · 约 2180 分', tone: 'amber' })
   })
 })

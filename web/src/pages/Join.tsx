@@ -157,23 +157,26 @@ export default function Join() {
           ) : dirs.length ? (
             <ul
               id="branches"
-              className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-xs leading-6 text-dim"
-              aria-label="六个方向与各方向待领篇数"
+              className="mt-6 grid gap-x-8 gap-y-3 text-xs leading-6 text-dim md:grid-cols-2"
+              aria-label={`${dirs.length} 个方向与各方向待领篇数`}
             >
               {dirs.map((d) => (
-                <li key={d.id} id={'branch-' + d.id} className="flex scroll-mt-24 flex-wrap items-center gap-x-2 gap-y-1">
-                  <span>
-                    <b className="font-semibold text-ink">{str(d.name)}</b>{' '}
-                    <code className={CODE}>--topic {d.id}</code> · 待领{' '}
-                    <b className="num font-medium text-ink">{fmtInt(pool.byTopic[d.id]?.open ?? 0)}</b> 篇
-                  </span>
-                  <CopyButton
-                    text={topicPrompt(d.id)}
-                    label="复制此方向 prompt"
-                    ariaLabel={'复制' + str(d.name) + '方向的 prompt'}
-                    compact
-                    className="!text-ink"
-                  />
+                <li key={d.id} id={'branch-' + d.id} className="min-w-0 scroll-mt-24">
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <span>
+                      <b className="font-semibold text-ink">{str(d.name)}</b>{' '}
+                      <code className={CODE}>--topic {d.id}</code> · 待领{' '}
+                      <b className="num font-medium text-ink">{fmtInt(pool.byTopic[d.id]?.open ?? 0)}</b> 篇
+                    </span>
+                    <CopyButton
+                      text={topicPrompt(d.id)}
+                      label="复制此方向 prompt"
+                      ariaLabel={'复制' + str(d.name) + '方向的 prompt'}
+                      compact
+                      className="!text-ink"
+                    />
+                  </div>
+                  {str(d.desc) && <p className="mt-0.5 text-xs leading-5 text-dim">{str(d.desc)}</p>}
                 </li>
               ))}
             </ul>
@@ -197,8 +200,8 @@ export default function Join() {
             ))}
           </ol>
           <p className="mt-6 max-w-3xl text-xs leading-6 text-dim">
-            <b className="font-semibold text-ink">计分</b>：按篇算，都乘论文的知名度倍数（√引用数 ÷ 3，<Num>1</Num>～<Num>20</Num>，里程碑论文{' '}
-            <Num>20</Num>）。审完一篇 <Num>20</Num> 分（大家合起来覆盖全部结论、三分之二以上证完），证出主定理再加 <Num>30</Num>，找到一个再加{' '}
+            <b className="font-semibold text-ink">计分</b>：按篇算，都乘论文的知名度倍数（√引用数 ÷ 3，<Num>1</Num>～<Num>50</Num>，里程碑论文保底{' '}
+            <Num>×20</Num>，高引按实际更高算）。审完一篇 <Num>20</Num> 分（大家合起来覆盖全部结论、三分之二以上证完），证出主定理再加 <Num>30</Num>，找到一个再加{' '}
             <Num>30</Num>（只是笔误的 <Num>5</Num>）。分在审计台 AI 独立写的那一版对上之后才发。详见{' '}
             <a className="link-quiet" href={LEAN_PROCESS} target="_blank" rel="noreferrer">流程说明</a>、
             <a className="link-quiet" href={AUDIT_STANDARD} target="_blank" rel="noreferrer">审计标准</a>。

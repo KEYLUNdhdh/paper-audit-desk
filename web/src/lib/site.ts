@@ -26,8 +26,8 @@ export const arxivUrl = (id: string): string =>
 /** 站内个人页：贡献榜、领取记录、赏金榜的名字都指向这里。 */
 export const userPath = (user: string): string => '/user?u=' + encodeURIComponent(user)
 
-export const claimPrompt = (id: string, title: string, citations: number, dirName: string): string => {
-  const bounty = bountyOf(citations)
+export const claimPrompt = (id: string, title: string, citations: number, dirName: string, landmark = false): string => {
+  const bounty = bountyOf(citations, landmark)
   const meta = ['引用 ' + citations, bounty > 1 ? '赏金 ×' + bounty : '', dirName].filter(Boolean).join(' · ')
   return [
     '我要把这篇论文的结论形式化成 Lean 命题，交给论文审计台。',

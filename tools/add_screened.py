@@ -5,7 +5,7 @@
 逐篇判断，写 judgements.jsonl → 本脚本 add 核对后放进待领池。
 
   python3 tools/add_screened.py todo <screened.jsonl> [--judged judgements.jsonl] [--out todo.jsonl] [--limit 2000]
-      列出还没判断过的论文（title、primary、abstract），优先图论组合、编码、序列、数论，同方向按引用数从高到低。
+      列出还没判断过的论文（title、primary、abstract），优先 AI 理论、博弈经济、图论组合、编码、序列、数论，同方向按引用数从高到低。
 
   python3 tools/add_screened.py add <screened.jsonl> <judgements.jsonl> [--limit 500] [--mathlib 目录] [--pr]
       逐篇核对：在 screened.jsonl 里且通过了筛选；不在审计台已有的论文里；判断为 formalisable；
@@ -24,7 +24,7 @@ import screen  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 MATHLIB = ROOT / 'lean' / '.lake' / 'packages' / 'mathlib' / 'Mathlib'
-PRIORITY = ['graph', 'code', 'seq', 'nt', 'alg', 'other']   # Mathlib 覆盖从好到差的大致顺序
+PRIORITY = ['ai', 'econ', 'graph', 'code', 'seq', 'nt', 'alg', 'other']   # 优先 AI 理论与博弈经济，再按 Mathlib 覆盖从好到差
 TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_'!?₀-₉]*(?:\.[A-Za-z_][A-Za-z0-9_'!?₀-₉]*)*")
 DECL = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe)\s+)*'
                   r'(?:def|abbrev|structure|class|inductive|theorem|lemma|instance|opaque|axiom)\s+([^\s:({\[]+)')

@@ -299,6 +299,35 @@ class Free(unittest.TestCase):
         with mock.patch.object(desk, 'get', return_value=tasks):
             self.assertEqual([t['id'] for t in desk.free(claims, 'me', lean=lean)], ['p3', 'p2', 'p5', 'p1'])
 
+    def test_bounty_cap_50_and_landmark_floor_20(self):
+        self.assertEqual(desk.bounty(dict(citations=3600)), 20.0)
+        self.assertEqual(desk.bounty(dict(citations=4551)), 22.5)
+        self.assertEqual(desk.bounty(dict(citations=10000)), 33.3)
+        self.assertEqual(desk.bounty(dict(citations=10910)), 34.8)
+        self.assertEqual(desk.bounty(dict(citations=10**6)), 50.0)
+        self.assertEqual(desk.bounty(dict(citations=3, spotlight='里程碑 · 某定理')), 20.0)
+        self.assertEqual(desk.bounty(dict(citations=208, spotlight='里程碑 · 无嫉妒分蛋糕')), 20.0)
+        self.assertEqual(desk.bounty(dict(citations=17078, spotlight='里程碑 · 压缩感知')), 43.6)
+        self.assertEqual(desk.bounty(dict(citations=10**6, spotlight='里程碑 · 封顶')), 50.0)
+
+    def test_tasks_json_filters_new_topics_and_reports_bounty(self):
+        data = {
+            'claims.json': {},
+            'lean.json': dict(forms={}, claims={}),
+            'tasks.json': [
+                dict(id='1607.00133', title='Deep Learning with Differential Privacy', field='stat.ML', topic='ai', citations=10910),
+                dict(id='1110.0025', title='Computationally Feasible VCG Mechanisms', field='cs.GT', topic='econ', citations=272),
+                dict(id='math/0409186', title='Robust Uncertainty Principles', field='math.NA', topic='other', citations=17078, spotlight='里程碑 · 压缩感知'),
+            ],
+        }
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'get', lambda name: data[name]), mock.patch.object(desk, 'me', lambda: 'me'), \
+                mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
+            desk.tasks(['--topic', 'ai'])
+        r = json.loads(buf.getvalue())
+        self.assertEqual((r['total'], r['tasks'][0]['id'], r['tasks'][0]['topic'], r['tasks'][0]['bounty']),
+                         (1, '1607.00133', 'ai', 34.8))
+
 
 class Mine(unittest.TestCase):
     def test_says_what_to_do_next(self):

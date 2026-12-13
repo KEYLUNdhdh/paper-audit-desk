@@ -277,9 +277,13 @@ class Helpers(unittest.TestCase):
         self.assertEqual([f['id'] for f in ai_desk.todo(s)[0]], ['A2'])
 
     def test_fame_multiplier(self):
-        got = [ci.fame(c) for c in (None, 0, 9, 50, 100, 1000, 3000, 10 ** 6)]
-        self.assertEqual(got, [1.0, 1.0, 1.0, 2.4, 3.3, 10.5, 18.3, ci.FAME_MAX])
-        self.assertEqual(ci.fame(3, landmark=True), ci.FAME_MAX)
+        self.assertEqual((ci.FAME_MAX, ci.LANDMARK_FAME), (50, 20))
+        got = [ci.fame(c) for c in (None, 0, 9, 50, 100, 1000, 3000, 3600, 10000, 22500, 10 ** 6)]
+        self.assertEqual(got, [1.0, 1.0, 1.0, 2.4, 3.3, 10.5, 18.3, 20.0, 33.3, 50.0, float(ci.FAME_MAX)])
+        self.assertEqual(ci.fame(3, landmark=True), float(ci.LANDMARK_FAME))
+        self.assertEqual(ci.fame(208, landmark=True), float(ci.LANDMARK_FAME))
+        self.assertEqual(ci.fame(17078, landmark=True), 43.6)
+        self.assertEqual(ci.fame(10 ** 6, landmark=True), float(ci.FAME_MAX))
         self.assertTrue(ci.landmark(dict(spotlight='里程碑 · Kadison–Singer')))
         self.assertFalse(ci.landmark(dict(spotlight='陶哲轩')))
 

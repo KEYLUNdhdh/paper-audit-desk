@@ -246,7 +246,7 @@ function DirectionRow({ direction, counts, doing }: { direction: Direction; coun
   const total = counts?.total ?? 0
   const value = total > 0 ? Math.round((100 * audited) / total) : 0
   return (
-    <div className="flex flex-col gap-2 bg-bg px-4 py-4">
+    <div className="flex min-w-0 flex-col gap-2 bg-bg px-4 py-4">
       <div className="flex min-w-0 items-center gap-x-3">
         <span className="h-2.5 w-2.5 shrink-0" style={{ background: direction.color || 'var(--vermilion)' }} aria-hidden="true" />
         <h3 className="min-w-0 flex-1 truncate font-serif text-base font-black">{direction.name}</h3>
@@ -258,6 +258,11 @@ function DirectionRow({ direction, counts, doing }: { direction: Direction; coun
           领一篇 <ArrowRight size={13} />
         </Link>
       </div>
+      {direction.desc && (
+        <p className="-mt-1 truncate text-xs text-dim" title={direction.desc}>
+          {direction.desc}
+        </p>
+      )}
       <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
         <div
           role="progressbar"

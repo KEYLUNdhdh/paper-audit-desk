@@ -7,7 +7,7 @@
 //       首页 6 读数（按 lib/stats 口径从 data 现算）/找到问题分阶段链接行/审计池四段图例/方向「N 篇有问题」与「已审 · 可领」/谁在做/最新确认只列 desk 且链到 /findings?paper=…、双入口（赏金榜、论文）且不请求 lean.json、
 //       论文页最上面的赏金榜（领题抽屉/查看全部/?section=bounty 直落，旧 /join?section=bounty 跳过来）+ #lean 的 4 KPI + 20 份/页 + 行首编号/论文号/标题三处行内链接 + 展开 claims/跳过的结论 + 唯一编号搜索 + prove/refute/misformal issue 链接 + Lean 文件 + ?paper 过滤、
 //       论文页折叠的旧流程档案（点开才挂载、才请求 submissions.json）：20 行/页 + 搜索 + 筛选 + 标题跳 arXiv + 「报告」抽屉 + ?archive 深链（折叠时也能开）+ 无 Lean 论文的「旧流程档案报告」按钮、
-//       加入页六方向列（待领数同首页口径）+ 四步流程 + 三个复制按钮（主 prompt 默认展开）+ 推荐一篇论文（表单/三步说明/最近推荐/复制推荐 prompt）+ 给 AI 的边界 4 条 + ?branch/?section 深链、
+//       加入页各方向列（待领数同首页口径）+ 四步流程 + 三个复制按钮（主 prompt 默认展开）+ 推荐一篇论文（表单/三步说明/最近推荐/复制推荐 prompt）+ 给 AI 的边界 4 条 + ?branch/?section 深链、
 //       findings 已公示（含早期结果）/复核中两块 + 历史线索 + 标题跳 arXiv + 搜索/分页/深链、
 //       community 分数组成/早期贡献荣誉行/计分规则抽屉 5 行/先驱者勋章/头像/懒加载领取记录 + 抽屉/推荐论文卡片链到加入页、
 //       用户页胶囊选人/?u= 深链/热力图/「这是我」持久化/正在领的论文 + 抽屉、
@@ -29,6 +29,13 @@ const BASE = '/paper-audit-desk/';
 const APP_HOME = BASE.replace(/\/$/, '');
 const NAV_TIMEOUT = 45000;
 const SEO = JSON.parse(readFileSync(join(ROOT, 'web', 'seo-routes.json'), 'utf8'));
+const DIR_COUNT = (() => {
+  try {
+    return JSON.parse(readFileSync(join(ROOT, 'data', 'directions.json'), 'utf8')).length;
+  } catch (e) {
+    return 8;
+  }
+})();
 const seoTitle = path => (SEO.routes.find(route => route.path === path) || SEO.routes[0]).title;
 /** 正式路径（首页为空串）：pathname / search 都要对，且地址栏里不能有 #。 */
 const at = (path, search = '') =>
@@ -402,13 +409,13 @@ async function goPath(path, readyExpression, label) {
 /* ── 页面断言表达式 ─────────────────────────────────────── */
 
 const HISTORY_DETAILS_JS = "Array.from(document.querySelectorAll('main details')).find(d => !d.id.startsWith('paper-') && (d.querySelector(':scope > summary')?.textContent || '').includes('历史线索'))";
-const READY_HOME = at('') + " && document.querySelectorAll('aside[aria-label=\"审计池读数\"] .readout').length === 6 && document.querySelectorAll('#directions [role=\"progressbar\"]').length === 6 && document.querySelectorAll('#confirmed article').length > 0 && !document.getElementById('lean') && !document.getElementById('bounty')";
+const READY_HOME = at('') + " && document.querySelectorAll('aside[aria-label=\"审计池读数\"] .readout').length === 6 && document.querySelectorAll('#directions [role=\"progressbar\"]').length === " + DIR_COUNT + " && document.querySelectorAll('#confirmed article').length > 0 && !document.getElementById('lean') && !document.getElementById('bounty')";
 // 论文页（原 Lean 命题页 + 折叠的旧流程档案）：#lean 4 KPI + 20 份 + 分页，#archive 默认折叠且未挂载列表。
 const READY_PAPERS_BASE = "document.querySelectorAll('#lean [aria-label=\"Lean 命题读数\"] > div').length === 4 && document.querySelectorAll('#lean details').length === 20 && !!document.querySelector('#lean [role=\"navigation\"]') && !!document.querySelector('details#archive')";
 const READY_LEAN_PAGE = at('results') + " && " + READY_PAPERS_BASE;
 const READY_BOUNTY = at('results', '?section=bounty') + " && document.querySelectorAll('#bounty .ledger:not(.ledger-spot)').length === 5 && !!document.getElementById('lean')";
-const READY_JOIN = at('join') + " && document.querySelectorAll('#branches > li[id^=\"branch-\"]').length === 6 && Array.from(document.querySelectorAll('main button')).filter(b => b.textContent.trim().startsWith('复制') && !b.closest('#branches')).length === 3 && document.querySelectorAll('#flow ol > li').length === 4 && !document.getElementById('bounty') && document.querySelectorAll('#ai-rules ul > li').length === 4 && document.querySelectorAll('main details[open] pre').length === 1 && !document.getElementById('hunt') && !document.getElementById('steps') && !document.querySelector('#branches article')";
-const READY_JOIN_BRANCH = at('join', '?branch=seq') + " && document.querySelectorAll('#branches > li[id^=\"branch-\"]').length === 6 && !!document.getElementById('branch-seq')";
+const READY_JOIN = at('join') + " && document.querySelectorAll('#branches > li[id^=\"branch-\"]').length === " + DIR_COUNT + " && Array.from(document.querySelectorAll('main button')).filter(b => b.textContent.trim().startsWith('复制') && !b.closest('#branches')).length === 3 && document.querySelectorAll('#flow ol > li').length === 4 && !document.getElementById('bounty') && document.querySelectorAll('#ai-rules ul > li').length === 4 && document.querySelectorAll('main details[open] pre').length === 1 && !document.getElementById('hunt') && !document.getElementById('steps') && !document.querySelector('#branches article')";
+const READY_JOIN_BRANCH = at('join', '?branch=seq') + " && document.querySelectorAll('#branches > li[id^=\"branch-\"]').length === " + DIR_COUNT + " && !!document.getElementById('branch-seq')";
 // 推荐论文并进加入页 section#recommend：表单 + 折叠的「推荐之后会怎样」三步 + 最近的推荐。
 const READY_RECOMMEND = at('join', '?section=recommend') + " && !!document.querySelector('#recommend form input') && !!document.querySelector('#recommend form textarea') && document.querySelectorAll('#recommend details ol > li').length === 3 && Array.from(document.querySelectorAll('#recommend h3')).some(h => h.textContent.trim() === '最近的推荐')";
 const READY_RESULTS = READY_LEAN_PAGE;
@@ -481,11 +488,12 @@ const HOME_STATE = `(() => {
     dirJoinLinks: document.querySelectorAll('#directions a[href*="/join?branch="]').length,
     dirCopyButtons: document.querySelectorAll('#directions button').length,
     dirIssues: Array.from(document.querySelectorAll('#directions .text-vermilion')).map(el => (el.textContent || '').trim()),
-    // 每条方向行：名称、「N 篇有问题」（没有就空）、「已审 X · 可领 Y」。
+    // 每条方向行：名称、说明、「N 篇有问题」（没有就空）、「已审 X · 可领 Y」。
     dirDetail: dirRows.map(bar => {
       const row = bar.parentElement && bar.parentElement.parentElement;
       return {
         name: (row?.querySelector('h3')?.textContent || '').trim(),
+        desc: (row?.querySelector('p')?.textContent || '').trim(),
         issues: (row?.querySelector('.text-vermilion')?.textContent || '').trim(),
         stats: (bar.nextElementSibling?.textContent || '').replace(/\s+/g, ' ').trim(),
       };
@@ -789,7 +797,7 @@ const THEME_STATE = `(() => {
     stored: localStorage.getItem('theme'),
     label: btn ? (btn.getAttribute('aria-label') || '') : '',
     pressed: btn ? (btn.getAttribute('aria-pressed') || '') : '',
-    homeReady: document.querySelectorAll('#directions [role=progressbar]').length === 6,
+    homeReady: document.querySelectorAll('#directions [role=progressbar]').length === ${DIR_COUNT},
   };
 })()`;
 
@@ -1088,15 +1096,16 @@ async function suiteHome() {
       && d.legendTotal === legendNums[4],
     { legend: d.legend, text: d.legendText, total: d.legendTotal, expectedTotal: expected.homeTotal, expected: expected.pool });
 
-  check('首页方向区是 6 条紧凑进度行：进度条 + 领一篇 + 「N 篇有问题」+ 在做人数/头像',
+  check('首页方向区是 ' + expected.directions + ' 条紧凑进度行：进度条 + 领一篇 + 「N 篇有问题」+ 在做人数/头像',
     d.dirRows === expected.directions && d.dirJoinLinks === d.dirRows && d.dirCopyButtons === 0
       && d.dirIssues.length === expected.directionIssues && d.dirIssues.every(t => /^[0-9,]+ 篇有问题$/.test(t))
       && d.dirDoing.length === d.dirRows && d.dirDoing.every(l => /在做$/.test(l))
       && d.dirAvatars >= 1,
     { rows: d.dirRows, joinLinks: d.dirJoinLinks, issues: d.dirIssues, doing: d.dirDoing, avatars: d.dirAvatars });
-  check('首页每条方向行的「N 篇有问题」与「已审 X · 可领 Y」与 data 推导一致',
+  check('首页每条方向行的说明、「N 篇有问题」与「已审 X · 可领 Y」与 data 推导一致',
     d.dirDetail.length === expected.dirStats.length
-      && d.dirDetail.every((row, i) => row.issues === expected.dirStats[i].issues && row.stats === expected.dirStats[i].stats),
+      && d.dirDetail.every((row, i) => row.desc === expected.dirStats[i].desc
+        && row.issues === expected.dirStats[i].issues && row.stats === expected.dirStats[i].stats),
     { actual: d.dirDetail, expected: expected.dirStats });
 
   check('首页不再渲染 Lean 命题区块，读数面板有指向 /results（论文 · 每篇写成了哪些 Lean 命题）的入口、没有 /lean 链接',
@@ -1662,15 +1671,17 @@ async function suiteJoin() {
   const d = await evaluate(JOIN_STATE);
 
   // 方向列：ul#branches > li#branch-<id>，不是卡片；每个方向一个「复制此方向 prompt」按钮。
-  check('join 六个方向列在 hero 里（ul#branches > li#branch-<id>，没有 article，每个方向一个复制按钮）',
+  check('join ' + expected.directions + ' 个方向列在 hero 里（ul#branches > li#branch-<id>，没有 article，每个方向一个复制按钮）',
     d.branches.length === expected.directions && d.branchArticles === 0 && d.branchCopyButtons === expected.directions
       && d.branches.every(b => b.id.indexOf('branch-') === 0 && b.articles === 0 && b.interactive === 1 && b.copyLabel === '复制此方向 prompt'),
     { branches: d.branches.map(b => b.id), articles: d.branchArticles, copyInBranch: d.branchCopyButtons });
-  check('join 每个方向列带方向名与 --topic <方向代号>',
+  check('join 每个方向列带方向名、说明与 --topic <方向代号>',
     d.branches.length === expected.directionIds.length
       && d.branches.every((b, i) => b.id === 'branch-' + expected.directionIds[i]
-        && b.topics.includes('--topic ' + expected.directionIds[i]) && b.text.indexOf(expected.directionNames[i]) >= 0),
-    d.branches.map(b => ({ id: b.id, topics: b.topics })));
+        && b.topics.includes('--topic ' + expected.directionIds[i])
+        && b.text.indexOf(expected.directionNames[i]) >= 0
+        && (!expected.dirStats[i].desc || b.text.indexOf(expected.dirStats[i].desc) >= 0)),
+    d.branches.map(b => ({ id: b.id, topics: b.topics, text: b.text.slice(0, 100) })));
   check('join 每个方向的「待领 N 篇」与首页方向行「可领」同一口径（lib/stats poolStats）',
     d.branches.length === expected.dirStats.length
       && d.branches.every((b, i) => b.text.includes('待领 ' + expected.dirStats[i].open.toLocaleString('en-US') + ' 篇')),
@@ -1955,7 +1966,7 @@ async function suiteCommunity() {
   const ruleRows = rules.cells.map(c => c.slice(0, 2).join(' '));
   check('计分规则 4 行：审完一篇 20 × 倍数 / 主定理 / 找到问题 / 笔误（指出形式化写错已改为旧分项），含知名度倍数口径',
     ruleRows.length === 4 && !rules.text.includes('形式化写错') && ruleRows[0].endsWith('20 × 倍数') && rules.text.includes('主定理')
-      && rules.text.includes('√引用数 ÷ 3') && rules.text.includes('AI4math'),
+      && rules.text.includes('√引用数 ÷ 3') && rules.text.includes('最高 50') && rules.text.includes('保底 ×20') && rules.text.includes('AI4math'),
     { rows: ruleRows, text: rules.text.slice(0, 260) });
 
   await evaluate(CLOSE_DRAWER);
@@ -2283,7 +2294,7 @@ async function suiteTheme() {
   await evaluate("localStorage.setItem('theme', 'dark')");
   await cdp.send('Page.reload');
   await waitFor('主题刷新后首页就绪', async () => (await evaluate(
-    at('') + " && document.querySelectorAll('aside[aria-label=\"审计池读数\"] .readout').length === 6 && document.querySelectorAll('#directions [role=progressbar]').length === 6 && document.querySelectorAll('#confirmed article').length > 0",
+    at('') + " && document.querySelectorAll('aside[aria-label=\"审计池读数\"] .readout').length === 6 && document.querySelectorAll('#directions [role=progressbar]').length === " + DIR_COUNT + " && document.querySelectorAll('#confirmed article').length > 0",
   )) === true, NAV_TIMEOUT);
 
   const dark = await evaluate(THEME_STATE);
@@ -2648,7 +2659,7 @@ function buildExpected() {
   });
   const dirStats = directions.map(d => {
     const c = byTopic[String(d.id)] || zero();
-    return { id: String(d.id), issues: c.problems > 0 ? fmt(c.problems) + ' 篇有问题' : '', stats: '已审 ' + fmt(c.audited) + ' · 可领 ' + fmt(c.open), open: c.open };
+    return { id: String(d.id), desc: String(d.desc || ''), issues: c.problems > 0 ? fmt(c.problems) + ' 篇有问题' : '', stats: '已审 ' + fmt(c.audited) + ' · 可领 ' + fmt(c.open), open: c.open };
   });
   // 参与者 = 贡献榜 points > 0 的人 ∪ claims 里 status=claimed 的人（term 后去重）。
   const activeUsers = new Set();

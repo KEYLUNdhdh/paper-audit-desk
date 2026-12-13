@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bountyOf, bool, leadRank, num, pct, relTime, term } from '../src/lib/format'
+import { FAME_MAX, LANDMARK_FAME, auditWorth, bountyOf, bool, leadRank, num, pct, relTime, term } from '../src/lib/format'
 
 describe('num', () => {
   it('coerces JSON strings and rejects junk', () => {
@@ -26,14 +26,25 @@ describe('term', () => {
 })
 
 describe('bountyOf', () => {
-  it('is √citations ÷ 3 between 1 and 20, like tools/ci.py fame', () => {
+  it('is √citations ÷ 3 between 1 and 50, with landmark floor 20, like tools/ci.py fame', () => {
+    expect(FAME_MAX).toBe(50)
+    expect(LANDMARK_FAME).toBe(20)
     expect(bountyOf(100)).toBe(3.3)
     expect(bountyOf('1000')).toBe(10.5)
     expect(bountyOf(50)).toBe(2.4)
     expect(bountyOf(9)).toBe(1)
     expect(bountyOf(null)).toBe(1)
-    expect(bountyOf(1e6)).toBe(20)
+    expect(bountyOf(3600)).toBe(20)
+    expect(bountyOf(4551)).toBe(22.5)
+    expect(bountyOf(10000)).toBe(33.3)
+    expect(bountyOf(10910)).toBe(34.8)
+    expect(bountyOf(17078, true)).toBe(43.6)
+    expect(bountyOf(22500)).toBe(50)
+    expect(bountyOf(1e6)).toBe(50)
+    expect(bountyOf(1e6, true)).toBe(50)
     expect(bountyOf(3, true)).toBe(20)
+    expect(bountyOf(208, true)).toBe(20)
+    expect(auditWorth(43.6)).toBe(2180)
   })
 })
 

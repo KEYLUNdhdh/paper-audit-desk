@@ -156,6 +156,15 @@ class LeadsReopen(unittest.TestCase):
         self.assertEqual([ci.lead_rank(c) for c in (dict(leads=[dict(severity='笔误'), dict(severity='实质性')]),
                                                     dict(leads=[dict(severity='笔误')]), dict(leads=[]), None)], [0, 1, 2, 2])
 
+    def test_topic_of_fallback_supports_8_directions(self):
+        self.assertEqual(ci.topic_of('Deep Learning with Differential Privacy'), 'ai')
+        self.assertEqual(ci.topic_of('Optimal Auction Design'), 'econ')
+        self.assertEqual(ci.topic_of('Elementary gates for quantum computation'), 'code')
+        self.assertEqual(ci.topic_of('Boolean functions with low differential uniformity'), 'seq')
+        self.assertEqual(ci.topic_of('Ramsey numbers of cycles'), 'graph')
+        self.assertEqual(ci.topic_of('Small gaps between primes'), 'nt')
+        self.assertEqual(ci.topic_of('Fast algorithms for communication complexity'), 'alg')
+
 
 class Add(unittest.TestCase):
     def setUp(self):

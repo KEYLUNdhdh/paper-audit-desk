@@ -47,10 +47,11 @@ export const SCORE_RULES: readonly ScoreRule[] = [
 
 /** 倍数的几个参考点（与 bountyOf 一致），用于规则抽屉。 */
 export const FAME_EXAMPLES: readonly { cites: number; mult: number }[] = [
-  { cites: 10, mult: 1.1 },
   { cites: 100, mult: 3.3 },
   { cites: 1000, mult: 10.5 },
   { cites: 3600, mult: 20 },
+  { cites: 10000, mult: 33.3 },
+  { cites: 22500, mult: 50 },
 ]
 
 /** AI4math 早期内部流水线时期的历史记录：明细留在 lean_credits，只作荣誉记录，不进总分。 */

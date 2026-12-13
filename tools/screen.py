@@ -9,7 +9,7 @@
   3. 按主分类过滤：留 KEEP 里的数学、离散与理论计算机、AI 理论、经济博弈、量子信息与控制等有严格数学定理的分类，纯实验/工程/观测物理等一律不要
   4. 排除 Google DeepMind formal-papers 已形式化的（用 harvest.py 的查法，需要已登录的 gh；--no-deepmind 跳过）
   （可选 --check-tex：再核对 arXiv 有 LaTeX 源码，过滤掉只有 PDF 没法由审计台 AI 审核的论文）
-方向（topic）按主分类定，不再按标题关键词猜；只有 cs.IT / cs.CR / quant-ph 再按标题细分子方向。
+方向（topic）按主分类定，不再按标题关键词猜；只有 cs.IT / math.IT / cs.CR / eess.SP 再按标题细分子方向。
 
 输出 screened.jsonl：每行是原候选加一个 screen 字段 {keep, reason, primary, cats, year, abstract}，最后打印各原因的计数。
 这一步不改 data/ 里的任何文件；通过的论文还要再判断「能不能形式化」、抽样试做，才分批并进待领池。"""
@@ -26,17 +26,21 @@ BATCH = 100
 
 # 主分类 → 方向。不在这里的主分类一律不收（实验/工程/观测物理等直接挡在门外；AI/经济/量子等交叉分类由第二道 AI 筛掉非纯定理的论文）。
 KEEP = {
-    'math.NT': 'nt', 'math.AC': 'nt', 'math.RA': 'nt', 'math.GR': 'nt', 'math.AG': 'nt', 'math.RT': 'nt', 'math.KT': 'nt', 'cs.SC': 'nt',
+    'cs.LG': 'ai', 'stat.ML': 'ai', 'cs.AI': 'ai',
+    'cs.GT': 'econ', 'econ.TH': 'econ', 'q-fin.MF': 'econ', 'q-fin.PR': 'econ',
+    'math.OC': 'econ', 'cs.SY': 'econ', 'eess.SY': 'econ',
+    'quant-ph': 'code', 'cs.IT': 'code', 'math.IT': 'code',
+    'cs.CR': 'seq',
     'math.CO': 'graph', 'cs.DM': 'graph',
-    'cs.IT': 'code', 'math.IT': 'code', 'cs.CR': 'seq',
-    'cs.CC': 'alg', 'cs.DS': 'alg', 'cs.CG': 'alg', 'cs.FL': 'alg', 'cs.LO': 'alg', 'cs.GT': 'alg',
-    'cs.PL': 'alg', 'cs.DC': 'alg', 'cs.LG': 'alg', 'stat.ML': 'alg', 'cs.AI': 'alg', 'econ.TH': 'alg', 'quant-ph': 'alg',
+    'math.NT': 'nt', 'math.AC': 'nt', 'math.RA': 'nt', 'math.GR': 'nt',
+    'math.AG': 'nt', 'math.RT': 'nt', 'math.KT': 'nt', 'cs.SC': 'nt',
+    'cs.CC': 'alg', 'cs.DS': 'alg', 'cs.CG': 'alg', 'cs.FL': 'alg',
+    'cs.LO': 'alg', 'cs.PL': 'alg', 'cs.DC': 'alg', 'cs.NI': 'alg', 'cs.AR': 'alg',
     'math.LO': 'other', 'math.PR': 'other', 'math.CA': 'other', 'math.FA': 'other', 'math.MG': 'other',
     'math.GN': 'other', 'math.GT': 'other', 'math.AT': 'other', 'math.CT': 'other', 'math.DS': 'other',
-    'math.OC': 'other', 'math.CV': 'other', 'math.AP': 'other', 'math.SP': 'other', 'math.OA': 'other',
-    'math.DG': 'other', 'math.QA': 'other', 'math.SG': 'other', 'math.ST': 'other', 'math.GM': 'other',
-    'math.NA': 'other', 'cs.NA': 'other', 'stat.TH': 'other', 'math-ph': 'other', 'math.MP': 'other',
-    'cs.SY': 'other', 'eess.SY': 'other', 'q-fin.MF': 'other', 'q-fin.PR': 'other',
+    'math.CV': 'other', 'math.AP': 'other', 'math.SP': 'other', 'math.OA': 'other', 'math.DG': 'other',
+    'math.QA': 'other', 'math.SG': 'other', 'math.ST': 'other', 'math.GM': 'other', 'math.NA': 'other',
+    'cs.NA': 'other', 'stat.TH': 'other', 'math-ph': 'other', 'math.MP': 'other', 'eess.SP': 'other',
 }
 SEQ = r'sequence|boolean|bent|nonlinear|differential|apn|cipher|crypt|correlation|walsh|s-box|zcz|complementary|ambiguity'
 CODE = r'\bcodes?\b|coding|mds|reed|cyclic|self-dual|lcd|hull|decod|weight distribution|locally repairable|lrc|polariz|stabilizer|error.?correct'
@@ -51,10 +55,8 @@ def base(pid):
 def topic(primary, title):
     t = KEEP.get(primary)
     low = (title or '').lower()
-    if t in ('code', 'seq'):   # 信息论、密码学里两类都有，按标题再分
+    if primary in ('cs.IT', 'math.IT', 'cs.CR', 'eess.SP'):   # 信息论、密码学、信号处理按标题细分子方向
         return 'seq' if re.search(SEQ, low) and not re.search(CODE, low) else 'code' if re.search(CODE, low) else t
-    if primary == 'quant-ph' and re.search(CODE, low):
-        return 'code'
     return t
 
 

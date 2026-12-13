@@ -36,17 +36,20 @@ export const relTime = (iso?: string | null, now: number = Date.now()): string =
   return fmtDate(iso)
 }
 
-/** 知名度倍数上限；里程碑论文直接给上限（与 tools/ci.py 的 FAME_MAX 一致）。 */
-export const FAME_MAX = 20
+/** 知名度倍数上限（与 tools/ci.py 的 FAME_MAX 一致）。 */
+export const FAME_MAX = 50
+
+/** 里程碑论文的知名度倍数保底（与 tools/ci.py 的 LANDMARK_FAME 一致）。 */
+export const LANDMARK_FAME = 20
 
 /**
- * 知名度倍数（赏金）：√引用数 ÷ 3，最低 1、最高 20，保留一位小数；里程碑论文 20。
- * 与 tools/ci.py 的 fame 一致：100 次引用约 ×3.3，1000 次约 ×10.5。
+ * 知名度倍数（赏金）：√引用数 ÷ 3，最低 1、最高 50，保留一位小数；里程碑论文保底 20（高引按实际更高算）。
+ * 与 tools/ci.py 的 fame 一致：100 次引用约 ×3.3，1000 次约 ×10.5，3600 次 ×20，10000 次 ×33.3，22500 次封顶 ×50。
  */
 export const bountyOf = (citations: Num, landmark = false): number => {
-  if (landmark) return FAME_MAX
   const c = Math.max(0, num(citations))
-  return Math.min(FAME_MAX, Math.max(1, Math.round((Math.sqrt(c) / 3) * 10) / 10))
+  const base = Math.min(FAME_MAX, Math.max(1, Math.round((Math.sqrt(c) / 3) * 10) / 10))
+  return landmark ? Math.max(LANDMARK_FAME, base) : base
 }
 
 /** 待领池里标为里程碑的论文（spotlight 以「里程碑」开头）。 */

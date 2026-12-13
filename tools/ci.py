@@ -15,7 +15,7 @@
             两个不同的人都判 fail 的结论记为「交叉一致」，严重程度取两人里较轻的一档，两人都按这一档计分；
             交叉一致只是线索，要经 Lean 核实才在网站上算「确认」（见 AUDIT_STANDARD.md）。
             每篇最多 MAX_AUDITORS 人；满员后仍只有一人判 fail 的结论不确认（宁可漏报）。
-  Lean 分的倍数见 fame（√引用数 ÷ 3，1～20）；BOUNTY 只用于旧的线索分（权重 0）。
+  Lean 分的倍数见 fame（√引用数 ÷ 3，1～50，里程碑论文保底 20）；BOUNTY 只用于旧的线索分（权重 0）。
   推荐：推荐的论文被确认有实质性问题，推荐人加 RECOMMEND_POINTS 分。
 所有命令把要回复给用户的话写到 comment.md；成功的结果另写 comment.quiet，机器人改写进 issue 正文，不发评论、不发邮件。"""
 import ast, json, os, re, subprocess, sys, time, urllib.error, urllib.request
@@ -50,7 +50,8 @@ LEAN_POINTS = dict(
 # 之前的报告（以报告时间为准，北京时间 2026-12-13 零点以前）保留旧分，显示为「指出形式化写错（旧）」；报告照收，只是不加分。
 CORRECT_POINTS = 15
 CORRECT_UNTIL = '2026-12-12T16:00:00Z'
-FAME_MAX = 20           # 知名度倍数上限；里程碑论文直接给上限
+FAME_MAX = 50           # 知名度倍数上限（22,500 次引用封顶）
+LANDMARK_FAME = 20      # 里程碑论文保底倍数（高引按实际更高算）
 # 贡献榜认的分项：现在的规则，加上旧规则的分项（早期记录和以前的明细仍按原样显示）
 LEAN_KINDS = set(LEAN_POINTS) | {'correct', 'formalise', 'prove', 'review', 'equiv', 'refute', 'second', 'found', 'refute_misprint', 'second_misprint', 'found_misprint'}
 STATUSES = {'pass', 'fail', 'untestable'}
@@ -186,15 +187,14 @@ def bounty(citations):
 
 
 def fame(citations, landmark=False):
-    """知名度倍数：√引用数 ÷ 3，最低 1、最高 FAME_MAX，保留一位小数；里程碑论文直接 FAME_MAX。
-    100 次引用约 ×3.3，1000 次约 ×10.5。没有引用数当 0。"""
-    if landmark:
-        return FAME_MAX
+    """知名度倍数：√引用数 ÷ 3，最低 1、最高 FAME_MAX（50），保留一位小数；里程碑论文保底 LANDMARK_FAME（20，高引按实际更高算）。
+    100 次引用约 ×3.3，1000 次约 ×10.5，3600 次 ×20，22500 次封顶 ×50。没有引用数当 0。"""
     try:
         c = max(0.0, float(citations or 0))
     except (TypeError, ValueError):
         c = 0.0
-    return min(FAME_MAX, max(1.0, round(c ** 0.5 / 3, 1)))
+    base = min(float(FAME_MAX), max(1.0, round(c ** 0.5 / 3, 1)))
+    return max(float(LANDMARK_FAME), base) if landmark else base
 
 
 def landmark(task):
@@ -488,11 +488,13 @@ def citations_of(pid):
         return None
 
 
-TOPICS = [('seq', r'sequence|boolean|bent|nonlinear|differential|apn|cipher|crypt|correlation|walsh|s-box|zcz|complementary|ambiguity|spectrum'),
-          ('code', r'\bcodes?\b|coding|mds|reed|cyclic|self-dual|lcd|hull|decod|weight distribution|locally repairable|lrc'),
+TOPICS = [('ai', r'neural|machine learning|deep learning|reinforcement learning|differential privacy|federated|generalization bound|bandit|transformer|alignment'),
+          ('econ', r'auction|mechanism design|game theory|\bgames?\b|equilibri|fair division|envy-free|optimal control|convex optimi|primal-?dual|online optimi|control system'),
+          ('seq', r'sequence|boolean|bent|nonlinear|differential|apn|cipher|crypt|correlation|walsh|s-box|zcz|complementary|ambiguity|spectrum'),
+          ('code', r'\bcodes?\b|coding|mds|reed|cyclic|self-dual|lcd|hull|decod|weight distribution|locally repairable|lrc|quantum|stabilizer|qubit'),
           ('graph', r'graph|design|combinator|matroid|hypergraph|ramsey|zarankiewicz|latin|tree|coloring|colouring|permutation|partition|extremal|set system|intersecting'),
           ('nt', r'prime|polynomial|finite field|number|modular|group|ring|algebra|elliptic|character|gauss|quadratic|equation|matri|integer|inequalit|identity|sum'),
-          ('alg', r'algorithm|complexity|np-|approximation|scheduling|optimi|learning|network|game|quantum|protocol|automat|language|computab')]
+          ('alg', r'algorithm|complexity|np-|approximation|scheduling|data structure|communication complexity|protocol|automat|language|computab')]
 
 
 def topic_of(title):

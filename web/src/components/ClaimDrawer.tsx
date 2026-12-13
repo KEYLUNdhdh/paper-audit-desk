@@ -25,8 +25,8 @@ export default function ClaimDrawer({
   const title = str(task?.title)
   const citations = num(task?.citations)
   const dirName = useMemo(() => directionName(directions, task?.topic), [directions, task?.topic])
-  const prompt = useMemo(() => (task ? claimPrompt(id, title, citations, dirName) : ''), [task, id, title, citations, dirName])
   const landmark = isLandmark(task?.spotlight)
+  const prompt = useMemo(() => (task ? claimPrompt(id, title, citations, dirName, landmark) : ''), [task, id, title, citations, dirName, landmark])
   const bounty = bountyOf(citations, landmark)
   const tail = task ? bountyTail(claims[id], citations, landmark) : null
 

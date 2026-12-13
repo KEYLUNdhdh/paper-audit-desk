@@ -87,12 +87,14 @@ class AddScreened(unittest.TestCase):
     def test_todo_priority_and_skips_judged(self):
         sc = self.jsonl('screened.jsonl', [row('2101.00001', topic='nt', cites=999), row('2101.00002', cites=1),
                                            row('2101.00003', cites=9), row('2001.00001'), row('2101.00004', keep=False),
-                                           row('math/0207208', cites=10**6)])
+                                           row('math/0207208', cites=10**6), row('2101.00007', topic='econ', cites=2),
+                                           row('2101.00008', topic='ai', cites=1)])
         jd = self.jsonl('judgements.jsonl', [judge('2101.00003')])
         out = self.root / 'todo.jsonl'
         add_screened.todo(SimpleNamespace(screened=sc, judged=jd, out=str(out), limit=10))
         got = [json.loads(l) for l in out.read_text(encoding='utf-8').splitlines()]
-        self.assertEqual([g['arxiv'] for g in got], ['math/0207208', '2101.00002', '2101.00001'])   # 图论优先于数论；判断过的、已有的不再列
+        self.assertEqual([g['arxiv'] for g in got],
+                         ['2101.00008', '2101.00007', 'math/0207208', '2101.00002', '2101.00001'])   # AI/经济优先于图论和数论；判断过的、已有的不再列
         self.assertEqual(set(got[0]), {'arxiv', 'title', 'primary', 'abstract'})
 
 
