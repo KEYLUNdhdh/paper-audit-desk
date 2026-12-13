@@ -58109,6 +58109,59 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3387": {
+   "id": "A3387",
+   "paper": "2011.13606",
+   "user": "ff66ccff",
+   "issue": 3387,
+   "at": "2026-12-13T15:55:40Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Lemma 1",
+     "why": "无法照印刷版编码：结论涉及 [n,k,d]_q 码的 (r,δ)_i 信息局部性、修复集与删余码最小 Hamming 距离，Mathlib 4.36 没有线性码局部性、删余码与最小距离的 API（无 LinearCode/MDS 相关定义），且该界在本文中只被引自 gopalan2012locality 与 prakash2012optimal、无证明给出。编码需自造局部性与删余定义，不是 Mathlib 中的概念，点名 skipped。"
+    },
+    {
+     "label": "Lemma 2",
+     "why": "无法编码：这是被引的 Gopi Thm I.1 渐近下界（q=Ω(n r^ε) 及三种化简情形）。本文只说 h 与 δ 为常数，未定义渐近体制中哪个变量趋于无穷、Ω 的常数与体制如何随 m,r,n 联动，ε 含 ceil(h/m)。在 Lean 中写 Ω 命题必须添加印刷版没有给出的体制约定，故点名 skipped；其在 Corollary 1 证明中的调用亦见该条说明。"
+    },
+    {
+     "label": "Lemma 3",
+     "why": "无法编码：结论涉及扩张域 F_{q1} 上向量的子域 F_q 秩、sum-rank 重量与最小 sum-rank 距离、MSRD 码，Mathlib 没有 sum-rank 度量与子域秩 API；该 Singleton 界被引自 martinez2018skew，本文无证明。点名 skipped。"
+    },
+    {
+     "label": "Lemma 4",
+     "why": "无法编码：结论涉及 linearized Reed-Solomon 码 C^σ_{L,k}(B,γ)（σ、norm_i、D^i_α 矩阵、生成矩阵分块 D(γ^t,B,k,L_t)）、对角块 diag(W_1,...,W_g) 作用与译码器 dec 的存在性，Mathlib 没有 LRS 码与该作用的定义；该引理被引自 martinez2019universal，本文无证明。点名 skipped。"
+    },
+    {
+     "label": "Theorem 1",
+     "why": "本体无法编码：结论断言 LRS 生成矩阵 D 与分块对角矩阵相乘的秩在 Σrank(W_i)≥k 时为 k、否则为 Σrank(W_i)，其中的 D 是 Definition_LRS 的 LRS 生成矩阵（σ、norm、D 矩阵与本原元均不在 Mathlib 中），证明第一部分即被引的 Lemma 4（已 skipped）。点名 skipped；其证明中用到的秩不等式事实为一般矩阵秩结论，不作为本条本体。"
+    },
+    {
+     "label": "Theorem 2 (MR-code assertion)",
+     "why": "本体无法编码：MR 码断言要求修复集构成 [n] 的划分且对每个修复集去掉 δ-1 个坐标后的删余码为 MDS 码、(n,r,h,δ,q^h) 元组中 h=mr-k、(r,δ)_a 局部性等定义，Mathlib 没有 MR 码、修复集划分与删余 MDS 码的 API。距离等式分量已单独编码为 claim_2 并证伪（印刷版缺 h<mr 一类假设，见 claim_2 的 plain），MR 断言本体点名 skipped。"
+    },
+    {
+     "label": "Corollary 1",
+     "why": "无法编码：结论中的 order-optimal、q^h=Θ(n^{h/2})、m=Θ(q)、r=Θ(q) 为渐近阶断言，本文的 order-optimal 定义（未编号 Definition）同样以 Lemma 2 的 Ω 界与 h=1 的 Θ(r+δ-1) 表述，渐近体制与常数未精确定义，Lean 中无对应命题形式；且其证明调用 Lemma 2 的情形 1（Lemma 2 要求 h≥2），推论只写固定 h≤min{m,δ+1}、未分 h=1 情形。编码须添加印刷版没有的渐近框架，点名 skipped。"
+    },
+    {
+     "label": "Example 1",
+     "why": "无法照印刷版唯一编码：例给出 r=2,δ=2,q=4,m=3 时的 5x9 校验矩阵并称由 Construction 与 Theorem 2 得到 (9,2,2,2,16)-MR 码，但只说明 α 为 F_16 的本原元，未指定 Construction 所需的 α_i（F_4 中三个非零元的顺序）、Γ（F_16/F_4 基）与 γ（本原元）的选择，而矩阵条目依赖这些选择；MR 与删余 MDS 断言本身亦无 Mathlib 定义。独立 Python 核查（verify2011.py，α 取 x mod x^4+x+1）：该矩阵的核码维数 4、最小距离 5，27 种删余模式的删余码均为 MDS，即码本身为 MR；但在 Eqn_Def_D 字面下穷举 α_i 排列（6）、Γ 有序基（180）、γ 本原元（8）均无 Construction 校验矩阵与印刷矩阵同行空间（印刷下块第 t 块形如 D(α^{t+1},α^t β) 而非 D(γ^t,β)），故由 Construction 得到该矩阵的字面说法存疑，一并留证。"
+    },
+    {
+     "label": "Table I and concluding asymptotic comparisons (unnumbered)",
+     "why": "文末表格与结论段列举各已知构造的字段大小 Θ/Ω/O 界、order-optimal 情形与限制条件，均为被引构造的渐近比较，渐近体制（h,δ 为常数、m=n/(r+δ-1)）与 Θ 记号在本文中未给出可编码定义，Mathlib 亦无对应概念。点名 skipped，不写弱化命题。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -361724,6 +361777,202 @@
     "at": "2026-12-13T15:54:58Z",
     "module": "Audit.A3386",
     "name": "prove_claim_23",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3387.claim_1": {
+   "id": "A3387.claim_1",
+   "form": "A3387",
+   "paper": "2011.13606",
+   "user": "ff66ccff",
+   "label": "Proposition 1",
+   "original": "With the setting as in (Eqn_Def_D), for any $A\\in \\F^{\\ell\\times \\ell_1}_{q}$ we have $D(\\alpha^i,\\cB,k,\\ell)A=D(\\alpha^i,\\cB|_{[\\ell]} A,k,\\ell_1)$, where $D(\\alpha^i,\\cB,k,\\ell)$ has entries $\\cD^{s}_{\\alpha^i}(\\beta_j)=\\sigma^{s}(\\beta_j)\\norm_s(\\alpha^i)$ in row $s$, $\\sigma(\\alpha)=\\alpha^q$ and $\\norm_s(\\alpha)=\\sigma^{s-1}(\\alpha)\\cdots\\sigma(\\alpha)\\alpha$.",
+   "plain": "编码读法：有限域 F_{q^M}/F_q 用 GaloisField p (e*t) 与 q=p^e 表示，σ(x)=x^(p^e)；A 的元假设被 σ 固定，即 A 的元在子域 F_q 中；η=α，η^i 为 D 的下标元素，β 量化为任意长 ℓ 序列（即原文的 B|_[ℓ]），D 矩阵第 s 行第 j 列为 σ^[s](β_j)*norm_s(η^i)，norm_s 为 σ 的 0..s-1 次迭代之积。结论为矩阵等式，已 prove：σ 的迭代保持加法（特征 p 的 Frobenius 幂）与乘法、保持和式，且 A 的元被 σ 逐项固定，逐项比较即得。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3387,
+    "at": "2026-12-13T15:55:40Z",
+    "module": "Audit.A3387",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3387.claim_2": {
+   "id": "A3387.claim_2",
+   "form": "A3387",
+   "paper": "2011.13606",
+   "user": "ff66ccff",
+   "label": "Theorem 2 (minimum Hamming distance assertion)",
+   "original": "Let $q\\geq \\max\\{r+\\delta,m+1\\}$. Then the code $\\cC$ from Construction (cons_PMDS) is an $(n=m(r+\\delta-1),r,h,\\delta,q^h)$-MR code with the minimum Hamming distance $d=(\\lfloor\\frac{h}{r}\\rfloor+1)(\\delta-1)+h+1$.",
+   "plain": "编码范围：只编码本条的最小 Hamming 距离等式分量（MR 断言本体见 skipped）。码按 Construction 逐项定义：F 为 F_q、K 为 F_{q^h}、ι 为包含映射，αs 为 F 中互异非零元，Γ 为经 ι 系数看的 K 中基（独立性与张成按 ι(c) 写出），γ 为 K 的本原元（IsPrimitiveRoot γ (card K - 1)），σ(x)=x^(card F)，β_j=Σ_u Γ_u*(ι α_j)^(δ-1+u)，H 上块为 P1（同块内 (ι α_j)^s）、下块为 D 条目 σ^[s](β_j)*norm_s(γ^t)，码为 H 的右核，codeMinDist 为非零码字重量最小值（零码按本编码取 0）。已 refute：取 r=1, δ=2, m=1, h=1, F=K=ZMod 3, α=(1,2), Γ=(1), γ=-1，满足 q=3≥max{3,2} 等全部前提，H=[[1,1],[1,2]] 在 F_3 可逆、核为零码，但印刷公式给出 d=(1+1)*1+1+1=4；即便零码距离按 n+1=3 的另一约定，也与 4 不等，故证伪不依赖零码约定。印刷定理缺如 h<mr（此处 h=mr=1）或 k≥1 之类假设，其证明中最小擦除构型需 a≥ceil((h+1)/r)=2>m，不可能。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3387,
+    "at": "2026-12-13T15:55:40Z",
+    "module": "Audit.A3387",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3387.claim_3": {
+   "id": "A3387.claim_3",
+   "form": "A3387",
+   "paper": "2011.13606",
+   "user": "ff66ccff",
+   "label": "Proof step of Theorem 2: Vandermonde columns of P1 and stacked P1/P2",
+   "original": "Recall from (Eqn_P1) that $P_1$ is a Vandermonde matrix. Clearly, $|E_{i_\\ell}|\\leq \\min\\{h+\\delta-1,r+\\delta-1\\}$ for $\\ell\\in[t]$, which means $\\rank\\begin{pmatrix} P_1|_{E^*_{i_\\ell}} &P_1|_{\\overline{E}_{i_\\ell}}\\\\ P_2|_{E^*_{i_\\ell}} &P_2|_{\\overline{E}_{i_\\ell}}\\end{pmatrix}=|E^*_{i_\\ell}|+|\\overline{E}_{i_\\ell}|$, and $\\rank(P_1|_{E^*_{i_\\ell}})=|E^*_{i_\\ell}|$.",
+   "plain": "编码：任意有限域 K 中互异非零元 α_j（j< s）的列向量 (α_j^0,...,α_j^(t-1)) 当 s≤t 时线性无关。覆盖证明中两处用法：P1 本身（s=t=δ-1，E* 的列）与堆叠矩阵 (P1;P2)（s=|E|≤t=h+δ-1，E 的列）。非零假设照论文 α_i∈F_q∖{0} 保留，但无关性只用互异。已 prove：前 s 个坐标的方程组用 Mathlib Vandermonde 行列式非零引理消去系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3387,
+    "at": "2026-12-13T15:55:40Z",
+    "module": "Audit.A3387",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3387.claim_4": {
+   "id": "A3387.claim_4",
+   "form": "A3387",
+   "paper": "2011.13606",
+   "user": "ff66ccff",
+   "label": "Proof step of Theorem 2: existence of A (eq. Eq_P1E and Eq_WP2)",
+   "original": "there exists a matrix $A_{i_\\ell}\\in \\F^{|E^*_{i_\\ell}|\\times|\\overline{E}_{i_\\ell}|}_q$ such that $P_1|_{\\overline{E}_{i_\\ell}}=P_1|_{E^*_{i_\\ell}} A_{i_\\ell}$, and $W_{i_\\ell}=P_2|_{\\overline{E}_{i_\\ell}}-(P_2|_{E^*_{i_\\ell}})A_{i_\\ell}$ (Eqn_P1E, Eqn_WP2).",
+   "plain": "编码：方阵 P1s 行列式非零（证明上下文中 P1|E* 为 δ-1 阶方 Vandermonde，由互异元得 det≠0）时，对任意 P1b 存在 A 使 P1b=P1s*A，并取 W=P2b-P2s*A。已 prove：A=P1s⁻¹*P1b，逆矩阵乘法消去。量词对一切维数 s,u,t 与一切矩阵全称，照证明步的线性代数内容。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3387,
+    "at": "2026-12-13T15:55:40Z",
+    "module": "Audit.A3387",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3387.claim_5": {
+   "id": "A3387.claim_5",
+   "form": "A3387",
+   "paper": "2011.13606",
+   "user": "ff66ccff",
+   "label": "Proof step of Theorem 2: beta-star formula",
+   "original": "$\\bbeta_{i_\\ell}^*=\\Gamma W_{i_\\ell}$ for $\\ell\\in[t]$. For $\\tau\\in \\overline{E}_{i_\\ell}$, write $P_{1,\\tau}=\\sum_{a\\in E^*_{i_\\ell}}e^{(i_\\ell)}_{a,\\tau}P_{1,a}$ with $e^{(i_\\ell)}_{a,\\tau}\\in \\F_q$ determined by $A_{i_\\ell}$. Then $\\beta^*_{i_\\ell,\\tau}=\\beta_{\\tau}-\\sum_{a\\in E^*_{i_\\ell}}e^{(i_\\ell)}_{a,\\tau}\\beta_{a}$.",
+   "plain": "编码：Γ 为行向量，P2s=P2|E*、P2b=P2|bar，A 的 (a,τ) 元即 e_{a,τ}，β*=vecMul Γ (P2b-P2s*A)，β=vecMul Γ P2，均在同一交换环 K 中逐项写（原文 P2 与 A 的元在子域 F_q 中、Γ 与 β 在扩张域中，嵌入后恒等式为纯环恒等式）。已 prove：展开 vecMul 与矩阵乘法、交换有限和次序后逐项 ring。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3387,
+    "at": "2026-12-13T15:55:40Z",
+    "module": "Audit.A3387",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3387.claim_6": {
+   "id": "A3387.claim_6",
+   "form": "A3387",
+   "paper": "2011.13606",
+   "user": "ff66ccff",
+   "label": "Proof step of Theorem 2: minimal erasure configurations bound",
+   "original": "Assume that $a$ repair sets are affected. Then, the total number of erasures is $a(\\delta-1)+h+1$, where the $h+1$ erasures are distributed among the $a$ affected repair sets, i.e., it requires $a(\\delta-1)+h+1\\leq a(r+\\delta-1)$ and thus $a\\geq \\ceilenv{\\frac{h+1}{r}}=\\floorenv{\\frac{h}{r}}+1$.",
+   "plain": "编码：以 d=δ-1 参数化（δ≥1 的上下文），对一切自然数 a,h,r,d，r>0 且 a*d+h+1≤a*(r+d) 时有 h/r+1≤a（h/r 为自然数整除，即 floor）。已 prove：约去 a*d 得 h+1≤a*r，若 a≤h/r 则 a*r≤(h/r)*r≤h 矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3387,
+    "at": "2026-12-13T15:55:40Z",
+    "module": "Audit.A3387",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3387.claim_7": {
+   "id": "A3387.claim_7",
+   "form": "A3387",
+   "paper": "2011.13606",
+   "user": "ff66ccff",
+   "label": "Proof step of Theorem 2: ceil(k/r)+floor(h/r) >= m",
+   "original": "Note from (eqn_def_H) that $k\\geq n-h-m(\\delta-1)=mr-h$ which implies $\\ceilenv{\\frac{k}{r}}+\\floorenv{\\frac{h}{r}}\\geq m$.",
+   "plain": "编码：以 m*r≤k+h 等价于整数不等式 k≥mr-h（避开自然数减法），ceil(k/r) 写为 (k+r-1)/r，floor(h/r) 写为 h/r 的自然数整除；对一切 m,r,h,k，r>0 时成立。已 prove：设反设 m 超过两项之和，由 ceil 的下界 k≤((k+r-1)/r)*r 与 h<(h/r+1)*r 展开乘积得矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3387,
+    "at": "2026-12-13T15:55:40Z",
+    "module": "Audit.A3387",
+    "name": "prove_claim_7",
     "agent": {
      "model": "muse-ember-1.1",
      "harness": "deepseek-harness",
