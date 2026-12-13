@@ -45102,7 +45102,21 @@
     "harness_signal": "ANTIGRAVITY_AGENT",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2",
+     "Lemma 3",
+     "Lemma C.1"
+    ],
+    "missing": [],
+    "main": "Theorem 1",
+    "at": "2026-12-13T12:50:03Z"
+   }
   },
   "A3222": {
    "id": "A3222",
@@ -240444,11 +240458,35 @@
    "label": "Theorem 1",
    "original": "\\begin{thm}\\label{thm:main}\nThere exist constants $c_1$ and $c_2$ so that given the sampling probability $q=L/N$ and the number of steps $T$, for any $\\eps < c_1 q^2T$,  Algorithm~\\ref{alg:privsgd} is $(\\eps,\\delta)$-differentially private for any $\\delta>0$ if we choose \n\\begin{align*}\n\\sigma \\geq c_2\\frac{q \\sqrt{T \\log(1/\\delta)}}{\\eps}\\,.\n\\end{align*}\n\\end{thm}",
    "plain": "存在两个统一正常数，使所有合法维度、步数、批量大小、可测梯度、正裁切阈值与正学习率的 Algorithm 1 满足给定隐私保证。以固定公开容量 N 的 Option 数据槽表示增删邻接；空槽不贡献梯度，抽样概率固定为 L/N。每步独立伯努利抽样，逐坐标独立高斯噪声方差 sigma²C²，按 1/L 缩放并更新，输出最终参数。采用 0<ε、0<δ<1 等标准良定义前提。原文邻接是增加或删除一条记录，不能直接把两个普通实记录的替换称作原文邻接。 已由 refute_claim_1 严格证伪：取 N=2、L=p=C=1、q=1/2、δ=1/2、恒定学习率与 g(θ,x)=−x，使用 (some 1,some 0) 与 (none,some 0) 的严格增删邻接。对任意正 c₁、c₂ 选择足够大的有限 T，使 Tσ²=16c₂²log(2)/c₁²；事件 v₀≥T/4 在前一输入上概率大于 3/4，而 DP 右侧严格小于 5/8。证明从 auditRun 和 auditTape 导出有限高斯和分布与伯努利和的 Chebyshev 界，仅依赖标准三公理。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3221,
+     "verdict": "ok",
+     "note": "Paper: \"There exist constants $c_1$ and $c_2$ so that given the sampling probability $q=L/N$ and the number of steps $T$, for any $\\eps < c_1 q^2T$, Algorithm~\\ref{alg:privsgd} is $(\\eps,\\delta)$-differentially private for any $\\delta>0$ if we choose $\\sigma \\geq c_2\\frac{q \\sqrt{T \\log(1/\\delta)}}{\\eps}$.\" The strict ε-bound, the non-strict σ-bound, the constants and the algorithm (Bernoulli-q lots, clip by max(1,‖g‖/C), noise variance σ²C², 1/L averaging, η_t descent) all match the printed Algorithm 1. The only extra hypothesis is δ<1; the excluded range δ≥1 is vacuous since any probability measure satisfies M d s ≤ e^ε M d' s + δ there, so nothing of the printed statement is lost. Measurability of g and positivity of η,C are the implicit technical conditions of the algorithm; no division by zero (L,N,C,e ≥ positive) and log(1/δ)>0 on the stated range.",
+     "readback": "There are positive constants c₁,c₂ such that for every record type D, all naturals N,L,T,p with 1≤L≤N, T≥1, p≥1, every sampling probability q equal to L/N, every clipping threshold C>0, every strictly positive learning-rate sequence η, every initial parameter vector θ and every per-example gradient map g that is measurable in the parameters, and for all reals ε,δ,σ with 0<ε<c₁q²T, 0<δ<1 and σ ≥ c₂·q·√(T·log(1/δ))/ε, the T-step SGD that at each step draws each of the N records independently with probability q, clips each gradient to ℓ₂ norm C, adds N(0,σ²C²I) noise, divides by L and steps with rate η_t, is (ε,δ)-differentially private (all measurable output sets, add/remove-one-record adjacency).",
+     "at": "2026-12-13T12:50:03Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3221,
+    "at": "2026-12-13T12:50:03Z",
+    "module": "Audit.A3221",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "gengmj",
@@ -240464,7 +240502,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T12:50:03Z",
+   "severity": "实质性"
   },
   "A3221.claim_2": {
    "id": "A3221.claim_2",
@@ -240474,11 +240514,35 @@
    "label": "Theorem 2",
    "original": "\\begin{thm}\\label{thm:property}\nLet $\\alpha_\\M(\\lambda)$ defined as above. Then\n\n\\begin{enumerate}\n\\item\\label{thm:partone} \\textbf{[Composability]}\nSuppose that a mechanism $\\M$ consists of a sequence of adaptive mechanisms $\\M_1, \\ldots, \\M_k$ where $\\M_i\\colon \\prod_{j=1}^{i-1}\\Range_j\\times \\Domain \\to\\Range_i$. Then, for any $\\lambda$\n\\[\\alpha_\\M(\\lambda) \\leq \\sum_{i=1}^k \\alpha_{\\M_i}(\\lambda)\\,.\\]\n\n\\item\\label{thm:parttwo} \\textbf{[Tail bound]}\nFor any $\\eps>0$, the mechanism $\\M$ is $(\\eps, \\delta)$-differentially private for\n\\[\\delta=\\min_{\\lambda} \\exp(\\alpha_\\M(\\lambda) -\\lambda \\eps)\\,.\\]\n\\end{enumerate}\n\\end{thm}",
    "plain": "对所有有限输出类型及严格正概率分布建模。任意有限深度自适应协议以递归概率核表达，后续核可依赖全部此前公开输出，各层统一对数矩上界可累加，矩阶 t 可为任意实数。尾界对所有数据库、辅助输入和合法有向邻接同时成立：对所有正矩阶的统一对数矩上界 A，机制满足 δ=inf_{t>0} exp(A(t)-tε) 的差分隐私。取精确最大矩即为原文记号。没有把输出大小、轮数或机制族固定为具体实例。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3221,
+     "verdict": "ok",
+     "note": "Paper: \"Suppose that a mechanism $\\M$ consists of a sequence of adaptive mechanisms ... Then, for any $\\lambda$ $\\alpha_\\M(\\lambda) \\leq \\sum_{i=1}^k \\alpha_{\\M_i}(\\lambda)$\" and \"For any $\\eps>0$, the mechanism $\\M$ is $(\\eps, \\delta)$-differentially private for $\\delta=\\min_{\\lambda} \\exp(\\alpha_\\M(\\lambda) -\\lambda \\eps)$.\" The protocol tree makes step i depend on the previous outputs (adaptive), the per-step bounds are uniform over aux/neighbours exactly as in α_M(λ)=max, and t ranges over all reals in part (i). In part (ii) the infimum is over t>0 of a nonempty set bounded below by 0, so no sInf ∅ junk; using an upper bound A for α only enlarges δ, and taking A = α recovers the printed min-form. Modelling outcomes as finite positive-mass laws matches the paper's definition of privacy loss via Pr[M(aux,d)=o].",
+     "readback": "Two statements conjoined: (i) for any adaptive protocol built from finitely-supported strictly positive laws, any list of per-step bounds a₁,…,a_k and any real t, if at every node the log-moment α(P,Q;t) of that step is ≤ the corresponding a_i (uniformly over all previous outcomes), then the log-moment of the joint (bound) distribution of the whole protocol at t is ≤ the sum of the list; (ii) for any family of laws M(aux,d) indexed by auxiliary input and database, any adjacency relation and any bound function A, if α(M(aux,d),M(aux,d');t) ≤ A(t) for every t>0 and all adjacent d,d' and all aux, then for every ε>0 and all such aux,d,d' the pair is (ε,δ)-DP with δ = inf{exp(A(t)−tε) : t>0}.",
+     "at": "2026-12-13T12:50:03Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3221,
+    "at": "2026-12-13T12:50:03Z",
+    "module": "Audit.A3221",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "gengmj",
@@ -240494,7 +240558,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T12:50:03Z"
   },
   "A3221.claim_3": {
    "id": "A3221.claim_3",
@@ -240504,11 +240569,35 @@
    "label": "Lemma 3",
    "original": "\\begin{lem}\n\\label{lem:sampled_gaussian_mgf}\nSuppose that $f\\colon D \\rightarrow \\R^p$ with $\\|f(\\cdot)\\|_2 \\leq 1$. Let $\\sigma \\geq 1$ and let $J$ be a sample from $[n]$ where each $i \\in [n]$ is chosen independently with probability $q < \\frac{1}{16\\sigma}$. Then for any positive integer $\\lambda \\leq \\sigma^2\\ln \\frac{1}{q\\sigma}$, the mechanism $\\M(d) = \\sum_{i \\in J}f(d_i) + \\calN(0,\\sigma^2 \\Id)$ satisfies  %$(\\alpha, \\lambda)$-logmgf bounded for any positive integer $\\lambda \\leq \\sigma/4q$, where\n\\begin{align*}\n\\alpha_{\\M}(\\lambda) &\\leq \\frac{q^2\\lambda(\\lambda+1)}{(1-q)\\sigma^2} + O(q^3\\lambda^3/\\sigma^3).\n  \\end{align*}\n\\end{lem}",
    "plain": "存在统一正常数 K，对任意记录域、维度、数据槽数及逐记录欧氏范数不超过 1 的函数，sigma≥1、0<q<1/(16sigma)、正整数 lambda≤sigma²log(1/(q sigma)) 时，伯努利子采样求和加独立高斯噪声机制的所有有向增删邻接对，其对数矩上界为 q²lambda(lambda+1)/((1-q)sigma²)+Kq³lambda³/sigma³。使用 Radon–Nikodym 密度和非负扩张实积分表达指数化矩界。已由 prove_claim_3 严格证明：双向二项逐点上界经可积控制函数积分，分离零、一、二阶并调用统一高阶余项求和界；高维高斯密度提出后以一维投影处理正范数位移，零范数位移单独处理；邻接位配对、混合幂商积分不等式及公共平移消去将结论接入实际机制。证明仅依赖标准三公理。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3221,
+     "verdict": "ok",
+     "note": "Paper: \"Let $\\sigma \\geq 1$ and let $J$ be a sample from $[n]$ where each $i \\in [n]$ is chosen independently with probability $q < \\frac{1}{16\\sigma}$. Then for any positive integer $\\lambda \\leq \\sigma^2\\ln \\frac{1}{q\\sigma}$, the mechanism $\\M(d) = \\sum_{i \\in J}f(d_i) + \\calN(0,\\sigma^2 \\Id)$ satisfies $\\alpha_{\\M}(\\lambda) \\leq \\frac{q^2\\lambda(\\lambda+1)}{(1-q)\\sigma^2} + O(q^3\\lambda^3/\\sigma^3)$.\" All three numeric conditions, the ‖f‖₂≤1 hypothesis, the noise variance σ² (no C here) and both terms of the bound are reproduced exactly, with the big-O rendered as one uniform constant K quantified first. Since adjacency is stated in both orientations and d,d' are universally quantified, both E₁ and E₂ of the proof are covered; the hypotheses are satisfiable (σ=1, q=1/32, l=1) and 1−q, qσ, σ³ are all nonzero.",
+     "readback": "There is a constant K>0 such that for every type D, every N and p≥1, every f : D → ℝ^p with ‖f(x)‖₂ ≤ 1 for all x, every σ ≥ 1 and sampling probability q with 0<q<1/(16σ), every positive integer l with l ≤ σ²·ln(1/(qσ)), and every pair of databases d,d' differing by adding/removing one record, the sampled-Gaussian law M(d)=Σ_{i∈J}f(d_i)+N(0,σ²I) is absolutely continuous w.r.t. M(d') and E_{M(d)}[(dM(d)/dM(d'))^l] ≤ exp(q²l(l+1)/((1−q)σ²) + K q³l³/σ³), i.e. α(l) is at most that exponent.",
+     "at": "2026-12-13T12:50:03Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3221,
+    "at": "2026-12-13T12:50:03Z",
+    "module": "Audit.A3221",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "gengmj",
@@ -240524,7 +240613,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T12:50:03Z"
   },
   "A3221.claim_4": {
    "id": "A3221.claim_4",
@@ -240534,11 +240624,35 @@
    "label": "Lemma C.1",
    "original": "\\begin{lem_appendix}\n  \\label{lem:pure_dp_to_logmgf}\n  Let $\\M$ be $\\eps$-differentially private. Then for any $\\lambda > 0$, $\\M$ satisfies\n\\begin{align*}\n\\alpha_{\\lambda} \\leq \\lambda\\eps(e^{\\eps}-1) + \\lambda^2\\eps^2e^{2\\eps}/2.\n\\end{align*}\n  \\end{lem_appendix}",
    "plain": "在任意有限输出类型和共同严格正支撑上，双向纯 ε-DP（ε≥0）推出所有 λ>0 的隐私损失对数矩不超过 λε(exp ε-1)+λ²ε²exp(2ε)/2。先证反向 KL 非负及 KL 上界，再应用 Mathlib 的 Hoeffding 引理。任意机制的最大矩界由对所有合法有向邻接对应用本命题得到。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3221,
+     "verdict": "ok",
+     "note": "Paper: \"Let $\\M$ be $\\eps$-differentially private. Then for any $\\lambda > 0$, $\\M$ satisfies $\\alpha_{\\lambda} \\leq \\lambda\\eps(e^{\\eps}-1) + \\lambda^2\\eps^2e^{2\\eps}/2$.\" The right-hand side is term-for-term the printed one (including the e^{2ε} factor and the /2), and λ>0 is strict as printed. Requiring the DP inequality in both directions is exactly what the paper's definition gives for the symmetric notion of adjacency (the proof uses |Z| ≤ ε), so it is not an extra restriction; P=Q, ε=0 shows the hypothesis is satisfiable and all masses are positive so no log 0 or division by 0 occurs.",
+     "readback": "For any finite outcome type and any two strictly positive probability laws P,Q, and any ε ≥ 0 such that P(S) ≤ e^ε Q(S) and Q(S) ≤ e^ε P(S) for every subset S (pure ε-DP in both directions), every real t>0 satisfies α(P,Q;t) = log Σ_r P(r)(P(r)/Q(r))^t ≤ t·ε·(e^ε−1) + t²·ε²·e^{2ε}/2.",
+     "at": "2026-12-13T12:50:03Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3221,
+    "at": "2026-12-13T12:50:03Z",
+    "module": "Audit.A3221",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "gengmj",
@@ -240554,7 +240668,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-13T12:50:03Z"
   },
   "A3221.claim_5": {
    "id": "A3221.claim_5",
@@ -240564,12 +240679,22 @@
    "label": "Theorem D.1",
    "original": "\\begin{thm_appendix}[Gupta et al.~\\cite{GuptaLMRT10}]\n\\label{thm:hyperparameters}\nLet $M$ be an $\\eps$ -differentially private mechanism\nsuch that for a query function $q$ with sensitivity 1,\nand a parameter $Q$, it holds that $\\Pr_{r \\sim M(d)}[q(d, r) \\geq Q] \\geq p$ for\nsome $p \\in (0, 1)$. Then for any $\\delta  > 0$ and any $\\eps' \\in\n(0,\\frac 1 2)$, there is a mechanism $M'$ which satisfies the following\nproperties:\n\\begin{itemize}\n\\item $\\Pr_{r \\sim M'(d)}\\left[q(d, r) \\geq Q - \\frac{4}{\\eps'}\\log\n(\\frac{1}{\\eps'\\delta p})\\right] \\geq 1 - \\delta$.\n\\item $M'$ makes $(\\frac{1}{\\eps'\\delta p})^2 \\log\n(\\frac{1}{\\eps'\\delta p})$ calls to $M$.\n\\item $M'$ is $(\\eps + 8 \\eps')$-differentially private.\n\\end{itemize}\n\\end{thm_appendix}",
    "plain": "对任意可测输出空间、对称邻接、纯 ε-DP 机制和敏感度 1 的可测评分，若每个数据库的成功概率至少 p∈(0,1)，则任意 0<δ<1、0<ε′<1/2 下存在搜索机制，成功阈值损失为 (4/ε′)log(1/(ε′δp))，成功概率至少 1−δ，隐私为 ε+8ε′。搜索机制由原机制的独立调用及独立高斯随机种子构成，数据库依赖只通过原机制输出及评分函数输入。调用次数采用 Nat.ceil 向上取整读法：m = Nat.ceil ((1/(ε′δp))² log(1/(ε′δp)))。原文的实数调用次数在此按整数预算解释，避免要求自然数与一般实数表达式精确相等。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3221,
+     "verdict": "ok",
+     "note": "Paper: \"Then for any $\\delta  > 0$ and any $\\eps' \\in (0,\\frac 1 2)$, there is a mechanism $M'$ ... $M'$ makes $(\\frac{1}{\\eps'\\delta p})^2 \\log (\\frac{1}{\\eps'\\delta p})$ calls to $M$ ... $M'$ is $(\\eps + 8 \\eps')$-differentially private.\" The threshold Q−(4/ε')log(1/(ε'δp)), the success probability 1−δ, the call count (integer ceiling of the printed real count) and the privacy cost ε+8ε' are all as printed — notably the translator did not silently upgrade to the stronger max(ε,8ε') mentioned in the following remark. Realising M' as m i.i.d. calls to M plus internal randomness and measurable post-processing is a faithful reading of \"makes that many calls to M\"; δ<1 only drops the vacuous regime (for δ≥1 the accuracy bound is trivial and a constant run works), and ε'δp<1/2 keeps log(1/(ε'δp))>0 so no junk values arise. This theorem is the paper's restatement of Theorem 10.2 of Gupta et al., i.e. a result quoted from another paper, so it is not counted among the paper's own numbered res",
+     "readback": "For any symmetric adjacency relation, any family of probability measures M(d), any measurable query score(d,r) of sensitivity 1 in the database, any ε ≥ 0 with M pure ε-DP, any threshold Q and p∈(0,1) such that Pr_{M(d)}[score(d,·) ≥ Q] ≥ p for every d, and any δ∈(0,1), ε'∈(0,1/2), there exist a natural m equal to ⌈(1/(ε'δp))²·log(1/(ε'δp))⌉ and a measurable post-processing rule run such that the mechanism drawing m i.i.d. samples from M(d) plus one standard Gaussian and applying run(score(d)) satisfies Pr[score(d,·) ≥ Q − (4/ε')log(1/(ε'δp))] ≥ 1−δ for every d and is (ε+8ε')-differentially private (δ=0).",
+     "at": "2026-12-13T12:50:03Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "该结果引自 Gupta 等 Theorem 10.2。尚缺独立的随机停止及指数机制采样器形式化；当前采用 Nat.ceil 整数调用预算，仍需证明相应成功率及隐私保证。"
+   "open": "该结果引自 Gupta 等 Theorem 10.2。尚缺独立的随机停止及指数机制采样器形式化；当前采用 Nat.ceil 整数调用预算，仍需证明相应成功率及隐私保证。",
+   "frozen_at": "2026-12-13T12:50:03Z"
   },
   "A3222.claim_1": {
    "id": "A3222.claim_1",
