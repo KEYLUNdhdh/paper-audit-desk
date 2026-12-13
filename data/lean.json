@@ -37537,6 +37537,99 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3058": {
+   "id": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "issue": 3058,
+   "at": "2026-12-13T08:40:39Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Conjecture 1.2",
+     "why": "著名的 Erdős–Turán 猜想（若 $\\sum_{n \\in A} 1/n = \\infty$ 则 $A$ 含任意长度等差数列），属于文中引言提及的未解决公开猜想，并非待证结论。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "非对称 Balog–Szemerédi–Gowers 引理（正文无证明，直接引用 Tao–Vu 专著 [TV06, Lemma 2.35]），陈述依赖非形式渐近记号 $\\lesssim, \\gtrsim, N^{O(\\mu)}$ 及随行变化的隐含常数，且 Mathlib v4.36.0 尚无非对称 BSG 定理。"
+    },
+    {
+     "label": "Theorem 2.5",
+     "why": "有限特征 Freiman 定理（正文无证明，引用 Ruzsa [R99] 与 Sanders [S08]），陈述依赖非形式渐近记号 $N^{O(\\mu)}$ 与 $\\mu$-加法闭定义（$|B-B| \\lesssim N^{O(\\mu)} |B|$），Mathlib v4.36.0 尚无有限域向量空间上的 Ruzsa–Freiman 结构定理。"
+    },
+    {
+     "label": "Proposition 3.2",
+     "why": "大 cap set 谱 $\\Delta$ 的 $L^3$ 下界与基数估计 $N^3 \\lesssim |\\Delta| \\lesssim N^{3+3\\epsilon}$：命题依赖第 353 行全局非形式大集假设 $|A| \\gg 3^N / N^{1+\\epsilon}$、无强增量前提（未写入命题语句），以及 Definition 3.1 中在第 447 行临时调节隐含常数的非形式谱定义 $\\Delta = \\{x \\neq 0 : |\\hat{A}(x)| \\gtrsim \\rho^2\\}$。"
+    },
+    {
+     "label": "Proposition 3.3",
+     "why": "无强增量集谱的子空间交集界 $|\\Delta \\cap W| \\lesssim d N^{1+2\\epsilon}$ 与局部 $L^2$ 界：其陈述依赖 Definition 3.1 中隐含常数未固定的 $\\Delta$ 以及第 353 行的非形式大密度约定 $\\rho \\gg N^{-1-\\epsilon}$（而其核心精确 Plancherel 恒等式已作为 Proposition 8.2 在 claim_10 形式化）。"
+    },
+    {
+     "label": "Proposition 4.1",
+     "why": "大 cap set 谱大对称子集 $\\Delta'$ 的加法能量下界 $E(\\Delta') \\gtrsim |\\Delta|^4 / N^{5+5\\epsilon}$：依赖非形式大 cap set 约定、Definition 3.1 的隐含常数谱及 Proposition 3.2 的上下界（其核心离散傅里叶正交引理 Proposition 4.2 已作为 claim_6 形式化）。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "why": "大无强增量 cap set 的谱不满足加法平滑性：陈述依赖 Definition 5.2 中的非形式记号 $E_8(\\Delta) \\gg N^{15+\\sigma}$ 及隐含常数谱，且其正文证明直接调用印刷版不成立的 Lemma 5.6（claim_8，已证伪）。"
+    },
+    {
+     "label": "Lemma 5.5",
+     "why": "从谱 $\\Delta$ 无放回随机抽取 $d \\sim N^{1-\\epsilon}$ 个元素时零化度 $\\ge k$ 的概率界 $\\lesssim 2^{-k}$：依赖随证明第 754 行动态选取的渐近常数 $d \\ll N^{1-\\epsilon}$ 及 Proposition 3.3 的非形式谱稀疏界，且未在陈述中固定无放回抽样的 $d$ 与 $\\epsilon$ 常数。"
+    },
+    {
+     "label": "Proposition 6.1",
+     "why": "断言大无强增量 cap set 的谱 $\\Delta$ 含有一个强度为 $O(\\epsilon)$ 的稳健非加法平滑子集 $\\Delta'$：陈述依赖“稳健非加法平滑集”中全部四条非形式渐近记号（$\\lesssim, \\gtrsim, O(\\epsilon)$），且正文证明直接依赖基于有误 Lemma 5.6 的 Lemma 5.3。"
+    },
+    {
+     "label": "Proposition 6.3",
+     "why": "断言强度 $\\delta$ 的稳健非加法平滑集 $\\Delta$ 存在高度 $\\alpha \\ge 0$、模糊度 $O(\\delta)$ 的加法结构 $(\\Delta, G, D)$：Definition 6.2 中的 $\\sim N^{1+\\alpha}$、$|G| \\sim N^{6-\\alpha-\\eta}$ 全部采用未量化隐含常数及随行变化的 $O(\\delta)$ 渐近记号，无法无歧义还原为单一精确量化命题。"
+    },
+    {
+     "label": "Lemma 6.5",
+     "why": "加法结构迭代降高引理（要么具有礼让度 $\\mu$，要么存在高度 $\\beta-1 < \\alpha-\\mu$、模糊度 $O(\\eta)$ 的新结构）：完全建立在 Definition 6.2 与 Definition 6.4 的非形式 $\\sim, \\lesssim, O(\\eta)$ 渐近结构定义之上，且隐含常数随迭代次数变化。"
+    },
+    {
+     "label": "Corollary 6.6",
+     "why": "反复迭代 Lemma 6.5 获得模糊度与礼让度均为 $\\mu \\lesssim 1/\\log(1/\\eta)$ 的加法结构：直接依赖 Lemma 6.5 及随迭代增长的隐含常数记号（文中还存在印刷笔误：将输出结构重名记为 $(\\Delta, G, D)$）。"
+    },
+    {
+     "label": "Lemma 6.7",
+     "why": "从具有高度 $\\alpha$ 与礼让度 $\\mu$ 的加法结构抽取稠密块 $B \\subset \\Delta$ 与 $H \\subset B \\times B$：完全依赖 Definition 6.2/6.4 的非形式渐近记号 $N^{O(\\mu)}, \\gtrsim$ 及第 290 行“通用常数逐行变化”的约定。"
+    },
+    {
+     "label": "Lemma 6.8",
+     "why": "将稳健非加法平滑集分解为两两不交块 $B_1, \\dots, B_K$ 使 $G \\subset \\bigcup B_j \\times B_j$：证明迭代调用 Proposition 6.3、Corollary 6.6、Lemma 6.7 及二进抽屉原理，全部条件与结论以未量化的 $\\sim, \\lesssim, \\gtrsim, O(\\mu)$ 渐近记号表述。"
+    },
+    {
+     "label": "Lemma 6.9",
+     "why": "关于 $\\mu$-满风格化 $\\rho$-结构（$\\tau$-energetic 且具 $\\mu$-礼让度）抽取 $f(\\mu)$-加法闭集 $K$ 的引理：依赖正文第 1067–1083 行的非形式渐近定义及未证的外部非对称 Balog–Szemerédi–Gowers 引理（Lemma 2.4）。"
+    },
+    {
+     "label": "Theorem 6.10",
+     "why": "稳健非加法平滑集的主结构定理：全文长达一页且通篇使用逐行变化的 $f(\\mu), O(\\mu), \\sim, \\lesssim, \\gtrsim$ 渐近记号（同时存在局部索引笔误 $1 \\le j \\le m$ 混写 $M$），证明依赖 Lemma 6.8、Lemma 6.9 及外部非对称 BSG 引理（Lemma 2.4）。"
+    },
+    {
+     "label": "Theorem 7.1",
+     "why": "无强增量大 cap set 谱的结构定理（存在维数 $N^{f(\\epsilon)}$ 的子空间 $H$ 与子集 $\\Lambda$ 使 $\\lambda + H_\\lambda \\subseteq \\Delta$ 两两不交且任意 $d$ 维子空间至多含 $d N^{f(\\epsilon)}$ 个 $\\Lambda$ 元素）：依赖非形式渐近函数 $f(\\epsilon)$、外部 Freiman 定理（Theorem 2.5）、Proposition 3.3 与 Theorem 6.10。"
+    },
+    {
+     "label": "Conjecture 9.1",
+     "why": "第 9 节末尾提出的高效非对称 Balog–Szemerédi–Gowers 猜想，属于未解决公开猜想（且使用未量化 $N^{O(\\sigma)}$ 记号），并非待证结论。"
+    },
+    {
+     "label": "Conjecture 9.2",
+     "why": "第 9 节末尾提出的无迭代直接获得 $N^{O(\\sigma)}$ 礼让度加法结构的公开猜想，并非待证结论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -177293,6 +177386,314 @@
     "at": "2026-12-13T08:40:01Z",
     "module": "Audit.A3059",
     "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_1": {
+   "id": "A3058.claim_1",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Theorem 1.1",
+   "original": "There exists an $\\epsilon > 0$, and $C < \\infty$ such that if $A \\subseteq F_3^N$ is a cap set, then $\\frac{|A|}{3^N} \\leq \\frac{C}{N^{1+\\epsilon}}$.",
+   "plain": "存在常数 $\\epsilon > 0$ 与实数 $C$，使得对任意正整数 $N \\ge 1$ 及 $\\mathbb{F}_3^N$ 中任意无三点共线子集（cap set，即不含两两互异且满足 $a+b+c=0$ 的三元组 $a,b,c \\in A$），均有 $|A|/3^N \\le C / N^{1+\\epsilon}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_2": {
+   "id": "A3058.claim_2",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Theorem 1.4",
+   "original": "There exists an $\\epsilon > 0$, and $C < \\infty$ such that if $A \\subseteq F_3^N$ is a cap set with no strong increments, then $\\frac{|A|}{3^N} \\leq \\frac{C}{N^{1+\\epsilon}}$.",
+   "plain": "存在常数 $\\epsilon > 0$ 与实数 $C$，使得对任意正整数 $N \\ge 1$ 及 $\\mathbb{F}_3^N$ 中任意无强增量（对每个余维数 $d \\le N/2$ 的仿射子空间 $V$ 均有 $|A \\cap V|/|V| \\le \\rho + 20 d \\rho / N$，其中 $\\rho = |A|/3^N$）的 cap set $A$，均有 $|A|/3^N \\le C / N^{1+\\epsilon}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_3": {
+   "id": "A3058.claim_3",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 2.1",
+   "original": "Let $S$ and $T$ be finite sets and $\\rho$ a map $\\rho: S \\longrightarrow T$. Let $P$ be the set of pairs $P = \\{(s_1, s_2): \\rho(s_1) = \\rho(s_2)\\}$. Then $|P| \\geq \\frac{|S|^2}{|T|}$.",
+   "plain": "设 $S, T$ 为有限集，$\\rho : S \\to T$ 为映射，$P = \\{(s_1, s_2) \\in S \\times S : \\rho(s_1) = \\rho(s_2)\\}$，则 $|P| \\ge |S|^2 / |T|$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_4": {
+   "id": "A3058.claim_4",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 2.2",
+   "original": "Let $(X,m)$ be a measure space with total measure $M$. Let $A_1, \\dots, A_k$ be measurable subsets of $X$ and $0 < \\rho < 1$ be a number (the density), so that $m(A_j) \\gtrsim \\rho M$ for each $j$. Suppose $k \\gg \\frac{1}{\\rho}$. Then $\\sum_{j=1}^k \\sum_{l \\neq j} m(A_j \\cap A_l) \\gtrsim k^2 \\rho^2 M$.",
+   "plain": "对任意下界系数 $c_1 > 0$，存在常数 $K > 0$ 与 $c_2 > 0$，使得对任意总测度有限的测度空间 $(X, m)$（总测度 $M = m(X)$）、任意 $0 < \\rho < 1$ 及任意满足 $k \\ge K/\\rho$ 的 $k$ 个可测子集 $A_1, \\dots, A_k \\subseteq X$，若每个 $A_j$ 满足 $m(A_j) \\ge c_1 \\rho M$，则 $\\sum_{j=1}^k \\sum_{l \\neq j} m(A_j \\cap A_l) \\ge c_2 k^2 \\rho^2 M$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_5": {
+   "id": "A3058.claim_5",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 2.3",
+   "original": "Let $M_1, \\dots, M_K > 0$ be real numbers and let $R > 0$ be a real number. Suppose that $M_j \\leq R N^\\mu$ for each $j$ and suppose that $\\sum_{j=1}^K M_j \\geq R K N^{-\\mu}$. Then there exists a subset $J$ of $\\{1, \\dots, K\\}$ with $|J| \\gtrsim N^{-O(\\mu)} K$ so that for each $j \\in J$, we have $M_j \\gtrsim N^{-O(\\mu)} R$.",
+   "plain": "存在通用正常数 $c_1, c_2, C_1, C_2 > 0$，使得对任意正实数 $N > 0, R > 0$、实数 $\\mu$、自然数 $K$ 及正实数 $M_1, \\dots, M_K > 0$，若对每个 $j$ 有 $M_j \\le R N^\\mu$ 且 $\\sum_{j=1}^K M_j \\ge R K N^{-\\mu}$，则存在子集 $J \\subseteq \\{1, \\dots, K\\}$ 满足 $|J| \\ge c_1 N^{-C_1 \\mu} K$ 且对每个 $j \\in J$ 有 $M_j \\ge c_2 N^{-C_2 \\mu} R$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_6": {
+   "id": "A3058.claim_6",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 4.2",
+   "original": "Let $x_1, x_2, x_3,$ and $x_4$ be non-zero elements of $F_3^N$. Then the expression $\\sum_{y \\in F_3^N} \\prod_{\\alpha=1}^4 (1_{H_{x_\\alpha}}(y) - \\frac{1}{3}) \\lesssim 3^N$. Moreover it vanishes unless an equality of the form $\\pm x_1 \\pm x_2 \\pm x_3 \\pm x_4 = 0$ holds.",
+   "plain": "存在通用正常数 $C > 0$，使得对任意 $N \\in \\mathbb{N}$、$\\mathbb{F}_3^N$ 中任意四个非零向量 $x_1, x_2, x_3, x_4$ 以及分别以 $x_\\alpha$ 为法向量的仿射超平面 $H_{x_\\alpha} = \\{y \\in \\mathbb{F}_3^N : y \\cdot x_\\alpha = c_\\alpha\\}$，和式 $\\sum_{y \\in \\mathbb{F}_3^N} \\prod_{\\alpha=1}^4 (1_{H_{x_\\alpha}}(y) - 1/3)$ 不超过 $C \\cdot 3^N$；并且若不存在符号选择 $s_1, s_2, s_3, s_4 \\in \\{1, -1\\}$ 使得 $\\sum_{\\alpha=1}^4 s_\\alpha x_\\alpha = 0$，则该和式严格等于 $0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_7": {
+   "id": "A3058.claim_7",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1",
+   "original": "Let $m > 2$. Then $\\frac{E_4(\\Delta)^{m-1}}{|\\Delta|^{m-2}} \\leq E_{2m}(\\Delta)$. Suppose $m > 3$. Then $\\frac{E_8(\\Delta)^{\\frac{m-1}{3}}}{|\\Delta|^{\\frac{m-4}{3}}} \\leq E_{2m}(\\Delta)$.",
+   "plain": "对任意 $N \\in \\mathbb{N}$、子集 $\\Delta \\subseteq \\mathbb{F}_3^N$ 及自然数 $m$（其中 $E_{2m}(\\Delta)$ 为满足 $x_1+\\dots+x_m = x_{m+1}+\\dots+x_{2m}$ 的 $2m$-元组个数）：若 $m > 2$，则 $E_4(\\Delta)^{m-1} / |\\Delta|^{m-2} \\le E_{2m}(\\Delta)$；若 $m > 3$，则 $E_8(\\Delta)^{(m-1)/3} / |\\Delta|^{(m-4)/3} \\le E_{2m}(\\Delta)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_8": {
+   "id": "A3058.claim_8",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Lemma 5.6",
+   "original": "A set $S$ of size $d$ and nullity $k$ has $E_{2m}(S) \\lesssim C_m k^{2m}$.",
+   "plain": "按印刷版形式化 Section 5 末尾无标号引理（Lemma 5.6）：对每个 $m \\ge 1$，存在仅依赖于 $m$ 的常数 $C_m$，使得 $\\mathbb{F}_3^N$ 中任意基数为 $d$、零化度为 $k$（即 $\\dim(\\operatorname{span}(S)) = d - k$）的子集 $S$ 满足 $E_{2m}(S) \\le C_m k^{2m}$。该印刷版陈述不成立：文中将 $E_{2m}(S)$ 定义为所有满足 $x_1+\\dots+x_m = x_{m+1}+\\dots+x_{2m}$ 的 $2m$-元组数（包含全部平凡对角元组 $(x_1,\\dots,x_m,x_1,\\dots,x_m)$），故恒有 $E_{2m}(S) \\ge |S|^m = d^m$；取 $m=2, k=1$ 以及 $S = \\{e_0, \\dots, e_{N-1}, 2e_0\\} \\subseteq \\mathbb{F}_3^N$（基数 $d=N+1$，张成维数 $N$，零化度 $k=1$），随着 $N$ 增大有 $E_4(S) \\ge (N+1)^2 \\to \\infty$，不可能被与 $d$ 无关的常数 $C_2 \\cdot 1^4 = C_2$ 所控制（在 $k=0$ 时更有 $E_{2m}(S) \\ge d^m > 0 = C_m \\cdot 0^{2m}$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_9": {
+   "id": "A3058.claim_9",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 8.1",
+   "original": "$\\sum_{x \\in F_3^N} |\\hat{A}(x)|^2 = 3^{-N} |A|$.",
+   "plain": "对任意 $N \\in \\mathbb{N}$ 及子集 $A \\subseteq \\mathbb{F}_3^N$，记 $\\hat{A}(x) = 3^{-N} \\sum_{a \\in A} e(a \\cdot x)$，则 Plancherel 恒等式 $\\sum_{x \\in \\mathbb{F}_3^N} |\\hat{A}(x)|^2 = 3^{-N} |A|$ 成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_10": {
+   "id": "A3058.claim_10",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 8.2",
+   "original": "$\\sum_{h \\in H} |\\hat{A}(h)|^2 = |H| 3^{-2N} \\sum_{v \\in V} |A_{H,v}|^2$. Moreover $\\sum_{h \\neq 0 \\in H} |\\hat{A}(h)|^2 = |H| 3^{-2N} \\sum_{v \\in V} (|A_{H,v}| - \\frac{|A|}{|H|})^2$.",
+   "plain": "设 $H \\le \\mathbb{F}_3^N$ 为线性子空间，$H^\\perp$ 为其零化子，$V \\le \\mathbb{F}_3^N$ 为与 $H$ 同维且满足 $V + H^\\perp = \\mathbb{F}_3^N$ 的子空间，纤维定义为 $A_{H,v} = A \\cap (H^\\perp + v)$。则对任意 $A \\subseteq \\mathbb{F}_3^N$ 有 $\\sum_{h \\in H} |\\hat{A}(h)|^2 = |H| 3^{-2N} \\sum_{v \\in V} |A_{H,v}|^2$，且 $\\sum_{h \\in H, h \\neq 0} |\\hat{A}(h)|^2 = |H| 3^{-2N} \\sum_{v \\in V} (|A_{H,v}| - |A|/|H|)^2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3058.claim_11": {
+   "id": "A3058.claim_11",
+   "form": "A3058",
+   "paper": "1101.5851",
+   "user": "lizaixi01",
+   "label": "Proposition 8.3",
+   "original": "With $H$, $K$, $V$, and $W$ as above, $\\sum_{k \\neq 0 \\in K} |\\hat{A}(k)|^2 = \\sum_{h \\neq 0 \\in H} |\\hat{A}(h)|^2 + \\frac{1}{|H|} \\sum_{v \\in V} \\sum_{k \\neq 0 \\in K / H} |\\hat{A}_{H,v}(k)|^2$.",
+   "plain": "设 $H \\le K \\le \\mathbb{F}_3^N$，$V$ 与 $H$ 同维且 $V + H^\\perp = \\mathbb{F}_3^N$，$W$ 与 $K$ 同维且 $W + K^\\perp = \\mathbb{F}_3^N$ 且 $V \\le W$。对 $v \\in V$ 及 $w \\in \\mathbb{F}_3^N / H$ 定义纤维傅里叶变换 $\\hat{A}_{H,v}(w) = (|H|/3^N) \\sum_{a \\in A_{H,v}} e((a - v) \\cdot w)$。则对任意 $A \\subseteq \\mathbb{F}_3^N$ 有 $\\sum_{k \\in K, k \\neq 0} |\\hat{A}(k)|^2 = \\sum_{h \\in H, h \\neq 0} |\\hat{A}(h)|^2 + |H|^{-1} \\sum_{v \\in V} \\sum_{k \\in K/H, k \\neq 0} |\\hat{A}_{H,v}(k)|^2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3058,
+    "at": "2026-12-13T08:40:39Z",
+    "module": "Audit.A3058",
+    "name": "prove_claim_11",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
