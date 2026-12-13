@@ -58014,6 +58014,39 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3381": {
+   "id": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "issue": 3381,
+   "at": "2026-12-13T15:53:32Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1",
+     "why": "同调表述无法逐字编码：H_{2k}(P^m×P^n;Z) 以 [P^{k-i}×P^i] 为基、子簇基本类与 representable 谓词在 Mathlib 无对应 API（奇异同调在乘积射影空间上的计算、基本类交理论均缺失），且该定理是引自 Huh 2012 Theorem 20 的外部结果。Theorem 3（claim_1）已在拟阵侧直接编码，这条单独的同调刻画因缺关键定义放进 skipped。"
+    },
+    {
+     "label": "Remark 2",
+     "why": "shellable 的定义与 IN(M)、BC(M) 为纯 shellable 复形断言引自 Björner，Mathlib 无抽象单纯复形的 facet、纯性与 shellable 序理论，逐字编码需自建整套 facet 序 API。Remark 中 h 向量非负这一推论已含在 claim_1 的 LogConcNN 非负部分，故只缺 shellable 断言本身。"
+    },
+    {
+     "label": "Remark 5",
+     "why": "内容为引理级外部引用（Bjorner Theorem 7.3.4：纯复形是 matroid complex 当且仅当每个顶点序都诱导 shelling）与外部例子（单纯多胞形维数≥20 时 f 向量单峰性已失败，引 Billera-Lee），论文内无证明且 shelling API 缺失，按上条原因同缺关键定义，点名放进 skipped。"
+    },
+    {
+     "label": "Varchenko conjecture (unnumbered Var environment)",
+     "why": "证明段中的 starred 环境：master function φ_u 的临界点全非退化且个数为 (-1)^r χ_A(1)，引 Varchenko（实情形）与 Orlik-Terao（一般情形）外部结果。Mathlib 无超平面构型 master function 与临界点理论，无法逐字编码；该结果只用在 claim_1 的证明内部，claim_1 本身已在拟阵侧编码并标 open。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -360220,6 +360253,402 @@
      "effort": "max"
     }
    }
+  },
+  "A3381.claim_1": {
+   "id": "A3381.claim_1",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Theorem 3",
+   "original": "Let M be a matroid representable over a field of characteristic zero. (i) The h-vector of the matroid complex of M is a log-concave sequence of nonnegative integers with no internal zeros. (ii) The h-vector of the broken circuit complex of M is a log-concave sequence of nonnegative integers with no internal zeros.",
+   "plain": "编码：I 为 Fin n 上的独立集谓词，IsMatroidIndep 为空集独立、遗传、交换三公理（拟阵独立集公理）；RepCharZero 为存在特征零域 K 与向量族 v : Fin n → (Fin d → K)，使对一切 S，I S 当且仅当 S 的限制族线性无关。π 为单射标号，即 E 的全序（BC 相对序定义，序无关性已在引言声明）；brokenCirc π C 为删去 π-最小元后的回路，编码为过滤掉小于等于最小标号的元，单射下与删最小编一致。fIN I i、fBC I π i 为基数 i 的面个数（原文 f_i 数 (i-1) 维面，即 i 元子集）；rankOf I 为最大独立集基数（原文秩 r+1），hVec 由多项式恒等式反演公式给出（见 claim_8 至 claim_10）。LogConcNN 含非负性与 e_{i-1}e_{i+1}≤e_i^2，NoInternalZeros 照引言定义。量词对所有 n、I、π 全称。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：论文证明经 Theorem 1（同调基本类，见 skipped）、critical points 簇的基本类几何公式（引 Denham-Garrousian-Schulze 与 HuhML external 结果）、Brylawski 的两个外部定理、一致性转移到复数域与 decone 约化，Mathlib 均无对应理论。已试反例范围：退化窄情形均无冲突——环拟阵 BC 弱形式已证（claim_7），秩 0 与秩 1 环拟阵、均匀拟阵常数 h 序列（claim_15）均满足弱结论；一般情形无有限反例迹象，但也无从在 Mathlib 内拼装证明。"
+  },
+  "A3381.claim_2": {
+   "id": "A3381.claim_2",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Corollary 4",
+   "original": "Let M be a matroid representable over a field of characteristic zero. (i) The f-vector of the matroid complex of M is a strictly log-concave sequence of nonnegative integers with no internal zeros. (ii) The f-vector of the broken circuit complex of M is a strictly log-concave sequence of nonnegative integers with no internal zeros.",
+   "plain": "编码同 claim_1；严格对数凹照 Corollary 前的展示式：对 1≤i≤r（即 1≤i<rank）有 f_{i-1}f_{i+1}<f_i^2。照印刷版全称书写，不补无环限定。此印刷版为假并已证伪：Fin 3 上 I(S) 当且仅当 0 不在 S（向量 0,e1,e2 在 Q^2 上可表，rank=2），回路 {0} 的 broken circuit 为空集，故 BC 空、f 全零，i=1 处严格不等式为 0<0。论文证明自己的约化段亦注明有环时 BC 为空，但那只对 Theorem 3 的弱结论无碍，对本条严格版不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3381,
+    "at": "2026-12-13T15:53:32Z",
+    "module": "Audit.A3381",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3381.claim_3": {
+   "id": "A3381.claim_3",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Corollary 6",
+   "original": "The h-sequence of the reliability polynomial of a connected graph is a log-concave sequence of nonnegative integers with no internal zeros.",
+   "plain": "编码：G 为 Fin v 上 SimpleGraph 且连通；relF G i 为删去 i 条边后仍连通的边子集个数（原文 reliability 的 f_i）；relD 为 e-(v-1)；relH 由 hVec 公式从 relF 反演（与 Rel_G(p)=p^{v-1}Σh_i(1-p)^i 展开一致），序列长 relD。量词对所有连通图全称。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：论文论证是 reliability 的 h 序列即 cocycle 拟阵的 h 向量、cocycle 拟阵在任一域上可表、再用 Theorem 3。Mathlib 无图的 cocycle 拟阵与该多项式恒等式的对应证明，无法在 Lean 内拼装。已核对的退化情形：单点连通图 relD=0、连通图 f_0=1（claim_14）均与结论相容，未发现冲突迹象。"
+  },
+  "A3381.claim_4": {
+   "id": "A3381.claim_4",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Corollary 7",
+   "original": "The coefficients of the chromatic polynomial of a graph form a sign-alternating strictly log-concave sequence of integers with no internal zeros.",
+   "plain": "照印刷版读法编码：χ_G(q) 为 q 色真染色数（coloringCount），系数按次数至多 v 的多项式 Σ_{i=0}^v c_i q^{v-i} 写出（条件式编码：对满足恒等式的任一整数系数列 c 断言结论）；sign-alternating 编码为 (-1)^i c_i≥0；strictly log-concave 照展示式对全部内点 1≤i<v 要求 |c_{i-1}||c_{i+1}|<c_i^2，包括尾部零系数（论文在 chromatic 小节自陈 χ_G 仅差因子 q^c 依赖于 cycle matroid，断连时尾部确有零）。此读法下印刷版为假并已证伪：Fin 3 上单边加孤立点图，χ=q^2(q-1)，c=(1,-1,0,0)，i=2 处 1·0<0 不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3381,
+    "at": "2026-12-13T15:53:32Z",
+    "module": "Audit.A3381",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3381.claim_5": {
+   "id": "A3381.claim_5",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Corollary 7 (intended)",
+   "original": "The coefficients of the chromatic polynomial of a graph form a sign-alternating strictly log-concave sequence of integers with no internal zeros. (intended: strict inequality only at indices with c_i nonzero)",
+   "plain": "作者本意读法（与 claim_4 并存）：仅把严格不等式限于 c_i≠0 的内点，其余同 claim_4。断连图尾部的零系数位置不再要求严格不等式。c=(1,-1,0,0) 满足此版。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：需无环版 Corollary 4（claim_16）加 Whitney 系数等于 BC 无 broken circuit 子集计数，Mathlib 无 cycle matroid 与 Whitney 数对应。本意版在单边加孤立点例子上已验算成立（claim_4 的 refute 证明中已算出 χ=q^2(q-1)），一般情形无反例迹象，但证明不在 Mathlib 内。"
+  },
+  "A3381.claim_6": {
+   "id": "A3381.claim_6",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Proof step: loop implies BC empty",
+   "original": "If M has a loop, then the reduced characteristic polynomial of M is zero (Reduction to simple matroids); every subset contains the broken circuit empty set, so BC(M) is empty and f_i(BC(M))=0 for all i.",
+   "plain": "I 满足独立集公理且单点集 {x} 不独立时，{x} 为回路、其 broken circuit 为空，故任意 S 都不是 BC 面，fBC 在所有 i 处为 0。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3381,
+    "at": "2026-12-13T15:53:32Z",
+    "module": "Audit.A3381",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3381.claim_7": {
+   "id": "A3381.claim_7",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Proof step: loop case of Theorem 3 for BC",
+   "original": "For a loop matroid the BC h-vector is the zero sequence, which is log-concave (weakly) with no internal zeros (Theorem 3, case analysis via claim_6).",
+   "plain": "由 claim_6 得 fBC 全零，从而 hVec 全零；零序列满足弱对数凹（0≤0）与无内部零点（前提 e_i≠0 永假）。注意同一零序列不满足 Corollary 4 的严格版，见 claim_2。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3381,
+    "at": "2026-12-13T15:53:32Z",
+    "module": "Audit.A3381",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3381.claim_8": {
+   "id": "A3381.claim_8",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Proof step: hVec at 0",
+   "original": "sum_{i=0}^{r+1} f_i (q-1)^{r+1-i} = sum_{i=0}^{r+1} h_i q^{r+1-i} (definition of h-vector)",
+   "plain": "hVec 公式在 i=0 处：h_0=f_0。已 prove（一项求和）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3381,
+    "at": "2026-12-13T15:53:32Z",
+    "module": "Audit.A3381",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3381.claim_9": {
+   "id": "A3381.claim_9",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Proof step: hVec at 1",
+   "original": "sum_{i=0}^{r+1} f_i (q-1)^{r+1-i} = sum_{i=0}^{r+1} h_i q^{r+1-i} (definition of h-vector)",
+   "plain": "hVec 公式在 i=1 处：h_1=f_1-d·f_0，其中 d 为序列长度参数（原文 r+1）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3381,
+    "at": "2026-12-13T15:53:32Z",
+    "module": "Audit.A3381",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3381.claim_10": {
+   "id": "A3381.claim_10",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Proof step: hVec at d",
+   "original": "sum_{i=0}^{r+1} f_i (q-1)^{r+1-i} = sum_{i=0}^{r+1} h_i q^{r+1-i} (definition of h-vector)",
+   "plain": "hVec 公式在 i=d 处：组合数 C(d-j,d-j)=1，故 h_d=Σ_j (-1)^{d-j} f_j。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3381,
+    "at": "2026-12-13T15:53:32Z",
+    "module": "Audit.A3381",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3381.claim_11": {
+   "id": "A3381.claim_11",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Proof step: fIN at 0",
+   "original": "f_0 is one (f-vector paragraph: f_0 is one, f_1 is the number of vertices)",
+   "plain": "基数 0 的独立集恰为 ∅ 一个（空集独立公理），故 fIN I 0=1。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3381,
+    "at": "2026-12-13T15:53:32Z",
+    "module": "Audit.A3381",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3381.claim_12": {
+   "id": "A3381.claim_12",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Proof step: loopless implies fBC at 0",
+   "original": "BC(M) contains the empty face when M is loopless (empty set contains no broken circuit iff every circuit has at least two elements)",
+   "plain": "无环（每个单点集独立）时每个回路至少两元，broken circuit 非空，故 ∅ 为唯一基数 0 的 BC 面，fBC I π 0=1。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3381,
+    "at": "2026-12-13T15:53:32Z",
+    "module": "Audit.A3381",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3381.claim_13": {
+   "id": "A3381.claim_13",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Proof step: edgeless graph colorings",
+   "original": "chi_G(q) = the number of proper colorings of G using q colors (chromatic polynomial definition)",
+   "plain": "无边时任意函数 Fin v → Fin q 都是真染色，coloringCount=q^v。已 prove（子类型与函数类型等价）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3381,
+    "at": "2026-12-13T15:53:32Z",
+    "module": "Audit.A3381",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3381.claim_14": {
+   "id": "A3381.claim_14",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Proof step: reliability f0 for connected graph",
+   "original": "f_0 is one (reliability subsection: f_i is the number of cardinality i sets of edges whose removal does not disconnect G; for example f_0 is one)",
+   "plain": "连通图删 0 条边仍连通，基数 0 的边子集恰为空集，relF G 0=1。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3381,
+    "at": "2026-12-13T15:53:32Z",
+    "module": "Audit.A3381",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3381.claim_15": {
+   "id": "A3381.claim_15",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Proof step: constant one sequence",
+   "original": "if M is the uniform matroid of rank r+1 with r+2 elements, then h_i(IN(M)) = h_i(BC(M)) = 1 for i=1,...,r (example after the proof)",
+   "plain": "序列层面：恒为 1 的序列在任意长度 d 下满足弱对数凹（1·1≤1）与无内部零点（无零元）。已 prove；均匀拟阵的 h 值本身未单独立条（其 BC 侧 h_{r+1}=0，见论文 Brylawski I 段恒等式）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3381,
+    "at": "2026-12-13T15:53:32Z",
+    "module": "Audit.A3381",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3381.claim_16": {
+   "id": "A3381.claim_16",
+   "form": "A3381",
+   "paper": "1201.2915",
+   "user": "ff66ccff",
+   "label": "Corollary 4 (intended)",
+   "original": "Let M be a matroid representable over a field of characteristic zero, M loopless. (i) f-vector of matroid complex strictly log-concave. (ii) f-vector of BC(M) strictly log-concave. (intended: loopless hypothesis added)",
+   "plain": "作者本意读法（与 claim_2 并存）：仅增加无环假设 ∀x, I{x}，其余编码同 claim_2。claim_2 的环反例不适用此版。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：需 Theorem 3 加 Lenz Lemma 5.1 的 h 弱对数凹到 f 严格对数凹转移（论文引用 external 结果，其纯 shellable 条件在环的空复形失效），Mathlib 无 shellable 纯复形的 f/h 转移理论。已试情形：无环自由拟阵 f_i=C(n,i) 的严格不等式可由二项恒等式直接验算，无冲突迹象。"
   }
  }
 }
