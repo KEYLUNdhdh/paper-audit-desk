@@ -1659,7 +1659,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
         )
         self.assertEqual(len(res_fb), 2)
         self.assertTrue(all(r['existing'] and r['equiv']['ok'] for r in res_fb))
-        self.assertEqual(fallback_calls, ['61s1', '61s2'])
+        self.assertEqual(sorted(fallback_calls), ['61s1', '61s2'])
 
     def test_cherry_pick_batch_acceptance_paper_pruning_and_backup_spillover(self):
         # 1) 论文上下文裁剪：去掉 .bbl、% 注释、bibliography/tikz，超 30KB 时折叠 proof 但保留 theorem 陈述
@@ -1735,5 +1735,60 @@ class ReliabilityAndFastSharding(base.FlowBase):
             asks = ai_desk.chain(None)
             self.assertEqual(asks[0]('p'), 'backup_alt')
             self.assertEqual(used, ['backup_alt'])
+
+    def test_deadline_caps_http_timeout_and_incremental_snapshot_flushes_early(self):
+        # 1) _TLS.deadline 已过期时 call() 立刻抛 TimeoutError，不再发起 HTTP 请求
+        ai_desk.reset_providers()
+        seen_timeouts = []
+        with mock.patch.dict(os.environ, {'BACKUP_API_KEY': 'k', 'BACKUP_MODEL': 'qwen3.8-flash'}):
+            ai_desk._TLS.deadline = time.time() - 1
+            try:
+                with self.assertRaises(TimeoutError):
+                    ai_desk.call('backup', 'hi')
+            finally:
+                ai_desk._TLS.deadline = None
+
+            # 剩余 25 秒时，urlopen 的 timeout 会被截断到 <= 25s（不超过 90s/180s）
+            class _Resp:
+                def __enter__(self): return self
+                def __exit__(self, *a): pass
+                def read(self): return b'{"choices":[{"message":{"content":"ok"}}]}'
+
+            def fake_open(req, timeout=None):
+                seen_timeouts.append(timeout)
+                return _Resp()
+
+            ai_desk._TLS.deadline = time.time() + 25
+            try:
+                with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open):
+                    self.assertEqual(ai_desk.call('backup', 'hi'), 'ok')
+            finally:
+                ai_desk._TLS.deadline = None
+            self.assertTrue(seen_timeouts and seen_timeouts[0] <= 26)
+
+        # 2) _map_deadline 把 deadline 传递给子线程并并发执行
+        ai_desk._TLS.deadline = 12345.0
+        try:
+            got_dl = ai_desk._map_deadline([1, 2, 3], lambda x: getattr(ai_desk._TLS, 'deadline', None))
+        finally:
+            ai_desk._TLS.deadline = None
+        self.assertEqual(got_dl, [12345.0, 12345.0, 12345.0])
+
+        # 3) 增量落盘：同批里 1 条已完成时 out/ai.json 已被刷新，不必等整池跑完
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 80)
+        self.act('formalise 2501.00002', ONE_SHOT, 'bob', 81)
+        out = Path(self.tmp.name) / 'inc80'
+        snaps = []
+        orig_write = ai_desk.write
+
+        def spy_write(o, res):
+            if o is not None and res.get('partial'):
+                snaps.append(len(res.get('results') or []))
+            return orig_write(o, res)
+
+        with mock.patch.object(ai_desk, 'write', spy_write):
+            ai_desk.sweep(out, fetch=lambda url: PAPER,
+                          ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), workers=1, lane='fast')
+        self.assertIn(1, snaps)   # 第 1 份审核完成时就已经落盘了一次 partial snapshot
 
 

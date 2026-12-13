@@ -8,7 +8,7 @@ on:
     workflows: [lean]
     types: [completed]
   schedule:
-    - cron: '*/20 * * * *'
+    - cron: '*/10 * * * *'
   workflow_dispatch:
 
 concurrency:
@@ -47,7 +47,7 @@ jobs:
     if: ${{ needs.plan.outputs.shards != '0' }}
     runs-on: ubuntu-latest
     permissions: {}
-    timeout-minutes: 40
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
@@ -58,10 +58,11 @@ jobs:
       - uses: ./.github/actions/lean-sandbox
         with:
           build_audit: 'false'
-          restore_audit: ${{ vars.LEAN_LSP == '0' && 'true' || 'false' }}
+          # 注意：GHA 里空字符串 "" == '0' 会被强转为 0 == 0 判 true！用 format('x{0}', ...) 避免隐式类型转换
+          restore_audit: ${{ format('x{0}', vars.LEAN_LSP) == 'x0' && 'true' || 'false' }}
       - name: build needed Audit modules
-        # 常驻 Lean LSP 模式（默认开启）直接内存内联 Audit.* 源码核对，无需开工前 lake build（启动 0 秒）；仅在显式关闭 LSP 时才按需编译
-        if: ${{ vars.LEAN_LSP == '0' }}
+        # 常驻 Lean LSP 模式（默认开启）直接内存内联 Audit.* 源码核对，无需开工前 lake build（启动 0 秒）；仅在显式 LEAN_LSP=0 时才按需编译
+        if: ${{ format('x{0}', vars.LEAN_LSP) == 'x0' }}
         env:
           DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}
           DESK_AI_SECOND_BATCH: ${{ vars.DESK_AI_SECOND_BATCH }}
@@ -97,16 +98,16 @@ jobs:
           STRONG_MODEL: ${{ vars.STRONG_MODEL }}
           DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}         # 例如 review=48,hunt=32,second=160,proved=80,judge=24
           DESK_AI_WORKERS: ${{ vars.DESK_AI_WORKERS }}       # 每片同时做几件，默认 4
-          DESK_AI_BUDGET: ${{ vars.DESK_AI_BUDGET }}         # 每片总时长上限（秒），慢车道默认 1200（20 分钟）
-          DESK_AI_SECOND_BATCH: ${{ vars.DESK_AI_SECOND_BATCH }}  # 同论文打包盲写/等价每批条数，默认 5
+          DESK_AI_BUDGET: ${{ vars.DESK_AI_BUDGET }}         # 每片总时长上限（秒），慢车道默认 600（10 分钟）
+          DESK_AI_SECOND_BATCH: ${{ vars.DESK_AI_SECOND_BATCH }}  # 同论文打包盲写/等价每批条数，默认 8
           DESK_AI_HUNT_PAUSE: ${{ vars.DESK_AI_HUNT_PAUSE }}      # second 积压达到该数时暂停 hunt，默认 50
           DESK_AI_TRIAL_PAID_FIRST: ${{ vars.DESK_AI_TRIAL_PAID_FIRST || '1' }}  # 慢车道试错优先走百炼高速模型，避免高并发打爆免费池 429
           LEAN_LSP: ${{ vars.LEAN_LSP || '1' }}                   # 常驻断网 Lean 4 LSP 校验池（Mathlib 只加载一次，单次核验 ~0.2 秒）
           LEAN_LSP_WORKERS: ${{ vars.LEAN_LSP_WORKERS || '2' }}   # 4 核 16 GB runner 常驻 2 个 LSP 进程共享 Mathlib 内存页
           LEAN_SANDBOX: sudo -u outsider env PATH=/opt/elan/bin:/usr/bin:/bin ELAN_HOME=/opt/elan HOME=/home/outsider
         run: python3 tools/ai_desk.py sweep out slow "${{ matrix.shard }}/${{ needs.plan.outputs.shards }}"
-        # sweep 内置 20 分钟总时长上限，到点不再开新活；30 分钟硬超时兜底，已做完的照常交给 record 合并记录
-        timeout-minutes: 30
+        # sweep 内置 10 分钟总时长上限 + 增量落盘，到点不再开新活；20 分钟硬超时兜底，已做完的照常交给 record 合并记录
+        timeout-minutes: 20
         continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}

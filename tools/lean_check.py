@@ -384,6 +384,18 @@ class _LeanLspWorker:
             except Exception:  # noqa: BLE001
                 try:
                     p.kill()
+                except PermissionError:
+                    # sudo -u outsider 启动的进程归 root 所有，非 root 需用免密 sudo -n kill 强制回收
+                    try:
+                        subprocess.run(['sudo', '-n', 'kill', '-9', str(p.pid)],
+                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=3)
+                    except Exception:  # noqa: BLE001
+                        pass
+                except Exception:  # noqa: BLE001
+                    pass
+                try:
+                    if p.stdout and not p.stdout.closed:
+                        p.stdout.close()
                 except Exception:  # noqa: BLE001
                     pass
                 try:

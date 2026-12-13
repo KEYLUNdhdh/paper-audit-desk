@@ -60,8 +60,8 @@ FREE_PROVIDERS = ('free', 'opencode', 'meta')
 # 按活的类型分档：判断类高推理、长超时；试错类有内核/沙箱兜底，低推理、短超时、快切提吞吐
 PROFILES = dict(
     judge=dict(effort='high', timeout=480),
-    trial=dict(effort='low', timeout=180),
-    repair=dict(effort='low', timeout=90),
+    trial=dict(effort='low', timeout=90),
+    repair=dict(effort='low', timeout=60),
 )
 # 只有 HTTP 402 或明确的余额不足/欠费文案才整轮熔断；429 一律先按状态码走冷却，哪怕文案带 quota 字样也不熔断
 BILLING_BODY = re.compile(
@@ -77,7 +77,7 @@ REVIEW_CHUNK = 6            # 单份形式化超过这么多待审命题时拆�
 SECOND_BATCH = 8            # 同论文多条待写第二版/等价打包每批条数（配合部分成功樱桃采摘，不怕单条拖垮整批）
 HUNT_PAUSE = 50             # second/equiv 积压达到该阈值时，慢车道暂停 hunt、全力优先清 second 和 differ（DESK_AI_HUNT_PAUSE 可改）
 BUDGET_FAST = 900           # 快车道每轮总时长上限（15 分钟）；到点停止开新活，保留已完成结果
-BUDGET_SLOW = 1200          # 慢车道每片总时长上限（20 分钟）；配合常驻 Lean LSP 高速推进并高频落盘，避免长尾堵车道
+BUDGET_SLOW = 600           # 慢车道每片总时长上限（10 分钟）；配合常驻 Lean LSP + 增量落盘，约 5–10 分钟即可落盘一轮
 CALLS = {}                  # 这一轮每个模型调用了几次（记进用量）
 CALLS_LOCK = threading.Lock()
 DEAD = set()                # 本轮已熔断的渠道（401/402/403 或明确余额不足/欠费）
@@ -174,8 +174,15 @@ def call(provider, prompt, effort='high'):
     req = make_req(use_effort)
     i = 0
     while i < tries:
+        dl = getattr(_TLS, 'deadline', None)
+        req_timeout = timeout
+        if dl:
+            left = dl - time.time()
+            if left <= 0:
+                raise TimeoutError('已到本轮时长上限')
+            req_timeout = min(timeout, max(10, left))
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with urllib.request.urlopen(req, timeout=req_timeout) as r:
                 text = json.load(r)['choices'][0]['message']['content']
             if not text:
                 raise ValueError('空回复')
@@ -201,7 +208,7 @@ def call(provider, prompt, effort='high'):
             if e.code == 429:
                 with CALLS_LOCK:
                     COOLDOWN[provider] = time.time() + COOLDOWN_SECONDS
-                if fast_fail or i == tries - 1:
+                if fast_fail or i == tries - 1 or _past_deadline():
                     raise err from None
                 time.sleep(10 * (i + 1))
                 i += 1
@@ -217,12 +224,12 @@ def call(provider, prompt, effort='high'):
                 with CALLS_LOCK:
                     DEAD.add(provider)
                 raise err from None
-            if i == tries - 1 or (400 <= e.code < 500 and e.code != 408):
+            if i == tries - 1 or _past_deadline() or (400 <= e.code < 500 and e.code != 408):
                 raise err from None
             time.sleep(5 if fast_fail else 10 * (i + 1))
             i += 1
         except Exception:  # noqa: BLE001  网络或临时故障：有备选就快切，最后兜底才多等一会儿
-            if i == tries - 1:
+            if i == tries - 1 or _past_deadline():
                 raise
             time.sleep(5 if fast_fail else 10 * (i + 1))
             i += 1
@@ -1013,14 +1020,14 @@ def chain(ask):
             lambda p: _call_order(paid, p, profile='trial')]
 
 
-def retry_chain(asks, make, check):
-    """按顺序换模型，每个模型试 ATTEMPTS 次；模型出错（限流、网络）也换下一个；到时长上限就不再开新尝试。"""
+def retry_chain(asks, make, check, attempts=ATTEMPTS):
+    """按顺序换模型，每个模型试 attempts 次；模型出错（限流、网络）也换下一个；到时长上限就不再开新尝试。"""
     last = dict(ok=False, errors=['没有可用的模型'])
     for ask in asks:
         if _past_deadline():
             break
         try:
-            last = retry(lambda fb: ask(make(fb)), check)
+            last = retry(lambda fb: ask(make(fb)), check, attempts=attempts)
         except Exception as e:  # noqa: BLE001
             last = dict(ok=False, errors=[f'模型出错：{str(e)[:200]}'])
         if last.get('ok') or last.get('fault'):
@@ -1245,11 +1252,12 @@ def _run_equiv_batch(s, items, asks, check_sol_batch=None, check_sol=None):
                 )
         return '\n'.join(shared_head + pair_blocks), metas
 
+    batch_attempts = min(ATTEMPTS, 2)
     for ask_one in asks:
         if not pending or _past_deadline():
             break
         fb = ''
-        for attempt in range(ATTEMPTS):
+        for attempt in range(batch_attempts):
             if not pending or (attempt > 0 and _past_deadline()):
                 break
             pairs_txt, metas = build_pairs(pending)
@@ -1291,7 +1299,7 @@ def _run_equiv_batch(s, items, asks, check_sol_batch=None, check_sol=None):
     return solved or None
 
 
-def _run_equiv(s, cid, sid, asks, second_src, check_sol):
+def _run_equiv(s, cid, sid, asks, second_src, check_sol, attempts=ATTEMPTS):
     ma, mb = f'Audit.{s["claims"][cid]["form"]}', f'Audit.{sid}'
     cname = cid.split('.')[1]
     goal = f'{ma}.{cname} ↔ {mb}.claim_1'
@@ -1305,14 +1313,31 @@ def _run_equiv(s, cid, sid, asks, second_src, check_sol):
             return dict(ok=False, errors=['回复里没有 Lean 代码块'])
         srcs['src'] = src
         return check_sol(sid[1:], goal, src, [ma, mb])
-    e = retry_chain(asks, lambda fb: EQUIV_PROMPT.format(ma=ma, mb=mb, goal=goal, a=a, b=b, feedback=fb), check_equiv)
+    e = retry_chain(asks, lambda fb: EQUIV_PROMPT.format(ma=ma, mb=mb, goal=goal, a=a, b=b, feedback=fb), check_equiv, attempts=attempts)
     out = dict(ok=bool(e.get('ok')), attempts=e.get('attempts'), errors=e.get('errors') or [])
     if e.get('ok'):
         out['source'] = srcs['src']
     return out
 
 
-def second(s, cid, fetch=None, ask=None, check=None, check_sol=None):
+def _map_deadline(items, fn, max_workers=8):
+    """在批次内部并行跑剩余回退条目，并把父线程的 _TLS.deadline 传递下去，消除批内串行长尾。"""
+    if len(items) <= 1:
+        return [fn(x) for x in items]
+    dl = getattr(_TLS, 'deadline', None)
+
+    def wrapped(x):
+        _TLS.deadline = dl
+        try:
+            return fn(x)
+        finally:
+            _TLS.deadline = None
+
+    with ThreadPoolExecutor(min(len(items), max_workers)) as ex:
+        return list(ex.map(wrapped, items))
+
+
+def second(s, cid, fetch=None, ask=None, check=None, check_sol=None, attempts=ATTEMPTS):
     """给已证伪的 A<n>.claim_k 盲写第二版 A<n>s<k>.claim_1：给论文原文、结论编号和形式化者引的原文
     （只用来定位是哪一条，LaTeX 里没有编号），不给原来的 Lean。若同论文同结论已有独立盲写第二版则直接复用。
     编译通过后接着尝试证明两版等价。"""
@@ -1370,12 +1395,12 @@ def second(s, cid, fetch=None, ask=None, check=None, check_sol=None):
             v = retry_chain(asks, lambda fb: SECOND_PROMPT.format(label=c['label'], pid=c['paper'], version=f['version'],
                                                                    locator=str(c.get('original') or '')[:1500], feedback=fb,
                                                                    paper=paper_full if fb else paper_fast),
-                            check_second)
+                            check_second, attempts=attempts)
         res = dict(kind='second', claim=cid, ok=bool(v.get('ok')), attempts=v.get('attempts'), errors=v.get('errors') or [])
         if not v.get('ok'):
             return res
         res.update(source=got['src'], original=got.get('original', '')[:4000])
-    res['equiv'] = _run_equiv(s, cid, sid, asks, got['src'], check_sol)
+    res['equiv'] = _run_equiv(s, cid, sid, asks, got['src'], check_sol, attempts=attempts)
     return res
 
 
@@ -1483,11 +1508,12 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
         chk_one = check or lean_check.check_formalisation
         pending_need = list(need_cids)
 
+        batch_attempts = min(ATTEMPTS, 2)
         for ask_one in asks:
             if not pending_need or _past_deadline():
                 break
             fb = ''
-            for attempt in range(ATTEMPTS):
+            for attempt in range(batch_attempts):
                 if not pending_need or (attempt > 0 and _past_deadline()):
                     break
                 sids_cur = [lean_desk.second_id(cid) for cid in pending_need]
@@ -1495,7 +1521,7 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
                     f'- item_{i}: {s["claims"][cid]["label"]}\n  locator: <<<{str(s["claims"][cid].get("original") or "")[:1000]}>>>'
                     for i, cid in enumerate(pending_need, 1)
                 ]
-                paper_cur = paper_full if (attempt == ATTEMPTS - 1 and fb) else paper_fast
+                paper_cur = paper_full if (attempt == batch_attempts - 1 and fb) else paper_fast
                 try:
                     text = ask_one(SECOND_BATCH_PROMPT.format(
                         n=len(pending_need), pid=pid, version=version,
@@ -1540,55 +1566,70 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
                     fb = ('\nYour previous attempt failed the checker:\n'
                           + '\n'.join(vr.get('errors') or []) + '\nPrevious attempt:\n' + text[-12000:] + '\nFix it.\n')
 
-        # 对极少数仍未编过的条目，只把失败条回退到单条 second()，所有已编过的继续走批量 equiv（不丢任何成果）
+        # 对极少数仍未编过的条目，并行回退到单条 second()（限制 attempts=2 避免与批量重复试 12 次），所有已编过的继续走批量 equiv
         by_cid = dict(done_map)
-        for cid in pending_need:
-            if _past_deadline():
-                break
-            by_cid[cid] = second(s, cid, fetch, ask, check, check_sol)
+        fb_attempts = min(ATTEMPTS, 2)
+        if pending_need and not _past_deadline():
+            fb_rs = _map_deadline(pending_need, lambda cid: second(s, cid, fetch, ask, check, check_sol, attempts=fb_attempts))
+            for r in fb_rs:
+                by_cid[r['claim']] = r
         ready_cids = [cid for cid in rem_cids if cid in verified]
         eq_map = None
         if len(ready_cids) > 1 and not _past_deadline() and (ask is None or check_sol_batch is not None):
             eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in ready_cids]
             eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch, check_sol=check_sol)
+        unsolved_eq = [cid for cid in ready_cids if not (eq_map and cid in eq_map) and not _past_deadline()]
+        fb_eq = {}
+        if unsolved_eq:
+            eq_att = fb_attempts if eq_map is not None else ATTEMPTS
+            fb_eq = dict(zip(
+                unsolved_eq,
+                _map_deadline(unsolved_eq, lambda cid: _run_equiv(s, cid, lean_desk.second_id(cid), asks, verified[cid][0], check_sol, attempts=eq_att)),
+            ))
         for cid in ready_cids:
-            sid = lean_desk.second_id(cid)
             src, orig, att = verified[cid]
             res = dict(kind='second', claim=cid, ok=True, attempts=att, errors=[], source=src, original=orig[:4000])
             if eq_map and cid in eq_map:
                 res['equiv'] = eq_map[cid]
-            elif _past_deadline():
-                res['equiv'] = dict(ok=False, attempts=0, errors=['已到本轮时长上限，下轮再证等价'])
+            elif cid in fb_eq:
+                res['equiv'] = fb_eq[cid]
             else:
-                res['equiv'] = _run_equiv(s, cid, sid, asks, src, check_sol)
+                res['equiv'] = dict(ok=False, attempts=0, errors=['已到本轮时长上限，下轮再证等价'])
             by_cid[cid] = res
         return [by_cid[cid] for cid in cids if cid in by_cid]
 
-    # 全部第二版已由复用就绪：先尝试 1 次批量 equiv（支持部分成功樱桃采摘），剩余回退逐条 equiv
+    # 全部第二版已由复用就绪：先尝试 1 次批量 equiv（支持部分成功樱桃采摘），剩余并行回退逐条 equiv
     eq_map = None
     if len(rem_cids) > 1 and not _past_deadline() and (ask is None or check_sol_batch is not None):
         eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in rem_cids]
         eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch, check_sol=check_sol)
 
     by_cid = dict(done_map)
+    unsolved_eq = [cid for cid in rem_cids if not (eq_map and cid in eq_map) and not _past_deadline()]
+    fb_eq = {}
+    if unsolved_eq:
+        eq_att = min(ATTEMPTS, 2) if eq_map is not None else ATTEMPTS
+        fb_eq = dict(zip(
+            unsolved_eq,
+            _map_deadline(unsolved_eq, lambda cid: _run_equiv(s, cid, lean_desk.second_id(cid), asks, verified[cid][0], check_sol, attempts=eq_att)),
+        ))
     for cid in rem_cids:
-        sid = lean_desk.second_id(cid)
         src, orig, att = verified[cid]
         res = dict(kind='second', claim=cid, ok=True, attempts=att, errors=[], source=src, original=orig[:4000])
         if eq_map and cid in eq_map:
             res['equiv'] = eq_map[cid]
-        elif _past_deadline():
+        elif cid in fb_eq:
+            res['equiv'] = fb_eq[cid]
+        else:
             # 已到时长上限：盲写第二版已编过，先落盘，下一轮直接证等价不白做
             res['equiv'] = dict(ok=False, attempts=0, errors=['已到本轮时长上限，下轮再证等价'])
-        else:
-            res['equiv'] = _run_equiv(s, cid, sid, asks, src, check_sol)
         by_cid[cid] = res
     return [by_cid[cid] for cid in cids if cid in by_cid]
 
 
 def equiv_batch(s, cids, ask=None, check_sol=None, check_sol_batch=None):
     """同论文多条已有第二版的命题（equiv_retry）打包成 1 次 LLM + 1 次合并 Lean 校验（支持部分成功樱桃采摘）；
-    只把没过批量的条目回退到逐条 second()（按 tries 轮换模型），保证好命题不被单条卡住。"""
+    只把没过批量的条目并行回退到逐条 second()（按 tries 轮换模型），保证好命题不被单条卡住。"""
     if len(cids) == 1:
         return [second(s, cids[0], ask=ask, check_sol=check_sol)]
     asks = chain(ask)
@@ -1596,12 +1637,17 @@ def equiv_batch(s, cids, ask=None, check_sol=None, check_sol_batch=None):
     asks = asks[k % len(asks):] + asks[:k % len(asks)]
     eq_items = [(cid, lean_desk.second_id(cid), '') for cid in cids]
     eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch, check_sol=check_sol) if not _past_deadline() else None
+    unsolved = [cid for cid in cids if not (eq_map and cid in eq_map) and not _past_deadline()]
+    fb_map = {}
+    if unsolved:
+        fb_rs = _map_deadline(unsolved, lambda cid: second(s, cid, ask=ask, check_sol=check_sol, attempts=min(ATTEMPTS, 2)))
+        fb_map = {r['claim']: r for r in fb_rs}
     out = []
     for cid in cids:
         if eq_map and cid in eq_map:
             out.append(dict(kind='second', claim=cid, ok=True, existing=True, attempts=0, errors=[], equiv=eq_map[cid]))
-        elif not _past_deadline():
-            out.append(second(s, cid, ask=ask, check_sol=check_sol))
+        elif cid in fb_map:
+            out.append(fb_map[cid])
     return out
 
 
@@ -2068,8 +2114,8 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
         finally:
             _TLS.deadline = None
 
-    def run_pool(jobs, runner):
-        """受总时长上限控制的并发派发：只维持最多 workers 个在途任务，到点立刻停发新活，等已发出的收尾并按原顺序返回。"""
+    def run_pool(jobs, runner, on_done=None):
+        """受总时长上限控制的并发派发：只维持最多 workers 个在途任务，到点立刻停发新活，每完成 1 批立即触发增量落盘。"""
         max_w = max(1, workers)
         rs_by_idx, pending, idx, n_jobs = {}, {}, 0, len(jobs)
         with ThreadPoolExecutor(max_w) as ex:
@@ -2085,18 +2131,30 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
                 done_set, _ = wait(pending.keys(), return_when=FIRST_COMPLETED)
                 for fut in done_set:
                     rs_by_idx[pending.pop(fut)] = fut.result()
+                if on_done:
+                    on_done(rs_by_idx)
                 feed()
         return [rs_by_idx[k] for k in sorted(rs_by_idx)]
 
     def batch(jobs, name=''):
-        """同一类活并发做（等模型的时间占大头；Lean 编译在 lean_check 里限并发），做完按原顺序记进状态。"""
+        """同一类活并发做（等模型的时间占大头；Lean 编译在 lean_check 里限并发），每批完成即增量落盘，结束按原顺序记进状态。"""
         if not jobs:
             return
         if expired():
             print(f'[{tag}] 已到本轮时长上限（{int(budget)}s），跳过 {name}', flush=True)
             return
         t0 = time.time()
-        rs_raw = run_pool(jobs, lambda j: one(*j))
+
+        def flush_partial(rs_by_idx):
+            if out is None:
+                return
+            partial_rs = list(results)
+            for k in sorted(rs_by_idx):
+                item = rs_by_idx[k]
+                partial_rs.extend(item if isinstance(item, list) else [item])
+            write(out, payload(before, partial=True, results_override=partial_rs))
+
+        rs_raw = run_pool(jobs, lambda j: one(*j), on_done=flush_partial)
         rs = [x for item in rs_raw for x in (item if isinstance(item, list) else [item])]
         if not rs:
             return
@@ -2108,13 +2166,14 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
             lean_desk.apply_ai(s, r)
         snapshot()
 
-    def payload(after, partial=False):
-        d = dict(kind='batch', lane=lane, results=results, limits=limits, seconds=round(time.time() - started),
+    def payload(after, partial=False, results_override=None):
+        res_list = results if results_override is None else results_override
+        d = dict(kind='batch', lane=lane, results=res_list, limits=limits, seconds=round(time.time() - started),
                  timings=timings, usage_before=before, usage_after=after, calls=dict(CALLS))
         if AUTH_ERRORS:
             d['auth_errors'] = dict(AUTH_ERRORS)
         deferred = {}
-        for r in results:
+        for r in res_list:
             if '缺少第二家独立模型渠道' in str(r.get('error') or ''):
                 k = r.get('kind') or 'unknown'
                 deferred[k] = deferred.get(k, 0) + 1
