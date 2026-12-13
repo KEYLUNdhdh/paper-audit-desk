@@ -37683,6 +37683,67 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3056": {
+   "id": "A3056",
+   "paper": "1503.04639",
+   "user": "lizaixi01",
+   "issue": 3056,
+   "at": "2026-12-13T08:42:13Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Lemma 3.7",
+     "why": "结论第一句断言由极小左 $\\mathcal{T}$-逼近序列 $A \\xrightarrow{\\phi} T_0 \\to T_1 \\to 0$ 得到的 $\\operatorname{add}(T_0 \\oplus T_1)$ 恰为 $\\mathcal{T}$ 中全体 $\\operatorname{Ext}^1_A$-投射模构成的类；该部分在论文中未给证明，直接引用 Adachi–Iyama–Reiten [AIR, §1] 的 $\\tau$-倾斜理论及 $\\operatorname{Ext}^1_A$、Krull–Schmidt 不可分解直和项分解，Mathlib v4.36.0 尚无有限维代数的 $\\tau$-倾斜/逼近理论及模范畴 Krull–Schmidt 理论。"
+    },
+    {
+     "label": "Lemma 3.8",
+     "why": "断言对函子有限挠类 $\\mathcal{T} = \\operatorname{gen}(T)$ 有 $\\alpha(\\mathcal{T}) = \\mathcal{W}_{\\mathcal{T}} = \\mathcal{T} \\cap T_1^\\circ$ 且 $\\alpha(\\mathcal{T})$ 函子有限。其证明依赖 [AIR, Thm 2.7] 对极小左逼近序列与 silting 模的参数化、Lemma 3.7 中 $T_1$ 在 $\\mathcal{T}$ 中 $\\operatorname{Ext}$-投射的性质，以及 Smalø 主定理 [S]（挠对函子有限性的对偶传递，涉及 Auslander–Reiten 理论），Mathlib v4.36.0 缺少这些基础设施。"
+    },
+    {
+     "label": "Proposition 3.9",
+     "why": "断言对任意函子有限挠类 $\\mathcal{T} \\in f\\text{-}\\operatorname{tors}(A)$ 有 $\\mathcal{T} = \\mathcal{T}_{\\alpha(\\mathcal{T})}$ 且 $\\alpha : f\\text{-}\\operatorname{tors}(A) \\to f\\text{-}\\operatorname{wide}(A)$ 为单射。证明实质依赖 Lemma 3.7、Lemma 3.8（含 Smalø 定理确保 $\\alpha(\\mathcal{T})$ 函子有限）、极小左逼近的存在性以及有限维自同态代数 $\\operatorname{End}_A(T_0)$ 的 Jacobson 根与不可分解直和项分解。"
+    },
+    {
+     "label": "Theorem 3.10",
+     "why": "主双射定理结合 Proposition 3.3 与 Proposition 3.9，建立函子有限挠类与使得 $\\mathcal{T}_{\\mathcal{W}}$ 函子有限的函子有限宽子范畴之间的双射；因反向单射及函子有限性保真实质依赖 Proposition 3.9 与 Lemma 3.8（含 [AIR] 与 Smalø 定理 [S]），当前 Mathlib 缺乏相关 $\\tau$-倾斜与函子有限子范畴理论。"
+    },
+    {
+     "label": "Corollary 3.11",
+     "why": "断言当 $|f\\text{-}\\operatorname{tors}(A)| < \\infty$ 时 $\\alpha : \\operatorname{tors}(A) \\to \\operatorname{wide}(A)$ 为双射且所有挠类与宽子范畴均函子有限。证明除依赖 Theorem 3.10 与 Lemma 3.8 外，还直接引用 Demonet–Iyama–Jasso [DIJ, Thm 3.8]（$\\tau$-倾斜有限代数上所有挠类均函子有限），该外部定理未在本文给出证明且 Mathlib 中不存在。"
+    },
+    {
+     "label": "Lemma 3.12",
+     "why": "断言对 $\\mathcal{W} \\in f\\text{-}\\operatorname{wide}(A)$，$\\mathcal{T}_{\\mathcal{W}}$ 函子有限当且仅当存在 $n \\ge 1$ 使 $\\mathcal{T}_{\\mathcal{W}} = \\operatorname{gen}(\\mathcal{W})^{\\star n}$。其中 $(2) \\Rightarrow (1)$ 方向在文中未证，直接引用 Auslander–Smalø [AS, §4]（函子有限子范畴生成类的函子有限性）及 Gentle–Todorov [GT, Cor 1.3]（函子有限子范畴扩张闭包的函子有限性），Mathlib v4.36.0 无相应逼近理论。"
+    },
+    {
+     "label": "Proposition 4.1",
+     "why": "引用 Geigle–Lenzing [GL] 与 Iyama [I, Thm 1.6.1] 的无证明外部结果，建立满足 $\\dim_{\\mathbb{K}}(B) < \\infty$ 且 $\\operatorname{Tor}_1^A(B,B)=0$ 的环满态射等价类与 $\\operatorname{mod}(A)$ 的函子有限宽子范畴之间的双射；Mathlib 尚无非交换环满态射（ring epimorphism）、$\\operatorname{Tor}_1^A$ 消没准则 [Sch, Thm 4.8] 与双反射（bireflective）子范畴理论。"
+    },
+    {
+     "label": "Theorem 4.2",
+     "why": "直接引用 Schofield [Sch, Thm 4.1] 的经典定理（无证明），断言对有限生成投射 $A$-模间态射族 $\\Sigma$ 存在泛局部化 $A \\to A_{\\Sigma}$ 且为满足 $\\operatorname{Tor}_1^A(A_{\\Sigma}, A_{\\Sigma})=0$ 的环满态射；Mathlib v4.36.0 尚无非交换环的 Cohn–Schofield 泛局部化构造及非交换环 $\\operatorname{Tor}_1$ 理论。"
+    },
+    {
+     "label": "Lemma 4.3",
+     "why": "在有界导出范畴 $D(\\operatorname{mod}(A))$ 中使用两项投射复形、卓越三角（distinguished triangles）、极小投射表现与极大幂等元构造 $T_1$ 的投射表现 $\\sigma_1$ 满足 $\\mathcal{D}_{\\sigma_1} = \\mathcal{T}$；Mathlib v4.36.0 尚无有限维代数模范畴导出范畴的 silting 复形与三角范畴局部化工具。"
+    },
+    {
+     "label": "Proposition 4.4",
+     "why": "断言对满足 $\\dim_{\\mathbb{K}}(B) < \\infty$、$\\operatorname{Tor}_1^A(B,B)=0$ 且 $\\mathcal{T}_{\\mathcal{X}_B}$ 函子有限的环满态射 $A \\to B$，$B$ 为 $A$ 在满足 $\\operatorname{Hom}_{D(A)}(\\sigma_B, \\sigma_B[1])=0$ 的投射模映射 $\\sigma_B$ 处的泛局部化。证明依赖 Lemma 4.3、Lemma 3.8、[AIR] 与 [AMV2] 的同构 $A_{\\{\\sigma_1\\}} \\cong \\operatorname{End}_A^{\\mathrm{op}}(T_0 \\oplus T_1)/\\langle e_{T_1}\\rangle$，超出当前 Mathlib 范围。"
+    },
+    {
+     "label": "Theorem 4.5",
+     "why": "断言对表示有限的有限维 $\\mathbb{K}$-代数 $A$，五类对象（基本 silting 模同构类、挠类、宽子范畴、$\\operatorname{Tor}_1^A(B,B)=0$ 环满态射类、泛局部化类）彼此双射。证明汇总 [AIR, Thm 2.7]、Corollary 3.11、Proposition 4.1、Gabriel–de la Peña [GdP, Cor 2.3] 及 Proposition 4.4，依赖上述全部缺失的 $\\tau$-倾斜、表示有限代数与泛局部化理论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -178115,6 +178176,90 @@
     "at": "2026-12-13T08:41:26Z",
     "module": "Audit.A3060",
     "name": "refute_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3056.claim_1": {
+   "id": "A3056.claim_1",
+   "form": "A3056",
+   "paper": "1503.04639",
+   "user": "lizaixi01",
+   "label": "Lemma 3.1",
+   "original": "$\\mathcal{T}_{\\mathcal{W}} := \\operatorname{filt}(\\operatorname{gen}(\\mathcal{W}))$ is a torsion class in $\\operatorname{mod}(A)$.",
+   "plain": "设 $A$ 是代数闭域 $\\mathbb{K}$ 上的有限维代数，$\\mathcal{W}$ 是有限生成左 $A$-模范畴 $\\operatorname{mod}(A)$ 中的宽子范畴（满的、同构封闭、含零对象、在核/余核与扩张下封闭）。则由 $\\mathcal{W}$ 生成的商模类 $\\operatorname{gen}(\\mathcal{W})$ 再取有限滤过闭包得到的 $\\mathcal{T}_{\\mathcal{W}} := \\operatorname{filt}(\\operatorname{gen}(\\mathcal{W}))$ 是 $\\operatorname{mod}(A)$ 中的挠类（同构封闭、含零对象、在商模与扩张下封闭）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3056,
+    "at": "2026-12-13T08:42:13Z",
+    "module": "Audit.A3056",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3056.claim_2": {
+   "id": "A3056.claim_2",
+   "form": "A3056",
+   "paper": "1503.04639",
+   "user": "lizaixi01",
+   "label": "Lemma 3.2",
+   "original": "The category $\\mathcal{W}$ is closed for subobjects in $\\mathcal{T}_{\\mathcal{W}}$. More precisely, if $W \\in \\mathcal{W}$ and $X \\subseteq W$ is a submodule that belongs to $\\mathcal{T}_{\\mathcal{W}}$, then $X \\in \\mathcal{W}$.",
+   "plain": "设 $A$ 是代数闭域 $\\mathbb{K}$ 上的有限维代数，$\\mathcal{W} \\subseteq \\operatorname{mod}(A)$ 为宽子范畴。若 $M \\in \\mathcal{W}$ 且 $i : X \\hookrightarrow M$ 为 $\\operatorname{mod}(A)$ 中的单射（即 $X$ 是 $M$ 的子对象）并满足 $X \\in \\mathcal{T}_{\\mathcal{W}} = \\operatorname{filt}(\\operatorname{gen}(\\mathcal{W}))$，则 $X \\in \\mathcal{W}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3056,
+    "at": "2026-12-13T08:42:13Z",
+    "module": "Audit.A3056",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3056.claim_3": {
+   "id": "A3056.claim_3",
+   "form": "A3056",
+   "paper": "1503.04639",
+   "user": "lizaixi01",
+   "label": "Proposition 3.3",
+   "original": "Let $\\mathcal{W}$ be a wide subcategory of $\\operatorname{mod}(A)$. Then $\\mathcal{W} = \\alpha(\\mathcal{T}_{\\mathcal{W}})$. In particular, mapping $\\mathcal{W}$ to $\\mathcal{T}_{\\mathcal{W}}$ yields an injection from $\\operatorname{wide}(A)$ to $\\operatorname{tors}(A)$.",
+   "plain": "设 $A$ 是代数闭域 $\\mathbb{K}$ 上的有限维代数，$\\mathcal{W}$ 是 $\\operatorname{mod}(A)$ 的宽子范畴。记 $\\alpha(\\mathcal{T}) := \\{X \\in \\mathcal{T} \\mid \\forall (g : Y \\to X) \\text{ 且 } Y \\in \\mathcal{T}, \\ker(g) \\in \\mathcal{T}\\}$。则 $\\mathcal{T}_{\\mathcal{W}}$ 是挠类且 $\\mathcal{W} = \\alpha(\\mathcal{T}_{\\mathcal{W}})$；特别地，映射 $\\mathcal{W} \\mapsto \\mathcal{T}_{\\mathcal{W}}$ 给出从宽子范畴集合 $\\operatorname{wide}(A)$ 到挠类集合 $\\operatorname{tors}(A)$ 的单射。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3056,
+    "at": "2026-12-13T08:42:13Z",
+    "module": "Audit.A3056",
+    "name": "prove_claim_3",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
