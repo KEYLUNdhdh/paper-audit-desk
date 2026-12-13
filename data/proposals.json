@@ -476,12 +476,21 @@
   "year": 2026,
   "field": "math.CO",
   "topic": "graph",
-  "abstract": "The Zimin patterns $Z_1=x_1$, $Z_{n+1}=Z_n x_{n+1} Z_n$ are the universal unavoidable patterns, and $f(n,q)$ denotes the least length from which every word over $q$ letters contains a non-erasing morphic image of $Z_n$. This function has tower-type growth, and for the binary case of rank four the published bounds were $10483\\le f(4,2)\\le 236489$. We prove $f(4,2)=18615$: the longest binary words avoiding $Z_4$ have length $18614$. For the upper bound we scan an avoiding word and record, without double counting, the overlapping minimal instances of $Z_3$ that it contains. A recurrence of an instance determines the scan between its two occurrences, and grouping these forced stretches cuts the scan into blocks that use pairwise disjoint sets of instances. A finite catalogue of all possible blocks turns every avoiding word into a path of at least the same weight in a finite graph. Two exact potential tables then exclude paths of weight $18615$: each confines such a path to arcs that are cheap for that table, and the arcs cheap for both do not reach a block that the first table makes compulsory. The lower bound is an explicit word. The finite steps are verified by programs in exact integer arithmetic, without an optimisation solver. The theorem is also proved formally in Lean 4, along the same route: the formal proof is checked by the kernel of Lean alone, without compiled evaluation, and has been checked again by an independently written kernel.",
   "note": "值得核对的结论：Zimin 模式 Z1=x1、Z_{n+1}=Z_n x_{n+1} Z_n 的二元不可避阈值精确为 f(4,2)=18615（即最长避免 Z4 的二元词长为 18614）；词、形态映射与模式包含都是有限对象，可在 Finset/List 上自包含定义。",
   "user": "Zinczinc67",
   "issue": 3282,
   "at": "2026-12-13T13:14:29Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "结论是确定的精确阈值等式（上界+显式下界见证词），而 Zimin 模式的递归定义、非删除态射像与因子包含只需在 List/Fin 上几十行自包含定义，不依赖 Mathlib 缺失的大块理论。",
+  "claim": "二元字母表上 f(4,2)=18615：任何长度 18615 的二元词都含第四 Zimin 模式 Z4 的非删除形态像（作为连续因子），而存在长度 18614 的二元词避免 Z4。",
+  "mathlib": [
+   "List.IsInfix",
+   "List.Sublist",
+   "Finset.univ",
+   "Fintype"
+  ],
+  "decided_at": "2026-12-13T14:16:37Z"
  },
  {
   "id": "2612.15764",
@@ -489,12 +498,28 @@
   "year": 2026,
   "field": "math.CO",
   "topic": "graph",
-  "abstract": "Which weak orders can Borda's rule produce from a fixed number of linear ballots? We prove the conjecture of (Kelly,Qi 2016) by realizing the remaining patterns of even-sized indifference classes with three voters. For $n\\ge2$ voters and $m$ alternatives, a weak order is attainable if and only if the greatest common divisor of its indifference-class sizes divides $nm(m+1)/2$, the total Borda score. Thus the range depends on $n$ only through its parity, and every weak order attainable with an odd number of voters is already attainable with three. For an odd electorate of unrestricted size the characterization also follows from Debord's theorem on weighted tournaments. Our construction extends a three-voter profile of Kelly and Qi. Two voters rank complementary halves of the alternatives. Exchanging four blocks makes their combined scores form two overlapping ladders. A self-balancing rule assigns the indifference classes to the ladders, and the third ballot equalizes the scores within each class. The resulting algorithm produces a profile for any attainable weak order in $O(nm+m^2)$ arithmetic operations. As applications, we describe the rankings and shortlists that tie-breaking can produce and show that the outdegree ranking of every tournament is the Borda ranking of three voters. We conjecture that three voters whose majorities are all two to one realize every tournament score sequence, and we show that this would follow from a conjecture of Bebeacua, Mansour, Postnikov and Severini on binary X-rays of permutations.",
   "note": "值得核对的结论：n≥2 个选民、m 个备选时，弱序可由 Borda 规则产生当且仅当其无差异类大小的最大公因数整除 nm(m+1)/2；选票、弱序、Borda 得分与 gcd 都是有限对象，可用 Fin、Finset、Nat.gcd 忠实表达。",
   "user": "Zinczinc67",
   "issue": 3283,
   "at": "2026-12-13T13:14:33Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "主结论是有限组合对象的充要条件分类定理，线性选票（Fin m 上的排列）、弱序（有限全预序/有序划分）、Borda 得分（Finset.sum）与 Nat.gcd 均可用 Mathlib 现成定义或数十行自包含写出，不依赖缺失的大块前置理论。",
+  "claim": "对 n≥2 个选民与 m 个备选，一个弱序能由 n 张线性选票的 Borda 得分产生，当且仅当其各无差异类大小的最大公因数整除总 Borda 分 nm(m+1)/2（进而奇数选民可实现的弱序都能由三个选民实现）。",
+  "mathlib": [
+   "Fin",
+   "Finset",
+   "Finset.univ",
+   "Finset.sum",
+   "Finset.card",
+   "Finset.range",
+   "Finset.filter",
+   "Finset.image",
+   "Equiv.Perm",
+   "Nat.gcd",
+   "Nat.gcd_dvd_left"
+  ],
+  "decided_at": "2026-12-13T14:16:37Z"
  },
  {
   "id": "2612.16300",
@@ -502,12 +527,28 @@
   "year": 2026,
   "field": "math.CO",
   "topic": "graph",
-  "abstract": "For a graph $G$ and an integer $k \\ge 0$, let $\\operatorname{sp}(G,k)$ be the largest cardinality of a set of vertices whose degrees differ by at most $k$. We determine the exact value of \\[ \\operatorname{MD}(n,d,k) = \\min\\{\\operatorname{sp}(G,k) : G \\text{ is a maximal } d\\text{-degenerate graph of order } n\\} \\] for every pair $(d,k)$ and all $n \\ge d+1$, including all orders below the uniform threshold. In particular, for $h = k+1$ and $t = \\max\\{1, \\lceil 2d/h \\rceil\\}$, we establish the uniform threshold $n \\ge d + th + 1$ from which $\\operatorname{MD}(n,d,k)$ coincides with the general degree-sequence lower bound, yielding \\[ \\lim_{n\\to\\infty} \\frac{\\operatorname{MD}(n,d,k)}{n} = \\frac{2(th-d)}{ht(t+1)}. \\] We give explicit constructions of asymptotically extremal graphs and show that the degree sequence of an extremal graph differs from the packed sequence in at most a bounded number of entries for each fixed $(d,k)$. We also compare the minima over $d$-trees and maximal outerplanar graphs. For $k\\ge d-1$, the minimum over $d$-trees is at most $2d$ above the maximal $d$-degenerate minimum. The two classes also have the same asymptotic minimum for all $k$ when $d\\le4$. We determine exactly when the two minima differ for $d=2$, and obtain a linear gap between the $2$-tree and maximal outerplanar minima for $k\\ge4$. \\par\\noindent\\textbf{Keywords:} vertex degrees; spread of degrees; repetition number; $d$-degenerate graphs.",
   "note": "值得核对的结论：对每个 (d,k) 与 n≥d+1，maximal d-degenerate 图的度数跨度 MD(n,d,k)=min sp(G,k) 有精确值，且 n→∞ 时 MD(n,d,k)/n 的极限等于 2(th-d)/(ht(t+1))（h=k+1, t=max{1,⌈2d/h⌉}）；图、度数与有限计数可用 SimpleGraph/Finset 表达。",
   "user": "Zinczinc67",
   "issue": 3285,
   "at": "2026-12-13T13:14:39Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "有限简单图的度数、d-退化性（每个非空诱导子图有度≤d 的点）、极大性与 sp(G,k) 都可用 SimpleGraph/Finset 在二三十行内自包含定义，主结论是明确的阈值等式与极限公式，不涉及 Mathlib 缺失的前置理论（外层平面部分可略去不形式化）。",
+  "claim": "对每个 (d,k)，取 h=k+1、t=max{1,⌈2d/h⌉}，则对所有 n≥d+th+1，n 阶极大 d-退化图的最小度数跨度 MD(n,d,k) 等于一般度数序列下界，且 MD(n,d,k)/n 收敛到 2(th-d)/(ht(t+1))。",
+  "mathlib": [
+   "SimpleGraph",
+   "SimpleGraph.Adj",
+   "SimpleGraph.degree",
+   "SimpleGraph.neighborFinset",
+   "SimpleGraph.induce",
+   "Finset.card",
+   "Finset.filter",
+   "Fintype",
+   "Nat.ceil",
+   "Filter.Tendsto",
+   "Filter.atTop"
+  ],
+  "decided_at": "2026-12-13T14:16:38Z"
  },
  {
   "id": "2612.13439",
@@ -515,12 +556,31 @@
   "year": 2026,
   "field": "cs.IT",
   "topic": "code",
-  "abstract": "In this paper, we determine the complete hull spectrum and exact number of linear codes with prescribed RT type and hull dimension in the Rosenbloom--Tsfasman metric over an arbitrary finite field, with hulls defined using the reverse inner product. The codes of each RT type form a single equivalence class with respect to this metric. These results solve the hull-variation problem within each class and give the multiplicity of each attainable hull dimension, with the weight distribution fixed by the RT type. By combining reflection reduction with a parametrization in which each admissible reverse Gram matrix arises from the same number of codes, we reduce code enumeration to counting matrices of prescribed rank. As an application, we prove that every hull dimension attainable by a linear code of length $n$ and dimension $k$ is realized by a maximum distance separable code in this metric. Consequently, the optimal minimum distance with prescribed hull dimension is $n-k+1$. We also enumerate these codes by hull dimension and study the resulting asymptotic distribution.",
   "note": "值得核对的结论：在任意有限域上 Rosenbloom-Tsfasman 度量中，每个可达的 hull 维数都由同长度的 MDS 码实现，且可给出指定 RT 型与 hull 维数的线性码的确切计数；线性码、内积、秩与有限域矩阵都在 Mathlib 中有基础，结论是确定的计数/存在命题。",
   "user": "Zinczinc67",
   "issue": 3284,
   "at": "2026-12-13T13:14:48Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "这是有限域线性代数中已证明的存在性/精确值与计数定理：线性码即 (Fin n → F) 的子模，秩、维数、有限域矩阵 Mathlib 齐备，RT 权、RT 型与 reverse 内积 hull 只需十几行自包含定义，不依赖缺失的大块理论。",
+  "claim": "在任意有限域上，RT 度量中长度 n、维数 k 的线性码每个可达的（reverse 内积）hull 维数都可由 RT-MDS 码实现，从而给定 hull 维数时的最优最小距离恰为 n-k+1，并可按 RT 型与 hull 维数给出线性码的精确计数。",
+  "mathlib": [
+   "Submodule",
+   "Submodule.finrank",
+   "Module.finrank",
+   "Submodule.span",
+   "Matrix",
+   "Matrix.rank",
+   "Matrix.transpose",
+   "Matrix.mulVec",
+   "Fintype.card",
+   "FiniteField",
+   "ZMod",
+   "Fin",
+   "Finset.filter",
+   "Set.ncard"
+  ],
+  "decided_at": "2026-12-13T14:16:38Z"
  },
  {
   "id": "2612.16111",
@@ -582,12 +642,23 @@
   "year": 2024,
   "field": "math.GM",
   "topic": "other",
-  "abstract": "We give a short proof of the well-known Knuth's old sum and provide some generalizations. Our approach utilizes the binomial theorem and integration formulas derived using the Beta function. Several new polynomial identities and combinatorial identities are derived.",
   "note": "Knuth old sum（Reed-Dawson）恒等式：交错二项和 ∑_{k=0}^n (-1)^k C(n,k) 2^{-k} C(2k,k) 在 n 偶时 =2^{-n}C(n,n/2)、n 奇时 =0；纯有限二项式和，Mathlib 可直接写成等式",
   "user": "Zinczinc67",
   "issue": 3297,
   "at": "2026-12-13T13:39:38Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "主结论是完全确定的有限交错二项和恒等式，核心对象只有 Nat.choose、Finset.sum 与有理数幂运算，Mathlib 已全部具备（Beta 函数积分只是证明手段，不进入命题陈述）。",
+  "claim": "Knuth 旧和（Reed–Dawson）恒等式：对任意自然数 n，有理数域上 ∑_{k=0}^{n} (-1)^k C(n,k) C(2k,k) / 2^k 在 n 为偶数时等于 C(n, n/2) / 2^n，在 n 为奇数时等于 0。",
+  "mathlib": [
+   "Nat.choose",
+   "Nat.centralBinom",
+   "Finset.sum",
+   "Finset.range",
+   "Finset.sum_range_succ",
+   "Even"
+  ],
+  "decided_at": "2026-12-13T14:16:38Z"
  },
  {
   "id": "2306.06588",
@@ -595,12 +666,31 @@
   "year": 2023,
   "field": "math.NT",
   "topic": "nt",
-  "abstract": "We prove that for all integers $k \\geq 1$, $q\\ge (k-1)^4+ 6k$, and $m \\geq 1$, every matrix in $ M_m(\\mathbb F_q)$ is a sum of two kth powers: $M_m(\\mathbb F_q)=\\{A^k+B^k|A,B\\in M_m(\\mathbb F_q)\\}$. We further generalize and refine this result in the cases when both $B$ and $C$ can be chosen to be invertible, cyclic, or split semisimple, when $k$ is coprime to $p$, or when $m$ is sufficiently large. We also give a criterion for the Waring problem in terms of stabilizers.",
   "note": "有限域矩阵 Waring 定理：对任意 k≥1、q≥(k-1)^4+6k、m≥1，M_m(F_q) 中每个矩阵都是两个 k 次幂之和 A^k+B^k；Mathlib 有矩阵与有限域，存在性等式可写成命题",
   "user": "Zinczinc67",
   "issue": 3298,
   "at": "2026-12-13T13:39:43Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "这是有严格证明的存在性定理，核心对象只是有限域上的矩阵环与矩阵幂，Mathlib 已有 Matrix、有限域（ZMod/GaloisField/FiniteField）和 Fintype.card，命题可用几行直接忠实表述，无需缺失的大块前置理论。",
+  "claim": "对任意整数 k≥1、素数幂 q≥(k-1)^4+6k 与 m≥1，有限域 F_q 上的每个 m×m 矩阵都可写成两个矩阵的 k 次幂之和 M = A^k + B^k。",
+  "mathlib": [
+   "Matrix",
+   "Matrix.det",
+   "Matrix.rank",
+   "Matrix.GeneralLinearGroup",
+   "ZMod",
+   "GaloisField",
+   "FiniteField",
+   "Field",
+   "Fintype",
+   "Fintype.card",
+   "Fin",
+   "CharP",
+   "Nat.Coprime",
+   "IsUnit"
+  ],
+  "decided_at": "2026-12-13T14:16:39Z"
  },
  {
   "id": "2407.15146",
@@ -608,12 +698,29 @@
   "year": 2024,
   "field": "math.NT",
   "topic": "nt",
-  "abstract": "P. Erdős conjectured in 1962 that on the ring $\\mathbb{Z}$, every set of $n$ congruence classes in $\\mathbb{Z}$ that covers the first $2^n$ positive integers also covers the ring $\\mathbb{Z}$. This conjecture was first confirmed in 1970 by R. B. Crittenden and C. L. Vanden Eynden. Later, in 2019, P. Balister, B. Bollobás, R. Morris, J. Sahasrabudhe, and M. Tiba provided a more transparent proof. In this paper, we follow the approach used by R. B. Crittenden and C. L. Vanden Eynden to prove the generalized Erdős' conjecture in the setting of polynomial rings over finite fields. We prove that every set of $n$ cosets of ideals in $\\mathbb F_q[x]$ that covers all polynomials whose degree is less than $n$ covers the ring $\\mathbb{F}_q[x]$.",
   "note": "有限域多项式环上的 Erdős 覆盖猜想：F_q[x] 中任意 n 个理想陪集若覆盖所有次数 < n 的多项式，则覆盖整个 F_q[x]；有限环上的覆盖存在性命题",
   "user": "Zinczinc67",
   "issue": 3299,
   "at": "2026-12-13T13:40:11Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "这是有严格证明的确定性覆盖定理，核心对象（有限域上的多项式环、次数、理想及其陪集、集合覆盖）Mathlib 均已具备或可用几行自包含定义，证明属初等组合与归纳论证，不依赖缺失的大块前置理论。",
+  "claim": "设 q 为素数幂、n≥1，若 F_q[x] 中 n 个理想陪集 a_i+I_i 的并包含所有次数小于 n 的多项式（含 0），则这些陪集的并等于整个 F_q[x]。",
+  "mathlib": [
+   "Polynomial",
+   "Polynomial.natDegree",
+   "Polynomial.degree",
+   "Polynomial.Monic",
+   "Ideal",
+   "Ideal.Quotient",
+   "FiniteField",
+   "ZMod",
+   "EuclideanDomain",
+   "Fintype.card",
+   "Set.univ",
+   "Set.iUnion"
+  ],
+  "decided_at": "2026-12-13T14:16:39Z"
  },
  {
   "id": "1510.02014",
@@ -621,12 +728,23 @@
   "year": 2015,
   "field": "math.GR",
   "topic": "nt",
-  "abstract": "Let $G$ be a finite group. We prove a theorem implying that the orders of elements of the holomorph $\\operatorname{Hol}(G)$ are bounded from above by $|G|$, and we discuss an application to bounding automorphism orders of finite groups.",
   "note": "有限群 holomorph 元素阶上界：对任意有限群 G，Hol(G) 中每个元素的阶都 ≤ |G|；有限群阶不等式，Mathlib 群论可表达",
   "user": "Zinczinc67",
   "issue": 3300,
   "at": "2026-12-13T13:40:18Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "这是有严格证明的有限群元素阶上界不等式，核心对象（有限群、自同构群 MulAut、半直积 MulSemidirectProduct、元素阶 orderOf、群基数 Fintype.card）Mathlib 全部具备，且可用 G 上的忠实置换作用等价表述，无需缺失的前置理论",
+  "claim": "对任意有限群 G，全形 Hol(G)=G⋊Aut(G) 中每个元素的阶都不超过 |G|（等价地：对 g∈G、α∈Aut(G)，置换 x↦g·α(x) 的阶 ≤ Fintype.card G）",
+  "mathlib": [
+   "orderOf",
+   "Fintype.card",
+   "MulAut",
+   "MulSemidirectProduct",
+   "Equiv.Perm",
+   "MulEquiv"
+  ],
+  "decided_at": "2026-12-13T14:16:37Z"
  },
  {
   "id": "2404.11307",
@@ -634,12 +752,31 @@
   "year": 2024,
   "field": "math.CO",
   "topic": "graph",
-  "abstract": "Let $G$ be a finite abelian group and $S$ a sequence with elements of $G$. Let $|S|$ denote the length of $S$ and $\\mathrm{supp}(S)$ the set of all the distinct terms in $S$. For an integer $k$ with $k\\in [1, |S|]$, let $Σ_{k}(S) \\subset G$ denote the set of group elements which can be expressed as a sum of a subsequence of $S$ with length $k$. Let $Σ(S)=\\cup_{k=1}^{|S|}Σ_{k}(S)$ and $Σ_{\\geq k}(S)=\\cup_{t=k}^{|S|}Σ_{t}(S)$. It is known that if $0\\not\\in Σ(S)$, then $|Σ(S)|\\geq |S|+|\\mathrm{supp}(S)|-1$. In this paper, we determine the structure of a sequence $S$ satisfying $0\\notin Σ(S)$ and $|Σ(S)|= |S|+|\\mathrm{supp}(S)|-1$. As a consequence, we can give a counterexample of a conjecture of Gao, Grynkiewicz, and Xia. Moreover, we prove that if $|S|&gt;k$ and $0\\not\\in Σ_{\\geq k}(S)\\cup \\mathrm{supp}(S)$, then $|Σ_{\\geq k}(S)|\\geq |S|-k+|\\mathrm{supp}(S)|$. Then we can give an alternative proof of a conjecture of Hamidoune, which was first proved by Gao, Grynkiewicz, and Xia.",
   "note": "有限阿贝尔群子序列和结构定理：序列 S 满足 0∉Σ(S) 时 |Σ(S)| ≥ |S|+|supp(S)|−1，并刻画等号成立的 S；有限集合基数不等式，Mathlib 的 Finset/AddCommGroup 可表达",
   "user": "Zinczinc67",
   "issue": 3303,
   "at": "2026-12-13T13:40:49Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "主结论是严格证明的有限集合基数不等式与取等分类，核心对象（子序列和集合、支撑集）用 Multiset.powersetCard + Multiset.sum + Multiset.toFinset 十余行即可自包含定义，无需 Mathlib 缺失的大块理论。",
+  "claim": "设 G 为有限阿贝尔群、S 为 G 上的序列（多重集），若 |S|>k 且 0∉Σ_{≥k}(S)∪supp(S)，则 |Σ_{≥k}(S)| ≥ |S|−k+|supp(S)|；并刻画 0∉Σ(S) 时 |Σ(S)|=|S|+|supp(S)|−1 取等的序列结构。",
+  "mathlib": [
+   "AddCommGroup",
+   "Fintype",
+   "Multiset",
+   "Multiset.card",
+   "Multiset.toFinset",
+   "Multiset.sum",
+   "Multiset.map",
+   "Multiset.powersetCard",
+   "Multiset.mem_toFinset",
+   "Finset.card",
+   "Finset.image",
+   "Finset.biUnion",
+   "Finset.range",
+   "Finset.union"
+  ],
+  "decided_at": "2026-12-13T14:16:38Z"
  },
  {
   "id": "1902.03470",
@@ -647,11 +784,24 @@
   "year": 2019,
   "field": "math.CO",
   "topic": "graph",
-  "abstract": "We give an elementary proof of an interesting combinatorial identity which is of particular interest in graph theory and its applications. Two applications to enumeration of forests with closed-form expressions are given.",
   "note": "森林图计数组合恒等式：对 1≤p≤m 与复数 x_i，集合 p-划分上的幂和 ∑∏(∑_{i∈I_j}x_i)^{|I_j|-1} = C(m-1,p-1)(∑x_i)^{m-p}；纯有限求和等式",
   "user": "Zinczinc67",
   "issue": 3309,
   "at": "2026-12-13T13:56:04Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "这是一条有初等严格证明的有限求和恒等式，核心对象只是有限集合划分、块内求和与二项式系数，用 Mathlib 的 Finset/Nat.choose 加几十行自包含定义即可忠实陈述，无任何缺失的前置理论。",
+  "claim": "对 1≤p≤m 及任意复数 x_1,…,x_m，对 {1,…,m} 的所有恰含 p 个块的集合划分求和，∑_划分 ∏_{块 I} (∑_{i∈I} x_i)^{|I|-1} = C(m-1,p-1)·(∑_i x_i)^{m-p}。",
+  "mathlib": [
+   "Finset.sum",
+   "Finset.prod",
+   "Finset.card",
+   "Finset.univ",
+   "Finset.powerset",
+   "Finset.filter",
+   "Nat.choose",
+   "Fintype.card"
+  ],
+  "decided_at": "2026-12-13T14:16:38Z"
  }
 ]
