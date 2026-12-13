@@ -35495,6 +35495,55 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3043": {
+   "id": "A3043",
+   "paper": "1501.01014",
+   "user": "lizaixi01",
+   "issue": 3043,
+   "at": "2026-12-13T08:27:17Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Lemma 2.4",
+     "why": "依赖 Faddeev 非紧量子双对数函数 $\\Phi_{\\mathsf{b}}(z)$（其在带域 $|\\operatorname{Im} z| < |\\operatorname{Im} c_{\\mathsf{b}}|$ 上由围道积分定义并解析延拓至亚纯函数）、由其构造的 Schwartz 函数 $\\Psi_{a_1,a_2}(x)$ 及 Ramanujan 积分恒等式；Mathlib v4.36.0 尚无 Faddeev 量子双对数函数及其复围道积分理论，无法忠实形式化该 $L^2$ 范数恒等式。"
+    },
+    {
+     "label": "Remark 2.5",
+     "why": "给出 $|\\Psi_{a_1,a_2}(t)|^2$ 的 Fourier 变换用归一化量子双对数函数 $\\phi_{\\mathsf{b}}(z)$ 表示的恒等式；Mathlib v4.36.0 缺少 Faddeev 量子双对数函数 $\\Phi_{\\mathsf{b}}$、$\\phi_{\\mathsf{b}}$ 及其解析延拓与 Ramanujan 积分公式，无法在 Lean 中忠实形式化。"
+    },
+    {
+     "label": "Lemma 2.6",
+     "why": "涉及 $L^2(\\mathbb{R})$ 上无界自伴 Heisenberg 算子 $\\mathsf{p}, \\mathsf{q}$ 的无界指数算子 $e^{2\\pi\\mathsf{b}\\mathsf{q}}$ 以及 Faddeev 量子双对数函数 $\\Phi_{\\mathsf{b}}(\\mathsf{p}), \\Phi_{\\mathsf{b}}(\\mathsf{q})$ 的无界泛函演算恒等式；Mathlib v4.36.0 既缺少无界自伴算子的谱定理/Borel 泛函演算，也缺少 Faddeev 量子双对数函数，无法忠实形式化。"
+    },
+    {
+     "label": "Theorem 2.7",
+     "why": "断言由三项无界自伴指数算子 $\\mathsf{O}_{m,n} = e^{\\mathsf{x}}+e^{\\mathsf{y}}+e^{-m\\mathsf{x}-n\\mathsf{y}}$ 求逆得到的算子 $\\rho_{m,n} = \\mathsf{O}_{m,n}^{-1}$ 是正定迹类算子；Mathlib v4.36.0 缺少 Weyl 量子化下的无界自伴算子定义域/本质自伴性/无界算子求逆理论，也缺少 Hilbert 空间上的迹类（trace-class / Schatten 1-类）算子 API，无法忠实形式化。"
+    },
+    {
+     "label": "Proposition 2.8",
+     "why": "给出逆算子 $\\rho_{m,n} = \\mathsf{O}_{m,n}^{-1}$ 在动量表象下的积分核 $(x|\\rho_{m,n}|y)$ 用 $\\Psi_{a,c}$ 与双曲余弦表示的公式；依赖于无界算子逆 $\\rho_{m,n}$、Faddeev 量子双对数函数 $\\Phi_{\\mathsf{b}}$ 及广义特征态 Dirac 记号下的动量表象积分核，Mathlib v4.36.0 尚无相应基础设施。"
+    },
+    {
+     "label": "Proposition 2.9",
+     "why": "断言参数变换 $(m,n,\\hbar) \\sim ((m+n)^2/m, n/m, m\\hbar)$ 在三种参数条件下对应于无界算子 $\\mathsf{O}_{m,n}(\\hbar)$ 在 $L^2(\\mathbb{R})$ 上的酉等价（由酉算子 $\\Phi_{\\mathsf{b}}(\\mathsf{p}-\\mathsf{q})$ 实现）；Mathlib v4.36.0 缺少无界自伴算子的谱泛函演算及 Faddeev 量子双对数算子，无法忠实形式化。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "给出 $\\operatorname{Tr}((f(\\mathsf{q})g(\\mathsf{p}))^L)$ 等于含 Dirac $\\delta$ 分布 $\\delta(x_1+\\dots+x_L)$ 的 $L$ 重积分公式；Mathlib v4.36.0 缺少 $L^2(\\mathbb{R})$ 迹类算子的算子迹 $\\operatorname{Tr}$ 理论，且原文使用广义函数 $\\delta(x_1+\\dots+x_L)$ 在超平面上的形式积分（此外仅假设 $f,g \\in L^1(\\mathbb{R})$ 并不足以保证 $f(\\mathsf{q})g(\\mathsf{p})$ 为有界或迹类算子），无法在 Mathlib v4.36.0 中忠实形式化。"
+    },
+    {
+     "label": "Remark 3.3",
+     "why": "断言当 $\\mathsf{b}^2 = (k+1)/(l+\\frac{1}{2}-\\frac{\\varepsilon}{6})$（满足互素条件）时，局部 $\\mathbb{P}^2$ 算子迹 $\\operatorname{Tr}\\rho_{1,1}$ 可化简为有限 $q$-Pochhammer 符号比值的显式公式；依赖无界算子逆 $\\rho_{1,1}$ 的算子迹及 Faddeev 量子双对数函数在有理 $\\mathsf{b}^2$ 处的求值公式，Mathlib v4.36.0 尚无相应定义与理论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -168247,6 +168296,62 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A3043.claim_1": {
+   "id": "A3043.claim_1",
+   "form": "A3043",
+   "paper": "1501.01014",
+   "user": "lizaixi01",
+   "label": "Lemma 2.3",
+   "original": "For any $f,g\\in L^2(\\mathbb{R})$, the operator $\\mathsf{G}\\equiv f(\\mathsf{q})g(\\mathsf{p})$ is a Hilbert--Schmidt operator.",
+   "plain": "对任意复值平方可积函数 $f, g \\in L^2(\\mathbb{R})$（关于 Lebesgue 测度），按论文第 2.2 节坐标/动量表象约定 $\\langle x|y) = e^{2\\pi i x y}$ 与 $(y|\\psi\\rangle = (\\mathcal{F}\\psi)(y) = \\int_{\\mathbb{R}} e^{-2\\pi i x y}\\psi(x)\\,dx$ 定义的混合积分核有界线性算子 $\\mathsf{G} = f(\\mathsf{q})g(\\mathsf{p})$（即 $(\\mathsf{G}\\psi)(x) = f(x)\\int_{\\mathbb{R}} e^{2\\pi i x y} g(y)(\\mathcal{F}\\psi)(y)\\,dy$）是 $L^2(\\mathbb{R})$ 上的 Hilbert–Schmidt 算子，即对 $L^2(\\mathbb{R})$ 的任意标准正交基 $(b_i)_{i\\in\\iota}$，级数 $\\sum_{i\\in\\iota}\\|\\mathsf{G}(b_i)\\|^2$ 收敛。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3043,
+    "at": "2026-12-13T08:27:17Z",
+    "module": "Audit.A3043",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3043.claim_2": {
+   "id": "A3043.claim_2",
+   "form": "A3043",
+   "paper": "1501.01014",
+   "user": "lizaixi01",
+   "label": "Lemma 3.2",
+   "original": "If $f(x)\\equiv \\frac{e^{2\\pi hx}}{2\\cosh(\\pi\\mathsf{b} x)}$, then the function $J_f(x_1,\\dots,x_L)$ defined by the equation $J_f(x_1,\\dots,x_L)\\equiv \\int_{\\mathbb{R}}f(x_1+t)\\dots f(x_L+t)\\operatorname{d}\\! t$ has the following explicit form $J_f(x_1,\\dots,x_L)=\\frac{1}{2^L\\mathsf{b}\\sin(\\pi L(\\frac12-\\frac{h}{\\mathsf{b}}))}\\sum_{j=1}^L\\prod_{k\\ne j}\\frac{e^{2\\pi h(x_k-x_j)}}{\\sinh(\\pi\\mathsf{b}(x_k-x_j))}$.",
+   "plain": "按论文第 2–3 节全局约定（$\\mathsf{b} > 0$，$L \\in \\mathbb{Z}_{>0}$，以及使 $f \\in L^1(\\mathbb{R})$ 且与 $h = a+c-nc$ 一致的收敛条件 $|h| < \\mathsf{b}/2$），设 $f(t) = \\frac{e^{2\\pi h t}}{2\\cosh(\\pi\\mathsf{b} t)}$。在右端表达式各分母均非零的自然定义域上（即 $x_1, \\dots, x_L \\in \\mathbb{R}$ 互不相同以保证 $\\sinh(\\pi\\mathsf{b}(x_k-x_j))\\ne 0$，且 $\\sin(\\pi L(\\frac{1}{2}-\\frac{h}{\\mathsf{b}})) \\ne 0$，这与原文证明中一阶极点假设和 $1-\\lambda^{2L}\\ne 0$ 一致，并避免 Lean 中除以零返回 $0$ 的默认值陷阱），恒有 $\\int_{\\mathbb{R}}\\prod_{j=1}^L f(x_j+t)\\,dt = \\frac{1}{2^L\\mathsf{b}\\sin(\\pi L(\\frac{1}{2}-\\frac{h}{\\mathsf{b}}))}\\sum_{j=1}^L\\prod_{k\\ne j}\\frac{e^{2\\pi h(x_k-x_j)}}{\\sinh(\\pi\\mathsf{b}(x_k-x_j))}$。注：原文引理叙述未显式写出 $x_j$ 互异与 $\\sin(\\pi L(\\frac{1}{2}-\\frac{h}{\\mathsf{b}}))\\ne 0$，在这些可去 $0/0$ 奇点处右端需理解为极限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3043,
+    "at": "2026-12-13T08:27:17Z",
+    "module": "Audit.A3043",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
