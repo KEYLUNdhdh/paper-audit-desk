@@ -443,6 +443,20 @@ class _LeanLspPool:
         finally:
             self.q.put(w)
 
+    def prewarm(self):
+        """后台并行预热全部常驻 LSP 进程，把 35s Mathlib 冷加载与首轮论文拉取/LLM 推理完全重叠。"""
+        def _warm_one():
+            w = self.q.get()
+            try:
+                if not w.proc or w.proc.poll() is not None:
+                    w.start()
+            except Exception:  # noqa: BLE001
+                w.close()
+            finally:
+                self.q.put(w)
+        for _ in self.workers:
+            threading.Thread(target=_warm_one, daemon=True).start()
+
     def close(self):
         for w in self.workers:
             w.close()
@@ -453,9 +467,15 @@ def _lsp_pool():
     if _LSP_POOL is None:
         with _LSP_POOL_LOCK:
             if _LSP_POOL is None:
-                size = max(1, int(os.environ.get('LEAN_LSP_WORKERS') or min(LEAN_JOBS, 2)))
+                size = max(1, int(os.environ.get('LEAN_LSP_WORKERS') or min(LEAN_JOBS, 3)))
                 _LSP_POOL = _LeanLspPool(size)
     return _LSP_POOL
+
+
+def prewarm_lsp_pool():
+    """在慢车道 sweep 开工瞬间异步启动并预热全部 LSP 进程；未开启 LEAN_LSP=1 时空操作。"""
+    if _lsp_enabled():
+        _lsp_pool().prewarm()
 
 
 def shutdown_lsp_pool():

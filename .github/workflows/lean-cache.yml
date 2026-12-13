@@ -4,12 +4,10 @@ name: lean-cache
 # 这里只编译 main 上已提交的文件（lean_check 已禁掉 #eval、run_cmd、IO 等），不跑 AI 或提交者的代码，可以写缓存。
 # 机器人用 GITHUB_TOKEN 推的提交不触发 push，所以跟着 lean / 慢车道跑完各触发一次，另外每 30 分钟兜底。
 # 同时只跑一次、不取消正在跑的（lean 跑得很密，取消的话可能一直存不上），排队的只留最新一次；没变化时缓存命中，一两分钟结束。
+# 常驻 Lean 4 LSP 模式不依赖 lean-audit .olean 缓存；改为每 6 小时低峰刷新一次（加工具链变更或手动触发），不再 24/7 抢占 20 并发 runner 槽位。
 on:
-  workflow_run:
-    workflows: [lean, desk-ai-slow]
-    types: [completed]
   schedule:
-    - cron: '*/30 * * * *'
+    - cron: '0 */6 * * *'
   workflow_dispatch:
   pull_request:   # 改缓存流程时在 PR 里先试一遍（PR 的缓存只给这个 PR 用，不影响 main）
     paths: ['.github/workflows/lean-cache.yml', '.github/actions/lean-sandbox/**']

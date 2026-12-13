@@ -1811,4 +1811,36 @@ class ReliabilityAndFastSharding(base.FlowBase):
             self.assertEqual(c1[0]('p'), 'peer')
             self.assertEqual(c2[0]('p'), 'strong')
 
+    def test_kv_cache_prefix_stability_and_active_load_balancing(self):
+        # 1) 同论文不同分块的 review_prompt 共享直到整篇论文结束的完全一致前缀（命中百炼 KV Cache）
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 90)
+        s = lean_desk.state()
+        f = s['forms']['A90']
+        p1 = ai_desk.review_prompt(f, [s['claims']['A90.claim_1']], fetch=lambda url: PAPER, s=s)
+        p2 = ai_desk.review_prompt(f, [s['claims']['A90.claim_2']], fetch=lambda url: PAPER, s=s)
+        marker = '===== Claims to review in this batch ====='
+        self.assertIn(marker, p1)
+        self.assertEqual(p1.split(marker)[0], p2.split(marker)[0])
+        self.assertLess(p1.index('===== Paper source (LaTeX) ====='), p1.index(marker))
+        # SECOND_PROMPT / EQUIV_PROMPT / EQUIV_BATCH_PROMPT 都把 feedback 放在末尾
+        self.assertGreater(ai_desk.SECOND_PROMPT.index('{feedback}'), ai_desk.SECOND_PROMPT.index('{paper}'))
+        self.assertGreater(ai_desk.SECOND_BATCH_PROMPT.index('{feedback}'), ai_desk.SECOND_BATCH_PROMPT.index('{paper}'))
+        self.assertGreater(ai_desk.EQUIV_PROMPT.index('{feedback}'), ai_desk.EQUIV_PROMPT.index('{b}'))
+        self.assertGreater(ai_desk.EQUIV_BATCH_PROMPT.index('{feedback}'), ai_desk.EQUIV_BATCH_PROMPT.index('{pairs}'))
+
+        # 2) review_llm 与 paid_trial 按 2:1 主动分摊并发
+        ai_desk.reset_providers()
+        seen_rev, seen_trial = [], []
+        env = {'FREE_API_KEY': '', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'BACKUP_API_KEY': 'b',
+               'BACKUP_MODEL': 'MiniMax/MiniMax-M3.1-Flash', 'BACKUP_FALLBACK_MODEL': 'qwen3.8-flash',
+               'STRONG_MODEL': 'qwen4-max', 'PEER_MODEL': 'glm-5.4', 'STEP_API_KEY': '',
+               'DESK_AI_TRIAL_PAID_FIRST': '1'}
+        with mock.patch.object(ai_desk, 'call', lambda p, pr, effort='high': p), \
+                mock.patch.dict(os.environ, env):
+            for _ in range(3):
+                seen_rev.append(ai_desk.review_llm('p'))
+                seen_trial.append(ai_desk.chain(None)[0]('p'))
+        self.assertEqual(seen_rev, ['strong', 'strong', 'peer'])
+        self.assertEqual(seen_trial, ['backup', 'backup', 'backup_alt'])
+
 
