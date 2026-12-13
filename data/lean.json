@@ -22438,7 +22438,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 1,
+    "tries": 2,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -68590,7 +68590,7 @@
    "label": "THEOREM (A–C)",
    "original": "A) G is a unit interval graph. B) G is an interval graph with no induced K_{1,3}. C) G is a proper interval graph.",
    "plain": "对任意有限简单图，单位闭区间表示、无诱导爪的闭区间表示、适当闭区间表示两两等价。区间非空；proper 禁止严格包含，允许重合。",
-   "status": "disputed",
+   "status": "proved",
    "reviews": [
     {
      "user": "desk-ai",
@@ -68599,11 +68599,33 @@
      "note": "The printed THEOREM says, “The following statements are equivalent when G is a simple graph,” without imposing finiteness. The Lean proposition instead quantifies only over types V with [Finite V], thereby excluding infinite simple graphs; the interval, induced-claw, and properness definitions otherwise match. Even if finiteness is mathematically necessary or tacitly intended, adding it silently is an as-printed discrepancy.",
      "readback": "For every finite vertex type V and simple graph G, G has a representation by closed real intervals of length exactly 1 if and only if it has an interval representation and no induced claw K₁,₃, and this second condition is equivalent to having an interval representation in which no interval properly contains another.",
      "at": "2026-12-12T13:54:16Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 2733,
+     "verdict": "ok",
+     "appeal": true,
+     "note": "The paper states: \"The following statements are equivalent when $G$ is a simple graph,\" followed by unit interval graph, interval graph with no induced $K_{1,3}$, and proper interval graph. The Lean predicates encode closed-interval intersection for distinct vertices, exactly forbid a centre adjacent to three pairwise distinct and pairwise nonadjacent leaves, and forbid proper containment by forcing nested intervals to have equal endpoints. The finite framework and length-one normalization match the paper's graph setting and its proof, which speaks of \"adjusting all intervals to length 1.\"",
+     "readback": "For every finite type V and every simple graph G on V, G is equivalent between having a unit-length interval representation, having an interval representation with no induced claw, and having a proper interval representation with no interval properly containing another.",
+     "at": "2026-12-13T01:48:24Z"
     }
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ZJYUESTC",
+    "issue": 2570,
+    "at": "2026-12-13T01:48:24Z",
+    "module": "Audit.A2570",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.2-sol",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ZJYUESTC",
@@ -68623,8 +68645,10 @@
     "user": "ZJYUESTC",
     "issue": 2733,
     "at": "2026-12-13T01:44:45Z",
-    "status": "open"
-   }
+    "status": "upheld",
+    "tries": 1
+   },
+   "frozen_at": "2026-12-13T01:48:24Z"
   },
   "A2570.claim_2": {
    "id": "A2570.claim_2",
