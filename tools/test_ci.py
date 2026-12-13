@@ -260,25 +260,29 @@ class BigSubmission(unittest.TestCase):
 
 
 class FetchText(unittest.TestCase):
-    def test_token_only_for_github_api_and_cached(self):
+    def test_cached_and_gist_falls_back_to_git_when_rate_limited(self):
+        import urllib.error
         seen = []
 
         class Resp:
-            def __init__(self, url): self.url = url
             def __enter__(self): return self
             def __exit__(self, *a): return False
             def read(self, n): return b'{"ok": 1}'
 
         def fake_open(req, timeout=None):
             seen.append((req.full_url, req.get_header('Authorization')))
-            return Resp(req.full_url)
+            if 'gists/' in req.full_url:
+                raise urllib.error.HTTPError(req.full_url, 403, 'rate limit exceeded', {}, None)
+            return Resp()
         ci._FETCHED.clear()
-        with mock.patch('urllib.request.urlopen', fake_open), mock.patch.dict(os.environ, {'GH_TOKEN': 't0k'}):
-            ci._fetch_text('https://api.github.com/gists/abc')
-            ci._fetch_text('https://api.github.com/gists/abc')          # 第二次走缓存
+        with mock.patch('urllib.request.urlopen', fake_open), mock.patch.dict(os.environ, {'GH_TOKEN': 't0k'}), \
+                mock.patch.object(ci, '_gist_by_git', return_value='{"files": {}}') as by_git:
             ci._fetch_text('https://github.com/user-attachments/files/1/a.json')
-        self.assertEqual(seen, [('https://api.github.com/gists/abc', 'Bearer t0k'),
-                                ('https://github.com/user-attachments/files/1/a.json', None)])   # token 只给 api.github.com
+            ci._fetch_text('https://github.com/user-attachments/files/1/a.json')     # 第二次走缓存
+            self.assertEqual(ci._fetch_text('https://api.github.com/gists/0123456789abcdef0123'), '{"files": {}}')
+            by_git.assert_called_once_with('0123456789abcdef0123')
+        self.assertEqual(len(seen), 2)
+        self.assertTrue(all(auth is None for _, auth in seen))    # 不带 token（GITHUB_TOKEN 读不了 Gist）
         ci._FETCHED.clear()
 
 

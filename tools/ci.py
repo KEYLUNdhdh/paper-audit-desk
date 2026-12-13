@@ -18,7 +18,7 @@
   Lean 分的倍数见 fame（√引用数 ÷ 3，1～20）；BOUNTY 只用于旧的线索分（权重 0）。
   推荐：推荐的论文被确认有实质性问题，推荐人加 RECOMMEND_POINTS 分。
 所有命令把要回复给用户的话写到 comment.md；成功的结果另写 comment.quiet，机器人改写进 issue 正文，不发评论、不发邮件。"""
-import ast, json, os, re, subprocess, sys, time, urllib.request
+import ast, json, os, re, subprocess, sys, time, urllib.error, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -665,19 +665,39 @@ GIST = re.compile(r'https://gist\.github\.com/([A-Za-z0-9-]+)/([0-9a-f]{20,})')
 
 
 _FETCHED = {}   # 同一次运行里同一个地址只取一次（记录时 form_meta / lean_text 会读好几遍 Gist）
+GIST_API = re.compile(r'https://api\.github\.com/gists/([0-9a-f]{20,})$')
+
+
+def _gist_by_git(gid):
+    """不走 API 读 Gist：git clone。Gist API 不带用户 token 时按出口 IP 限流（每小时 60 次，Actions 的 IP 是共用的），
+    Actions 自带的 GITHUB_TOKEN 又没有读 Gist 的权限。返回和 API 一样形状的 JSON 文本。"""
+    import tempfile
+    with tempfile.TemporaryDirectory() as d:
+        subprocess.run(['git', 'clone', '-q', '--depth', '1', f'https://gist.github.com/{gid}.git', d],
+                       check=True, timeout=120, capture_output=True)
+        files, total = {}, 0
+        for f in sorted(Path(d).iterdir()):
+            if f.is_file():
+                total += f.stat().st_size
+                if total > MAX_ATTACHED:
+                    raise ValueError(f'Gist 超过 {MAX_ATTACHED // 1_000_000} MB')
+                files[f.name] = dict(filename=f.name, content=f.read_text(encoding='utf-8', errors='replace'), truncated=False)
+    return json.dumps(dict(files=files))
 
 
 def _fetch_text(url):
     if url in _FETCHED:
         return _FETCHED[url]
-    headers = {'User-Agent': 'paper-audit-desk', 'Accept': 'application/json'}
-    token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
-    if token and url.startswith('https://api.github.com/'):
-        # 不带 token 时按出口 IP 限流（每小时 60 次），Actions 的 IP 是共用的，很快就 403
-        headers['Authorization'] = 'Bearer ' + token
-    req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=60) as r:
-        data = r.read(MAX_ATTACHED + 1)
+    req = urllib.request.Request(url, headers={'User-Agent': 'paper-audit-desk', 'Accept': 'application/json'})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = r.read(MAX_ATTACHED + 1)
+    except urllib.error.HTTPError as e:
+        g = GIST_API.match(url)
+        if not g or e.code not in (403, 429):
+            raise
+        _FETCHED[url] = _gist_by_git(g.group(1))   # 被限流：改用 git 读
+        return _FETCHED[url]
     if len(data) > MAX_ATTACHED:
         raise ValueError(f'附件超过 {MAX_ATTACHED // 1_000_000} MB')
     _FETCHED[url] = data.decode('utf-8')
