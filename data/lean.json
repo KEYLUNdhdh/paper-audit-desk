@@ -51191,6 +51191,31 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3234": {
+   "id": "A3234",
+   "paper": "1508.04675",
+   "user": "lizaixi01",
+   "issue": 3234,
+   "at": "2026-12-13T12:48:50Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Conjecture 1",
+     "why": "原文 Section 7 明确将 Conjecture 1 作为尚未证明的公开猜想（关于 i_k(G)/i_{k-1}(G) 由 H_{d,n} 最大化）提出，并非论文证明的结论。"
+    },
+    {
+     "label": "Conjecture 2",
+     "why": "原文 Section 7 明确将 Conjecture 2 作为尚未证明的公开猜想（关于 m_k(G)/m_{k-1}(G) 由 H_{d,n} 最大化）提出，并非论文证明的结论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -260434,6 +260459,258 @@
     "at": "2026-12-13T12:48:14Z",
     "module": "Audit.A3236",
     "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3234.claim_1": {
+   "id": "A3234.claim_1",
+   "form": "A3234",
+   "paper": "1508.04675",
+   "user": "lizaixi01",
+   "label": "Theorem 1",
+   "original": "For all $d$-regular graphs $G$ and all $\\lambda>0$, we have $\\alpha_G(\\lambda) \\le \\alpha_{K_{d,d}}(\\lambda) = \\frac{\\lambda(1+\\lambda)^{d-1}}{2(1+\\lambda)^d -1}$. The maximum is achieved only by unions of copies of $K_{d,d}$.",
+   "plain": "对任意 d ≥ 1、任意非空有限 d-正则简单图 G 及任意逸度 λ > 0，硬核模型的占据率 α_G(λ) 不超过完全二分图 K_{d,d} 的占据率 α_{K_{d,d}}(λ) = λ(1+λ)^{d-1}/(2(1+λ)^d - 1)，且等号成立当且仅当 G 的每个连通分支都同构于 K_{d,d}（即 G 是若干 K_{d,d} 的不交并）。采用 d ≥ 1 与非空顶点集约定以保证 K_{d,d} 非空且占据率 1/|V| 有定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3234,
+    "at": "2026-12-13T12:48:50Z",
+    "module": "Audit.A3234",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3234.claim_2": {
+   "id": "A3234.claim_2",
+   "form": "A3234",
+   "paper": "1508.04675",
+   "user": "lizaixi01",
+   "label": "Theorem 2",
+   "original": "For any $d$-regular, vertex-transitive, bipartite graph $G$, $\\alpha_G(\\lambda) > \\alpha_{T_d}(\\lambda)$.",
+   "plain": "对任意 d ≥ 2、任意非空有限 d-正则顶点传递二分简单图 G 及任意逸度 λ > 0，存在无穷 d-正则树 T_d 的硬核模型占据率 α_{T_d}(λ) ∈ (0, 1/2)（即方程 α/(λ(1-α)) = ((1-2α)/(1-α))^d 的唯一解），满足 α_G(λ) > α_{T_d}(λ)。按原文前句“无穷 d-正则树 T_d”与硬核模型逸度的定义约定取 d ≥ 2（d = 0, 1 时不存在无穷 d-正则树）及 λ > 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3234,
+    "at": "2026-12-13T12:48:50Z",
+    "module": "Audit.A3234",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3234.claim_3": {
+   "id": "A3234.claim_3",
+   "form": "A3234",
+   "paper": "1508.04675",
+   "user": "lizaixi01",
+   "label": "Theorem 3",
+   "original": "For all $d$-regular graphs $G$ and all $\\lambda>0$, we have $\\alpha^M_G(\\lambda) \\le \\alpha^M_{K_{d,d}}(\\lambda)$. The maximum is achieved only by unions of copies of $K_{d,d}$.",
+   "plain": "对任意 d ≥ 1、任意非空有限 d-正则简单图 G 及任意逸度 λ > 0，单体-二聚体模型的边占据率 α^M_G(λ) 不超过 K_{d,d} 的边占据率 α^M_{K_{d,d}}(λ)，且等号成立当且仅当 G 的每个连通分支都同构于 K_{d,d}。采用 d ≥ 1 与非空顶点集约定以保证边集非空、1/|E(G)| 有定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3234,
+    "at": "2026-12-13T12:48:50Z",
+    "module": "Audit.A3234",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3234.claim_4": {
+   "id": "A3234.claim_4",
+   "form": "A3234",
+   "paper": "1508.04675",
+   "user": "lizaixi01",
+   "label": "Theorem 4",
+   "original": "For all $d$-regular graphs $G$ on $n$ vertices (where $2d$ divides $n$), $i_k(G) \\le 2 \\sqrt{n} \\cdot i_k(H_{d,n})$ and $m_k(G) \\le 2 \\sqrt{n} \\cdot m_k(H_{d,n})$.",
+   "plain": "对任意 d ≥ 1、任意非空有限 d-正则简单图 G（记顶点数 n = |V(G)| 且 2d 整除 n）及任意自然数 k，G 中大小为 k 的独立集个数 i_k(G) 不超过 2√n · i_k(H_{d,n})，且大小为 k 的匹配个数 m_k(G) 不超过 2√n · m_k(H_{d,n})，其中 H_{d,n} 为 n/(2d) 个 K_{d,d} 的不交并。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3234,
+    "at": "2026-12-13T12:48:50Z",
+    "module": "Audit.A3234",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3234.claim_5": {
+   "id": "A3234.claim_5",
+   "form": "A3234",
+   "paper": "1508.04675",
+   "user": "lizaixi01",
+   "label": "Claim 1",
+   "original": "Let $\\beta_t = 1+ t \\lambda$. Then we have (6) $\\gamma^e_{i,j,k}(t) = \\frac{1}{\\lambda + M_{i,j,k}} \\Bigl( \\mathbf 1_{t=0} \\cdot \\lambda + \\mathbf 1_{t=1} \\cdot [i \\lambda \\beta_{j+k} + k \\lambda \\beta_{j+k-1}] + \\mathbf 1_{t=i+k} \\cdot \\beta_j + \\mathbf 1_{t=i+k-1} \\cdot k \\lambda \\Bigr)$ and (7) $\\gamma^f_{i,j,k}(t) = \\frac{1}{(d-1)(\\lambda + M_{i,j,k})} \\Big( \\mathbf 1_{t=0} \\cdot [i \\lambda \\beta_{j+k} + k \\lambda \\beta_{j+k-1}] + \\mathbf 1_{t=1} \\cdot [(d-1)\\lambda + (d-2)(i \\lambda \\beta_{j+k} + k \\lambda \\beta_{j+k-1})] + \\mathbf 1_{t=i+k-2} \\cdot [(i+k-1)k\\lambda] + \\mathbf 1_{t=i+k-1} \\cdot [(d-i-k)k\\lambda+(i+k)j\\lambda] + \\mathbf 1_{t=i+k} \\cdot [(d-1-i-k)j\\lambda+(i+k)] + \\mathbf 1_{t=i+k+1} \\cdot [d-1-i-k] \\Bigr)$.",
+   "plain": "设 β_t = 1 + tλ。对任意 d ≥ 2、d-正则图 G、定向边 e = (u, v)、不覆盖 u 和 v 的外部匹配 H_ext（记其诱导的自由邻域参数为 L = i、R = j、K = k）、任意逸度 λ > 0 及任意非负整数 t，条件概率 γ^e_{i,j,k}(t)（边 e 左侧恰有 t 条未覆盖邻边的条件概率）与 γ^f_{i,j,k}(t)（均匀随机选取 e 的左侧邻边 f，f 在含 e 一侧恰有 t 条未覆盖邻边的条件概率）分别等于原文公式 (6) 与 (7) 的显式表达式。按公式 (7) 分母含 d - 1 及左邻边存在性取 d ≥ 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3234,
+    "at": "2026-12-13T12:48:50Z",
+    "module": "Audit.A3234",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3234.claim_6": {
+   "id": "A3234.claim_6",
+   "form": "A3234",
+   "paper": "1508.04675",
+   "user": "lizaixi01",
+   "label": "Claim 2",
+   "original": "For all $d\\geq 2$ and $1\\leq t\\leq d-1$, $F_d(t) = \\frac{t (d - 1)}{M_{K_{d,d}}}\\sum_{\\ell=t-1}^{d-2}\\frac{(d-1-t)!}{(\\ell+1-t)!}\\lambda^{d-\\ell}M_{K_{\\ell,\\ell}}$.",
+   "plain": "对任意 d ≥ 2、任意逸度 λ > 0 及任意整数 1 ≤ t ≤ d - 1，由匹配线性规划对偶变量 Λ_t 定义的函数 F_d(t) = t[λ(1 - d α^M_{K_{d,d}}) + Λ_t - Λ_{t-1}] 等于显式和式 (t(d-1)/M_{K_{d,d}}) ∑_{ℓ=t-1}^{d-2} ((d-1-t)!/(ℓ+1-t)!) λ^{d-ℓ} M_{K_{ℓ,ℓ}}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3234,
+    "at": "2026-12-13T12:48:50Z",
+    "module": "Audit.A3234",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3234.claim_7": {
+   "id": "A3234.claim_7",
+   "form": "A3234",
+   "paper": "1508.04675",
+   "user": "lizaixi01",
+   "label": "Claim 3",
+   "original": "$F_d(t)$ is strictly increasing as a function of $t$.",
+   "plain": "对任意 d ≥ 2 与任意逸度 λ > 0，函数 F_d(t) 在定义域 0 ≤ t ≤ d - 1（其中 F_d(0) = 0）上关于整数变量 t 严格单调递增，即对任意 0 ≤ t₁ < t₂ ≤ d - 1 有 F_d(t₁) < F_d(t₂)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3234,
+    "at": "2026-12-13T12:48:50Z",
+    "module": "Audit.A3234",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3234.claim_8": {
+   "id": "A3234.claim_8",
+   "form": "A3234",
+   "paper": "1508.04675",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "Let $G$ be a bipartite graph with bipartition $\\mathcal E \\cup \\mathcal O$. For any $r \\ge 2$, let $u_1, u_2, \\dots , u_r \\in \\mathcal E$. Then $\\Pr[ \\{ u_1 , \\dots , u_r \\} \\subseteq I] \\ge \\prod_{i=1}^r p_{u_i}$ in the hard-core model for any $\\lambda$. Similarly, let $U$ be the random set of uncovered vertices of $G$. Then $\\Pr[ \\{ u_1 , \\dots , u_r \\} \\subseteq U] \\ge \\prod_{i=1}^r q_{u_i}$. Moreover, the inequalities are strict when $\\lambda >0$ and at least two of the $u_i$'s are in the same connected component of $G$.",
+   "plain": "设 G 为带有二部划分 E ∪ O 的有限二分图，r ≥ 2，u_1, …, u_r ∈ E 为 r 个互异顶点（按证明中 Pr[{u_1,…,u_r} ⊆ I] = (λ/(1+λ))^r Pr[{u_1,…,u_r} ⊆ U] 要求各顶点互异）。在任意非负逸度 λ ≥ 0 的硬核模型下，恒有 Pr[{u_1,…,u_r} ⊆ I] ≥ ∏ p_{u_i} 及 Pr[{u_1,…,u_r} ⊆ U] ≥ ∏ q_{u_i}（其中 U 为未覆盖顶点集）；进一步，当 λ > 0 且至少有两个顶点 u_i, u_j 属于 G 的同一连通分支时，上述两个不等式均严格成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3234,
+    "at": "2026-12-13T12:48:50Z",
+    "module": "Audit.A3234",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3234.claim_9": {
+   "id": "A3234.claim_9",
+   "form": "A3234",
+   "paper": "1508.04675",
+   "user": "lizaixi01",
+   "label": "Lemma 2",
+   "original": "For all $1 \\le k \\le n/2$, there exists a $\\lambda$ so that $\\frac{i_k(H_{d,n}) \\lambda^k} {P_{H_{d,n}}(\\lambda)} = \\Pr_{H_{d,n}} [|I|=k] > \\frac{1}{2 \\sqrt{n}}$ and a $\\lambda$ so that $\\frac{m_k(H_{d,n}) \\lambda^k} {M_{H_{d,n}}(\\lambda)} = \\Pr_{H_{d,n}} [|H|=k] > \\frac{1}{2 \\sqrt{n}}$.",
+   "plain": "对任意 d ≥ 1、满足 2d | n 的正整数 n 及任意整数 1 ≤ k ≤ n/2，存在逸度 λ > 0 使得 H_{d,n} 硬核模型中随机独立集大小恰为 k 的概率 i_k(H_{d,n}) λ^k / P_{H_{d,n}}(λ) > 1/(2√n)，且存在逸度 λ > 0 使得 H_{d,n} 单体-二聚体模型中随机匹配大小恰为 k 的概率 m_k(H_{d,n}) λ^k / M_{H_{d,n}}(λ) > 1/(2√n)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3234,
+    "at": "2026-12-13T12:48:50Z",
+    "module": "Audit.A3234",
+    "name": "prove_claim_9",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
