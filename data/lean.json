@@ -36576,6 +36576,423 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3046": {
+   "id": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "issue": 3046,
+   "at": "2026-12-13T08:35:11Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.1.1",
+     "why": "主定理 1-因子分解猜想（充分大偶数 n）：证明综合依赖全书第 1–5 章的鲁棒扩张器分解定理（Theorem 1.3.4，外部引用 [KellyII]）、双团情形（Theorem 1.3.3）与近二部情形（Theorem 1.3.5）及 Szemerédi 正则性/鲁棒分解引理体系，Mathlib v4.36.0 缺少相应极值图论与概率图论基础设施。"
+    },
+    {
+     "label": "Conjecture 1.1.2",
+     "why": "未解决的公开猜想（Conjecture 1.1.2，Chetwynd–Hilton 过满猜想 Overfull Conjecture，论文仅作背景陈述，未予证明且至今开放），不可在 Lean 中证成或反驳。"
+    },
+    {
+     "label": "Theorem 1.1.3",
+     "why": "主定理 Hamilton 分解猜想（充分大 n）：证明综合依赖 Theorem 1.3.3、Theorem 1.3.4（外部引用 [KellyII]）、Theorem 1.3.5 与 Petersen 2-因子定理及整篇专著的正则性分解体系，Mathlib v4.36.0 未建立对应库。"
+    },
+    {
+     "label": "Theorem 1.1.4",
+     "why": "主定理 Nash-Williams 最小度 Hamilton 圈打包定理（充分大 n）：依赖 Theorem 1.3.7（外部引用 [KLOmindeg]）、Theorem 1.3.8 与 Theorem 1.3.9 及全书多章概率/正则性引理体系，Mathlib v4.36.0 缺少相关基础设施。"
+    },
+    {
+     "label": "Corollary 1.1.5",
+     "why": "Corollary 1.1.5 直接推论自 Theorem 1.1.4（NWmindeg），要求将任意满足 δ(G) ≥ n/2 的大图包含 ⌊reg_even(G)/2⌋ 个边不相交 Hamilton 圈，依赖尚未形式化的 Theorem 1.1.4 及外部最小度正则子图结果。"
+    },
+    {
+     "label": "Conjecture 1.1.6",
+     "why": "未解决的公开猜想（Conjecture 1.1.6，论文仅作为背景提出，正文未给出证明且至今开放），不可在 Lean 中证成或反驳。"
+    },
+    {
+     "label": "Lemma 1.3.2",
+     "why": "外部引用结果（引自 [KLOmindeg]），涉及 0 < 1/n ≪ κ ≪ ν ≪ τ, ε < 1 常数层级下的鲁棒 (ν, τ)-扩张器结构三分法，Mathlib v4.36.0 缺少鲁棒扩张器与极值图分类理论。"
+    },
+    {
+     "label": "Theorem 1.3.3",
+     "why": "第 2 章核心定理（双团情形的 1-因子分解与 Hamilton 分解）：证明跨越全书第 2、3、5 章数十个带 ≪ 常数层级的概率切片、例外系统与鲁棒分解引理（Corollary 2.9.5, Lemma 2.5.4 等），Mathlib v4.36.0 缺少 Szemerédi 正则性与随机图集中理论。"
+    },
+    {
+     "label": "Theorem 1.3.4",
+     "why": "外部引用定理（引自 Kühn–Osthus [KellyII]，无向鲁棒扩张器的 Hamilton 分解定理），论文未给出证明且依赖 ≪ 常数层级下的有向鲁棒扩张器分解理论，Mathlib v4.36.0 未涵盖。"
+    },
+    {
+     "label": "Theorem 1.3.5",
+     "why": "第 4 章核心定理（近二部情形的 1-因子分解与 Hamilton 分解）：证明依赖全书第 4、5 章整套弱框架、平衡路径系统、局部化例外系统与二部鲁棒分解引理（Corollary 4.5.4, Lemma 4.6.1 等），超出 Mathlib v4.36.0 图论基础设施。"
+    },
+    {
+     "label": "Proposition 1.3.6",
+     "why": "Proposition 1.3.6（偶数 n 且 D ≥ 2⌈n/4⌉ - 1 的 D-正则图必有完美匹配）的证明直接依赖 Tutte 1-因子定理，而 Mathlib v4.36.0 尚未形式化 Tutte 完美匹配定理。"
+    },
+    {
+     "label": "Theorem 1.3.7",
+     "why": "外部引用定理（引自 [KLOmindeg]，非极值情形下 Nash-Williams 最小度猜想的证明），论文未包含证明且依赖鲁棒扩张器与吸收法基础设施。"
+    },
+    {
+     "label": "Theorem 1.3.8",
+     "why": "第 4 章主定理（近二部情形的 Nash-Williams 最小度 Hamilton 圈打包）：依赖全书第 4–5 章弱框架分解、二部鲁棒分解引理（Corollary 4.5.4）与近似分解引理（Lemma 4.6.1），Mathlib v4.36.0 缺少相关正则性图论库。"
+    },
+    {
+     "label": "Theorem 1.3.9",
+     "why": "第 2 章主定理（双团情形的 Nash-Williams 最小度 Hamilton 圈打包）：依赖第 2、3、5 章的正则性切片、例外系统分解（Lemma 2.7.5）与鲁棒分解引理（Corollary 2.9.5），Mathlib v4.36.0 缺少相应工具。"
+    },
+    {
+     "label": "Theorem 1.3.10",
+     "why": "Theorem 1.3.10（Petersen 定理：正偶数度正则图必含 2-因子）的证明依赖有限图 Euler 回路分解与二部正则图完美匹配（Hall/König 定理），Mathlib v4.36.0 缺少连通分量 Euler 回路定向拆分及二部 k-正则图 1-因子定理。"
+    },
+    {
+     "label": "Proposition 1.4.1",
+     "why": "Proposition 1.4.1 使用未显式量化的渐近常数层级 0 < 1/m ≪ ε ≤ d' ≪ d ≤ 1（且论文省略证明），该层级在 Lean 中需完整编码单调依赖函数体系，并非单一定量不等式。"
+    },
+    {
+     "label": "Proposition 1.4.2",
+     "why": "Proposition 1.4.2 含未显式量化的渐近层级 0 < 1/m ≪ ε ≪ d ≤ 1，且由 [ε, d]-超正则二部图推导完美匹配依赖 Hall 婚配定理与带常数层级的正则对邻域扩张估计，Mathlib v4.36.0 缺少正则对工具库。"
+    },
+    {
+     "label": "Proposition 1.4.4",
+     "why": "Proposition 1.4.4 同时涵盖二项分布与超几何分布的双边 Chernoff–Hoeffding 集中不等式（含非显式引用 [Janson–Łuczak–Ruciński]），Mathlib v4.36.0 缺少超几何分布的定义及其矩生成函数/随机支配集中不等式库。"
+    },
+    {
+     "label": "Corollary 1.4.6",
+     "why": "Corollary 1.4.6 直接依赖 Vizing 边着色定理（χ'(H) ≤ Δ(H) + 1），而 Mathlib v4.36.0 尚未形式化 Vizing 定理。"
+    },
+    {
+     "label": "Lemma 1.4.7",
+     "why": "Lemma 1.4.7 含 0 < 1/n ≪ ε, ε_1 ≪ ε_2 ≪ 1/K ≪ 1 常数层级，证明对随机均匀等分应用超几何分布 Chernoff 界（Proposition 1.4.4）与联合界，Mathlib v4.36.0 缺少随机图等分与超几何集中不等式基础设施。"
+    },
+    {
+     "label": "Proposition 2.2.5",
+     "why": "Proposition 2.2.5 含 0 < 1/n ≪ ε_ex, 1/K ≪ 1 与 ε_ex ≪ ε_0 ≪ 1 层级，构造 (K, m, ε_0)-划分依赖随机等分引理（Lemma 1.4.7）与超几何集中界，Mathlib v4.36.0 缺少相应随机划分工具。"
+    },
+    {
+     "label": "Proposition 2.3.1",
+     "why": "Proposition 2.3.1 涉及第 2.3 节专有复杂结构“例外系统（exceptional system）”与 (K, m, ε_0)-划分上的 Hamilton 圈归约，其形式化依赖一整套局部化路径/虚拟边图论数据结构与多步连通性拼接。"
+    },
+    {
+     "label": "Lemma 2.3.2",
+     "why": "Lemma 2.3.2 含 0 < 1/n ≪ ε_0 ≪ 1 常数层级，将局部化例外系统延拓为 (K, m, ε_0)-方案中的 Hamilton 圈，依赖超正则对吹胀引理与复杂路径吸收结构，Mathlib v4.36.0 缺少正则对与吹胀工具。"
+    },
+    {
+     "label": "Proposition 2.4.1",
+     "why": "Proposition 2.4.1 含 0 < 1/m ≪ ε, ε' ≪ 1 层级，证明对 (K, m, ε_0, ε)-方案删去小最大度子图保持方案性质，依赖 Proposition 1.4.1 与整套方案（scheme）定义体系。"
+    },
+    {
+     "label": "Lemma 2.4.2",
+     "why": "Lemma 2.4.2 含多层 ≪ 常数层级，通过随机划分与超几何 Chernoff 界（Proposition 1.4.4）及 Lemma 1.4.7 构造保持超正则性的 L-细化方案，Mathlib v4.36.0 缺少相关概率图论工具。"
+    },
+    {
+     "label": "Lemma 2.5.1",
+     "why": "Lemma 2.5.1 含 0 < 1/n ≪ ε_0 ≪ ε ≪ α ≪ 1 层级，构造局部化平衡例外系统族，依赖超正则对完美匹配（Proposition 1.4.2）、Vizing 边分解（Corollary 1.4.6）与复杂框架数据结构。"
+    },
+    {
+     "label": "Lemma 2.5.2",
+     "why": "Lemma 2.5.2 含 0 < 1/n ≪ ε_0 ≪ ε ≪ 1/K ≪ 1 层级，通过概率随机切片与 Chernoff 界将 (K, m, ε_0, ε)-方案拆分为多个超正则子方案，Mathlib v4.36.0 缺少随机图切片与浓度不等式库。"
+    },
+    {
+     "label": "Lemma 2.5.3",
+     "why": "Lemma 2.5.3 含 0 < 1/n ≪ ε_0 ≪ ε ≪ φ, 1/K ≪ 1 层级，构造覆盖跨边并满足度约束的局部化平衡例外系统，依赖 Lemma 2.5.1、Lemma 2.5.2 与随机切片工具。"
+    },
+    {
+     "label": "Lemma 2.5.4",
+     "why": "Lemma 2.5.4（双团近似分解引理）依赖第 5 章多引理（Lemma 5.3.2, Lemma 5.3.3 等）、有向鲁棒扩张器 Hamilton 圈定理（Theorem 5.1.2）及 ≪ 层级下的超正则对分解体系。"
+    },
+    {
+     "label": "Lemma 2.6.1",
+     "why": "Lemma 2.6.1 含 0 < 1/n ≪ ε_0 ≤ λ ≪ 1 层级，利用 Vizing 边着色（Corollary 1.4.6）、Hall 完美匹配与贪心路径延拓构造覆盖例外点集 V_0 内部边的局部化平衡例外系统。"
+    },
+    {
+     "label": "Lemma 2.6.2",
+     "why": "Lemma 2.6.2 含 0 < 1/n ≪ ε_0 ≤ λ ≪ 1 层级，构造覆盖坏边集的局部化平衡例外系统，依赖 Corollary 1.4.6（Vizing 定理）及 (K, m, ε_0)-划分上的精细路径系统构造。"
+    },
+    {
+     "label": "Lemma 2.6.3",
+     "why": "Lemma 2.6.3 含 0 < 1/n ≪ ε_0 ≪ φ ≪ 1 层级，整合 Lemma 2.6.1 与 Lemma 2.6.2 消除全部例外顶点 V_0 与坏边，依赖前序未形式化的 Vizing 与方案引理链。"
+    },
+    {
+     "label": "Lemma 2.7.1",
+     "why": "Lemma 2.7.1 含 0 < 1/n ≪ 1 层级，对临界度 D ≥ n - 2⌊n/4⌋ - 1 分类讨论构造覆盖跨边并消除奇偶障碍的少数 Hamilton 圈，依赖 Dirac/Pósa 风格路径旋转与 Proposition 2.2.3/2.2.4 的多层图手术。"
+    },
+    {
+     "label": "Corollary 2.7.2",
+     "why": "Corollary 2.7.2 直接推论自 Lemma 2.7.1（含 0 < 1/n ≪ 1 层级），给出临界情形与非临界情形下删去少量 Hamilton 圈后的剩余度条件，依赖尚未形式化的 Lemma 2.7.1。"
+    },
+    {
+     "label": "Lemma 2.7.3",
+     "why": "Lemma 2.7.3（非临界情形平衡例外系统分解引理）证明跨越整个第 3.2 节（Lemma 3.2.1–3.2.6），依赖 ≪ 常数层级下的随机切片、Vizing 分解与超正则匹配工具。"
+    },
+    {
+     "label": "Lemma 2.7.4",
+     "why": "Lemma 2.7.4（临界情形平衡例外系统分解引理）证明跨越第 3.1 与 3.3 节（Lemma 3.1.1, 3.3.1, 3.3.3），依赖 ≪ 层级、Chernoff 随机切片及 Vizing 定理。"
+    },
+    {
+     "label": "Lemma 2.7.5",
+     "why": "Lemma 2.7.5 综合调用 Lemma 2.7.3、Lemma 2.7.4 与随机切片引理（Lemma 2.5.2）对近正则双团图构造带参数 φ 的平衡例外系统族，依赖整条第 2.5–3.3 节引理链。"
+    },
+    {
+     "label": "Proposition 2.8.1",
+     "why": "Proposition 2.8.1 涉及双层细化划分 (P, P') 上的例外路径系统（EPS）到 Hamilton 圈的归约，依赖第 2.8 节专有虚拟边与方案细化数据结构。"
+    },
+    {
+     "label": "Lemma 2.8.2",
+     "why": "Lemma 2.8.2 含 ≪ 常数层级，在 [K, L, m, ε_0, ε]-有向方案中将平衡例外系统延拓为定向例外路径系统（EPS），依赖超正则有向对匹配与随机定向工具。"
+    },
+    {
+     "label": "Lemma 2.8.3",
+     "why": "Lemma 2.8.3 含多层 ≪ 常数层级，利用 Lemma 2.8.2 与二部正则对匹配将大量局部化平衡例外系统打包为边不相交的例外因子（exceptional factors）。"
+    },
+    {
+     "label": "Lemma 2.9.1",
+     "why": "Lemma 2.9.1 是外部引用引理（引自 Kühn–Osthus [KellyII]，关于有向图普遍游走 universal walk 的存在性），论文未给出证明且依赖第 2.9 节鲁棒分解图论框架。"
+    },
+    {
+     "label": "Lemma 2.9.2",
+     "why": "Lemma 2.9.2 是外部引用引理（引自 [KellyII]，含 ≪ 常数层级），用概率方法将超正则吹胀图随机划分为多个 [ε', d]-超正则子图，Mathlib v4.36.0 缺少正则吹胀与概率划分工具。"
+    },
+    {
+     "label": "Lemma 2.9.3",
+     "why": "Lemma 2.9.3 含 ≪ 常数层级，通过多轮随机定向与 Lemma 2.9.2 从 [K, L, m, ε_0, ε]-方案构造鲁棒分解引理所需的 chord-absorbing / special-factor setup。"
+    },
+    {
+     "label": "Lemma 2.9.4",
+     "why": "Lemma 2.9.4 是外部引用核心定理（Kühn–Osthus [KellyII] 的鲁棒分解引理 Robust Decomposition Lemma），含十余个 ≪ 嵌套常数与复杂的 universal walk / chord-absorbing setup 结构，Mathlib v4.36.0 无相应理论。"
+    },
+    {
+     "label": "Corollary 2.9.5",
+     "why": "Corollary 2.9.5 直接由 Lemma 2.9.3 与外部引用的鲁棒分解引理 Lemma 2.9.4 导出双团方案的鲁棒可分解子图 G^rob，依赖上述尚未形式化的全部前置结构。"
+    },
+    {
+     "label": "Proposition 2.10.1",
+     "why": "Proposition 2.10.1 含 ≪ 常数层级，通过每条边独立等概率随机定向并应用 Chernoff 界（Proposition 1.4.4）将无向方案转化为有向 [K, L, m, ε_0, ε']-方案，Mathlib v4.36.0 缺少随机定向图浓度工具。"
+    },
+    {
+     "label": "Lemma 3.1.1",
+     "why": "Lemma 3.1.1 含 0 < 1/n ≪ 1 常数层级，针对临界度 D ≥ n - 2⌊n/4⌋ - 1 构造满足特定跨边奇偶与度条件的图分解，依赖 Proposition 2.2.3/2.2.4 与精细分情况图手术及匹配构造。"
+    },
+    {
+     "label": "Lemma 3.2.1",
+     "why": "Lemma 3.2.1 含多层 ≪ 常数层级，通过调整方案划分中的少量顶点并结合 Chernoff 界（Proposition 1.4.4）控制跨边度分布，Mathlib v4.36.0 缺少相关正则方案与概率分析工具。"
+    },
+    {
+     "label": "Proposition 3.2.2",
+     "why": "Proposition 3.2.2 含 0 < 1/n ≪ γ ≤ 1 常数层级，证明从任意图划分出满足偶数度/匹配约束的子结构，依赖随机切片与 Chernoff 浓度不等式（Proposition 1.4.4）。"
+    },
+    {
+     "label": "Lemma 3.2.3",
+     "why": "Lemma 3.2.3 含 0 < 1/n ≪ ε_0 ≪ γ < 1 常数层级，构造满足给定跨边数与度上界的平衡例外系统初步分解，依赖 Vizing 边着色（Corollary 1.4.6）与 Proposition 3.2.2。"
+    },
+    {
+     "label": "Lemma 3.2.4",
+     "why": "Lemma 3.2.4 含 0 < 1/n ≪ ε_0 ≪ 1 层级，将平衡例外系统局部化并延拓到 (K, m, ε_0)-划分中，依赖超正则对匹配（Proposition 1.4.2）与方案数据结构。"
+    },
+    {
+     "label": "Lemma 3.2.5",
+     "why": "Lemma 3.2.5 含 0 < 1/n ≪ ε_0 ≪ ε' ≪ λ ≪ 1 层级，利用 Lemma 3.2.3/3.2.4 与 Vizing 分解在全图层面构造无重叠全局平衡例外系统族。"
+    },
+    {
+     "label": "Lemma 3.2.6",
+     "why": "Lemma 3.2.6 含 0 < 1/n ≪ ε_0 ≪ ε ≪ ε' ≪ λ, 1/K ≪ 1 层级，整合 Lemma 3.2.1–3.2.5 构造具有精确跨边配额的局部化平衡例外系统，依赖整条第 3.2 节引理链。"
+    },
+    {
+     "label": "Lemma 3.3.1",
+     "why": "Lemma 3.3.1 含 0 < 1/n ≪ ε_0 ≪ ε ≪ 1/K ≪ 1 层级，是 Lemma 3.2.1 在临界情形下的版本，依赖随机划分与 Chernoff 浓度界在 (K, m, ε_0, ε)-方案上调整顶点归属。"
+    },
+    {
+     "label": "Lemma 3.3.3",
+     "why": "Lemma 3.3.3 含 0 < 1/n ≪ ε_0 ≪ α < 1 层级，结合 Lemma 3.3.2（matrix）与 Vizing 边着色（Corollary 1.4.6）在临界度条件下构造平衡例外系统分解，依赖尚未形式化的 Vizing 定理与例外系统框架。"
+    },
+    {
+     "label": "Lemma 4.2.4",
+     "why": "Lemma 4.2.4 含 0 < 1/n ≪ ε ≪ ε', 1/K ≪ 1 层级，通过最大割局部改进迭代从 ε-二部图构造 (ε^{1/3}, ε', K, D)-弱框架，其形式化依赖未量化常数层级体系。"
+    },
+    {
+     "label": "Lemma 4.2.6",
+     "why": "Lemma 4.2.6 含 0 < 1/n ≪ α ≪ 1 层级，将满足 (B1) 的路径系统扩展为同时满足 (B2) 的 2-平衡 A_0B_0-路径系统，涉及高最小度图中的贪心不相交路径拼接与常数层级。"
+    },
+    {
+     "label": "Lemma 4.2.7",
+     "why": "Lemma 4.2.7 含 0 < 1/n ≪ ε ≪ ε', 1/K ≪ α ≪ 1 层级，在预框架中将覆盖 A_0, B_0 内部边的匹配延拓为 2-平衡 A_0B_0-路径系统，依赖 Lemma 4.2.6 与 Vizing 边分解。"
+    },
+    {
+     "label": "Lemma 4.2.8",
+     "why": "Lemma 4.2.8 含 0 < 1/n ≪ ε' ≪ α ≪ 1 层级，证明近二部高最小度图删去小点集后在 A, B 间仍保持强连通路径连接性，用于支撑 Lemma 4.2.9 的 Hamilton 圈延拓。"
+    },
+    {
+     "label": "Lemma 4.2.9",
+     "why": "Lemma 4.2.9 含 0 < 1/n ≪ ε ≪ ε', 1/K ≪ α ≪ 1 层级，将少量非平凡路径组成的 2-平衡 A_0B_0-路径系统延拓为整个近二部图的 Hamilton 圈，依赖 Lemma 4.2.8 与二部 Dirac/Pósa 风格长圈构造。"
+    },
+    {
+     "label": "Lemma 4.2.10",
+     "why": "Lemma 4.2.10 含 0 < 1/n ≪ ε ≪ ε', 1/K ≪ α ≪ 1 层级，综合调用 Lemma 4.2.7、Lemma 4.2.9 与 Vizing 分解（Corollary 1.4.6）用边不相交 Hamilton 圈覆盖 G[A_0, B_0] 全部边。"
+    },
+    {
+     "label": "Lemma 4.2.11",
+     "why": "Lemma 4.2.11 含 ≪ 常数层级，利用 Lemma 4.2.10 与预框架性质在保持平衡的同时覆盖全部 A_0, B_0 相关边，依赖前序整条第 4.2 节路径/Hamilton 圈延拓引理链。"
+    },
+    {
+     "label": "Corollary 4.2.12",
+     "why": "Corollary 4.2.12 直接推论自 Lemma 4.2.4 与 Lemma 4.2.11（含 ≪ 层级），对 ε-二部图中的正则子图删去覆盖例外点的 Hamilton 圈以得到纯净二部预框架，依赖前述未形式化引理。"
+    },
+    {
+     "label": "Lemma 4.3.1",
+     "why": "Lemma 4.3.1 含六层 ≪ 常数层级，利用随机等分引理（Lemma 1.4.7）与超几何 Chernoff 界对弱框架构造 (K, m, ε)-方案划分，Mathlib v4.36.0 缺少随机等分浓度工具。"
+    },
+    {
+     "label": "Lemma 4.3.2",
+     "why": "Lemma 4.3.2 含六层 ≪ 常数层级，通过独立随机边采样与 Chernoff 界（Proposition 1.4.4）在弱框架中切出具有规定度分布与正则性的稀疏子图，Mathlib v4.36.0 缺少随机图切片库。"
+    },
+    {
+     "label": "Lemma 4.3.3",
+     "why": "Lemma 4.3.3 含 0 < 1/n ≪ α, β, γ 常数层级，通过概率随机选子集与 Chernoff 界在有界度图中找到平衡度分布的顶点子集，依赖尚未形式化的概率浓度与常数层级工具。"
+    },
+    {
+     "label": "Lemma 4.3.4",
+     "why": "Lemma 4.3.4 构造 Δ(G) ≤ D-2（D 为偶数）的图到 D-正则图或 1-因子分解相关辅助图的劈裂嵌入，证明依赖 Petersen 2-因子定理（Theorem 1.3.10）及 Vizing 定理（Corollary 1.4.6），二者在 Mathlib v4.36.0 中均未形式化。"
+    },
+    {
+     "label": "Lemma 4.3.5",
+     "why": "Lemma 4.3.5 含八层 ≪ 常数层级，将近二部框架中的残余内部边分解为受控匹配族，综合依赖 Lemma 4.3.1–4.3.4、Vizing 边着色与超正则匹配工具。"
+    },
+    {
+     "label": "Lemma 4.3.6",
+     "why": "Lemma 4.3.6 含八层 ≪ 常数层级，构造覆盖近二部图内全部内部边的全局平衡例外系统族，依赖 Lemma 4.3.1–4.3.5 的完整前置引理链。"
+    },
+    {
+     "label": "Corollary 4.3.7",
+     "why": "Corollary 4.3.7 含八层 ≪ 常数层级，直接由 Lemma 4.3.6 导出从近二部框架抽取平衡例外系统后剩余图的性质，依赖尚未形式化的 Lemma 4.3.6。"
+    },
+    {
+     "label": "Lemma 4.3.8",
+     "why": "Lemma 4.3.8 含九层 ≪ 常数层级，将局部化平衡匹配延拓为近二部框架中的 2-平衡路径系统，依赖超正则对匹配与第 4.2–4.3 节路径系统结构。"
+    },
+    {
+     "label": "Lemma 4.3.9",
+     "why": "Lemma 4.3.9 含九层 ≪ 常数层级，利用 Lemma 4.3.8 与 Lemma 4.2.9 将全局平衡例外系统延拓为边不相交 Hamilton 圈，依赖整条第 4.2–4.3 节引理链。"
+    },
+    {
+     "label": "Corollary 4.3.10",
+     "why": "Corollary 4.3.10 含九层 ≪ 常数层级，直接推论自 Corollary 4.3.7 与 Lemma 4.3.9，完成近二部框架中全部内部边的 Hamilton 圈覆盖与例外系统打包。"
+    },
+    {
+     "label": "Proposition 4.4.1",
+     "why": "Proposition 4.4.1 涉及近二部 (K, m, ε)-划分上的“二部例外系统（bipartite exceptional system）”与虚拟边图向 Hamilton 圈的归约，依赖第 4.4 节整套二部方案专有结构。"
+    },
+    {
+     "label": "Proposition 4.4.2",
+     "why": "Proposition 4.4.2 是 Proposition 2.8.1 的近二部版本，将双层细化划分 (P, P') 上的二部例外路径系统（CEPS）归约为 Hamilton 圈分解。"
+    },
+    {
+     "label": "Lemma 4.4.3",
+     "why": "Lemma 4.4.3 含 ≪ 常数层级，在近二部有向方案中将平衡例外系统延拓为定向二部例外路径系统，依赖超正则有向对匹配与第 4.4 节细化方案体系。"
+    },
+    {
+     "label": "Lemma 4.4.4",
+     "why": "Lemma 4.4.4 含多层 ≪ 常数层级，利用 Lemma 4.4.3 与超正则匹配将二部局部化例外系统打包为边不相交的二部例外因子。"
+    },
+    {
+     "label": "Lemma 4.5.1",
+     "why": "Lemma 4.5.1 是 Lemma 2.9.1 在偶数长二部有向圈上的对应引理（构造偶数阶二部有向图普遍游走），依附于第 4.5 节二部鲁棒分解引理的 chord-absorbing 框架。"
+    },
+    {
+     "label": "Lemma 4.5.2",
+     "why": "Lemma 4.5.2 含 ≪ 常数层级，是 Lemma 2.9.3 的近二部版本，通过 Lemma 2.9.2 的随机划分在二部方案中构造二部鲁棒分解 setup。"
+    },
+    {
+     "label": "Lemma 4.5.3",
+     "why": "Lemma 4.5.3（二部鲁棒分解引理）是外部定理 [KellyII]（Lemma 2.9.4）在二部吹胀图上的变体，含十余个 ≪ 嵌套常数与复杂 chord-absorbing / universal walk 结构，Mathlib v4.36.0 无相应基础设施。"
+    },
+    {
+     "label": "Corollary 4.5.4",
+     "why": "Corollary 4.5.4 直接由 Lemma 4.5.2 与 Lemma 4.5.3 导出近二部方案的鲁棒可分解子图 G^rob，依赖上述全部未形式化的二部鲁棒分解体系。"
+    },
+    {
+     "label": "Lemma 4.6.1",
+     "why": "Lemma 4.6.1（近二部近似分解引理）的证明在第 5.5 节（Lemma 5.5.2, 5.5.3），依赖有向鲁棒扩张器 Hamilton 圈定理（Theorem 5.1.2）及 ≪ 层级下的超正则对分解。"
+    },
+    {
+     "label": "Proposition 4.7.1",
+     "why": "Proposition 4.7.1 含 ≪ 常数层级，是 Proposition 2.10.1 的近二部版本，利用独立随机定向与 Chernoff 界（Proposition 1.4.4）将近二部无向方案转化为有向方案。"
+    },
+    {
+     "label": "Lemma 5.1.1",
+     "why": "Lemma 5.1.1 含 0 < 1/m ≪ ε ≪ ρ ≪ 1 层级，通过最大流/Hall 定理与随机切片在超正则二部图中寻找近似正则生成子图，依赖正则对与网络流理论。"
+    },
+    {
+     "label": "Theorem 5.1.2",
+     "why": "Theorem 5.1.2 是外部引用定理（引自 Kühn–Osthus–Treglown [KOT10]，有向鲁棒扩张器的 Hamilton 圈存在性定理），论文未包含证明且 Mathlib v4.36.0 缺少有向鲁棒扩张器与正则性吹胀库。"
+    },
+    {
+     "label": "Proposition 5.1.3",
+     "why": "Proposition 5.1.3 是外部引用结果（含 ≪ 常数层级，关于 (ε, d, d*, c)-超正则二部图的子图继承性质），论文省略证明且涉及未量化层级函数。"
+    },
+    {
+     "label": "Proposition 5.1.4",
+     "why": "Proposition 5.1.4 是外部引用结果（含 ≪ 常数层级，(ε, d, d*, c)-超正则对删去少量顶点/边后的稳定性），论文省略证明且依附于第 5 章多参数超正则框架。"
+    },
+    {
+     "label": "Lemma 5.1.5",
+     "why": "Lemma 5.1.5 含 ≪ 常数层级，证明超正则图或其吹胀结构具有鲁棒 (ν, τ)-扩张性质，作为连接正则对与 Theorem 5.1.2 的桥梁，依赖未量化常数层级与正则性定义体系。"
+    },
+    {
+     "label": "Proposition 5.3.1",
+     "why": "Proposition 5.3.1 将双团近似分解所需的平衡例外系统按虚拟边归约为有向吹胀图中的 1-因子拼接，依赖第 5.2–5.3 节专有虚拟边图结构。"
+    },
+    {
+     "label": "Lemma 5.3.2",
+     "why": "Lemma 5.3.2 含 ≪ 常数层级，是双团近似分解引理 Lemma 2.5.4 的核心主体，反复调用 Theorem 5.1.2（有向鲁棒扩张器）、Lemma 5.1.1、Lemma 5.3.3 与第 5.4 节圈合并引理。"
+    },
+    {
+     "label": "Lemma 5.3.3",
+     "why": "Lemma 5.3.3 含 0 < 1/m ≪ ε ≪ 1 层级，将双团方案中的虚拟边匹配延拓为平衡的 1-因子/路径系统，依赖正则对匹配与第 5.1 节超正则引理。"
+    },
+    {
+     "label": "Lemma 5.4.1",
+     "why": "Lemma 5.4.1 含多层 ≪ 常数层级，使用 Lemma 5.4.2–5.4.6 将超正则吹胀图中的多个 1-因子与短圈合并为 Hamilton 圈，依赖 Theorem 5.1.2 与随机切片。"
+    },
+    {
+     "label": "Lemma 5.4.2",
+     "why": "Lemma 5.4.2 含 ≪ 常数层级，通过随机边切片与 Chernoff 界（Proposition 1.4.4）在超正则二部图中划分出多组稀疏超正则子图供圈合并使用。"
+    },
+    {
+     "label": "Lemma 5.4.3",
+     "why": "Lemma 5.4.3 含多层 ≪ 常数层级，借助超正则对与 Hall 完美匹配定理将局部匹配延拓为整个吹胀图的 1-因子，依赖第 5.1 节多参数超正则引理。"
+    },
+    {
+     "label": "Lemma 5.4.4",
+     "why": "Lemma 5.4.4 含多层 ≪ 常数层级，在多部超正则有向图中利用短交换路径将两个顶点不相交的圈族合并，依赖正则对邻域公共度估计与常数层级。"
+    },
+    {
+     "label": "Lemma 5.4.5",
+     "why": "Lemma 5.4.5 含多层 ≪ 常数层级，利用 Lemma 5.4.4 将吹胀图中的循环因子调整为按簇循环次序穿行的有序圈，依赖超正则对工具链。"
+    },
+    {
+     "label": "Lemma 5.4.6",
+     "why": "Lemma 5.4.6 含多层 ≪ 常数层级，综合 Lemma 5.4.2–5.4.5 将全部有序圈进一步合并为单条 Hamilton 圈，构成 Lemma 5.4.1 的核心证明步骤。"
+    },
+    {
+     "label": "Proposition 5.5.1",
+     "why": "Proposition 5.5.1 是 Proposition 5.3.1 的近二部版本，将二部平衡例外系统与虚拟边 1-因子归约为近二部图的 Hamilton 圈分解。"
+    },
+    {
+     "label": "Lemma 5.5.2",
+     "why": "Lemma 5.5.2 含 ≪ 常数层级，是近二部近似分解引理 Lemma 4.6.1 的核心主体，综合调用 Theorem 5.1.2、Lemma 5.4.1、Proposition 5.5.1 与 Lemma 5.5.3。"
+    },
+    {
+     "label": "Lemma 5.5.3",
+     "why": "Lemma 5.5.3 含 0 < 1/n ≪ ε ≪ 1/K ≪ 1 层级，是 Lemma 5.3.3 的近二部版本，在近二部方案中将虚拟边匹配延拓为平衡 1-因子，依赖超正则匹配与随机切片。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -171287,6 +171704,370 @@
     "at": "2026-12-13T08:34:03Z",
     "module": "Audit.A3054",
     "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_1": {
+   "id": "A3046.claim_1",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Proposition 1.3.1",
+   "original": "For every $n \\ge 6$, let $D^*:= \\lfloor n/2 \\rfloor -1$. Unless both $D^*$ and $n$ are odd, there is a disconnected $D^*$-regular graph $G$ on $n$ vertices. If both $D^*$ and $n$ are odd, there is a disconnected $(D^*-1)$-regular graph $G$ on $n$ vertices.",
+   "plain": "对任意 n ≥ 6，记 D* = ⌊n/2⌋ - 1。若 D* 与 n 不全为奇数，则存在 n 个顶点的不连通 D*-正则简单图；若 D* 与 n 均为奇数，则存在 n 个顶点的不连通 (D*-1)-正则简单图。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_2": {
+   "id": "A3046.claim_2",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Fact 1.4.3",
+   "original": "Let $\\eps >0$. Suppose that $G$ is a bipartite graph with vertex classes of size $n$ such that $\\delta (G) \\geq (1-\\eps)n$. Then $G$ is $[\\sqrt{\\eps},1]$-superregular.",
+   "plain": "设 ε > 0，G 为两侧顶点数均为 n 的二部图且最小度 δ(G) ≥ (1 - ε)n，则 G 按论文第 1.4 节定义是 [√ε, 1]-超正则的（任意大小 ≥ √ε·n 的子集对密度与全图密度差严格小于 √ε，且所有顶点度数在 (1 ± √ε)n 之间）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_3": {
+   "id": "A3046.claim_3",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Proposition 1.4.5",
+   "original": "Let $G$ be a graph with $\\chi '(G) \\le m $. Then $G$ has a decomposition into $m$ matchings $M_1, \\dots ,M_m$ with $|e(M_i) - e(M_j)| \\le 1$ for all $i, j \\le m$.",
+   "plain": "若有限简单图 G 的边色数 χ'(G) ≤ m（即存在分解为 m 个匹配的边分解），则 G 可分解为 m 个匹配 M_1, ..., M_m，使得任意两匹配的边数之差 |e(M_i) - e(M_j)| ≤ 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_4": {
+   "id": "A3046.claim_4",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Proposition 2.2.1",
+   "original": "Let $G$ be a graph on $n$ vertices with $\\delta(G) \\ge D$. Let $A',B'$ be a partition of $V(G)$. Then the following properties hold: \\item[{\\rm (i)}] $e_G(A', B') \\ge (D - |B'|+1) |B'|. $ \\item[{\\rm (ii)}] If $D \\geq n - 2\\lfloor n/4 \\rfloor -1$, then $e_G (A',B') \\geq D$ unless $n = 0 \\pmod4$, $D = n/2 -1$ and $|A'| = |B'| = n/2$.",
+   "plain": "设 n 顶点图 G 满足 δ(G) ≥ D，(A', B') 为 V(G) 的二划分（非空两部分）。则 (i) 跨边数 e_G(A', B') ≥ (D - |B'| + 1)|B'|；(ii) 若 D ≥ n - 2⌊n/4⌋ - 1，则 e_G(A', B') ≥ D，除非 n ≡ 0 (mod 4)、D = n/2 - 1 且 |A'| = |B'| = n/2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_5": {
+   "id": "A3046.claim_5",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Proposition 2.2.2",
+   "original": "Let $G$ be a $D$-regular graph on $n$ vertices together with a vertex partition $A',B'$. Then \\item[{\\rm (i)}] $e_G(A',B')$ is odd if and only if both $|A'|$ and $D$ are odd. \\item[{\\rm (ii)}] $e_G(A', B') = e_{\\overline{G}}(A') +e_{\\overline{G}}(B') + \\frac{(2D+2-n)n}{4} - \\frac{(|A'|-|B'|)^2}4.$",
+   "plain": "设 G 为 n 顶点 D-正则图，(A', B') 为顶点二划分。则 (i) e_G(A', B') 为奇数当且仅当 |A'| 与 D 均为奇数；(ii) e_G(A', B') = e_{Ḡ}(A') + e_{Ḡ}(B') + (2D + 2 - n)n/4 - (|A'| - |B'|)^2 / 4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_6": {
+   "id": "A3046.claim_6",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Proposition 2.2.3",
+   "original": "Let $G$ be a $D$-regular graph on $n$ vertices with $D \\ge \\lfloor n/2 \\rfloor$. Let $A',B'$ be a partition of $V(G)$ with $|A'| , |B'| \\ge D/2$ and $\\Delta(G[A',B']) \\le D/2$. Then e_{G - U}(A',B') \\ge D - 28 & \\textrm{if $D \\ge n/2$,}\\\\ D/2 - 28 & \\textrm{if $D = (n-1)/2$} \\nonumber for every $U \\subseteq V(G)$ with $|U| \\le 3$.",
+   "plain": "设 G 为 n 顶点 D-正则图且 D ≥ ⌊n/2⌋，(A', B') 为顶点二划分且满足 |A'|, |B'| ≥ D/2 及 Δ(G[A', B']) ≤ D/2。则对任意 |U| ≤ 3 的顶点集 U，若 D ≥ n/2 则 e_{G-U}(A', B') ≥ D - 28，若 D = (n-1)/2 则 e_{G-U}(A', B') ≥ D/2 - 28。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_7": {
+   "id": "A3046.claim_7",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Proposition 2.2.4",
+   "original": "Let $G$ be an $(n/2-1)$-regular graph on $n$ vertices with $n = 0 \\pmod{4}$. Let $A'$, $ B'$ be a partition of $V(G)$ with $|A'| = n/2 = |B'|$. Then $$e_G(A' \\setminus X,B') \\ge e_G( X, B' ) - |X|(|X|-1)$$ for every vertex set $X \\subseteq A'$. Moreover, $\\Delta(G[A',B']) \\le e_G(A',B')/2$.",
+   "plain": "设 n ≡ 0 (mod 4)，G 为 n 顶点 (n/2 - 1)-正则图，(A', B') 为满足 |A'| = |B'| = n/2 的顶点二划分。则对任意 X ⊆ A' 有 e_G(A' \\ X, B') ≥ e_G(X, B') - |X|(|X| - 1)，且 Δ(G[A', B']) ≤ e_G(A', B')/2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_8": {
+   "id": "A3046.claim_8",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Proposition 2.10.2",
+   "original": "Suppose that $G$ is a $D$-regular graph on $n$ vertices which is $\\eps$-close to the union of two disjoint copies of $K_{n/2}$. Then $D \\le (1/2 + 4 \\eps ) n$.",
+   "plain": "设 G 为非空 n 顶点 D-正则图且按论文第 1.3 节定义 ε-接近两个不相交的 K_{n/2} 之并（即存在 |B| = ⌊n/2⌋ 使 e_G(B, V \\ B) ≤ ε n^2），则 D ≤ (1/2 + 4ε)n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_9": {
+   "id": "A3046.claim_9",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Lemma 3.3.2",
+   "original": "Let $1 \\le q \\le 3$ and $0 \\le \\eta < 1$ and $r, \\eta r \\in \\mathbb{N}$. Suppose that $a_1, \\dots, a_q \\in \\mathbb{N}$ and $c_1, \\dots, c_r \\in \\{0,1,2\\}$ satisfy the following conditions: \\item[\\rm (i)] $c_1 \\ge \\dots \\ge c_r \\ge c_1-1 $. \\item[\\rm (ii)] $\\sum_{i \\le q} a_i + \\sum_{j \\le r} c_j = 2(1+\\eta)r$. \\item[\\rm (iii)] $31 r /60 \\le a_1, a_2 \\le r$ and $31 r /60 \\le a_3 \\le 31r/30$. Then for all $i \\le q$ and all $j \\le r$ there are $a_{i,j} \\in \\{0,1,2\\}$ such that the following properties hold: \\item[\\rm (a)] $\\sum_{j \\le r} a_{i,j} = a_i$ for all $i \\le q$. \\item[\\rm (b)] $c_j + \\sum_{i \\le q} a_{i,j} = 4$ for all $j \\le \\eta r$ and $c_j + \\sum_{i \\le q} a_{i,j} = 2$ for all $\\eta r < j \\le r$. \\item[\\rm (c)] For all $j \\le r$ there are at least $2- c_j$ indices $i \\le q$ with $a_{i,j}=1$.",
+   "plain": "设 1 ≤ q ≤ 3，0 ≤ η < 1 且 r, ηr ∈ ℕ。若自然数 a_1,...,a_q 与 c_1,...,c_r ∈ {0,1,2} 满足单调且极差 ≤ 1、总和 ∑a_i + ∑c_j = 2(1+η)r 以及 31r/60 ≤ a_1,a_2 ≤ r、31r/60 ≤ a_3 ≤ 31r/30，则存在 {0,1,2}-矩阵 (a_{i,j}) 满足行和为 a_i、列和加 c_j 在前 ηr 列为 4 且其余列为 2，且每列至少有 2 - c_j 个 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_10": {
+   "id": "A3046.claim_10",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Proposition 4.2.1",
+   "original": "Let $H$ be a graph and let $A'$, $B'$ be a partition of $V(H)$. Suppose that $A_0$, $A$ is a partition of $A'$ and that $B_0$, $B$ is a partition of $B'$ such that $|A|=|B|$. Suppose that $d_H(v)=D$ for every $v\\in A_0\\cup B_0$ and $d_H(v)=D'$ for every $v\\in A\\cup B$. Then $e_H(A')-e_H(B')=(|A'| -|B'|)D/2.$",
+   "plain": "设 (A, A_0, B, B_0) 为图 H 顶点集的四划分，令 A' = A_0 ∪ A, B' = B_0 ∪ B 且 |A| = |B|。若 A_0 ∪ B_0 中顶点度数均为 D，A ∪ B 中顶点度数均为 D'，则 e_H(A') - e_H(B') = (|A'| - |B'|)D/2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_11": {
+   "id": "A3046.claim_11",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Proposition 4.2.2",
+   "original": "Let $H$ be $D$-balanced with respect to $(A,A_0,B,B_0)$. Suppose that $A'_0,B'_0$ is a partition of $A_0 \\cup B_0$. Then $H$ is $D$-balanced with respect to $(A,A'_0,B,B'_0)$.",
+   "plain": "若图 H 关于四划分 (A, A_0, B, B_0) 是 D-平衡的，且 (A'_0, B'_0) 为 A_0 ∪ B_0 的任意二划分，则 H 关于 (A, A'_0, B, B'_0) 仍是 D-平衡的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_12": {
+   "id": "A3046.claim_12",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Proposition 4.2.3",
+   "original": "Let $\\eps, \\eps ' >0$ and $K,D_G,D_{H} \\in \\mathbb N$. Let $(F,G,A,A_0,B,B_0)$ be an $(\\eps,\\eps',K,D_G)$-pre framework. Suppose that $H$ is a $D_H$-regular spanning subgraph of $F$ such that $G\\cap H$ is $D_H$-balanced with respect to $(A,A_0,B,B_0)$. Let $F':=F-H$ and $G':=G-H$. Then $(F',G',A,A_0,B,B_0)$ is an $(\\eps,\\eps',K,D_G-D_H)$-pre framework.",
+   "plain": "设 ε, ε' > 0，K, D_G, D_H ∈ ℕ，(F, G, A, A_0, B, B_0) 为 (ε, ε', K, D_G)-预框架。若 H 为 F 的 D_H-正则生成子图且 G ∩ H 关于 (A, A_0, B, B_0) 是 D_H-平衡的，则 (F - H, G - H, A, A_0, B, B_0) 为 (ε, ε', K, D_G - D_H)-预框架。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3046.claim_13": {
+   "id": "A3046.claim_13",
+   "form": "A3046",
+   "paper": "1401.4159",
+   "user": "lizaixi01",
+   "label": "Proposition 4.2.5",
+   "original": "Let $A_0,A,B_0,B$ be a partition of a vertex set $V$. Then an $A_0B_0$-path system $Q$ with $V(Q)\\subseteq V$ is $2$-balanced with respect to $(A,A_0,B,B_0)$ if and only if the number of vertices in $A$ which are endpoints of nontrivial paths in $Q$ equals the number of vertices in $B$ which are endpoints of nontrivial paths in~$Q$.",
+   "plain": "原文印刷命题 4.2.5 声称：对顶点集 V 的任意四划分 A_0, A, B_0, B，A_0B_0-路径系统 Q（满足无圈、最大度 ≤ 2、A_0 ∪ B_0 中顶点度为 2、A ∪ B 中顶点度 ≤ 1）关于 (A, A_0, B, B_0) 是 2-平衡的，当且仅当 A 与 B 中作为 Q 非平凡路径端点的顶点数相等。该印刷陈述缺少 |A| = |B| 条件因而是错误的：证明第 6865 行将 e_Q(A') - e_Q(B') = a - b 错误等同于 (B1) 的 e_Q(A') - e_Q(B') = |A'| - |B'| = (a-b) + (|A|-|B|)；在 Fin 5 上取非空四划分 A={0,1}, B={2}, A_0={3}, B_0={4} 及路径 0-3-4-2（1 为孤立点）即可反驳。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3046,
+    "at": "2026-12-13T08:35:11Z",
+    "module": "Audit.A3046",
+    "name": "refute_claim_13",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
