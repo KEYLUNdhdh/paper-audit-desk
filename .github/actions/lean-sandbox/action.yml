@@ -7,6 +7,8 @@ inputs:
   cache-only: { required: false, default: 'false' }
   # 是否全量编译 lean/Audit/*（默认 true 给 lean-cache.yml 用）；慢车道分片和用户提交设为 false、只按需编译自己用到的模块，省 20+ 分钟启动时间
   build_audit: { required: false, default: 'true' }
+  # 是否恢复 lean-audit 缓存（默认 true）；常驻 Lean LSP 模式下内联源码校验不需要 .olean，设为 false 每片再省 ~21 秒
+  restore_audit: { required: false, default: 'true' }
 runs:
   using: composite
   steps:
@@ -15,13 +17,24 @@ runs:
       shell: bash
       # 删这些目录要 80 秒左右；放到后台，和下面的下载、编译同时进行
       run: nohup sudo rm -rf /usr/local/lib/android /opt/ghc /usr/local/.ghcup /usr/share/swift /opt/hostedtoolcache/CodeQL >/dev/null 2>&1 &
+    - name: prepare /opt/elan directory
+      if: ${{ inputs.lean == 'true' }}
+      shell: bash
+      run: sudo mkdir -p /opt/elan && sudo chown "$USER" /opt/elan
+    - id: elan
+      if: ${{ inputs.lean == 'true' }}
+      uses: actions/cache/restore@v4
+      with:
+        path: /opt/elan
+        key: lean-elan-${{ hashFiles('lean/lean-toolchain') }}
     - name: install Lean (elan into /opt/elan, readable by the sandbox user)
       if: ${{ inputs.lean == 'true' }}
       shell: bash
       run: |
-        sudo mkdir -p /opt/elan && sudo chown "$USER" /opt/elan
-        curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
-        ELAN_HOME=/opt/elan sh /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
+        if [ ! -x /opt/elan/bin/elan ]; then
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          ELAN_HOME=/opt/elan sh /tmp/elan-init.sh -y --default-toolchain none --no-modify-path
+        fi
         echo /opt/elan/bin >> "$GITHUB_PATH"
     # 跑不可信代码的 job（lean.yml、desk-ai-slow.yml）只恢复缓存、不保存：它们是 permissions: {}，token 没有写缓存的权限
     # （2026-12-13 实测日志都是「Cache mode: read」，保存被拒），而且建沙箱用户后 lean/ 对 outsider 可写，改过的 .olean 不能进缓存。
@@ -35,7 +48,7 @@ runs:
     # 已冻结的形式化（lean/Audit）的编译结果。每次从头编译要 10 分钟以上（2026-12-12 实测，554 份），还随形式化增多变慢；
     # 有缓存时 Lake 按内容哈希只重编新增和改过的文件。
     - id: audit
-      if: ${{ inputs.lean == 'true' }}
+      if: ${{ inputs.lean == 'true' && inputs.restore_audit == 'true' }}
       uses: actions/cache/restore@v4
       with:
         path: lean/.lake/build
@@ -48,6 +61,8 @@ runs:
       env: { ELAN_HOME: /opt/elan }
       run: |
         export PATH=/opt/elan/bin:$PATH
+        # 务必在断网前确保 lean-toolchain 对应的 Lean 已就绪（packages 缓存命中且 build_audit=false 时容易漏下工具链）
+        lean --version
         # 缓存里有、仓库里已经删掉的模块（例如重写前删掉的第二版）：删掉它的编译结果，免得还能被 import
         if [ -d .lake/build/lib/lean/Audit ]; then
           find .lake/build/lib/lean/Audit -name '*.olean' | while read -r o; do
@@ -61,6 +76,11 @@ runs:
         if [ "${{ inputs.build_audit }}" = "true" ]; then
           lake build Audit    # 已冻结的形式化先编译好（仅 lean-cache.yml 需要全量编）
         fi
+    - if: ${{ inputs.cache-only == 'true' && steps.elan.outputs.cache-hit != 'true' }}
+      uses: actions/cache/save@v4
+      with:
+        path: /opt/elan
+        key: lean-elan-${{ hashFiles('lean/lean-toolchain') }}
     - if: ${{ inputs.cache-only == 'true' && steps.packages.outputs.cache-hit != 'true' }}
       uses: actions/cache/save@v4
       with:
@@ -81,8 +101,11 @@ runs:
         # 沙箱用户要能进到工作目录（/home/runner 默认 750）并读 elan；只给穿过目录的权限
         d="$GITHUB_WORKSPACE"; while [ "$d" != / ]; do sudo chmod o+x "$d"; d=$(dirname "$d"); done
         [ ! -d /opt/elan ] || sudo chmod -R a+rX /opt/elan
-        chmod -R a+rwX lean
-        mkdir -p out
+        # 只给可写工作区加写权限（跳过 5 万+ 文件的只读 .lake/packages，把 45 秒压到 <0.5 秒）
+        mkdir -p lean/.check lean/Audit lean/Sub lean/.lake/build out
+        chmod a+rwX lean lean/.lake
+        chmod a+r lean/* 2>/dev/null || true
+        chmod -R a+rwX lean/.check lean/Audit lean/Sub lean/.lake/build
     - name: sandbox self-test (the sandbox user can run Lean or Python, and has no network)
       if: ${{ inputs.cache-only != 'true' }}
       shell: bash

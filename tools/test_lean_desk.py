@@ -562,6 +562,33 @@ class Guard(unittest.TestCase):
                 self.assertTrue(r_fb['ok'])
                 self.assertEqual(cmds[0][0:3], ['lake', 'env', 'lean'])
 
+    def test_strip_unused_proofs_keeps_def_deps_and_drops_attached_theorems(self):
+        src = (
+            'namespace Audit.A80\n'
+            'lemma helper_for_def : 1 + 1 = 2 := rfl\n'
+            'def myVal : {n : ℕ // n = 2} := ⟨1 + 1, helper_for_def⟩\n'
+            'def claim_1 : Prop := myVal.1 = 2\n'
+            'def claim_2 : Prop := True\n'
+            'lemma unused_proof_helper : 2 = 2 := rfl\n'
+            'theorem prove_claim_1 : claim_1 := by\n'
+            '  have := unused_proof_helper\n'
+            '  exact rfl\n'
+            'end Audit.A80\n'
+        )
+        pruned = lean_check.strip_unused_proofs(src)
+        self.assertIn('lemma helper_for_def', pruned)
+        self.assertIn('def claim_1', pruned)
+        self.assertIn('def claim_2', pruned)
+        self.assertNotIn('lemma unused_proof_helper', pruned)
+        self.assertNotIn('theorem prove_claim_1', pruned)
+        # 指定 target_claims={'claim_1'} 时顺带滤掉无关的 claim_2
+        only1 = lean_check.strip_unused_proofs(src, target_claims={'claim_1'})
+        self.assertIn('def claim_1', only1)
+        self.assertNotIn('def claim_2', only1)
+        # extra_refs 引用了 unused_proof_helper 时自动保留它
+        with_ref = lean_check.strip_unused_proofs(src, extra_refs='exact Audit.A80.unused_proof_helper')
+        self.assertIn('lemma unused_proof_helper', with_ref)
+
 
 @unittest.skipUnless(shutil.which('lake') and (lean_check.LEAN / '.lake' / 'packages' / 'mathlib').exists(), '本机没有 Lean/Mathlib')
 class RealLean(unittest.TestCase):

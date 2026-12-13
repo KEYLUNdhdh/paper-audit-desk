@@ -1661,4 +1661,79 @@ class ReliabilityAndFastSharding(base.FlowBase):
         self.assertTrue(all(r['existing'] and r['equiv']['ok'] for r in res_fb))
         self.assertEqual(fallback_calls, ['61s1', '61s2'])
 
+    def test_cherry_pick_batch_acceptance_paper_pruning_and_backup_spillover(self):
+        # 1) 论文上下文裁剪：去掉 .bbl、% 注释、bibliography/tikz，超 30KB 时折叠 proof 但保留 theorem 陈述
+        long_proof = '\\begin{proof}\n' + ('x = y. ' * 6000) + '\n\\end{proof}\n'
+        raw_tex = (
+            '%%%%% file: main.tex\n'
+            '% pure comment line\n'
+            '\\begin{theorem}\\label{t1}For all $n$, $n + 0 = n$.\\end{theorem}\n'
+            + long_proof
+            + '\\begin{tikzpicture}\\draw (0,0)--(1,1);\\end{tikzpicture}\n'
+            + '\\begin{thebibliography}{9}\\bibitem{a} Ref.\\end{thebibliography}\n'
+            + '%%%%% file: main.bbl\n\\bibitem{b} Giant bbl\n'
+        )
+        pruned = ai_desk._prune_paper(raw_tex, drop_proofs=True)
+        self.assertIn('\\begin{theorem}', pruned)
+        self.assertNotIn('pure comment line', pruned)
+        self.assertNotIn('Giant bbl', pruned)
+        self.assertNotIn('\\draw (0,0)', pruned)
+        self.assertNotIn('x = y.', pruned)
+        self.assertLess(len(pruned), 1000)
+
+        # 2) second_batch 樱桃采摘：3 条中第 1 轮 2 条过、1 条报错 → 锁住 2 条，第 2 轮只让 LLM 修那 1 条
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 70)
+        out = Path(self.tmp.name) / 'rev70'
+        ai_desk.sweep(out, fetch=lambda url: PAPER, ask=Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), workers=1, lane='fast')
+        with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
+            lean_desk.ai_record(out)
+        s = lean_desk.state()
+        s['claims']['A70.claim_1']['status'] = 'refuted'
+        s['claims']['A70.claim_2']['status'] = 'refuted'
+        sec_prompts, eq_prompts = [], []
+
+        def cherry_model(prompt):
+            if prompt.startswith('Formalise the following 2 results'):
+                sec_prompts.append(2)
+                return ('```lean item_1\nimport Mathlib\ndef claim_1 : Prop := True\n```\n'
+                        '```lean item_2\nimport Mathlib\ndef claim_1 : Prop := BAD_SECOND\n```\n'
+                        '```json\n{"originals": {"item_1": "o1", "item_2": "o2"}}\n```')
+            if prompt.startswith('Formalise the following 1 results'):
+                sec_prompts.append(1)
+                return '```lean item_1\nimport Mathlib\ndef claim_1 : Prop := True\n```\n```json\n{"originals": {"item_1": "o2"}}\n```'
+            if prompt.startswith('Two people formalised 2 results'):
+                eq_prompts.append((2, prompt))
+                return ('```lean item_1\nimport Mathlib\ntheorem solution : True := trivial\n```\n'
+                        '```lean item_2\nimport Mathlib\ntheorem solution : BAD_EQUIV := trivial\n```')
+            if prompt.startswith('Two people formalised 1 results'):
+                eq_prompts.append((1, prompt))
+                return '```lean item_1\nimport Mathlib\ntheorem solution : True := trivial\n```'
+            raise AssertionError(f'unexpected prompt: {prompt[:80]}')
+
+        res = ai_desk.second_batch(
+            s, ['A70.claim_1', 'A70.claim_2'], fetch=lambda url: PAPER, ask=cherry_model,
+            check=lambda n, src, names: dict(ok='BAD_SECOND' not in src, errors=['bad second']),
+            check_sol=lambda n, g, src, mods: dict(ok='BAD_EQUIV' not in src, errors=['bad equiv']),
+            check_batch=lambda items: dict(ok=all('BAD_SECOND' not in src for _, src, _ in items), errors=['batch err']),
+            check_sol_batch=lambda items: dict(ok=all('BAD_EQUIV' not in src for _, _, src, _ in items), errors=['batch eq err']),
+        )
+        self.assertEqual(sec_prompts, [2, 1])      # 第 2 轮只修了 1 条！
+        self.assertEqual([n for n, _ in eq_prompts], [2, 1])   # 等价第 2 轮也只修了 1 条！
+        # 同 form 的 Audit.A70 在批量 equiv 里只出现一次（共享声明区）
+        self.assertEqual(eq_prompts[0][1].count('--- Audit.A70 (shared, statements only) ---'), 1)
+        self.assertTrue(all(r['ok'] and r['equiv']['ok'] for r in res))
+
+        # 3) 百炼主试错模型（MiniMax）限流冷却时，自动瞬切同平台 backup_alt（qwen3.8-flash）
+        ai_desk.reset_providers()
+        used = []
+        env = {'FREE_API_KEY': '', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'BACKUP_API_KEY': 'b',
+               'BACKUP_MODEL': 'MiniMax/MiniMax-M3.1-Flash', 'BACKUP_FALLBACK_MODEL': 'qwen3.8-flash',
+               'STEP_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': '', 'DESK_AI_TRIAL_PAID_FIRST': '1'}
+        with mock.patch.object(ai_desk, 'call', lambda p, pr, effort='high': used.append(p) or p), \
+                mock.patch.dict(os.environ, env):
+            ai_desk.COOLDOWN['backup'] = time.time() + 60
+            asks = ai_desk.chain(None)
+            self.assertEqual(asks[0]('p'), 'backup_alt')
+            self.assertEqual(used, ['backup_alt'])
+
 

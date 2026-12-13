@@ -56,7 +56,9 @@ jobs:
       - uses: actions/checkout@v4
         with: { ref: main, persist-credentials: false }
       - uses: ./.github/actions/lean-sandbox
-        with: { build_audit: 'false' }
+        with:
+          build_audit: 'false'
+          restore_audit: ${{ vars.LEAN_LSP == '0' && 'true' || 'false' }}
       - name: build needed Audit modules
         # 常驻 Lean LSP 模式（默认开启）直接内存内联 Audit.* 源码核对，无需开工前 lake build（启动 0 秒）；仅在显式关闭 LSP 时才按需编译
         if: ${{ vars.LEAN_LSP == '0' }}
@@ -91,6 +93,7 @@ jobs:
           BACKUP_API_KEY: ${{ secrets.BACKUP_API_KEY }}      # 阿里云百炼：判断类主模型 STRONG_MODEL（默认 qwen3.7-max），试错类 BACKUP_MODEL（默认 qwen3.8-flash）
           BACKUP_BASE_URL: ${{ vars.BACKUP_BASE_URL }}
           BACKUP_MODEL: ${{ vars.BACKUP_MODEL }}
+          BACKUP_FALLBACK_MODEL: ${{ vars.BACKUP_FALLBACK_MODEL }}  # 试错主模型限流时秒切的同平台备选模型（默认 qwen3.8-flash）
           STRONG_MODEL: ${{ vars.STRONG_MODEL }}
           DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}         # 例如 review=48,hunt=32,second=160,proved=80,judge=24
           DESK_AI_WORKERS: ${{ vars.DESK_AI_WORKERS }}       # 每片同时做几件，默认 4

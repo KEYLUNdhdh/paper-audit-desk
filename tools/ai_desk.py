@@ -52,8 +52,9 @@ PROVIDERS = dict(
     meta=('META_API_KEY', 'META_BASE_URL', 'https://api.meta.ai/v1', 'META_MODEL', 'muse-ember-1.1'),
     # 可选第二家强模型：配了 PEER_API_KEY，或配了 PEER_MODEL 且有 BACKUP_API_KEY（复用百炼 Key，如 glm-5.4，与 Qwen 不同开发方）时启用
     peer=('PEER_API_KEY', 'PEER_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'PEER_MODEL', 'glm-5.4'),
-    # 试错类轻量模型（百炼 qwen3.8-flash）：只留给 chain() 里有 Lean 内核或 Python 沙箱核对的试错活和 JSON 格式修复
+    # 试错类轻量模型（百炼，默认 qwen3.8-flash；配成 MiniMax 等其他模型时，限流会自动秒切 backup_alt）
     backup=('BACKUP_API_KEY', 'BACKUP_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'BACKUP_MODEL', 'qwen3.8-flash'),
+    backup_alt=('BACKUP_API_KEY', 'BACKUP_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'BACKUP_FALLBACK_MODEL', 'qwen3.8-flash'),
 )
 FREE_PROVIDERS = ('free', 'opencode', 'meta')
 # 按活的类型分档：判断类高推理、长超时；试错类有内核/沙箱兜底，低推理、短超时、快切提吞吐
@@ -71,9 +72,9 @@ BILLING_BODY = re.compile(
 EFFORT_BODY = re.compile(r'reasoning_effort', re.I)
 COOLDOWN_SECONDS = 45       # 429 限流时短冷却，让并发线程立刻切去别的渠道
 FAST_SHARDS_MAX = 6         # 快车道默认最多拆 6 片并发跑（DESK_AI_FAST_SHARDS 可改）
-SHARDS_MAX = 8              # 慢车道默认最多拆 8 片并发跑（DESK_AI_SHARDS 可改）
+SHARDS_MAX = 18             # 慢车道默认最多拆 18 片并发跑（DESK_AI_SHARDS 可改；留 2 槽给快车道与用户 lean.yml）
 REVIEW_CHUNK = 6            # 单份形式化超过这么多待审命题时拆批并行审，避免长论文单次调用拖慢快车道
-SECOND_BATCH = 5            # 同论文多条待写第二版的命题打包成一次盲写 + 一次 Lean 校验，减少论文重复输入和 Mathlib 冷启动
+SECOND_BATCH = 8            # 同论文多条待写第二版/等价打包每批条数（配合部分成功樱桃采摘，不怕单条拖垮整批）
 HUNT_PAUSE = 50             # second/equiv 积压达到该阈值时，慢车道暂停 hunt、全力优先清 second 和 differ（DESK_AI_HUNT_PAUSE 可改）
 BUDGET_FAST = 900           # 快车道每轮总时长上限（15 分钟）；到点停止开新活，保留已完成结果
 BUDGET_SLOW = 1200          # 慢车道每片总时长上限（20 分钟）；配合常驻 Lean LSP 高速推进并高频落盘，避免长尾堵车道
@@ -405,6 +406,32 @@ def _fetch_paper_source(pid, version, fetch):
     return text[:SOURCE_LIMIT]
 
 
+_TEX_ENV_DROP = re.compile(r'\\begin\{(thebibliography|tikzpicture|pgfpicture)\*?\}.*?\\end\{\1\*?\}', re.S)
+_TEX_PROOF_DROP = re.compile(r'\\begin\{proof\}(?:\[[^\]]*\])?.*?\\end\{proof\}', re.S)
+
+
+def _prune_paper(text, drop_proofs=False):
+    """精简 LaTeX 论文上下文：去掉 .bbl 文献表、纯 % 注释行、bibliography/tikzpicture 块；
+    drop_proofs=True（盲写命题陈述且原论文 > 30KB 时）额外折叠 \\begin{proof}...\\end{proof}，
+    保留全部定理/引理/定义/假设与正文叙述，输入 token 缩 3–5×、显著加快 LLM 首字与生成速度。"""
+    if not text:
+        return text
+    out = re.sub(r'(?m)^%%%%% file: [^\n]+\.bbl\n.*?(?=^%%%%% file: |\Z)', '', text, flags=re.S)
+    out = re.sub(r'(?m)^[ \t]*%(?!%%%% file:).*$\n?', '', out)
+    out = _TEX_ENV_DROP.sub('% [omitted]', out)
+    if drop_proofs and len(out) > 30_000:
+        out = _TEX_PROOF_DROP.sub('% [proof omitted]', out)
+    out = re.sub(r'\n{3,}', '\n\n', out).strip()
+    return out or text
+
+
+def _lean_statements(module, target_claims=None):
+    """读取 Audit.* 去注释后裁剪掉未被定义引用的 theorem/lemma 证明体（大型审计包可缩 10–100×）；
+    指定 target_claims 时顺带滤掉无关的 claim_j 定义。"""
+    raw = strip_comments(lean_check.module_path(module).read_text(encoding='utf-8'))
+    return lean_check.strip_unused_proofs(raw, target_claims=target_claims)
+
+
 def strip_comments(src):
     """去掉 Lean 注释（含文档注释）：审核只看命题本身，形式化者写在注释里的话（包括“请判 ok”之类）不给模型看。
     文本守卫禁止字符串，所以不用处理引号里的注释符。块注释可以嵌套。"""
@@ -480,8 +507,8 @@ Paper {pid}{version}, labels the translator gave: {labels}
 
 
 def review_prompt(f, claims, fetch=None, prefix='', s=None):
-    lean = strip_comments(lean_check.module_path(f'Audit.{f["id"]}').read_text(encoding='utf-8'))
     names = [c['id'].split('.')[1] for c in claims]
+    lean = _lean_statements(f'Audit.{f["id"]}', target_claims=set(names))
     everything = sorted((c for c in (s or lean_desk.state())['claims'].values() if c['form'] == f['id']), key=lambda c: c['id'])
     return prefix + REVIEW_PROMPT.format(
         all_labels='; '.join(str(c['label']) for c in everything) or 'none',
@@ -489,7 +516,7 @@ def review_prompt(f, claims, fetch=None, prefix='', s=None):
         checklist=', '.join(f'"{k}": true or false' for k in lean_desk.CHECKLIST), claims=', '.join(names),
         items='\n'.join(f'- {k}: {v}' for k, v in lean_desk.CHECKLIST.items()), pid=f['paper'], version=f['version'],
         labels='; '.join(f'{n} = {c["label"]}' for n, c in zip(names, claims)), lean=lean,
-        paper=paper_source(f['paper'], f['version'], fetch))
+        paper=_prune_paper(paper_source(f['paper'], f['version'], fetch)))
 
 
 COVER_PROMPT = """You count the results of an arXiv paper for a paper-audit desk. Someone formalised some results of this paper in
@@ -526,11 +553,11 @@ def cover(s, fid, fetch=None, ask=None):
     """补清点：审核时还没有覆盖率清点的形式化（2026-12 早期的），补数论文有几条结论、这份缺哪几条。"""
     f = s['forms'][fid]
     claims = sorted((c for c in s['claims'].values() if c['form'] == fid), key=lambda c: c['id'])
-    lean = strip_comments(lean_check.module_path(f'Audit.{fid}').read_text(encoding='utf-8'))
+    lean = _lean_statements(f'Audit.{fid}')
     reply = ask_json(ask or llm, COVER_PROMPT.format(
         all_labels='; '.join(str(c['label']) for c in claims) or 'none',
         skipped='; '.join(f'{k.get("label")} (reason: {str(k.get("why") or "")[:300]})' for k in f.get('skipped') or []) or 'none',
-        lean=lean, pid=f['paper'], version=f['version'], paper=paper_source(f['paper'], f['version'], fetch)))
+        lean=lean, pid=f['paper'], version=f['version'], paper=_prune_paper(paper_source(f['paper'], f['version'], fetch))))
     results = [str(x)[:80] for x in reply.get('results') or [] if str(x).strip()][:300]
     res = dict(kind='cover', form=fid)
     if results:
@@ -566,7 +593,7 @@ def main_theorem(s, fid, fetch=None, ask=None):
     f = s['forms'][fid]
     results = (f.get('coverage') or {}).get('results') or []
     reply = ask_json(ask or llm, MAIN_PROMPT.format(results='; '.join(results), pid=f['paper'], version=f['version'],
-                                                    paper=paper_source(f['paper'], f['version'], fetch)))
+                                                    paper=_prune_paper(paper_source(f['paper'], f['version'], fetch))))
     return dict(kind='main', form=fid, main=main_of(results, reply.get('main')))
 
 
@@ -910,8 +937,8 @@ def hunt(s, cid, fetch=None, ask=None, check_sol=None, run=None):
     f = s['forms'][c['form']]
     module, name = f'Audit.{c["form"]}', cid.split('.')[1]
     goal = f'¬ {module}.{name}'
-    lean = strip_comments(lean_check.module_path(module).read_text(encoding='utf-8'))
-    paper = paper_source(c['paper'], f['version'], fetch)
+    lean = _lean_statements(module, target_claims={name})
+    paper = _prune_paper(paper_source(c['paper'], f['version'], fetch))
     got = {}
     before = (c.get('ai_hunt') or {}).get('errors') or []
     first = ('\nAn earlier round on this statement stopped without a verdict. Where it stopped:\n'
@@ -970,16 +997,18 @@ def chain(ask):
         return [ask]
     free_avail = [p for p in FREE_PROVIDERS if configured(p)]
     paid_avail = [p for p in ('backup', 'strong', 'peer', 'step') if configured(p)]
+    paid_trial = ['backup'] + (['backup_alt'] if configured('backup') and provider_model('backup_alt') != provider_model('backup') else [])
     if os.environ.get('DESK_AI_TRIAL_PAID_FIRST') == '1' and 'backup' in paid_avail:
+        # 慢车道高并发模式：优先百炼主试错模型（429 冷却时瞬切同平台 backup_alt），再回退免费池/Step
         rest = _free_rotation() + [p for p in paid_avail if p != 'backup']
-        t1 = lambda p: _call_order(['backup'], p, allow_cooled=False, profile='trial')
+        t1 = lambda p: _call_order(paid_trial, p, allow_cooled=False, profile='trial')
         return [t1, lambda p: _call_order(rest, p, profile='trial')] if rest else [t1]
     if not free_avail:
         if 'backup' in paid_avail and 'step' in paid_avail:
-            return [lambda p: _call_order(['backup'], p, allow_cooled=False, profile='trial'),
+            return [lambda p: _call_order(paid_trial, p, allow_cooled=False, profile='trial'),
                     lambda p: _call_order(['step'], p, profile='trial')]
-        return [lambda p: _call_order(paid_avail or ['step'], p, profile='trial')]
-    paid = paid_avail or ['step']
+        return [lambda p: _call_order((paid_trial if 'backup' in paid_avail else paid_avail) or ['step'], p, profile='trial')]
+    paid = (paid_trial + [p for p in paid_avail if p != 'backup']) if 'backup' in paid_avail else (paid_avail or ['step'])
     return [lambda p: _call_order(_free_rotation(), p, allow_cooled=False, profile='trial'),
             lambda p: _call_order(paid, p, profile='trial')]
 
@@ -1176,41 +1205,97 @@ def _reusable_equiv(s, c, new_sid):
     return None
 
 
-def _run_equiv_batch(s, items, asks, check_sol_batch=None):
-    """把同论文一批 (cid, sid, second_src) 的等价证明打包成 1 次 LLM + 1 次合并 lake env lean 校验。
-    返回 {cid: equiv_dict}（成功）或 None（失败，由调用方回退逐条 _run_equiv）。"""
+def _run_equiv_batch(s, items, asks, check_sol_batch=None, check_sol=None):
+    """把同论文一批 (cid, sid, second_src) 的等价证明打包成 1 次 LLM + 1 次合并 Lean 校验，
+    支持「部分成功樱桃采摘」：整批校验中只要有通过的条目就立刻落袋，下一轮只重试报错的那几条，
+    且同 form 的 Audit.A<n> 只输出一次精简声明（裁剪全部无关证明体），提示词体积压小 10–180×。
+    返回 {cid: equiv_dict}（可能全部或部分成功，剩余由调用方回退逐条 _run_equiv）。"""
     check_sol_batch = check_sol_batch or lean_check.check_solutions_batch
-    pair_blocks, metas = [], []
-    for i, (cid, sid, second_src) in enumerate(items, 1):
-        ma, mb = f'Audit.{s["claims"][cid]["form"]}', f'Audit.{sid}'
-        goal = f'{ma}.{cid.split(".")[1]} ↔ {mb}.claim_1'
-        a = strip_comments(lean_check.module_path(ma).read_text(encoding='utf-8'))
-        b = strip_comments(lean_check.module_path(mb).read_text(encoding='utf-8')) if lean_check.module_path(mb).exists() else second_src
-        metas.append((cid, sid, ma, mb, goal))
-        pair_blocks.append(
-            f'=== item_{i}: prove `theorem solution : {goal} := by ...` (imports: Mathlib, {ma}, {mb}) ===\n'
-            f'--- {ma} ---\n{a}\n--- {mb} ---\n{b}\n'
-        )
-    got = {}
+    check_sol = check_sol or lean_check.check_solution
+    solved = {}
+    pending = list(items)
 
-    def check_all(text):
-        srcs = parse_batch_lean(text, len(items))
-        if not srcs:
-            return dict(ok=False, errors=[f'回复里需要 {len(items)} 个独立代码块（```lean item_1 … item_{len(items)}）'])
-        got['srcs'] = srcs
-        return check_sol_batch([(sid[1:], goal, src, [ma, mb]) for (_, sid, ma, mb, goal), src in zip(metas, srcs)])
+    def build_pairs(cur_items):
+        # 收集每个 Audit.A<n> 用到的目标命题，去重且只放精简后的声明
+        forms_claims = {}
+        for cid, _, _ in cur_items:
+            ma = f'Audit.{s["claims"][cid]["form"]}'
+            forms_claims.setdefault(ma, set()).add(cid.split('.')[1])
+        shared_head = []
+        if len(forms_claims) == 1 and len(cur_items) > 1:
+            ma, cset = next(iter(forms_claims.items()))
+            shared_head.append(f'--- {ma} (shared, statements only) ---\n{_lean_statements(ma, target_claims=cset)}\n')
+        pair_blocks, metas = [], []
+        for i, (cid, sid, second_src) in enumerate(cur_items, 1):
+            ma, mb = f'Audit.{s["claims"][cid]["form"]}', f'Audit.{sid}'
+            cname = cid.split('.')[1]
+            goal = f'{ma}.{cname} ↔ {mb}.claim_1'
+            b = strip_comments(lean_check.module_path(mb).read_text(encoding='utf-8')) if lean_check.module_path(mb).exists() else second_src
+            metas.append((cid, sid, ma, mb, goal))
+            if shared_head:
+                pair_blocks.append(
+                    f'=== item_{i}: prove `theorem solution : {goal} := by ...` (imports: Mathlib, {ma}, {mb}) ===\n'
+                    f'--- {mb} ---\n{b}\n'
+                )
+            else:
+                a = _lean_statements(ma, target_claims={cname})
+                pair_blocks.append(
+                    f'=== item_{i}: prove `theorem solution : {goal} := by ...` (imports: Mathlib, {ma}, {mb}) ===\n'
+                    f'--- {ma} ---\n{a}\n--- {mb} ---\n{b}\n'
+                )
+        return '\n'.join(shared_head + pair_blocks), metas
 
-    e = retry_chain(asks, lambda fb: EQUIV_BATCH_PROMPT.format(n=len(items), pairs='\n'.join(pair_blocks), feedback=fb), check_all)
-    if not e.get('ok'):
-        return None
-    return {cid: dict(ok=True, attempts=e.get('attempts'), errors=[], source=src)
-            for (cid, *_), src in zip(metas, got['srcs'])}
+    for ask_one in asks:
+        if not pending or _past_deadline():
+            break
+        fb = ''
+        for attempt in range(ATTEMPTS):
+            if not pending or (attempt > 0 and _past_deadline()):
+                break
+            pairs_txt, metas = build_pairs(pending)
+            try:
+                text = ask_one(EQUIV_BATCH_PROMPT.format(n=len(pending), pairs=pairs_txt, feedback=fb))
+            except Exception:  # noqa: BLE001
+                break
+            srcs = parse_batch_lean(text, len(pending))
+            if not srcs:
+                fb = (f'\nYour previous attempt failed the checker:\n'
+                      f'回复里需要 {len(pending)} 个独立代码块（```lean item_1 … item_{len(pending)}）\n'
+                      f'Previous attempt:\n{text[-12000:]}\nFix it.\n')
+                continue
+            vr = check_sol_batch([(sid[1:], goal, src, [ma, mb]) for (_, sid, ma, mb, goal), src in zip(metas, srcs)])
+            if vr.get('ok'):
+                for (cid, *_), src in zip(metas, srcs):
+                    solved[cid] = dict(ok=True, attempts=attempt + 1, errors=[], source=src)
+                return solved
+            if vr.get('fault'):
+                break
+            # 樱桃采摘：整批失败时逐条校验（LSP 下每条 ~0.2s），保留所有已编过的证明，只重试真正出错的条目
+            if len(pending) > 1:
+                next_pending, err_lines = [], []
+                for item, (cid, sid, ma, mb, goal), src in zip(pending, metas, srcs):
+                    r1 = check_sol(sid[1:], goal, src, [ma, mb])
+                    if r1.get('ok'):
+                        solved[cid] = dict(ok=True, attempts=attempt + 1, errors=[], source=src)
+                    else:
+                        next_pending.append(item)
+                        err_lines.append(f'{cid} ({goal}): {"; ".join(str(x) for x in (r1.get("errors") or [])[:3])}')
+                pending = next_pending
+                if not pending:
+                    return solved
+                fb = ('\nYour previous attempt had errors on the remaining items (already-passing items were accepted):\n'
+                      + '\n'.join(err_lines) + '\nFix the remaining items.\n')
+            else:
+                fb = ('\nYour previous attempt failed the checker:\n'
+                      + '\n'.join(vr.get('errors') or []) + '\nPrevious attempt:\n' + text[-12000:] + '\nFix it.\n')
+    return solved or None
 
 
 def _run_equiv(s, cid, sid, asks, second_src, check_sol):
     ma, mb = f'Audit.{s["claims"][cid]["form"]}', f'Audit.{sid}'
-    goal = f'{ma}.{cid.split(".")[1]} ↔ {mb}.claim_1'
-    a = strip_comments(lean_check.module_path(ma).read_text(encoding='utf-8'))
+    cname = cid.split('.')[1]
+    goal = f'{ma}.{cname} ↔ {mb}.claim_1'
+    a = _lean_statements(ma, target_claims={cname})
     b = strip_comments(lean_check.module_path(mb).read_text(encoding='utf-8')) if lean_check.module_path(mb).exists() else second_src
     srcs = {}
 
@@ -1279,9 +1364,12 @@ def second(s, cid, fetch=None, ask=None, check=None, check_sol=None):
                     got['src'], got['original'] = src_r, orig_r
                     v = dict(ok=True, attempts=0, errors=[])
         if v is None:
-            paper = paper_source(c['paper'], f['version'], fetch)
+            raw_paper = paper_source(c['paper'], f['version'], fetch)
+            paper_fast = _prune_paper(raw_paper, drop_proofs=True)
+            paper_full = _prune_paper(raw_paper, drop_proofs=False)
             v = retry_chain(asks, lambda fb: SECOND_PROMPT.format(label=c['label'], pid=c['paper'], version=f['version'],
-                                                                   locator=str(c.get('original') or '')[:1500], feedback=fb, paper=paper),
+                                                                   locator=str(c.get('original') or '')[:1500], feedback=fb,
+                                                                   paper=paper_full if fb else paper_fast),
                             check_second)
         res = dict(kind='second', claim=cid, ok=bool(v.get('ok')), attempts=v.get('attempts'), errors=v.get('errors') or [])
         if not v.get('ok'):
@@ -1374,11 +1462,11 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
         reused_res = []
         if reused_cids:
             eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in reused_cids]
-            eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch) if (len(eq_items) > 1 and not _past_deadline()) else None
+            eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch, check_sol=check_sol) if (len(eq_items) > 1 and not _past_deadline()) else None
             for cid in reused_cids:
                 sid = lean_desk.second_id(cid)
                 src, orig, att = verified[cid]
-                eq = eq_map[cid] if eq_map else (
+                eq = eq_map[cid] if (eq_map and cid in eq_map) else (
                     dict(ok=False, attempts=0, errors=['已到本轮时长上限，下轮再证等价']) if _past_deadline()
                     else _run_equiv(s, cid, sid, asks, src, check_sol)
                 )
@@ -1389,53 +1477,98 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
         return [by_cid[cid] for cid in cids if cid in by_cid]
 
     if need_cids:
-        paper = paper_source(pid, version, fetch)
-        sids_need = [lean_desk.second_id(cid) for cid in need_cids]
-        item_lines = []
-        for i, cid in enumerate(need_cids, 1):
-            c = s['claims'][cid]
-            loc = str(c.get('original') or '')[:1000]
-            item_lines.append(f'- item_{i}: {c["label"]}\n  locator: <<<{loc}>>>')
-        items_text = '\n'.join(item_lines)
-        got = {}
+        raw_paper = paper_source(pid, version, fetch)
+        paper_fast = _prune_paper(raw_paper, drop_proofs=True)
+        paper_full = _prune_paper(raw_paper, drop_proofs=False)
+        chk_one = check or lean_check.check_formalisation
+        pending_need = list(need_cids)
 
-        def check_all(text):
-            srcs = parse_batch_lean(text, len(need_cids))
-            if not srcs:
-                return dict(ok=False, errors=[f'回复里需要 {len(need_cids)} 个独立代码块（```lean item_1 … item_{len(need_cids)}）'])
-            got['srcs'] = srcs
-            try:
-                orig = json_block(text).get('originals')
-                got['originals'] = orig if isinstance(orig, dict) else {}
-            except Exception:  # noqa: BLE001
-                got['originals'] = {}
-            return check_batch([(sid[1:], src, ['claim_1']) for sid, src in zip(sids_need, srcs)])
-
-        v = retry_chain(asks, lambda fb: SECOND_BATCH_PROMPT.format(
-            n=len(need_cids), pid=pid, version=version, items=items_text, feedback=fb, paper=paper), check_all)
-        if not v.get('ok'):
-            # 整批没编过：回退到逐条盲写，避免 1 条难命题拖垮同批其他命题
-            by_cid = dict(done_map)
-            for cid in rem_cids:
-                if _past_deadline():
+        for ask_one in asks:
+            if not pending_need or _past_deadline():
+                break
+            fb = ''
+            for attempt in range(ATTEMPTS):
+                if not pending_need or (attempt > 0 and _past_deadline()):
                     break
-                if cid in verified:
-                    sid = lean_desk.second_id(cid)
-                    src, orig, att = verified[cid]
-                    eq = _run_equiv(s, cid, sid, asks, src, check_sol)
-                    by_cid[cid] = dict(kind='second', claim=cid, ok=True, attempts=att, errors=[], source=src, original=orig[:4000], equiv=eq)
+                sids_cur = [lean_desk.second_id(cid) for cid in pending_need]
+                item_lines = [
+                    f'- item_{i}: {s["claims"][cid]["label"]}\n  locator: <<<{str(s["claims"][cid].get("original") or "")[:1000]}>>>'
+                    for i, cid in enumerate(pending_need, 1)
+                ]
+                paper_cur = paper_full if (attempt == ATTEMPTS - 1 and fb) else paper_fast
+                try:
+                    text = ask_one(SECOND_BATCH_PROMPT.format(
+                        n=len(pending_need), pid=pid, version=version,
+                        items='\n'.join(item_lines), feedback=fb, paper=paper_cur))
+                except Exception:  # noqa: BLE001
+                    break
+                srcs = parse_batch_lean(text, len(pending_need))
+                if not srcs:
+                    fb = (f'\nYour previous attempt failed the checker:\n'
+                          f'回复里需要 {len(pending_need)} 个独立代码块（```lean item_1 … item_{len(pending_need)}）\n'
+                          f'Previous attempt:\n{text[-12000:]}\nFix it.\n')
+                    continue
+                try:
+                    origs = json_block(text).get('originals')
+                    origs = origs if isinstance(origs, dict) else {}
+                except Exception:  # noqa: BLE001
+                    origs = {}
+                vr = check_batch([(sid[1:], src, ['claim_1']) for sid, src in zip(sids_cur, srcs)])
+                if vr.get('ok'):
+                    for i, (cid, src) in enumerate(zip(pending_need, srcs), 1):
+                        verified[cid] = (src, str(origs.get(f'item_{i}') or ''), attempt + 1)
+                    pending_need = []
+                    break
+                if vr.get('fault'):
+                    break
+                # 樱桃采摘：批量校验未全过时逐条核对（LSP 下 ~0.2s/条），立刻锁定所有已编过命题，下一轮只修报错条
+                if len(pending_need) > 1:
+                    next_need, err_lines = [], []
+                    for i, (cid, sid, src) in enumerate(zip(pending_need, sids_cur, srcs), 1):
+                        r1 = chk_one(sid[1:], src, ['claim_1'])
+                        if r1.get('ok'):
+                            verified[cid] = (src, str(origs.get(f'item_{i}') or ''), attempt + 1)
+                        else:
+                            next_need.append(cid)
+                            err_lines.append(f'{s["claims"][cid]["label"]}: {"; ".join(str(x) for x in (r1.get("errors") or [])[:3])}')
+                    pending_need = next_need
+                    if not pending_need:
+                        break
+                    fb = ('\nYour previous attempt had errors on the remaining items (already-passing items were accepted):\n'
+                          + '\n'.join(err_lines) + '\nFix the remaining items.\n')
                 else:
-                    by_cid[cid] = second(s, cid, fetch, ask, check, check_sol)
-            return [by_cid[cid] for cid in cids if cid in by_cid]
-        origs = got.get('originals') or {}
-        for i, (cid, src) in enumerate(zip(need_cids, got['srcs']), 1):
-            verified[cid] = (src, str(origs.get(f'item_{i}') or ''), v.get('attempts'))
+                    fb = ('\nYour previous attempt failed the checker:\n'
+                          + '\n'.join(vr.get('errors') or []) + '\nPrevious attempt:\n' + text[-12000:] + '\nFix it.\n')
 
-    # 全部第二版已就绪：先尝试 1 次批量 equiv（1 次 LLM + 1 次合并 Lean 校验），失败再回退逐条 equiv
+        # 对极少数仍未编过的条目，只把失败条回退到单条 second()，所有已编过的继续走批量 equiv（不丢任何成果）
+        by_cid = dict(done_map)
+        for cid in pending_need:
+            if _past_deadline():
+                break
+            by_cid[cid] = second(s, cid, fetch, ask, check, check_sol)
+        ready_cids = [cid for cid in rem_cids if cid in verified]
+        eq_map = None
+        if len(ready_cids) > 1 and not _past_deadline() and (ask is None or check_sol_batch is not None):
+            eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in ready_cids]
+            eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch, check_sol=check_sol)
+        for cid in ready_cids:
+            sid = lean_desk.second_id(cid)
+            src, orig, att = verified[cid]
+            res = dict(kind='second', claim=cid, ok=True, attempts=att, errors=[], source=src, original=orig[:4000])
+            if eq_map and cid in eq_map:
+                res['equiv'] = eq_map[cid]
+            elif _past_deadline():
+                res['equiv'] = dict(ok=False, attempts=0, errors=['已到本轮时长上限，下轮再证等价'])
+            else:
+                res['equiv'] = _run_equiv(s, cid, sid, asks, src, check_sol)
+            by_cid[cid] = res
+        return [by_cid[cid] for cid in cids if cid in by_cid]
+
+    # 全部第二版已由复用就绪：先尝试 1 次批量 equiv（支持部分成功樱桃采摘），剩余回退逐条 equiv
     eq_map = None
     if len(rem_cids) > 1 and not _past_deadline() and (ask is None or check_sol_batch is not None):
         eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in rem_cids]
-        eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch)
+        eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch, check_sol=check_sol)
 
     by_cid = dict(done_map)
     for cid in rem_cids:
@@ -1454,22 +1587,21 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
 
 
 def equiv_batch(s, cids, ask=None, check_sol=None, check_sol_batch=None):
-    """同论文多条已有第二版的命题（equiv_retry）打包成 1 次 LLM + 1 次合并 Lean 校验；
-    失败时自动回退到逐条 second()（按 tries 轮换模型），保证好命题不被单条卡住。"""
+    """同论文多条已有第二版的命题（equiv_retry）打包成 1 次 LLM + 1 次合并 Lean 校验（支持部分成功樱桃采摘）；
+    只把没过批量的条目回退到逐条 second()（按 tries 轮换模型），保证好命题不被单条卡住。"""
     if len(cids) == 1:
         return [second(s, cids[0], ask=ask, check_sol=check_sol)]
     asks = chain(ask)
     k = max(((s['claims'][cid].get('ai_equiv') or {}).get('tries', 0) for cid in cids), default=0) + 1
     asks = asks[k % len(asks):] + asks[:k % len(asks)]
     eq_items = [(cid, lean_desk.second_id(cid), '') for cid in cids]
-    eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch) if not _past_deadline() else None
-    if eq_map:
-        return [dict(kind='second', claim=cid, ok=True, existing=True, attempts=0, errors=[], equiv=eq_map[cid]) for cid in cids]
+    eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch, check_sol=check_sol) if not _past_deadline() else None
     out = []
     for cid in cids:
-        if _past_deadline():
-            break
-        out.append(second(s, cid, ask=ask, check_sol=check_sol))
+        if eq_map and cid in eq_map:
+            out.append(dict(kind='second', claim=cid, ok=True, existing=True, attempts=0, errors=[], equiv=eq_map[cid]))
+        elif not _past_deadline():
+            out.append(second(s, cid, ask=ask, check_sol=check_sol))
     return out
 
 
@@ -1504,10 +1636,10 @@ def differ(s, cid, fetch=None, ask=None):
     f = s['forms'][c['form']]
     sid = lean_desk.second_id(cid)
     ma, mb = f'Audit.{c["form"]}', f'Audit.{sid}'
-    a = strip_comments(lean_check.module_path(ma).read_text(encoding='utf-8'))
+    a = _lean_statements(ma, target_claims={cid.split('.')[1]})
     b = strip_comments(lean_check.module_path(mb).read_text(encoding='utf-8'))
     prompt = DIFFER_PROMPT.format(pid=c['paper'], version=f['version'], label=c['label'], ma=f'{ma}.{cid.split(".")[1]}',
-                                  mb=f'{mb}.claim_1', a=a, b=b, paper=paper_source(c['paper'], f['version'], fetch))
+                                  mb=f'{mb}.claim_1', a=a, b=b, paper=_prune_paper(paper_source(c['paper'], f['version'], fetch)))
     verdicts, exclude = [], None
     for idx in range(2):
         who = ask if ask else (llm if idx == 0 else (lambda p, ex=exclude: second_opinion(p, ex)))
