@@ -664,13 +664,24 @@ def is_lean_attachment(url):
 GIST = re.compile(r'https://gist\.github\.com/([A-Za-z0-9-]+)/([0-9a-f]{20,})')
 
 
+_FETCHED = {}   # 同一次运行里同一个地址只取一次（记录时 form_meta / lean_text 会读好几遍 Gist）
+
+
 def _fetch_text(url):
-    req = urllib.request.Request(url, headers={'User-Agent': 'paper-audit-desk', 'Accept': 'application/json'})
+    if url in _FETCHED:
+        return _FETCHED[url]
+    headers = {'User-Agent': 'paper-audit-desk', 'Accept': 'application/json'}
+    token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
+    if token and url.startswith('https://api.github.com/'):
+        # 不带 token 时按出口 IP 限流（每小时 60 次），Actions 的 IP 是共用的，很快就 403
+        headers['Authorization'] = 'Bearer ' + token
+    req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=60) as r:
         data = r.read(MAX_ATTACHED + 1)
     if len(data) > MAX_ATTACHED:
         raise ValueError(f'附件超过 {MAX_ATTACHED // 1_000_000} MB')
-    return data.decode('utf-8')
+    _FETCHED[url] = data.decode('utf-8')
+    return _FETCHED[url]
 
 
 def submission_text(body, user, fetch=_fetch_text):

@@ -2168,15 +2168,18 @@ async function suiteUser() {
       const s = await evaluate(USER_STATE);
       return s.drawer && s.drawer.rows > 0 ? s : null;
     }, 10000);
-    check('「查看全部」抽屉每页 20 条，标题带 @user 与篇数',
-      allClicked === true && drawer.drawer.rows === 20
+    const firstPage = Math.min(20, expected.userClaimRows);   // 每页 20 条；不满 20 篇时就是全部
+    check('「查看全部」抽屉每页 20 条（不满 20 篇时全部列出），标题带 @user 与篇数',
+      allClicked === true && drawer.drawer.rows === firstPage
         && drawer.drawer.title.includes('@' + expected.userName)
         && drawer.drawer.title.includes(String(expected.userClaimRows)),
       { rows: drawer.drawer.rows, title: drawer.drawer.title });
-    check('抽屉分页「第 1 / N 页 · 共 M 篇」与 data 一致',
-      drawer.drawer.info.includes('第 1 / ' + Math.ceil(expected.userClaimRows / 20) + ' 页')
-        && drawer.drawer.info.includes('共 ' + expected.userClaimRows + ' 篇'),
-      drawer.drawer.info);
+    if (expected.userClaimRows > 20) {   // 只有一页时不显示分页
+      check('抽屉分页「第 1 / N 页 · 共 M 篇」与 data 一致',
+        drawer.drawer.info.includes('第 1 / ' + Math.ceil(expected.userClaimRows / 20) + ' 页')
+          && drawer.drawer.info.includes('共 ' + expected.userClaimRows + ' 篇'),
+        drawer.drawer.info);
+    }
     await evaluate(searchFill('dialog.dialog-panel[open] input[type=search]', 'zzzz-not-a-paper'));
     const filtered = await waitFor('用户页抽屉搜索无结果', async () => {
       const s = await evaluate(USER_STATE);
@@ -2188,7 +2191,7 @@ async function suiteUser() {
     await evaluate(searchFill('dialog.dialog-panel[open] input[type=search]', ''));
     await waitFor('用户页抽屉清空搜索', async () => {
       const s = await evaluate(USER_STATE);
-      return s.drawer && s.drawer.rows === 20 ? s : null;
+      return s.drawer && s.drawer.rows === firstPage ? s : null;
     }, 5000);
     await evaluate(CLOSE_DRAWER);
     const closed = await waitFor('用户页「查看全部」抽屉关闭', async () => !(await evaluate(USER_STATE)).drawer, DRAWER_CLOSE_TIMEOUT);

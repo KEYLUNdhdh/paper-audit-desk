@@ -259,6 +259,29 @@ class BigSubmission(unittest.TestCase):
             ci.extract('nothing here', 'a', lambda u: self.J)
 
 
+class FetchText(unittest.TestCase):
+    def test_token_only_for_github_api_and_cached(self):
+        seen = []
+
+        class Resp:
+            def __init__(self, url): self.url = url
+            def __enter__(self): return self
+            def __exit__(self, *a): return False
+            def read(self, n): return b'{"ok": 1}'
+
+        def fake_open(req, timeout=None):
+            seen.append((req.full_url, req.get_header('Authorization')))
+            return Resp(req.full_url)
+        ci._FETCHED.clear()
+        with mock.patch('urllib.request.urlopen', fake_open), mock.patch.dict(os.environ, {'GH_TOKEN': 't0k'}):
+            ci._fetch_text('https://api.github.com/gists/abc')
+            ci._fetch_text('https://api.github.com/gists/abc')          # 第二次走缓存
+            ci._fetch_text('https://github.com/user-attachments/files/1/a.json')
+        self.assertEqual(seen, [('https://api.github.com/gists/abc', 'Bearer t0k'),
+                                ('https://github.com/user-attachments/files/1/a.json', None)])   # token 只给 api.github.com
+        ci._FETCHED.clear()
+
+
 class TwoTrack(unittest.TestCase):
     def test_board_adds_lean_credits_and_keeps_tracks_apart(self):
         subs = [dict(user='a', status='accepted', points=10, confirmed=[dict(severity='实质性')], paper='p')]

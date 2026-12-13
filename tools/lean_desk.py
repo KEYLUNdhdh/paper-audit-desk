@@ -1272,7 +1272,11 @@ if __name__ == '__main__':
     if cmd == 'check':
         check(sys.argv[2])
     elif cmd == 'record':
-        record(sys.argv[2])
+        try:
+            record(sys.argv[2])
+        except OSError as e:   # 读 Gist 或附件时网络出错、被 GitHub 限流（urllib 的错误都是 OSError）：回复提交者，不要整个 job 崩掉没人回
+            reply(f'读取提交内容时网络出错（{str(e)[:200]}），不算你的问题，也不扣分。过一会儿重新开同样的 issue。',
+                  'fault', errors=[f'读取提交出错：{str(e)[:200]}'])
     elif cmd in ('review', 'misformal', 'appeal', 'stuck', 'maintain'):
         globals()[cmd]()
     elif cmd == 'ai_record':
