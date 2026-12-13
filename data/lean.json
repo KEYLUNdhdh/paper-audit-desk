@@ -51951,6 +51951,22 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3261": {
+   "id": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "issue": 3261,
+   "at": "2026-12-13T12:55:30Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -270175,6 +270191,329 @@
      "effort": "xhigh"
     }
    }
+  },
+  "A3261.claim_1": {
+   "id": "A3261.claim_1",
+   "form": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Theorem 1",
+   "original": "Let $\\mathcal{C}\\subseteq E^n$ be a scalar linear MDS code of length $n$. Let $F$ be a subfield of $E$ such that $[E:F]=l.$ For a given $i\\in \\{1,\\dots,n\\}$ the following statements are equivalent: (1) There is a linear repair scheme of the node $c_i$ over $F$ such that the repair bandwidth $N(\\mathcal{C},i,[n]\\setminus\\{i\\}) \\le b$. (2) There is a subset of codewords $\\mathcal{P}_i \\subseteq \\mathcal{C}^{\\perp}$ with size $|\\mathcal{P}_i|=l$ such that $\\dim_F ( \\{x_i: x\\in \\mathcal{P}_i\\}) = l$, and $b \\ge \\sum_{j\\in[n]\\setminus\\{i\\}} \\dim_F ( \\{x_j: x\\in \\mathcal{P}_i\\})$.",
+   "plain": "设 E/F 为有限域扩张且 [E:F] = l，C ⊆ E^n 为长度为 n、维数为 k 的标量线性 MDS 码，i ∈ Fin n，b ∈ ℕ。则以下两者等价：(1) 存在域 F 上从其余 n-1 个节点修复节点 c_i 且总下载带宽不超过 b 个 F-符号的线性修复方案；(2) 存在对偶码子集 P_i ⊆ C^⊥ 满足 |P_i| = l，在第 i 坐标张成的 F-空间维数为 l，且其余各坐标张成的 F-空间维数之和不超过 b。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3261,
+    "at": "2026-12-13T12:55:30Z",
+    "module": "Audit.A3261",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3261.claim_2": {
+   "id": "A3261.claim_2",
+   "form": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Theorem 3",
+   "original": "Let $n\\ge k$ be two positive integers, and let $r=n-k.$ There exists an $(n,k)$ RS code over a field $E$ such that $\\pi(r)$ of its coordinates admit nontrivial optimal repair schemes.",
+   "plain": "设 n ≥ k 为正整数，r = n - k。则存在有限域扩张 E/F、单射求值点集 ω : Fin n → E（定义 (n, k) Reed-Solomon 码 RS_E(n, k, ω)）以及大小为 π(r) 的坐标子集 S ⊆ Fin n，使得对每个 i ∈ S 存在满足 k < d ≤ n - 1 的整数 d，对任意大小为 d 的辅助节点集 R ⊆ Fin n \\ {i}，均存在域 F 上达到割集界 b(d + 1 - k) = d[E:F] 的线性修复方案。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3261,
+    "at": "2026-12-13T12:55:30Z",
+    "module": "Audit.A3261",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3261.claim_3": {
+   "id": "A3261.claim_3",
+   "form": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Theorem 4",
+   "original": "Let $k,n,d$ be any positive integers such that $k< d < n.$ Let $\\Omega=\\{\\alpha_1,\\dots,\\alpha_n\\}$, where $\\alpha_i,i=1,\\dots,n$ is an element of degree $p_i$ over $\\mathbb{F}_p$ and $p_i$ is the $i$th smallest prime that satisfies $p_i \\equiv 1 \\pmod{s}$ (where $s=d-k+1$). The code $\\mathcal{C}:=\\mathrm{RS}_{\\mathbb{K}}(n,k,\\Omega)$ achieves the cut-set bound for the repair of any single node from any $d$ helper nodes. In other words, $\\mathcal{C}$ is an $(n,k)$ MSR code with repair degree $d$.",
+   "plain": "设 p 为素数，k, d, n 为满足 0 < k < d < n 的正整数，s = d - k + 1，p_i 为第 i 小的满足 p_i ≡ 1 (mod s) 的素数。设 K/𝔽_p 为有限域扩张，α_1, ..., α_n ∈ K 满足 [𝔽_p(α_i):𝔽_p] = p_i 且 [K : 𝔽_p(α_1, ..., α_n)] = s。则 Reed-Solomon 码 RS_K(n, k, α) 是 (n, k) MDS 码，且对任意单故障节点 i 与任意大小为 d 的辅助节点集 R ⊆ Fin n \\ {i}，均存在 𝔽_p 上达到割集界 b(d + 1 - k) = d[K:𝔽_p] 的线性修复方案。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3261,
+    "at": "2026-12-13T12:55:30Z",
+    "module": "Audit.A3261",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3261.claim_4": {
+   "id": "A3261.claim_4",
+   "form": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "Let $\\beta$ be a generating element of $\\mathbb{K}$ over $\\mathbb{F}=\\mathbb{F}_p(\\alpha_1,\\dots,\\alpha_n).$ Given $i\\in [n]$, define the following vector spaces over $F_i$: $S_i^{(1)} = \\mathrm{Span}_{F_i} (\\beta^u \\alpha_i^{u+qs}, u=0,1,\\dots,s-1; q=0,1,\\dots,\\frac{p_i-1}{s}-1)$, $S_i^{(2)} = \\mathrm{Span}_{F_i} (\\sum_{t=0}^{s-1}\\beta^t \\alpha_i^{p_i-1})$, $S_i = S_i^{(1)} + S_i^{(2)}$. Then $\\dim_{F_i} S_i = p_i$ and $S_i + S_i\\alpha_i + \\dots + S_i\\alpha_i^{s-1} = \\mathbb{K}$.",
+   "plain": "在第三节构造框架下（p 为素数，0 < k < d < n，s = d - k + 1，p_1, ..., p_n 为两两不同的满足 p_i ≡ 1 (mod s) 的素数，α_i 在 𝔽_p 上次数为 p_i，𝔽 = 𝔽_p(α_1,...,α_n)，F_i = 𝔽_p({α_j : j ≠ i})，K = 𝔽(β) 且 [K:𝔽] = s），定义 F_i-子空间 S_i^(1) = Span_{F_i}{β^u α_i^{u+qs} : 0 ≤ u < s, 0 ≤ q < (p_i-1)/s}、S_i^(2) = Span_{F_i}{∑_{t=0}^{s-1} β^t α_i^{p_i-1}} 与 S_i = S_i^(1) + S_i^(2)。则 dim_{F_i}(S_i) = p_i 且 ∑_{t=0}^{s-1} S_i α_i^t = K。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3261,
+    "at": "2026-12-13T12:55:30Z",
+    "module": "Audit.A3261",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3261.claim_5": {
+   "id": "A3261.claim_5",
+   "form": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Proposition 1",
+   "original": "The sub-packetization of our construction is $l=[\\mathbb{K}:\\mathbb{F}_p]=s\\prod_{i=1}^n p_i$, where $p_i$'s are the smallest $n$ distinct primes satisfying $p_i\\equiv 1 \\pmod{s}$.",
+   "plain": "在 Theorem 4 的构造中，子分组数 l = [K : 𝔽_p] 等于 s ∏_{i=1}^n p_i（其中 p_i 为第 i 小的满足 p_i ≡ 1 (mod s) 的素数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3261,
+    "at": "2026-12-13T12:55:30Z",
+    "module": "Audit.A3261",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3261.claim_6": {
+   "id": "A3261.claim_6",
+   "form": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Theorem 5",
+   "original": "Let $F=\\mathbb{F}_{q}$ and $E=\\mathbb{F}_{q^l}$ for a prime power $q$. Let $d$ be an integer between $k+1$ and $n-1$. Let $\\mathcal{C} \\subseteq E^n$ be an $(n,k)$ scalar linear MDS code with a linear repair scheme over $F.$ Suppose that the repair bandwidth of the scheme achieves the cut-set bound with equality for the repair of any single node from any $d$ helper nodes. Then the sub-packetization $l$ is at least $l \\geq \\prod_{i=1}^{k-1}p_i$, where $p_i$ is the $i$-th smallest prime.",
+   "plain": "设 E/F 为有限域扩张，l = [E:F]，k + 1 ≤ d ≤ n - 1，C ⊆ E^n 为 (n, k) 标量线性 MDS 码。若对任意单故障节点 i 及任意大小为 d 的辅助节点集 R ⊆ Fin n \\ {i}，均存在域 F 上精确达到割集界 b(d + 1 - k) = d l 的线性修复方案，则子分组数满足 l ≥ ∏_{i=1}^{k-1} p_i，其中 p_i 为第 i 小的素数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3261,
+    "at": "2026-12-13T12:55:30Z",
+    "module": "Audit.A3261",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3261.claim_7": {
+   "id": "A3261.claim_7",
+   "form": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Lemma 2",
+   "original": "(Subfield criterion) Each subfield of the field $\\mathbb{F}_{p^n}$ is of order $p^m,$ where $m|n.$ For every positive divisor $m$ of $n$ there exists a unique subfield of $\\mathbb{F}_{p^n}$ that contains $p^m$ elements.",
+   "plain": "设 p 为素数，n 为正整数，E 为阶为 p^n 的有限域。则 E 的每个子域的阶均形如 p^m（其中 m ∣ n）；并且对 n 的每个正因子 m，E 中存在唯一的阶为 p^m 的子域。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3261,
+    "at": "2026-12-13T12:55:30Z",
+    "module": "Audit.A3261",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3261.claim_8": {
+   "id": "A3261.claim_8",
+   "form": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Lemma 3",
+   "original": "Let $E$ be an extension field of $\\mathbb{F}_q$ and let $\\alpha_1,\\dots,\\alpha_n\\in E.$ Then $[\\mathbb{F}_q(\\alpha_1,\\dots,\\alpha_n):\\mathbb{F}_q]=\\mathrm{lcm}(d_1,\\dots,d_n),$ where $d_i=[\\mathbb{F}_q(\\alpha_i):\\mathbb{F}_q].$",
+   "plain": "设 F 为有限域，E/F 为域扩张，α_1, ..., α_n ∈ E 均为 F 上的代数元（从而各单扩张次数 d_i = [F(α_i):F] 有限，lcm 有定义）。则复合扩张次数 [F(α_1, ..., α_n) : F] = lcm(d_1, ..., d_n)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3261,
+    "at": "2026-12-13T12:55:30Z",
+    "module": "Audit.A3261",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3261.claim_9": {
+   "id": "A3261.claim_9",
+   "form": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Lemma 4",
+   "original": "Let $a_1,a_2,\\dots,a_n\\in F^m$ and $b_1,b_2,\\dots,b_n\\in F^m$ be two sets of vectors over a field $F$, and let $A$ and $B$ denote their spans over $F$. Let $c_i=a_i+b_i, i=1,\\dots,n$ then $\\dim_F(c_1,\\dots,c_n) \\le \\dim A + \\dim B$.",
+   "plain": "设 F 为域，a_1, ..., a_n 与 b_1, ..., b_n 为 F^m 中的两组向量，A 与 B 分别为它们的 F-线性张成，令 c_i = a_i + b_i。则 dim_F(Span_F(c_1, ..., c_n)) ≤ dim_F(A) + dim_F(B)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3261,
+    "at": "2026-12-13T12:55:30Z",
+    "module": "Audit.A3261",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3261.claim_10": {
+   "id": "A3261.claim_10",
+   "form": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Lemma 5",
+   "original": "Let $E$ be an extension of a finite field $F$ of degree $l$. Let $A=(a_{i,j})$ be an $m\\times n$ matrix over $E$. Then $\\dim(\\mathcal{S}_F(A)) \\le \\sum_{j=1}^n \\dim_F(a_{1,j},a_{2,j},\\dots,a_{m,j})$. Moreover, if equality holds, then for every $\\mathcal{J} \\subseteq [n],$ $\\dim(\\mathcal{S}_F(A_{\\mathcal{J}})) = \\sum_{j\\in\\mathcal{J}} \\dim_F(a_{1,j},a_{2,j},\\dots,a_{m,j})$, where $A_{\\mathcal{J}}$ is the restriction of $A$ to the columns with indices in $\\mathcal{J}$.",
+   "plain": "设 E/F 为有限域扩张，A 为 E 上 m × n 矩阵。则 A 的行向量在 F 上张成的子空间维数 dim_F(S_F(A)) 不超过各列元素在 F 上张成子空间维数之和 ∑_{j=1}^n dim_F(a_{1,j}, ..., a_{m,j})；进一步若等号成立，则对任意列子集 J ⊆ Fin n，限制矩阵 A_J 也满足等式 dim_F(S_F(A_J)) = ∑_{j ∈ J} dim_F(a_{1,j}, ..., a_{m,j})。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3261,
+    "at": "2026-12-13T12:55:30Z",
+    "module": "Audit.A3261",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3261.claim_11": {
+   "id": "A3261.claim_11",
+   "form": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Claim 1",
+   "original": "For $j=1,\\dots,k-1$ define $\\alpha_j := \\frac{h_{2,j}}{h_{2,k}}$. Then for every $j=1,\\dots,k-1$, $\\alpha_j\\notin \\mathbb{F}_q ( \\{ \\alpha_i:i\\in \\{1,2,\\dots,k-1\\}\\setminus\\{j\\} \\} )$.",
+   "plain": "在 Theorem 5 证明的约化设定下（E/F 为有限域扩张，k + 2 ≤ n，C ⊆ E^n 为 (n, k) MDS 码且对任一单节点从其余 n-1 个节点存在域 F 上精确达到割集界的线性修复方案，H = [M | I_{n-k}] 为 C 的系统校验矩阵且第一行前 k 项全为 1），令 α_j = h_{2,j} / h_{2,k}（j = 1, ..., k - 1）。则对每个 j，α_j ∉ F({α_i : i ≠ j})。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3261,
+    "at": "2026-12-13T12:55:30Z",
+    "module": "Audit.A3261",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3261.claim_12": {
+   "id": "A3261.claim_12",
+   "form": "A3261",
+   "paper": "1706.00112",
+   "user": "lizaixi01",
+   "label": "Theorem 2",
+   "original": "Let $\\mathcal{C}$ be an $(n,k=n-r)$ scalar linear MDS code over the field $E=\\mathbb{F}_{q^l},$ and let $d$ be an integer satisfying $k+1\\le d\\le n-1.$ Suppose that for any single failed node of $\\mathcal{C}$ and any $d$ helper nodes there is a linear repair scheme over $\\mathbb{F}_q$ that uses the bandwidth $dl/(d+1-k)$ symbols of $\\mathbb{F}_q$, i.e., it achieves the cut-set bound \\eqref{eq:cutset}. For a fixed $s=d+1-k$ and $n,k\\to\\infty$ the following bounds on the smallest possible sub-packetization hold true: $e^{(1+o(1))k \\log k}\\le l\\le e^{(1+o(1)) n\\log n}.$ For large $s$, we have $l\\le s \\prod_{i: p_i\\equiv 1\\,\\text{\\rm mod}\\, s}^n p_i,$ where the product goes over the first $n$ distinct primes in the arithmetic progression.",
+   "plain": "设 F = 𝔽_q 为有限域，k+1 ≤ d ≤ n-1，s = d+1-k ≥ 2。对满足任意单故障节点从任意 d 个辅助节点均可过 F 达到割集界 b(d+1-k)=dl 的 (n, k) 标量线性 MDS 码，其最小可能子分组数 l 满足：(1) 固定 s ≥ 2，当 n, k → ∞ 时，对任意 ε > 0 存在 N₀ 使对所有 k ≥ N₀（从而 n > d > k ≥ N₀），任何此类码的子分组数均满足 l ≥ exp((1-ε) k log k)，且存在此类码满足 l ≤ exp((1+ε) n log n)；(2) 对一般参数（包括大 s），存在此类码满足 l ≤ s ∏_{i=0}^{n-1} p_i^{(s)}，其中 p_i^{(s)} 为模 s 余 1 的前 n 个不同素数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "结论本身为真（无反例；已对 s ∈ {2,3,4,6} 及 n ≤ 50 数值验证）：渐近下界 exp((1-ε)k log k) ≤ l 可由已证的 claim_6 (Theorem 5，给出 l ≥ ∏_{i=1}^{k-1} p_i ≥ (k-1)!) 与阶乘下界推出，显式非渐近上界 l ≤ s ∏ p_i^{(s)} 由 claim_3 (Theorem 4) 与 claim_5 (Proposition 1) 推广至任意有限基域 F = 𝔽_q 给出；证明仅卡在固定 s 时的渐近上界 s ∏_{i=0}^{n-1} p_i^{(s)} ≤ exp((1+ε) n log n)，该步依赖算术级数中的素数定理（PNT in Arithmetic Progressions，用于给出 π(x; s, 1) 的定量下界以控制第 n 个模 s 余 1 素数的增长），Mathlib v4.36.0 尚未形式化该解析数论定理。"
   }
  }
 }
