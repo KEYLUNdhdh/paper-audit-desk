@@ -57117,6 +57117,75 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3349": {
+   "id": "A3349",
+   "paper": "math/0408064",
+   "user": "Zinczinc67",
+   "issue": 3349,
+   "at": "2026-12-13T14:38:46Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 2 (thm:polndifferent)",
+     "why": "原文结论依赖 g=GCD((τ-σ)(A))，其中 GCD 是任意（可能无限）子集的最大公因子。Mathlib 没有任意子集的 GCD 定义，也没有 UFD 中无限非空子集 GCD 存在性与唯一性的定理；因此无法忠实写出 Δ=(τ-σ)/g 以及 𝔇_{(σ,τ)}(A) 作为秩一自由 A-模的结论。"
+    },
+    {
+     "label": "Theorem 3 (thm:GenWitt)",
+     "why": "需要在 A·Δ={a·Δ} 上构造带商关系的 A-模（a·Δ=b·Δ 等价于 a-b∈Ann(Δ)），并把 [a·Δ,b·Δ]_σ=(σ(a)·Δ)∘(b·Δ)-(σ(b)·Δ)∘(a·Δ) 定义为函数复合的商模运算。Mathlib 没有这种 σ-变形 Witt 代数结构；自行用函数商来模拟会改变原文命题的含义。"
+    },
+    {
+     "label": "Proposition 4 (prop72)",
+     "why": "结论中的 [x,y]_{σ,Δ} 是 Theorem 3 在商模 M=A·Δ 上的括号，且 u=σ(u₂)/u₂ 的推导依赖原文 Remark 1 的商良定义。Mathlib 缺少相应的商模括号结构，无法忠实写出单位 u 及 (M,[·,·]_{σ,Δ})≅(M,[·,·]_{σ,Δ'}) 的结论。"
+    },
+    {
+     "label": "Proposition 5 (hom-Lie image factorization)",
+     "why": "需要 hom-Lie 代数、非结合代数同态、以及 k 在 φ(L) 上的唯一性与像上的商代数结构。Mathlib 没有 hom-Lie 代数及其商/同态理论；若只写 (1)⟺(2) 的线性代数部分，就会漏掉原文的 (i)-(iv)，属于弱化命题。"
+    },
+    {
+     "label": "Theorem 6 (thm:homext1)",
+     "why": "需要 Alt²(L,𝔞) 交错双线性形式、中心扩张 (L̂,σ̂) 与任意截面 s:L→L̂ 的数据，以及 f_s∘ι=σ_𝔞、g_s(σx,σy)=f_s([s(x),s(y)]) 与二阶 cocycle 恒等式。Mathlib 没有 hom-Lie 中心扩张的上同调框架，无法忠实写出整条结论。"
+    },
+    {
+     "label": "Theorem 7 (thm:homext2)",
+     "why": "需要由任意 g∈Alt²(L,𝔞) 与满足条件的 f:L⊕𝔞→𝔞 构造 hom-Lie 中心扩张，并验证扩张的同态、交换与 σ-变形 Jacobi 恒等式。Mathlib 没有 hom-Lie 扩张的现成构造与判定，无法忠实写出这条存在性结论。"
+    },
+    {
+     "label": "Theorem 8 (th:qWittlinear)",
+     "why": "需要在 A=ℂ[t,t^{-1}] 上引入 σ(t)=qt、D=-(id-σ)/(q-1)、d_n=-t^n D 与 q-number {n}=(q^n-1)/(q-1)，并计算由函数复合定义的括号得到 [d_n,d_m]=({n}-{m})d_{n+m} 及 q-形变 Jacobi。Mathlib 没有 q-Witt 代数、q-number 与相应差分算子的定义，无法忠实写出全部对易关系。"
+    },
+    {
+     "label": "Theorem 9 (th:qWittnonlinear)",
+     "why": "需要 σ(t)=qt^s、D=αt^{-k+1}(id-σ)/(t-qt^s) 以及按 n,m 正负分四种情形的 [d_n,d_m]_σ 求和公式与 q-形变 Jacobi。Mathlib 没有这些 σ-差分算子与 q-number 记号的现成理论，分情形的长求和式无法忠实写出。"
+    },
+    {
+     "label": "Theorem 10 (th:submodWitt1)",
+     "why": "需要 σ-导子子模 M=⊕ℂ·d̂_i 上由函数复合定义的 q-形变括号、关系式 [d̂_n,d̂_m]=αq^m d̂_{ms+n-k}-αq^n d̂_{ns+m-k} 以及相应的 Jacobi 恒等式。Mathlib 没有该子模与括号结构，无法忠实写出结论。"
+    },
+    {
+     "label": "Theorem 11 (th:qWittmultdimmonom)",
+     "why": "需要多变量 Laurent 代数 ℂ[z_1^{±1},...,z_n^{±1}]、D=Q(id-σ)/(z_1^{G_1}...z_n^{G_n})、多指标 d_k 的括号与矩阵特征值问题 S·G=G。Mathlib 没有相应的多变量 σ-差分算子与矩阵特征值构造，无法忠实写出全部关系式与同 Jacobi 结论。"
+    },
+    {
+     "label": "Lemma 12 (lem:nonrootof1)",
+     "why": "需要 q-number {m}=(q^m-1)/(q-1) 以及 q 不为单位根的隐含假设，并证明 b_1(m)=q^{-m}{m-1}{m}{m+1}/(1+q^m)、b_2(m)=q^{-m}{2m} 是递推式 q(1+q^{n+1}){n-1}b(n+1)=(1+q^n){n+2}b(n)-(1+q){2n+1}b(1) 的两个线性无关解。Mathlib 没有该递推方程的求解理论，无法忠实写出整条结论。"
+    },
+    {
+     "label": "Theorem 13 (thm:uniq)",
+     "why": "需要一维中心扩张的同构分类、非结合代数 Vir_q 及其基 {L_n}∪{c} 与上同调类 b(m) 的标准化。Mathlib 没有 hom-Lie 中心扩张的等价类与这种分类定理，无法忠实写出唯一性结论。"
+    },
+    {
+     "label": "Theorem 14 (existence of nontrivial central extension)",
+     "why": "需要显式构造 (𝔇_σ(A),ψ) 由 (ℂ,id) 作非平凡中心扩张并证明其非平凡（上同调类非零）。Mathlib 没有 hom-Lie 中心扩张及其上同调非平凡性的框架，无法忠实写出这条存在性结论。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -338477,6 +338546,34 @@
      "harness": "codex",
      "harness_version": "unknown",
      "effort": "unknown"
+    }
+   }
+  },
+  "A3349.claim_1": {
+   "id": "A3349.claim_1",
+   "form": "A3349",
+   "paper": "math/0408064",
+   "user": "Zinczinc67",
+   "label": "Lemma 1 (lem:pollem3)",
+   "original": "Let A be a commutative algebra. Let σ and τ be two algebra endomorphisms on A, and let D be a (σ,τ)-derivation on A. Then D(x)(τ(y)-σ(y))=0 for all x∈ker(τ-σ) and y∈A. Moreover, if A has no zero-divisors and σ≠τ, then ker(τ-σ)⊆ker D.",
+   "plain": "A 是交换 ℂ-代数，σ、τ 是 A 的代数自同态，D 是 (σ,τ)-导子（D(ab)=D(a)τ(b)+σ(a)D(b)）。对任意满足 τ(x)=σ(x) 的 x 与任意 y，有 D(x)*(τ(y)-σ(y))=0；进一步若 A 无零因子且 σ≠τ，则 τ(x)=σ(x) 蕴含 D(x)=0。文中 ker(τ-σ) 按 τx=σx 读，A 的交换性用于 D(xy)=D(yx)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3349,
+    "at": "2026-12-13T14:38:46Z",
+    "module": "Audit.A3349",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
     }
    }
   }
