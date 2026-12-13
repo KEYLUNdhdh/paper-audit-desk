@@ -1,17 +1,15 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import side from '../assets/naiwa/side.png'
-import front from '../assets/naiwa/front.png'
+import peek from '../assets/naiwa/peek.webp'
+import NaiwaVisit from './NaiwaVisit'
 import '../styles/signature.css'
 
-const originals = { side, front }
-
 // Only a deliberate pause on the home footer can reveal this, once per visit.
-export default function HomeSignature({ children, near }: { children: ReactNode; near: boolean }) {
-  const [stage, setStage] = useState<'idle' | 'side' | 'front' | 'done'>('idle')
-  const [loaded, setLoaded] = useState('')
+export default function HomeSignature({ children }: { children: ReactNode }) {
+  const [stage, setStage] = useState<'idle' | 'peek' | 'visit' | 'done'>('idle')
+  const [loaded, setLoaded] = useState(false)
   const [focused, setFocused] = useState(false)
-  const visible = stage === 'side' || stage === 'front'
+  const signature = useRef<HTMLAnchorElement>(null)
   const wait = useRef<number | undefined>(undefined)
   const touch = useRef<{ x: number; y: number } | null>(null)
   const held = useRef(false)
@@ -29,21 +27,11 @@ export default function HomeSignature({ children, near }: { children: ReactNode;
     }
   }, [])
 
-  // Keep the two original PNGs off the initial network path.
   useEffect(() => {
-    if (!near) return
-    for (const src of Object.values(originals)) {
-      const image = new Image()
-      image.fetchPriority = 'low'
-      image.src = src
-    }
-  }, [near])
-
-  useEffect(() => {
-    if (!visible || focused || stage !== loaded) return
-    const end = window.setTimeout(() => setStage('done'), stage === 'front' ? 2200 : 3700)
+    if (stage !== 'peek' || focused || !loaded) return
+    const end = window.setTimeout(() => setStage('done'), 5000)
     return () => window.clearTimeout(end)
-  }, [stage, visible, focused, loaded])
+  }, [stage, focused, loaded])
 
   function pause(point?: { x: number; y: number }) {
     cancel()
@@ -52,13 +40,13 @@ export default function HomeSignature({ children, near }: { children: ReactNode;
     wait.current = window.setTimeout(() => {
       if (document.hidden) return
       held.current = !!point
-      setStage('side')
+      setStage('peek')
     }, point ? 720 : 1800)
   }
 
   return (
     <>
-      <Link to="/" className="desk-wordmark home-signature"
+      <Link ref={signature} to="/" className="desk-wordmark home-signature"
         onPointerEnter={e => { if (e.pointerType === 'mouse' && !e.buttons) pause() }}
         onPointerDown={e => {
           cancel()
@@ -80,15 +68,19 @@ export default function HomeSignature({ children, near }: { children: ReactNode;
         }}>
         {children}
       </Link>
-      {visible && (
-        <button type="button" className="footer-peek" hidden={!loaded}
-          aria-label={stage === 'side' ? '叫一下奶蛙' : '收起奶蛙'}
-          onFocus={e => setFocused(e.currentTarget.matches(':focus-visible'))}
-          onBlur={() => setFocused(false)}
-          onClick={() => setStage(stage === 'side' ? 'front' : 'done')}>
-          <img src={originals[stage]} width="1024" height="1024" alt="" draggable="false"
-            onLoad={() => setLoaded(stage)} onError={() => setStage('done')} />
+      {stage === 'peek' && (
+        <button type="button" className="footer-peek" hidden={!loaded} aria-haspopup="dialog"
+          aria-label="叫一下奶蛙" onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
+          onClick={() => setStage('visit')}>
+          <img src={peek} width="512" height="512" alt="" draggable="false"
+            onLoad={() => setLoaded(true)} onError={() => setStage('done')} />
         </button>
+      )}
+      {stage === 'visit' && (
+        <NaiwaVisit onDismiss={() => {
+          setStage('done')
+          signature.current?.focus({ preventScroll: true })
+        }} />
       )}
     </>
   )

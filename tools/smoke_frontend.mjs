@@ -1004,6 +1004,8 @@ async function suiteRoutes() {
   // 路由进入动画只在客户端换页时播放：从 /user 点导航到「论文」，而不是整页导航。
   const navClicked = await evaluate("(() => { const a = Array.from(document.querySelectorAll('nav[aria-label=\"主导航\"] a')).find(x => x.textContent.trim() === '论文'); if (!a) return false; a.click(); return true; })()");
   await waitFor('论文路由加载（客户端换页）', async () => (await evaluate(READY_LEAN_PAGE)) === true, NAV_TIMEOUT);
+  check('导航进论文页时折叠行不提前排版所有命题',
+    await evaluate("!document.querySelector('#lean details .claim-body')"))
   const navState = await evaluate("(() => { const me = document.querySelector('header a[aria-label=\"我的\"]'); return { routeEnter: !!document.querySelector('main .route-enter'), navLinks: Array.from(document.querySelectorAll('nav[aria-label=\"主导航\"] .nav-link')).map(a => a.textContent.trim()), navHrefs: Array.from(document.querySelectorAll('nav[aria-label=\"主导航\"] .nav-link')).map(a => a.getAttribute('href')), me: me ? { href: me.getAttribute('href'), inNav: !!me.closest('nav'), current: me.getAttribute('aria-current') || '' } : null, active: (document.querySelector('nav[aria-label=\"主导航\"] a[aria-current=\"page\"]')?.textContent || '').trim(), title: document.title }; })()");
   check('从导航点进论文页后主内容启用 .route-enter 进入动画（首屏不播见主题套件）',
     navClicked === true && navState.routeEnter === true, { clicked: navClicked, routeEnter: navState.routeEnter });
@@ -1128,7 +1130,7 @@ async function suiteHome() {
   await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', ...signature });
   await sleep(300);
   check('短暂悬停没有触发彩蛋', !await peek());
-  await waitFor('停留后显示奶蛙侧面原图', () => evaluate("document.querySelector('.footer-peek img')?.naturalWidth === 1024"), 5000);
+  await waitFor('停留后显示奶蛙探头原图', () => evaluate("document.querySelector('.footer-peek img')?.naturalWidth === 512"), 5000);
   const picture = () => evaluate(`(() => {
     const button = document.querySelector('.footer-peek');
     const img = button.querySelector('img');
@@ -1138,12 +1140,33 @@ async function suiteHome() {
         && style.clipPath === 'none' && style.filter === 'none' && style.transform === 'none' };
   })()`);
   const side = await picture();
-  check('只显示完整侧面原图', side.alone && side.whole && side.label === '叫一下奶蛙', side);
+  check('只显示完整探头原图', side.alone && side.whole && side.label === '叫一下奶蛙', side);
   await evaluate("document.querySelector('.footer-peek').click(); 1");
-  await waitFor('点按切换到正面原图', async () => (await picture()).src !== side.src, 1500);
-  const front = await picture();
-  check('只显示完整正面原图', front.alone && front.whole && front.label === '收起奶蛙', front);
-  await waitFor('彩蛋自行收起', async () => !await peek(), 4500);
+  const guest = () => evaluate(`(() => {
+    const scene = document.querySelector('.naiwa-visit[open]')
+    const img = scene?.querySelector('img[data-current]')
+    if (!img) return null
+    const box = scene.getBoundingClientRect()
+    return {
+      modal: scene.matches(':modal'), taps: Number(scene.dataset.taps), src: img.src,
+      fullscreen: box.height >= innerHeight - 1 && box.width >= document.documentElement.clientWidth - 1,
+      whole: img.naturalWidth > 0 && img.naturalHeight > 0
+        && getComputedStyle(img).objectFit === 'contain' && getComputedStyle(img).filter === 'none',
+      eye: !!scene.querySelector('.naiwa-eye'), close: !!scene.querySelector('.naiwa-close'),
+    }
+  })()`)
+  const shown = new Set([side.src])
+  for (const [tap, label] of ['侧眼', '看书', '记笔记'].entries()) {
+    const frame = await waitFor(label + '原图就绪', async () => {
+      const g = await guest()
+      return g && g.taps === tap && g.whole && !shown.has(g.src) ? g : null
+    }, 5000)
+    check('全屏彩蛋 · ' + label, frame.modal && frame.fullscreen && frame.eye && frame.close && !await peek(), frame)
+    shown.add(frame.src)
+    await evaluate("document.querySelector('.naiwa-scene').click(); 1")
+  }
+  await waitFor('第三次点击后退场', () => evaluate("!document.querySelector('.naiwa-visit')"), 1800)
+  check('退场后保留阅读位置和焦点', await evaluate("document.activeElement?.matches('.home-signature') && scrollY > 0"))
   await cdp.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: 1, y: 1 });
 
   await evaluate("document.querySelector('.summary-dashboard').click(); 1");
@@ -1556,8 +1579,11 @@ async function suiteFindings() {
   check('点 findings 确认标题不展开/不改变 details 状态',
     !!confirmedTitleClick && confirmedTitleClick.after === confirmedTitleClick.before && confirmedTitleClick.after === false,
     confirmedTitleClick);
+  check('未展开的问题保留可检索的文本，暂不排版公式',
+    await evaluate("!document.querySelector('.evidence-body') && !!document.querySelector('.evidence-item > span')"))
   const confirmedToggle = await evaluate(TOGGLE_CONFIRMED);
   check('点 findings 确认条目 summary 其他位置仍能展开', !!confirmedToggle && confirmedToggle.open === true, confirmedToggle);
+  await waitFor('首次展开后排版证据', () => evaluate("!!document.querySelector('.evidence-item[open] .evidence-body')"), 2000)
   await evaluate(TOGGLE_CONFIRMED);
 
   const evidence = await evaluate("(() => { const d = document.querySelector('details[id^=\"paper-\"]'); const ul = d ? d.querySelector('ul[aria-label=\"核实进度\"]') : null; return ul ? { labels: Array.from(ul.querySelectorAll('li')).map(li => (li.textContent || '').replace(/\\s+/g, ' ').trim()), text: (ul.textContent || '').replace(/\\s+/g, ' ') } : null; })()");

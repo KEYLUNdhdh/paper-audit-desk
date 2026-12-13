@@ -18,7 +18,7 @@ export default function Footer({ show }: { show: OpenLibrary }) {
       <div className="wrap">
         <div className="footer-grid">
           <div className="footer-summary">
-            {pathname === '/' ? <HomeSignature near={visible}>{brand}</HomeSignature> : (
+            {pathname === '/' ? <HomeSignature>{brand}</HomeSignature> : (
               <Link to="/" className="desk-wordmark">{brand}</Link>
             )}
             <p>本站结论只到 L2，仍待人工核实，尚未联系论文作者。</p>

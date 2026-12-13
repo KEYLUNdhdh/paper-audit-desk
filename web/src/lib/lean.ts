@@ -51,6 +51,8 @@ export function leanFormTag(allSkipped: boolean, claimCount: number, user: strin
   }
 }
 
+const claimOrder = new Intl.Collator('en', { numeric: true })
+
 /** 按 form.id 分组，组内按 claim 编号自然升序；一次遍历供列表复用。 */
 export function groupClaimsByForm(claims?: Record<string, LeanClaim> | null): Map<string, LeanClaim[]> {
   const out = new Map<string, LeanClaim[]>()
@@ -60,7 +62,7 @@ export function groupClaimsByForm(claims?: Record<string, LeanClaim> | null): Ma
     else out.set(claim.form, [claim])
   }
   for (const list of out.values()) {
-    list.sort((a, b) => a.id.localeCompare(b.id, 'en', { numeric: true }))
+    list.sort((a, b) => claimOrder.compare(a.id, b.id))
   }
   return out
 }

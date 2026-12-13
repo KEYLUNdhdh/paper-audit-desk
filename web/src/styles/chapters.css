@@ -1,46 +1,19 @@
-/* The header and its sliding selection stay on the desk. Only the outgoing
-   and incoming pages take part in the route animation. */
-:root {
-  --turn-ease:cubic-bezier(.2,.75,.18,1);
-  --page-offset:clamp(40px,7vw,104px);
-}
-:root:has(#main > [data-flow="back"]) { --page-offset:clamp(-104px,-7vw,-40px); }
+/* Keep the header live during navigation. A short transform on the incoming
+   route avoids capturing two full documents and clipping a new sheet per frame. */
+:root { --turn-ease:cubic-bezier(.2,.75,.18,1); }
 @keyframes page-in {
-  from { opacity:0; transform:translateX(var(--page-offset)); }
-  64% { opacity:1; }
+  from { opacity:.32; transform:translateX(var(--page-offset)); }
   to { opacity:1; transform:none; }
 }
-@keyframes page-out {
-  to { opacity:.16; transform:translateX(calc(var(--page-offset)*-.73)); }
-}
-@keyframes open-sheet {
-  from { clip-path:inset(0 0 0 100% round 30px 0 0 30px); }
-  to { clip-path:inset(0); }
-}
-@keyframes reopen-sheet {
-  from { clip-path:inset(0 100% 0 0 round 0 30px 30px 0); }
-  to { clip-path:inset(0); }
-}
 @media(prefers-reduced-motion:no-preference) {
-  @supports selector(::view-transition-new(*.chapter-in)) {
-    /* Keep the sticky navigation above both scrolled page snapshots. */
-    .desk-band { view-transition-name:desk-navigation; }
-    ::view-transition-group(desk-navigation) { z-index:5; pointer-events:none; animation:none; }
-    ::view-transition-old(desk-navigation) { display:none; }
-    ::view-transition-new(desk-navigation) { animation:none; }
-    ::view-transition-group(*.carry-mark) { z-index:3; animation-duration:.55s; animation-timing-function:var(--turn-ease); }
-    ::view-transition-group(*.chapter-in), ::view-transition-group(*.chapter-out) { pointer-events:none; }
-    :root { --page-reveal:open-sheet; }
-    :root:has(#main > [data-flow="back"]) { --page-reveal:reopen-sheet; }
-    ::view-transition-group(*.chapter-in) { z-index:1; }
-    ::view-transition-old(*.chapter-out) { animation:page-out .38s ease-out both; }
-    ::view-transition-new(*.chapter-in) {
-      background:var(--bg);
-      animation:var(--page-reveal) .46s var(--turn-ease) both;
-    }
+  #main { overflow-x:clip; }
+  .route-enter {
+    --page-offset:clamp(10px,1.6vw,22px);
+    animation:page-in .24s var(--turn-ease);
   }
-  @supports not selector(::view-transition-new(*.chapter-in)) {
-    .route-enter { animation:page-in .34s var(--turn-ease); }
+  .route-enter[data-flow="back"] { --page-offset:clamp(-22px,-1.6vw,-10px); }
+  @supports selector(::view-transition-new(*.carry-mark)) {
+    ::view-transition-group(*.carry-mark) { z-index:3; animation-duration:.45s; animation-timing-function:var(--turn-ease); }
   }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -119,13 +92,16 @@
 }
 @media(prefers-reduced-motion:no-preference) {
   .chapter-mark { transform-origin:50% 60%; }
+  /* On a route change, bring the heading and controls in with the page.
+     Direct visits keep the longer, staggered opening. */
+  .route-enter { --title-time:.3s; --intro-delay:0s; --intro-time:.32s; --figure-time:.38s; }
   .chapter-heading .chapter-mark { animation:stamp .62s var(--turn-ease) backwards; }
   .chapter-mark .pen { stroke-dasharray:35; animation:pen-stroke .54s .23s ease-out backwards; }
   .chapter-mark .accent { animation:inspect .78s .07s var(--turn-ease) backwards; }
-  .desk-shell .page-intro .headline-line > span { animation:title-rise .6s .08s var(--turn-ease) backwards; }
-  .page-intro .intro-summary { animation:unfold .56s .15s var(--turn-ease) backwards; }
-  .page-intro.with-figure > :last-child { animation:sheet-settle .72s .13s var(--turn-ease) backwards; }
-  .page-intro .hero-actions { animation:unfold .46s .25s var(--turn-ease) backwards; }
+  .desk-shell .page-intro .headline-line > span { animation:title-rise var(--title-time,.6s) var(--intro-delay,.08s) var(--turn-ease) backwards; }
+  .page-intro .intro-summary { animation:unfold var(--intro-time,.56s) var(--intro-delay,.15s) var(--turn-ease) backwards; }
+  .page-intro.with-figure > :last-child { animation:sheet-settle var(--figure-time,.72s) var(--intro-delay,.13s) var(--turn-ease) backwards; }
+  .page-intro .hero-actions { animation:unfold var(--intro-time,.46s) var(--intro-delay,.25s) var(--turn-ease) backwards; }
   .next-chapter a .chapter-mark,.next-chapter .turn-arrow,
   .next-chapter .turn-arrow svg,.next-chapter strong {
     transition:transform .38s var(--turn-ease),background-color .24s,color .24s;
@@ -134,7 +110,7 @@
   .next-chapter a:is(:hover,:focus-visible) .turn-arrow svg { transform:rotate(45deg); }
   .next-chapter a:is(:hover,:focus-visible) strong { transform:translateX(4px); }
   .next-chapter a:active .turn-arrow { transform:scale(.9); }
-  .desk-nav[data-rail]::before { transition:width .32s var(--turn-ease),transform .4s var(--turn-ease); }
+  .desk-nav[data-rail]::before { transition:transform .26s var(--turn-ease); }
 }
 @keyframes stamp {
   from { opacity:0; transform:translateY(25px) rotate(-16deg) scale(.7); }
@@ -169,7 +145,7 @@
       animation-range:normal, exit 0% exit 64%;
     }
     .page-intro:not(.with-figure) .intro-summary {
-      animation:unfold .56s .15s var(--turn-ease) backwards, recede linear both;
+      animation:unfold var(--intro-time,.56s) var(--intro-delay,.15s) var(--turn-ease) backwards, recede linear both;
       animation-timeline:auto,--intro-sheet;
       animation-range:normal, exit 14% exit 88%;
     }
@@ -221,8 +197,16 @@
   [data-user-page] .profile-summary { animation:unfold .42s .17s var(--turn-ease) backwards; }
   .results-page .lean-tools { animation:unfold .42s .24s var(--turn-ease) backwards; }
   .results-page .lean-ledger { animation:unfold .46s .29s var(--turn-ease) backwards; }
+  .route-enter :is(.lean-views,.phone-filter,.lean-tools,.lean-ledger,.rank-controls,.profile-summary) {
+    animation-delay:0s;
+    animation-duration:.3s;
+  }
   .desk-shell main:has(.page-intro) :is(.list-more,.hero-actions button,.hero-actions a,
     .topic-copy,.person-pick,.stage-return,.turn-arrow) { transition:scale .2s var(--turn-ease),background-color .18s,color .18s; }
+  .route-enter :is(.lean-views,.phone-filter,.lean-tools,.lean-ledger,.rank-controls,.profile-summary) {
+    animation-delay:0s;
+    animation-duration:.3s;
+  }
   .desk-shell main:has(.page-intro) :is(.list-more,.hero-actions button,.hero-actions a,
     .topic-copy,.person-pick,.stage-return,.turn-arrow):active { scale:.97; }
 }

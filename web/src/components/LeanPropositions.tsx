@@ -195,21 +195,23 @@ export default function LeanPropositions({ lean, titles, published, loading = fa
   )
 }
 
-function LeanFormRow({ entry, lean, byClaim, hasEvidence }: {
+type LeanFormRowProps = {
   entry: LeanFormEntry
   lean?: LeanData | null
   byClaim: boolean
   hasEvidence: boolean
-}) {
-  const [expanded, setExpanded] = useVisitState('form:' + entry.id, false)
-  const skipped = byClaim ? [] : entry.form.skipped || []
-  const notices = leanFormNotices(entry.form, entry.allSkipped)
+}
+
+function LeanFormRow({ entry, lean, byClaim, hasEvidence }: LeanFormRowProps) {
+  // null means never opened. Keep the typeset body through the collapse
+  // animation, but don't build every formula and action during navigation.
+  const [expanded, setExpanded] = useVisitState<boolean | null>('form:' + entry.id, null)
   // 提交编号是这份形式化在 GitHub 上的提交与讨论；论文号、标题都在 arXiv 原文打开。
   // 三处都 stopPropagation：它们是 <summary> 里的链接，不能被当成「展开/收起」。
   const issueLabel = 'GitHub issue #' + entry.issue + '：这份形式化的提交与讨论'
   const paperLabel = '在 arXiv 打开 ' + entry.paper
   return (
-    <details className="group border-b border-line" open={expanded} onToggle={e => setExpanded(e.currentTarget.open)}>
+    <details className="group border-b border-line" open={expanded ?? false} onToggle={e => setExpanded(e.currentTarget.open)}>
       <summary>
         <PaperLink id={entry.paper} title={entry.title} titleAttr={entry.title} />
         <span className="lean-meta">
@@ -248,54 +250,70 @@ function LeanFormRow({ entry, lean, byClaim, hasEvidence }: {
         <ChevronDown className="lean-chevron" size={16} />
       </summary>
 
-      <div className="claim-body border-t border-line px-1 py-3">
-        {hasEvidence && (
-          <Link className="claim-evidence" to={'/findings?paper=' + encodeURIComponent(entry.paper)}>
-            查看公示证据 <ArrowRight size={15} aria-hidden="true" />
-          </Link>
-        )}
-        {entry.allSkipped ? (
-          <SkippedList skipped={skipped} />
-        ) : (
-          <>
-            {entry.claims.length ? (
-              <ul className="space-y-3">
-                {entry.claims.map((claim) => (
-                  <ClaimRow key={claim.id} claim={claim} lean={lean} />
-                ))}
-              </ul>
-            ) : (
-              <p className="text-sm text-dim">这份形式化没有可展示的命题。</p>
-            )}
-            {skipped.length > 0 && (
-              <div className="mt-4">
-                <h4 className="mb-1.5 text-xs text-dim">跳过的结论 · {skipped.length} 条</h4>
-                <SkippedList skipped={skipped} />
-              </div>
-            )}
-          </>
-        )}
-
-        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3 text-sm">
-          {!entry.allSkipped && (
-            <a className="link-quiet" href={leanFileUrl(entry.id)} target="_blank" rel="noreferrer">Lean 文件 ↗</a>
-          )}
-          {notices.map((notice) => (
-            <a
-              key={notice.key}
-              className="link-quiet"
-              href={newIssueUrl(notice.title, notice.body)}
-              target="_blank"
-              rel="noreferrer"
-              title={notice.title}
-            >
-              {notice.label}
-            </a>
-          ))}
-          <a className="link-quiet" href={arxivUrl(entry.paper)} target="_blank" rel="noreferrer">论文 ↗</a>
-        </div>
-      </div>
+      {expanded === null ? (
+        // Keep plain text available to the browser's find-in-page command.
+        <span>
+          {entry.claims.map(c => [c.id, c.label, c.plain].join(' ')).join(' ')}
+          {!byClaim && entry.form.skipped?.map(s => [s.label, s.why].join(' ')).join(' ')}
+        </span>
+      ) : (
+        <ClaimBody entry={entry} lean={lean} byClaim={byClaim} hasEvidence={hasEvidence} />
+      )}
     </details>
+  )
+}
+
+function ClaimBody({ entry, lean, byClaim, hasEvidence }: LeanFormRowProps) {
+  const skipped = byClaim ? [] : entry.form.skipped || []
+  const notices = leanFormNotices(entry.form, entry.allSkipped)
+  return (
+    <div className="claim-body border-t border-line px-1 py-3">
+      {hasEvidence && (
+        <Link className="claim-evidence" to={'/findings?paper=' + encodeURIComponent(entry.paper)}>
+          查看公示证据 <ArrowRight size={15} aria-hidden="true" />
+        </Link>
+      )}
+      {entry.allSkipped ? (
+        <SkippedList skipped={skipped} />
+      ) : (
+        <>
+          {entry.claims.length ? (
+            <ul className="space-y-3">
+              {entry.claims.map((claim) => (
+                <ClaimRow key={claim.id} claim={claim} lean={lean} />
+              ))}
+            </ul>
+          ) : (
+            <p className="text-sm text-dim">这份形式化没有可展示的命题。</p>
+          )}
+          {skipped.length > 0 && (
+            <div className="mt-4">
+              <h4 className="mb-1.5 text-xs text-dim">跳过的结论 · {skipped.length} 条</h4>
+              <SkippedList skipped={skipped} />
+            </div>
+          )}
+        </>
+      )}
+
+      <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-line pt-3 text-sm">
+        {!entry.allSkipped && (
+          <a className="link-quiet" href={leanFileUrl(entry.id)} target="_blank" rel="noreferrer">Lean 文件 ↗</a>
+        )}
+        {notices.map((notice) => (
+          <a
+            key={notice.key}
+            className="link-quiet"
+            href={newIssueUrl(notice.title, notice.body)}
+            target="_blank"
+            rel="noreferrer"
+            title={notice.title}
+          >
+            {notice.label}
+          </a>
+        ))}
+        <a className="link-quiet" href={arxivUrl(entry.paper)} target="_blank" rel="noreferrer">论文 ↗</a>
+      </div>
+    </div>
   )
 }
 

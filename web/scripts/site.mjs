@@ -24,12 +24,13 @@ for (const [path, text] of Object.entries(files)) {
 let index = html.slice(0, start) + JSON.stringify(files).replaceAll('<', '\\u003c') + html.slice(end)
 // Keep the portable export self-contained, and serve the original images on
 // demand in the hosted version. Hash the source bytes so edits cannot go stale.
-for (const name of ['side', 'front']) {
-  const png = readFileSync(resolve(import.meta.dirname, '../src/assets/naiwa', name + '.png'))
-  const uri = 'data:image/png;base64,' + png.toString('base64')
+for (const name of ['peek.webp', 'side-eye.webp', 'reading.png', 'notes.png']) {
+  const image = readFileSync(resolve(import.meta.dirname, '../src/assets/naiwa', name))
+  const type = name.split('.').pop()
+  const uri = 'data:image/' + type + ';base64,' + image.toString('base64')
   if (!index.includes(uri)) throw Error('Missing original image ' + name)
-  const path = 'files/' + createHash('sha256').update(png).digest('hex') + '.png'
-  writeFileSync(resolve(out, path), png)
+  const path = 'files/' + createHash('sha256').update(image).digest('hex') + '.' + type
+  writeFileSync(resolve(out, path), image)
   index = index.replaceAll(uri, './' + path)
   count++
 }

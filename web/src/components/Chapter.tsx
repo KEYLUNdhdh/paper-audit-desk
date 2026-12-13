@@ -53,14 +53,19 @@ function Imprint({ path }: { path: string }) {
   }
 }
 
-export function ChapterMark({ path, shared = true }: { path: string; shared?: boolean }) {
+// Ordinary navigation has no snapshot boundary. Only a click on the
+// illustrated link pairs its mark with the destination's heading.
+export function ChapterMark({ path, shared }: { path: string; shared: boolean }) {
+  const mark = (
+    <svg className="chapter-mark" viewBox="0 0 96 76" fill="none" stroke="currentColor"
+      strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+      <Imprint path={path} />
+    </svg>
+  )
+  if (!shared) return mark
   return (
-    <ViewTransition name={shared ? 'imprint-' + path.slice(1) : undefined}
-      enter="none" exit="none" update="none" share="carry-mark">
-      <svg className="chapter-mark" viewBox="0 0 96 76" fill="none" stroke="currentColor"
-        strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-        <Imprint path={path} />
-      </svg>
+    <ViewTransition name={'imprint-' + path.slice(1)} enter="none" exit="none" update="none" share="carry-mark">
+      {mark}
     </ViewTransition>
   )
 }
@@ -82,7 +87,7 @@ export function NextChapter() {
   const [href, title, note] = item
   return (
     <div className="wrap next-chapter">
-      <Link to={href} onClick={e => {
+      <Link to={href} state={{ fromChapter: true }} onClick={e => {
         if (!e.metaKey && !e.ctrlKey && !e.altKey && !e.shiftKey) setTurning(true)
       }}>
         <ChapterMark path={href.split('?')[0]} shared={turning} />

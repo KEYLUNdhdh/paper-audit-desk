@@ -183,26 +183,29 @@ export default function Findings() {
                       <Tag tag={f.misprint ? { label: '笔误', tone: 'neutral' } :
                         f.kind === 'finding' && f.source !== 'desk' ? { label: '早期结果', tone: 'neutral' } : { label: 'Lean 确认', tone: 'vermilion' }} />
                     </summary>
-                    <div className="evidence-body">
-                      {f.kind === 'lean' && f.label && (
-                        <p className="mb-2 text-sm leading-7 text-dim">线索结论：<MathText text={f.label} /></p>
-                      )}
-                      <p className="text-[15px] leading-7"><MathText text={f.text} /></p>
-                      <EvidenceStrip checks={f.checks} />
-                      <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
-                        {f.kind === 'finding' ? (
-                          f.source === 'desk'
-                            ? <span className="text-dim">本仓库 Lean 流程 · <span className="num">{f.ref}</span> 冻结后被证伪</span>
-                            : <span className="text-dim">早期结果：维护者用内部流水线做的 Lean 证伪，证明文件不在本仓库</span>
-                        ) : (
-                          <span className="text-dim">线索来自 {(f.users || []).map((u) => '@' + u).join('、')}（交叉一致）</span>
+                    {/* Keep the text searchable. Typeset each proof only on first open. */}
+                    {openMap[f.paper] === undefined ? <span>{f.label} {f.text}</span> : (
+                      <div className="evidence-body">
+                        {f.kind === 'lean' && f.label && (
+                          <p className="mb-2 text-sm leading-7 text-dim">线索结论：<MathText text={f.label} /></p>
                         )}
-                        {f.script && <a className="link-quiet" href={`${scriptBase}scripts/${encodeURIComponent(f.script)}`} target="_blank" rel="noreferrer">验算脚本</a>}
-                        {f.issue && <a className="link-quiet" href={issueUrl(f.issue)} target="_blank" rel="noreferrer">证伪 #{f.issue}</a>}
-                        <a className="link-quiet" href={arxivUrl(f.paper)} target="_blank" rel="noreferrer">论文原文</a>
-                        <Link className="link-quiet" state={{ fromList: '问题与证据' }} to={`/results?paper=${encodeURIComponent(f.paper)}`}>查看命题</Link>
+                        <p className="text-[15px] leading-7"><MathText text={f.text} /></p>
+                        <EvidenceStrip checks={f.checks} />
+                        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                          {f.kind === 'finding' ? (
+                            f.source === 'desk'
+                              ? <span className="text-dim">本仓库 Lean 流程 · <span className="num">{f.ref}</span> 冻结后被证伪</span>
+                              : <span className="text-dim">早期结果：维护者用内部流水线做的 Lean 证伪，证明文件不在本仓库</span>
+                          ) : (
+                            <span className="text-dim">线索来自 {(f.users || []).map((u) => '@' + u).join('、')}（交叉一致）</span>
+                          )}
+                          {f.script && <a className="link-quiet" href={`${scriptBase}scripts/${encodeURIComponent(f.script)}`} target="_blank" rel="noreferrer">验算脚本</a>}
+                          {f.issue && <a className="link-quiet" href={issueUrl(f.issue)} target="_blank" rel="noreferrer">证伪 #{f.issue}</a>}
+                          <a className="link-quiet" href={arxivUrl(f.paper)} target="_blank" rel="noreferrer">论文原文</a>
+                          <Link className="link-quiet" state={{ fromList: '问题与证据' }} to={`/results?paper=${encodeURIComponent(f.paper)}`}>查看命题</Link>
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </details>
                 ))}
               </div>

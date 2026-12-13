@@ -13,7 +13,11 @@
 .nav-disclosure svg { transition:transform .2s var(--turn-ease); }
 .nav-disclosure[aria-expanded=true] svg { transform:rotate(-180deg); }
 .desk-band .nav-slot:has([aria-expanded=true]) .nav-link { color:inherit; }
-.desk-band .desk-nav[data-rail]::before { bottom:10px; height:1.5px; width:calc(var(--rail-w) - 20px); }
+.desk-band .desk-nav[data-rail]::before {
+  bottom:10px; height:1.5px; width:1px;
+  transform-origin:left center;
+  transform:translateX(var(--rail-x)) scaleX(calc(var(--rail-width) - 20));
+}
 .nav-drop {
   position:absolute; top:calc(50% + 29px); left:-18px;
   width:max-content; max-height:calc(100dvh - var(--bar-height) - 10px);
@@ -196,18 +200,18 @@ html:has(.quick-menu[open]) { overflow:hidden; scrollbar-gutter:auto; }
 }
 @media (prefers-reduced-motion:no-preference) {
   .quick-menu {
-    clip-path:inset(0 0 100%);
-    transition:clip-path .23s var(--ease-std), display .23s allow-discrete, overlay .23s allow-discrete;
+    opacity:0; transform:translateY(-12px);
+    transition:opacity .16s ease-out, transform .16s ease-out, display .16s allow-discrete, overlay .16s allow-discrete;
   }
   .quick-menu::backdrop {
     opacity:0;
-    transition:opacity .23s, display .23s allow-discrete, overlay .23s allow-discrete;
+    transition:opacity .16s, display .16s allow-discrete, overlay .16s allow-discrete;
   }
   .quick-menu[open] .menu-heading button svg { animation:menu-close-in .34s var(--turn-ease); }
-  .quick-menu[open] { clip-path:inset(0); transition:clip-path .38s var(--turn-ease); }
+  .quick-menu[open] { opacity:1; transform:none; transition:opacity .18s, transform .24s var(--turn-ease); }
   .quick-menu[open]::backdrop { opacity:1; }
   @starting-style {
-    .quick-menu[open] { clip-path:inset(0 0 100%); }
+    .quick-menu[open] { opacity:0; transform:translateY(-12px); }
     .quick-menu[open]::backdrop { opacity:0; }
   }
   .desk-shell .quick-menu :is(.menu-row,.menu-index > a) {

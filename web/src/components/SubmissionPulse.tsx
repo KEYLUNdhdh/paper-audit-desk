@@ -12,7 +12,7 @@ import { fmtInt } from '../lib/format'
 import { submissionHours, type SubmissionWindow } from '../lib/submissionHours'
 
 export default function SubmissionPulse({ updated }: { updated?: string }) {
-  const [ref, visible] = useInView<HTMLDivElement>('360px', !!updated)
+  const [ref, visible] = useInView<HTMLDivElement>('120px', !!updated)
   const mounted = useVisitedPanel('pulse', visible)
   return (
     <div ref={ref} id="trend" className="pulse-slot" data-contents-anchor="" tabIndex={-1} role="group" aria-label="提交趋势">

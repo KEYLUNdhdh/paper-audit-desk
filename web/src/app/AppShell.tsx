@@ -1,7 +1,7 @@
 import { usePagePosition } from '../lib/useVisit'
 import { useDefaultUser } from '../lib/useDefaultUser'
 import Avatar from '../components/Avatar'
-import { useEffect, useState, ViewTransition } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { Moon, Sun, UserRound } from 'lucide-react'
 import { useTheme } from '../lib/useTheme'
@@ -77,12 +77,10 @@ export default function AppShell() {
       </header>
 
       <main id="main" tabIndex={-1} className="flex-1 focus:outline-none focus-visible:outline-none">
-        <ViewTransition key={pathname} enter="chapter-in" exit="chapter-out" update="none">
-          <div className={page.direction ? 'route-enter' : undefined} data-flow={page.direction}>
-            <Outlet context={show} />
-            <NextChapter />
-          </div>
-        </ViewTransition>
+        <div key={pathname} className={page.direction ? 'route-enter' : undefined} data-flow={page.direction}>
+          <Outlet context={show} />
+          <NextChapter />
+        </div>
       </main>
       <Footer show={show} />
       {library && <Library {...library} onClosed={() => setLibrary(null)} />}

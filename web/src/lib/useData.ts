@@ -58,19 +58,23 @@ export function useData<T extends readonly DataName[]>(
 
   useEffect(() => {
     if (snapshot) return
-    let alive = true
     const list = namesRef.current
     const req = requiredRef.current
 
-    setState((s) => ({ ...s, loading: true, error: false }))
-    Promise.all(list.map((n) => loadData(n))).then((values) => {
-      if (!alive) return
+    if (!list.length) {
+      setState(s => s.loading || s.error || Object.keys(s.data).length ? { data: {}, loading: false, error: false } : s)
+      return
+    }
+    const controller = new AbortController()
+    setState(s => s.loading ? s : { ...s, loading: true, error: false })
+    Promise.all(list.map(n => loadData(n, controller.signal))).then((values) => {
+      if (controller.signal.aborted) return
       const next: Record<string, unknown> = {}
       list.forEach((n, i) => { next[n] = values[i] })
       const missing = req.some((n) => !next[n])
       setState({ data: next as Partial<Loaded<T>>, loading: false, error: missing })
     })
-    return () => { alive = false }
+    return () => controller.abort()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key, nonce])
 

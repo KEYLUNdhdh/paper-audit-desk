@@ -1,5 +1,6 @@
 import { bundledText, readContent, snapshot } from './content'
-import type { DataName, DataMap } from './types'
+import type { DataName, DataMap, LeanData } from './types'
+import LeanWorker from './lean.worker?worker&inline'
 
 /** 运行时数据缓存：只缓存解析后的对象，数据仍然每次 cache: 'no-store' 取最新。 */
 const memo = new Map<DataName, unknown>()
@@ -19,12 +20,40 @@ export function snapshotData(name: DataName): unknown {
 export const dataUrl = (name: DataName): string =>
   `${import.meta.env.BASE_URL}data/${name}.json`
 
-export async function loadData<K extends DataName>(name: K): Promise<DataMap[K] | null> {
-  const url = dataUrl(name)
+// A proof catalogue can exceed 18 MB. Let the browser share its Blob with a
+// worker so JSON decoding doesn't block an incoming route or the next click.
+async function parseLean(blob: Blob, signal: AbortSignal) {
+  signal.throwIfAborted()
+  let worker: Worker | undefined
+  let abort: (() => void) | undefined
   try {
-    const res = await readContent(url, { cache: 'no-store' })
-    if (!res.ok) return null
-    const parsed = (await res.json()) as DataMap[K]
+    worker = new LeanWorker()
+    const parser = worker
+    return await new Promise<LeanData | null>((resolve, reject) => {
+      parser.onmessage = e => resolve(e.data)
+      parser.onerror = parser.onmessageerror = reject
+      abort = () => resolve(null)
+      signal.addEventListener('abort', abort, { once: true })
+      parser.postMessage(blob)
+    })
+  } catch {
+    // A restrictive content security policy can forbid workers.
+    signal.throwIfAborted()
+    return new Response(blob).json()
+  } finally {
+    if (abort) signal.removeEventListener('abort', abort)
+    worker?.terminate()
+  }
+}
+
+export async function loadData<K extends DataName>(name: K, signal: AbortSignal): Promise<DataMap[K] | null> {
+  try {
+    const res = await readContent(dataUrl(name), { cache: 'no-store', signal })
+    if (!res.ok || signal.aborted) return null
+    const parsed = name === 'lean' && typeof Worker !== 'undefined'
+      ? await parseLean(await res.blob(), signal)
+      : await res.json()
+    if (signal.aborted || parsed == null) return null
     memo.set(name, parsed)
     return parsed
   } catch {

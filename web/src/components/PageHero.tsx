@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigationType } from 'react-router-dom'
 import { ChapterMark } from './Chapter'
 
 export default function PageHero({
@@ -12,7 +12,8 @@ export default function PageHero({
   actions?: React.ReactNode
   visual?: React.ReactNode
 }) {
-  const { pathname } = useLocation()
+  const { pathname, state } = useLocation()
+  const shared = useNavigationType() === 'PUSH' && state?.fromChapter === true
   const summary = (
     <div className="intro-summary">
       <p>{lede}</p>
@@ -24,7 +25,7 @@ export default function PageHero({
     <section className="wrap">
       <div className={'page-intro' + (visual ? ' with-figure' : '')}>
         <div className="chapter-heading">
-          <ChapterMark path={pathname} />
+          <ChapterMark path={pathname} shared={shared} />
           <h1 className="headline-line"><span>{title}</span></h1>
           {visual && summary}
         </div>

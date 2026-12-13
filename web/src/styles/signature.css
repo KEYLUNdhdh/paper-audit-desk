@@ -1,8 +1,106 @@
 .journal-footer > .wrap { position:relative; }
 .home-signature { -webkit-touch-callout:none; user-select:none; }
 .journal-footer .footer-peek {
-  position:absolute; bottom:calc(100% - clamp(3.5px,.34vw,4.4px)); left:clamp(78px,8vw,128px);
+  position:absolute; bottom:100%; left:clamp(78px,8vw,128px);
   width:clamp(62px,6vw,78px); padding:0; border:0; background:none;
   cursor:pointer; touch-action:manipulation;
 }
 .footer-peek img { display:block; width:100%; height:auto; pointer-events:none; }
+
+/* The yellow scene only exists after an explicit invitation. */
+html:has(.naiwa-visit[open]) { overflow:hidden; scrollbar-gutter:auto; }
+.naiwa-visit {
+  position:fixed; inset:0; width:100%; height:100%; height:100dvh;
+  max-width:none; max-height:none; padding:0; margin:0; border:0;
+  overflow:hidden; overscroll-behavior:contain; user-select:none;
+  background:#f8d060;
+  color:#000;
+}
+.naiwa-visit::backdrop { background:transparent; }
+.naiwa-scene,.naiwa-close { position:absolute; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
+.naiwa-scene { inset:0; width:100%; height:100%; cursor:pointer; }
+.naiwa-scene:focus-visible { outline:2px solid currentColor; outline-offset:-6px; }
+.naiwa-close {
+  top:calc(16px + env(safe-area-inset-top)); right:calc(16px + env(safe-area-inset-right));
+  width:44px; height:44px; display:grid; place-items:center; border-radius:50%;
+  background:#0000000b; color:inherit;
+}
+.naiwa-close:hover { background:#00000018; }
+.naiwa-camera {
+  position:absolute; left:50%; top:48%; translate:-50% -50%;
+  width:min(162vw,96vh); width:min(162vw,96dvh); aspect-ratio:1;
+  /* Centre the first close-up on the eye in the original side view. */
+  transform-origin:46.1% 11.6%; pointer-events:none;
+}
+.naiwa-portrait,.naiwa-portrait img { position:absolute; inset:0; width:100%; height:100%; }
+.naiwa-portrait img { object-fit:contain; opacity:0; }
+.naiwa-portrait img:first-child { height:87%; top:6.5%; }
+.naiwa-portrait img[data-current] { opacity:1; }
+.naiwa-portrait::before {
+  content:""; position:absolute; inset:86% 20% 7%; background:radial-gradient(ellipse,#924e125c,transparent 68%);
+}
+[data-taps="0"] .naiwa-portrait::before { translate:0 54%; }
+.naiwa-eye {
+  position:absolute; left:46.1%; top:11.6%; translate:-50% -50%;
+  width:5%; aspect-ratio:1; border-radius:50%;
+  background:#83cc73;
+}
+.naiwa-eye::before {
+  content:""; position:absolute; inset:21%; border-radius:50%;
+  background:#000;
+}
+.naiwa-visit:not([data-taps="0"]) .naiwa-eye { display:none; }
+.naiwa-steps {
+  position:absolute; bottom:calc(3dvh + env(safe-area-inset-bottom)); left:50%; translate:-50% 0;
+  display:flex; gap:9px; pointer-events:none;
+}
+.naiwa-steps i { width:8px; aspect-ratio:1; border-radius:50%; background:#0002; }
+.naiwa-steps [data-pending] { background:currentColor; }
+
+@media (prefers-reduced-motion:no-preference) {
+  .footer-peek:not([hidden]) { animation:naiwa-peek .34s var(--turn-ease); }
+  .naiwa-visit[open] { animation:naiwa-fill .23s ease-out both; }
+  .naiwa-visit[data-taps="0"] .naiwa-camera { transform:translate(3.9%,38.4%) scale(2.5); }
+  [data-taps="0"] :is(.naiwa-portrait,.naiwa-steps) { opacity:0; }
+  .naiwa-eye { animation:naiwa-blink 1.16s .18s both; }
+  .naiwa-visit[data-ready] .naiwa-eye { animation:naiwa-blink 1.16s .18s both, naiwa-hide .22s 1.11s forwards; }
+  .naiwa-eye::before { animation:naiwa-look .66s .43s both; }
+  [data-ready][data-taps="0"] .naiwa-camera { animation:naiwa-pull .84s 1.05s cubic-bezier(.5,0,.14,1) both; }
+  [data-ready][data-taps="0"] .naiwa-portrait { animation:naiwa-fill .32s 1.07s both; }
+  [data-ready][data-taps="0"] .naiwa-steps { animation:naiwa-fill .24s 1.73s both; }
+  .naiwa-portrait img { transition:opacity .14s; }
+  [data-taps="1"] .naiwa-portrait { animation:naiwa-read .36s ease-out; }
+  [data-taps="2"] .naiwa-portrait { animation:naiwa-note .36s ease-out; }
+  [data-taps="3"] .naiwa-camera { animation:naiwa-leave .34s ease-in both; }
+  .naiwa-visit[data-taps="3"] { animation:naiwa-hide .18s .18s ease-in both; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .naiwa-visit[data-ready] .naiwa-eye { display:none; }
+  .naiwa-visit:not([data-ready]) .naiwa-eye { left:50%; top:50%; width:18%; }
+}
+@keyframes naiwa-peek { from { opacity:0; transform:translateY(16px); } }
+@keyframes naiwa-fill { from { opacity:0; } to { opacity:1; } }
+@keyframes naiwa-hide { to { opacity:0; } }
+@keyframes naiwa-look {
+  0%,100% { transform:none; }
+  24%,49% { transform:translateX(-14%); }
+  68% { transform:translateX(11%); }
+}
+@keyframes naiwa-blink {
+  0% { opacity:0; transform:scale(1.3,.04); }
+  18%,42%,56%,68% { opacity:1; transform:scale(2.05); }
+  49% { transform:scale(2.05,.05); }
+  84% { opacity:1; transform:scale(1); }
+  to { transform:scale(1); }
+}
+@keyframes naiwa-pull {
+  from { transform:translate(3.9%,38.4%) scale(2.5); }
+  78% { transform:translateY(-1.5%) scale(.98); }
+  to { transform:none; }
+}
+@keyframes naiwa-read { 38% { transform:translateY(-2.5%) rotate(-3deg); } }
+@keyframes naiwa-note { 38% { transform:translateY(-3%) rotate(3deg); } }
+@keyframes naiwa-leave {
+  25% { transform:translateY(-3%); }
+  to { opacity:0; transform:translateY(48%) scale(.42); }
+}
