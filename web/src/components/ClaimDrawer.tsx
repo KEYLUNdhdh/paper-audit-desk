@@ -4,7 +4,7 @@ import { ExternalLink } from 'lucide-react'
 import Drawer from './Drawer'
 import CopyButton from './CopyButton'
 import PaperLink from './PaperLink'
-import PreprintMark from './PreprintMark'
+import PubMark from './PubMark'
 import Tag from './Tag'
 import { bountyOf, fmtInt, isLandmark, num, str } from '../lib/format'
 import { arxivUrl, claimPrompt } from '../lib/site'
@@ -53,7 +53,7 @@ export default function ClaimDrawer({
           <div>
             <h3 className="display text-xl">
               <PaperLink id={id} title={title || '（标题待补）'} marker />
-              <PreprintMark preprint={task.preprint} />
+              <PubMark info={task} />
             </h3>
             <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-dim">
               <span>

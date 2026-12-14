@@ -14,7 +14,7 @@ import Skeleton from '../components/Skeleton'
 import ErrorBar from '../components/ErrorBar'
 import MathText from '../components/MathText'
 import PaperLink from '../components/PaperLink'
-import PreprintMark from '../components/PreprintMark'
+import PubMark, { type PubInfo } from '../components/PubMark'
 import { AUDIT_STANDARD, SITE, arxivUrl, disputeUrl, issueUrl } from '../lib/site'
 import '../styles/record-chapters.css'
 
@@ -76,10 +76,10 @@ export default function Findings() {
 
   const view = useMemo(() => {
     const titles: Record<string, string> = {}
-    const preprints = new Set<string>()
+    const pubs: Record<string, PubInfo> = {}
     ;[...(data.tasks || []), ...(data.papers || [])].forEach((p) => {
       titles[p.id] = str(p.title)
-      if (p.preprint === true) preprints.add(p.id)
+      if (p.preprint != null) pubs[p.id] = p
     })
     const findings = data.findings || []
     const queue = data.lean_queue || []
@@ -144,11 +144,11 @@ export default function Findings() {
     return {
       titles, ours: ours.filter(inScope), early: early.filter(inScope), reviewing: reviewing.filter(inScope),
       misprints: misprints.filter(inScope),
-      groups, preprints,
+      groups, pubs,
     }
   }, [data, direction, outside])
 
-  const { titles, ours, early, reviewing, misprints, groups, preprints } = view
+  const { titles, ours, early, reviewing, misprints, groups, pubs } = view
 
   const stages = [
     { id: 'lean-confirmed-title', name: '已公示', count: ours.length + early.length },
@@ -184,7 +184,7 @@ export default function Findings() {
                       <span className="num text-xs text-dim">{f.paper}</span>
                       <span className="evidence-title">
                         <PaperLink id={f.paper} title={f.title} marker />
-                        {preprints.has(f.paper) && <PreprintMark preprint />}
+                        <PubMark info={pubs[f.paper]} />
                       </span>
                       <Tag tag={f.misprint ? { label: '笔误', tone: 'neutral' } :
                         f.kind === 'finding' && f.source !== 'desk' ? { label: '早期结果', tone: 'neutral' } : { label: 'Lean 确认', tone: 'vermilion' }} />

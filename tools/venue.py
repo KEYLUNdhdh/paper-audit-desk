@@ -4,7 +4,10 @@
   python3 tools/venue.py --apply F.json   只把 F.json 写回最新的 data/，不联网（CI 在推送重试循环里跑）
   加 --all 全部重查。默认查：没查过的、30 天前查过仍是预印本的（之后可能发表）。每次最多 LIMIT 篇，没试过的优先。
 写进 data/tasks.json、data/papers.json 的字段：
-  venue          发表处（期刊/会议名，或 arXiv 上作者填的 journal_ref）；预印本没有这个字段
+  venue          发表处（期刊/会议名，或 arXiv 上作者填的 journal_ref）；预印本、或只查到 DOI 时没有这个字段
+  doi            正式发表版本的 DOI（不含 https://doi.org/），前端链过去；和 venue 取自同一个来源；查不到时没有这个字段
+  accepted       True = arXiv 上作者写的是「To appear / Accepted / Forthcoming / In press」，前端标「已录用」而不是「已发表」
+  只查到非预印本 DOI、没有发表处名称时：preprint=False、只有 doi，前端只标「查到 DOI」，不说「已发表」。
   preprint       True = 三个来源都没查到正式发表版本（前端标「未查到发表版本」）；False = 查到了
   venue_checked  查出结论的日期 YYYY-MM-DD
   venue_tried    最近一次没查出结论的日期；当天不再查，免得同一批失败的每轮重试
@@ -25,6 +28,11 @@ PUBLISHED_TYPES = {'journal', 'conference', 'book series', 'ebook platform'}
 NOT_VENUE = re.compile(r'arxiv|ssrn|social science research network|research ?square|researchgate|preprint|zenodo|'
                        r'\bcorr\b|eprint|e-print|colloquium comput|\beccc\b|biorxiv|medrxiv|techrxiv|optimization online', re.I)
 NOT_PUBLISHED = re.compile(r'submit|under review|in review|preparation|in progress|draft|preprint', re.I)
+ACCEPTED = re.compile(r'to appear|accepted|forthcoming|in press', re.I)
+# 预印本库、数据仓储的 DOI：arXiv、Research Square、Zenodo、SSRN、bioRxiv/medRxiv、TechRxiv、Preprints.org、
+# OSF 系（PsyArXiv、SocArXiv、EarthArXiv、engrXiv）、ChemRxiv、Authorea、ResearchGate、figshare、Qeios、Jxiv、ESSOAr（Wiley 前缀下）
+PREPRINT_DOI = re.compile(r'^10\.(48550|21203|5281|2139|36227|20944|31219|31234|31235|31223|31224|26434|22541|13140|6084|32388|51094)/'
+                          r'|^10\.1101/\d|^10\.1002/essoar\.', re.I)  # 10.1101 下只有 bioRxiv/medRxiv 是预印本（斜杠后是日期）
 ARXIV_ID = re.compile(r'^(\d{4}\.\d{4,5}|[a-z][a-z.-]*(\.[A-Z]{2})?/\d{7})$')
 ATOM = '{http://www.w3.org/2005/Atom}'
 ARXIV_NS = '{http://arxiv.org/schemas/atom}'
@@ -50,6 +58,19 @@ def arxiv_id(url):
     return m.group(1) if m else None
 
 
+def clean_doi(doi):
+    """去掉 https://doi.org/ 前缀；预印本库的 DOI 不算发表版本，返回 None。"""
+    doi = ((doi or '').split() or [''])[0].rstrip('.,;')  # 作者自填的可能一次写了好几个，只取第一个
+    doi = re.sub(r'^(https?://(dx\.)?doi\.org/|doi:)', '', doi, flags=re.I)
+    return doi if doi.startswith('10.') and not PREPRINT_DOI.match(doi) else None
+
+
+def pub(venue=None, doi=None, accepted=False):
+    """一个来源查到的发表版本；两样都没有就是「没查到发表」，返回 None。"""
+    doi = clean_doi(doi)
+    return dict(venue=venue, doi=doi, accepted=bool(venue and accepted)) if venue or doi else None
+
+
 def journal_ref_venue(ref):
     """arXiv 的 journal_ref 是作者自填的；「已投稿」不算发表。"""
     ref = ' '.join((ref or '').split())
@@ -59,7 +80,7 @@ def journal_ref_venue(ref):
 
 
 def parse_arxiv(xml):
-    """arXiv API 返回 → {编号: 发表处或 None}。"""
+    """arXiv API 返回 → {编号: pub() 或 None}。"""
     out = {}
     for e in ET.fromstring(xml).iter(ATOM + 'entry'):
         pid = arxiv_id((e.findtext(ATOM + 'id') or '').strip())
@@ -67,32 +88,32 @@ def parse_arxiv(xml):
             continue
         ref = journal_ref_venue(e.findtext(ARXIV_NS + 'journal_ref'))
         doi = (e.findtext(ARXIV_NS + 'doi') or '').strip()
-        out[pid] = ref or (f'DOI {doi}' if doi and not doi.lower().startswith('10.48550/') else None)
+        out[pid] = pub(ref, doi, accepted=bool(ref and ACCEPTED.search(ref)))
     return out
 
 
 def parse_openalex(body):
-    """OpenAlex works 返回 → {编号: 发表处或 None}（编号从条目里 arXiv 那一处位置的链接认出来）。"""
+    """OpenAlex works 返回 → {编号: pub() 或 None}（编号从条目里 arXiv 那一处位置的链接认出来）。"""
     out = {}
     for w in json.loads(body).get('results') or []:
         locs = w.get('locations') or []
         ids = {arxiv_id(l.get(k)) for l in locs for k in ('landing_page_url', 'doi')} | {arxiv_id(w.get('doi'))}
         ids -= {None}
-        venue = next((s['display_name'] for l in locs for s in [l.get('source') or {}]
-                      if s.get('type') in PUBLISHED_TYPES and s.get('display_name') and not NOT_VENUE.search(s['display_name'])), None)
+        loc = next((l for l in locs for s in [l.get('source') or {}]
+                    if s.get('type') in PUBLISHED_TYPES and s.get('display_name') and not NOT_VENUE.search(s['display_name'])), None)
+        found = loc and pub(loc['source']['display_name'],
+                            clean_doi(loc.get('doi')) or clean_doi(loc.get('landing_page_url')) or w.get('doi'))
         for pid in ids:
-            out[pid] = out.get(pid) or venue
+            out[pid] = out.get(pid) or found
     return out
 
 
 def parse_s2(row):
-    """Semantic Scholar 一条 → 发表处或 None。只在 arXiv 上的论文 venue 是 arXiv.org、journal.name 是 ArXiv。"""
+    """Semantic Scholar 一条 → pub() 或 None。只在 arXiv 上的论文 venue 是 arXiv.org、journal.name 是 ArXiv。"""
     pv = row.get('publicationVenue') or {}
-    for name in (row.get('venue'), (row.get('journal') or {}).get('name'), pv.get('name')):
-        name = ' '.join((name or '').split())
-        if name and not NOT_VENUE.search(name):
-            return name[:160]
-    return None
+    names = [' '.join((n or '').split()) for n in (row.get('venue'), (row.get('journal') or {}).get('name'), pv.get('name'))]
+    venue = next((n[:160] for n in names if n and not NOT_VENUE.search(n)), None)
+    return pub(venue, (row.get('externalIds') or {}).get('DOI'))
 
 
 def from_s2(ids, tries=5):
@@ -102,7 +123,7 @@ def from_s2(ids, tries=5):
         body = json.dumps({'ids': [f'ARXIV:{x}' for x in chunk]}).encode()
         for k in range(tries):
             try:
-                req = urllib.request.Request('https://api.semanticscholar.org/graph/v1/paper/batch?fields=venue,journal,publicationVenue',
+                req = urllib.request.Request('https://api.semanticscholar.org/graph/v1/paper/batch?fields=venue,journal,publicationVenue,externalIds',
                                              data=body, headers={**UA, 'Content-Type': 'application/json'})
                 with urllib.request.urlopen(req, timeout=60) as r:
                     rows = json.loads(r.read().decode())
@@ -138,7 +159,7 @@ def from_openalex(ids):
     for i in range(0, len(ids), 50):
         chunk = ids[i:i + 50]
         q = {'filter': 'doi:' + '|'.join(f'https://doi.org/10.48550/arxiv.{x}' for x in chunk),
-             'select': 'locations', 'per_page': 200}
+             'select': 'doi,locations', 'per_page': 200}
         if key:
             q['api_key'] = key
         body = get('https://api.openalex.org/works?' + urllib.parse.urlencode(q))
@@ -152,12 +173,18 @@ def from_openalex(ids):
 
 
 def decide(pid, *sources):
-    """几个来源合起来 → (venue, preprint)；没法下结论返回 None。排在前面的来源，发表处名称优先用。"""
-    venue = next((s[pid] for s in sources if s.get(pid)), None)
-    if venue:
-        return venue, False
+    """几个来源合起来 → (venue, preprint, doi, accepted)；没法下结论返回 None。
+    发表处和 DOI 必须取自同一个来源，免得名字是会议版、链接却是期刊版：先找两样都有的，再找只有发表处的（不带 DOI），
+    都没有才用只查到 DOI 的（前端只标「查到 DOI」）。来源按传入顺序优先。"""
+    found = [s[pid] for s in sources if s.get(pid)]
+    named = [f for f in found if f['venue']]
+    if named:
+        best = next((f for f in named if f['doi']), named[0])
+        return best['venue'], False, best['doi'], best.get('accepted', False)
+    if found:
+        return None, False, found[0]['doi'], False
     if all(pid in s for s in sources):
-        return None, True
+        return None, True, None, False
     return None
 
 
@@ -168,11 +195,13 @@ def due(row, today, everything):
         return False
     if everything or not row.get('venue_checked'):
         return True
+    if str(row.get('venue') or '').startswith('DOI '):  # 第一版把只有 DOI 的存成「DOI xxx」当发表处，重查一遍换成 doi 字段
+        return True
     return row.get('preprint') is True and row['venue_checked'] <= (today - timedelta(days=RECHECK_DAYS)).isoformat()
 
 
 def apply(rows, results, tried, today):
-    """results: {编号: [venue, preprint]}；tried: 查了但没结论的编号。返回改了几条。"""
+    """results: {编号: [venue, preprint, doi, accepted]}；tried: 查了但没结论的编号。返回改了几条。"""
     n = 0
     for r in rows:
         got = results.get(r['id'])
@@ -181,13 +210,14 @@ def apply(rows, results, tried, today):
                 r['venue_tried'] = today.isoformat()
                 n += 1
             continue
-        venue, pre = got
+        venue, pre, doi, accepted = (list(got) + [None, None])[:4]
         r['preprint'], r['venue_checked'] = pre, today.isoformat()
         r.pop('venue_tried', None)
-        if venue:
-            r['venue'] = venue
-        else:
-            r.pop('venue', None)
+        for k, v in (('venue', venue), ('doi', doi), ('accepted', True if accepted else None)):
+            if v:
+                r[k] = v
+            else:
+                r.pop(k, None)
         n += 1
     return n
 

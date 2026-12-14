@@ -7,7 +7,7 @@ import Drawer from './Drawer'
 import Tag from './Tag'
 import MathText from './MathText'
 import PaperLink from './PaperLink'
-import PreprintMark from './PreprintMark'
+import PubMark from './PubMark'
 import { renderMarkdown } from '../lib/markdown'
 import { num, str } from '../lib/format'
 import { statusTag } from '../lib/desk'
@@ -90,9 +90,8 @@ export default function PaperDrawer({
             </div>
             <h3 className="display mt-2 text-2xl">
               <PaperLink id={id} title={title} marker />
-              <PreprintMark preprint={paper?.preprint ?? task?.preprint} />
+              <PubMark info={paper?.preprint != null ? paper : task} full />
             </h3>
-            {(paper?.venue || task?.venue) && <p className="mt-1 text-xs text-dim">发表信息：<MathText text={str(paper?.venue || task?.venue)} inline /></p>}
             {task?.why && <p className="mt-2 text-sm leading-7 text-dim"><MathText text={task.why} /></p>}
             {paper && (
               <p className="mt-2 text-xs text-dim">

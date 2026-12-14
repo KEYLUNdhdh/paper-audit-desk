@@ -39,8 +39,12 @@ export interface Task {
   citations_checked?: Bool
   /** 后端 tools/venue.py 查的：true = OpenAlex、Semantic Scholar、arXiv 都没查到正式发表版本（前端标「未查到发表版本」，不说「没发表」）。没查过时没有这个字段。 */
   preprint?: Bool
-  /** 查到的发表信息（期刊/会议名、journal_ref 或 DOI）；没查到时没有。 */
+  /** 查到的发表处（期刊/会议名或 journal_ref）；没查到时没有。 */
   venue?: string
+  /** 正式发表版本的 DOI（不带 https://doi.org/）；没查到时没有。 */
+  doi?: string
+  /** true = arXiv 上作者写的是 To appear / Accepted 等，前端标「已录用」。 */
+  accepted?: Bool
   cls?: string
   why?: string
   source?: string
@@ -79,8 +83,12 @@ export interface Paper {
   citations?: Num
   /** 后端 tools/venue.py 查的：true = OpenAlex、Semantic Scholar、arXiv 都没查到正式发表版本（前端标「未查到发表版本」，不说「没发表」）。没查过时没有这个字段。 */
   preprint?: Bool
-  /** 查到的发表信息（期刊/会议名、journal_ref 或 DOI）；没查到时没有。 */
+  /** 查到的发表处（期刊/会议名或 journal_ref）；没查到时没有。 */
   venue?: string
+  /** 正式发表版本的 DOI（不带 https://doi.org/）；没查到时没有。 */
+  doi?: string
+  /** true = arXiv 上作者写的是 To appear / Accepted 等，前端标「已录用」。 */
+  accepted?: Bool
 }
 
 export interface SubmissionClaim {
