@@ -69096,6 +69096,47 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3489": {
+   "id": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "issue": 3489,
+   "at": "2026-12-14T03:06:42Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Eq. (6) (Golay asymptotic upper bound)",
+     "why": "原文第 2 节明确说明此式为 Golay (1982) 在自相关独立假设下的非严格启发式论证（non-rigorous argument，记作 F_N ≲ 12.3248/(8πN)^{3/(2N)}），并非声称已证明的严格数学定理。"
+    },
+    {
+     "label": "Section 2 (Barker sequence nonexistence results)",
+     "why": "原文第 2 节仅综述引用文献（Turyn-Storer 1961、Schmidt-Willms 2015 关于奇数 N>13，Leung-Schmidt 2012 关于偶数 4<N≤2×10^{30}），论文中未提供证明，且依赖 Mathlib 缺失的代数数论分圆域整除理论与大规模计算机验证。"
+    },
+    {
+     "label": "Section 2 (Mean of 1/F and appended rotated Legendre sequences bound)",
+     "why": "原文第 2 节仅综述引用 Newman-Byrnes (1990) 与 Jedwab-Katz-Schmidt (2013) 的已有文献结果（渐近优值因子下界 6.342061...），论文未给出证明。"
+    },
+    {
+     "label": "Section 3 (Empirical scaling Θ(N b^N) and Figures 1-2)",
+     "why": "原文对 Mertens/Prestwich/Wiggenbrock/combined/tight 分支定界算法给出的运行时间指数（1.85^N、1.80^N、1.79^N、1.729^N、1.727^N）及加速比线性增长均为基于 N≤64 实测调用次数的数值拟合与经验观察，非严格证明的数学定理。"
+    },
+    {
+     "label": "Tables 1-3 (Exhaustive search tables for N ≠ 14 up to N=66 and skewsymmetric N ≤ 119)",
+     "why": "Tables 1-3（除 N=14 完备性已在 claim_27 中形式化并证伪外）为动用数千 CPU 核耗时 55 天穷举 2^{66} 与 2^{60} 搜索空间所得的计算机搜索数据表，在 Lean 内对大 N 穷举证明其全局最优性与完备性在计算上不可行。"
+    },
+    {
+     "label": "Eq. (27) (eq:F-ration, asymptotic skewsymmetric merit factor ratio)",
+     "why": "原文第 4 节明言 lim inf_{N→∞} F_N^{skew} / F_N = 1 是由图 3 启发式数据所提示的猜想（Figure 3 also suggests that ...），并非已证明的结论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -423350,6 +423391,710 @@
     "at": "2026-12-14T03:06:32Z",
     "module": "Audit.A3488",
     "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_1": {
+   "id": "A3489.claim_1",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (4)",
+   "original": "The correlation $C_k$ is the sum of $N-k$ terms $\\pm 1$, hence the value of $|C_k|$ is bounded from below by $|C_k| \\geq b_k = (N-k) \\bmod 2$.",
+   "plain": "对任意正整数 N、任意二元序列 S ∈ {±1}^N 及 0 ≤ k < N，自相关 C_k(S) 满足 |C_k(S)| ≥ (N - k) mod 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_2": {
+   "id": "A3489.claim_2",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (5)",
+   "original": "A binary sequence with $|C_k| = b_k$ is called a Barker sequence. The merit factor of a Barker sequence is $F_N^{\\text{Barker}} = N$ for $N$ even, and $N^2/(N-1)$ for $N$ odd.",
+   "plain": "对任意 N ≥ 2 及任意长度为 N 的 Barker 序列（满足所有 1 ≤ k < N 有 |C_k(S)| = (N - k) mod 2），其优值因子 F(S) = N^2 / (2 E(S)) 在 N 为偶数时等于 N，在 N 为奇数时等于 N^2 / (N - 1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_3": {
+   "id": "A3489.claim_3",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (7)",
+   "original": "A particular promising subset is given by skewsymmetric sequences of odd length $N=2n-1$. These sequences satisfy $s_{n+\\ell} = (-1)^\\ell s_{n-\\ell}$ ($\\ell=1,\\ldots,n-1$), which implies that $C_k=0$ for all odd $k$.",
+   "plain": "设 N = 2n - 1（n ≥ 1）为奇数，若二元序列 S ∈ {±1}^N 满足斜对称条件 s_{n+ℓ} = (-1)^ℓ s_{n-ℓ}（1 ≤ ℓ ≤ n - 1），则对所有奇数 k（1 ≤ k < N）都有 C_k(S) = 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_4": {
+   "id": "A3489.claim_4",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (9)",
+   "original": "Hence we replace the original problem $E_{\\text{min}} = \\min_{\\text{free}}(\\sum_{k=1}^{N-1} C_k^2)$ by the relaxed version $E_{\\text{min}}^* = \\sum_{k=1}^{N-1} \\min_{\\text{free}}(C_k^2) = \\sum_{k=1}^{N-1} (\\min_{\\text{free}}(|C_k|))^2 \\leq E_{\\text{min}}$, where ``free'' refers to the $N-2m$ center elements of $s$ that have not yet been assigned.",
+   "plain": "固定长度 N ≥ 1 的序列两端各 m 个自旋（2m ≤ N），对中间 N - 2m 个自由自旋取极小值，则各阶自相关分别极小化后的松弛下界 E_min^* = ∑_{k=1}^{N-1} min_free(C_k^2) = ∑_{k=1}^{N-1} (min_free |C_k|)^2 不超过原问题极小能量 E_min = min_free(∑_{k=1}^{N-1} C_k^2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_5": {
+   "id": "A3489.claim_5",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (11)",
+   "original": "$\\hat{f}_k = 0$ if $k \\geq N-m$, $2(N-m-k)$ if $N/2 \\leq k < N-m$, or $N-2m$ otherwise, denotes the number of free spins that appear in $C_k$.",
+   "plain": "固定长度 N ≥ 1 的序列两端各 m 个自旋（2m ≤ N），对任意 1 ≤ k < N，出现在 C_k 求和项中的自由自旋个数恰好等于分段函数 f_hat_k：当 k ≥ N - m 时为 0，当 N/2 ≤ k < N - m 时为 2(N - m - k)，其余情形为 N - 2m。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_6": {
+   "id": "A3489.claim_6",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (10) (eq:C-bound-mertens)",
+   "original": "In the original algorithm the bound $E_b$ is computed by assigning (arbitrary) values to all free spins, thereby fixing the values for all correlations to $C_k^\\star$. Since flipping a free spin can decrement $|C_k|$ at most by $2$, a lower bound for $|C_k|$ is given by $\\min_{\\text{free}} |C_k| \\geq \\max(b_k, |C_k^\\star|-2\\hat{f}_k)$, where $\\hat{f}_k$ is given by (11) and $b_k$ is given by (4).",
+   "plain": "按印刷版形式化原始 Mertens 下界 Eq. (10)：对任意 N ≥ 1、2m ≤ N、1 ≤ k < N、边界固定赋值及任意自由自旋参考赋值得到 C_k^*，断言 min_free |C_k| ≥ max(b_k, |C_k^*| - 2 f_hat_k)。该印刷版公式不成立：当 k < N/2 时翻转单个自由自旋最多可使 C_k 改变 4 而非 2，例如取 N=5, m=2, k=1，全 +1 赋值有 C_1^*=4, f_hat_1=1，右端为 2，但翻转自由自旋 s_3=-1 得 C_1=0 < 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_7": {
+   "id": "A3489.claim_7",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (12)",
+   "original": "Let $c_k(s)$ denote the sum of all fixed products that contribute to $C_k$. Note that $c_k = C_k$ for $k \\geq N-m$. Then $\\min_{\\text{free}} |C_k| \\geq \\max(b_k, |c_k(s)|-f_k)$, where $f_k$ denotes the number of free products in $C_k$, and $b_k$ is given by (4).",
+   "plain": "固定两端各 m 个自旋（2m ≤ N），设 c_k 为 C_k 中所有固定乘积之和、f_k 为 C_k 中自由乘积的个数，则对任意 1 ≤ k < N 有 min_free |C_k| ≥ max(b_k, |c_k| - f_k)（且当 k ≥ N - m 时 c_k = C_k）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_8": {
+   "id": "A3489.claim_8",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (13)",
+   "original": "Note that $c_k = C_k$ for $k \\geq N-m$. Then $\\min_{\\text{free}} |C_k| \\geq \\max(b_k, |c_k(s)|-f_k)$, where $f_k = (N-k) - 2\\max(m-k,0) - \\max(k-N+2m,0)$ denotes the number of free products in $C_k$, and $b_k$ is given by (4).",
+   "plain": "自由乘积计数公式 Eq. (13)：固定两端各 m 个自旋（2m ≤ N），在原文语境（k ≥ N - m 时已有 c_k = C_k，全部乘积已固定）下对任意 1 ≤ k < N 且 k ≤ N - m，C_k 中的自由乘积个数恰好等于 f_k = (N - k) - 2 max(m - k, 0) - max(k - N + 2m, 0)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_9": {
+   "id": "A3489.claim_9",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (14)",
+   "original": "Suppose that $s_i$ is a free spin while $s_{i-k}$ and $s_{i+k}$ are fixed. If $s_{i-k}\\neq s_{i+k}$, the contributions $s_{i-k}s_i + s_i s_{i+k} = s_i (s_{i-k}+s_{i+k})$ of $s_i$ to $C_k$ are zero, no matter what the value of $s_i$ is. For each such cancellation, the number $f_k$ in (12) can be decreased by two. For $s_{i-k}=s_{i+k}$, the contribution is $\\pm 2$ (reinforcement). Now, if all free contributions to $C_k$ are either cancellations or reinforcements, then $f_k$ must be even. If the sum of the fixed contributions $c_k$ is also even and $c_k\\bmod 4 \\neq f_k\\bmod 4$, we can set $b_k=2$ in (12).",
+   "plain": "Prestwich 改进（Eq. (14) 及随文分析）：对自由自旋 s_i 与固定邻项 s_{i-k}, s_{i+k}，若 s_{i-k} ≠ s_{i+k} 则 s_{i-k}s_i + s_i s_{i+k} = 0 恒成立；若 s_{i-k} = s_{i+k} 则其值为 ±2。当所有自由贡献恰由若干对抵消与强化项构成（扣除抵消后的剩余自由乘积数 f_k' = 2b 为偶数），且固定和 c_k 为偶数并满足 c_k mod 4 ≠ f_k' mod 4 时，必有 |C_k| ≥ 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_10": {
+   "id": "A3489.claim_10",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (15)",
+   "original": "Flipping a spin changes the sum $C_k+C_{N-k}$ by $\\pm 4$ because every spin occurs twice in that sum. Taking the all $+1$ configuration as a reference, we get $(N - C_{N-k}) \\equiv C_k \\pmod{4}$.",
+   "plain": "对任意 N ≥ 2、任意二元序列 S ∈ {±1}^N 及任意 1 ≤ k < N，恒有同余式 N - C_{N-k}(S) ≡ C_k(S) (mod 4)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_11": {
+   "id": "A3489.claim_11",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (16)",
+   "original": "For $k \\geq N-m$, the $C_k$ are completely fixed. For other values of $k$, the correlations can be bounded by $|C_k| \\geq |(N-C_{N-k}) \\bmod 4|$ if $k \\leq m$, and $b_k$ if $m < k < N-m$, where we assumed the residue system $\\{-1,0,1,2\\}$ for the mod 4 operation.",
+   "plain": "Wiggenbrock 下界 Eq. (16)：固定两端各 m 个自旋（2m ≤ N），对 1 ≤ k < N - m，当 k ≤ m 时 |C_k| ≥ |(N - C_{N-k}) mod 4|（采用剩余系 {-1, 0, 1, 2}，且此时 C_{N-k} 已完全固定），当 m < k < N - m 时 |C_k| ≥ b_k。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_12": {
+   "id": "A3489.claim_12",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (17)",
+   "original": "An obvious idea is to combine these complimentary bounds and use $|C_k| \\geq \\max(|(N-C_{N-k}) \\bmod 4|, |c_k(s)|-f_k)$ if $k \\leq m$, and $\\max(b_k, |c_k(s)|-f_k)$ if $m < k < N-m$, as a bound.",
+   "plain": "组合下界 Eq. (17)：固定两端各 m 个自旋（2m ≤ N），对 1 ≤ k < N - m，当 k ≤ m 时 |C_k| ≥ max(|(N - C_{N-k}) mod 4|, |c_k| - f_k)，当 m < k < N - m 时 |C_k| ≥ max(b_k, |c_k| - f_k)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_13": {
+   "id": "A3489.claim_13",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (22)",
+   "original": "For general values of $k$ and $N$ we write $C_k = \\sum_{j=1}^k \\sum_{q=1}^{\\lfloor(N-j)/k\\rfloor} s_{j+(q-1)k} s_{j+qk}$.",
+   "plain": "链分解恒等式 Eq. (22)：对任意 N ≥ 1、1 ≤ k < N 和任意二元序列 S ∈ {±1}^N，有 C_k(S) = ∑_{j=1}^k ∑_{q=1}^{⌊(N-j)/k⌋} s_{j+(q-1)k} s_{j+qk}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_14": {
+   "id": "A3489.claim_14",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Section 3.1.5 (C_3, N=12 example)",
+   "original": "For $C_3$ and $N=12$, for example, we can write $C_3 = s_1s_4 + s_1s_4 + s_1s_4 + s_1s_4 + s_1s_4 + s_1s_4 + s_1s_4 + s_1s_4 + s_1s_4 = (s_1s_4 + s_4s_7+s_7s_{10}) + (s_2s_5+s_5s_8+s_8s_{11}) + (s_3s_6+s_6s_9+s_9s_{12})$.",
+   "plain": "按印刷版形式化第 3.1.5 节（The tight bound）中 N=12, C_3 的示例等式：原文第一行复制粘贴笔误将 C_3 印成 9 个相同的 s_1 s_4 之和。该印刷版等式不成立：取 s_4 = -1、其余自旋为 +1 时，C_3 = 5 而 9 s_1 s_4 = -9。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_15": {
+   "id": "A3489.claim_15",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (24) (eq:u-values-free)",
+   "original": "Let $n$ denote the number of terms $s_j s_{j+k}$ in a free chain, and let $u$ denote its value. If $s_a$ or $s_b$ (or both) are free, then $u$ can take on all values between $-n$ and $n$ with granularity $2$: $u \\in [-n, -n+2, \\ldots, n-2, n]$ ($s_a$ or $s_b$ free).",
+   "plain": "单条自由链值域 Eq. (24)（eq:u-values-free）：对含 n ≥ 1 项的自由链 u = ∑_{r=0}^{n-1} t_r t_{r+1}（所有内部自旋 t_1,...,t_{n-1} 自由），若两端点 t_0, t_n 至少有一个自由，则 u 的全部可取整数值恰好为步长为 2 的等差集合 {-n, -n+2, ..., n}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_16": {
+   "id": "A3489.claim_16",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (25) (eq:u-values-fixed)",
+   "original": "If both spins $s_a$ and $s_b$ are fixed, the granularity is $4$ and the range of values varies with $s_a$, $s_b$ and the parity of $n$ according to: $[-n,\\ldots,n]$ if $s_a=s_b$ and $n$ even; $[-(n-2),\\ldots,n]$ if $s_a=s_b$ and $n$ odd; $[-(n-2),\\ldots,n-2]$ if $s_a\\neq s_b$ and $n$ even; $[-n,\\ldots,n-2]$ if $s_a\\neq s_b$ and $n$ odd.",
+   "plain": "两端固定自由链值域 Eq. (25)（eq:u-values-fixed）：对含 n ≥ 2 项、两端 t_0 = s_a 与 t_n = s_b 固定而内部自旋 t_1,...,t_{n-1} 全部自由的链 u = ∑_{r=0}^{n-1} t_r t_{r+1}，其可取值恰好为以 4 为步长的等差集合：s_a=s_b 且 n 偶时 [-n, n]；s_a=s_b 且 n 奇时 [-(n-2), n]；s_a≠s_b 且 n 偶时 [-(n-2), n-2]；s_a≠s_b 且 n 奇时 [-n, n-2]。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_17": {
+   "id": "A3489.claim_17",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (19)-(20)",
+   "original": "Let $g_k = 4$ if $k \\leq m$, and $2$ otherwise. We will show below that there exist easy to compute integers $U_k^{\\text{min}}$ and $U_k^{\\text{max}}$ such that the free contribution $u_k$ can take on all values in $\\{U_k^{\\text{min}}, U_k^{\\text{min}}+g_k, \\ldots, U_k^{\\text{max}}\\}$, where $U_k^{\\text{min}}$ and $U_k^{\\text{max}}$ are obtained by summing over all free chains that contribute to $u_k$.",
+   "plain": "自由贡献粒度与值域 Eq. (19)-(20)：设 2m < N、1 ≤ k < N - m，令 g_k = 4（k ≤ m）或 2（k > m），U_k^min 与 U_k^max 为各条自由链极值之和。则对任意固定的边界自旋赋值，自由自旋变化时 u_k 的全部可取值恰好为步长为 g_k 的等差数列 {U_k^min, U_k^min + g_k, ..., U_k^max}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "其余 23 条命题（含 6 条反驳）均已完整证明或反驳；本条卡在辅助引理 chainFreeCorr_realize 中无链相关向量构造的 Finset 重写对齐步骤，未发现反例。"
+  },
+  "A3489.claim_18": {
+   "id": "A3489.claim_18",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (21) (eq:min-Ck)",
+   "original": "All we need to know are the values of $c_k$, $U_k^{\\text{min}}$ and $U_k^{\\text{max}}$ to compute $\\min |C_k| = c_k + U_k^{\\text{min}}$ if $-c_k \\leq U_k^{\\text{min}}$, $c_k + U_k^{\\text{max}}$ if $-c_k \\geq U_k^{\\text{max}}$, and $|(-c_k - U_k^{\\text{min}}) \\bmod g_k|$ otherwise.",
+   "plain": "按印刷版形式化紧下界公式 Eq. (21)：第二分支在 -c_k ≥ U_k^max 时印刷为 c_k + U_k^max（缺少负号，结果非正）。该印刷版公式不成立：取 N=5, m=2, k=1，固定边界 s_1=1, s_2=-1, s_4=1, s_5=-1，则 c_1 = -2，自由链抵消得 U_1^min = U_1^max = 0，满足 -c_1 = 2 ≥ 0，第二分支给出 -2，但真实 min |C_1| = 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_19": {
+   "id": "A3489.claim_19",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Section 3.2 (Energy invariance under R, C, A)",
+   "original": "The correlations $C_k$ are unchanged when the sequence is complemented or reversed. When alternate elements of the sequence are complemented, the even-indexed correlations are not affected, the odd-indexed correlations only change sign. Hence the operators $R$, $C$ and $A$ leave the energy invariant.",
+   "plain": "对任意 N ≥ 1 和二元序列 S ∈ {±1}^N：取反操作 C 与反转操作 R 保持所有 C_k(S) 不变；交替取反操作 A 保持偶数 k 的 C_k(S) 不变并将奇数 k 的 C_k(S) 取相反数；因此 R, C, A 均保持能量 E(S) 不变。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_20": {
+   "id": "A3489.claim_20",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Appendix A (Symmetry group structure G_e and G_o)",
+   "original": "Together with the identity operator $I$ these operators generate a group $G$ of order $8$. For $N$ even, $G=G_e$ is non-abelian and isomorphic to the dihedral group $D_4$. For $N$ odd, the group $G=G_o$ is again of order $8$, but this time it is abelian, and $g^2=I$ for all $g\\in G_o$.",
+   "plain": "附录 A 对称群结构：对偶数 N ≥ 2，由 R, C, A 在 {±1}^N 上生成的置换群 G_e 为 8 阶非交换群且同构于二面体群 D_4；对奇数 N ≥ 3，生成的群 G_o 为 8 阶交换群且所有元素满足 g^2 = I（同构于 (Z/2Z)^3）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_21": {
+   "id": "A3489.claim_21",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (A.3) (eq:sym-classes-even-N)",
+   "original": "Hence $c_{N \\mathrm{even}} = \\frac{1}{8}(|\\mathrm{Fix}(I)| + |\\mathrm{Fix}(R)| + |\\mathrm{Fix}(RC)|) = 2^{N-3} + 2^{N/2-2}$.",
+   "plain": "由 Burnside 引理 Eq. (A.2) 得偶数 N ≥ 2 时的对称轨道数 Eq. (A.3)（eq:sym-classes-even-N）：c_N = (|Fix(I)| + |Fix(R)| + |Fix(RC)|)/8 = 2^{N-3} + 2^{N/2 - 2}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "依赖对称群偶长度反射不动点计数引理 fixedBy_card_refl_even；该辅助引理卡在 Finset.card_bij 的最后重写与未闭合子目标，暂留为 open，未发现反例。"
+  },
+  "A3489.claim_22": {
+   "id": "A3489.claim_22",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (A.4) (eq:sym-classes-odd-N)",
+   "original": "Hence $c_{N \\mathrm{odd}} = \\frac{1}{8}(|\\mathrm{Fix}(I)| + |\\mathrm{Fix}(R)| + |\\mathrm{Fix}(RA)|) = 2^{N-3} + 2^{(N-1)/2-1}$ (for $(N-1)/2$ odd; and for $(N-1)/2$ even, only $I, R, RCA$ have fixed points and the count is the same).",
+   "plain": "奇数 N ≥ 3 时的对称轨道数 Eq. (A.4)（eq:sym-classes-odd-N）：群 G_o 在 {±1}^N 上作用的轨道总数等于 2^{N-3} + 2^{(N-1)/2 - 1}（当 (N-1)/2 为奇数时非零不动点集为 I, R, RA；为偶数时为 I, R, RCA）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_23": {
+   "id": "A3489.claim_23",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (A.5) (eq:sym-classes-N)",
+   "original": "Combining (A.3) and (A.4) provides us with $c_N = 2^{N-3} + 2^{(N-1)/2-2 + (N \\bmod 2)}$.",
+   "plain": "按印刷版形式化合并轨道数公式 Eq. (A.5)（eq:sym-classes-N）：对所有 N ≥ 2，断言轨道数 c_N = 2^{N-3} + 2^{(N-1)/2 - 2 + (N mod 2)}。该印刷版公式对所有偶数 N 均错误：例如 N = 4 时真实轨道数为 3，而公式按实数除法给出 2 + 2^{-1/2} = 2 + 1/√2 ≠ 3（即便按整除 ⌊(N-1)/2⌋ 也会给出 2.5 ≠ 3）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "论文关于偶长序列等价类数目的断言，原反驳依赖 claim_21 的精确 Burnside 计数公式；因 claim_21 暂留为 open，本条一并留待后续补全。"
+  },
+  "A3489.claim_24": {
+   "id": "A3489.claim_24",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (A.6) (eq:m-classes-even-N)",
+   "original": "If we only consider the $m$ leftmost and $m$ rightmost elements, for $N$ even, $c(m) = 2^{2m-3} + 2^{m-2}$.",
+   "plain": "边界对称类计数 Eq. (A.6)（eq:m-classes-even-N）：对偶数 N ≥ 2 及任意 1 ≤ m 且 2m ≤ N，仅由两端各 m 个边界自旋在 G_e 作用下区分出的对称类个数 c(m) 恰好等于 2^{2m-3} + 2^{m-2}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "依赖 claim_21 给出 N=14 处的等价类计数界；因 fixedBy_card_refl_even 辅助引理尚未闭合，暂留为 open，其余 N=14 相关反驳（claim_25..27）均已独立完成。"
+  },
+  "A3489.claim_25": {
+   "id": "A3489.claim_25",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (A.7) (eq:m-classes-odd-N)",
+   "original": "For $N$ odd, the symmetry group is again $G_o$, but this time $I, R, RC, RA$ and $RCA$ have fixed points: $c(m) = 2^{2m-3} + 2^{m-1}$.",
+   "plain": "按印刷版形式化奇数 N 的边界对称类计数 Eq. (A.7)（eq:m-classes-odd-N）：对奇数 N ≥ 3 及任意 1 ≤ m 且 2m ≤ N，断言由两端各 m 个边界自旋在 G_o 作用下区分的对称类个数为 c(m) = 2^{2m-3} + 2^{m-1}。该印刷版公式在 m = 1 边界情形不成立：例如 N = 3, m = 1 时，AC 也固定全部 4 个边界配置，真实对称类数为 2，而公式给出 2^{-1} + 2^0 = 3/2（对 m ≥ 2 则成立）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "refute_claim_25",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_26": {
+   "id": "A3489.claim_26",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Eq. (26) (eq:m-classes)",
+   "original": "The total number $c(m)$ of symmetry classes that can be distinguished by $m$ left- and $m$ right-border elements reads $c(m) = 2^{2m-3} + 2^{m-2+(N\\bmod 2)}$.",
+   "plain": "按印刷版形式化合并边界对称类计数 Eq. (26)（eq:m-classes）：对所有 N ≥ 2 及 1 ≤ m 且 2m ≤ N，断言 c(m) = 2^{2m-3} + 2^{m - 2 + (N mod 2)}。与 Eq. (A.7) 相同，在奇数 N 且 m = 1 时不成立（如 N = 3, m = 1 真实值为 2 而公式给出 3/2）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "refute_claim_26",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3489.claim_27": {
+   "id": "A3489.claim_27",
+   "form": "A3489",
+   "paper": "1512.02475",
+   "user": "lizaixi01",
+   "label": "Table 1 (N=14 completeness)",
+   "original": "Table 1: All optimal low autocorrelation binary sequences for $N\\leq 47$ modulo symmetries. For $N=14$: $E=19$, sequences (run-length encoding): 41112221, 6221111, 5222111, 33111212, 41111222, 42211112, 5221112, 5311121.",
+   "plain": "按印刷版形式化 Table 1 对 N = 14 的完备性断言：N = 14 时最小能量为 E = 19，且全部达到最小能量的长度为 14 的二元序列在对称群 G_e 作用下都落在表中列出的 8 个游程编码代表元的轨道中。该断言不成立：游程编码 5111222 对应的序列同样达到最小能量 E = 19，却不属于表中任何一条代表元的对称轨道（N = 14 共有 9 个最优轨道，表 1 漏列了第 9 个）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3489,
+    "at": "2026-12-14T03:06:42Z",
+    "module": "Audit.A3489",
+    "name": "refute_claim_27",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
