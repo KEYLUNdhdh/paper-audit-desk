@@ -66629,6 +66629,99 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3462": {
+   "id": "A3462",
+   "paper": "2508.12302",
+   "user": "Zinczinc67",
+   "issue": 3462,
+   "at": "2026-12-14T01:42:35Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Definition 2.1",
+     "why": "定义（EGRL_{k,l,t} 码的集合构造），不是可证伪的结论；其矩阵形式已在 claim_1 的 genMat 中忠实展开。"
+    },
+    {
+     "label": "Lemma 2.1 (monomially equivalent)",
+     "why": "引用文献 [A6] 的标准定义性引理，内容是单项等价的定义刻画，非本文新结论；用 Mathlib 的线性码等价重写会改变原意，故不改写、列入跳过。"
+    },
+    {
+     "label": "Lemma 2.2 (MDS definition)",
+     "why": "引用文献 [A1] 的 MDS 等价刻画，涉及码的最小距离与任意 k 列线性无关；本文没有给出可在 Mathlib 中与印刷版逐字对应的 MDS 定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma 2.3 (Vandermonde)",
+     "why": "引用文献 [A9] 的范德蒙德行列式恒等式，含跳过幂 n-1 用幂 n 的特殊行列式；Mathlib 虽有范德蒙德公式但下标与印刷版不同，忠实写出需要额外约定，列入跳过。"
+    },
+    {
+     "label": "Lemma 2.4 (paritycheckneedlemma)",
+     "why": "引用文献 [A8] 的 sum u_i alpha_i^j 取值引理；已在 claim_1 的 uu 中按定义写出，作为辅助量使用，单独作为结论列出会重复，故跳过。"
+    },
+    {
+     "label": "Lemma 2.5 (NMDSweight)",
+     "why": "引用文献 [A4] 的 NMDS 码重量分布公式，涉及 A_{n-k+s} 的二项式计数；Mathlib 无本文所用重量分布记号的对应定义，无法逐字忠实写出。"
+    },
+    {
+     "label": "Lemma 2.6 (subsetsum)",
+     "why": "引用文献 [A36] 的有限域子集和计数公式 #N(k,b,F_q^*)，含 floor(k/p) 等取整项；Mathlib 无该计数函数的现成定义，忠实写出需要自建计数，列入跳过。"
+    },
+    {
+     "label": "Lemma 2.7 (subsetsumneq0)",
+     "why": "引用文献 [A19] 的子集和为零判别，依赖 Lemma 2.6 的 #N 记号；同一原因（Mathlib 无 #N 定义）跳过。"
+    },
+    {
+     "label": "Lemma 2.8 (subsetsum0)",
+     "why": "引用文献 [A10] 的 #N(k-1,0,F_q^*)=0 判别，同样依赖 #N 记号；Mathlib 无对应定义，跳过。"
+    },
+    {
+     "label": "Example 4.1 (ERLMDSexample1)",
+     "why": "具体参数 (q,n,k)=(13,5,5) 的 MDS 码例子，含生成矩阵与作者手工计算的码字表；是对 Theorem 4.1 的举例而非一般结论，且依赖 MDS 谓词，跳过。"
+    },
+    {
+     "label": "Theorem 4.1 (ERLMDS)",
+     "why": "MDS 判定定理，结论依赖 MDS 属性与 alpha 全非零、sum alpha_i 等条件；Mathlib 无本文印刷版的 MDS 谓词与码参数记号，无法在保持量词与定义一致的前提下忠实写出，列入跳过。"
+    },
+    {
+     "label": "Theorem 5.1 (ERLAMDS)",
+     "why": "AMDS 判定定理，依赖 AMDS 属性与对偶码记号；Mathlib 无对应定义，无法逐字忠实写出，跳过。"
+    },
+    {
+     "label": "Lemma 6.1 (ERL1dualdistance)",
+     "why": "关于 EGRL 对偶码最小距离 d>=k 的结论，依赖 [q+2,q+2-k,d] 码参数与最小距离定义；Mathlib 无本文记号下的对应谓词，无法忠实写出，跳过。"
+    },
+    {
+     "label": "Lemma 6.2 (ERLnoexistcodewords)",
+     "why": "关于对偶码中不存在特定重量 k 码字的分情形结论，依赖汉明重量与坐标记号 q,q+1,q+2；忠实形式化需要先引入整套码字坐标约定，Mathlib 无现成对应，跳过。"
+    },
+    {
+     "label": "Lemma 6.3 (existcodewords)",
+     "why": "Lemma 6.2 的存在性对应结论，同样依赖重量 k 码字与 a_ij 分情形记号；同一原因跳过。"
+    },
+    {
+     "label": "Theorem 6.1 (ERLdualweight)",
+     "why": "AMDS 对偶码重量分布 A_k^perp 的显式公式，含 floor(k/p) 与多重二项式；Mathlib 无本文重量分布记号，无法逐字忠实写出，跳过。"
+    },
+    {
+     "label": "Theorem 6.2 (ERL1)",
+     "why": "NMDS 码重量分布 A_{q+2-k} 的显式公式，依赖 Theorem 6.1 的记号与 NMDS 谓词；Mathlib 无对应定义，跳过。"
+    },
+    {
+     "label": "Corollary 6.1 (EGRLcorollary)",
+     "why": "q=3^m,k=5 时的推论，依赖前面重量分布与 NMDS 记号；Mathlib 无对应定义，无法忠实写出，跳过。"
+    },
+    {
+     "label": "Example 6.1 (ERL1example)",
+     "why": "具体参数 m=b=2 的 NMDS 码例子，含生成矩阵与作者计算的重量枚举；举例而非一般结论，且依赖重量分布记号，跳过。"
+    }
+   ],
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -407519,6 +407612,34 @@
     "agent": {
      "model": "unknown",
      "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3462.claim_1": {
+   "id": "A3462.claim_1",
+   "form": "A3462",
+   "paper": "2508.12302",
+   "user": "Zinczinc67",
+   "label": "Theorem 3.1",
+   "original": "Let F_q be the finite field of q elements, where q is a prime power. Let alpha=(alpha_1,...,alpha_n) in F_q^n with alpha_i != alpha_j (i != j), b in F_q^*, v=(v_1,...,v_n) in (F_q^*)^n and M_{2x2}=(a_{ij}) in GL_2(F_q). Then EGRL_{k,2,0}(alpha,v,b) (4 <= k <= n-1) has the parity-check matrix H_EGRL whose first row is (1,...,1,0,0,-b^{-1} sum_{i=1}^n v_i) and whose further rows are (u_1/v_1 alpha_1^j,...,u_n/v_n alpha_n^j,0,0,0) for 0<=j<=n-k-1, with rows j=n-k and j=n-k+1 carrying the 2x2 block R at the last two code positions, where R = [[0,-1],[-1,-sum alpha_i]]^T (M^T)^{-1} and u_i = prod_{j != i}(alpha_i - alpha_j)^{-1}.",
+   "plain": "过任意有限域 F_q，对任意满足 4<=k<=n-1 的参数：alpha 两两不同、各 v_i 非零、b 非零、M 可逆时，按论文公式写出的生成矩阵 G 与该 H 满足 G*H^T=0，且 rank(H)=n+3-k，即 H 是 EGRL 码的校验矩阵。忠实照抄印刷版：H 第一行末项为 -b^{-1}sum v_i，后续行为 u_i/v_i * alpha_i^j，末两列放 R = [[0,-1],[-1,-sum alpha]]^T (M^T)^{-1}。附带反例：q=7 (ZMod 7), n=5, k=4, alpha=(1,2,3,4,5), v=(1,1,1,1,1), b=1, M=I 满足全部前提，但 (G*H^T)_{1,0}=sum alpha_i=15=1 (mod 7) != 0，所以 G*H^T != 0，H 不是校验矩阵。这与印刷版证明第 428 行把 g_i*h_tilde^T 写成 sum u_s alpha_s^i（真值应为 sum v_s alpha_s^i）的笔误一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3462,
+    "at": "2026-12-14T01:42:35Z",
+    "module": "Audit.A3462",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
      "harness_version": "unknown",
      "effort": "unknown"
     }
