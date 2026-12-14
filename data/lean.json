@@ -71964,6 +71964,39 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3538": {
+   "id": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "issue": 3538,
+   "at": "2026-12-14T04:48:39Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 1.2",
+     "why": "假设以 probability（n 与 n+2 同为素数的概率界 C/log^2 n）表述：未给概率空间、C 与 n 的量词范围，论文第8节自承为 Cramer 模型启发式。无法无发明地写成闭命题。"
+    },
+    {
+     "label": "Conjecture 1",
+     "why": "There are no prime v-palindromes 是未证明的猜想（由计算机启发提出），非已证结论。"
+    },
+    {
+     "label": "Remarks 1-2 (Section 8)",
+     "why": "启发式散文与期望值论述，无闭合命题。"
+    },
+    {
+     "label": "Definition 2.3 (digit function a_i(n))",
+     "why": "a_i(n) 只在 i<L(n) 时有定义，且仅在被 skipped 的第3节引理中用到；其位数部分 L(n) 已由 decLen 表达，不单列。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -452324,6 +452357,398 @@
     "at": "2026-12-14T04:46:44Z",
     "module": "Audit.A3539",
     "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_1": {
+   "id": "A3538.claim_1",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Theorem 1.1",
+   "original": "The prime $v$-palindromes are precisely the primes of the form $5\\cdot10^m-1=4\\underbrace{9\\cdots9}_m$ for some integer $m\\ge4$, such that $5\\cdot10^m-3=4\\underbrace{9\\cdots9}_{m-1}7$ is also prime.",
+   "plain": "v-palindrome（base 10）按 Definition 1.4 展开：10 不整除 n、n 不等于其十进制数字反转 r(n)、且 v(n)=v(r(n))。辅助定义：decLen n 为十进制位数（Nat.digits 10 n 的长度），revB 为数字列表反转后以 ofDigits 读回，vFun 按公式 (1.10) 对 n.factorization.support 求和（项为 p + iota(alpha)，iota(alpha)=alpha 若 alpha>1 否则 0）；论文 v 取值在整数中，本形式化用自然数求和，其值恒非负，读法一致。右端用算术形式 5*10^m-1 与 5*10^m-3（原文数字串是同一批数字的记号展开），m>=4。 右端照原文「the primes of the form ... such that ...」写成 Nat.Prime p ∧ ∃ m ≥ 4, p = 5*10^m-1 ∧ Nat.Prime (5*10^m-3)：m=15 时 5*10^15-3 是素数而 5*10^15-1 是合数，故 p 素必须显式要求。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_2": {
+   "id": "A3538.claim_2",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 2.1",
+   "original": "Let $0\\le m\\le n$. Then $L(m)\\le L(n)$.",
+   "plain": "L(m) 为十进制位数 decLen；m=0 时按论文 Definition 2.3 的约定 L(0)=0，本定义在 0 处给 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_3": {
+   "id": "A3538.claim_3",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 2.2",
+   "original": "Let $n,\\ell\\ge1$. $L(n)=\\ell \\iff 10^{\\ell-1}\\le n<10^\\ell$.",
+   "plain": "n,ell>=1 守卫保留；ell-1 在该守卫下为真实减法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_4": {
+   "id": "A3538.claim_4",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 2.3",
+   "original": "$m,n\\ge1 \\Rightarrow L(mn)=L(m)+L(n)-[mn<10^{L(m)+L(n)-1}]$; particularly $L(m)+L(n)-1\\le L(mn)\\le L(m)+L(n)$.",
+   "plain": "方括号 Iverson 取 if 条件 then 1 else 0。m,n>=1 使两个自然数减法（总位数减指示项、指数中的和减 1）都不是截断减法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_5": {
+   "id": "A3538.claim_5",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 2.4",
+   "original": "$n_1,\\dots,n_k\\ge1 \\Rightarrow L(\\prod n_i)\\ge\\sum L(n_i)-(k-1)$.",
+   "plain": "采用的读法：下标族取有限非空 Finset（card>=1）量化，n_i>=1。原文未写明 k 的范围；空族时整数右端 sum-(k-1)=1，而自然数 card-1 会截断为 0 而变弱，故以非空族读之并在命题中明示。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_6": {
+   "id": "A3538.claim_6",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 2.5",
+   "original": "$x_1,\\dots,x_k\\ge2$（实数）$\\Rightarrow\\sum x_i\\le\\prod x_i$.",
+   "plain": "实数族取任意有限 Finset 量化；空族时两边为 0<=1、单元素时取等号，均与原文在 k=0,1 的平凡情形一致，故不加 card 守卫。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_7": {
+   "id": "A3538.claim_7",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 2.6",
+   "original": "$p$ prime, $\\alpha\\ge0$: (i) $\\alpha\\in\\{0,1\\}\\Rightarrow v(p^\\alpha)\\le p^\\alpha\\le p+\\alpha$; (ii) $\\alpha>1\\Rightarrow v(p^\\alpha)=p+\\alpha\\le p^\\alpha$.",
+   "plain": "alpha=0 支用到 v(1)=0：按 v 的加性定义与公式 (1.10)，1 的空因子分解给出 0，本形式化中 vFun 1 为空和亦为 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_8": {
+   "id": "A3538.claim_8",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 2.7",
+   "original": "$n\\ge1\\Rightarrow v(n)\\le n \\wedge L(v(n))\\le L(n)$.",
+   "plain": "论文 v 取值整数、L 定义在自然数上，L(v(n)) 隐含 v(n)>=0；本形式化 vFun 为自然数求和（值非负），以 decLen (vFun n) 对应之。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_9": {
+   "id": "A3538.claim_9",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 2.8(a)",
+   "original": "$x>-1$（实数）$\\Rightarrow\\log_2(10^{x+1}-1)<(x+1)\\log_2 10$.",
+   "plain": "log_2 用 Real.logb 2，实数幂用实数 rpow。x>-1 守卫保证被对数数在对数定义域内。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_10": {
+   "id": "A3538.claim_10",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 2.8(b)",
+   "original": "$n\\ge2$（整数）$\\Rightarrow(n+1)\\log_2 10<10^{n-1}$.",
+   "plain": "整数 n>=2 量化为自然数 n>=2 后强制到实数，指数用 (n:Real)-1 的 rpow。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_11": {
+   "id": "A3538.claim_11",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 3.1",
+   "original": "We have the following: (i) $v(f)=p-v(q^{\\beta})=p-q-\\iota(\\beta)$, (ii) $L(v(f))=L(p-q-\\iota(\\beta))$, (iii) $L(v(f))\\ge L(p-q-\\beta)$.",
+   "plain": "本题条目本身不重述第 3 节开头设定的全局前提，故把它们逐条写进命题：p 是素数且在 10 进制下是 v-palindrome（isVP 10 p：10 不整除 p、p≠r(p)、v(p)=v(r(p))），p 有 m+1 位十进制（decLen p = m+1），m>=4，r(p)=revB 10 p > p，r(p) 不是素数（复合），r(p)=f*q^beta，q 是素数、是 r(p) 的最大素因子（任何 r(p) 的素因子都 <= q），q^beta 是 q 整除 r(p) 的最高次幂（q^beta | r(p) 且 q^(beta+1) 不整除 r(p)）。记号：L=decLen、r=revB 10、v=vFun（按 (1.10) 对 factorization 求和，取值在自然数中；论文 v 取值在整数中，这些等式的右端在前提下都为正，故自然数减法不截断）；iota 按 Definition 2.2 写成 if 1<beta then beta else 0；方括号按 Definition 2.1 写成 if ... then 1 else 0。 本条 (i) 是两个等式 v(f)=p-v(q^beta) 以及 v(f)=p-q-iota(beta)，(ii) 对 (i) 两边取 L，(iii) 是 L(v(f))>=L(p-q-beta)。beta>=1 由 q 为 r(p) 的素因子给出，故 iota(beta) 的写法与 Definition 2.2 一致（beta=1 时取 0）。 说明：原文第 3 节开头写明「We shall assume the conditions and notation laid out in this section throughout the rest of this paper, without explicitly stating such assumptions in each lemma below」，故 Lemma 3.1-3.4 本身不自含前提；本命题把该节设定逐条重述为前件，结论部分一字未改，没有加界、没有换读法、没有只查特例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_12": {
+   "id": "A3538.claim_12",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 3.2",
+   "original": "We have $\\beta\\le\\log_2(10^{m+1}-1)<10^{m-1}$.",
+   "plain": "本题条目本身不重述第 3 节开头设定的全局前提，故把它们逐条写进命题：p 是素数且在 10 进制下是 v-palindrome（isVP 10 p：10 不整除 p、p≠r(p)、v(p)=v(r(p))），p 有 m+1 位十进制（decLen p = m+1），m>=4，r(p)=revB 10 p > p，r(p) 不是素数（复合），r(p)=f*q^beta，q 是素数、是 r(p) 的最大素因子（任何 r(p) 的素因子都 <= q），q^beta 是 q 整除 r(p) 的最高次幂（q^beta | r(p) 且 q^(beta+1) 不整除 r(p)）。记号：L=decLen、r=revB 10、v=vFun（按 (1.10) 对 factorization 求和，取值在自然数中；论文 v 取值在整数中，这些等式的右端在前提下都为正，故自然数减法不截断）；iota 按 Definition 2.2 写成 if 1<beta then beta else 0；方括号按 Definition 2.1 写成 if ... then 1 else 0。 beta 在左侧按实数读（(beta:Real)），10^(m+1)-1 与 10^(m-1) 都是实数幂（指数为自然数 m+1 与 m-1，m>=4 保证不截断）。命题即 beta <= log2(10^(m+1)-1) 且 log2(10^(m+1)-1) < 10^(m-1)。 说明：原文第 3 节开头写明「We shall assume the conditions and notation laid out in this section throughout the rest of this paper, without explicitly stating such assumptions in each lemma below」，故 Lemma 3.1-3.4 本身不自含前提；本命题把该节设定逐条重述为前件，结论部分一字未改，没有加界、没有换读法、没有只查特例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_13": {
+   "id": "A3538.claim_13",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 3.3",
+   "original": "If $\\ell\\le m-1$, then (i) $L(p-q-\\beta)\\ge m$, (ii) $L(p-q-\\iota(\\beta))\\ge m$, (iii) $L(v(f))\\ge m$.",
+   "plain": "本题条目本身不重述第 3 节开头设定的全局前提，故把它们逐条写进命题：p 是素数且在 10 进制下是 v-palindrome（isVP 10 p：10 不整除 p、p≠r(p)、v(p)=v(r(p))），p 有 m+1 位十进制（decLen p = m+1），m>=4，r(p)=revB 10 p > p，r(p) 不是素数（复合），r(p)=f*q^beta，q 是素数、是 r(p) 的最大素因子（任何 r(p) 的素因子都 <= q），q^beta 是 q 整除 r(p) 的最高次幂（q^beta | r(p) 且 q^(beta+1) 不整除 r(p)）。记号：L=decLen、r=revB 10、v=vFun（按 (1.10) 对 factorization 求和，取值在自然数中；论文 v 取值在整数中，这些等式的右端在前提下都为正，故自然数减法不截断）；iota 按 Definition 2.2 写成 if 1<beta then beta else 0；方括号按 Definition 2.1 写成 if ... then 1 else 0。 另加前提 ell = L(q)（decLen q = ell）与本题条件 ell <= m-1。三条结论分别是 L(p-q-beta)>=m、L(p-q-iota(beta))>=m、L(v(f))>=m。 说明：原文第 3 节开头写明「We shall assume the conditions and notation laid out in this section throughout the rest of this paper, without explicitly stating such assumptions in each lemma below」，故 Lemma 3.1-3.4 本身不自含前提；本命题把该节设定逐条重述为前件，结论部分一字未改，没有加界、没有换读法、没有只查特例。 注：ell <= m-1 正是第 4 节开头所设的情形（该节随即证明此情形矛盾），本命题照原文的「If ell <= m-1, then ...」原样写成条件式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3538.claim_14": {
+   "id": "A3538.claim_14",
+   "form": "A3538",
+   "paper": "2307.00770",
+   "user": "ff66ccff",
+   "label": "Lemma 3.4",
+   "original": "We have (i) $L(f)=m+1-L(q^{\\beta})+[r(p)<10^{L(f)+L(q^{\\beta})-1}]$, (ii) $L(q^{\\beta})=m+1-L(f)+[r(p)<10^{L(f)+L(q^{\\beta})-1}]$, (iii) $L(q^{\\beta})\\ge\\ell$, (iv) $L(f)\\le m+1$, (v) $L(f)\\le m+2-\\ell$, (vi) $L(f)\\le m+1-\\beta(\\ell-1)$, and (vii) $L(p-q-\\beta)\\le m+2-\\ell$.",
+   "plain": "本题条目本身不重述第 3 节开头设定的全局前提，故把它们逐条写进命题：p 是素数且在 10 进制下是 v-palindrome（isVP 10 p：10 不整除 p、p≠r(p)、v(p)=v(r(p))），p 有 m+1 位十进制（decLen p = m+1），m>=4，r(p)=revB 10 p > p，r(p) 不是素数（复合），r(p)=f*q^beta，q 是素数、是 r(p) 的最大素因子（任何 r(p) 的素因子都 <= q），q^beta 是 q 整除 r(p) 的最高次幂（q^beta | r(p) 且 q^(beta+1) 不整除 r(p)）。记号：L=decLen、r=revB 10、v=vFun（按 (1.10) 对 factorization 求和，取值在自然数中；论文 v 取值在整数中，这些等式的右端在前提下都为正，故自然数减法不截断）；iota 按 Definition 2.2 写成 if 1<beta then beta else 0；方括号按 Definition 2.1 写成 if ... then 1 else 0。 另加前提 ell = L(q)。七条依次为：(i)(ii) 两个相等式（Iverson 括号 [r(p)<10^(L(f)+L(q^beta)-1)] 写成 if revB 10 p < 10^(decLen f+decLen(q^beta)-1) then 1 else 0，指数里的减法在前提下不截断）；(iii) L(q^beta)>=ell；(iv) L(f)<=m+1；(v) L(f)<=m+2-ell；(vi) L(f)<=m+1-beta*(ell-1)（由 (3.9) 有 beta*(ell-1)<=m，故右端不截断）；(vii) L(p-q-beta)<=m+2-ell。 说明：原文第 3 节开头写明「We shall assume the conditions and notation laid out in this section throughout the rest of this paper, without explicitly stating such assumptions in each lemma below」，故 Lemma 3.1-3.4 本身不自含前提；本命题把该节设定逐条重述为前件，结论部分一字未改，没有加界、没有换读法、没有只查特例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3538,
+    "at": "2026-12-14T04:48:39Z",
+    "module": "Audit.A3538",
+    "name": "prove_claim_14",
     "agent": {
      "model": "unknown",
      "harness": "deepseek-harness",
