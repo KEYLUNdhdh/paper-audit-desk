@@ -59287,6 +59287,43 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3422": {
+   "id": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "issue": 3422,
+   "at": "2026-12-14T00:52:02Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Theorem 1",
+     "why": "Theorem 1 asserts the algorithmic decidability of the primitive positive definability problem Expr_pp(Gamma) for finite relational signature reducts Gamma of finitely bounded ordered homogeneous Ramsey structures Delta. Formalizing this statement faithfully requires a standard computability/Primcodable encoding for arbitrary finite relational signatures and tuples of quantifier-free FirstOrder.Language.Formula inputs together with primitive-positive formula fragments, which Mathlib v4.36.0 lacks; moreover its proof depends on Theorem 4 (Bodirsky-Nesetril preservation theorem) and Theorem 12 (Kechris-Pestov-Todorcevic theorem), neither of which is in Mathlib."
+    },
+    {
+     "label": "Theorem 2",
+     "why": "Theorem 2 asserts the algorithmic decidability of the existential and existential positive definability problems Expr_ex(Gamma) and Expr_ep(Gamma) under the same hypotheses as Theorem 1. Mathlib v4.36.0 lacks a Primcodable/computability interface for decision problems over FirstOrder.Language.Formula fragments (existential and existential-positive formulas), and the proof relies on Theorem 4 (Los-Tarski and Homomorphism Preservation) and Theorem 12 (KPT), which are not in Mathlib."
+    },
+    {
+     "label": "Proposition 3",
+     "why": "Proposition 3 asserts the existence of an ordered homogeneous Ramsey directed graph Delta whose Expr_pp(Delta) and Expr_ep(Delta) problems are undecidable. Aside from lacking the computability formalization of Expr_pp/Expr_ep over FirstOrder.Language.Formula, Mathlib v4.36.0 lacks Fraisse limit existence (explicitly marked TODO in Mathlib.ModelTheory.Fraisse), Henson's 2^omega antichain of finite tournaments, and the Nesetril-Rodl Partite Lemma."
+    },
+    {
+     "label": "Theorem 4",
+     "why": "Theorem 4 is a cited external preservation theorem (combining Ryll-Nardzewski, Los-Tarski, the Homomorphism Preservation Theorem, and Bodirsky-Nesetril 2006) stated without proof in this paper. Mathlib v4.36.0 lacks formal APIs for primitive-positive and existential-positive first-order formula fragments as well as all four preservation theorems."
+    },
+    {
+     "label": "Theorem 12",
+     "why": "Theorem 12 is the cited external theorem of Kechris, Pestov, and Todorcevic (2005) characterizing the Ramsey property of an ordered homogeneous structure by extreme amenability of its automorphism group (stated without proof in this paper). Mathlib v4.36.0 lacks the pointwise-convergence topological group structure on FirstOrder.Language.Equiv and the KPT equivalence."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -368952,6 +368989,585 @@
    "reports": [],
    "result": null,
    "open": "该定理在本文第 8 节仅通过将 Sanders [Sa:2008, Lemma 6.4] 替换为 Lemma 8.1 给出证明大纲，完整证明依赖外部论文 Sanders [Sa:2008] 的整套和集长等差数列迭代框架（包括局部几乎周期性与规则 Bohr 集转换），本文未自足给出完整证明；该结果为已知真定理，小规模检验未发现反例。"
+  },
+  "A3422.claim_1": {
+   "id": "A3422.claim_1",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Lemma 13",
+   "original": "Let $G$ be an extremely amenable group, and let $H$ be an open subgroup of $G$. Then $H$ is extremely amenable.",
+   "plain": "设 $G$ 为拓扑群，$H$ 为 $G$ 的开子群（带子空间拓扑）。若 $G$ 是极顺从的（extremely amenable，即 $G$ 在任意非空紧 Hausdorff 空间上的连续作用都有不动点；按拓扑动力学的标准约定，紧流空间为非空），则 $H$ 也是极顺从的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_2": {
+   "id": "A3422.claim_2",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Lemma 19",
+   "original": "Let $\\Xi_1,\\ldots,\\Xi_m$ be ordered and Ramsey, and set $\\Xi:=\\Xi_1\\times\\cdots\\times\\Xi_m$. Let moreover a number $k\\geq 1$, an $n$-tuple $(a^1,\\ldots,a^n) \\in\\Xi$, and finite $F_i\\subseteq\\Xi_i$ be given. Then there exist finite $S_i\\subseteq\\Xi_i$ with the property that whenever the $n$-tuples in $S:=S_1\\times\\cdots\\times S_m$ of type $\\operatorname{tp}(a^1,\\ldots,a^n)$ are colored with $k$ colors, then there is a copy of $F:=F_1\\times\\cdots\\times F_m$ in $S$ on which the coloring is constant.",
+   "plain": "有序 Ramsey 乘积引理（Ordered Ramsey Product Lemma）：设 $m\\ge 1$，$\\Xi_1,\\dots,\\Xi_m$ 是有序且具有 Ramsey 性质的关系结构（即每个结构中存在一个二元关系符号解释为全序，且其有限诱导子结构龄满足 Ramsey 划分性质）。对任意 $k\\ge 1$、任意 $n$-元组 $(a^1,\\dots,a^n)\\in \\prod_{i=1}^m \\Xi_i$ 以及有限子结构 $F_i\\subseteq \\Xi_i$，存在有限子结构 $S_i\\subseteq \\Xi_i$，使得对 $S=\\prod_i S_i$ 中所有与 $(a^1,\\dots,a^n)$ 同型（即每个分量具有相同一阶型）的 $n$-元组的任意 $k$-染色，都存在 $F=\\prod_i F_i$ 在 $S$ 中的一个同构副本 $F'=\\prod_i F'_i$，使该染色在 $F'$ 上为常值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_3": {
+   "id": "A3422.claim_3",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Lemma 23",
+   "original": "Let $\\Theta$ be a structure, $m \\geq 1$, and let $R\\subseteq \\Theta^n$ be a relation which intersects precisely $m$ $n$-orbits of $\\Theta$. If a function $f \\colon \\Theta^p \\to \\Theta$ violates $R$, then $f$ generates over $\\Theta$ a function of arity $m$ which violates $R$, too.",
+   "plain": "设 $\\Theta$ 为任意一阶结构，$m\\ge 1$，$p\\ge 1$，$R\\subseteq \\Theta^n$ 为恰好与 $\\Theta$ 的 $m$ 个 $n$-轨道（在 $\\operatorname{Aut}(\\Theta)$ 作用下的轨道）相交的关系。若 $p$ 元运算 $f:\\Theta^p\\to\\Theta$ 破坏 $R$（即不保持 $R$），则 $f$ 在 $\\Theta$ 上生成（即属于包含 $\\{f\\}\\cup\\operatorname{Aut}(\\Theta)$ 的最小局部闭克隆）一个同样破坏 $R$ 的 $m$ 元运算 $g:\\Theta^m\\to\\Theta$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_4": {
+   "id": "A3422.claim_4",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Proposition 26",
+   "original": "Let $\\Theta$ be any relational structure for which $o^\\Theta(2)$ is finite. Then every minimal closed clone above $\\operatorname{End}(\\Theta)$ is generated by a function of arity at most $2\\cdot o^\\Theta(2)-1$ together with $\\operatorname{End}(\\Theta)$.",
+   "plain": "设 $\\Theta$ 为任意关系结构，其 $2$-轨道数 $o^\\Theta(2)$（依第 4.4 节本命题前后的记号与证明，$o^\\Theta(2)$ 指 $\\operatorname{Aut}(\\Theta)$ 作用在 $\\Theta^2$ 上的轨道数）有限。则每一个在 $\\operatorname{End}(\\Theta)$（作为局部闭克隆，即由 $\\operatorname{End}(\\Theta)$ 生成的局部闭克隆）之上的极小局部闭克隆，都可以由 $\\operatorname{End}(\\Theta)$ 与单个元数不超过 $2\\cdot o^\\Theta(2)-1$ 的运算共同生成。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_5": {
+   "id": "A3422.claim_5",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Lemma 8",
+   "original": "Let $\\Xi$ be ordered Ramsey, let $\\Omega$ be $\\omega$-categorical, and let $f \\colon \\Xi\\To \\Omega$ be a function. Then for all finite substructures $F\\subseteq \\Xi$ there is a copy of $F$ in $\\Xi$ on which $f$ is canonical.",
+   "plain": "设 $\\Xi$ 为有序 Ramsey 关系结构，$\\Omega$ 为 $\\omega$-范畴结构（其完全一阶理论在同构意义下有唯一可数模型），$f : \\Xi \\to \\Omega$ 为任意函数。则对 $\\Xi$ 的每个有限诱导子结构 $F \\subseteq \\Xi$，均存在 $F$ 在 $\\Xi$ 中的同构副本 $F'$，使得 $f$ 在 $F'$ 上是典范的（canonical，即保持所有正长度元组的一阶型等价性）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明需对 $F$ 中各长度元组按 $f(a)$ 在 $\\Omega$ 中的一阶型染色并迭代使用 $\\Xi$ 的有序 Ramsey 性质；为保证颜色数有限，关键步骤依赖 Ryll-Nardzewski 定理（$\\omega$-范畴推出对每个 $n\\ge 1$ 仅有有限个 $n$-型），而 Mathlib v4.36.0 尚无省略型定理与 Ryll-Nardzewski 定理。该引理为经典真命题，小有限结构与 $(\\mathbb{Q},<)$ 检验无反例。"
+  },
+  "A3422.claim_6": {
+   "id": "A3422.claim_6",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Proposition 10",
+   "original": "Let $\\Delta$ be ordered homogeneous Ramsey, and let $c_1,\\ldots,c_n\\in \\Delta$. Then $(\\Delta,c_1,\\ldots,c_n)$ is ordered homogeneous Ramsey as well.",
+   "plain": "设 $\\Delta$ 为有序、齐性且具有 Ramsey 性质的关系结构，$c_1,\\dots,c_n \\in \\Delta$ 为有限个常数。则以这 $n$ 个常数符号扩张得到的结构 $(\\Delta, c_1, \\dots, c_n)$ 仍然是有序、齐性且具有 Ramsey 性质的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "有序性直接继承，齐性已在 claim_18 证毕，且其拓扑动力学核心步骤（极顺从群的开子群仍极顺从）已在 claim_1 与 claim_19 证毕；唯独将有序齐性结构的 Ramsey 性质与其自同构群极顺从性等价起来的外部定理 Theorem 12（Kechris-Pestov-Todorcevic 2005）尚未在 Mathlib 中形式化，故标为 open；对 $(\\mathbb{Q},<)$ 加常数等标准例检验无反例。"
+  },
+  "A3422.claim_7": {
+   "id": "A3422.claim_7",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Lemma 14",
+   "original": "Let $\\Delta$ be ordered homogeneous Ramsey with finite relational signature, $f \\colon \\Delta \\To \\Delta$, and let $c_1,\\ldots,c_n\\in \\Delta$. Then $f$ generates over $\\Delta$ a function which agrees with $f$ on $\\{c_1,\\ldots,c_n\\}$ and which is canonical as a function from $(\\Delta,c_1,\\ldots,c_n)$ to $\\Delta$.",
+   "plain": "设 $\\Delta$ 为可数（按全文第 1 节与证明第 509 行的可数穷竭约定）有限关系语言下的有序齐性 Ramsey 结构，$f : \\Delta \\to \\Delta$，$c_1,\\dots,c_n \\in \\Delta$。则 $f$ 在 $\\Delta$ 上生成（即属于包含 $\\{f\\}\\cup \\operatorname{Aut}(\\Delta)$ 的最小局部闭变换幺半群）一个函数 $g : \\Delta \\to \\Delta$，满足对每个 $i$ 有 $g(c_i) = f(c_i)$，且 $g$ 作为从 $(\\Delta, c_1,\\dots,c_n)$ 到 $\\Delta$ 的映射是典范的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖 Proposition 10（claim_6，即常数扩张保持 Ramsey 性质，依赖 KPT 定理）、Lemma 8（claim_5，依赖 Ryll-Nardzewski 定理）以及有限关系语言齐性结构的量词消去与型空间有限性；因依赖上述尚未封闭证明的 claim_5 与 claim_6，标为 open；在 $(\\mathbb{Q},<)$ 上检验无反例。"
+  },
+  "A3422.claim_8": {
+   "id": "A3422.claim_8",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Lemma 16",
+   "original": "Let $\\Theta$ be a structure with a finite relational signature which is a reduct of an ordered homogeneous Ramsey structure $\\Delta$ in a finite relational signature, and let $\\N$ be a minimal closed monoid above $\\End(\\Theta)$. Then there exist constants $c_1,\\ldots,c_{n(\\Theta)}\\in \\Delta$ and a function $f$ which is canonical as a function from $(\\Delta,c_1,\\ldots,c_{n(\\Theta)})$ to $\\Delta$ such that $\\N$ is generated by $\\End(\\Theta)$ and $f$.",
+   "plain": "设 $\\Theta$ 为有限关系语言下的结构，它是可数有限关系语言有序齐性 Ramsey 结构 $\\Delta$ 的约化（reduct），且 $\\mathcal{N}$ 是 $\\operatorname{End}(\\Theta)$ 之上的极小局部闭幺半群。则存在常数 $c_1,\\dots,c_{n(\\Theta)} \\in \\Delta$（其中 $n(\\Theta)$ 为 $\\Theta$ 关系元数上确界）及从 $(\\Delta, c_1,\\dots,c_{n(\\Theta)})$ 到 $\\Delta$ 的典范函数 $f$，使得 $\\mathcal{N}$ 由 $\\operatorname{End}(\\Theta)$ 与 $f$ 共同生成。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明先任取 $g \\in \\mathcal{N} \\setminus \\operatorname{End}(\\Theta)$ 找到其破坏某关系的元组 $(c_1,\\dots,c_{n(\\Theta)})$，再直接调用 Lemma 14（claim_7）将 $g$ 典范化并结合极小性（claim_20）完成；因直接依赖尚未封闭证明的 claim_7，标为 open；无反例。"
+  },
+  "A3422.claim_9": {
+   "id": "A3422.claim_9",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Proposition 17",
+   "original": "Let $\\Theta$ be a finite relational signature reduct of an ordered homogeneous finite relational signature Ramsey structure $\\Delta$. Then there are finitely many minimal closed monoids above $\\End(\\Theta)$, and every closed monoid containing $\\End(\\Theta)$ contains a minimal one.",
+   "plain": "按印刷版形式化 Proposition 17：设 $\\Theta$ 为可数有限关系语言有序齐性 Ramsey 结构 $\\Delta$ 的有限关系语言约化，则 $\\operatorname{End}(\\Theta)$ 之上仅有有限多个极小局部闭幺半群，并且每一个包含 $\\operatorname{End}(\\Theta)$（原文印刷为非严格包含 $\\operatorname{End}(\\Theta) \\subseteq \\mathcal{M}$）的局部闭幺半群都包含至少一个 $\\operatorname{End}(\\Theta)$ 之上的极小局部闭幺半群。该印刷版陈述不成立：取单元素有序齐性 Ramsey 结构 $\\Delta = \\Theta = (\\{\\star\\}, \\emptyset)$ 及 $\\mathcal{M} = \\operatorname{End}(\\Theta)$（它是包含自身的局部闭幺半群），按 Definition 15 任何 $\\operatorname{End}(\\Theta)$ 之上的极小局部闭幺半群 $\\mathcal{N}$ 必须真包含 $\\operatorname{End}(\\Theta)$（$\\operatorname{End}(\\Theta) \\subsetneq \\mathcal{N}$），从而不可能满足 $\\mathcal{N} \\subseteq \\operatorname{End}(\\Theta)$（原文此处漏写了 properly）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_10": {
+   "id": "A3422.claim_10",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Lemma 21",
+   "original": "Let $\\Delta$ be ordered homogeneous Ramsey with finite relational signature, and let $f \\colon \\Delta^m\\To \\Delta$. Let moreover finite tuples $c_1=(c_1^1,\\ldots,c_1^{n_1}),\\ldots,c_m=(c_m^1,\\ldots,c_m^{n_m})$ of constants in $\\Delta$ be given. Then $f$ generates over $\\Delta$ an $m$-ary operation $g$ on $\\Delta$ which is canonical as a function from $(\\Delta,c_1)\\mult\\cdots\\mult(\\Delta,c_m)$ to $\\Delta$ and which agrees with $f$ on all tuples $(c_1^{j_1},\\ldots,c_m^{j_m})$.",
+   "plain": "设 $\\Delta$ 为可数有限关系语言有序齐性 Ramsey 结构，$m \\ge 1$，$f : \\Delta^m \\to \\Delta$，给定有限常数元组 $c_1,\\dots,c_m$（长度分别为 $n_1,\\dots,n_m$）。则 $f$ 在 $\\Delta$ 上生成（属于包含 $\\{f\\}\\cup \\operatorname{Aut}(\\Delta)$ 的最小局部闭克隆）一个 $m$ 元运算 $g : \\Delta^m \\to \\Delta$，它在乘积结构 $(\\Delta,c_1)\\times\\cdots\\times(\\Delta,c_m) \\to \\Delta$ 上是典范的，且在所有元组 $(c_1^{j_1},\\dots,c_m^{j_m})$ 上与 $f$ 取值相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明将已证毕的有序 Ramsey 乘积引理 Lemma 19（claim_2）与 Proposition 10（claim_6，常数扩张保持 Ramsey 性质）及 Lemma 14 的可数穷竭典范化构造相结合；因依赖尚未封闭证明的 claim_6（KPT 定理）及量词消去/有限型数，标为 open；无反例。"
+  },
+  "A3422.claim_11": {
+   "id": "A3422.claim_11",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Proposition 24",
+   "original": "Let $\\Theta$ be a finite relational signature reduct of an ordered homogeneous Ramsey structure $\\Delta$ with finite relational signature. Then there are finitely many minimal closed clones above $\\Pol(\\Theta)$, and every closed clone containing $\\Pol(\\Theta)$ contains a minimal one.",
+   "plain": "按印刷版形式化 Proposition 24：设 $\\Theta$ 为可数有限关系语言有序齐性 Ramsey 结构 $\\Delta$ 的有限关系语言约化，则 $\\operatorname{Pol}(\\Theta)$ 之上仅有有限多个极小局部闭克隆，并且每一个包含 $\\operatorname{Pol}(\\Theta)$（原文印刷为非严格包含 $\\operatorname{Pol}(\\Theta) \\subseteq \\mathcal{C}$）的局部闭克隆都包含至少一个 $\\operatorname{Pol}(\\Theta)$ 之上的极小局部闭克隆。该印刷版陈述不成立：取单元素有序齐性 Ramsey 结构 $\\Delta = \\Theta = (\\{\\star\\}, \\emptyset)$ 及 $\\mathcal{C} = \\operatorname{Pol}(\\Theta)$（它是包含自身的局部闭克隆），按 Definition 22 任何 $\\operatorname{Pol}(\\Theta)$ 之上的极小局部闭克隆 $\\mathcal{D}$ 必须真包含 $\\operatorname{Pol}(\\Theta)$（$\\operatorname{Pol}(\\Theta) \\subsetneq \\mathcal{D}$），从而不可能满足 $\\mathcal{D} \\subseteq \\operatorname{Pol}(\\Theta)$（原文此处漏写了 properly）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_12": {
+   "id": "A3422.claim_12",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Section 3, line 284",
+   "original": "Clearly, when $\\Theta$ is a reduct of a structure $\\Delta$, then $\\Aut(\\Theta)\\supseteq\\Aut(\\Delta)$.",
+   "plain": "若关系结构 $\\Theta$ 是同域结构 $\\Delta$ 的约化（所有关系在 $\\Delta$ 中一阶可定义），则 $\\operatorname{Aut}(\\Delta) \\subseteq \\operatorname{Aut}(\\Theta)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_13": {
+   "id": "A3422.claim_13",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Section 3, line 288",
+   "original": "Observe that a permutation $\\alpha$ acting on the domain of a structure $\\Theta$ is an automorphism iff both $\\alpha$ and its inverse preserve all relations of $\\Theta$.",
+   "plain": "对任意关系结构 $\\Theta$ 及其论域上的置换 $\\alpha$，$\\alpha$ 是 $\\Theta$ 的自同构当且仅当 $\\alpha$ 与 $\\alpha^{-1}$ 均保持 $\\Theta$ 的所有关系。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_14": {
+   "id": "A3422.claim_14",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Section 4.1, line 322",
+   "original": "every canonical function from $\\Xi$ to $\\Omega$ does define a function from $S^{\\Xi}$ to $S^{\\Omega}$ [which respects the sorts, i.e., $n$-types are sent to $n$-types].",
+   "plain": "任意从结构 $\\Xi$ 到 $\\Omega$ 的典范函数 $f$ 都诱导一个保类（将 $n$-型映为 $n$-型）的型映射 $\\sigma : S^{\\Xi} \\to S^{\\Omega}$，满足对所有 $n\\ge 1$ 及 $n$-元组 $a$ 有 $\\operatorname{tp}^{\\Omega}(f(a)) = \\sigma_n(\\operatorname{tp}^{\\Xi}(a))$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_15": {
+   "id": "A3422.claim_15",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Section 4.2, line 373 (End monoid)",
+   "original": "The set $\\End(\\Delta)$ of endomorphisms of a structure $\\Delta$ forms a transformation monoid, i.e., it is closed under composition $f\\circ g$ and contains the identity function $\\id$. Moreover, it is closed (also called locally closed or local) in the topological sense.",
+   "plain": "任意结构 $\\Delta$ 的自同态集 $\\operatorname{End}(\\Delta)$ 包含恒等映射、对复合封闭，且在离散乘积拓扑下局部闭，因此是一个局部闭变换幺半群。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_16": {
+   "id": "A3422.claim_16",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Section 4.2, line 373 (monoid preservation)",
+   "original": "This implies that if a set $\\F$ of functions from $D$ to $D$ preserves a set of given relations, then so does the smallest closed monoid containing $\\F$.",
+   "plain": "若函数族 $\\mathcal{F} \\subseteq D^D$ 中的每个映射都保持给定关系 $R \\subseteq D^r$，则包含 $\\mathcal{F}$ 的最小局部闭变换幺半群中的每个映射也保持 $R$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_17": {
+   "id": "A3422.claim_17",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Section 4.2, lines 385-388",
+   "original": "Note that every operation $f \\colon D \\To D$ generates an operation $g$ over $\\Delta$ that is canonical as a function from $\\Delta$ to $\\Delta$, namely the identity operation.",
+   "plain": "对任意结构 $\\Delta$ 与函数 $f : \\Delta \\to \\Delta$，恒等映射 $\\operatorname{id}$ 既属于 $f$ 在 $\\Delta$ 上生成的局部闭幺半群，又是从 $\\Delta$ 到 $\\Delta$ 的典范函数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_18": {
+   "id": "A3422.claim_18",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Section 4.3, line 407",
+   "original": "We remark that it is easy to see that the expansion of any homogeneous structure by finitely many constants is again homogeneous.",
+   "plain": "将任意齐性关系结构 $\\Delta$ 用有限个常数 $c_1,\\dots,c_n \\in \\Delta$ 扩张后，所得结构 $(\\Delta, c_1,\\dots,c_n)$ 仍然是齐性的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_19": {
+   "id": "A3422.claim_19",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Section 4.3, line 420",
+   "original": "Note that the automorphism group of $(\\Delta,c_1,\\ldots,c_n)$ is an open subgroup of $\\Aut(\\Delta)$.",
+   "plain": "在论域取离散拓扑所诱导的逐点收敛拓扑下，固定有限个常数 $c_1,\\dots,c_n \\in \\Delta$ 的自同构子群 $\\operatorname{Aut}(\\Delta, c_1,\\dots,c_n)$ 是 $\\operatorname{Aut}(\\Delta)$ 的开子群。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_20": {
+   "id": "A3422.claim_20",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Section 4.4, line 528",
+   "original": "Clearly, every minimal monoid above $\\M$ is generated by a single function together with $\\M$.",
+   "plain": "若局部闭幺半群 $\\mathcal{N}$ 是 $\\mathcal{M}$ 之上的极小闭幺半群，则存在 $f \\notin \\mathcal{M}$ 使得 $\\mathcal{N}$ 由 $\\mathcal{M} \\cup \\{f\\}$ 生成。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_21": {
+   "id": "A3422.claim_21",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Section 4.5, line 583",
+   "original": "Denote the set of all polymorphisms of $\\Delta$ by $\\Pol(\\Delta)$. Irrespectively of the structure $\\Delta$, this set contains all finitary projections and is closed under composition. ... In addition, the clone $\\Pol(\\Delta)$ is a closed subset ... This means that if a set $\\F$ of finitary functions on a domain $D$ preserves a set of given relations, then so does the smallest closed clone containing $\\F$.",
+   "plain": "对任意结构 $\\Delta$，多态克隆 $\\operatorname{Pol}(\\Delta)$ 是局部闭克隆；且若有限元运算族 $\\mathcal{F}$ 保持某关系 $R$，则包含 $\\mathcal{F}$ 的最小局部闭克隆中的所有运算也都保持 $R$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_22": {
+   "id": "A3422.claim_22",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Section 4.5, line 602",
+   "original": "Every minimal closed clone above $\\C$ is generated by $\\C$ plus a single function $f$ outside $\\C$.",
+   "plain": "若局部闭克隆 $\\mathcal{D}$ 是 $\\mathcal{C}$ 之上的极小闭克隆，则存在某个正元数运算 $f \\notin \\mathcal{C}$ 使得 $\\mathcal{D}$ 由 $\\mathcal{C}$ 与 $f$ 共同生成。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3422.claim_23": {
+   "id": "A3422.claim_23",
+   "form": "A3422",
+   "paper": "1012.2381",
+   "user": "lizaixi01",
+   "label": "Section 4.5, line 640",
+   "original": "Observe that in Proposition 26, if $\\Theta$ is a reduct of a structure $\\Delta$, we can also write $2\\cdot o^\\Delta(2)-1$ for the arity bound if we wish to have a bound which is independent of $\\Theta$, since $\\Delta$ has at least as many $2$-orbits as $\\Theta$.",
+   "plain": "若关系结构 $\\Theta$ 是 $\\Delta$ 的约化且 $\\Delta$ 仅有有限个 $2$-轨道，则 $\\Theta$ 也仅有有限个 $2$-轨道且 $o^\\Theta(2) \\le o^\\Delta(2)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3422,
+    "at": "2026-12-14T00:52:02Z",
+    "module": "Audit.A3422",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }
