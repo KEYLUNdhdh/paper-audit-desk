@@ -81049,6 +81049,143 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A3443.claim_16"
+  },
+  "A3675": {
+   "id": "A3675",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "issue": 3675,
+   "at": "2026-12-14T10:43:09Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Theorem 1 (thm:fedavg, FedAvg convergence rates)",
+     "why": "结论给出 FedAvg 输出的期望误差上界Õ(...)与 O(...)，分强凸/一般凸/非凸三种情形，依赖 FedAvg 算法迭代、β-光滑与异质性假设 (asm:heterogeneity)、随机梯度方差 σ²、客户端数 N/S、步长 η_l/η_g。Mathlib 没有 FedAvg 算法、β-光滑/μ-强凸的函数类、随机梯度方差假设与 Õ/O 复杂度记号的定义，无法忠实陈述。"
+    },
+    {
+     "label": "Theorem 2 (thm:lowerbound, FedAvg lower bound)",
+     "why": "结论：对任意 G,μ>0 存在满足强凸与异质性假设的函数使 FedAvg 误差 ≥ Ω(G²/(μR²))。依赖 FedAvg 迭代、强凸函数族、异质性假设与 Ω 下界记号，Mathlib 均无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Theorem 3 (thm:convergence, SCAFFOLD convergence rates)",
+     "why": "结论给出 SCAFFOLD (COVFEFE) 输出的期望误差上界，含 σ²/(μKSε)+β/μ+N/S 等项，依赖 SCAFFOLD 算法、控制变量 c^r/c_i^r、β-光滑与强凸假设、客户端采样与 Õ/O 记号，Mathlib 无这些对象，无法忠实陈述。"
+    },
+    {
+     "label": "Theorem 4 (thm:interpolation, SCAFFOLD with Hessian similarity)",
+     "why": "结论：β-光滑二次函数且 Hessian 相似度 δ 有界时 SCAFFOLD 的误差上界含 (β+δK)/(μK) 等项。依赖 Hessian 相似性假设 (asm:hessian-similarity)、二次函数、SCAFFOLD 迭代与复杂度记号，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (linear convergence rate, lem:constant)",
+     "why": "关于非负序列 d_r 的线性收敛递推界，含 w_r=(1-μη)^(1-r)、W_R、η≤η_max≤1/μ、R≥1/(2η_max μ) 及常数 c，给出 min{d_0, ...} 型上界。Mathlib 没有该递推框架与复杂度记号，且涉及的带负指数权重与所证具体不等式无现成结论，无法照印刷版忠实写出。"
+    },
+    {
+     "label": "Lemma (sub-linear convergence rate, lemma:general)",
+     "why": "关于非负序列的次线性递推界 Ψ_R ≤ d_0/(η_max(R+1))+2√(c1 d0)/√(R+1)+2(d0/(R+1))^(2/3)c2^(1/3)。该具体不等式链与递推框架在 Mathlib 无对应结论，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (separating mean and variance, lem:independent)",
+     "why": "关于 τ 个 R^d 随机向量（不必独立）的 E[||sum Xi||²] 上界，分一般情形 τ²σ² 与鞅差序列情形 2τσ²，依赖条件期望 E[Xi|Xi-1,...]、鞅差序列与随机向量的期望范数；Mathlib 的条件期望/鞅框架与该具体方差分解不等式无对应定理，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (perturbed strong convexity, lem:magic)",
+     "why": "对 β-光滑 μ-强凸函数 h 的不等式 <∇h(x), z-y> ≥ h(z)-h(y)+(μ/4)||y-z||²-β||z-x||²。Mathlib 没有 β-光滑/μ-强凸函数类与梯度 ∇h 的该不等式结论，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (contractive mapping, lem:contractive)",
+     "why": "对光滑强凸 h、η≤1/β，||x-η∇h(x)-y+η∇h(y)||² ≤ (1-μη)||x-y||²。依赖光滑/强凸函数类与梯度收缩结论，Mathlib 无对应定义与定理，无法忠实写出。"
+    },
+    {
+     "label": "Theorem (FedAvg full, thm:fedavg-full)",
+     "why": "FedAvg 收敛率的完整版本，依赖 FedAvg 算法、异质性假设、步长与复杂度记号，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (one round progress, lem:fedavg-progress)",
+     "why": "FedAvg 单轮进展不等式，含客户端更新与漂移量，依赖 FedAvg 迭代定义与光滑/强凸假设，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (bounded drift, lem:fedavg-error-bound)",
+     "why": "FedAvg 客户端漂移上界，依赖 FedAvg 迭代与异质性界 G,B，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Theorem (lower bound full)",
+     "why": "下界定理完整版本：存在强凸函数使 FedAvg 误差 ≥ Ω(min{f(x0)-f*,G²/(μR²)})，依赖一维构造函数族、FedAvg 与 Ω 记号，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (tedious computations, lem:tedious-computations)",
+     "why": " FedAvg 下界证明中的数列计算引理，含 (1-2μη_r)^K 递推与 x_r ≥ c·min(x0,G/(μR))，依赖该特定递推与 Ω 记号，Mathlib 无对应结论，无法忠实写出。"
+    },
+    {
+     "label": "Theorem (SCAFFOLD full, thm:convergence-full)",
+     "why": "SCAFFOLD 收敛率完整版本，依赖控制变量、客户端采样、光滑/强凸假设与复杂度记号，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (server variance sample, lem:server-variance-sample)",
+     "why": "SCAFFOLD 服务端方差上界，依赖客户端采样随机变量、条件期望与方差假设 (asm:variance)，Mathlib 无对应定义与定理，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (control error sample, lem:control-error-sample)",
+     "why": "SCAFFOLD 控制变量误差界，依赖控制变量 c^r/c_i^r 与采样、方差假设，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (drift bound sampling, lem:drift-bound-sampling)",
+     "why": "带客户端采样的漂移上界，依赖 SCAFFOLD 迭代、采样与异质性界，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (progress sample, lem:progress-sample)",
+     "why": "带采样的单轮进展不等式，依赖 SCAFFOLD 迭代与采样方差分解，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (non-convex variance sample, lem:non-convex-variance-sample)",
+     "why": "非凸情形的采样方差界，依赖非凸光滑函数类与采样方差假设，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (non-convex control error sample, lem:non-convex-control-error-sample)",
+     "why": "非凸情形的控制变量误差界，依赖非凸 SCAFFOLD 迭代与控制变量，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (non-convex drift bound sampling, lem:nonconvex-drift-bound-sampling)",
+     "why": "非凸情形带采样的漂移界，依赖非凸 SCAFFOLD 迭代与异质性界，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (non-convex progress sample, lem:non-convex-progress-sample)",
+     "why": "非凸情形带采样的单轮进展不等式，依赖非凸 SCAFFOLD 迭代与方差分解，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Theorem (interpolation full, thm:interpolation-full)",
+     "why": "Hessian 相似情形下 SCAFFOLD 收敛率完整版本，依赖 Hessian 相似性假设、二次函数、SCAFFOLD 迭代与复杂度记号，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (average variance, lem:avg-variance)",
+     "why": "对二次函数与方差假设，E_{r-1}||∇f(x_k^r)||² ≤ (1/N)Σ||∇f(E[x_i,k^r])||²+(1/N²)ΣE||∇f(y_i,k^r)||²，依赖二次函数、条件期望、SCAFFOLD 迭代 (eqn:covfefe) 与梯度，Mathlib 无对应定义与定理，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (averaging value, lem:averaging-value)",
+     "why": "对 δ-general-convex f 的平均值下界不等式，依赖 δ-一般凸性、条件期望与 SCAFFOLD 平均迭代定义，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (interpolation drift, lem:interp-drift)",
+     "why": "插值情形下 SCAFFOLD 客户端漂移界，依赖 Hessian 相似性、二次函数与 SCAFFOLD 迭代，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (interpolation variance, lem:interp-variance)",
+     "why": "插值情形的方差界，依赖 Hessian 相似性、二次函数、条件期望与 SCAFFOLD 迭代，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (interpolation one step, lem:interp-onestep)",
+     "why": "插值情形单步进展不等式，依赖 Hessian 相似性、二次函数与 SCAFFOLD 迭代，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (interpolation one round, lem:interp-one-round)",
+     "why": "插值情形单轮进展不等式，依赖 Hessian 相似性、二次函数与 SCAFFOLD 迭代，Mathlib 无对应对象，无法忠实写出。"
+    }
+   ],
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -552603,6 +552740,34 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3675.claim_1": {
+   "id": "A3675.claim_1",
+   "form": "A3675",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma (relaxed triangle inequality, appendix lem:norm-sum)",
+   "original": "Let {v_1,...,v_tau} be tau vectors in R^d. Then: (1) ||v_i + v_j||^2 <= (1+a)||v_i||^2 + (1+1/a)||v_j||^2 for any a>0, and (2) ||sum_{i=1}^tau v_i||^2 <= tau * sum_{i=1}^tau ||v_i||^2.",
+   "plain": "对任意维度 d 与个数 τ，取 τ 个 R^d 向量：第一条，任意 a>0 时两向量之和的范数平方不超过 (1+a)||vi||^2+(1+1/a)||vj||^2；第二条，τ 个向量之和的范数平方不超过 τ 乘以各自范数平方之和。照印刷版两条都写，d 与 τ 均量化。证明用恒等式 ||sqrt(a)v - (1/sqrt(a))w||^2>=0 与 Cauchy-Schwarz。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3675,
+    "at": "2026-12-14T10:43:09Z",
+    "module": "Audit.A3675",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
   }
  }
 }
