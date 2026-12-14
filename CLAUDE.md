@@ -13,7 +13,7 @@
 
 - [AGENTS.md](AGENTS.md)：对 Agent 友好的硬性要求（一个命令走完一件事、`--json`、退出码、`mine` 集中查状态等）。改 `tools/desk.py`、机器人回复或流程时必须守住。
 - [AUDIT_STANDARD.md](AUDIT_STANDARD.md)：L0–L4 证据等级。涉及学术信用，**只有 Lean 才算确认**。L2 以下不能写「确认」「论文错了」。
-- [docs/LEAN_PROCESS.md](docs/LEAN_PROCESS.md)：Lean 流程。参与者只交一次，审核、第二版、等价、定性、核对版本、重算都由审计台 AI（`desk-ai`）在 CI 里自动做。
+- [docs/LEAN_PROCESS.md](docs/LEAN_PROCESS.md)：Lean 流程。参与者分两步交：先交陈述，冻结后再用 `solve` 批量交证明和反例；审核、第二版、等价、定性、核对版本、重算都由审计台 AI（`desk-ai`）在 CI 里自动做。
 - [docs/DEPLOY_WEB.md](docs/DEPLOY_WEB.md)：前端发布（`main` 放源码和数据，`gh-pages` 放线上站点）。
 
 ## 几条容易弄错的事实
