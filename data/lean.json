@@ -59201,6 +59201,63 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3420": {
+   "id": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "issue": 3420,
+   "at": "2026-12-14T00:50:09Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "No numbered Theorem/Lemma/Proposition/Corollary environments in the paper",
+     "why": "This mathematical-physics survey contains zero numbered Theorem, Lemma, Proposition, or Corollary environments; all cleanly statable combinatorial/integral identities and printed Watson/hypergeometric/4D errors are formalized in claims 1-18, and remaining equation groups are accounted for below."
+    },
+    {
+     "label": "Appendix A, Eqs. (52)-(53) (Appell symmetric square ODE reduction)",
+     "why": "Cited 1880 background ODE result recalled informally without specifying the domain (in Section 1.3 Eq. (19) the paper applies it to meromorphic Fuchsian ODEs with singular points such as x = 0, 1, 9, not global functions on R), base field (R vs C), or regularity class (C^1/C^3 vs analytic/meromorphic); formalizing it in Lean requires adding unstated global domain and differentiability hypotheses that alter the printed statement, and Mathlib v4.36.0 lacks meromorphic Fuchsian ODE solution-space theory."
+    },
+    {
+     "label": "Eqs. (1)-(2), (8), (13), (34), (36), (40), (42) (LGF and generating function definitions)",
+     "why": "These equations are definitions of lattice Green functions P(l;z), P(0;z), return-number expansions a_n, and multinomial generating functions Z_d(x^2), rather than mathematical propositions to be proved or refuted."
+    },
+    {
+     "label": "Eqs. (3)-(5), (12), Section 1.2 elliptic-integral LGF evaluations, and Section 4 Joyce R(xi) relations",
+     "why": "Cannot be stated faithfully in Lean 4 + Mathlib v4.36.0: Mathlib lacks complete elliptic integrals K(k) and their analytic continuation, and line 58 prints K(k)=(pi/2)*2F1(1/2,1/2;1;k) (parameter convention) while Eqs. (3)-(5) and (12) use modulus k, making K(k) ambiguous without fixing conventions."
+    },
+    {
+     "label": "Eq. (35), lines 471-473, lines 615-618, Section 3 constant-term formulas",
+     "why": "Eq. (35) uses undefined extraction notation [(2dz)^{2n}]P_d(0;z) (the concrete d=3,5 identities are formalized in claim_14 and claim_17); line 471 prints an ill-typed 2F1 with 3 upper parameters; lines 615-618 and Section 3 constant-term formulas rely on Laurent polynomial constant-term extraction operators CT not present in Mathlib v4.36.0."
+    },
+    {
+     "label": "Eqs. (18)-(20), (22)-(23), (31)-(33), (54)-(58), Section 2.1-2.5 Calabi-Yau ODEs and Appendix A-B",
+     "why": "Cannot be stated faithfully in Lean 4 + Mathlib v4.36.0: Mathlib lacks Heun functions, Fuchsian ODE theory (indicial equations, MUM, monodromy), Calabi-Yau mirror maps, Yukawa couplings, instanton numbers, Picard-Fuchs operators, and Yifan-Yang Wronskians; Eq. (33) has unbound n vs d."
+    },
+    {
+     "label": "Eqs. (24)-(30) (Ramanujan-type 1/pi series) and Section 1.1 s.c. Watson integral (lines 123, 128)",
+     "why": "Cited background evaluations from [R09, R14, BB87, Z07, GZ77, BZ92] rather than paper proofs; Eq. (30) states an informal template with unspecified algebraic numbers and Fuchsian ODEs, and the remaining series/s.c. integral depend on modular forms and Mahler measure absent from Mathlib."
+    },
+    {
+     "label": "Eqs. (38), (41), (46) (Modified Bessel function I_0, K_0 integral identities)",
+     "why": "Cannot be stated faithfully in Lean 4 + Mathlib v4.36.0: Mathlib lacks definitions and integral theory for the modified Bessel functions I_0(z) and K_0(z) and Bessel function J_0(z)."
+    },
+    {
+     "label": "Eqs. (43)-(45) and line 622 (Abel transform and printed improper integrals)",
+     "why": "Eq. (43) prints upper integration limits infinity instead of pi (divergent integral; Bochner integral in Lean returns junk value 0), and line 622 likewise prints int_0^infty cos^{2n}(x) dx; Eqs. (44)-(45) depend on Eq. (43) and unspecified domain of analyticity for Z_d and P_d."
+    },
+    {
+     "label": "Eqs. (48)-(51) and Section 3.1 (Mahler measure, elliptic curve L-functions, Rogers 3F2 identities)",
+     "why": "Cannot be stated faithfully in Lean 4 + Mathlib v4.36.0: Mathlib lacks multivariate logarithmic Mahler measure contour integrals on T^3, elliptic curve L-functions L(E,s) of conductor 15, and generalized hypergeometric 3F2/5F4 analytic transformation theory."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -367768,6 +367825,510 @@
    "reports": [],
    "result": null,
    "open": "结论本身为真（无反例；已对 s ∈ {2,3,4,6} 及 n ≤ 50 数值验证）：渐近下界 exp((1-ε)k log k) ≤ l 可由已证的 claim_6 (Theorem 5，给出 l ≥ ∏_{i=1}^{k-1} p_i ≥ (k-1)!) 与阶乘下界推出，显式非渐近上界 l ≤ s ∏ p_i^{(s)}（对充分大的 s，乃至全部 s ≥ 2）由 claim_3 (Theorem 4) 与 claim_5 (Proposition 1) 推广至任意有限基域 F = 𝔽_q 给出；证明仅卡在固定 s 时的渐近上界 s ∏_{i=0}^{n-1} p_i^{(s)} ≤ exp((1+ε) n log n)，该步依赖算术级数中的素数定理（PNT in Arithmetic Progressions，用于给出 π(x; s, 1) 的定量下界以控制第 n 个模 s 余 1 素数的增长），Mathlib v4.36.0 尚未形式化该解析数论定理。"
+  },
+  "A3420.claim_1": {
+   "id": "A3420.claim_1",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (9) (Section 1, honeycomb lattice a_{2n} binomial identity)",
+   "original": "For the honeycomb lattice, $a_{2n} = \\sum_{j+k+l=n} \\left(\\frac{n!}{j!k!l!}\\right)^2 = \\sum_{j=0}^n \\binom{n}{j}^2 \\binom{2j}{j}$.",
+   "plain": "对任意自然数 n，三项式系数平方和 ∑_{j+k+l=n} (n! / (j! k! l!))² 等于 ∑_{j=0}^n C(n, j)² C(2j, j)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_2": {
+   "id": "A3420.claim_2",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (10) (Section 1, square lattice a_{2n} binomial identity)",
+   "original": "For the square lattice, $a_{2n} = \\binom{2n}{n} \\sum_{j+k=n} \\left(\\frac{n!}{j!k!}\\right)^2 = \\binom{2n}{n}^2$.",
+   "plain": "对任意自然数 n，C(2n, n) · ∑_{j+k=n} (n! / (j! k!))² 等于 C(2n, n)²。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_3": {
+   "id": "A3420.claim_3",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (14) (Section 1.2, 3D diamond lattice a_{2n}^{(d)} binomial identity)",
+   "original": "For the diamond lattice, $a_{2n}^{(d)} = \\sum_{j+k+l+m=n} \\left(\\frac{n!}{j!k!l!m!}\\right)^2 = \\sum_{j=0}^n \\binom{n}{j}^2 \\binom{2j}{j} \\binom{2n-2j}{n-j}$.",
+   "plain": "对任意自然数 n，四项式系数平方和 ∑_{j+k+l+m=n} (n! / (j! k! l! m!))² 等于 ∑_{j=0}^n C(n, j)² C(2j, j) C(2n - 2j, n - j)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_4": {
+   "id": "A3420.claim_4",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Section 2.2, multinomial square-sum recurrence (line 475)",
+   "original": "However in [GP93] I give the recurrence $S_n^{(d)} = \\sum_{m=0}^n \\binom{n}{m}^2 S_m^{(d-1)}$, where $S_n^{(d)} = \\sum_{k_1+k_2+\\ldots+k_d=n} \\left(\\frac{n!}{k_1!k_2!\\ldots k_d!}\\right)^2$.",
+   "plain": "对任意维数 d ≥ 2 与任意自然数 n，d 元多项式系数平方和 S_n^{(d)} = ∑_{k_1+...+k_d=n} (n! / (k_1!...k_d!))² 满足递推式 S_n^{(d)} = ∑_{m=0}^n C(n, m)² S_m^{(d-1)}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_5": {
+   "id": "A3420.claim_5",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (39) (Section 2.3, 5D multinomial double-sum identity)",
+   "original": "$a_n = \\sum_{k_1+k_2+\\ldots+k_5=n} \\left(\\frac{n!}{k_1!k_2!\\ldots k_5!}\\right)^2 = \\sum_{k_1=0}^n \\sum_{k_2=0}^{n-k_1} \\left(\\frac{n!}{k_1!k_2!(n-k_1-k_2)!}\\right)^2 \\binom{2k_1}{k_1} \\binom{2k_2}{k_2}$.",
+   "plain": "对任意自然数 n，五元多项式系数平方和 ∑_{k_1+...+k_5=n} (n! / (k_1!...k_5!))² 等于双重和 ∑_{k_1=0}^n ∑_{k_2=0}^{n-k_1} (n! / (k_1! k_2! (n-k_1-k_2)!))² C(2k_1, k_1) C(2k_2, k_2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_6": {
+   "id": "A3420.claim_6",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Section 2.4, Wallis integral identity (line 570)",
+   "original": "$\\frac{2}{\\pi} \\int_0^1 \\frac{t^{2n}}{\\sqrt{1-t^2}} dt = \\frac{1}{4^n} \\binom{2n}{n}$.",
+   "plain": "对任意自然数 n，(2 / π) ∫_0^1 t^{2n} / √(1 - t²) dt 等于 (1 / 4^n) C(2n, n)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_7": {
+   "id": "A3420.claim_7",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (21) (Section 1.3, 3D b.c.c. LGF hypergeometric formula)",
+   "original": "For the body-centred cubic lattice one has $P(\\vec{0};z) = \\frac{1}{\\pi^3} \\int_0^\\pi \\int_0^\\pi \\int_0^\\pi \\frac{dk_1 dk_2 dk_3}{1 - z(\\cos k_1 \\cos k_2 \\cos k_3)}$ (Section 1.2). For the b.c.c. lattice the reduction to a second order ODE results in the simpler solution in terms of the hypergeometric function, $P_{bcc}(z)=[{}_2F_1(1/4,-1/4;1;z^2)]^2$ (Eq. 21).",
+   "plain": "对任意满足 |z| < 1 的实数 z，三维体心立方晶格格林函数 P_{bcc}(z) = (1/π³) ∫_0^π ∫_0^π ∫_0^π (1 - z cos k₁ cos k₂ cos k₃)⁻¹ dk₁ dk₂ dk₃ 等于超几何级数 [{}_2F_1(1/4, -1/4; 1; z²)]²。印刷版将第二个参数 1/4 误印为 -1/4，导致该等式不成立（例如 z = 1/2 时左端 ≥ 1，而右端因所有高阶项为负而满足 < (63/64)² < 1）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_8": {
+   "id": "A3420.claim_8",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Section 1.1, 3D b.c.c. Watson integral (line 124)",
+   "original": "$P(\\vec{0};1)_{bcc} = \\frac{1}{(2\\pi)^3} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\frac{dk_1 dk_2 dk_3}{1 - \\cos k_1 \\cos k_2 \\cos k_3} = \\frac{1}{2^{14/3}\\pi^4}[\\Gamma(1/4)]^4$.",
+   "plain": "三维体心立方晶格 Watson 积分 (1/(2π)³) ∫_{-π}^π ∫_{-π}^π ∫_{-π}^π (1 - cos k₁ cos k₂ cos k₃)⁻¹ dk₁ dk₂ dk₃ 等于 (1 / (2^{14/3} π⁴)) Γ(1/4)⁴。按印刷版系数 1/(2^{14/3} π⁴)（应为 1/(4π³)），右端约 0.0698 < 16/81 < 1，而左端可积且 ≥ 1，故印刷版等式不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_9": {
+   "id": "A3420.claim_9",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Section 1.1, 3D f.c.c. Watson integral (line 125)",
+   "original": "$P(\\vec{0};1)_{fcc} = \\frac{1}{(2\\pi)^3} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\frac{dk_1 dk_2 dk_3}{1 - \\frac{1}{3}(\\cos k_1 \\cos k_2 + \\cos k_2 \\cos k_3 + \\cos k_1 \\cos k_3)} = \\frac{9}{4\\pi^3}[\\Gamma(1/3)]^6$.",
+   "plain": "三维面心立方晶格 Watson 积分 (1/(2π)³) ∫_{-π}^π ∫_{-π}^π ∫_{-π}^π (1 - (1/3)(cos k₁ cos k₂ + cos k₂ cos k₃ + cos k₁ cos k₃))⁻¹ dk₁ dk₂ dk₃ 等于 (9 / (4 π³)) Γ(1/3)⁶。印刷版遗漏了因子 1/(2^{14/3} π) 等常数导致右端约 26.82 > 17.5，而左端可积且 ≤ 16，故印刷版等式不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_10": {
+   "id": "A3420.claim_10",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Section 1.1, 3D diamond Watson integral (line 122)",
+   "original": "$P(\\vec{0};1)_{diamond} = \\frac{1}{(2\\pi)^3} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\frac{dk_1 dk_2 dk_3}{1 - \\frac{1}{4}(1 + \\cos k_1 \\cos k_2 + \\cos k_2 \\cos k_3 + \\cos k_1 \\cos k_3)} = \\frac{3}{\\pi^3}[\\Gamma(1/3)]^6$.",
+   "plain": "三维金刚石晶格 Watson 积分 (1/(2π)³) ∫_{-π}^π ∫_{-π}^π ∫_{-π}^π (1 - (1/4)(1 + cos k₁ cos k₂ + cos k₂ cos k₃ + cos k₁ cos k₃))⁻¹ dk₁ dk₂ dk₃ 等于 (3 / π³) Γ(1/3)⁶。印刷版右端约 35.76 > 23.3，而左端等于 (4/3) P(0;1)_{fcc} ≤ 64/3 < 21.4，故印刷版等式不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_11": {
+   "id": "A3420.claim_11",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (6)",
+   "original": "$4\\pi^2 P(\\vec{0};z)_{square} = \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\frac{dk_1 dk_2}{1 - \\frac{z}{2}(\\cos k_1 + \\cos k_2)} = \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\frac{dk_1 dk_2}{1 - z(\\cos k_1 \\cos k_2)}$.",
+   "plain": "对任意满足 |z| < 1 的实数 z，二维正方晶格两种等价结构函数给出的格林函数二重积分相等：∫_{-π}^π ∫_{-π}^π (1 - (z/2)(cos k₁ + cos k₂))⁻¹ dk₂ dk₁ = ∫_{-π}^π ∫_{-π}^π (1 - z cos k₁ cos k₂)⁻¹ dk₂ dk₁。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_12": {
+   "id": "A3420.claim_12",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (7)",
+   "original": "$P(\\vec{0};z)_{honey} = \\frac{1}{(2\\pi)^2} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\frac{dk_1 dk_2}{1 - \\frac{z^2}{3}(1 + \\frac{2}{3}[\\cos k_1 + \\cos k_2 + \\cos(k_1+k_2)])} = \\frac{1}{(2\\pi)^2} \\int_{-\\pi}^{\\pi} \\int_{-\\pi}^{\\pi} \\frac{dk_1 dk_2}{1 - \\frac{z^2}{9}(1 + 4\\cos^2 k_1 + 4\\cos k_1 \\cos k_2)}$.",
+   "plain": "对任意满足 |z| < 1 的实数 z，二维蜂窝晶格由对偶三角晶格与直接结构函数给出的两个格林函数积分表达式相等：(1/(2π)²) ∫_{-π}^π ∫_{-π}^π (1 - (z²/3)(1 + (2/3)(cos k₁ + cos k₂ + cos(k₁+k₂))))⁻¹ dk₂ dk₁ = (1/(2π)²) ∫_{-π}^π ∫_{-π}^π (1 - (z²/9)(1 + 4 cos² k₁ + 4 cos k₁ cos k₂))⁻¹ dk₂ dk₁。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_13": {
+   "id": "A3420.claim_13",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (11)",
+   "original": "For the triangular lattice, $a_n = \\sum_{j=0}^n \\binom{n}{j} (-3)^{n-j} b_j$, where $b_j = a_{2j}(\\text{honeycomb})$.",
+   "plain": "对任意自然数 n，二维三角晶格 n 步返回原点计数 a_n = (1/(2π)²) ∫_{-π}^π ∫_{-π}^π (2(cos k₁ + cos k₂ + cos(k₁+k₂)))ⁿ dk₂ dk₁ 等于 ∑_{j=0}^n C(n, j) (-3)^{n-j} b_j，其中 b_j = a_{2j}(honeycomb) = ∑_{r=0}^j C(j, r)² C(2r, r)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_14": {
+   "id": "A3420.claim_14",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (15)",
+   "original": "For the simple cubic lattice, $a_{2n}^{(sc)} = \\binom{2n}{n} \\sum_{j+k+l=n} \\left(\\frac{n!}{j!k!l!}\\right)^2 = \\binom{2n}{n} \\sum_{j=0}^n \\binom{n}{j}^2 \\binom{2j}{j}$.",
+   "plain": "对任意自然数 n，三维简单立方晶格 2n 步返回原点计数 a_{2n}^{(sc)} = (1/(2π)³) ∫_{-π}^π ∫_{-π}^π ∫_{-π}^π (2(cos k₁ + cos k₂ + cos k₃))^{2n} dk₃ dk₂ dk₁ 等于 C(2n, n) ∑_{j+k+l=n} (n!/(j!k!l!))²，且等于 C(2n, n) ∑_{j=0}^n C(n, j)² C(2j, j)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_15": {
+   "id": "A3420.claim_15",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (16)",
+   "original": "For the body-centred cubic lattice, $a_{2n}^{(bcc)} = \\binom{2n}{n}^3$.",
+   "plain": "对任意自然数 n，三维体心立方晶格 2n 步返回原点计数 a_{2n}^{(bcc)} = (1/(2π)³) ∫_{-π}^π ∫_{-π}^π ∫_{-π}^π (8 cos k₁ cos k₂ cos k₃)^{2n} dk₃ dk₂ dk₁ 等于 C(2n, n)³。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_16": {
+   "id": "A3420.claim_16",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (17)",
+   "original": "For the face-centred cubic lattice, $a_n^{(fcc)} = \\sum_{j=0}^n \\binom{n}{j} (-4)^{n-j} b_j$, where $b_j = a_{2j}^{(d)}$ given in Eq. (14).",
+   "plain": "对任意自然数 n，三维面心立方晶格 n 步返回原点计数 a_n^{(fcc)} = (1/(2π)³) ∫_{-π}^π ∫_{-π}^π ∫_{-π}^π (4(cos k₁ cos k₂ + cos k₂ cos k₃ + cos k₁ cos k₃))ⁿ dk₃ dk₂ dk₁ 等于 ∑_{j=0}^n C(n, j) (-4)^{n-j} b_j，其中 b_j = a_{2j}^{(d)} = ∑_{r=0}^j C(j, r)² C(2r, r) C(2j - 2r, j - r)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_17": {
+   "id": "A3420.claim_17",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (37)",
+   "original": "$a_n^{(5)} = \\binom{2n}{n} \\sum_{k_1 + \\ldots + k_5 = n} \\left(\\frac{n!}{k_1! k_2! \\ldots k_5!}\\right)^2 = \\binom{2n}{n} \\sum_{k_1=0}^n \\sum_{k_2=0}^{n-k_1} \\left(\\frac{n!}{k_1! k_2! (n-k_1-k_2)!}\\right)^2 \\binom{2k_1}{k_1} \\binom{2k_2}{k_2}$.",
+   "plain": "按印刷版形式化 Section 2.2 式 (37)（沿用紧前式 (36) $P(\\vec{0};z)=\\sum_{n\\ge 0} a_n (z/(2d))^n$ 对 $a_n^{(5)}$ 的定义）：对任意自然数 n，五维超立方晶格 n 步返回原点计数 a_n^{(5)} = (1/(2π)⁵) ∫_{-π}^π ⋯ ∫_{-π}^π (2 ∑_{i=1}^5 cos k_i)^n dk₅⋯dk₁ 等于 C(2n, n) ∑_{k₁+⋯+k₅=n} (n!/(k₁!⋯k₅!))²，且等于 C(2n, n) ∑_{k₁=0}^n ∑_{k₂=0}^{n-k₁} (n!/(k₁!k₂!(n-k₁-k₂)!))² C(2k₁, k₁) C(2k₂, k₂)。印刷版将左端下标 a_{2n}^{(5)} 误印为 a_n^{(5)}，导致 n = 1 时左端 a_1^{(5)} = 0 而右端为 10，故按印刷版该式不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "refute_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3420.claim_18": {
+   "id": "A3420.claim_18",
+   "form": "A3420",
+   "paper": "1004.1435",
+   "user": "lizaixi01",
+   "label": "Eq. (47)",
+   "original": "$P(\\vec{0};z) = \\frac{1}{\\pi^4} \\int_0^\\pi \\cdots \\int_0^\\pi \\frac{dk_1 dk_2 dk_3 dk_4}{1 - z(\\cos k_1 \\cos k_2 \\cos k_3 \\cos k_4 + \\sin k_1 \\sin k_2 \\sin k_3 \\sin k_4)} = \\sum_{n=0}^\\infty a_n z^{2n}$, with $a_n = \\binom{2n}{n} \\sum_{j=0}^n \\binom{n}{j}^2 \\binom{2j}{j} \\binom{2n-2j}{n-j}$.",
+   "plain": "按印刷版形式化 Section 2.6 式 (47)（在两侧共同绝对收敛域 |z| < 1/8 上）：对任意满足 |z| < 1/8 的实数 z，四重积分 (1/π⁴) ∫_0^π ⋯ ∫_0^π (1 - z(cos k₁ cos k₂ cos k₃ cos k₄ + sin k₁ sin k₂ sin k₃ sin k₄))⁻¹ dk₄⋯dk₁ 等于收敛级数 ∑_{n=0}^∞ a_n z^{2n}，其中 a_n = C(2n, n) ∑_{j=0}^n C(n, j)² C(2j, j) C(2n-2j, n-j)。印刷版有两处实质性错误：(1) 积分域 [0, π]⁴ 上 sin k_i ≥ 0 导致 z¹ 项系数为 (2/π)⁴ ≠ 0；(2) 右端遗漏了标度因子 8^{-2n} = 64^{-n}。在两侧均绝对收敛的 z = 1/9（|1/9| < 1/8）处，左端 ≤ 9/8，而右端前四项和即达 602657/531441 > 9/8，故印刷版等式不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3420,
+    "at": "2026-12-14T00:50:09Z",
+    "module": "Audit.A3420",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }
