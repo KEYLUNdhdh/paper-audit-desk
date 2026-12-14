@@ -85078,6 +85078,31 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3770": {
+   "id": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "issue": 3770,
+   "at": "2026-12-14T17:46:39Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Introduction, earlier bounds on degree deviation [11], p. 2",
+     "why": "引言只回顾曾用度偏差给出上下界，没有写出其函数形式、常数和范围。不能从本句确定应编码的两个不等式。"
+    },
+    {
+     "label": "Concluding remarks, comparison to Corollaries 1 and 2 of [12], p. 7",
+     "why": "末句给出 l=Δ 与 k=0 两个代入，但没有写出外文献两条推论的假设、公式和加强的确切含义。文件另有 at_max_degree 与 triangle_free 验证这两种代入下的新界及与文中 (3) 的比较。无法用它们代替对外文献的定性评价。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -601331,6 +601356,1602 @@
    "reports": [],
    "result": null,
    "open": "已证任意有限 H 的 agnostic 段及精确倍率拆分，PAC 段仍需把无取整的局部下界接入通用定义。"
+  },
+  "A3770.claim_1": {
+   "id": "A3770.claim_1",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Zykov inequality in the proof of Theorem 1, p. 3",
+   "original": "According to a result of Zykov [14] (see also Erd\\H{o}s [5]), if the clique number of a graph $G$ is $r$, then $k_{s}(G) <k_{s}(T_{r}(n)) $ for every $2\\leq s\\leq r$, unless $G=T_{r}(n) .$",
+   "plain": "任意有限简单图，团数恰为 r 且与同阶 Turán 图不同构，则每个 2 到 r 阶的团数都严格小于后者。kc 数顶点子集，不计排列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_2": {
+   "id": "A3770.claim_2",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Equation (5), p. 2",
+   "original": "Write $k_{r}(G) $ for the number of $r$-cliques of $G.$ The following result is given in [10]: if $G$ is $K_{r+1}$-free graph, then \\mu^{r}(G) \\leq {\\sum\\limits_{s=2}^{r}} (s-1) k_{s}(G) \\mu^{r-s}(G) .",
+   "plain": "对任意正整数 r 和无 r+1 团的非空有限图，以邻接实对称矩阵最大特征值为 μ。用非负特征向量加权团递推证明原式，求和包含两个端点，r=1 时是空和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_3": {
+   "id": "A3770.claim_3",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Strict comparison between (5) and (6), p. 3",
+   "original": "Assuming that $G\\neq T_{r}(n) $, Zykov's theorem implies that $k_{s}(G) <k_{s}(T_{r}(n)) $ for every $2\\leq s\\leq r.$ Hence, in view of (5), we have \\mu^{r}(G) < {\\sum\\limits_{s=2}^{r}} (s-1) k_{s}(T_{r}(n)) \\mu ^{r-s}(G) .",
+   "plain": "在 Zykov 比较的 1≤r≤n 范围，无 r+1 团且不与 Turán 图同构时，将式 (5) 的团数换成 Turán 图的团数，右侧严格大于 μ 的 r 次方。包含实际团数小于 r 的情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_4": {
+   "id": "A3770.claim_4",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Equation (6), largest root, p. 3",
+   "original": "This implies that $\\mu(G) <x,$ where $x$ is the largest root of the equation x^{r}= {\\sum\\limits_{s=2}^{r}} (s-1) k_{s}(T_{r}(n)) x^{r-s}. It is known (see, e.g., [2], p. 74) that (6) is the characteristic equation of the Tur\\'{a}n graph; so, $\\mu(G) <x=\\mu(T_{r}(n)) ,$ completing the proof.",
+   "plain": "对于 1≤r≤n，式 (6) 全部实根中最大者恰为 Turán 图的最大特征值。turan_factor 由主子式证明完整特征多项式还有零根因子。关于特征方程的字面读法另列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_5": {
+   "id": "A3770.claim_5",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1 and abstract (a), p. 1",
+   "original": "If $G=G(n) $ is a $K_{r+1}$-free graph, then $\\mu(G) <\\mu(T_{r}(n)) $ unless $G=T_{r}(n) .$",
+   "plain": "任意正整数 r、任意非空无 r+1 团的有限简单图，只要与同阶 r 部 Turán 图不同构，最大特征值就严格较小。也处理 r 大于顶点数时 Turán 图为完全图的情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_6": {
+   "id": "A3770.claim_6",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Introductory r-partite result, p. 1",
+   "original": "In [7] it is shown that if $G$ is $r$-partite, then $\\mu(G) <\\mu(T_{r}(n)) $ unless $G=T_{r}(n) $.",
+   "plain": "任意可用 r 色正常着色的图，若不同构于同阶 r 部 Turán 图，则邻接谱半径严格小于后者。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_7": {
+   "id": "A3770.claim_7",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Wilf bound, p. 1",
+   "original": "Wilf [13] showed that if $G$ is $K_{r+1}$-free, then $\\mu(G) \\leq(1-1/r) n.$",
+   "plain": "任意正整数 r 和无 r+1 团的图，最大特征值至多为顶点数乘以 1−1/r。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_8": {
+   "id": "A3770.claim_8",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Collatz–Sinogovitz inequality, p. 2",
+   "original": "Next, let $G$ be a graph of order $n,$ size $m,$ and maximum degree $\\Delta(G) =\\Delta.$ One of the best known facts about $\\mu(G) $ is the inequality $\\mu(G) \\geq2m/n,$ due to Collatz and Sinogovitz [4].",
+   "plain": "有限非空简单图的最大特征值至少是平均度 2m/n。m 为无序边数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_9": {
+   "id": "A3770.claim_9",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Hofmeister inequality, p. 4",
+   "original": "Our proof is based on Hofmeister's inequality [9]: $\\mu^{2} \\geq(1/n) {\\sum_{u\\in V}} d^{2}(u) .$",
+   "plain": "用邻接矩阵的平方作用于全一向量，证明 μ 的平方不小于度平方的平均值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_10": {
+   "id": "A3770.claim_10",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2 proof, degree gap at least two, p. 4",
+   "original": "$\\Delta-\\delta\\geq2$ In this case we easily see that {\\sum\\limits_{u\\in V}} (d(u) -\\frac{2m}{n}) ^{2}\\geq2>\\frac{2m} {m+n}+\\frac{n}{4(m+n) ^{2}}, and so, \\mu\\geq\\sqrt{\\frac{1}{n} {\\sum\\limits_{u\\in V}} d^{2}(u)}=\\sqrt{\\frac{1}{n} {\\sum\\limits_{u\\in V}} (d(u) -\\frac{2m}{n}) ^{2}+\\frac{4m^{2}}{n^{2}}}>\\frac{2m}{n}+\\frac{1}{2m+2n},",
+   "plain": "对 n≥4 且最大度与最小度之差至少为 2 的图，证明离均差平方和的两步下界，再验证从度平方均值的平方根到式 (1) 的完整比较。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_11": {
+   "id": "A3770.claim_11",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2 proof, degree gap one, p. 4",
+   "original": "$\\Delta-\\delta=1$ Letting $k$ be the number of vertices of degree $\\Delta=\\delta+1,$ we have $2m/n=\\delta+k/n,$ and so, \\frac{1}{n} {\\sum\\limits_{u\\in V}} (d(u) -\\frac{2m}{n}) ^{2}=\\frac{n-k}{n}(\\frac{k}{n}) ^{2}+\\frac{k}{n}(\\frac{n-k}{n}) ^{2} =\\frac{k(n-k)}{n^{2}}.",
+   "plain": "度差为 1，k 是达到最大度的顶点数。验证平均度公式、方差按两组分解的公式和化简结果。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_12": {
+   "id": "A3770.claim_12",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Equation (7), sufficiency for (1), p. 4",
+   "original": "Hence, if \\frac{k(n-k)}{n^{2}}>\\frac{2m}{n(m+n)}+\\frac {1}{4(m+n) ^{2}}, then inequality (1) follows as above.",
+   "plain": "度差为 1 的非次正则图，若严格满足式 (7)，则满足式 (1)。保留原文的充分条件方向。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_13": {
+   "id": "A3770.claim_13",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Equation (8), p. 4",
+   "original": "Assume for contradiction that (7) fails. Suppose first that either $k=2$ or $n-k=2.$ Since (7) fails, we see that 2-\\frac{4}{n} & =\\frac{(n-2) 2}{n}\\leq\\frac{k(n-k)}{n}\\leq\\frac{2m}{m+n}+\\frac{n}{4(m+n) ^{2}}\\\\ & =2-\\frac{2n}{m+n}+\\frac{n}{4(m+n) ^{2}}.",
+   "plain": "按原文反证法，若 k 或 n−k 为 2 且式 (7) 不成立，得到式 (8) 的连续等式与不等式。代数步骤对 n≥4、m≥0 的实数也成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_14": {
+   "id": "A3770.claim_14",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Monotonicity of the RHS of (8), p. 5",
+   "original": "Noting that (8) increases in $m$, we obtain",
+   "plain": "固定 n≥4，式 (8) 末端作为非负实数 m 的函数严格递增。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_15": {
+   "id": "A3770.claim_15",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Contradiction after (8), class of size two, p. 5",
+   "original": "2m=\\delta n+k\\leq\\delta n+n-2\\leq n^{2}-2n-2. Noting that (8) increases in $m$, we obtain -\\frac{4}{n^{2}}\\leq-\\frac{4}{n^{2}-2}+\\frac{1}{(n^{2}-2) ^{2}}, a contradiction for $n\\geq4$.",
+   "plain": "在一组大小为 2 及给定边数上界下，证明反证中得到的不等式的严格反向及式 (7)。未将矛盾推导中的假设当成无条件断言。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_16": {
+   "id": "A3770.claim_16",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2 proof, both degree classes of size at least three, p. 5",
+   "original": "let $k\\geq3$ and $n-k\\geq3;$ thus, $n\\geq6.$ We have 2m=\\delta n+k\\leq\\delta n+n-3\\leq(n-2) n+n-3. By assumption inequality (7) fails; hence, 3-\\frac{9}{n}\\leq\\frac{(n-k) k}{n}\\leq2-\\frac{2n}{m+n}+\\frac {n}{4(m+n) ^{2}}\\leq2-\\frac{4n}{n^{2}+n-3}+\\frac{n}{(n^{2}+n-3) ^{2}}. This inequality is a contradiction for $n\\geq6,$ completing the proof of (7).",
+   "plain": "若两组大小均至少为 3 且边数满足所列上界，链条最左下界严格大于最右上界，故由否定 (7) 得到的中间比较不可能成立。证明左右两端估计、矛盾所需严格比较和 (7)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_17": {
+   "id": "A3770.claim_17",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 4, structure and spectrum, p. 3",
+   "original": "Inequality (1) holds if $G$ has $n-2$ vertices of degree $n-1$ and $2$ vertices of degree $n-2$. Clearly, $G$ is the complete graph of order $n$ with one edge removed. Using the theorem of Finck and Grohmann [6] (see also [2], Theorem 2.8), we find that \\mu(G) =\\frac{n-3+\\sqrt{n^{2}+2n-7}}{2}. Hence, in view of $2m=n^{2}-n-2,$ we obtain,",
+   "plain": "有 n−2 个满度点和两个度为 n−2 的点，n≥4。补图恰有一条边。计算 2m 和邻接谱半径，取平方根的正支。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_18": {
+   "id": "A3770.claim_18",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 4, rationalization and comparison, p. 3",
+   "original": "\\mu(G) -\\frac{2m}{n} & =\\frac{\\sqrt{n^{2}+2n-7}-(n+1-\\frac{4}{n})}{2}=\\frac{4n-8}{n^{2}(\\sqrt{n^{2} +2n-7}+(n+1-\\frac{4}{n}))}\\\\ & >\\frac{4n-8}{n^{2}(n+1+(n+1-\\frac{4}{n}))}\\geq\\frac{2n-4}{n(n^{2}+n-2)}\\geq\\frac{1}{n^{2}+n-2}=\\frac {1}{2m+2n},",
+   "plain": "保留有理化之前、之后的式子及每步严格或非严格比较，直至 1/(2m+2n)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_19": {
+   "id": "A3770.claim_19",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 4, p. 3",
+   "original": "Inequality (1) holds if $G$ has $n-2$ vertices of degree $n-1$ and $2$ vertices of degree $n-2$.",
+   "plain": "在定理 2 的阶数范围，n−2 个 n−1 度点和两个 n−2 度点的图满足式 (1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_20": {
+   "id": "A3770.claim_20",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 5, matching and spectrum, pp. 3–4",
+   "original": "Inequality (1) holds if $G$ has $n-2$ vertices of degree $n-2$ and $2$ vertices of degree $n-1$. We easily deduce that $n$ is even, say $n=2k,$ and that $G$ is the complement of a $(k-1) $-matching. Using the theorem of Finck and Grohmann, we find that \\mu(G) =\\frac{n-3+\\sqrt{n^{2}-2n+9}}{2}. Hence, in view of $2m=n^{2}-2n+2,$ we obtain,",
+   "plain": "两点满度，其余 n−2 个点度为 n−2。证明 n=2k，补图有 k−1 条边且每点度至多为 1，再给出 2m 和 μ 的精确值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_21": {
+   "id": "A3770.claim_21",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 5, rationalization and comparison, p. 4",
+   "original": "\\mu(G) -\\frac{2m}{n} & =\\frac{\\sqrt{n^{2}-2n+9}-(n-1+\\frac{4}{n})}{2}=\\frac{4n-8}{n^{2}(\\sqrt{n^{2} -2n+9}+(n-1+\\frac{4}{n}))}\\\\ & >\\frac{4n-8}{n^{2}(n+1+(n-1+\\frac{4}{n}))}=\\frac{2n-4}{n(n^{2}+2)}\\geq\\frac{1}{n^{2}+2}=\\frac{1}{2m+2n},",
+   "plain": "对命题 5 的度数分布，逐项核验原文有理化等式、严格下界、随后的等号及非严格下界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_22": {
+   "id": "A3770.claim_22",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 5, p. 3",
+   "original": "Inequality (1) holds if $G$ has $n-2$ vertices of degree $n-2$ and $2$ vertices of degree $n-1$.",
+   "plain": "定理 2 的阶数范围中，n−2 个 n−2 度点和两个 n−1 度点的图满足式 (1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_23": {
+   "id": "A3770.claim_23",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Degree bounds used to prove (7), p. 5",
+   "original": "In view of Propositions 4 and 5, we may assume that $\\delta\\leq n-3,$ and so 2m=\\delta n+k\\leq\\delta n+n-2\\leq n^{2}-2n-2. let $k\\geq3$ and $n-k\\geq3;$ thus, $n\\geq6.$ We have 2m=\\delta n+k\\leq\\delta n+n-3\\leq(n-2) n+n-3. This inequality is a contradiction for $n\\geq6,$ completing the proof of (7).",
+   "plain": "排除命题 4、5 并假设度差为 1 且非次正则。验证 2m=δn+k，两个分支的度和上界及式 (7)。不将 (7) 施加到先行排除的特殊图。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_24": {
+   "id": "A3770.claim_24",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2, equation (1) and abstract (b), pp. 1–2",
+   "original": "If $G$ is an irregular graph of order $n\\geq4$ and size $m$, then \\mu(G) -2m/n>1/(2m+2n) unless $G$ is subregular.",
+   "plain": "任意 n≥4 的不规则且非次正则图，μ 减平均度严格大于 1/(2m+2n)。次正则按度差恰为 1 且其中一组恰有一个点定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_25": {
+   "id": "A3770.claim_25",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Subregular case, minimum degree and size, p. 5",
+   "original": "Since $G$ is subregular, it has either a single vertex of degree $\\Delta$ or a single vertex of degree $\\delta.$ Clearly, $\\delta\\geq1$, and so $m>n/2.$",
+   "plain": "按原文未加连通性，考察所有 n≥4 的次正则图。两条不相交的边外加一个孤立点构成五点反例，最小度为 0，边数为 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "refute_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_26": {
+   "id": "A3770.claim_26",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Quotient matrices and interlacing, pp. 5–6",
+   "original": "Select a vertex $u\\in V$ with $d(u) =k+1;$ partition $V$ as $V=\\{u\\} \\cup V\\backslash\\{u\\} $ and let $B$ be the quotient matrix of this partition (see, e.g. [8], Ch. 9), i.e., B=\\begin{pmatrix} 0 & \\frac{k+1}{n-1}\\\\ k+1 & k-\\frac{k+1}{n-1}\\end{pmatrix}. ... Select $u\\in V$ with $d(u) =k-1;$ partition $V$ as $V=\\{u\\} \\cup V\\backslash\\{u\\} $ and let $B$ be the quotient matrix of this partition, i.e., B=\\begin{pmatrix} 0 & \\frac{k-1}{n-1}\\\\ k-1 & k-\\frac{k-1}{n-1}\\end{pmatrix}. Writing $P(x) $ for the characteristic polynomial of $B$ ... By interlacing, $P(\\mu) \\geq0>P(c) ,$ completing the proof of (2).",
+   "plain": "除 u 外各点度均为 k，u 的度 d 为 k+1 或 k−1。按图中印出的列平均约定从邻接矩阵实际计算两块商矩阵，求其特征多项式 P，证明 P(μ)≥0。两种情形下 P(c) 的符号分别验证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_27": {
+   "id": "A3770.claim_27",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Unique maximum degree, parameter identities, p. 5",
+   "original": "$G$\\textbf{has a single vertex of degree}$\\Delta$ Setting $\\Delta=k+1$ and c=\\frac{nk+1}{n}+\\frac{1}{n(k+3)}=k+\\frac{k+4}{n(k+3)}, in view of $2m=nk+1,$ inequality (2) amounts to $\\mu>c(G) .$ Writing $P(x) $ for the characteristic polynomial of $B$ and observing that $k\\leq n-2,$ we have",
+   "plain": "唯一高一度点时，令 Δ=k+1。验证 k 的范围、握手式、c 的两个表达式及 μ>c 与式 (2) 的等价性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_28": {
+   "id": "A3770.claim_28",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Unique maximum degree, expansion of P(c), p. 5",
+   "original": "Writing $P(x) $ for the characteristic polynomial of $B$ and observing that $k\\leq n-2,$ we have P(c) & =(k+\\frac{k+4}{n(k+3)}) (k+\\frac{k+4}{n(k+3)}-(k-\\frac{k+1}{n-1})) -\\frac{(k+1) ^{2}}{n-1}\\\\ & =k\\frac{k+4}{n(k+3)}+\\frac{1}{n^{2}}(\\frac{k+4} {k+3}) ^{2}+(\\frac{k+4}{n(k+3)}) \\frac{k+1}{n-1}-\\frac{k+1}{n-1}\\\\ & =-\\frac{3}{n(k+3)}+\\frac{1}{n^{2}}(\\frac{k+4} {k+3}) ^{2}+\\frac{(k+1)}{n(n-1) (k+3)}\\\\ & =\\frac{1}{n^{2}(k+3)}(-3n+2k+6+\\frac{1}{k+3} +\\frac{k+1}{n-1}) \\\\ & \\leq\\frac{1}{n^{2}(k+3)}(-3n+2(n-2) +6+\\frac{1}{4}+1) <0.",
+   "plain": "把定义的 c 代入商矩阵特征多项式。逐步展开、合并、提因子、代入 k 的范围并证末项严格为负。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_29": {
+   "id": "A3770.claim_29",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Unique maximum degree, interlacing conclusion, p. 6",
+   "original": "By interlacing, $P(\\mu) \\geq0>P(c) ,$ and so $\\mu>c,$ completing the proof of (2) in this case.",
+   "plain": "在唯一最大度分支，证明 P(μ)≥0>P(c)、μ>c 和式 (2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_30": {
+   "id": "A3770.claim_30",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Unique minimum degree, parameters and (2), p. 6",
+   "original": "$G$\\textbf{has a single vertex of degree}$\\delta$ Setting $\\Delta=k$ and c=\\frac{nk-1}{n}+\\frac{1}{n(k+3)}=k-\\frac{k+1}{n(k+2)}, in view of $2m=nk-1,$ inequality (2) amounts to $\\mu>c.$ Writing $P(x) $ for the characteristic polynomial of $B$ and observing that $k\\leq n-2,$ we have",
+   "plain": "唯一低一度点时，Δ=k，k≥1 由图的度数给出。证明 k≤n−2、2m=nk−1，并用原文第二个表达式 k−(k+1)/(n(k+2)) 表示 c 时的等价性。两个表达式是否相等另列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_31": {
+   "id": "A3770.claim_31",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Unique minimum degree, displayed equality defining c, p. 6",
+   "original": "c=\\frac{nk-1}{n}+\\frac{1}{n(k+3)}=k-\\frac{k+1}{n(k+2)},",
+   "plain": "原样保留左边 k+3 和右边 k+2。取五点图，补图的边为 01、02、34，原图度为 2、3、3、3、3，两个数值不等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "refute_claim_31",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_32": {
+   "id": "A3770.claim_32",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Unique minimum degree, first three lines of P(c), p. 6",
+   "original": "Writing $P(x) $ for the characteristic polynomial of $B$ and observing that $k\\leq n-2,$ we have P(c) & =(k-\\frac{k+1}{n(k+2)}) (k-\\frac{k+1}{n(k+2)}-(k-\\frac{k-1}{n-1})) -\\frac{(k-1) ^{2}}{n-1}\\\\ & =-\\frac{k(k+1)}{n(k+2)}+\\frac{1}{n^{2}}(\\frac{k+1}{k+2}) ^{2}+\\frac{k-1}{n(n-1) (k+2)}+\\frac{k-1}{n}\\\\ & =-\\frac{2}{n(k+2)}+\\frac{1}{n^{2}}(\\frac{k+1} {k+2}) ^{2}+\\frac{k-1}{n(n-1) (k+2)}",
+   "plain": "依原文展开第一行的括号，代入 c 的右端表达式。前三行从实际商矩阵的特征多项式起逐项相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_33": {
+   "id": "A3770.claim_33",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Unique minimum degree, factorization of P(c), p. 6",
+   "original": "-\\frac{2}{n(k+2)}+\\frac{1}{n^{2}}(\\frac{k+1} {k+2}) ^{2}+\\frac{k-1}{n(n-1) (k+2)} =\\frac{1}{n^{2}(k+2)}(-2n+2k+1+\\frac{1}{k+2} +\\frac{k-1}{(n-1)})",
+   "plain": "保持原文括号内的 −2n+2k+1。举上述度为 2、3、3、3、3 的图，等号右端比左端多出 2/(n²(k+2))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "refute_claim_33",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_34": {
+   "id": "A3770.claim_34",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Unique minimum degree, strict upper bound, p. 6",
+   "original": "\\frac{1}{n^{2}(k+2)}(-2n+2k+1+\\frac{1}{k+2} +\\frac{k-1}{(n-1)})  <\\frac{1}{n^{2}(k+2)}(-2n+2(n-2) +1+\\frac{1}{1+2}+1) <0.",
+   "plain": "将第 6 页最后两行的严格比较单独作为数值推导核验，保留括号内的 +1。n ≥ 4，第 5 页该段沿用 δ ≥ 1，在唯一最小度分支中 Δ = k = δ + 1，故此步取 2 ≤ k ≤ n − 2。这里只用这些实数范围。δ ≥ 1 本身由第 25 条单列核验。lo_sign_graph 另外覆盖含孤立点的图，第 36 条定理不附加最小度限制。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_35": {
+   "id": "A3770.claim_35",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Unique minimum degree, interlacing conclusion, p. 6",
+   "original": "By interlacing, $P(\\mu) \\geq0>P(c) ,$ completing the proof of (2).",
+   "plain": "按实际展开中代入的右端 c，证明 P(μ)≥0>P(c)、μ>c 和式 (2)。使用前面明确算出的差额，不依赖错误等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_36": {
+   "id": "A3770.claim_36",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2, equation (2), p. 2",
+   "original": "If $G$ is an irregular graph of order $n\\geq4$ and size $m$, then \\mu(G) -2m/n>1/(2m+2n) unless $G$ is subregular. If $G$ is subregular with $\\Delta(G) =\\Delta$, then \\mu(G) -2m/n>1/(n\\Delta+2n) .",
+   "plain": "对全部 n≥4 的次正则图，最大特征值与平均度之差严格大于 1/(nΔ+2n)。含最小度为零的情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_37": {
+   "id": "A3770.claim_37",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Cioabă–Gregory inequality, p. 2",
+   "original": "Cioab\\u{a} and Gregory [3] showed that, if $G$ is irregular and $n\\geq4,$ then $\\mu-2m/n>1/(n\\Delta+2n) .$",
+   "plain": "对 n≥4 的全部不规则图证明引言引用的界。非次正则情形由式 (1) 和平均度不超过最大度推出，其余用式 (2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_38": {
+   "id": "A3770.claim_38",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Equation (9), entire displayed chain, p. 6",
+   "original": "[\\textbf{Proof of Theorem 3}]Set $V=V(G) $ and $\\mu =\\mu(G) ;$ given $u\\in V,$ write $\\Gamma(u) $ for the set of neighbors of $u.$ Select $u\\in V;$ let $A=\\Gamma(u) $, $B=V\\backslash(\\Gamma(u) \\cup\\{u\\}) ,$ and $e(A,B) $ be the number of $A-B$ edges. Since $G$ contains no $B_{k+1}$ and no $K_{2,l+1},$ we see that {\\sum\\limits_{v\\in A}} (d(v) -k-1) \\leq {\\sum\\limits_{v\\in A}} \\vert \\Gamma(v) \\cap B\\vert =e(A,B) = {\\sum\\limits_{v\\in A}} \\vert \\Gamma(v) \\cap A\\vert \\leq(n-d(u) -1) l.",
+   "plain": "用非诱导子图的单射保边拷贝排除书图与 K₂,ₗ₊₁。A 是 u 的邻域，B 为其余非邻点。按印刷版最后的和仍取 v∈A。K₃ 取 k=l=1 时 A 内部计数为 2，B 为空，末端上界为 0。证明主定理时另行对 B 侧计数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "refute_claim_38",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_39": {
+   "id": "A3770.claim_39",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3 proof, row sum of C, p. 6",
+   "original": "Letting $A$ be the adjacency matrix of $G,$ note that the $u$th row sum of the matrix C=A^{2}-(k+1-l) A-(n-1) lI_{n} is equal to {\\sum\\limits_{v\\in A}} (d(v) -k-1) -(n-1-d(u)) l;",
+   "plain": "矩阵 C 直接由邻接矩阵、两个标量与单位矩阵构造，乘全一向量取第 u 行和。验证邻域度数求和的恒等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_39",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_40": {
+   "id": "A3770.claim_40",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3 proof, nonpositive row sums, p. 7",
+   "original": "consequently, all row sums $C$ are nonpositive.",
+   "plain": "在两类禁子图条件下，所有行和非正。将行和写成每对不同顶点的公共邻点数减其允许上界的总和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_41": {
+   "id": "A3770.claim_41",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3 proof, eigenvector of C, p. 7",
+   "original": "Letting $\\mathbf{x}=(x_{1},\\ldots,x_{n}) $ be an eigenvector of $A$ to $\\mu,$ we see that the value \\lambda=\\mu^{2}-(k+1-l) \\mu-(n-1) l is an eigenvalue of $C$ with eigenvector $\\mathbf{x}$.",
+   "plain": "任一非零实特征向量 x 满足 Ax=μx 时，也满足 Cx=λx，其中 λ 为原文关于 μ 的二次式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_41",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_42": {
+   "id": "A3770.claim_42",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3 proof, sign of lambda, p. 7",
+   "original": "\\lambda=\\mu^{2}-(k+1-l) \\mu-(n-1) l is an eigenvalue of $C$ with eigenvector $\\mathbf{x}$. Therefore, $\\lambda \\leq0,$ and so,",
+   "plain": "对无上述两类子图的图，λ 非正。使用坐标和归一的非负特征向量写出行和的凸组合。无需连通假设。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_43": {
+   "id": "A3770.claim_43",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3 proof, quadratic bound, p. 7",
+   "original": "is an eigenvalue of $C$ with eigenvector $\\mathbf{x}$. Therefore, $\\lambda \\leq0,$ and so, \\mu\\leq(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2,",
+   "plain": "解二次不等式，取较大实根为上界，保留 l=0 或 n=1 时常数项为零的情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_44": {
+   "id": "A3770.claim_44",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3, equation (4) and abstract (c), pp. 1–2",
+   "original": "Let $0\\leq k\\leq l.$ If $G=G(n) $ is a graph with $\\Delta(G) =\\Delta,$ with no $B_{k+1}$ and no $K_{2,l+1},$ then \\mu(G) \\leq\\min\\{\\Delta,(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2\\} . Abstract (c): If $G$ is a graph of order $n$ with no $K_{2}+\\overline{K}_{k+1}$ and no $K_{2,l+1}$",
+   "plain": "任意 0≤k≤l，图不包含书图 B_(k+1) 和完全二部图 K_(2,l+1) 时，μ 至多为最大度与二次式较大根两者的较小值。pairPattern 的两个左点按布尔参数相连或不相连，均与全部右点相连。摘要中 K₂ 与 k+1 个独立点的联图正是正文书图。containsPattern 明写顶点单射及单向的保边条件，允许像集有额外的边。containsPattern_iff 证明它与 Mathlib 的 IsContained 等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_45": {
+   "id": "A3770.claim_45",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3 proof, positive Perron vector, p. 7",
+   "original": "Let equality hold in (4) and $G$ be connected; thus, the eigenvector $\\mathbf{x}=(x_{1},\\ldots,x_{n}) $ to $\\mu$ is positive.",
+   "plain": "连通且在 (4) 取等时，可选所有坐标严格为正、总和为 1 的 μ 特征向量。依后文的归一化约定理解为选取正向量，任意变号后不要求仍为正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_45",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_46": {
+   "id": "A3770.claim_46",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3 proof, first equality branch, p. 7",
+   "original": "If \\mu=\\Delta\\leq(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2, then $\\Delta^{2}-\\Delta(k-l+1) \\leq l(n-1)$ and $G$ is $\\Delta$-regular.",
+   "plain": "若 μ=Δ 且 Δ 不大于根式，验证条件 (i) 的非严格不等式及 Δ 正则性。包含两界相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_47": {
+   "id": "A3770.claim_47",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3 proof, second branch, p. 7",
+   "original": "\\mu=(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2<\\Delta, then $\\Delta^{2}-\\Delta(k-l+1) >l(n-1)$ and $\\lambda=0.$",
+   "plain": "若 μ 等于较大根并严格小于最大度，则条件 (ii) 的严格数值不等式成立，且 λ=0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_48": {
+   "id": "A3770.claim_48",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3 proof, convex combination and common neighbours, p. 7",
+   "original": "\\mu=(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2<\\Delta, then $\\Delta^{2}-\\Delta(k-l+1) >l(n-1)$ and $\\lambda=0.$ Scaling $\\mathbf{x}$ so that $x_{1}+\\cdots+x_{n}=1,$ we see that $\\lambda$ is a convex combination of the row sums of $C$ which are nonpositive; thus, all row sums of $C$ are $0.$ Since equality holds in (9) for every $u\\in[n] ,$ every two vertices have exactly $k$ common neighbors if they are adjacent, and exactly $l$ common neighbors otherwise. This completes the proof.",
+   "plain": "在第二分支，对任一坐标严格正、总和为 1 的 μ 特征向量核验凸组合，所有行和非正且全为零。推出不同顶点有精确的 k 或 l 个公共邻点。中间引用的印刷式 (9) 取等说法单独核验。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_48",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_49": {
+   "id": "A3770.claim_49",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3, equality in (4), conditions (i) and (ii), p. 2",
+   "original": "Let $0\\leq k\\leq l.$ If $G=G(n) $ is a graph with $\\Delta(G) =\\Delta,$ with no $B_{k+1}$ and no $K_{2,l+1},$ then \\mu(G) \\leq\\min\\{\\Delta,(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2\\} . If $G$ is connected, equality holds if and only if one of the following conditions holds: (i) $\\Delta^{2}-\\Delta(k-l+1) \\leq l(n-1)$ and $G$ is $\\Delta$-regular; (ii) $\\Delta^{2}-\\Delta(k-l+1) >l(n-1)$ and every two vertices of $G$ have $k$ common neighbors if they are adjacent, and $l$ common neighbors otherwise.",
+   "plain": "在连通假设下证明完整的充要条件。第一支是非严格数值界与正则性，第二支是严格反向数值界与所有不同顶点对的精确公共邻点数。既证必要也证充分。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_49",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_50": {
+   "id": "A3770.claim_50",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Implication from (4) to (3), p. 2",
+   "original": "We note without a proof that (4) implies (3). \\mu(G) \\leq\\min\\{\\Delta,(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2\\} . \\mu(G) \\leq(k-l+\\sqrt{(k-l) ^{2} +4\\Delta+4l(n-1)}) /2.",
+   "plain": "在式 (3) 的适用范围证明式 (4) 蕴含式 (3)。另在辅助引理 bound_compare 中直接比较两个上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_50",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_51": {
+   "id": "A3770.claim_51",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Shi–Song bound, equation (3), p. 2",
+   "original": "Finally, write $B_{k}$ for the graph consisting of $k$ triangles sharing an edge, and let $0\\leq k\\leq l\\leq\\Delta.$ Shi and Song [12] showed that if $G=G(n) $ is a connected graph with $\\Delta(G) =\\Delta,$ with no $B_{k+1}$ and no $K_{2,l+1},$ then \\mu(G) \\leq(k-l+\\sqrt{(k-l) ^{2} +4\\Delta+4l(n-1)}) /2.",
+   "plain": "对 0≤k≤l≤Δ 且连通的图，在相同两类禁子图假设下给出文献 [12] 的根式上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_52": {
+   "id": "A3770.claim_52",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Concluding remarks, strongly regular graphs and (ii), p. 7",
+   "original": "Note that strongly regular graphs satisfy condition \\emph{(ii)} for equality in (4) If $G$ is connected, equality holds if and only if one of the following conditions holds: (i) $\\Delta^{2}-\\Delta(k-l+1) \\leq l(n-1)$ and $G$ is $\\Delta$-regular; (ii) $\\Delta^{2}-\\Delta(k-l+1) >l(n-1)$ and every two vertices of $G$ have $k$ common neighbors if they are adjacent, and $l$ common neighbors otherwise.",
+   "plain": "把条件 (ii) 按原文读成严格不等式与公共邻点条件同时成立。连通强正则图 C₅ 参数为 (5,2,0,1)，满足禁图条件，数值两侧都等于 4。若只指公共邻点部分则确实成立，辅助引理 sharp_srg 与 srg_boundary 说明差别。命题直接展开条件 (ii) 的两部分。禁图条件已由公共邻点数推出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "refute_claim_52",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_53": {
+   "id": "A3770.claim_53",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Concluding remarks, stars, p. 7",
+   "original": "Note that strongly regular graphs satisfy condition \\emph{(ii)} for equality in (4), but irregular graphs can satisfy this condition as well, e.g., the star $K_{1,n-1}$ and the friendship graph.",
+   "plain": "所有 n≥3 的星图都是连通不规则图，取 k=0、l=1，验证完整条件 (ii)。这里 n≥3 正是星图不规则的范围。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_53",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_54": {
+   "id": "A3770.claim_54",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Concluding remarks, friendship graphs, p. 7",
+   "original": "Note that strongly regular graphs satisfy condition \\emph{(ii)} for equality in (4), but irregular graphs can satisfy this condition as well, e.g., the star $K_{1,n-1}$ and the friendship graph.",
+   "plain": "每个至少有两个三角形的友谊图，由一个公共中心与若干互不相交的配对外点构成。证明连通、不规则，且取 k=l=1 时满足完整条件 (ii)。单个三角形是正则图。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_54",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_55": {
+   "id": "A3770.claim_55",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3 proof, equality in the printed (9), p. 7",
+   "original": "\\mu=(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2<\\Delta, ... Since equality holds in (9) for every $u\\in[n] ,$ every two vertices have exactly $k$ common neighbors if they are adjacent, and exactly $l$ common neighbors otherwise. This completes the proof. {\\sum\\limits_{v\\in A}} (d(v) -k-1) \\leq {\\sum\\limits_{v\\in A}} \\vert \\Gamma(v) \\cap B\\vert =e(A,B) = {\\sum\\limits_{v\\in A}} \\vert \\Gamma(v) \\cap A\\vert \\leq(n-d(u) -1) l.",
+   "plain": "连通且 μ 等于根式并严格低于最大度时，按 (9) 印出的三个求和范围检查是否每个 u 都取等。四点星图取 k=0、l=1，选一片叶子，最右求和为 0，末端为 2。与 (9) 属同一下标问题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "refute_claim_55",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_56": {
+   "id": "A3770.claim_56",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "Subregular case, unique exceptional vertex, p. 5",
+   "original": "Since $G$ is subregular, it has either a single vertex of degree $\\Delta$ or a single vertex of degree $\\delta.$",
+   "plain": "每个次正则图或有唯一的最大度点，其他点全是最小度，或有唯一的最小度点，其他点全是最大度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "prove_claim_56",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3770.claim_57": {
+   "id": "A3770.claim_57",
+   "form": "A3770",
+   "paper": "math/0612461",
+   "user": "tianhao2316-beep",
+   "label": "After (6), characteristic equation as printed, p. 3",
+   "original": "x^{r}= {\\sum\\limits_{s=2}^{r}} (s-1) k_{s}(T_{r}(n)) x^{r-s}. It is known (see, e.g., [2], p. 74) that (6) is the characteristic equation of the Tur\\'{a}n graph",
+   "plain": "按特征方程与邻接矩阵特征多项式的零点方程有相同实根这一字面含义核验。T₂(3) 的特征值 0 不满足 (6)。若按常见的省略零根因子的简写，turan_factor 已证完整因式分解，且这里不影响最大根结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T17:46:39Z",
+    "module": "Audit.A3770",
+    "name": "refute_claim_57",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
