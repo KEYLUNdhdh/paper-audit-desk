@@ -78501,6 +78501,33 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3648": {
+   "id": "A3648",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "issue": 3648,
+   "at": "2026-12-14T09:04:58Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Corollary 1.7",
+     "why": "Corollary 1.7 is ill-typed as printed. A : Matrix (Fin n) (Fin m) ℝ maps ℝᵐ to ℝⁿ. In (P′₁) with n < m, g : ℝⁿ and y : ℝᵐ, Lean cannot form y − A g or F A. 需另加转置约定，且定理 1.6 没有指定指数速率的量词。仅对随机 F 取概率也会丢失推论要求的高斯编码矩阵 A 的分布。"
+    },
+    {
+     "label": "Theorem 5.1",
+     "why": "Theorem 5.1 does not specify the dependencies of C. Lean must place ∃ C relative to m, K, S and F. An unrestricted C after those parameters eliminates the recovery rate. 把 C 提到所有维数和矩阵之前又增添了一致性，且在 s=1 的弱 ℓ₁ 类上存在调和和反例。原文引用的前作对该端点要求强 ℓ₁ 界，不能直接移用其常数约定。无法确定唯一忠实的量词次序。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "xhigh",
+    "harness_signal": "CODEX_THREAD_ID",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -527245,6 +527272,216 @@
      "effort": "max"
     }
    }
+  },
+  "A3648.claim_1": {
+   "id": "A3648.claim_1",
+   "form": "A3648",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Lemma 1.2",
+   "original": "θ_{S,S′} ≤ δ_{S+S′} ≤ θ_{S,S′} + max(δ_S,δ_{S′}).",
+   "plain": "按定义 1.1，对任意有限列族及正整数 S、S′，要求 S+S′ 不超过列数。用欧氏空间上的线性映射表示实矩阵，系数在所选集合以外补零。Delta 和 Theta 用 IsLeast 指定满足限制等距、限制正交不等式的最小非负常数。前半用两组向量的和、差极化，后半把至多 S+S′ 个指标分成两组，分别控制对角项与交叉项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3648,
+    "at": "2026-12-14T09:04:58Z",
+    "module": "Audit.A3648",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3648.claim_2": {
+   "id": "A3648.claim_2",
+   "form": "A3648",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Lemma 1.3",
+   "original": "S ≥ 1, δ_{2S} < 1, |T| ≤ S, f = F_T c. Then the set T and the coefficients (c_j)_{j ∈ T} can be reconstructed uniquely.",
+   "plain": "按引理证明中的稀疏表示约定，T 是零延拓系数向量的非零支撑。对全部至多 S 稀疏向量，包括零向量，证明相同观测唯一决定整个系数向量及其非零支撑。由两组指标之并的大小至多 2S，对两向量之差应用限制等距下界。若把 T 读作允许包含零系数的任意输入下标集，二阶单位阵配两个不同单元素集和零系数会给出相同观测，不能从中恢复任意补入的指标。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3648,
+    "at": "2026-12-14T09:04:58Z",
+    "module": "Audit.A3648",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3648.claim_3": {
+   "id": "A3648.claim_3",
+   "form": "A3648",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Theorem 1.4",
+   "original": "S ≥ 1, δ_S + θ_S + θ_{S,2S} < 1, supp(c) ⊆ T, |T| ≤ S, f = Fc.  (P₁) min ‖d‖₁ subject to Fd=f has unique minimizer c.",
+   "plain": "θ_S 按第 2 节的写法取 θ_{S,S}。所有常数都按定义 1.1 的指标范围量化，因而 3S≤m。在严格不等式下，任意至多 S 稀疏的实向量 c 都是自身观测下唯一的 ℓ₁ 极小解。对任意可行且异于 c 的向量要求范数严格更大。证明对符号向量应用引理 2.2，由对偶配对的等号条件消去集合外的坐标，再用限制等距性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3648,
+    "at": "2026-12-14T09:04:58Z",
+    "module": "Audit.A3648",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3648.claim_4": {
+   "id": "A3648.claim_4",
+   "form": "A3648",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Theorem 1.5",
+   "original": "FA=0, S ≥ 1, δ_S + θ_S + θ_{S,2S} < 1, y=Af+e, ‖e‖₀≤S.  (P′₁) min_{g∈ℝⁿ} ‖y−Ag‖₁ has unique minimizer f.",
+   "plain": "保留第 1.1 节的 m>n 和编码矩阵 A 满列秩约定，后者由线性映射单射表示。F 只需满足 FA=0 和定理 1.4 的常数条件。任意输入 f 和至多 S 稀疏的误差 e 产生观测 y。若 g≠f，则 y−Ag 是与 e 不同且 F 像相同的可行向量，故其 ℓ₁ 范数严格更大。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3648,
+    "at": "2026-12-14T09:04:58Z",
+    "module": "Audit.A3648",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3648.claim_5": {
+   "id": "A3648.claim_5",
+   "form": "A3648",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Lemma 2.1",
+   "original": "δ_S<1, |T|≤S, supp(c)⊆T. ∃ w∈H, F_T* w=c_T, ‖w‖≤K(δ_S)‖c‖, ∃ E⊆J∖T, |E|≤S′, |⟨w,v_j⟩|≤θ_{S,S′}‖c‖/((1−δ_S)√S′) (j∉T∪E), (∑_{j∈E}|⟨w,v_j⟩|²)^(1/2)≤θ_S‖c‖/(1−δ_S).",
+   "plain": "H 是列张成空间。两个正指标 S、S′ 只受出现的常数定义域限制。原文在例外集合外用 θ_{S,S′}，在例外集合上的二范数界用 θ_S，即 θ_{S,S}。证明中的对应估计却用 θ_{S,S′}。按印刷版取 S=1、S′=3，四列为 e₁,e₁,e₁,e₂，首列系数为 1。δ₁=0、θ₁,₁=1、θ₁,₃=√2。另两条重复列必须同时属于 E，故 E 上的二范数至少 √2，超过 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3648,
+    "at": "2026-12-14T09:04:58Z",
+    "module": "Audit.A3648",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3648.claim_6": {
+   "id": "A3648.claim_6",
+   "form": "A3648",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Lemma 2.2",
+   "original": "S≥1, δ_S+θ_{S,2S}<1, supp(c)⊆T, |T|≤S. ∃ w∈H, F_T* w=c_T, |⟨w,v_j⟩|≤θ_S‖c‖/((1−δ_S−θ_{S,2S})√S) (j∉T).",
+   "plain": "任意支撑在 T 上的实向量 c 都有列空间中的对偶向量，集合内逐坐标精确匹配，集合外满足原式的非严格上界。原文迭代引用了引理 2.1，后者的印刷版存在下标问题。这里另证同一结论，先把零空间向量在 T 外按绝对值分块，控制两块及其余项，再用 Hahn–Banach 延拓及列空间上的 Riesz 表示得到 w。未把引理 2.1 当成假设。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3648,
+    "at": "2026-12-14T09:04:58Z",
+    "module": "Audit.A3648",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3648.claim_7": {
+   "id": "A3648.claim_7",
+   "form": "A3648",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Lemma 3.1",
+   "original": "r=S/m, H(r)=−r log r−(1−r)log(1−r), f(r)=√(m/p)(√r+√(2H(r))).  ∀ ε>0, Pr(1+δ_S > [1+(1+ε)f(r)]²) ≤ 2 exp(−m H(r) ε/2).",
+   "plain": "对 p 行 m 列的矩阵按条目取独立 N(0,1/p) 的乘积概率测度，1≤S<m 保证熵函数在定义域内。事件按限制等距不等式在给定阈值失效来写，与最小常数严格超过阈值等价。保留引理陈述的有限维数量词。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原证明的极端奇异值集中界带有 o(1) 修正，且最后要求 m、p 充分大。尚缺能直接推出印刷版全部维数概率界的非渐近双尾估计。在 S=1 时按独立列平方范数的卡方分布，数值核算 m=2 至 64、p=2 至 64 的偶数及 ε∈{0.01,0.1,0.25,0.5,1,2,3,5}，共 16128 组，未见反例。"
+  },
+  "A3648.claim_8": {
+   "id": "A3648.claim_8",
+   "form": "A3648",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Theorem 1.6",
+   "original": "p ≤ m, Fᵢⱼ independent N(0,1/p), r=S/m < r*(p,m). The condition δ_S+θ_S+θ_{S,2S}<1 holds with overwhelming probability (failure decays exponentially in m).",
+   "plain": "采用第 3 节末给出的固定比例、大样本读法。任意合法参考维数 M、P、T 固定比例 P/M 与 T/M，第 3 节判据为 ρ_{P/M}(T/M)<1，熵在端点 1 按连续延拓取 0。以交叉乘法精确表示两个比例不变，涵盖每种可实现的比例以及该比例下所有充分大的矩阵维数。c、C 和起始维数可随比例变化。要求定理 1.4 常数条件的失败概率至多为 C exp(−cm)。不要求不同长宽比有共同指数。文末三组近似阈值是该一般判据的数值例子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺引理 3.1 的高斯奇异值双尾估计和对 S、2S、3S 三个阶数的联合概率证明。已对 3/4、2/3、1/2 与文中三个稀疏比例核算 ρ，分别约为 0.99175、0.99786、0.99185。单项高斯大偏差能排除跨比例统一的指数，但在固定比例时该下界也指数衰减，不能证伪本条。"
   }
  }
 }
