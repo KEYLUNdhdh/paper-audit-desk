@@ -112,7 +112,7 @@ class Flow(FlowBase):
         s = lean_desk.state()
         self.assertFalse(lean_desk.confirmed(self.claim('A10.claim_2'), s))
         # 全篇已覆盖且无待接力 open 命题：别人不能再形式化，也不能交等价证明
-        self.assertIn('已经由 @alice', self.act('formalise 2501.00001', FORM, 'erin', 19))
+        self.assertIn('已经由 `alice`', self.act('formalise 2501.00001', FORM, 'erin', 19))
         self.assertIn('由审计台 AI 做', self.act('equiv A10.claim_2 A10.claim_1', '```lean\nimport Mathlib\n```', 'frank', 21))
         # 审计台 AI 盲写第二版并证明等价 → Lean 确认
         s = lean_desk.state()
@@ -758,7 +758,7 @@ class Notify(unittest.TestCase):
         self.assertEqual(len(notes), 1)
         issue, text = notes[0]
         self.assertEqual(issue, 10)
-        self.assertIn('@wang', text)
+        self.assertNotIn('@', text)   # 不 @ 人：@ 会发邮件，参与者靠 mine 看待办
         self.assertIn('A1.claim_1', text)
         self.assertNotIn('A1.claim_2', text)          # 审计台 AI 的审核已经评论过
         self.assertEqual(lean_desk.notify(s), [])     # 同一次判定只通知一次

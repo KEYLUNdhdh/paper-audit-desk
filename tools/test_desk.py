@@ -8,6 +8,15 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).parent))
 import desk  # noqa: E402
 
+REAL_HAS_SCOPE = desk.has_scope
+
+
+def setUpModule():
+    """测试不连 GitHub：查 token 权限一律当已授权，要测它的用例自己换回 REAL_HAS_SCOPE。"""
+    p = mock.patch.object(desk, 'has_scope', return_value=True)
+    p.start()
+    unittest.addModuleCleanup(p.stop)
+
 
 def comments(*rows):
     return json.dumps([dict(user=dict(login=u), body=b, html_url=f'https://x/{i}') for i, (u, b) in enumerate(rows)])
@@ -149,6 +158,110 @@ class Login(unittest.TestCase):
                 desk.login()
         self.assertIn('没有找到 gh', str(error.exception))
         run.assert_not_called()
+
+
+    def gh_auth(self, scopes, refresh_code=0, json_mode=True, header=True):
+        calls = []
+
+        def run(args, **kw):
+            calls.append(args)
+            if args[:3] == ['gh', 'api', 'user']:
+                return subprocess.CompletedProcess(args, 0, 'me\n', '')
+            if args[:4] == ['gh', 'api', '-i', 'user']:
+                head = f'X-Oauth-Scopes: {scopes}\n' if header else ''
+                return subprocess.CompletedProcess(args, 0, f'HTTP/2.0 200 OK\n{head}\n{{}}', '')
+            return subprocess.CompletedProcess(args, refresh_code, '', '')
+        buf = io.StringIO()
+        with mock.patch.object(desk.shutil, 'which', return_value='/bin/gh'), \
+                mock.patch.object(desk.subprocess, 'run', run), redirect_stdout(buf), \
+                mock.patch.object(desk, 'has_scope', REAL_HAS_SCOPE), \
+                mock.patch.object(desk, 'JSON', json_mode), mock.patch('sys.stderr', io.StringIO()):
+            desk.login()
+        text = buf.getvalue()
+        return (json.loads(text) if json_mode else text), [a for a in calls if a[:2] == ['gh', 'auth']]
+
+    def test_logged_in_with_notifications_scope_asks_nothing(self):
+        r, auth = self.gh_auth('gist, notifications, repo')
+        self.assertEqual((r['status'], auth, 'warning' in r), ('ok', [], False))
+
+    def test_json_login_never_blocks_and_warns_when_scope_missing(self):
+        """Agent 新会话常先跑 login --json：已登录就不能卡在等人授权。"""
+        r, auth = self.gh_auth('gist, repo')
+        self.assertEqual((r['status'], auth), ('ok', []))
+        self.assertIn('notifications', r['warning'])
+
+    def test_person_login_adds_notifications_scope(self):
+        text, auth = self.gh_auth('gist, repo', json_mode=False)
+        self.assertEqual(auth[0][:3], ['gh', 'auth', 'refresh'])
+        self.assertIn('notifications', auth[0][-1])
+        self.assertIn('不再发邮件', text)
+
+    def test_failed_refresh_or_unknown_scopes_still_logged_in(self):
+        text, _ = self.gh_auth('repo', refresh_code=1, json_mode=False)
+        self.assertIn('没能补授权', text)
+        text, auth = self.gh_auth('', json_mode=False, header=False)   # GH_TOKEN 细粒度 token：查不出权限，照旧
+        self.assertEqual(auth, [])
+        self.assertIn('已登录', text)
+
+
+class Mute(unittest.TestCase):
+    """开了 issue 就设为忽略：机器人回复、关 issue 都不再给提交者发邮件。"""
+
+    def fake(self, mutation_out=('{}', '', 0)):
+        calls = []
+        node = lambda i, title, sub='SUBSCRIBED', thread='SUBSCRIBED_TO_THREAD': dict(
+            id=i, title=title, viewerSubscription=sub, viewerThreadSubscriptionStatus=thread)
+        found = dict(data=dict(repository=dict(issue=node('NEW', 'formalise 2501.00001')),
+                               search=dict(nodes=[node('NEW', 'formalise 2501.00001'), node('OLD1', 'claim 2501.00002'),
+                                                  node('OLD2', 'stuck A1.claim_1', sub='IGNORED'),
+                                                  node('OLD3', 'appeal A1.claim_2', sub='UNSUBSCRIBED', thread='IGNORING_THREAD'),
+                                                  node('TALK', '[异议] A1.claim_1 判错了'), {}])))
+
+        def run(args, **kw):
+            calls.append(args)
+            if 'mutation' in args[-1]:
+                out, err, code = mutation_out
+                return subprocess.CompletedProcess(args, code, out, err)
+            return subprocess.CompletedProcess(args, 0, json.dumps(found), '')
+        return run, calls
+
+    def test_new_and_old_subscribed_issues_ignored_in_one_call(self):
+        run, calls = self.fake()
+        self.assertEqual(desk.mute('https://github.com/o/r/issues/42', run=run), 2)
+        self.assertIn('n=42', calls[0])
+        self.assertEqual(len(calls), 2)
+        m = calls[1][-1]
+        self.assertEqual([m.count(f'"{x}"') for x in ('NEW', 'OLD1', 'OLD2', 'OLD3', 'TALK')], [1, 1, 0, 0, 0])
+        self.assertIn('state:IGNORED', m)
+
+    def test_missing_scope_hints_and_never_fails(self):
+        run, _ = self.fake(('{"errors":[{"type":"INSUFFICIENT_SCOPES"}]}', "requires one of: ['notifications']", 1))
+        err = io.StringIO()
+        with mock.patch('sys.stderr', err):
+            self.assertEqual(desk.mute('https://github.com/o/r/issues/42', run=run), 0)
+        self.assertIn('desk.py login', err.getvalue())
+
+    def test_nothing_to_do_or_gh_broken(self):
+        calls = []
+        done = json.dumps(dict(data=dict(repository=dict(issue=dict(id='X', title='solve A1', viewerSubscription='IGNORED')),
+                                         search=dict(nodes=[]))))
+        self.assertEqual(desk.mute('u/issues/1', run=lambda a, **k: calls.append(a) or subprocess.CompletedProcess(a, 0, done, '')), 0)
+        self.assertEqual(len(calls), 1)   # 都已忽略：不发改订阅的请求
+        self.assertEqual(desk.mute('u/issues/1', run=lambda a, **k: subprocess.CompletedProcess(a, 1, 'not json', 'boom')), 0)
+
+    def test_at_most_a_batch_per_call(self):
+        nodes = [dict(id=f'I{i}', title=f'claim 2501.{i:05d}', viewerSubscription='SUBSCRIBED') for i in range(100)]
+        page = json.dumps(dict(data=dict(repository=dict(issue=None), search=dict(nodes=nodes))))
+        calls = []
+        run = lambda a, **k: calls.append(a) or subprocess.CompletedProcess(a, 0, page if len(calls) == 1 else '{}', '')
+        self.assertEqual(desk.mute('', run=run), desk.MUTE_BATCH)
+        self.assertEqual(calls[1][-1].count('updateSubscription'), desk.MUTE_BATCH)
+
+    def test_creating_an_issue_mutes_it(self):
+        with mock.patch.object(desk.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, 'https://github.com/o/r/issues/7\n', '')), \
+                mock.patch.object(desk, 'mute') as mute, redirect_stdout(io.StringIO()):
+            desk.gh('--title', 'formalise 2501.00001', body='x')
+        mute.assert_called_once_with('https://github.com/o/r/issues/7')
 
 
 class Checker(unittest.TestCase):
@@ -637,6 +750,17 @@ class Discovery(unittest.TestCase):
 
 
 class Mine(unittest.TestCase):
+    def test_warns_when_bot_replies_would_still_email(self):
+        data = {'lean.json': dict(claims={}, forms={}), 'claims.json': {}, 'lean_credits.json': []}
+        for scope, warned in ((False, True), (True, False), (None, False)):
+            buf = io.StringIO()
+            with mock.patch.object(desk, 'get', lambda name: data[name]), mock.patch.object(desk, 'JSON', True), \
+                    mock.patch.object(desk, 'has_scope', return_value=scope), redirect_stdout(buf):
+                desk.mine('me')
+            r = json.loads(buf.getvalue())
+            self.assertEqual('warning' in r, warned)
+            self.assertEqual(r['status'], 'ok')
+
     def test_says_what_to_do_next(self):
         cl = lambda cid, status, **kw: dict(id=cid, form='A1', paper='1', label=cid, status=status, user='Me', **kw)
         claims = {

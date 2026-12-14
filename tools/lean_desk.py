@@ -188,13 +188,13 @@ def precheck(kind, groups, user, s, src=None):
         if owner and owner.lower() != user.lower() and not ci.open_missing(s, pid):
             oc = ci.open_claims(s, pid)
             if oc:
-                return (f'{pid} 的全部主结论已由 @{owner} 等人形式化，但还有 {len(oc)} 条待接力的 open 命题'
+                return (f'{pid} 的全部主结论已由 `{owner}` 等人形式化，但还有 {len(oc)} 条待接力的 open 命题'
                         f'（例如 {oc[0]["id"]}）：不用重新 formalise，直接交 solve {oc[0]["form"]} 或 prove/refute 即可')
-            return f'{pid} 的全部主结论已经由 @{owner} 等人形式化了（有未覆盖结论时才会开放补交形式化）'
+            return f'{pid} 的全部主结论已经由 `{owner}` 等人形式化了（有未覆盖结论时才会开放补交形式化）'
         leases = ci.load('claims.json', {})
         lease = leases.get(pid) or {}
         if not owner and lease.get('status') == 'claimed' and lease.get('user', '').lower() != user.lower():
-            return f'{pid} 已经被 @{lease["user"]} 领取了，请换一篇'
+            return f'{pid} 已经被 `{lease["user"]}` 领取了，请换一篇'
         if not (owner and owner.lower() == user.lower()):   # 新论文过质量闸门；改自己的论文不受限
             return ci.quality_gate(s, user, pid, leases)
         return None
@@ -636,8 +636,7 @@ def apply_differ(s, c, v, n, write):
         return notes
     c['differ'] = dict(outcome=outcome, verdicts=vs, at=ci.now())
     if outcome == 'original':
-        f = s['forms'][c['form']]
-        notes.append((issue, f'@{f["user"]} `{c["id"]}` 和审计台 AI 盲写的第二版 `{b}` 证不出等价。两家模型分别对照原文，'
+        notes.append((issue, f'`{c["id"]}` 和审计台 AI 盲写的第二版 `{b}` 证不出等价。两家模型分别对照原文，'
                              f'都认为是原来的形式化和原文不符：{gist[:600]}\n\n这条的' +
                       ('证伪不会被确认，不进问题页，也不计分。' if c['status'] == 'refuted' else '证明不计分。') +
                       '觉得模型判错了，可以开 `misformal` 说明；同意的话照原文改好后重新 `formalise` 这篇论文。' +
@@ -664,7 +663,7 @@ def incomplete(s, f, v):
         why[c['id']] = note[:500]
         lines.append(f'- `{c["id"].split(".")[1]}`：' + (f'问题：{str(r["note"])[:300]}' if r.get('verdict') == 'problem' and r.get('note')
                                                         else '翻译本身看过没问题' if r.get('verdict') == 'ok' else '没审'))
-    return [(f['issue'], f'@{f["user"]} 审计台 AI 清点了论文的全部结论：共 {len(f["coverage"]["results"])} 条，这份覆盖 {frac:.0%}。'
+    return [(f['issue'], f'审计台 AI 清点了论文的全部结论：共 {len(f["coverage"]["results"])} 条，这份覆盖 {frac:.0%}。'
                          f'没有写、也没在 skipped 里写明原因的：{"、".join(missing[:30])}。\n\n'
                          f'审计包要求覆盖全部结论，所以这份**一条都没有冻结**。补齐后重新 `formalise`（写不出的放进 skipped，'
                          f'点名缺哪个定义）；下面是 AI 对已写各条的意见，重交时一起改：\n' + '\n'.join(lines) +
@@ -765,7 +764,7 @@ def apply_ai(s, v, write=False):
         frac, missing = ci.coverage(f)
         core_n = len(ci.core_results(f['coverage'].get('results') or []))
         if missing:   # 全覆盖的不打扰；缺的才通知
-            notes.append((f['issue'], f'@{f["user"]} 审计台 AI 补清点了 `{f["id"]}` 的覆盖率（早期形式化审核时没有清点，'
+            notes.append((f['issue'], f'审计台 AI 补清点了 `{f["id"]}` 的覆盖率（早期形式化审核时没有清点，'
                           f'统一积分要覆盖全部主结论才算审完一篇）：论文 {core_n} 条主结论，覆盖 {frac:.0%}。'
                           f'没有写、也没在 skipped 里写明原因的：{"、".join(missing[:30])}。\n\n审完一篇 = 20 × 知名度倍数，要覆盖全部主结论。'
                           f'你可以补交一份包含这些结论的形式化，未覆盖结论也已向所有人开放接力。' +
@@ -850,7 +849,7 @@ def apply_ai(s, v, write=False):
         c['status'] = 'refuted'
         c['severity'] = '实质性'
         c['result'] = dict(kind='refute', user=AI_USER, issue=f['issue'], at=ci.now(), module=sub)
-        notes.append((f['issue'], f'@{f["user"]} 审计台 AI 找到了 `{c["id"]}`（{c["label"]}）的反例，写成 Lean 证伪，内核核对通过'
+        notes.append((f['issue'], f'审计台 AI 找到了 `{c["id"]}`（{c["label"]}）的反例，写成 Lean 证伪，内核核对通过'
                       f'（`{sub}`）。接着它会不看你的 Lean、照原文盲写第二版并证明等价；确认后这条算你的问题分。' +
                       result_tag('ai-hunt', 'ok', claims={c['id']: 'refuted'}, module=sub)))
         return notes
@@ -985,7 +984,7 @@ def apply_rejudge(s, c, v, n):
 
 
 def notify(s):
-    """被判 problem 的命题，不管是谁判的，都在形式化者自己的 issue 上 @ 他一次（每份形式化一条评论）。
+    """被判 problem 的命题，不管是谁判的，都在形式化者自己的 issue 上提醒一次（每份形式化一条评论，不 @ 人：@ 会发邮件，desk.py mine 也列出）。
     审计台 AI 的审核本来就评论在形式化者的 issue 上，这里补上人工审核：它的结果只回在审核人的 issue 上，形式化者收不到。
     记在命题的 notified 里（判 problem 的那条审核的时间），同一次判定只通知一次；以后再被判 problem 会再通知。"""
     notes, by_form = [], {}
@@ -1004,9 +1003,9 @@ def notify(s):
         f = s['forms'][fid]
         if not f.get('issue') or f['user'] == AI_USER:
             continue
-        lines = [f'- `{c["id"]}`（{"审计台 AI" if r.get("user") == AI_USER else "@" + str(r.get("user"))} 判的）：{str(r.get("note") or "没有写理由")[:400]}'
+        lines = [f'- `{c["id"]}`（{"审计台 AI" if r.get("user") == AI_USER else "`" + str(r.get("user")) + "`"} 判的）：{str(r.get("note") or "没有写理由")[:400]}'
                  for c, r in items]
-        notes.append((f['issue'], f'@{f["user"]} 你的形式化 `{fid}` 有 {len(items)} 条命题被判 problem，暂时不会冻结：\n' + '\n'.join(lines) +
+        notes.append((f['issue'], f'你的形式化 `{fid}` 有 {len(items)} 条命题被判 problem，暂时不会冻结：\n' + '\n'.join(lines) +
                       '\n\n怎么办：照理由改好后重新 `formalise` 这篇论文，审计台 AI 会重新审核；写不出忠实版本的结论放进 skipped 并写清原因。'
                       + ('审计台 AI 判的那几条，觉得判错了可以申请复审一次：`python3 desk.py appeal A<n>.claim_k`。'
                          if any(r.get('user') == AI_USER for _, r in items) else '') +

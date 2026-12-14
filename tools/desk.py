@@ -82,7 +82,50 @@ def gh(*args, body=None):
         sys.exit(out.stderr.strip() or 'gh 失败：先运行 python3 desk.py login')
     url = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else ''
     print(url, file=sys.stderr if JSON else sys.stdout)
+    mute(url)
     return url
+
+
+MUTE_HINT = ('提示：机器人在你的 issue 上回复、关 issue 都会给你发邮件。想不收，请人运行一次 python3 desk.py login 补授权 notifications'
+             '（用 GH_TOKEN 登录的，给 token 加上 notifications 权限），之后 desk.py 开的 issue 都会自动设为不通知。')
+DESK_TITLES = {'add', 'claim', 'formalise', 'solve', 'prove', 'refute', 'equiv', 'stuck', 'appeal', 'misformal', 'submit'}   # desk.py 开的 issue 标题第一个词
+MUTE_BATCH = 20   # 一次最多改这么多：每个 mutation 占 GraphQL 限流 5 点，老 issue 分几次提交慢慢清
+
+
+def mute(url, run=None):
+    """把刚开的 issue 和自己最近用 desk.py 开的 issue 设为「忽略」：机器人回复、关 issue 都不再发邮件给提交者。
+    参与者用 desk.py status / mine 读结果，不读邮件（AGENTS.md 第 1、10 条）；很多人交很多论文，每条回复一封邮件会刷爆邮箱。
+    只管 desk.py 开的（标题第一个词在 DESK_TITLES 里），异议、讨论帖这些要人看的照常通知。
+    要 token 有 notifications 权限（desk.py login 会申请）。尽力而为：失败只在 stderr 提示，不影响提交。返回设好的个数。"""
+    run = run or subprocess.run   # 调用时再取，测试 mock 得到
+    owner, name = REPO.split('/')
+    m = re.search(r'/issues/(\d+)', url or '')
+    fields = 'id title viewerSubscription viewerThreadSubscriptionStatus'
+    query = ('query($o:String!,$r:String!,$n:Int!,$q:String!){repository(owner:$o,name:$r){issue(number:$n){' + fields + '}}'
+             'search(query:$q,type:ISSUE,first:40){nodes{... on Issue{' + fields + '}}}}')
+    try:
+        got = run(['gh', 'api', 'graphql', '-f', f'query={query}', '-F', f'o={owner}', '-F', f'r={name}',
+                   '-F', f'n={m.group(1) if m else 0}', '-f', f'q=repo:{REPO} is:issue author:@me sort:created-desc'],
+                  capture_output=True, text=True, timeout=30)
+        data = json.loads(got.stdout or '{}').get('data') or {}
+        nodes = [(data.get('repository') or {}).get('issue')] + ((data.get('search') or {}).get('nodes') or [])
+        ids = list(dict.fromkeys(
+            x['id'] for x in nodes
+            if x and x.get('id') and str(x.get('title') or '').split(' ')[0].lower() in DESK_TITLES
+            and x.get('viewerSubscription') != 'IGNORED'
+            and not str(x.get('viewerThreadSubscriptionStatus') or '').startswith('IGNORING')))[:MUTE_BATCH]
+        if not ids:
+            return 0
+        mutation = 'mutation{' + ''.join(f'm{i}:updateSubscription(input:{{subscribableId:{json.dumps(x)},state:IGNORED}})'
+                                         '{clientMutationId}' for i, x in enumerate(ids)) + '}'
+        done = run(['gh', 'api', 'graphql', '-f', f'query={mutation}'], capture_output=True, text=True, timeout=60)
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return 0
+    if done.returncode:
+        print(MUTE_HINT if 'notifications' in (done.stdout + done.stderr) else
+              f'没能把 issue 设为不通知：{(done.stderr or done.stdout).strip()[:200]}', file=sys.stderr)
+        return 0
+    return len(ids)
 
 
 JSON = False          # --json：只打印一个 JSON
@@ -272,10 +315,20 @@ def login():
         sys.exit('没有找到 gh（GitHub 命令行）。安装：macOS `brew install gh`；Windows `winget install GitHub.cli`；'
                  'Ubuntu `sudo apt install gh`；其他见 https://cli.github.com 。装好后再运行 python3 desk.py login')
     who = me()
-    if who:
+    if who and (JSON or has_scope('notifications') is not False):
+        # 已登录就不阻塞：Agent 新会话常会先跑一次 login，--json 下不能卡在等人授权。缺权限只提示，由人补授权
+        if JSON and has_scope('notifications') is False:
+            return out(dict(status='ok', user=who, warning=MUTE_HINT.replace('请人运行一次 python3 desk.py login', '请人在终端运行一次 python3 desk.py login（不加 --json）'),
+                            next='python3 desk.py mine --json'))
         return out(dict(status='ok', user=who, next='python3 desk.py mine --json'), f'已登录：@{who}。下一步：python3 desk.py mine')
     print('下面会打印一个 8 位设备码和网址：请人打开网址、输入设备码、点授权（只需要做这一次）。', file=sys.stderr)
-    code = subprocess.run(['gh', 'auth', 'login', '-h', 'github.com', '-p', 'https', '-w', '-s', 'gist']).returncode
+    if who:   # 早先登录的没有 notifications 权限：补授权，之后 desk.py 开的 issue 不再发邮件（见 mute）
+        if subprocess.run(['gh', 'auth', 'refresh', '-h', 'github.com', '-s', 'gist,notifications']).returncode:
+            msg = f'已登录：@{who}，但没能补授权 notifications，机器人回复仍会发邮件。'
+            return out(dict(status='ok', user=who, warning=msg, next='python3 desk.py mine --json'), msg)
+        return out(dict(status='ok', user=who, next='python3 desk.py mine --json'), f'已登录：@{who}，以后机器人的回复不再发邮件。下一步：python3 desk.py mine')
+    else:
+        code = subprocess.run(['gh', 'auth', 'login', '-h', 'github.com', '-p', 'https', '-w', '-s', 'gist,notifications']).returncode
     who = me()
     if code or not who:
         sys.exit('登录没有完成，再运行一次 python3 desk.py login')
@@ -324,6 +377,16 @@ def full_prompt(pid):
 def me():
     out = subprocess.run(['gh', 'api', 'user', '--jq', '.login'], capture_output=True, text=True)
     return out.stdout.strip()
+
+
+def has_scope(scope):
+    """gh 的 token 有没有这个权限：True / False；查不出来（GH_TOKEN 细粒度 token 没有 X-OAuth-Scopes 头、网络抖动）返回 None。"""
+    try:
+        out = subprocess.run(['gh', 'api', '-i', 'user'], capture_output=True, text=True, timeout=15)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    m = re.search(r'^x-oauth-scopes:(.*)$', out.stdout or '', re.I | re.M)
+    return None if out.returncode or not m else scope in [x.strip() for x in m.group(1).split(',')]
 
 
 def lead_rank(c):
@@ -639,6 +702,8 @@ def mine(user):
                 message=todo_items[0].get('message', '') if todo_items else '没有要你处理的，可以查看新任务。')
     if auth_errs:
         data['ai_auth_errors'] = auth_errs
+    if has_scope('notifications') is False:   # 查不出来（GH_TOKEN 等）不提示，免得来回绕
+        data['warning'] = MUTE_HINT
     if JSON:
         return out(data)
     print(f'@{user}：{points} 分')

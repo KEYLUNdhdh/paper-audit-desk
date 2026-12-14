@@ -657,7 +657,7 @@ class OneShot(base.FlowBase):
         c = self.claim('A10.claim_2')
         self.assertEqual(c['differ']['outcome'], 'original')
         self.assertFalse(lean_desk.confirmed(c, lean_desk.state()))
-        self.assertTrue(any('@alice' in n['text'] and '原文 n < 3' in n['text'] and 'ai-differ' in n['text'] for n in notes))
+        self.assertTrue(any('@' not in n['text'] and '原文 n < 3' in n['text'] and 'ai-differ' in n['text'] for n in notes))
         self.assertIn('A10s2', lean_desk.state()['forms'])       # 第二版留着
 
     def test_differ_second_misread_rewrites_second_once(self):
@@ -706,15 +706,15 @@ class OneShot(base.FlowBase):
 
     def test_paper_belongs_to_first_formaliser_and_lease_holder(self):
         ci.save('claims.json', {'2501.00002': dict(status='claimed', user='carol', at=ci.now(), issue=5)})
-        self.assertIn('已经被 @carol 领取', self.act('formalise 2501.00002', base.FORM.replace('2501.00001', '2501.00002'), 'bob', 9))
+        self.assertIn('已经被 `carol` 领取', self.act('formalise 2501.00002', base.FORM.replace('2501.00001', '2501.00002'), 'bob', 9))
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
-        self.assertIn('已经由 @alice', self.act('formalise 2501.00001', base.FORM, 'bob', 11))
+        self.assertIn('已经由 `alice`', self.act('formalise 2501.00001', base.FORM, 'bob', 11))
         self.assertNotIn('已经由', self.act('formalise 2501.00001', base.FORM, 'alice', 12))    # 本人可以重交
         # 领取也被挡住
         ci.save('tasks.json', [dict(id='2501.00001')])
         with mock.patch.dict(os.environ, dict(ISSUE_TITLE='claim 2501.00001', ISSUE_BODY='', ISSUE_USER='bob', ISSUE_NUMBER='13')):
             ci.claim()
-        self.assertIn('已经由 @alice', (Path(self.tmp.name) / 'comment.md').read_text(encoding='utf-8'))
+        self.assertIn('已经由 `alice`', (Path(self.tmp.name) / 'comment.md').read_text(encoding='utf-8'))
 
     def test_stuck_marks_frozen_claim_for_owner_only(self):
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
@@ -910,7 +910,7 @@ class OneShot(base.FlowBase):
         c = self.claim('A10.claim_1')
         self.assertEqual((c['status'], c['result']['user'], c['result']['module']), ('refuted', lean_desk.AI_USER, 'Sub.S10h1'))
         self.assertTrue(lean_check.module_path('Sub.S10h1').exists())
-        self.assertTrue(any('找到了 `A10.claim_1`' in n['text'] and '@alice' in n['text'] for n in notes))
+        self.assertTrue(any('找到了 `A10.claim_1`' in n['text'] and '@' not in n['text'] for n in notes))
         self.assertTrue(self.claim('A10.claim_2')['ai_hunt']['holds'])
         # 同一轮接着写第二版、证等价、过关卡；问题分归写命题的 alice
         self.assertTrue(lean_desk.confirmed(c, lean_desk.state()))
@@ -980,7 +980,7 @@ class OneShot(base.FlowBase):
         res, notes = self.sweep(Model(coverage=cov))
         self.assertIn('cover', [r['kind'] for r in res['results']])
         self.assertEqual(lean_desk.state()['forms']['A10']['coverage']['missing'], ['Lemma 3', 'Theorem 4'])
-        self.assertTrue(any('补清点' in n['text'] and '@alice' in n['text'] and '50%' in n['text'] for n in notes))
+        self.assertTrue(any('补清点' in n['text'] and '@' not in n['text'] and '50%' in n['text'] for n in notes))
         self.assertEqual(lean_desk.credits(lean_desk.state()), [])          # 只覆盖一半：不算审完
         res, _ = self.sweep(Model())
         self.assertNotIn('cover', [r['kind'] for r in res['results']])   # 清点过就不再清点
@@ -1020,7 +1020,7 @@ class OneShot(base.FlowBase):
         self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}, coverage=dict(results=cov['results'], missing=[])))
         self.assertEqual(pts('alice'), [20])                             # 补全后：审完一篇
         out = self.act('formalise 2501.00001', base.FORM, 'carol', 13)
-        self.assertIn('已由 @alice', out)
+        self.assertIn('已由 `alice`', out)
         self.assertIn('待接力的 open 命题', out)
 
     def test_missing_results_open_to_others_after_seven_days(self):

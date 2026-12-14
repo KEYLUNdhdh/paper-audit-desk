@@ -818,13 +818,13 @@ def claim():
     if owner and owner.lower() != it['user'].lower() and not open_missing(lean, pid):
         oc = open_claims(lean, pid)
         if oc:
-            return say(tag(f'`{pid}` 的全部主结论已由 @{owner} 等人形式化，但还有 {len(oc)} 条待接力的 open 命题'
+            return say(tag(f'`{pid}` 的全部主结论已由 `{owner}` 等人形式化，但还有 {len(oc)} 条待接力的 open 命题'
                            f'（例如 `{oc[0]["id"]}`）。不用重新 claim 或 formalise，直接交证明或反例即可。',
                            'rejected', paper=pid, open_claims=[x['id'] for x in oc[:20]],
                            next=f'python3 desk.py prove {oc[0]["id"]} solution.lean --wait --json'))
-        return say(tag(f'`{pid}` 已经由 @{owner} 形式化了，请换一篇。', 'rejected', paper=pid))
+        return say(tag(f'`{pid}` 已经由 `{owner}` 形式化了，请换一篇。', 'rejected', paper=pid))
     if c and c['status'] == 'claimed' and c['user'] != it['user']:
-        return say(tag(f'`{pid}` 已经被 @{c["user"]} 领取，请换一篇。', 'rejected', paper=pid))
+        return say(tag(f'`{pid}` 已经被 `{c["user"]}` 领取，请换一篇。', 'rejected', paper=pid))
     if c and c['status'] == 'done' and not c.get('leads'):
         return say(tag(f'`{pid}` 已经审完，请换一篇。', 'rejected', paper=pid))
     if c and c['status'] == 'check' and it['user'] in c.get('auditors', []):
