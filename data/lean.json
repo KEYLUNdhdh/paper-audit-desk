@@ -87087,6 +87087,22 @@
    "version": "v2",
    "skipped": [],
    "second_of": "A3549.claim_5"
+  },
+  "A3774": {
+   "id": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "issue": 3774,
+   "at": "2026-12-14T18:04:27Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "claude-opus-5-5",
+    "harness": "claude-code",
+    "harness_version": "2.1.345",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -610725,6 +610741,314 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3774.claim_1": {
+   "id": "A3774.claim_1",
+   "form": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "label": "Theorem 2.1",
+   "original": "Let $F(x)=x^d$, where $d=\\frac{p^n +1}{2}$ (for $p$ odd).  If $c=0$, then the function is PcN if $\\eta(-1)=1$, and APcN if $\\eta(-1)=-1$, with spectrum $\\left\\{_c{\\omega}_0=\\frac{p^n-1}{2},_c{\\omega}_1=1,_c{\\omega}_2=\\frac{p^n-1}{2}\\right\\}$.",
+   "plain": "全局约定：F 是任意 p^n 元有限域（p 素数，n ≥ 1），F(x)=x^d，d=(p^n+1)/2；η 用 Mathlib 的 quadraticChar F；cDDT f c a b = #{x : f(x+a) - c f(x) = b}；cOmega f c i = #{b : cDDT f c 1 b = i}（论文 _cω_i 的定义）；cDiffUniformity 按论文定义取 a,b 上 cDDT 的最大值，c=1 时要求 a≠0（含 a=0 行）。数值等式在 ℚ 里写，避免自然数除法。 c=0。η(-1)=1 时 c-差分一致度 = 1（PcN）；η(-1)=-1 时一致度 = 2（APcN）且 ω_0=(p^n-1)/2、ω_1=1、ω_2=(p^n-1)/2、其余 ω_i=0。歧义：「with spectrum …」我读成只修饰紧挨着的 APcN（η(-1)=-1）情形，因为 η(-1)=1 时函数是置换、ω_1=p^n，论文证明里也是这样分开给出的。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3774.claim_2": {
+   "id": "A3774.claim_2",
+   "form": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "label": "Theorem 2.2",
+   "original": "Let $F(x)=x^d$, where $d=\\frac{p^n +1}{2}$ (for $p$ odd), over $\\F_{p^n}, n\\geq 1$. If $c=-1$, then the spectrum is $\\left\\{_c{\\omega_0}=\\frac{p^n-1}{2},\\,_c{\\omega_1}=\\frac{p^n-3}{2},\\,_c{\\omega_{\\frac{p^n+3}{4}}}=2\\right\\}$ if $\\eta(-1)=1$, and $\\left\\{_c{\\omega_0}=\\frac{3p^n-5}{4},\\,_c{\\omega_2}=\\frac{p^n-3}{4},\\,_c{\\omega_{\\frac{p^n+1}{4}}}=1,\\,_c{\\omega_{\\frac{p^n+5}{4}}}=1\\right\\}$, if $\\eta(-1)=-1$.",
+   "plain": "全局约定：F 是任意 p^n 元有限域（p 素数，n ≥ 1），F(x)=x^d，d=(p^n+1)/2；η 用 Mathlib 的 quadraticChar F；cDDT f c a b = #{x : f(x+a) - c f(x) = b}；cOmega f c i = #{b : cDDT f c 1 b = i}（论文 _cω_i 的定义）；cDiffUniformity 按论文定义取 a,b 上 cDDT 的最大值，c=1 时要求 a≠0（含 a=0 行）。数值等式在 ℚ 里写，避免自然数除法。 c=-1。η(-1)=1 时 ω_0=(p^n-1)/2、ω_1=(p^n-3)/2、ω_{(p^n+3)/4}=2，其余为 0；η(-1)=-1 时 ω_0=(3p^n-5)/4、ω_2=(p^n-3)/4、ω_{(p^n+1)/4}=1、ω_{(p^n+5)/4}=1，其余为 0。下标里的除法在对应条件下整除（p^n≡1 或 3 mod 4），用 ℕ 除法无截断。「c-differential spectrum 是下列」按论文 spectrum 的定义（只列 ω_i>0 的项）读成：列出的 ω_i 等于给出的值，未列出的 i 上 ω_i = 0。 注意 p^n=3 或 7 时下标 (p^n+1)/4 或 (p^n+5)/4 与 2 重合，印刷版照写。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3774,
+    "at": "2026-12-14T18:04:27Z",
+    "module": "Audit.A3774",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3774.claim_3": {
+   "id": "A3774.claim_3",
+   "form": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "label": "Corollary 2.1",
+   "original": "The number of solutions $\\left( {{x_1},{x_2},{x_3},{x_4}} \\right) \\in (\\F_{p^n})^4$ of the following system of equations $x_1 - x_2 + x_3 - x_4 = 0$, $x_1^d + x_2^d - x_3^d - x_4^d = 0$ is $\\frac{1}{8}(p^{3n}+9p^{2n}-5p^n+3)$ when $\\eta(-1)=1$, and is $\\frac{1}{8}(p^{3n}+13p^{2n}-9p^n+3)$ when $\\eta(-1)=-1$, where $d=\\frac{p^n+1}{2}$.",
+   "plain": "全局约定：F 是任意 p^n 元有限域（p 素数，n ≥ 1），F(x)=x^d，d=(p^n+1)/2；η 用 Mathlib 的 quadraticChar F；cDDT f c a b = #{x : f(x+a) - c f(x) = b}；cOmega f c i = #{b : cDDT f c 1 b = i}（论文 _cω_i 的定义）；cDiffUniformity 按论文定义取 a,b 上 cDDT 的最大值，c=1 时要求 a≠0（含 a=0 行）。数值等式在 ℚ 里写，避免自然数除法。 F^4 中满足 x1-x2+x3-x4=0 且 x1^d+x2^d-x3^d-x4^d=0 的四元组个数：η(-1)=1 时为 (p^{3n}+9p^{2n}-5p^n+3)/8，η(-1)=-1 时为 (p^{3n}+13p^{2n}-9p^n+3)/8。p 为奇素数是论文本节的全局约定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3774.claim_4": {
+   "id": "A3774.claim_4",
+   "form": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "label": "Theorem 2.3 (i)",
+   "original": "Let $F(x)=x^d$, where $d=\\frac{p^n +1}{2}$, over $\\F_{p^n}, n\\geq 1$, $p$ odd prime. If $c\\neq0,\\pm1$ and $\\eta(-1)=1$, then the $c$-differential spectrum of $F$ is the following: (i) If $\\eta(1-c^2)=1$: $_c\\omega_0=\\frac{1}{8}(p^n+a_{p^n}^{(c)}+5)$, $_c\\omega_1=\\frac{1}{4}(3p^n-a_{p^n}^{(c)}-5)$, $_c\\omega_2=\\frac{1}{8}(p^n+a_{p^n}^{(c)}+5)$. Note that this implies that the function is APcN for those values of $c$.",
+   "plain": "全局约定：F 是任意 p^n 元有限域（p 素数，n ≥ 1），F(x)=x^d，d=(p^n+1)/2；η 用 Mathlib 的 quadraticChar F；cDDT f c a b = #{x : f(x+a) - c f(x) = b}；cOmega f c i = #{b : cDDT f c 1 b = i}（论文 _cω_i 的定义）；cDiffUniformity 按论文定义取 a,b 上 cDDT 的最大值，c=1 时要求 a≠0（含 a=0 行）。数值等式在 ℚ 里写，避免自然数除法。 a_{p^n}^{(c)} 按论文印刷的定义 #E(F_{p^n}) - (p^n+1) 写成 ecTrace c，其中 #E = 曲线 y^2 = x(x-1)(x-c^2) 的仿射点数 + 1（无穷远点）。注意：论文称之为 Frobenius trace，通常的 Frobenius trace 是 p^n+1-#E，符号相反；这里照印刷版的定义写。 c≠0,±1，η(-1)=1，η(1-c^2)=1 时 ω_0=(p^n+a+5)/8，ω_1=(3p^n-a-5)/4，ω_2=(p^n+a+5)/8，其余 ω_i=0，且一致度 = 2（定理内写的 APcN）。「c-differential spectrum 是下列」按论文 spectrum 的定义（只列 ω_i>0 的项）读成：列出的 ω_i 等于给出的值，未列出的 i 上 ω_i = 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3774,
+    "at": "2026-12-14T18:04:27Z",
+    "module": "Audit.A3774",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3774.claim_5": {
+   "id": "A3774.claim_5",
+   "form": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "label": "Theorem 2.3 (ii)",
+   "original": "(same hypotheses: $c\\neq0,\\pm1$, $\\eta(-1)=1$) (ii) If $\\eta(1-c)=1,\\eta(1+c)=-1$: $_c\\omega_1=\\frac{1}{4}(p^n+a_{p^n}^{(c)}+1)+\\{2$ if $\\eta(2)=1,\\eta(c)=1$; $1$ if $\\eta(c)=-1$; $0$ if $\\eta(2)=-1,\\eta(c)=1\\}$, $_c\\omega_2=\\frac{1}{4}(p^n-a_{p^n}^{(c)}-7)$, $_c\\omega_3=\\{1$ if $\\eta(c)=-1$; $0$ if $\\eta(c)=1\\}$, $_c\\omega_4=\\frac{1}{16}(p^n+a_{p^n}^{(c)}-3-4\\eta(2)(1+\\eta(c)))$, $_c\\omega_0=p^n-(_c\\omega_1+_c\\omega_2+_c\\omega_3+_c\\omega_4)$.",
+   "plain": "全局约定：F 是任意 p^n 元有限域（p 素数，n ≥ 1），F(x)=x^d，d=(p^n+1)/2；η 用 Mathlib 的 quadraticChar F；cDDT f c a b = #{x : f(x+a) - c f(x) = b}；cOmega f c i = #{b : cDDT f c 1 b = i}（论文 _cω_i 的定义）；cDiffUniformity 按论文定义取 a,b 上 cDDT 的最大值，c=1 时要求 a≠0（含 a=0 行）。数值等式在 ℚ 里写，避免自然数除法。 a_{p^n}^{(c)} 按论文印刷的定义 #E(F_{p^n}) - (p^n+1) 写成 ecTrace c，其中 #E = 曲线 y^2 = x(x-1)(x-c^2) 的仿射点数 + 1（无穷远点）。注意：论文称之为 Frobenius trace，通常的 Frobenius trace 是 p^n+1-#E，符号相反；这里照印刷版的定义写。 c≠0,±1，η(-1)=1，η(1-c)=1，η(1+c)=-1 时按印刷的五个公式；分段常数用 if 链写（c≠0 且 p 奇时 η(c)、η(2) 只取 ±1，三种情形恰好覆盖）。「c-differential spectrum 是下列」按论文 spectrum 的定义（只列 ω_i>0 的项）读成：列出的 ω_i 等于给出的值，未列出的 i 上 ω_i = 0。（ω_i，i>4 为 0）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3774,
+    "at": "2026-12-14T18:04:27Z",
+    "module": "Audit.A3774",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3774.claim_6": {
+   "id": "A3774.claim_6",
+   "form": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "label": "Theorem 2.3 (iii)",
+   "original": "(same hypotheses: $c\\neq0,\\pm1$, $\\eta(-1)=1$) (iii) If $\\eta(1-c)=-1,\\eta(1+c)=1$: $_c\\omega_1=\\frac{1}{4}(p^n+a_{p^n}^{(c)}+1)+\\{0$ if $\\eta(2)=1,\\eta(c)=1$; $1$ if $\\eta(c)=-1$; $2$ if $\\eta(2)=-1,\\eta(c)=1\\}$, $_c\\omega_2=\\frac{1}{4}(p^n-a_{p^n}^{(c)}-7)$, $_c\\omega_3=\\{2$ if $\\eta(2)=1,\\eta(c)=1$; $1$ if $\\eta(c)=-1$; $0$ if $\\eta(2)=-1,\\eta(c)=1\\}$, $_c\\omega_4=\\frac{1}{16}(p^n+a_{p^n}^{(c)}-3+4\\eta(2)(1+\\eta(c)))$, $_c\\omega_0=p^n-(_c\\omega_1+_c\\omega_2+_c\\omega_3+_c\\omega_4)$.",
+   "plain": "全局约定：F 是任意 p^n 元有限域（p 素数，n ≥ 1），F(x)=x^d，d=(p^n+1)/2；η 用 Mathlib 的 quadraticChar F；cDDT f c a b = #{x : f(x+a) - c f(x) = b}；cOmega f c i = #{b : cDDT f c 1 b = i}（论文 _cω_i 的定义）；cDiffUniformity 按论文定义取 a,b 上 cDDT 的最大值，c=1 时要求 a≠0（含 a=0 行）。数值等式在 ℚ 里写，避免自然数除法。 a_{p^n}^{(c)} 按论文印刷的定义 #E(F_{p^n}) - (p^n+1) 写成 ecTrace c，其中 #E = 曲线 y^2 = x(x-1)(x-c^2) 的仿射点数 + 1（无穷远点）。注意：论文称之为 Frobenius trace，通常的 Frobenius trace 是 p^n+1-#E，符号相反；这里照印刷版的定义写。 c≠0,±1，η(-1)=1，η(1-c)=-1，η(1+c)=1 时按印刷的五个公式（分段常数用 if 链）。「c-differential spectrum 是下列」按论文 spectrum 的定义（只列 ω_i>0 的项）读成：列出的 ω_i 等于给出的值，未列出的 i 上 ω_i = 0。（ω_i，i>4 为 0）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3774,
+    "at": "2026-12-14T18:04:27Z",
+    "module": "Audit.A3774",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3774.claim_7": {
+   "id": "A3774.claim_7",
+   "form": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "label": "Theorem 2.4 (i)",
+   "original": "Let $p$ be a prime number such that either $p\\equiv 1\\pmod 4$, or $p\\equiv 3\\pmod 4$ and $n$ even. Let $c$ be a square root of $-1$ in $\\F_{p^n}$. The $c$-differential spectrum of $x\\mapsto x^{\\frac{p^n+1}{2}}$ on $\\F_{p^n}$ is given by the following: (i) If $n$ is even and either $p\\equiv 3\\pmod 8$ or $p\\equiv 7\\pmod 8$ (that is, $p\\equiv 1\\pmod 4$ and $n$ even), then $_c\\omega_0=\\frac{1}{8}(p^n+2(-p)^{\\frac{n}{2}}+5)$, $_c\\omega_1=\\frac{1}{4}(3p^n-2(-p)^{\\frac{n}{2}}-5)$, $_c\\omega_2=\\frac{1}{8}(p^n+2(-p)^{\\frac{n}{2}}+5)$. Note that this implies that the map is APcN.",
+   "plain": "全局约定：F 是任意 p^n 元有限域（p 素数，n ≥ 1），F(x)=x^d，d=(p^n+1)/2；η 用 Mathlib 的 quadraticChar F；cDDT f c a b = #{x : f(x+a) - c f(x) = b}；cOmega f c i = #{b : cDDT f c 1 b = i}（论文 _cω_i 的定义）；cDiffUniformity 按论文定义取 a,b 上 cDDT 的最大值，c=1 时要求 a≠0（含 a=0 行）。数值等式在 ℚ 里写，避免自然数除法。 p 素数，p≡1 mod 4 或（p≡3 mod 4 且 n 偶），c∈F 且 c^2=-1；若 n 偶且 p≡3 或 7 mod 8，则 ω_0=ω_2=(p^n+2(-p)^{n/2}+5)/8，ω_1=(3p^n-2(-p)^{n/2}-5)/4，其余为 0，一致度 = 2（APcN）。n 偶，所以 ℕ 除法 n/2 精确。括号里的「(that is, p≡1 mod 4 and n even)」与前面的条件矛盾（p≡3,7 mod 8 推不出 p≡1 mod 4），像笔误；我只用正文条件「n 偶且 p≡3 或 7 mod 8」作前提，没有把括号当额外前提（否则前提不可满足）。「c-differential spectrum 是下列」按论文 spectrum 的定义（只列 ω_i>0 的项）读成：列出的 ω_i 等于给出的值，未列出的 i 上 ω_i = 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3774,
+    "at": "2026-12-14T18:04:27Z",
+    "module": "Audit.A3774",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3774.claim_8": {
+   "id": "A3774.claim_8",
+   "form": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "label": "Theorem 2.4 (ii)(1)",
+   "original": "(same global hypotheses, $c^2=-1$) (ii) Let $p\\equiv 1\\pmod 4$, and write $p=a^2+b^2$, $a,b$ integers, $b$ even, and $a+b\\equiv 1\\pmod 4$. (1) If $p\\equiv 1\\pmod8$ or $p\\equiv 5\\pmod 8$ and $n$ even, then $_c\\omega_0=\\frac{1}{8}(p^n+(a+bc)^n+(a-bc)^n+5)$, $_c\\omega_1=\\frac{1}{4}(3p^n-(a+bc)^n-(a-bc)^n-5)$, $_c\\omega_2=\\frac{1}{8}(p^n+(a+bc)^n+(a-bc)^n+5)$. Note that this implies that the map is APcN.",
+   "plain": "全局约定：F 是任意 p^n 元有限域（p 素数，n ≥ 1），F(x)=x^d，d=(p^n+1)/2；η 用 Mathlib 的 quadraticChar F；cDDT f c a b = #{x : f(x+a) - c f(x) = b}；cOmega f c i = #{b : cDDT f c 1 b = i}（论文 _cω_i 的定义）；cDiffUniformity 按论文定义取 a,b 上 cDDT 的最大值，c=1 时要求 a≠0（含 a=0 行）。数值等式在 ℚ 里写，避免自然数除法。 前提同 Theorem 2.4，再加 p≡1 mod 4，整数 a,b 满足 p=a^2+b^2、b 偶、a+b≡1 mod 4；条件读成 p≡1 mod 8 或（p≡5 mod 8 且 n 偶）（与证明 Case 2 一致）。歧义：(a+bc)^n+(a-bc)^n 要和整数 p^n 相加、给出计数，不能是 F 里的元素；按论文证明（Frobenius 多项式 T^2-2aT+p 的根 α=a+bc, β=a-bc，c 是 -1 的平方根）读成复数/高斯整数里 c=i，即 (a+bi)^n+(a-bi)^n，Lean 里用 GaussianInt 的 ⟨a,b⟩^n+⟨a,-b⟩^n 的实部（虚部为 0）。结论 ω_0=ω_2=(p^n+A+5)/8，ω_1=(3p^n-A-5)/4，其余为 0，一致度 = 2。「c-differential spectrum 是下列」按论文 spectrum 的定义（只列 ω_i>0 的项）读成：列出的 ω_i 等于给出的值，未列出的 i 上 ω_i = 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3774,
+    "at": "2026-12-14T18:04:27Z",
+    "module": "Audit.A3774",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3774.claim_9": {
+   "id": "A3774.claim_9",
+   "form": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "label": "Theorem 2.4 (ii)(2)",
+   "original": "(same global hypotheses, $c^2=-1$, $p\\equiv1\\pmod4$, $p=a^2+b^2$, $b$ even, $a+b\\equiv1\\pmod4$) (2) If $p\\equiv 5\\pmod 8$ and $n$ odd, then $_c\\omega_0=\\frac{1}{16}(7p^n-(a+bc)^n-(a-bc)^n-5)$, $_c\\omega_1=\\frac{1}{4}(p^n+(a+bc)^n+(a-bc)^n+5)$, $_c\\omega_2=\\frac{1}{4}(p^n-(a+bc)^n-(a-bc)^n-7)$, $_c\\omega_3=1$, $_c\\omega_4=\\frac{1}{16}(p^n+(a+bc)^n+(a-bc)^n-3)$.",
+   "plain": "全局约定：F 是任意 p^n 元有限域（p 素数，n ≥ 1），F(x)=x^d，d=(p^n+1)/2；η 用 Mathlib 的 quadraticChar F；cDDT f c a b = #{x : f(x+a) - c f(x) = b}；cOmega f c i = #{b : cDDT f c 1 b = i}（论文 _cω_i 的定义）；cDiffUniformity 按论文定义取 a,b 上 cDDT 的最大值，c=1 时要求 a≠0（含 a=0 行）。数值等式在 ℚ 里写，避免自然数除法。 前提同 claim_8 的全局部分，再加 p≡5 mod 8、n 奇。A=(a+bi)^n+(a-bi)^n 的读法同 claim_8（GaussianInt 实部）。结论按印刷的五个公式（注意 ω_1 印的是 +5），i>4 的 ω_i 为 0。「c-differential spectrum 是下列」按论文 spectrum 的定义（只列 ω_i>0 的项）读成：列出的 ω_i 等于给出的值，未列出的 i 上 ω_i = 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3774,
+    "at": "2026-12-14T18:04:27Z",
+    "module": "Audit.A3774",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3774.claim_10": {
+   "id": "A3774.claim_10",
+   "form": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "label": "Theorem 2.5 (i)",
+   "original": "Let $F(x)=x^d$, where $d=\\frac{p^n +1}{2}$ ($p$ odd prime, $n\\geq 1$). If $c\\neq0,\\pm1$ and $\\eta(-1)=-1$, then, (i) If $\\eta(-1)=-1$ and $\\eta(1-c^2)=1$: $_c\\omega_0=\\frac{1}{8}(3p^n+a_{p^n}^{(c)}-3)$, $_c\\omega_1=\\frac{1}{4}(p^n-a_{p^n}^{(c)}+1)$, $_c\\omega_2=\\frac{1}{8}(3p^n+a_{p^n}^{(c)}+1)$.",
+   "plain": "全局约定：F 是任意 p^n 元有限域（p 素数，n ≥ 1），F(x)=x^d，d=(p^n+1)/2；η 用 Mathlib 的 quadraticChar F；cDDT f c a b = #{x : f(x+a) - c f(x) = b}；cOmega f c i = #{b : cDDT f c 1 b = i}（论文 _cω_i 的定义）；cDiffUniformity 按论文定义取 a,b 上 cDDT 的最大值，c=1 时要求 a≠0（含 a=0 行）。数值等式在 ℚ 里写，避免自然数除法。 a_{p^n}^{(c)} 按论文印刷的定义 #E(F_{p^n}) - (p^n+1) 写成 ecTrace c，其中 #E = 曲线 y^2 = x(x-1)(x-c^2) 的仿射点数 + 1（无穷远点）。注意：论文称之为 Frobenius trace，通常的 Frobenius trace 是 p^n+1-#E，符号相反；这里照印刷版的定义写。 c≠0,±1，η(-1)=-1（印刷版写了两次，照写两次）且 η(1-c^2)=1 时 ω_0=(3p^n+a-3)/8，ω_1=(p^n-a+1)/4，ω_2=(3p^n+a+1)/8。这条定理没有说「spectrum」，所以不加「其余 ω_i=0」。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3774,
+    "at": "2026-12-14T18:04:27Z",
+    "module": "Audit.A3774",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3774.claim_11": {
+   "id": "A3774.claim_11",
+   "form": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "label": "Theorem 2.5 (ii)",
+   "original": "(same: $c\\neq0,\\pm1$, $\\eta(-1)=-1$) (ii) If $\\eta(-1)=-1$ and $\\eta(1-c)=1,\\eta(1+c)=-1$: $_c\\omega_0=\\frac{1}{8}(3p^n+a_{p^n}^{(c)}-21)$, $_c\\omega_1=\\frac{1}{4}(p^n-a_{p^n}^{(c)}+1)$, $_c\\omega_2=\\frac{1}{8}(3p^n+a_{p^n}^{(c)}+19)$.",
+   "plain": "全局约定：F 是任意 p^n 元有限域（p 素数，n ≥ 1），F(x)=x^d，d=(p^n+1)/2；η 用 Mathlib 的 quadraticChar F；cDDT f c a b = #{x : f(x+a) - c f(x) = b}；cOmega f c i = #{b : cDDT f c 1 b = i}（论文 _cω_i 的定义）；cDiffUniformity 按论文定义取 a,b 上 cDDT 的最大值，c=1 时要求 a≠0（含 a=0 行）。数值等式在 ℚ 里写，避免自然数除法。 a_{p^n}^{(c)} 按论文印刷的定义 #E(F_{p^n}) - (p^n+1) 写成 ecTrace c，其中 #E = 曲线 y^2 = x(x-1)(x-c^2) 的仿射点数 + 1（无穷远点）。注意：论文称之为 Frobenius trace，通常的 Frobenius trace 是 p^n+1-#E，符号相反；这里照印刷版的定义写。 c≠0,±1，η(-1)=-1，η(1-c)=1，η(1+c)=-1 时 ω_0=(3p^n+a-21)/8，ω_1=(p^n-a+1)/4，ω_2=(3p^n+a+19)/8。不加「其余为 0」。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3774,
+    "at": "2026-12-14T18:04:27Z",
+    "module": "Audit.A3774",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3774.claim_12": {
+   "id": "A3774.claim_12",
+   "form": "A3774",
+   "paper": "2210.12249",
+   "user": "lizaixi01",
+   "label": "Theorem 2.5 (iii)",
+   "original": "(same: $c\\neq0,\\pm1$, $\\eta(-1)=-1$) (iii) If $\\eta(-1)=-1$ and $\\eta(1-c)=-1,\\eta(1+c)=1$: $_c\\omega_0=\\frac{1}{8}(3p^n+a_{p^n}^{(c)}+3+4\\eta(2))$, $_c\\omega_1=\\frac{1}{4}(p^n-a_{p^n}^{(c)}+1)$, $_c\\omega_2=\\frac{1}{8}(3p^n+a_{p^n}^{(c)}-5-4\\eta(2))$.",
+   "plain": "全局约定：F 是任意 p^n 元有限域（p 素数，n ≥ 1），F(x)=x^d，d=(p^n+1)/2；η 用 Mathlib 的 quadraticChar F；cDDT f c a b = #{x : f(x+a) - c f(x) = b}；cOmega f c i = #{b : cDDT f c 1 b = i}（论文 _cω_i 的定义）；cDiffUniformity 按论文定义取 a,b 上 cDDT 的最大值，c=1 时要求 a≠0（含 a=0 行）。数值等式在 ℚ 里写，避免自然数除法。 a_{p^n}^{(c)} 按论文印刷的定义 #E(F_{p^n}) - (p^n+1) 写成 ecTrace c，其中 #E = 曲线 y^2 = x(x-1)(x-c^2) 的仿射点数 + 1（无穷远点）。注意：论文称之为 Frobenius trace，通常的 Frobenius trace 是 p^n+1-#E，符号相反；这里照印刷版的定义写。 c≠0,±1，η(-1)=-1，η(1-c)=-1，η(1+c)=1 时 ω_0=(3p^n+a+3+4η(2))/8，ω_1=(p^n-a+1)/4，ω_2=(3p^n+a-5-4η(2))/8。不加「其余为 0」。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3774,
+    "at": "2026-12-14T18:04:27Z",
+    "module": "Audit.A3774",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
   }
  }
 }
