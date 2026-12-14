@@ -73392,6 +73392,39 @@
    "version": "v4",
    "skipped": [],
    "second_of": "A3254.claim_13"
+  },
+  "A3555": {
+   "id": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "issue": 3555,
+   "at": "2026-12-14T06:02:35Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Proposition 5.1",
+     "why": "关于非阿基米德局部域 $F$ 上 $PGL_r(F)$ 建筑有限商 $X=\\Gamma\\backslash G/K$ 面集 $X_I$ 的比例下界：Mathlib 缺失局部域 Bruhat-Tits 建筑、面型分解 $X_I$ 与 Hecke 算子谱理论。"
+    },
+    {
+     "label": "Lemma 5.2",
+     "why": "建筑商 $X_I$ 上平均算子 $T: \\ell^2(X_{\\{i\\}}) \\to \\ell^2(X_{I'})$ 的一步混合引理：依赖 Hee Oh 的定量 Kazhdan 性质 (T)（[hee-oh] Theorem 1.1）、$PGL_r(F)$ 酉表示论及有限域 Grassmann 计数，Mathlib 均无。"
+    },
+    {
+     "label": "Corollary 5.3",
+     "why": "建筑商 $|I|$-一致超图 $\\mathcal{X}_I$ 的重叠数正下界推论：依赖 Proposition 5.1 以及外部文献 [Pa] 的彩色 Pach 定理强化版。"
+    },
+    {
+     "label": "Lemma 5.4",
+     "why": "任意非阿基米德局部域上 $G_0 \\subset PGL_r(F)$ 中满足条件 (C) 的余紧格存在性引理：依赖 Borel-Harder 算术子群存在定理、函数域除环与数域酉群理论，Mathlib 均缺失。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -466840,6 +466873,645 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3555.claim_1": {
+   "id": "A3555.claim_1",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 6.3",
+   "original": "Let $G=(V,E)$ be an $h$-uniform hypergraph and $\\mu$ a finite non-atomic measure on $V$. If a collection of $h$ measurable vertex subsets $(W_1,\\ldots,W_h)$ with $d(W_1,\\ldots,W_h) = c$ is not $(\\delta,\\gamma)$-superregular, then there are subsets $Z_i \\subseteq W_i$ for $1 \\leq i \\leq h$ such that $\\mu(Z_1)\\ldots\\mu(Z_h) \\geq \\frac{\\delta\\gamma}{2^h} \\mu(W_1)\\cdots\\mu(W_h)$ and $d(Z_1,\\ldots,Z_h) \\geq c+(c-2\\delta)\\frac{\\gamma}{1-\\gamma}$.",
+   "plain": "按印刷版形式化 Lemma 6.3：根据第 763 行定义，不交可测子集组 $(X_1,\\dots,X_h)$ 是 $(\\gamma,\\delta)$-superregular 指任意可测子集 $Y_i \\subseteq X_i$ 若满足 $\\prod \\mu(Y_i) \\ge \\gamma \\prod \\mu(X_i)$ 则 $d(Y_1,\\dots,Y_h) \\ge \\delta$。印刷版 Lemma 6.3 在前提中把参数次序写反成“不是 $(\\delta,\\gamma)$-superregular”（从而测度阈值为 $\\delta$、密度下界为 $\\gamma$），但结论仍要求 $d(Z_1,\\dots,Z_h) \\ge c + (c - 2\\delta)\\frac{\\gamma}{1-\\gamma}$。取 $h=2, V=\\mathbb{R}$ 上限制在 $[0,2]$ 的勒贝格测度，$W_1=[0,1), W_2=[1,2]$，边集为 $[0,1/2)\\times[1,2]$ 对应无序对（$c=1/2$），$\\delta=1/10, \\gamma=9/10$，则 $(W_1,W_2)$ 非 $(\\delta,\\gamma)$-superregular（取 $Y_i=W_i$ 得 $d=1/2<9/10$），但结论右侧高达 $3.2 > 1$，与边密度恒 $\\le 1$ 矛盾，故印刷版命题不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_2": {
+   "id": "A3555.claim_2",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 9.3",
+   "original": "Any set $P$ of $n$ points in $\\mathbb{R}^d$ determine at most $n^{d^2}$ regions, such that any two points in the same region are in the same collection of simplices with vertices in $P$.",
+   "plain": "按印刷版全文覆盖 $\\mathbb{R}^d$ 形式化 Lemma 9.3（不擅自限制在超平面排布补集上）：对任意正整数 $d, n \\ge 1$ 及 $\\mathbb{R}^d$ 中任意 $n$ 点集 $P$，存在至多 $k \\le n^{d^2}$ 个区域覆盖整个 $\\mathbb{R}^d$，使同区域内任意两点属于完全相同的由 $P$ 中 $(d+1)$ 元子集张成的闭单纯形集合。该印刷版命题即使在一般位置下亦不成立：取 $d=1, n=3, P=\\{0,1,2\\}$，点 $-1, \\tfrac{1}{2}, 1, \\tfrac{3}{2}$ 属于 $4$ 种互不相同的闭线段集合，而 $n^{d^2} = 3^1 = 3 < 4$，故已证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_3": {
+   "id": "A3555.claim_3",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Theorem 1.1",
+   "original": "For every set $P$ of $n$ points in the plane, there is a point (not necessarily in $P$) that belongs to at least $\\left(\\frac{2}{9}-o(1)\\right){n\\choose 3}$ closed triangles induced by the elements of $P$.",
+   "plain": "Boros-Füredi 定理：对任意 $\\varepsilon > 0$，存在 $N \\in \\mathbb{N}$，使得平面上任意不少于 $N$ 个点的有限集 $P \\subseteq \\mathbb{R}^2$ 都存在一点 $q \\in \\mathbb{R}^2$，该点落在至少 $(\\frac{2}{9} - \\varepsilon)\\binom{|P|}{3}$ 个以 $P$ 中三点为顶点的闭三角形中。已通过连续 Ceder 六等分定理、二维高斯测度平滑扰动、闭锥紧性极限、Hall 婚姻定理及 Bukh 的 $8/20$ 计数引理完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_4": {
+   "id": "A3555.claim_4",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Theorem 1.2",
+   "original": "Every set $P$ of $n$ points in ${\\mathbb{R}^d}$ has $d+1$ disjoint $\\lfloor c'_dn\\rfloor$-element subsets, $P_1,\\ldots,P_{d+1}$, such that {\\em all} closed simplices with one vertex from each $P_i$ have a point in common. Here $c'_d>0$ is a constant depending only on the dimension $d$.",
+   "plain": "Pach 选择定理：对任意正整数 $d \\ge 1$，存在仅依赖于 $d$ 的正常数 $c'_d > 0$，使得 $\\mathbb{R}^d$ 中任意 $n$ 点集 $P$ 都存在 $d+1$ 个两两不交的 $\\lfloor c'_d n \\rfloor$ 元子集 $P_1,\\ldots,P_{d+1}$ 及公共点 $q \\in \\mathbb{R}^d$，使得从每个 $P_i$ 各取一点构成的所有闭单纯形均包含 $q$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "引用外部文献 Pach (1998) 且正文未给证明，依赖高维彩色 Tverberg 定理与高维组合几何选择机制，Mathlib 尚无相应库。"
+  },
+  "A3555.claim_5": {
+   "id": "A3555.claim_5",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Theorem 1.3",
+   "original": "For any $\\e>0$, there exists a positive integer $k=k(\\e)$ satisfying the following condition. There is an infinite sequence of $3$-uniform hypergraphs $H_n$ with $n$ vertices and $n$ tending to infinity, each of degree $k$, such that, for any embedding of the vertex set $V(H_n)$ in $\\mathbb{R}^2$, there is a point belonging to at least a $(\\frac{2}{9}-\\e)$-fraction of all closed triangles induced by images of hyperedges of $H_n$. Here the constant $\\frac{2}{9}$ cannot be improved.",
+   "plain": "二维稀疏 $2/9$ 重叠 $3$-一致超图主定理：对任意 $\\varepsilon > 0$，存在正整数 $k$ 及顶点数趋于无穷的 $k$-正则 $3$-一致超图序列，使任意平面单射嵌入下均存在一点落在至少 $(\\frac{2}{9}-\\varepsilon)$ 比例的超边闭三角形中；且常数 $\\frac{2}{9}$ 不可改进（对任意 $\\varepsilon > 0, k \\ge 1$，充分大的 $k$-正则 $3$-一致超图均存在单射嵌入使每点被严格少于 $(\\frac{2}{9}+\\varepsilon)$ 比例的闭三角形覆盖）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明同时依赖未证的负相关随机划分集中不等式 Lemma 3.1 以及 Bukh-Matoušek-Nivasch 极值下界 $c(2)=2/9$，超出 Mathlib 现有组合几何与概率库。"
+  },
+  "A3555.claim_6": {
+   "id": "A3555.claim_6",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Theorem 1.4",
+   "original": "For every integer $d\\ge 2$, there exist positive constants $c_d$ and $k_d$ with the following property. There is an infinite sequence of $(d+1)$-uniform hypergraphs $H_n$ with $n$ vertices and $n$ tending to infinity, each of degree $k_d$, such that, for any embedding of the vertex set $V(H_n)$ in $\\mathbb{R}^d$, there is a point in $\\mathbb{R}^d$ that belongs to at least a $c_d$-fraction of all closed simplices induced by images of hyperedges of $H_n$.",
+   "plain": "高维有界度高重叠 $(d+1)$-一致超图主定理：对任意整数 $d \\ge 2$，存在正常数 $c_d > 0$ 和正整数 $k_d \\ge 1$，以及顶点数趋于无穷的 $k_d$-正则 $(d+1)$-一致超图序列，使其在 $\\mathbb{R}^d$ 的任意单射嵌入下均存在一点落在至少 $c_d$ 比例的超边闭单纯形中。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "第 3.2 节与第 4 节的证明均强依赖外部引用的高维 Pach 定理 Theorem 1.2，且分别需要 Lemma 3.1 或高围长高维扩张图族存在性。"
+  },
+  "A3555.claim_7": {
+   "id": "A3555.claim_7",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Theorem 1.5",
+   "original": "For every odd prime $p$ and every integer $r\\ge 3$ there exist $k(p,r)\\in \\mathbb N$ and $c(p,r)>0$ with the following property. For every $m\\in \\mathbb N$, the finite group $G=PGL_r(\\mathbb F_{p^m})$, where $\\mathbb F_{p^m}$ is the field of cardinality $p^m$, has a symmetric generating set $S\\subseteq G$ of size bounded above by $k(p,r)$, such that the following holds. Consider the $r$-regular hypergraph $H$ whose vertex set is $G$ and whose hyperedges are those $r$-tuples $\\{g_1,\\ldots,g_r\\}\\subseteq G$ with $g_ig_j^{-1}\\in S$ for all distinct $1\\le i,j\\le r$ (i.e., $H$ is the hypergraph consisting of all cliques of size $r$ in the Cayley graph induced by $S$). Then there exist arbitrarily large integers $m$ for which the hypergraph $H$ has overlap number at least $c(p,r)>0$.",
+   "plain": "基于有限域射影一般线性群 $PGL_r(\\mathbb{F}_{p^m})$ 的显式高重叠超图定理：对任意奇素数 $p$ 及整数 $r \\ge 3$，存在 $k \\in \\mathbb{N}$ 与 $c > 0$，使得每个 $PGL_r(\\mathbb{F}_{p^m})$ 均有大小至多为 $k$ 的对称生成集 $S$，且对任意大的 $m$ 存在使相应凯莱图 $r$-团超图非空且在 $\\mathbb{R}^{r-1}$ 中重叠数不小于 $c$ 的构造。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖 Lubotzky-Samuels-Vishne 的 Ramanujan 复形显式构造、局部域 $PGL_r(F)$ Bruhat-Tits 建筑与 Hee Oh 定量 Kazhdan 性质 (T)，Mathlib 均缺失。"
+  },
+  "A3555.claim_8": {
+   "id": "A3555.claim_8",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Theorem 1.6",
+   "original": "For any $d$, $\\Delta\\in \\mathbb N$, and $\\epsilon>0$, there is $n(d,\\Delta,\\epsilon)\\in \\mathbb N$ such that every $(d+1)$-uniform hypergraph $H$ on $n \\geq n(d,\\Delta,\\epsilon)$ nonisolated vertices with maximum degree $\\Delta$ satisfies $c(H) \\leq c(d)+\\epsilon$.",
+   "plain": "有界度超图重叠数渐近紧性上界定理：对任意正整数 $d, \\Delta \\ge 1$ 及 $\\varepsilon > 0$，存在 $N \\in \\mathbb{N}$，使得任意顶点数 $n \\ge N$、无孤立顶点且最大度不超过 $\\Delta$ 的 $(d+1)$-一致超图 $H$ 均满足重叠数 $c(H) \\le c(d) + \\varepsilon$，其中 $c(d) = \\lim_{n\\to\\infty} c(K_n^{d+1})$。已通过点复制极限存在性证明与 Theorem 9.1 完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_9": {
+   "id": "A3555.claim_9",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Theorem 1.7",
+   "original": "For each $d\\in \\mathbb N$ and $\\epsilon>0$, there is $r(d,\\epsilon)\\in \\mathbb N$ such that for every $r \\geq r(d,\\epsilon)$ and sufficiently large $n$ which is a multiple of $d+1$, there is a $(d+1)$-uniform, $r$-regular hypergraph $H$ on $n$ vertices with $c(H) \\geq c(d)-\\epsilon$.",
+   "plain": "有界度正则超图达到极值重叠数 $c(d) - \\varepsilon$ 的存在性定理：对任意正整数 $d \\ge 1$ 及 $\\varepsilon > 0$，存在正整数 $r_0 \\ge 1$，使对每个 $r \\ge r_0$ 与充分大的 $(d+1)$ 倍数 $n$，存在 $n$ 顶点 $r$-正则 $(d+1)$-一致超图 $H$ 满足 $c(H) \\ge c(d) - \\varepsilon$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "第 8 节证明依赖 Corollary 1.9 及正文中未加证明的随机 $r$-正则 $(d+1)$-一致超图局部均匀分布大概率性质，Mathlib 尚无随机正则超图配置模型理论。"
+  },
+  "A3555.claim_10": {
+   "id": "A3555.claim_10",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Theorem 1.8",
+   "original": "For a positive integer $d$ and $\\epsilon>0$, there exists another positive integer $K=K(\\epsilon,d)\\ge d+1$ such that for any $k \\geq K$ the following statement is true. For any point $q \\in \\mathbb{R}^d$ and for any finite Borel measure $\\mu$ on $\\mathbb{R}^d$ with respect to which every hyperplane has measure $0$, there is a partition $\\mathbb{R}^d=A_1 \\cup \\ldots \\cup A_{k}$ into $k$ measurable parts of equal measure such that all but at most an $\\epsilon$-fraction of the $(d+1)$-tuples $A_{i_1},\\ldots,A_{i_{d+1}}$ are homogenous with respect to $q$.",
+   "plain": "高维几何齐次等测度划分定理：对任意正整数 $d \\ge 1$ 及 $\\varepsilon > 0$，存在整数 $K \\ge d+1$，使对任意 $k \\ge K$、任意点 $q \\in \\mathbb{R}^d$ 及任意赋予所有超平面零测度的 $\\mathbb{R}^d$ 上有限 Borel 测度 $\\mu$，均存在 $\\mathbb{R}^d$ 的 $k$ 块等测度可测划分 $A_1,\\ldots,A_k$，使至多 $\\varepsilon$ 比例的 $(d+1)$ 元组关于 $q$ 非齐次。已由超平面零测度蕴含无原子性、Lemma 7.4 及 Theorem 6.1 完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_11": {
+   "id": "A3555.claim_11",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Corollary 1.9",
+   "original": "Given a positive integer $d$ and $\\epsilon>0$, there exists another positive integer $K=K(\\epsilon,d)\\ge d+1$ such that for any $k \\geq K$ the following statement is true. For any finite set $P \\subseteq \\mathbb{R}^d$ and for any point $q \\in \\mathbb{R}^d$, there is an equipartition $P=P_1 \\cup \\ldots \\cup P_k$ such that all but at most an $\\epsilon$-fraction of the $(d+1)$-tuples $P_{i_1},\\ldots,P_{i_{d+1}}$ are homogenous with respect to $q$.",
+   "plain": "Theorem 1.8 的离散等分推论：对任意正整数 $d \\ge 1$ 及 $\\varepsilon > 0$，存在整数 $K \\ge d+1$，使对任意 $k \\ge K$、任意有限点集 $P \\subseteq \\mathbb{R}^d$ 及任意点 $q \\in \\mathbb{R}^d$，存在 $P$ 的 $k$ 块均衡划分（任意两块大小相差至多 $1$），使至多 $\\varepsilon$ 比例的 $(d+1)$ 元组关于 $q$ 非齐次。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "正文未给出从连续测度划分 Theorem 1.8 推导离散点集精确均衡划分（且保持零非齐次增量与非一般位置退化情形处理）的离散化构造细节。"
+  },
+  "A3555.claim_12": {
+   "id": "A3555.claim_12",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Proposition 2.1",
+   "original": "Given a set $P$ of $n$ points in the plane, one can always find a point $q$ not necessarily in $P$ such that no ray emanating from $q$ is exposed.",
+   "plain": "按印刷版形式化 Proposition 2.1：对任意正整数 $n \\ge 1$ 及平面上任意 $n$ 点集 $P$，存在点 $q \\in \\mathbb{R}^2$ 使得从 $q$ 出发的任何非零方向闭射线都不是暴露射线（即与至少 $n^2/9$ 条 $K(P)$ 的边相交）。印刷版未排除 $n=1$ 的情形：当 $n=1, P=\\{0\\}$ 时完全图 $K(P)$ 有 $0$ 条边，而 $0 < 1^2/9$，故从任何点出发的任何射线皆为暴露射线，命题不成立，已证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_13": {
+   "id": "A3555.claim_13",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Claim 2.2",
+   "original": "The set $I$ has the following properties: (a) $I$ is an open subset of $D\\times S^1$, (b) $(\\varrho,\\varrho)\\in I$ for all $\\varrho\\in S^1$, (c) for every $q\\in D$, the set $I_q\\stackrel{\\mathrm{def}}{=}\\{\\varrho\\in S^1:\\  (q,\\varrho)\\in I\\}$ is a nonempty proper subinterval of $S^1$.",
+   "plain": "按印刷版形式化第 2 节反证法下的 Claim 2.2：在“每点均有暴露射线”的反证假设及 $P$ 落于半径 $R$ 开圆盘内的条件下，集合 $I \\subseteq D \\times S^1$ 满足 (a) 开集、(b) 含对角线 $(\\varrho,\\varrho)$、(c) 对每点 $q \\in D$ 截面 $I_q$ 是 $S^1$ 的非空真子区间。印刷版未排除 $n=1$：取 $n=1, P=\\{0\\}, R=1$ 时反证假设成立且每条射线皆暴露，导致 $I_0 = S^1$ 非真子集，与性质 (c) 矛盾，已证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_14": {
+   "id": "A3555.claim_14",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 2.3",
+   "original": "Let $J$ be a closed subset of $D\\times S^1$ with the property that for every $q\\in D$ we have that $J_q\\stackrel{\\mathrm{def}}{=}\\{\\varrho\\in S^1:\\  (q,\\varrho)\\in J\\}$ is a nonempty proper (closed) subinterval of $S^1$. Then $(\\varrho,\\varrho)\\in J$, for some $\\varrho\\in S^1$.",
+   "plain": "圆盘 $D \\times S^1$ 上的集值 Brouwer 不动点引理：若 $J \\subseteq D \\times S^1$ 是闭集且对每个 $q \\in D$，纤维 $J_q = \\{\\varrho \\in S^1 : (q,\\varrho) \\in J\\}$ 都是 $S^1$ 的非空真闭子区间，则存在 $\\varrho \\in S^1$ 使得 $(\\varrho,\\varrho) \\in J$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖纤维空间基本群 $\\pi_1(S^1)=\\mathbb{Z}$、$\\pi_1(J)=0$ 及映射同伦诱导基本群同构等代数拓扑定理，Mathlib 尚无圆周基本群与集值 Brouwer 不动点理论。"
+  },
+  "A3555.claim_15": {
+   "id": "A3555.claim_15",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 3.1",
+   "original": "Suppose that $\\delta>0$, and let $b=\\delta^{-3}$, $\\beta=2e^{-2\\delta^2b}$, $r=4\\beta^{-2}b$, $t=r\\delta^{-1}$. If $n$ is a sufficiently large multiple of $b$, then there exist $t$ partitions $\\mathcal{P}_1,\\ldots,\\mathcal{P}_t$ of $[n]$, each consisting of $n/b$ parts of size $b$, with the following two properties: (1) any two parts of size $b$ in different partitions have at most two elements in common, (2) for every subset $S \\subseteq [n]$, there are fewer than $r$ partitions $\\mathcal{P}_i$ for which at least $\\beta n/b$ parts contain at least $\\left(\\frac{|S|}{n}+\\delta \\right)b$ elements of $S$.",
+   "plain": "随机均衡划分存在性引理（按第 210 行省略取整约定取 $b=\\lceil \\delta^{-3}\\rceil, \\beta=2e^{-2\\delta^2 b}, r=\\lceil 4\\beta^{-2}b\\rceil, t=\\lceil r\\delta^{-1}\\rceil$）：对任意 $\\delta > 0$ 与充分大的 $b$ 的倍数 $n$，存在 $[n]$ 的 $t$ 个每块大小为 $b$ 的划分，使得不同划分中任意两块交集至多含 $2$ 个元素，且对任意子集 $S \\subseteq [n]$ 至多有少于 $r$ 个划分存在至少 $\\beta n/b$ 块包含至少 $(|S|/n + \\delta)b$ 个 $S$ 中元素。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖随机均匀划分指示变量的负相关性以及负相关随机变量 Chernoff 集中不等式（Dubhashi-Ranjan），Mathlib 尚无负相关性与随机划分集中工具库。"
+  },
+  "A3555.claim_16": {
+   "id": "A3555.claim_16",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 3.2",
+   "original": "Assume that $n$ is divisible by $6$. Given any set of $n$ points in the plane, there are three concurrent lines that divide the plane into $6$ angular regions, each containing roughly the same number of points. More precisely, there are disjoint $\\frac{n}{6}$-element point sets $S_1,\\ldots,S_6$ such that $S_i$ is contained in the closure of region $i$.",
+   "plain": "按印刷版形式化 Ceder 六等分引理 Lemma 3.2（无未声明的一般位置前提）：设 $6 \\mid |P|$，则对平面上任意 $n$ 点集 $P$，存在交于一点 $p$ 的三条互异直线将平面分为 $6$ 个开角区域，并存在两两不交的 $n/6$ 元子集 $S_1,\\ldots,S_6 \\subseteq P$ 分别落在各区域闭包中。印刷版在共线退化点集下不成立：取 $x$ 轴上 $6$ 个共线点 $\\{(0,0),\\ldots,(5,0)\\}$，对任意三条互异共点直线（倾角 $0 \\le \\alpha_0 < \\alpha_1 < \\alpha_2 < \\pi$），中间一对对顶闭角域 $W_1, W_4$ 与 $x$ 轴的交集均至多包含交点 $p$ 一点，不可能容纳两个不交的 $1$ 元子集 $S_1, S_4$，故已证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_17": {
+   "id": "A3555.claim_17",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Theorem 6.1",
+   "original": "For any $c,\\epsilon>0$ and for any positive integer $h$, there is $K=K(h,c,\\epsilon)$ such that the following statement is true. If $G=(V,E)$ is a $(c,\\mu)$-structured $h$-uniform hypergraph, where $\\mu$ is a non-atomic measure $\\mu$, then for each $k \\geq K$ there is a partition $V=V_1 \\cup \\ldots \\cup V_k$ of $V$ into $k$ parts of equal measure such that all but at most an $\\epsilon$-fraction of the $h$-tuples $(V_{i_1},\\ldots,V_{i_h})$ are homogeneous.",
+   "plain": "带有限非原子测度的无穷 $h$-一致超图 Szemerédi 正则划分定理：对任意 $c, \\varepsilon > 0$ 与正整数 $h \\ge 1$，存在整数 $K \\ge h$，使任意 $(c,\\mu)$-结构 $h$-一致超图对任意 $k \\ge K$ 均有 $k$ 块等测度可测划分，使至多 $\\varepsilon$ 比例的 $h$ 元块组非齐次。已由 Sierpiński 非原子测度介值定理与 Corollary 6.6 完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_18": {
+   "id": "A3555.claim_18",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 6.2",
+   "original": "Let $G=(V,E)$ be an $h$-uniform hypergraph, $\\mu$ a finite non-atomic measure on $V$. Then there is a partition $V=V_1 \\cup \\ldots \\cup V_h$ into measurable subsets, each of measure $\\mu(V)/h$, such that $d(V_1,\\ldots,V_h) \\geq \\frac{d(G)}{2}$.",
+   "plain": "非原子测度超图 $h$-等分稠密子超图引理：对任意带正全测度有限非原子测度 $\\mu$ 且边集可测的 $h$-一致超图 $G=(V,E)$，存在 $V$ 的 $h$ 块等测度可测划分 $V_1,\\ldots,V_h$，使得 $h$-部边密度 $d(V_1,\\ldots,V_h) \\ge d(G)/2$。已通过 Sierpiński 均分构造与有限排列期望计数完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_19": {
+   "id": "A3555.claim_19",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 6.4",
+   "original": "For $\\gamma,\\delta>0$ and a positive integer $h$, there is $\\alpha=\\alpha(\\gamma,\\delta,h)$ such that the following holds. If $G=(V,E)$ is an $h$-uniform hypergraph, $\\mu$ is a finite non-atomic measure on $V$ with $d(G) \\geq 8\\delta$, then there is an $h$-tuple $(X_1,\\ldots,X_h)$ of disjoint measurable vertex subsets, which is $(\\gamma,\\delta)$-superregular and satisfies $\\mu(X_1)\\cdots \\mu(X_h) \\geq \\alpha \\mu(V)^h$.",
+   "plain": "稠密非原子测度超图超正则元组存在性引理：对任意 $\\gamma, \\delta > 0$ 与正整数 $h \\ge 1$，存在 $\\alpha > 0$，使任意满足总边密度 $d(G) \\ge 8\\delta$ 的有限非原子测度 $h$-一致超图均存在两两不交可测子集组 $(X_1,\\ldots,X_h)$，它是 $(\\gamma,\\delta)$-超正则的且乘积测度 $\\prod \\mu(X_i) \\ge \\alpha \\mu(V)^h$。已由 Lemma 6.2 与正确参数顺序的超正则密度递增迭代完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_20": {
+   "id": "A3555.claim_20",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 6.5",
+   "original": "For $c,\\epsilon>0$ and a positive integer $h$, there is $L=L(h,c,\\epsilon)$ such that the following statement is true. If $G=(V,E)$ is a $(c,\\mu)$-structured $h$-uniform hypergraph with $\\mu$ a finite non-atomic measure, then there is a collection $\\mathcal{C}$ of at most $L$ homogeneous $h$-tuples of vertex subsets such that the density of $H(\\mathcal{C})$ is at least $1-\\epsilon$.",
+   "plain": "$(c,\\mu)$-结构超图的有限齐次元组覆盖引理：对任意 $c, \\varepsilon > 0$ 与正整数 $h \\ge 1$，存在 $L \\in \\mathbb{N}$，使任意 $(c,\\mu)$-结构 $h$-一致超图存在至多 $L$ 个齐次 $h$-元组组成的族 $\\mathcal{C}$，使其生成的完全 $h$-部超图之并 $H(\\mathcal{C})$ 的边密度至少为 $1-\\varepsilon$。已通过基于 Lemma 6.4 的有限步贪心删边迭代完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_21": {
+   "id": "A3555.claim_21",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Corollary 6.6",
+   "original": "For any $c,\\epsilon>0$ and for any positive integer $h$, there is $M=M(h,c,\\epsilon)$ such that the following statement is true. If $G=(V,E)$ is a $(c,\\mu)$-structured $h$-uniform hypergraph with a finite non-atomic measure $\\mu$ on its vertex set, then there is a partition $\\mathcal{P}$ of $V$ into at most $M$ parts such that $d(G_{\\mathcal{P}}) \\geq 1-\\epsilon$.",
+   "plain": "有限块齐次划分推论：对任意 $c, \\varepsilon > 0$ 与正整数 $h \\ge 1$，存在 $M \\in \\mathbb{N}$，使任意 $(c,\\mu)$-结构 $h$-一致超图存在至多 $M$ 块的可测划分 $\\mathcal{P}$，使对应齐次超图 $G_{\\mathcal{P}}$ 的边密度至少为 $1-\\varepsilon$。已由 Lemma 6.5 取公共加细划分（至多 $(h+1)^L$ 块）完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_22": {
+   "id": "A3555.claim_22",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Proposition 7.1",
+   "original": "Let $\\epsilon>0$ and $k \\geq \\frac{12}{\\epsilon}+1$. For any finite Borel measure $\\mu$ on $\\mathbb{R}^2$ with respect to which every line has measure $0$, and for any point $q \\in \\mathbb{R}^d$, there is a partition $\\mathbb{R}^2=A_1 \\cup \\ldots \\cup A_{k}$ into $k$ measurable parts of equal measure, such that all but at most an $\\epsilon$-fraction of the triples $A_{h},A_{i},A_{j}$ are homogenous with respect to $q$.",
+   "plain": "二维极角等分齐次划分命题（按紧邻前句 $d=2$ 修正印刷笔误 $q \\in \\mathbb{R}^2$）：设 $\\varepsilon > 0$ 且整数 $k \\ge 12/\\varepsilon + 1$，对任意赋予每条直线零测度的 $\\mathbb{R}^2$ 上有限 Borel 测度 $\\mu$ 及任意点 $q \\in \\mathbb{R}^2$，存在 $\\mathbb{R}^2$ 的 $k$ 块等测度可测划分 $A_1,\\ldots,A_k$，使至多 $\\varepsilon$ 比例的三元组关于 $q$ 非齐次。已通过极角连续等分锥构造与反演计数 $2k(k-2)$ 完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_23": {
+   "id": "A3555.claim_23",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 7.2",
+   "original": "Let $v_1,\\ldots,v_{d+1} \\in \\mathbb{R}^d$. A point $q \\in \\mathbb{R}^d$ belongs to the simplex with vertex set $V=\\{v_1,\\ldots,v_{d+1}\\} \\subseteq \\mathbb{R}^d$ if and only if for each nonempty proper subset $X \\subseteq V$, there is a hyperplane passing through $q$ which separates $X$ from $V \\setminus X$.",
+   "plain": "按印刷版形式化 Lemma 7.2（未附加内点或一般位置假设）：对任意 $d \\ge 1$ 及 $v_1,\\ldots,v_{d+1} \\in \\mathbb{R}^d$，点 $q$ 属于 $\\mathrm{conv}(V)$ 当且仅当对每个非空真子集 $X \\subset V$ 存在过 $q$ 的超平面严格分离 $X$ 与 $V \\setminus X$。由于未要求 $q$ 在单纯形内部或 $V \\cup \\{q\\}$ 处于一般位置，印刷版命题不成立：取 $d=1, V=\\{0,1\\}, q=0 \\in \\mathrm{conv}(V)$ 及 $X=\\{0\\}$，不存在线性泛函 $f$ 使 $f(0) < f(0)$（且若改用弱分离则在 $d=2, V=\\{(0,0),(1,0),(0,1)\\}, q=(2,0) \\notin \\mathrm{conv}(V)$ 处同样失效），故已证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "refute_claim_23",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_24": {
+   "id": "A3555.claim_24",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 7.3",
+   "original": "Let $S_1,\\ldots,S_{d-1}$ be measurable subsets of $\\mathbb{R}^d$ and $q \\in \\mathbb{R}^d$. There is a hyperplane through $q$ that partitions each $S_i$ into two parts of equal measure.",
+   "plain": "过定点 $q$ 的 $d-1$ 测度火腿三明治定理：对任意正整数 $d \\ge 1$、赋予所有超平面零测度的有限测度 $\\mu$、$d-1$ 个可测子集 $S_1,\\ldots,S_{d-1} \\subseteq \\mathbb{R}^d$ 及任意点 $q \\in \\mathbb{R}^d$，存在过 $q$ 的超平面（非零线性泛函 $f$）同时将每个 $S_i$ 划分为两块等测度部分。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "外部引用 Matoušek 专著且正文未给证明，核心依赖球面 $S^{d-1}$ 上的 Borsuk-Ulam 对径映射定理，Mathlib 尚无 Borsuk-Ulam 定理库。"
+  },
+  "A3555.claim_25": {
+   "id": "A3555.claim_25",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 7.4",
+   "original": "For any positive integer $d$, there is $c_d>0$ satisfying the following condition. Let $\\mu$ be a finite Borel measure on $\\mathbb{R}^d$ with respect to which every hyperplane has measure $0$, let $S_1,\\ldots,S_{d+1}$ be measurable subsets of $\\mathbb{R}^d$, and let $q \\in \\mathbb{R}^d$. Then there exist $Y_i \\subseteq S_i$ for all $1 \\leq i \\leq d+1$ such that $\\mu(Y_i) \\geq c_d\\mu(S_i)$ and $Y_1,\\ldots,Y_{d+1}$ are homogeneous with respect to $q$.",
+   "plain": "高维超平面零测度齐次大子集引理：对任意正整数 $d \\ge 1$，存在常数 $c_d > 0$，使对任意赋予所有超平面零测度的有限测度 $\\mu$、任意 $d+1$ 个可测子集 $S_1,\\ldots,S_{d+1} \\subseteq \\mathbb{R}^d$ 及任意点 $q \\in \\mathbb{R}^d$，存在可测子集 $Y_i \\subseteq S_i$ 满足 $\\mu(Y_i) \\ge c_d \\mu(S_i)$ 且 $(Y_1,\\ldots,Y_{d+1})$ 关于 $q$ 齐次。已通过不依赖 Borsuk-Ulam 的递归竖直网格分解、矩阵剪切行列式恒等式与 Cramer 符号判定法完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_26": {
+   "id": "A3555.claim_26",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Theorem 9.1",
+   "original": "Let $d$ and $\\Delta$ be positive integers and $\\epsilon>0$. If $n \\geq 2^9\\epsilon^{-3}d^{9}\\Delta^3$ and $H$ is a $(d+1)$-uniform hypergraph with $n$ vertices, maximum degree $\\Delta$, and without isolated vertices, and $P$ is a set of $n$ points in $\\mathbb{R}^d$ such that no point in $\\mathbb{R}^d$ is in a fraction more than $c$ of the simplices with vertices in $P$, then there is a bijection $f:V(H) \\to P$ such that no point of $\\mathbb{R}^d$ is in a fraction more than $c+\\epsilon$ of the simplices whose vertices are the image by $f$ of a hyperedge of $H$.",
+   "plain": "紧随机嵌入构造定理：设 $d, \\Delta \\ge 1, \\varepsilon > 0$，$n \\ge 512\\varepsilon^{-3}d^9\\Delta^3$，$H$ 是 $n$ 顶点无孤立点、最大度不超过 $\\Delta$ 的 $(d+1)$-一致超图，$P \\subseteq \\mathbb{R}^d$ 是使任意点至多落在 $c$ 比例闭单纯形中的 $n$ 点集，则存在双射 $f: V(H) \\to P$ 使任意点至多落在 $(c+\\varepsilon)$ 比例的 $H$ 超边闭单纯形中。已由随机双射 Azuma 集中界、一般位置微扰逼近与超平面排布区域上界完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3555.claim_27": {
+   "id": "A3555.claim_27",
+   "form": "A3555",
+   "paper": "1005.1392",
+   "user": "lizaixi01",
+   "label": "Lemma 9.2",
+   "original": "Let $H$ and $F$ be $k$-uniform hypergraphs each with $n$ vertices such that $H$ has maximum degree $\\Delta$. Then the probability that for a random bijection $f:V(H) \\rightarrow V(F)$, the number $m_f$ deviates from $|E(H)|\\cdot|E(F)|/{n \\choose k}$ by more than $\\lambda \\sqrt{n}$ is at most $2e^{-\\frac{\\lambda^2}{2(2k+1)^2\\Delta^2}}$.",
+   "plain": "随机双射下超边重合数集中引理（显式要求 $1 \\le k \\le n, 1 \\le \\Delta, \\lambda \\ge 0$ 以排除除零退化）：设 $H, F$ 是 $n$ 顶点 $k$-一致超图且 $H$ 最大度不超过 $\\Delta$，则均匀随机双射 $f$ 下重合边数 $m_f$ 偏离期望 $|E(H)||E(F)|/\\binom{n}{k}$ 超过 $\\lambda\\sqrt{n}$ 的概率至多为 $2\\exp(-\\frac{\\lambda^2}{2(2k+1)^2\\Delta^2})$。已通过随机置换逐点暴露 Doob 鞅与有限差 Azuma-Hoeffding 不等式完整证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3555,
+    "at": "2026-12-14T06:02:35Z",
+    "module": "Audit.A3555",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }
