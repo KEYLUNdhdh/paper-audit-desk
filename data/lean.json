@@ -69688,6 +69688,39 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A3473.claim_20"
+  },
+  "A3500": {
+   "id": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "issue": 3500,
+   "at": "2026-12-14T03:33:59Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Lemma 2",
+     "why": "编号结论 Lemma 2（flag.tex 第158-164行）陈述 p(F1,θ;G)·p(F2,θ;G)=p(F1,F2,θ;G)+o(1)。其概率以均匀随机 feasible map、σ-flag 同构与 σ-type map 为前提（第90-156行论文自建定义），Mathlib 无对应概念；印刷证明（第172-227行）计数略写（不同 φ 可给出同一 f、σ=0 情形的 2^n 因子等均未展开），照印刷版无法写成确定的 Lean 命题。其证明中的概率不等式一步已单独立条 claim_16；其所依赖的 Lemma 1 已单独立条 claim_5（open 并写明缺口）。"
+    },
+    {
+     "label": "Unnumbered example bound pi_Q(C4) ≤ 2/3 (Section Example)",
+     "why": "example.tex 第9行与第119行的示例结论 π_Q(C4)≤2/3 未编号，不属于编号结论的清点范围。其半定规划矩阵步与五式算术已单独立条 claim_12、claim_13 并证得；由 flags 框架推出密度界依赖 Lemma 2（见 Lemma 2 的 skipped 理由），本身不另立条目。"
+    },
+    {
+     "label": "Unnumbered middle-layer density bound (middle3.tex line 29)",
+     "why": "middle3.tex 第28-29行的极限形式 lim ρ(Gn)≤(3+√2)/2 未编号；其矩阵步与十一式算术已单独立条 claim_14、claim_15 并证得。编号结论 Theorem 3 已以印刷版 claim_3 与本意版 claim_4 双立条，本条不另立。"
+    },
+    {
+     "label": "Unnumbered monotonicity of ex_Q(n,F)/e(Qn) (Introduction line 19-20)",
+     "why": "引言称 ex_Q(n,F)/e(Qn) 不增（easy averaging）故极限存在，此为未编号断言。其极限的这一存在性已编码进 claim_1、claim_2 的 Tendsto 形式；单调性的子方块平均证明未在文中展开，不单独立条。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -429882,6 +429915,473 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3500.claim_1": {
+   "id": "A3500.claim_1",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "$\\pi_{\\Q}(C_4) \\le 0.6068$.",
+   "plain": "编码：顶点为 Fin n → Bool，超立方体边为汉明距离等于一的点对；生成子图由布尔边函数 B 表示（对称且边必为立方体边）。有序边数 eCnt B 与 eCube 一致计数（claim_6 证 eCube n = n·2^n，为引言第6行无序边数 n·2^(n-1) 的两倍，密度比不变）。exQ n c4Free 为全部无四圈生成子图的有序边数最大值（Finset.sup）。四圈自由按 c4Free：不存在单射 x : Fin 4 → 顶点使四条循环边全在 B 中。π_Q 按引言第15-20行定义为 lim ex_Q(n,C4)/e(Qn)，照印刷版编码为存在极限 L 且 Tendsto 该数列于无穷远至 L 并 L ≤ 0.6068。摘要中 at most 0.6068 times the number of its edges 一句指代不清，以 Theorem 1 与引言定义为准。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：证明仅有纲要（proof.tex 全文37行）：需枚举 Q3 的 99 个 C4-自由生成图、两类共15个 flags 的期望概率表，并由 CSDP 解半定规划再手工扰动矩阵，论文明言全部技术细节与程序在外部网址，本篇未给出矩阵数值与概率表（仅图 fig-FQ2），Mathlib 无 flag algebra 与半定规划求解。已试方向：数值全枚举 n=2（密度 3/4）、n=3 的全部 4096 个边子集得最大 9 条边、密度 0.75，均大于 0.6068 但与引言的密度随 n 不增假设相容，未找到反例；Lemma 2 的概率乘积公式未编码（见 skipped），框架本身尚有缺口。"
+  },
+  "A3500.claim_2": {
+   "id": "A3500.claim_2",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Theorem 2",
+   "original": "$\\pi_{\\Q}(C_6) \\le 0.3755$.",
+   "plain": "编码同 claim_1：exQ n c6Free 为 Qn 的无六圈生成子图有序边数最大值，六圈自由按 c6Free（Fin 6 单射循环六边）。π_Q(C6) 按引言定义为极限，编码为存在极限 L 且 L ≤ 0.3755。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：证明仅纲要（proofC6.tex 全文21行）：同 Theorem 1 用 C6-自由生成图（116个）、两类一维 flags 与 CSDP，矩阵与表格均未刊出、程序外置；Mathlib 无对应理论。已试方向：数值全枚举 n=3 得 C6-自由最大 9 条边（密度 0.75），n=2 时 Q2 无六圈密度为 1，均与极限界不冲突；引言下界 1/3 与本界 0.3755 之间无矛盾迹象，未找到反例或证明路线。"
+  },
+  "A3500.claim_3": {
+   "id": "A3500.claim_3",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Theorem 3",
+   "original": "The largest $Q_2$-free family of subsets of $[n]$ having at most three different sizes has at most $\\middleresult N$ members where $N = \\binom{n}{\\lfloor n/2 \\rfloor}$，其中 middleresult = 2.15121（主文件第25行宏定义）。",
+   "plain": "照印刷版编码（不顺手补限定）：对一切自然数 n，maxCard3 n ≤ 2.15121·C(n,⌊n/2⌋)。maxCard3 n 为 subsets 的 Finset 中至多三个不同基数且 Q2-自由的族最大成员数；Q2-自由按 q2Free：不存在四个互异成员 a,b,c,d 使 a 真含于 b 且 c 真含于 d。印刷文本身此处没有 n 足够大或 o(N) 限定，与 middle3.tex 第28-29行的密度极限形式不一致，故另立 claim_4 编码作者本意读法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：证明仅为 idea（middle3.tex 第13-17、92-97行）：Q4 中间三层上 606 个 Q2-自由子图、flags 图与计算机程序均外置，未刊出半定矩阵与概率表；且印刷版的精确全称形式需要逐 n 验证而非仅渐近密度。已试方向：数值精确搜索 n≤8 均无反例——n≤6 以命中全部 Q2 构型的删除集深度界 DFS 排除，n=7、8 的大层三元组以互不交构型 packing 下界排除、小层三元组以同一 DFS 排除；n=1 时全族 2 个成员亦满足 2 ≤ 2.15121。故在已试范围印刷版精确形式为真，不作证伪，按 open 处理。"
+  },
+  "A3500.claim_4": {
+   "id": "A3500.claim_4",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Theorem 3 (intended)",
+   "original": "middle3.tex 第28-29行密度形式：lim_{n→∞, G_n∈H_n} ρ(G_n) ≤ (3+√2)/2（弱化版），Theorem 3 的证明走同一路线将常数改进为 middleresult = 2.15121。",
+   "plain": "作者本意读法（与 claim_3 印刷版并存）：对任意 ε>0 存在阈值 N0，对一切 n≥N0 有 maxCard3 n ≤ (2.15121+ε)·C(n,⌊n/2⌋)，即渐近密度界。maxCard3、q2Free 定义同 claim_3。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：同 claim_3——完整证明依赖刊外程序给出的 606 个子图概率表与 flags 半定矩阵（middle3.tex 第92-97行），文中analogous lemma 的证明被略去（第61行），Mathlib 无布尔格 flag algebra。已试方向：弱化版的矩阵与其十一个算术界已在 claim_14、claim_15 逐项证得；小 n 精确搜索（n≤8）见 claim_3 的 open，未见与渐近界冲突的迹象。"
+  },
+  "A3500.claim_5": {
+   "id": "A3500.claim_5",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Lemma 1",
+   "original": "Let $V\\subseteq \\{0,1\\}^m, U\\subseteq \\{0,1\\}^n$ and let $f:V \\rightarrow U$ be a feasible map. Then there exists an injective map $\\phi:D(V)\\rightarrow D(U)$ such that for any subset $V\\prime\\subseteq V$, we have $D(f(V\\prime)) = \\phi(D(V\\prime))$. Given $\\phi$ and $f(v)$ for any $v\\in V$, then $f$ is uniquely determined.",
+   "plain": "编码：D(S) 为 coordDiff S（S 中两点在该坐标取不同布尔值的坐标集），Q(S) 为 cubeOf S（与 S 中每点在 D(S) 外坐标一致的点集）。feasibleMap f V U 按印刷定义：f 把 V 映入 U，且存在汉明距离保持的延拓 ft 把 cubeOf V 映入 cubeOf U 并在 V 上与 f 一致。结论 φ 编码为子类型 coordDiff V 到 coordDiff U 的单射，子集公式按逐坐标等价展开；唯一性按印刷版读法编码为：任何 g 若对一切子集满足同一 φ-像公式且在某 v0∈V 处与 f 同值，则在 V 上与 f 处处相同（含 D(V) 外坐标由像公式排除分歧）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：印刷证明（第47-64行）先由延拓在单坐标翻转对上定义 φ，再用对称差恒等式从基点推广到任意两点；形式化中已完成其全部子步（claim_7 汉明保持单射、claim_8 对称差恒等式、claim_9 翻转仍在子方块内、claim_10 分歧坐标单调、claim_18 翻转分歧集为单点集），尚未完成对 diffSet(x,v0) 基数归纳证明 φ 对任意基点导出的像一致、以及 φ 取值落入 D(U) 需由 cubeOf 的坐标刻画推出这两步。已试方向：逐行核对印刷证明无反例迹象；子情形（如 V 单点、D(V) 为空）均可直接验证结论成立。"
+  },
+  "A3500.claim_6": {
+   "id": "A3500.claim_6",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: edges of Qn",
+   "original": "Note that the hypercube $\\Q_n$ has $2^n$ vertices and $n2^{n-1}$ edges.（引言第6行）",
+   "plain": "有序边数版本：eCube n（按行计邻居数求和）等于 n·2^n，恰为印刷无序边数两倍。已 prove（邻居与坐标翻转双射、逐点求和）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_7": {
+   "id": "A3500.claim_7",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: distance preserving maps are injective",
+   "original": "Note that a Hamming distance preserving map is injective since $d(u,v) = 0$ iff $u=v$.（flag.tex 第23-24行）",
+   "plain": "汉明保持（全部点对距离相等）蕴含单射。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_8": {
+   "id": "A3500.claim_8",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: symmetric difference identity for differing coordinates",
+   "original": "$D(\\tilde{f}(v_1),\\tilde{f}(v_2))=D(\\tilde{f}(v),\\tilde{f}(v_1))\\bigtriangleup D(\\tilde{f}(v),\\tilde{f}(v_2))$（Lemma 1 证明第60行，及第61行的源端同式）",
+   "plain": "分歧坐标集满足 diffSet a c = (diffSet a b 与 diffSet b c 的对称差，用差集并差集展开)，任意布尔向量同逐坐标验证布尔三值情形。已 prove，是 Lemma 1 的 claim_5 中扩散 φ 的关键一步。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_9": {
+   "id": "A3500.claim_9",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: a flipped vertex stays in the subcube",
+   "original": "Pick a vertex $v\\in V$ and let $v_i\\in Q(V)$ be the vertex which differs from $v$ only in the coordinate $l_i$.（Lemma 1 证明第51-52行）",
+   "plain": "若 x 在 cubeOf S 内且 i∈D(S)，则单坐标翻转点 flipAt x i 仍在 cubeOf S 内。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_10": {
+   "id": "A3500.claim_10",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: differing coordinates are monotone",
+   "original": "For any subset $V\\prime\\subseteq V$, we have $D(f(V\\prime)) = \\phi(D(V\\prime))$.（Lemma 1 结论；其 D(V′)⊆D(V) 部分）",
+   "plain": "子集的分歧坐标集包含于全集的：S⊆T 时 coordDiff S ⊆ coordDiff T。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_11": {
+   "id": "A3500.claim_11",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: averaging bound for densities",
+   "original": "$\\d(G) = \\sum_{H\\in\\mathcal{H}_s}\\d(H)p(H,G)$，$\\sum p(H,G)=1$，故 $\\d(G) \\le \\max_{H\\in\\mathcal{H}_s}\\d(H)$。（flag.tex 第78-84行）",
+   "plain": "有限形式：概率、权重和为一且每项密度 ≤ M 时加权和 ≤ M。已 prove（逐项不等式求和）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_12": {
+   "id": "A3500.claim_12",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: example SDP matrix is PSD",
+   "original": "The optimal solution of $(P)$ is $M^*=[[2/3,-1/3],[-1/3,1/6]]$（example.tex 第114-119行）",
+   "plain": "该矩阵的二次型处处非负：2/3·x² + 2·(-1/3)·xy + 1/6·y² ≥ 0（等于 2/3·(x-y/2)²）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_13": {
+   "id": "A3500.claim_13",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: example densities give 2/3",
+   "original": "$\\d(H_0)+c_{H_0}=0+m_{11}$ 等五式（example.tex 第88-93行）与 $\\max_i(\\d(H_i)+c_{H_i})=2/3$（第119行），系数表见第57-59行",
+   "plain": "代入 M* 五个分量后五式分别为 2/3、5/12、1/6、13/24、2/3，均 ≤ 2/3，照表格数值逐项算术。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_14": {
+   "id": "A3500.claim_14",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: middle-layer matrix is PSD",
+   "original": "$M=[[ (\\sqrt{2}-1)/2, (\\sqrt{2}-2)/2 ],[ (\\sqrt{2}-2)/2, \\sqrt{2}-1 ]]$ gives the desired bound（middle3.tex 第76-81行）",
+   "plain": "该矩阵的二次型处处非负（行列式为零、左上元为正，等于左上元分之平方形式）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_15": {
+   "id": "A3500.claim_15",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: middle-layer table bound",
+   "original": "Table 给出 $\\d(H_k)$ 与 $\\E_\\theta p(F_i,F_j,\\theta,H_k)$（middle3.tex 第63-74行），矩阵给出界 $(3+\\sqrt{2})/2$（第76-81行）",
+   "plain": "对 k=0..10 逐项：ρ(H_k) + m11·E00 + 2·m12·E01 + m22·E11 ≤ (3+√2)/2，其中 m 为 claim_14 的矩阵分量、E 为表中数值；等号出现在 k=7、8。已 prove（以 1≤√2≤3/2 线性验证）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_16": {
+   "id": "A3500.claim_16",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: probability inequality in Lemma 2 proof",
+   "original": "$P(A|B)P(B)=P(A\\cap B)\\le P(A)\\le P(A\\cap B)+P(\\overline{B})$，hence $|P(A|B)P(B)-P(A)|\\le P(\\overline{B})$。（flag.tex 第186-189行）",
+   "plain": "实数形式：以 q 记条件概率并带假设 q·pB=pAB 及链式不等式，结论 |q·pB-pA| ≤ 1-pB。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_17": {
+   "id": "A3500.claim_17",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: vertices of Qn",
+   "original": "Note that the hypercube $\\Q_n$ has $2^n$ vertices（引言第6行）",
+   "plain": "Fintype.card (Fin n → Bool) = 2^n。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_18": {
+   "id": "A3500.claim_18",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: flipped point differs in exactly one coordinate",
+   "original": "$\\tilde{f}(v_i)$ differs from $\\tilde{f}(v)$ in only one coordinate（Lemma 1 证明第53行，源端翻转点同理）",
+   "plain": "diffSet x (flipAt x i) = {i}。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3500.claim_19": {
+   "id": "A3500.claim_19",
+   "form": "A3500",
+   "paper": "1201.0209",
+   "user": "ff66ccff",
+   "label": "Proof step: D of a pair is the differing-coordinate set",
+   "original": "If $U=\\{u,v\\}$, then we abbreviate $D(\\{u,v\\})$ to $D(u,v)$（flag.tex 第15-16行）",
+   "plain": "coordDiff {x,y} = diffSet x y。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3500,
+    "at": "2026-12-14T03:33:59Z",
+    "module": "Audit.A3500",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
