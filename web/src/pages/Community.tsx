@@ -44,7 +44,7 @@ const HELPS: Array<{
   {
     icon: FileCode,
     title: 'Lean 形式化',
-    text: '把论文的结论写成 Lean 命题，附上证明或反例。审计台会审核提交的内容、独立重写命题并验证等价。',
+    text: '把论文的结论写成 Lean 命题，冻结后再交证明或反例。审计台会审核提交的内容、独立重写命题并验证等价。',
     href: SITE + '/prompt/lean-zh.md',
     label: '看 Lean 提示词',
   },

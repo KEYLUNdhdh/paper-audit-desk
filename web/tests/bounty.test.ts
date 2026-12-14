@@ -129,13 +129,17 @@ describe('领题指令', () => {
     expect(claimPrompt('C', '标题', 3, '编码')).not.toContain('赏金 ×')
   })
 
-  it('只领取所选题目，要求提交证明、反例或明确标记未解决的命题', () => {
+  it('只领取所选题目，先交陈述，冻结后批量交证明或反例', () => {
     const prompt = claimPrompt('math/0404188', '标题', 1011, '数论')
     expect(prompt).toContain('desk.py claim math/0404188 --wait --json')
     expect(prompt).toContain('desk.py prompt math/0404188')
     expect(prompt).toContain('prove_claim_k')
     expect(prompt).toContain('refute_claim_k')
-    expect(prompt).toContain('open')
+    expect(prompt).toContain('desk.py stuck A<n>.claim_k')
+    expect(prompt).not.toContain('meta.json 的 open')
     expect(prompt).toContain('desk.py formalise math/0404188')
+    // 两步流程：先交陈述，冻结后再批量交证明，不再要求一次附齐。
+    expect(prompt).toContain('desk.py solve A<n> proofs.lean --wait --json')
+    expect(prompt).not.toContain('不超过全部命题的三分之一')
   })
 })
