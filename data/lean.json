@@ -89299,6 +89299,39 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3819": {
+   "id": "A3819",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "issue": 3819,
+   "at": "2026-12-14T23:32:58Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 3.1",
+     "why": "完整陈述同时包含有限样本经验 Bellman 算子的高概率集中事件、零计数项的特殊有限填充，以及把 (I−γP^π)^{-1} 作用于状态-动作比值 μ/πhat_β 的记号；论文没有定义 P^π 在状态-动作函数上的作用延拓。只形式化精确 Bellman 特例会弱化原定理，故不写替代命题。"
+    },
+    {
+     "label": "Theorem 3.2",
+     "why": "完整定理的高概率集中事件和零计数约定只以文字给出，且印刷的 α 阈值括号损坏，还含 [D_CQL]^{-1}；当 π=πhat_β 时该逆数无定义。主不等式虽可写，但仅写主不等式会遗漏定理的阈值与概率结论，故 skipped。"
+    },
+    {
+     "label": "Theorem 3.3",
+     "why": "定理没有定义 D_TV 的归一化，也没有说明 Qhat^k 与真实 Q^k 的共同初始化，以及备份策略 π_k、soft 策略 π_{Qhat^k} 与实际策略 πhat^{k+1} 的关系；不同读法不等价。为避免补设或弱化，整条 skipped。"
+    },
+    {
+     "label": "Theorem D.2",
+     "why": "印刷版定理以“if:”结束，后面没有任何 α_k 条件；proof 只使用 NTK 小学习率线性化近似，并在末段说可照 D.1 选择 α_k，但没有给出可核验的正式条件。不能把推测的条件补进命题。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-5.6-luna",
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -669821,6 +669854,118 @@
      "effort": "unknown"
     }
    }
+  },
+  "A3819.claim_1": {
+   "id": "A3819.claim_1",
+   "form": "A3819",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Theorem 3.4",
+   "original": "At any iteration k, CQL expands the difference in expected Q-values under the behavior policy πβ(a|s) and μ_k, such that for large enough values of α_k, for all s: E_{a∼πβ}[Qhat^k(s,a)] − E_{a∼μ_k}[Qhat^k(s,a)] > E_{a∼πβ}[Q^k(s,a)] − E_{a∼μ_k}[Q^k(s,a)].",
+   "plain": "有限 MDP 上 gap-expanding 结论（印刷版字面形式：迭代 k≥1、以 μ_k 度量 gap、α_k 由 Function.update past k α 指定且步进产生第 k 个迭代的更新使用 α_k/μ_k；proof 的阈值除以 Δ̂^k=Σ(μ_k−β)²/β，故显式加入逐状态非退化假设 μ_k(s)≠β(s) 与 0<k）。对任意 past 与足够大的 α 严格大于表格迭代的 gap。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3819.claim_2": {
+   "id": "A3819.claim_2",
+   "form": "A3819",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Theorem 3.5",
+   "original": "Let Qhat^π be the fixed point of Equation (2). Then π*(a|s) := argmax_π E_{s∼ρ(s)}[Vhat^π(s)] is equivalently obtained by argmax_π { J(π,Mhat) − α/(1−γ) E_{s∼d^π_{Mhat}(s)}[D_CQL(π,πhat_β)(s)] }, where D_CQL(π,πhat_β)(s) := Σ_a π(a|s)(π(a|s)/πhat_β(a|s)−1).",
+   "plain": "Theorem 3.5/Lemma D.3.1：Q̂^π 由不动点方程刻画（仅对策略 π：Q̂ π = B^π Q̂ π − α((π−β)/β)，逐 (s,a)），命题在存在不动点选择子时对任意满足该方程的选择子断言：最大化 E_ρ[V̂^π]（V̂^π(s)=E_π[Q̂^π(s,·)]）等价于最大化惩罚目标 J(π,M̂)−α/(1−γ)·E_{d^π}[D_CQL]（矩阵占用率形式 CQLPenalizedObjectiveMatrix）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3819.claim_3": {
+   "id": "A3819.claim_3",
+   "form": "A3819",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Theorem D.1",
+   "original": "Assume Q(s,a)=w^T F(s,a), D=diag(d^{πβ}(s)πβ(a|s)), and F^T D F is invertible. Then the policy expectation of the Q-value from Equation (2) at iteration k+1 lower-bounds the corresponding tabular value if α_k ≥ max( D^T[F(F^T D F)^{-1}F^T−I]((B^π Qhat^k)(s,a)) / D^T[F(F^T D F)^{-1}F^T](D[(π(a|s)−πβ(a|s))/πβ(a|s)]), 0 ).",
+   "plain": "线性函数近似一步迭代：CQL 迭代 Q̂^k（出现在分子与 D1QhatVec 的 target 中）与真实表格迭代 Q^k（出现在右端比较值 B^π Q^k 中）用独立参数 qhatPrev/qTruePrev，并以归纳假设 ∀s, E_π[Q̂^k](s)≤E_π[Q^k](s) 连接二者；阈值按印刷公式 max(D1Num/D1Den,0)≤α 原样写，并显式假设分母 D1Den≠0 使印刷商有定义（避免 Lean 除零 junk 值）；权重为 dβ(s)π(a|s)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3819.claim_4": {
+   "id": "A3819.claim_4",
+   "form": "A3819",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Theorem D.3",
+   "original": "For any policy π(a|s), any α>0, and for all k>0, the value of the policy under Q-function iterates from ν-CQL is guaranteed to be a lower bound on the exact value iterate only if ν(a|s)=πβ(a|s).",
+   "plain": "按 proof 的 maxmin 最差情形读法：ν=β 的必要性假设是对所有 π、所有 α>0、所有 k>0 的下界保证（∀π α k 在蕴含之前内部），而非固定单个 π；精确值迭代为 TrueIter（印刷的带帽记号为误记，proof 中与 exact iterate 对比）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3819.claim_5": {
+   "id": "A3819.claim_5",
+   "form": "A3819",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Lemma D.3.1",
+   "original": "Let Qhat^π be the fixed point of Equation (2). Then π*(a|s) := argmax_π E_{s∼ρ(s)}[Vhat^π(s)] is equivalently obtained by argmax_π { J(π,Mhat) − α/(1−γ) E_{s∼d^π_{Mhat}(s)}[D_CQL(π,πhat_β)(s)] }.",
+   "plain": "Lemma D.3.1：与 Theorem 3.5 相同的不动点表述（附录中在经验 MDP M̂ 中），M 为任意 MDPStruct 时涵盖该情形（不动点方程仅对策略 π 要求）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3819.claim_6": {
+   "id": "A3819.claim_6",
+   "form": "A3819",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Theorem 3.6",
+   "original": "Let π* be obtained by optimizing Equation (5). Then J(π*,M) ≥ J(πhat_β,M)−ζ with high probability 1−δ, where ζ=2(C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)^2) E_{s∼d^{π*}_{Mhat}(s)}[√|A|/√|D(s)| · √(D_CQL(π*,πhat_β)(s)+1)] − (J(π*,Mhat)−J(πhat_β,Mhat)).",
+   "plain": "高概率安全策略改进：β 改为随样本 ω 变化的经验行为策略 β̂_ω，并显式绑定 β̂_ω(s,a)·|D_ω(s)|=|D_ω(s,a)|（Good 事件上）；其余（ζ 表达式、集中性假设、1−δ 事件、underbrace 不等式）不变。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3819.claim_7": {
+   "id": "A3819.claim_7",
+   "form": "A3819",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Theorem D.4",
+   "original": "Let π* be the policy obtained by optimizing Equation (26). Then J(π*,M) ≥ J(πhat_β,M) − 2(C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)^2) E_{s∼d^{π*}_{Mhat}(s)}[√|A|/√|D(s)| · √(D_CQL(π*,πhat_β)(s)+1)] + α/(1−γ) E_{s∼d^{π*}_{Mhat}(s)}[D_CQL(π*,πhat_β)(s)].",
+   "plain": "在原确定性陈述上补经验行为策略的定义性联系 β̂(s,a)·|D(s)|=|D(s,a)|（∀ s a，乘积形式避免除法 junk 值），其余（Maximizes、采样项、符号）不变。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3819.claim_8": {
+   "id": "A3819.claim_8",
+   "form": "A3819",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Lemma D.4.1",
+   "original": "For any MDP M, an empirical MDP Mhat generated by sampling actions according to πhat_β(a|s), and a policy π: |J(π,Mhat)−J(π,M)| ≤ (C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)^2) E_{s∼d^π_{Mhat}(s)}[√|A|/√|D(s)| · √(D_CQL(π,πhat_β)(s)+1)].",
+   "plain": "按印刷版（PDF 第26页 Lemma D.4.1 确认：分母为 |D(s)| 无根号，与 Theorem D.4 的 √|D(s)| 不同）写采样项，并补 β̂·|D(s)|=|D(s,a)| 的定义性联系。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
