@@ -591,8 +591,11 @@ Reply with one JSON block only:
                        main result), or \"\" if no single result is the main one>"}}}}
 ```
 `verdict` may be "ok" only if every checklist item is true.
-For coverage, use the paper's own numbering (e.g. "Theorem 2.1", "Lemma 3"). A result counts as formalised if one of the
-labels below names it, even if you judged that claim a problem. Do not count unnumbered remarks.
+For coverage, use the paper's own numbering (e.g. "Theorem 2.1", "Lemma 3"). Count ONLY numbered Theorems, Lemmas,
+Propositions, and Corollaries stated by the paper itself. Do NOT include Examples, Remarks, Observations, Facts,
+local/unnumbered Claims inside proofs, Reductions, Equations, Properties, Algorithms, Definitions, Conjectures,
+Section/Appendix notes, or results quoted from other papers. A result counts as formalised if one of the
+labels below names it, even if you judged that claim a problem.
 A skip counts only if its reason explains why THAT result cannot be stated faithfully in Lean 4 with Mathlib (e.g. a
 concept Mathlib lacks). Generic reasons ("out of scope", "unrestricted domain", "only checked a finite range", "time")
 do not count: list those results as missing. A claim that only checks finitely many cases of a result stated for all n
@@ -641,7 +644,10 @@ Reply with one JSON block only:
   "main": "<label from results of THE paper's main theorem (the one its abstract and introduction announce as the main
            result), or \"\" if no single result is the main one>"}}
 ```
-Use the paper's own numbering (e.g. "Theorem 2.1", "Lemma 3"). Do not count unnumbered remarks.
+Use the paper's own numbering (e.g. "Theorem 2.1", "Lemma 3"). Count ONLY numbered Theorems, Lemmas, Propositions, and
+Corollaries stated by the paper itself. Do NOT include Examples, Remarks, Observations, Facts, local/unnumbered Claims
+inside proofs, Reductions, Equations, Properties, Algorithms, Definitions, Conjectures, Section/Appendix notes, or
+results quoted from other papers.
 A result counts as formalised if one of the labels below names it.
 A skip counts only if it names THAT result and its reason explains why it cannot be stated faithfully in Lean 4 with Mathlib
 (e.g. a concept Mathlib lacks). Generic reasons ("out of scope", "the remaining results", "only checked a finite range",
@@ -2301,6 +2307,35 @@ def _retryable(rec, limit=TRIES):
     return lean_desk.transient(r.get('error')) or lean_desk.transient_errors(r.get('errors'))
 
 
+HUNT_PER_PAPER = 5   # 单篇论文审计台 AI 自动找反例的上限（优先主定理，防大量 open 占满算力）
+
+
+def _cap_hunts(s, candidates):
+    """按论文限制自动找反例数量：每篇最多 HUNT_PER_PAPER 条（含已尝试满或判成立/已证伪的），主定理优先。"""
+    paper_main = {}
+    for f in s['forms'].values():
+        m = ((f.get('coverage') or {}).get('main') or '').strip()
+        if m and f.get('paper') and f['paper'] not in paper_main:
+            paper_main[f['paper']] = m
+    spent = {}
+    for c in s['claims'].values():
+        h = c.get('ai_hunt') or {}
+        if h.get('holds') or h.get('tries', 0) >= HUNT_TRIES or (c.get('result') or {}).get('user') == lean_desk.AI_USER:
+            spent[c['paper']] = spent.get(c['paper'], 0) + 1
+    by_paper = {}
+    for c in candidates:
+        by_paper.setdefault(c['paper'], []).append(c)
+    out = []
+    for paper, xs in by_paper.items():
+        budget = max(0, HUNT_PER_PAPER - spent.get(paper, 0))
+        if not budget:
+            continue
+        m = paper_main.get(paper, '')
+        xs.sort(key=lambda c: (not (m and ci.same(m, c.get('label'))), not (c.get('ai_hunt') or {}).get('tries'), c['id']))
+        out.extend(xs[:budget])
+    return out
+
+
 def todo(s):
     """这一轮要做的事：(审核的形式化, 要写第二版的命题, 要过关卡的命题, 要找反例的冻结命题, 要补清点覆盖率的形式化,
     等价试满、要判断两版哪里不同的命题)。新的优先；失败过 TRIES 轮的不再试；跳过已被重交覆盖的旧版与带 disputed 的脏提交证明。"""
@@ -2318,9 +2353,9 @@ def todo(s):
     covers = [f for f in s['forms'].values() if f.get('user') != lean_desk.AI_USER and not f.get('second_of')
               and not f.get('all_skipped') and f['id'] in alive and not (f.get('coverage') or {}).get('results')
               and _retryable(f.get('ai_cover'))]
-    hunts = [c for c in claims if c['status'] == 'frozen' and not c.get('result') and not c.get('attached')
-             and c.get('user') != lean_desk.AI_USER and c['form'] not in sup and not (c.get('ai_hunt') or {}).get('holds')
-             and _retryable(c.get('ai_hunt'), HUNT_TRIES)]
+    hunts = _cap_hunts(s, [c for c in claims if c['status'] == 'frozen' and not c.get('result') and not c.get('attached')
+                           and c.get('user') != lean_desk.AI_USER and c['form'] not in sup and not (c.get('ai_hunt') or {}).get('holds')
+                           and _retryable(c.get('ai_hunt'), HUNT_TRIES)])
     judges = [c for c in claims if lean_desk.confirmed(c, s) and not c.get('judge') and not c.get('checked')
               and (c.get('judge_tries', 0) < TRIES or lean_desk.transient(c.get('judge_error')))]
     judges += lean_desk.rejudge_todo(s, TRIES)   # 两档时代定的实质性问题，按三档重新定性一次

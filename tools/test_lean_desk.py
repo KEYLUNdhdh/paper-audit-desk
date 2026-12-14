@@ -99,8 +99,6 @@ class Flow(FlowBase):
                                                  claim_2=dict(OK_REVIEW)), 'carol', 13)
         self.assertIn('没有全部勾上', msg)
         self.assertEqual((self.claim('A10.claim_1')['status'], self.claim('A10.claim_2')['status']), ('pending', 'frozen'))
-        # 证明和反例只由形式化者自己交
-        self.assertIn('只由写出这条命题的人交', self.act('refute A10.claim_2', '```lean\nimport Mathlib\n```', 'bob', 17))
         # 证伪失败不记录；成功则 refuted，但没有独立第二版之前不算 Lean 确认
         self.ok = False
         self.assertIn('没有通过 Lean 检查', self.act('refute A10.claim_2', '```lean\nimport Mathlib\n```', 'alice', 14))
@@ -110,8 +108,8 @@ class Flow(FlowBase):
         self.assertIn('已经被证伪', self.act('refute A10.claim_2', '```lean\nimport Mathlib\n```', 'alice', 16))
         s = lean_desk.state()
         self.assertFalse(lean_desk.confirmed(self.claim('A10.claim_2'), s))
-        # 论文归 alice：别人不能再形式化，也不能交等价证明
-        self.assertIn('已经由 @alice 形式化', self.act('formalise 2501.00001', FORM, 'erin', 19))
+        # 全篇已覆盖且无待接力 open 命题：别人不能再形式化，也不能交等价证明
+        self.assertIn('已经由 @alice', self.act('formalise 2501.00001', FORM, 'erin', 19))
         self.assertIn('由审计台 AI 做', self.act('equiv A10.claim_2 A10.claim_1', '```lean\nimport Mathlib\n```', 'frank', 21))
         # 审计台 AI 盲写第二版并证明等价 → Lean 确认
         s = lean_desk.state()
@@ -143,12 +141,50 @@ class Flow(FlowBase):
         self.act('refute A10.claim_2', '', 'alice', 15, cmd='maintain', comment='/misprint')
         got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(lean_desk.state()))
         self.assertIn(('alice', 'problem_misprint', 5), got)
+
+    def test_relay_prove_and_refute_split_points_80_20(self):
+        self.act('formalise 2501.00001', FORM, 'alice', 10)
+        self.act('review A10', review_body(claim_1=OK_REVIEW, claim_2=OK_REVIEW), 'carol', 11)
+        # bob 接力证明 alice 的主定理，并接力证伪 alice 的 Lemma 2
+        self.assertIn('Lean 证明通过', self.act('prove A10.claim_1', '```lean\nimport Mathlib\ntheorem solution : True := trivial\n```', 'bob', 12))
+        self.assertIn('Lean 证伪通过', self.act('refute A10.claim_2', '```lean\nimport Mathlib\ntheorem solution : True := trivial\n```', 'bob', 13))
+        s = lean_desk.state()
+        s['forms']['A10']['coverage'] = dict(results=['Theorem 1', 'Lemma 2'], missing=[], main='Theorem 1', at=ci.now())
+        s['forms']['A10s2'] = dict(id='A10s2', paper='2501.00001', user=lean_desk.AI_USER, issue=10, version='v1', skipped=[], second_of='A10.claim_2')
+        s['claims']['A10s2.claim_1'] = dict(id='A10s2.claim_1', form='A10s2', paper='2501.00001', user=lean_desk.AI_USER, label='Lemma 2',
+                                            original='', plain='', status='second', reviews=[], reports=[], result=None,
+                                            equiv=[dict(other='A10.claim_2', user=lean_desk.AI_USER, issue=10)])
+        s['claims']['A10.claim_2']['equiv'].append(dict(other='A10s2.claim_1', user=lean_desk.AI_USER, issue=10))
+        ci.save(lean_desk.STATE, s)
+        got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(lean_desk.state()))
+        # 主定理 30 分和抓错 30 分：接力者 bob 拿 80%（24），原形式化者 alice 拿 20%（6）；全篇覆盖 20 分归 alice
+        self.assertEqual(got, [('alice', 'audit', 20), ('alice', 'main', 6), ('alice', 'problem', 6),
+                               ('bob', 'main', 24), ('bob', 'problem', 24)])
         # 维护者判为轻微：按笔误那档，也是 5
         msg = self.act('refute A10.claim_2', '', 'alice', 15, cmd='maintain', comment='/minor')
         self.assertIn('轻微', msg)
         self.assertEqual(lean_desk.state()['claims']['A10.claim_2']['severity'], '轻微')
         got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(lean_desk.state()))
         self.assertIn(('alice', 'problem_misprint', 5), got)
+
+    def test_relay_prove_and_refute_split_points_80_20(self):
+        self.act('formalise 2501.00001', FORM, 'alice', 10)
+        self.act('review A10', review_body(claim_1=OK_REVIEW, claim_2=OK_REVIEW), 'carol', 11)
+        # bob 接力证明 alice 的主定理，并接力证伪 alice 的 Lemma 2
+        self.assertIn('Lean 证明通过', self.act('prove A10.claim_1', '```lean\nimport Mathlib\ntheorem solution : True := trivial\n```', 'bob', 12))
+        self.assertIn('Lean 证伪通过', self.act('refute A10.claim_2', '```lean\nimport Mathlib\ntheorem solution : True := trivial\n```', 'bob', 13))
+        s = lean_desk.state()
+        s['forms']['A10']['coverage'] = dict(results=['Theorem 1', 'Lemma 2'], missing=[], main='Theorem 1', at=ci.now())
+        s['forms']['A10s2'] = dict(id='A10s2', paper='2501.00001', user=lean_desk.AI_USER, issue=10, version='v1', skipped=[], second_of='A10.claim_2')
+        s['claims']['A10s2.claim_1'] = dict(id='A10s2.claim_1', form='A10s2', paper='2501.00001', user=lean_desk.AI_USER, label='Lemma 2',
+                                            original='', plain='', status='second', reviews=[], reports=[], result=None,
+                                            equiv=[dict(other='A10.claim_2', user=lean_desk.AI_USER, issue=10)])
+        s['claims']['A10.claim_2']['equiv'].append(dict(other='A10s2.claim_1', user=lean_desk.AI_USER, issue=10))
+        ci.save(lean_desk.STATE, s)
+        got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(lean_desk.state()))
+        # 主定理 30 分和抓错 30 分：接力者 bob 拿 80%（24），原形式化者 alice 拿 20%（6）；全篇覆盖 20 分归 alice
+        self.assertEqual(got, [('alice', 'audit', 20), ('alice', 'main', 6), ('alice', 'problem', 6),
+                               ('bob', 'main', 24), ('bob', 'problem', 24)])
 
     def test_ok_review_needs_own_readback_and_as_printed(self):
         form = FORM.replace('"original": "Every n > 1 has a prime factor."}',

@@ -311,8 +311,9 @@ class Todo(unittest.TestCase):
         with mock.patch.object(desk, 'get', lambda name: data[name]), mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
             desk.todo(['--severity', '实质性'], user='me')
         r = json.loads(buf.getvalue())
-        self.assertEqual(sorted(r), ['gaps', 'leads', 'status'])   # 审核、等价由 AI 做；证明和反例只由形式化者交，都不列
+        self.assertEqual(sorted(r), ['gaps', 'leads', 'open_claims', 'status'])
         self.assertEqual([x['label'] for x in r['leads']], ['Theorem 3'])
+        self.assertEqual(sorted(x['claim'] for x in r['open_claims']), ['A1.claim_1', 'A1.claim_4'])
 
 
 class Free(unittest.TestCase):
@@ -407,21 +408,23 @@ class Mine(unittest.TestCase):
 
 
 class Coverage(unittest.TestCase):
-    def test_mine_asks_owner_to_complete_and_todo_opens_gaps_later(self):
-        cov = lambda at: dict(results=['Theorem 1', 'Lemma 2', 'Lemma 3'], missing=['Lemma 3'], at=at)
+    def test_mine_and_todo_open_gaps_immediately_and_ignore_non_core(self):
+        cov = lambda at: dict(results=['Theorem 1', 'Lemma 2', 'Lemma 3', 'Example 4'],
+                              missing=['Lemma 3', 'Example 4'], at=at)
         claims = {'A1.claim_1': dict(id='A1.claim_1', form='A1', paper='p', label='Theorem 1', status='frozen', user='me')}
-        for at, owner_sees, others_see in (('2999-01-01T00:00:00Z', True, False), ('2000-01-01T00:00:00Z', True, True)):
-            data = {'lean.json': dict(claims=claims, forms={'A1': dict(id='A1', paper='p', user='me', issue=1, coverage=cov(at))}),
-                    'claims.json': {}, 'lean_credits.json': [], 'lean_queue.json': []}
-            buf = io.StringIO()
-            with mock.patch.object(desk, 'get', lambda name: data[name]), mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
-                desk.mine('me')
-            r = json.loads(buf.getvalue())
-            self.assertEqual(r['todo'][0]['missing'] == ['Lemma 3'], owner_sees)
-            buf = io.StringIO()
-            with mock.patch.object(desk, 'get', lambda name: data[name]), mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
-                desk.todo([], user='other')
-            self.assertEqual(bool(json.loads(buf.getvalue())['gaps']), others_see)
+        data = {'lean.json': dict(claims=claims, forms={'A1': dict(id='A1', paper='p', user='me', issue=1, coverage=cov('2999-01-01T00:00:00Z'))}),
+                'claims.json': {}, 'lean_credits.json': [], 'lean_queue.json': []}
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'get', lambda name: data[name]), mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
+            desk.mine('me')
+        r = json.loads(buf.getvalue())
+        self.assertEqual(r['todo'][0]['missing'], ['Lemma 3'])
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'get', lambda name: data[name]), mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
+            desk.todo([], user='other')
+        tr = json.loads(buf.getvalue())
+        self.assertEqual(tr['gaps'][0]['missing'], ['Lemma 3'])        # 未覆盖核心结论立即开放，不锁 7 天
+        self.assertEqual([x['claim'] for x in tr['open_claims']], ['A1.claim_1'])
 
 
 class Pair(unittest.TestCase):

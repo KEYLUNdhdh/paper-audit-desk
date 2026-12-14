@@ -25,7 +25,7 @@ import ci  # noqa: E402
 import lean_check  # noqa: E402
 
 STATE = 'lean.json'
-PACKAGE = True   # 审计包规则（2026-12-12 起）：每条附证明或反例、open 不超过 1/3、覆盖全部结论才冻结
+PACKAGE = True   # 审计包规则：每条附证明/反例或写明 open，至少附 1 条证明或反例；逐条审核冻结，不因漏条整份退回
 AI_USER = 'desk-ai'   # 审计台自己运行的 AI（tools/ai_desk.py）：审核、盲写第二版；不计分
 CHECKLIST = {
     'quantifiers': '量词的顺序和范围与原文一致；原文说对所有 n，不能只在几个 n 上检查',
@@ -184,8 +184,11 @@ def precheck(kind, groups, user, s):
         pid = groups[0]
         owner = ci.paper_owner(s, pid)
         if owner and owner.lower() != user.lower() and not ci.open_missing(s, pid):
-            return (f'{pid} 已经由 @{owner} 形式化了，一篇论文只归一个人（例外：@{owner} 漏掉的结论在 AI 指出 '
-                    f'{ci.COVER_DAYS} 天后还没补，别人可以形式化那几条）')
+            oc = ci.open_claims(s, pid)
+            if oc:
+                return (f'{pid} 的全部主结论已由 @{owner} 等人形式化，但还有 {len(oc)} 条待接力的 open 命题'
+                        f'（例如 {oc[0]["id"]}）：不用重新 formalise，直接交 prove 或 refute 即可')
+            return f'{pid} 的全部主结论已经由 @{owner} 等人形式化了（有未覆盖结论时才会开放补交形式化）'
         leases = ci.load('claims.json', {})
         lease = leases.get(pid) or {}
         if not owner and lease.get('status') == 'claimed' and lease.get('user', '').lower() != user.lower():
@@ -203,8 +206,6 @@ def precheck(kind, groups, user, s):
             return f'{ids[0]} 已经被{"证明" if c["status"] == "proved" else "证伪"}了（issue #{c["result"]["issue"]}）'
         if c['status'] != 'frozen':
             return f'{ids[0]} 还没冻结（现在是 {c["status"]}），先要有人审核通过'
-        if user.lower() != c['user'].lower():
-            return f'{ids[0]} 是 @{c["user"]} 写的。证明和反例只由写出这条命题的人交（最好在 formalise 时一起附上）'
     if kind == 'equiv':
         return '等价证明由审计台 AI 做（证伪后它会盲写第二版并证明等价，证不出会换模型重试），参与者不用交 equiv'
         d = s['claims'][ids[1]]
@@ -639,25 +640,24 @@ def apply_ai(s, v, write=False):
             return notes
         if v.get('coverage') and not f.get('coverage'):
             f['coverage'] = dict(v['coverage'], at=ci.now())
-        if f.get('package') and f.get('coverage') and ci.coverage(f)[1]:
-            return notes + incomplete(s, f, v)
         lines, touched, result = review_claims(s, f['id'], v.get('reviews') or {}, AI_USER, f['issue'])
         if touched:
             why = {cid: (v['reviews'].get(cid.split('.')[1]) or {}).get('note', '')[:500]
                    for cid, st in result.items() if st == 'disputed'}
             frac, missing = ci.coverage(f)
-            cover = ('' if not f.get('coverage') else
-                     f'\n\n覆盖率：论文 {len(f["coverage"]["results"])} 条结论，覆盖 {frac:.0%}' +
-                     (f'。没有写、也没在 skipped 里说明的：{"、".join(missing[:30])}。覆盖全部结论才算审完一篇；'
-                      f'{ci.COVER_DAYS} 天内重交一份补全的形式化（写不出的在 skipped 写明原因），论文仍只归你，之后这几条开放给别人。'
+            core_n = len(ci.core_results((f.get('coverage') or {}).get('results') or []))
+            cover = ('' if not core_n else
+                     f'\n\n覆盖率：论文 {core_n} 条主结论（定理/引理/命题/推论），覆盖 {frac:.0%}' +
+                     (f'。没有写、也没在 skipped 里说明的：{"、".join(missing[:30])}。合格的命题已照常冻结；'
+                      f'覆盖全部主结论且证完至少 2/3 可拿全篇审计分，未覆盖结论已向所有人开放接力。'
                       if missing else '，全部覆盖。'))
             notes.append((f['issue'], '审计台 AI 已审核（只看原文和 Lean，不看你的说明和注释）：\n' + '\n'.join(lines) + cover +
                           '\n\n状态说明：\n' + '\n'.join(f'- {st}：{ci.STATUS_ZH[st]}' for st in ci.STATUS_ZH if st in result.values()) +
                           ('\n\n觉得 AI 判错了，可以申请复审一次：`python3 desk.py appeal A<n>.claim_k`。' if why else '') +
                           result_tag('ai-review', 'ok', claims=result, why=why,
-                                     coverage=round(ci.coverage(f)[0], 3), missing=ci.coverage(f)[1],
+                                     coverage=round(frac, 3), missing=missing,
                                      next='有 disputed 的：照 why 改好后重新 formalise，或 appeal 一次' if why else
-                                          '有没覆盖的结论：补全后重新 formalise（或在 skipped 写明原因）' if ci.coverage(f)[1] else
+                                          '合格命题已冻结；想拿全篇审计分可补全未覆盖结论，或 python3 desk.py mine 看下一步' if missing else
                                           '全部冻结；python3 desk.py mine 看下一步')))
         return notes
     if kind == 'cover':
@@ -671,12 +671,12 @@ def apply_ai(s, v, write=False):
             return notes
         f['coverage'] = dict(v['coverage'], at=ci.now())
         frac, missing = ci.coverage(f)
-        if missing:   # 全覆盖的不打扰；缺的才通知，和新提交一样给 COVER_DAYS 天补
+        core_n = len(ci.core_results(f['coverage'].get('results') or []))
+        if missing:   # 全覆盖的不打扰；缺的才通知
             notes.append((f['issue'], f'@{f["user"]} 审计台 AI 补清点了 `{f["id"]}` 的覆盖率（早期形式化审核时没有清点，'
-                          f'统一积分要覆盖全部结论才算审完一篇）：论文 {len(f["coverage"]["results"])} 条结论，覆盖 {frac:.0%}。'
-                          f'没有写、也没在 skipped 里写明原因的：{"、".join(missing[:30])}。\n\n审完一篇 = 20 × 知名度倍数，要覆盖全部结论。'
-                          f'{ci.COVER_DAYS} 天内重交一份补全的形式化（写不出的在 skipped 写明为什么 Lean 写不了），论文仍只归你，'
-                          f'按最好的那份算；之后这几条开放给别人。' +
+                          f'统一积分要覆盖全部主结论才算审完一篇）：论文 {core_n} 条主结论，覆盖 {frac:.0%}。'
+                          f'没有写、也没在 skipped 里写明原因的：{"、".join(missing[:30])}。\n\n审完一篇 = 20 × 知名度倍数，要覆盖全部主结论。'
+                          f'你可以补交一份包含这些结论的形式化，未覆盖结论也已向所有人开放接力。' +
                           result_tag('ai-cover', 'ok', id=f['id'], coverage=round(frac, 3), missing=missing,
                                      next='补全后重新 formalise（或在 skipped 写明原因）')))
         return notes
@@ -1250,8 +1250,6 @@ def appeal():
         why = f'{cid} 现在是 {c["status"]}，只有被审计台 AI 判 problem 的命题能申请复审'
     elif c.get('appeal'):
         why = f'{cid} 已经复审过（issue #{c["appeal"]["issue"]}），每条只能一次；请照 AI 的意见改好后重新 formalise'
-    elif (s['forms'].get(c['form']) or {}).get('package') and ci.coverage(s['forms'][c['form']])[1]:
-        why = f'{c["form"]} 覆盖不全被整份退回，复审单条没有用：补齐漏掉的结论后重新 formalise'
     if why:
         return reply(why, 'rejected', errors=[why])
     c['appeal'] = dict(user=it['user'], issue=it['number'], at=ci.now(), status='open')
@@ -1275,7 +1273,7 @@ def stuck():
     if not c:
         why = f'没有 {cid}'
     elif c['user'].lower() != it['user'].lower():
-        why = '只有形式化者本人能标记证不出（证明和反例也只有本人能交）'
+        why = '只有形式化者本人能标记证不出'
     elif c['status'] != 'frozen' or c.get('result'):
         why = f'{cid} 现在是 {c["status"]}，只有冻结、还没证明或证伪的命题能标记证不出'
     elif len(why_text) < STUCK_MIN:
@@ -1285,7 +1283,7 @@ def stuck():
     c['open'] = why_text[:2000]
     c['stuck'] = dict(user=it['user'], issue=it['number'], at=ci.now(), agent=agents.agent_of(it['body']))
     ci.save(STATE, s)
-    reply(f'已记下 `{cid}` 证不出的原因。`mine` 不再把它列进待办；审计台 AI 照样会去找反例，'
+    reply(f'已记下 `{cid}` 证不出的原因。`mine` 不再把它列进待办；其他人或审计台 AI 可以继续接力证明或找反例，'
           f'你以后证出来或找到反例，照常 `prove` / `refute {cid}`。', 'ok', claims=[cid])
 
 
@@ -1462,10 +1460,12 @@ def audited_papers(s):
             by_paper.setdefault(f['paper'], []).append(f)
     out = {}
     for paper, forms in by_paper.items():
-        ref = max((f['coverage']['results'] for f in forms), key=len)   # 清点出结论最多的那次为准
+        ref = max((ci.core_results(f['coverage']['results']) for f in forms), key=len)   # 清点出四类主结论最多的那次为准
+        if not ref:
+            continue
         def covers(f):
             frac, missing = ci.coverage(f)
-            got = [r for r in f['coverage']['results'] if not any(ci.same(r, x) for x in missing)]
+            got = [r for r in ci.core_results(f['coverage']['results']) if not any(ci.same(r, x) for x in missing)]
             return {r for r in ref if any(ci.same(r, x) for x in got)}
         cov = {f['id']: covers(f) for f in forms}
         if set().union(*cov.values()) != set(ref):
@@ -1503,6 +1503,25 @@ def credits(s, mult=lambda paper: 1):
         for user, (share, f) in a['shares'].items():
             once(once_rows, tagged(dict(user=user, kind='audit', paper=paper, ref=f['id'], mult=m,
                                         points=max(1, round(P['audit'] * m * share))), f))
+    paper_main = {}
+    for f in s['forms'].values():
+        if not ai(f.get('user')) and not f.get('second_of'):
+            m_lbl = ((f.get('coverage') or {}).get('main') or '').strip()
+            if m_lbl and f.get('paper') not in paper_main:
+                paper_main[f['paper']] = m_lbl
+    def award(kind, c, pts, r):
+        """计分归属：本人做出或审计台 AI 帮找的反例归形式化者全拿；
+        别人接力证明主定理或找到反例时，接力者拿 80%，原形式化者拿 20%（至少 1 分）。"""
+        solver = (r or {}).get('user') or c['user']
+        form_rec = s['forms'].get(c['form'])
+        if solver.lower() == c['user'].lower() or ai(solver):
+            by = r if (r or {}).get('user', '').lower() == c['user'].lower() else form_rec
+            once(once_rows, tagged(dict(user=c['user'], kind=kind, paper=c['paper'], ref=c['id'], mult=m, points=pts), by))
+        else:
+            once(once_rows, tagged(dict(user=solver, kind=kind, paper=c['paper'], ref=c['id'], mult=m,
+                                        points=max(1, round(pts * 0.8))), r))
+            once(once_rows, tagged(dict(user=c['user'], kind=kind, paper=c['paper'], ref=c['id'], mult=m,
+                                        points=max(1, round(pts * 0.2))), form_rec))
     for c in claims:
         if c['status'] == 'retired':
             for r in c['reports']:
@@ -1515,19 +1534,16 @@ def credits(s, mult=lambda paper: 1):
         if ai(c['user']):
             continue
         m = mult(c['paper'])
-        main = ((s['forms'].get(c['form']) or {}).get('coverage') or {}).get('main')
+        main = ((s['forms'].get(c['form']) or {}).get('coverage') or {}).get('main') or paper_main.get(c['paper'])
         if main and ci.same(main, c['label']) and proof_counts(c, s):   # 证出论文的主定理
-            once(once_rows, tagged(dict(user=c['user'], kind='main', paper=c['paper'], ref=c['id'], mult=m,
-                                        points=round(P['main'] * m)), c.get('result')))
+            award('main', c, round(P['main'] * m), c.get('result'))
         if not confirmed(c, s):
             continue
-        r = c.get('result') or {}   # 确认的问题记在交证伪的那次提交上；证伪是别人交的，就记在形式化上
-        by = r if r.get('kind') == 'refute' and str(r.get('user', '')).lower() == c['user'].lower() else s['forms'].get(c['form'])
+        r = c.get('result') or {}
         substantive = c.get('severity', '实质性') == '实质性'
         # 一篇论文只算一次「找到错」：有实质性的就不再算笔误；轻微问题（不影响主定理）按笔误那档算
-        row = tagged(dict(user=c['user'], kind='problem' if substantive else 'problem_misprint', paper=c['paper'], ref=c['id'], mult=m,
-                          points=round(P['problem' if substantive else 'problem_misprint'] * m)), by)
-        once(once_rows, row)
+        kind = 'problem' if substantive else 'problem_misprint'
+        award(kind, c, round(P[kind] * m), r)
     # 同一篇论文找到实质性问题后，笔误不再另算
     found = {(r['user'].lower(), r['paper']) for r in once_rows.values() if r['kind'] == 'problem'}
     out = [r for r in once_rows.values() if not (r['kind'] == 'problem_misprint' and (r['user'].lower(), r['paper']) in found)]

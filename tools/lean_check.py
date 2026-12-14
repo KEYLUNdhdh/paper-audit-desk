@@ -732,13 +732,14 @@ def attached(src):
     return [('refute' if k == 'refute' else 'prove', c) for k, c in ATTACHED.findall(src)]
 
 
-OPEN_SHARE = 3       # open 的命题最多占全部的 1/OPEN_SHARE
+OPEN_SHARE = 3       # 全篇审计分（20×倍数）要求没证完的不超过 1/OPEN_SHARE；不再作为提交硬门槛
 OPEN_MIN = 15        # open 要写清楚卡在哪一步，至少这么多字
 
 
 def package_problems(meta, src):
-    """审计包：每条命题要么在 Lean 里附 prove_claim_k / refute_claim_k，要么在 JSON 里写 open（证不出也找不到反例时卡在哪一步）；
-    open 的不超过全部命题的 1/OPEN_SHARE。全部跳过（claims 为空）的不查。CI 和 desk.py lean-check 都用这一份。"""
+    """提交前本地检查：每条命题要么在 Lean 里附 prove_claim_k / refute_claim_k，要么在 JSON 里写 open（证不出也找不到反例时卡在哪一步）；
+    整份提交至少要附带 1 条证明或反例（防止全空壳占位；允许难论文保留较多 open 供接力）。全部跳过（claims 为空）的不查。
+    CI 和 desk.py lean-check 都用这一份。"""
     claims = [c for c in meta.get('claims') or [] if isinstance(c, dict)]
     if not claims:
         return []
@@ -749,9 +750,9 @@ def package_problems(meta, src):
     if bare:
         p.append(f'这些命题既没附 prove_/refute_，也没在 JSON 里写 open（至少 {OPEN_MIN} 字，写清楚证明卡在哪一步、'
                  f'反例试过哪些）：{"、".join(bare[:20])}。每条都要给出证明、反例，或者写明 open')
-    if OPEN_SHARE * len(left) > len(claims):
-        p.append(f'没附证明或反例的命题有 {len(left)} 条，超过全部 {len(claims)} 条的 1/{OPEN_SHARE}：'
-                 f'多证几条成立、或多找几条反例再交（最多 {len(claims) // OPEN_SHARE} 条可以 open）')
+    if not done:
+        p.append(f'这份提交没有附带任何证明或反例（全部 {len(claims)} 条都是 open）：至少证明或证伪 1 条再交；'
+                 f'如果整篇都写不出忠实的 Lean 命题，请把 claims 写成 []、逐条写进 skipped')
     for m in _DIRECT_ATTACHED.finditer(_without_comments(src)):
         kind, claim, negation = m.group('kind', 'claim', 'negation')
         if kind == 'prove' and negation:

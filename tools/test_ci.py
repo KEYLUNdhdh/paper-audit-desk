@@ -350,3 +350,35 @@ class QualityGate(unittest.TestCase):
         stuck = ci.unresolved_papers(fixed, 'w')
         self.assertEqual(len(stuck), 0)
         self.assertIsNone(ci.quality_gate(fixed, 'w', 'new'))          # 没过审的论文不到 5 篇：照常
+
+    def test_coverage_ignores_non_core_results(self):
+        f = dict(coverage=dict(
+            results=['Theorem 1', 'Main Theorem 2', 'Lemma 3', 'Proposition 4', 'Corollary 5',
+                     'Example 6', 'Remark 7', 'Fact 8', 'Claim 9', 'Eq. (10)', 'PR1', 'Reduction 2', 'Example after Theorem 1'],
+            missing=['Corollary 5', 'Example 6', 'Remark 7', 'Fact 8', 'Claim 9', 'Eq. (10)', 'PR1', 'Reduction 2', 'Example after Theorem 1'],
+        ))
+        frac, miss = ci.coverage(f)
+        self.assertEqual(miss, ['Corollary 5'])
+        self.assertAlmostEqual(frac, 4 / 5)
+
+    def test_quality_excludes_collateral_intended_and_caps_per_paper(self):
+        claims = {}
+        # 同一篇大论文的 20 条 problem，最多只占窗口 QUALITY_PER_PAPER（5）条
+        for i in range(20):
+            claims[f'A1.claim_{i}'] = dict(user='w', paper='big', label=f'Lemma {i}', status='disputed',
+                                           reviews=[dict(user='desk-ai', verdict='problem', note='写错了', at=f't{i:03d}')])
+        # 历史连坐（本身没问题）和 (intended) 命题不计入质量闸门
+        claims['A2.claim_1'] = dict(user='w', paper='p2', label='Theorem 1', status='disputed',
+                                    reviews=[dict(user='desk-ai', verdict='problem', note='覆盖不全，整份退回（漏了 Lemma 2）', at='u1')])
+        claims['A2.claim_2'] = dict(user='w', paper='p2', label='Theorem 1 (intended)', status='disputed',
+                                    reviews=[dict(user='desk-ai', verdict='problem', note='没有按印刷版写', at='u2')])
+        # 连坐但标注了「这条本身也有问题」的照算
+        claims['A2.claim_3'] = dict(user='w', paper='p2', label='Lemma 2', status='disputed',
+                                    reviews=[dict(user='desk-ai', verdict='problem', note='覆盖不全，整份退回（漏了 Lemma 3）；这条本身也有问题：少了条件', at='u3')])
+        # 另外 6 篇正常过审的论文
+        for i in range(6):
+            claims[f'A{10 + i}.claim_1'] = dict(user='w', paper=f'ok{i}', label='Theorem 1', status='frozen',
+                                                reviews=[dict(user='desk-ai', verdict='ok', note='', at=f'v{i}')])
+        n, bad = ci.quality(dict(claims=claims, forms={}), 'w')
+        self.assertEqual((n, bad), (12, 6))       # big 占 5 + p2 占 1 + ok 占 6；6/12 未超过一半
+        self.assertIsNone(ci.quality_gate(dict(claims=claims, forms={}), 'w', 'new'))

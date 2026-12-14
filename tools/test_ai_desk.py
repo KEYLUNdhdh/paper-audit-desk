@@ -564,13 +564,13 @@ class OneShot(base.FlowBase):
         ci.save('claims.json', {'2501.00002': dict(status='claimed', user='carol', at=ci.now(), issue=5)})
         self.assertIn('已经被 @carol 领取', self.act('formalise 2501.00002', base.FORM.replace('2501.00001', '2501.00002'), 'bob', 9))
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
-        self.assertIn('已经由 @alice 形式化', self.act('formalise 2501.00001', base.FORM, 'bob', 11))
+        self.assertIn('已经由 @alice', self.act('formalise 2501.00001', base.FORM, 'bob', 11))
         self.assertNotIn('已经由', self.act('formalise 2501.00001', base.FORM, 'alice', 12))    # 本人可以重交
         # 领取也被挡住
         ci.save('tasks.json', [dict(id='2501.00001')])
         with mock.patch.dict(os.environ, dict(ISSUE_TITLE='claim 2501.00001', ISSUE_BODY='', ISSUE_USER='bob', ISSUE_NUMBER='13')):
             ci.claim()
-        self.assertIn('已经由 @alice 形式化', (Path(self.tmp.name) / 'comment.md').read_text(encoding='utf-8'))
+        self.assertIn('已经由 @alice', (Path(self.tmp.name) / 'comment.md').read_text(encoding='utf-8'))
 
     def test_stuck_marks_frozen_claim_for_owner_only(self):
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
@@ -675,11 +675,21 @@ class OneShot(base.FlowBase):
         res, _ = self.sweep(Model())
         self.assertNotIn('main', [r['kind'] for r in res['results']])   # 标过就不再标
 
-    def test_only_formaliser_can_prove_or_refute(self):
+    def test_anyone_can_relay_prove_or_refute(self):
         self.act('formalise 2501.00001', base.FORM, 'alice', 10)
         self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}))
-        self.assertIn('只由写出这条命题的人交', self.act('refute A10.claim_2', PROOF, 'bob', 20))
-        self.assertIn('Lean 证伪通过', self.act('refute A10.claim_2', PROOF, 'alice', 21))
+        self.assertIn('Lean 证伪通过', self.act('refute A10.claim_2', PROOF, 'bob', 20))
+        self.assertIn('已经被证伪', self.act('refute A10.claim_2', PROOF, 'alice', 21))
+
+    def test_hunt_capped_per_paper_and_prioritizes_main(self):
+        s = dict(forms={'A10': dict(id='A10', paper='2501.00001', user='alice', issue=10,
+                                    coverage=dict(results=[f'Theorem {i}' for i in range(1, 9)], missing=[], main='Theorem 7'))},
+                 claims={f'A10.claim_{i}': dict(id=f'A10.claim_{i}', form='A10', paper='2501.00001', user='alice',
+                                                label=f'Theorem {i}', status='frozen', reviews=[], equiv=[], reports=[], result=None)
+                         for i in range(1, 9)})
+        hunts = ai_desk.todo(s)[3]
+        self.assertEqual(len(hunts), ai_desk.HUNT_PER_PAPER)
+        self.assertIn('A10.claim_7', [c['id'] for c in hunts])
 
     def test_ai_finds_counterexample_for_frozen_claim(self):
         self.act('formalise 2501.00001', base.FORM, 'alice', 10)     # 没附反例
@@ -799,11 +809,14 @@ class OneShot(base.FlowBase):
                     c.update(status='proved', result=dict(kind='prove', user='alice', issue=10))
             return [r['points'] for r in lean_desk.credits(s) if r['kind'] == 'audit' and r['user'] == u]
         self.assertEqual(pts('alice'), [])                               # 只覆盖 2/5：不算审完
-        # 7 天内别人不能补；alice 重交补全的一份 → 满分
-        self.assertIn('已经由 @alice 形式化', self.act('formalise 2501.00001', base.FORM, 'bob', 11))
+        # 未覆盖结论清点后立即开放给其他人接力；alice 重交补全后拿全分，补全之后别人不能再 formalise
+        self.assertEqual(ci.open_missing(lean_desk.state(), '2501.00001'), ['Lemma 3', 'Theorem 4', 'Corollary 5'])
         self.act('formalise 2501.00001', base.FORM, 'alice', 12)
         self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}, coverage=dict(results=cov['results'], missing=[])))
         self.assertEqual(pts('alice'), [20])                             # 补全后：审完一篇
+        out = self.act('formalise 2501.00001', base.FORM, 'carol', 13)
+        self.assertIn('已由 @alice', out)
+        self.assertIn('待接力的 open 命题', out)
 
     def test_missing_results_open_to_others_after_seven_days(self):
         self.act('formalise 2501.00001', base.FORM, 'alice', 10)

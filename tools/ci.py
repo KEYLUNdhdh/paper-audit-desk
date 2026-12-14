@@ -28,7 +28,7 @@ LEASE_HOURS = 24
 MAX_CLAIMS = 50
 # 质量闸门：最近 QUALITY_WINDOW 条被审计台 AI 审过的命题里，判 problem 的超过一半（且至少审过 QUALITY_MIN 条），
 # 同时只能有 LOW_QUALITY_CAP 篇「还没有命题过审」的论文（领取中的也算），先改好重交再领新的
-QUALITY_WINDOW, QUALITY_MIN, LOW_QUALITY_CAP = 30, 10, 5
+QUALITY_WINDOW, QUALITY_MIN, LOW_QUALITY_CAP, QUALITY_PER_PAPER = 30, 10, 5, 5
 MAX_AUDITORS = 3
 CROSS_CHECK_OPEN = False   # Python 审计 2026-12-10 停收，交叉复核也做不了了
 POINTS = {'实质性': 10, '轻微': 3, '笔误': 1}
@@ -72,6 +72,26 @@ KINDS = {'theorem': 'theorem', 'thm': 'theorem', 'lemma': 'lemma', 'lem': 'lemma
          'definition': 'definition', 'def': 'definition', 'conjecture': 'conjecture', 'remark': 'remark',
          'table': 'table', 'figure': 'figure', 'algorithm': 'algorithm', 'construction': 'construction',
          'claim': 'claim', 'observation': 'observation', 'equation': 'equation', 'eq': 'equation', 'eqs': 'equation'}
+CORE_KINDS = {'theorem', 'lemma', 'proposition', 'corollary'}
+NON_CORE_TOKENS = {k for k, v in KINDS.items() if v not in CORE_KINDS} | {
+    'fact', 'property', 'reduction', 'section', 'appendix', 'sublemma', 'scholium', 'notation', 'assumption', 'hypothesis',
+}
+
+
+def is_core_result(label):
+    """覆盖率只认四类带编号主结论（Theorem / Lemma / Proposition / Corollary），
+    排除 Example / Remark / Observation / Fact / Claim / Reduction / Equation / Section / Appendix 等。"""
+    for tok in re.findall(r'[A-Za-z]+', str(label or '').lower()):
+        if tok in NON_CORE_TOKENS:
+            return False
+        if tok in KINDS:
+            return KINDS[tok] in CORE_KINDS
+    return False
+
+
+def core_results(labels):
+    """从清点结果里只保留四类主结论。"""
+    return [r for r in (labels or []) if is_core_result(r)]
 
 
 def load(name, default):
@@ -112,18 +132,18 @@ def paper_owner(lean, pid):
     return min(forms, key=lambda f: f.get('issue') or 0)['user'] if forms else None
 
 
-COVER_DAYS = 7   # 审计台 AI 指出缺哪些结论后，形式化者有这么多天补全；之后这些结论开放给别人
+COVER_DAYS = 0   # 未覆盖结论在审计台 AI 清点后立即开放给其他人接力（不再锁 7 天）
 
 
 def coverage(f):
-    """一份形式化覆盖了论文多少结论（审计台 AI 审核时清点）：(比例, 缺的结论)。
-    没清点过的算 0：不给形式化分，等审计台 AI 补清点（ai_desk.cover）。"""
+    """一份形式化覆盖了论文多少四类主结论（审计台 AI 审核时清点）：(比例, 缺的结论)。
+    没清点过的算 0：不给全篇审计分，等审计台 AI 补清点（ai_desk.cover）。"""
     cov = f.get('coverage') or {}
-    n = len(cov.get('results') or [])
-    if not n:
+    res = core_results(cov.get('results') or [])
+    if not res:
         return 0.0, []
-    missing = [m for m in cov.get('missing') or [] if any(same(m, r) for r in cov['results'])]
-    return max(0.0, (n - len(missing)) / n), missing
+    missing = [m for m in cov.get('missing') or [] if is_core_result(m) and any(same(m, r) for r in res)]
+    return max(0.0, (len(res) - len(missing)) / len(res)), missing
 
 
 def owner_cover(lean, pid):
@@ -138,12 +158,28 @@ def owner_cover(lean, pid):
 
 
 def open_missing(lean, pid, at=None):
-    """主人没覆盖的结论，在审计台 AI 指出 COVER_DAYS 天后还没补上：返回这些结论（别人可以形式化它们），否则 []。"""
-    oc = owner_cover(lean, pid)
-    if not oc or not oc[2]:
+    """论文已清点但还没被任何人覆盖的四类主结论：立即开放给其他人接力形式化。"""
+    forms = [f for f in (lean.get('forms') or {}).values()
+             if f.get('paper') == pid and not f.get('all_skipped') and not f.get('second_of')
+             and str(f.get('user', '')).lower() != 'desk-ai' and (f.get('coverage') or {}).get('results')]
+    if not forms:
         return []
-    when = (oc[0].get('coverage') or {}).get('at')
-    return oc[2] if when and later_than(when, COVER_DAYS) <= (at or now()) else []
+    ref = max((core_results(f['coverage']['results']) for f in forms), key=len)
+    if not ref:
+        return []
+    covered = set()
+    for f in forms:
+        _, miss = coverage(f)
+        got = [r for r in core_results(f['coverage']['results']) if not any(same(r, x) for x in miss)]
+        covered |= {r for r in ref if any(same(r, x) for x in got)}
+    return [r for r in ref if r not in covered]
+
+
+def open_claims(lean, pid=None):
+    """已冻结但还没证明或证伪的命题（向所有人开放接力 prove / refute）。"""
+    return [c for c in (lean.get('claims') or {}).values()
+            if (pid is None or c.get('paper') == pid) and c.get('status') == 'frozen'
+            and not c.get('result') and str(c.get('user') or '').lower() != 'desk-ai']
 
 
 def published(c, claims):
@@ -577,16 +613,44 @@ def tag(text, status, **extra):
 
 
 def quality(lean, user):
-    """user 最近被审计台 AI 审过的命题：(审过几条, 判 problem 几条)。每条命题看 AI 最近一次判定，按时间取最近 QUALITY_WINDOW 条。"""
-    u, rows = user.lower(), []
+    """user 最近被审计台 AI 审过的命题：(审过几条, 判 problem 几条)。
+    只算命题本身翻译不合格的 problem：排除历史「覆盖不全，整份退回」连坐记录和历史 (intended) 命题；
+    单篇论文最多占窗口里的 QUALITY_PER_PAPER 条（超过时按该篇实际 problem 比例折算，不偏置 verdict）。"""
+    u, by_paper = user.lower(), {}
     for c in (lean.get('claims') or {}).values():
         if (c.get('user') or '').lower() != u:
             continue
+        if '(intended)' in str(c.get('label') or '').lower():
+            continue
         ai = [r for r in c.get('reviews') or [] if r.get('user') == 'desk-ai' and r.get('verdict') in ('ok', 'problem')]
-        if ai:
-            rows.append((ai[-1].get('at') or '', ai[-1]['verdict']))
-    rows = sorted(rows)[-QUALITY_WINDOW:]
-    return len(rows), sum(v == 'problem' for _, v in rows)
+        if not ai:
+            continue
+        last = ai[-1]
+        note = str(last.get('note') or '')
+        if last['verdict'] == 'problem' and '覆盖不全，整份退回' in note and '这条本身也有问题' not in note:
+            continue
+        by_paper.setdefault(c.get('paper') or '', []).append((last.get('at') or '', c.get('id') or '', last['verdict']))
+    rows = []
+    for paper, xs in by_paper.items():
+        xs.sort(key=lambda x: (x[0], x[1]))
+        if len(xs) <= QUALITY_PER_PAPER:
+            rows.extend((at, paper, i, v) for i, (at, _, v) in enumerate(xs))
+        else:
+            at = xs[-1][0]
+            bad_n = round(QUALITY_PER_PAPER * sum(v == 'problem' for _, _, v in xs) / len(xs))
+            ok_n = QUALITY_PER_PAPER - bad_n
+            verdicts = []
+            for k in range(QUALITY_PER_PAPER):
+                if (k % 2 == 0 and ok_n > 0) or bad_n == 0:
+                    verdicts.append('ok')
+                    ok_n -= 1
+                else:
+                    verdicts.append('problem')
+                    bad_n -= 1
+            rows.extend((at, paper, i, v) for i, v in enumerate(verdicts))
+    rows.sort(key=lambda x: (x[0], x[1], x[2]))
+    rows = rows[-QUALITY_WINDOW:]
+    return len(rows), sum(v == 'problem' for _, _, _, v in rows)
 
 
 def unresolved_papers(lean, user, leases=None):
@@ -625,6 +689,12 @@ def claim():
     lean = load('lean.json', {})
     owner = paper_owner(lean, pid)
     if owner and owner.lower() != it['user'].lower() and not open_missing(lean, pid):
+        oc = open_claims(lean, pid)
+        if oc:
+            return say(tag(f'`{pid}` 的全部主结论已由 @{owner} 等人形式化，但还有 {len(oc)} 条待接力的 open 命题'
+                           f'（例如 `{oc[0]["id"]}`）。不用重新 claim 或 formalise，直接交证明或反例即可。',
+                           'rejected', paper=pid, open_claims=[x['id'] for x in oc[:20]],
+                           next=f'python3 desk.py prove {oc[0]["id"]} solution.lean --wait --json'))
         return say(tag(f'`{pid}` 已经由 @{owner} 形式化了，请换一篇。', 'rejected', paper=pid))
     if c and c['status'] == 'claimed' and c['user'] != it['user']:
         return say(tag(f'`{pid}` 已经被 @{c["user"]} 领取，请换一篇。', 'rejected', paper=pid))

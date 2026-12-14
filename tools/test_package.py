@@ -1,4 +1,4 @@
-"""审计包（2026-12-12 起）：每条命题附证明或反例，或写明 open（不超过 1/3）；覆盖全部结论才冻结。"""
+"""审计包：每条命题附证明、反例或写明 open（至少附带 1 条证明或反例）；逐条审核冻结，不因漏条整份退回。"""
 import sys, unittest
 from pathlib import Path
 from unittest import mock
@@ -46,11 +46,15 @@ class Rule(unittest.TestCase):
         p = lean_check.package_problems(meta(open3='做不出'), LEAN + PROVE_1 + REFUTE_2)
         self.assertTrue(any('claim_3' in x for x in p))
 
-    def test_at_most_a_third_open(self):
+    def test_allows_many_open_but_requires_at_least_one_solution(self):
         m = meta()
         m['claims'][1]['open'] = OPEN_3
-        p = lean_check.package_problems(m, LEAN + PROVE_1)
-        self.assertTrue(any('1/3' in x and '2 条' in x for x in p))
+        # 2/3 都是 open，只要至少附了 1 条证明或反例就放行（不再卡死 1/3 上限）
+        self.assertEqual(lean_check.package_problems(m, LEAN + PROVE_1), [])
+        # 全部都是 open（0 条证明和反例）：拒收，防空壳占位
+        m['claims'][0]['open'] = OPEN_3
+        p = lean_check.package_problems(m, LEAN)
+        self.assertTrue(any('至少证明或证伪 1 条' in x for x in p))
 
     def test_all_skipped_is_not_checked(self):
         self.assertEqual(lean_check.package_problems(dict(claims=[], skipped=[dict(label='T1', why='x')]), ''), [])
@@ -175,21 +179,23 @@ class Flow(base.FlowBase):
         self.assertIn(('audit', 20), rows)                                    # 等价通过：证完 2/3，审完一篇
         self.assertTrue(any('证明现在生效' in n['text'] for n in notes))
 
-    def test_missing_result_freezes_nothing_and_blocks_appeal(self):
+    def test_missing_result_still_freezes_valid_claims_and_allows_appeal(self):
         self.act('formalise 2501.00001', body(meta(), LEAN + PROVE_1 + REFUTE_2), 'alice', 10)
-        cov = dict(results=['Theorem 1', 'Lemma 2', 'Lemma 3', 'Theorem 4'], missing=['Theorem 4'])
-        model = ai.Model(review={f'claim_{i}': ai.REVIEW_OK for i in (1, 2, 3)}, coverage=cov)
-        res, notes = self.sweep(model)
-        st = [self.claim(f'A10.claim_{i}')['status'] for i in (1, 2, 3)]
-        self.assertEqual(st, ['disputed'] * 3)
-        self.assertNotIn('hunt', [r['kind'] for r in res['results']])
+        cov = dict(results=['Theorem 1', 'Lemma 2', 'Lemma 3', 'Theorem 4', 'Example 5'],
+                   missing=['Theorem 4', 'Example 5'])
+        bad = dict(ai.REVIEW_OK, verdict='problem', note='范围写窄了')
+        model = ai.Model(review={'claim_1': ai.REVIEW_OK, 'claim_2': ai.REVIEW_OK, 'claim_3': bad}, coverage=cov)
+        res, notes = self.sweep(model, limits=dict(second=0, judge=0, hunt=0))
+        # 漏了 Theorem 4 不再整份退回：合格的 claim_1/claim_2 立刻冻结生效，只有真有问题的 claim_3 是 disputed
+        self.assertEqual([self.claim(f'A10.claim_{i}')['status'] for i in (1, 2, 3)],
+                         ['proved', 'refuted', 'disputed'])
         msg = next(n['text'] for n in notes if n['issue'] == 10)
-        self.assertIn('一条都没有冻结', msg)
         self.assertIn('Theorem 4', msg)
-        self.assertIn('"incomplete": true', msg)
-        out = self.act('appeal A10.claim_1', '', 'alice', 11)
-        self.assertIn('覆盖不全', out)
-        self.assertIn('"status": "rejected"', out)
+        self.assertNotIn('Example 5', msg)       # 非四类主结论不计入 missing
+        self.assertNotIn('一条都没有冻结', msg)
+        # 真正被判 disputed 的单条照常可以申请复审
+        out = self.act('appeal A10.claim_3', '', 'alice', 11)
+        self.assertIn('"status": "ok"', out)
 
 
 if __name__ == '__main__':

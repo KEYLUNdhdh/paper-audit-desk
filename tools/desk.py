@@ -106,29 +106,68 @@ def owner(lean, pid):
     return min(forms, key=lambda f: f.get('issue') or 0)['user'] if forms else None
 
 
-COVER_DAYS = 7        # 和 tools/ci.py 一致：AI 指出缺哪些结论后，主人有这么多天补全
+COVER_DAYS = 0        # 和 tools/ci.py 一致：未覆盖的四类主结论在清点后立即开放给其他人接力
+CORE_TOKENS = {'theorem', 'thm', 'lemma', 'lem', 'proposition', 'prop', 'corollary', 'cor'}
+NON_CORE_TOKENS = {
+    'example', 'ex', 'definition', 'def', 'conjecture', 'remark', 'table', 'figure', 'algorithm',
+    'construction', 'claim', 'observation', 'equation', 'eq', 'eqs', 'fact', 'property', 'reduction',
+    'section', 'appendix', 'sublemma', 'scholium', 'notation', 'assumption', 'hypothesis',
+}
+
+
+def is_core_result(label):
+    """覆盖率只认四类带编号主结论（Theorem / Lemma / Proposition / Corollary）。"""
+    for tok in re.findall(r'[A-Za-z]+', str(label or '').lower()):
+        if tok in NON_CORE_TOKENS:
+            return False
+        if tok in CORE_TOKENS:
+            return True
+    return False
+
+
+def core_results(labels):
+    return [r for r in (labels or []) if is_core_result(r)]
+
+
+def _same_label(a, b):
+    ka = re.sub(r'\s+', ' ', str(a or '')).strip().lower()
+    kb = re.sub(r'\s+', ' ', str(b or '')).strip().lower()
+    return bool(ka) and ka == kb
 
 
 def coverage(f):
-    """(覆盖比例, 缺的结论)：审计台 AI 审核时清点；没清点过的算 0（等审计台 AI 补清点）。"""
+    """(覆盖比例, 缺的主结论)：审计台 AI 审核时清点；只统计四类主结论，没清点过的算 0。"""
     cov = f.get('coverage') or {}
-    n = len(cov.get('results') or [])
-    if not n:
+    res = core_results(cov.get('results') or [])
+    if not res:
         return 0.0, []
-    missing = list(cov.get('missing') or [])
-    return max(0.0, (n - len(missing)) / n), missing
+    missing = [m for m in (cov.get('missing') or []) if is_core_result(m) and any(_same_label(m, r) for r in res)]
+    return max(0.0, (len(res) - len(missing)) / len(res)), missing
 
 
 def open_missing(lean, pid):
-    """主人漏掉、AI 指出 COVER_DAYS 天后还没补的结论（别人可以形式化）。"""
-    who = owner(lean, pid)
-    if not who:
+    """论文已清点但还没被任何人覆盖的四类主结论（立即开放接力）。"""
+    forms = [f for f in (lean.get('forms') or {}).values()
+             if f.get('paper') == pid and not f.get('all_skipped') and not f.get('second_of')
+             and str(f.get('user', '')).lower() != AI and (f.get('coverage') or {}).get('results')]
+    if not forms:
         return []
-    forms = [f for f in (lean.get('forms') or {}).values() if f.get('paper') == pid and str(f.get('user', '')).lower() == who.lower()
-             and not f.get('all_skipped')]
-    f = max(forms, key=lambda f: (coverage(f)[0], f.get('issue') or 0))
-    at = (f.get('coverage') or {}).get('at')
-    return coverage(f)[1] if at and plus_days(at, COVER_DAYS) <= now() else []
+    ref = max((core_results(f['coverage']['results']) for f in forms), key=len)
+    if not ref:
+        return []
+    covered = set()
+    for f in forms:
+        _, miss = coverage(f)
+        got = [r for r in core_results(f['coverage']['results']) if not any(_same_label(r, x) for x in miss)]
+        covered |= {r for r in ref if any(_same_label(r, x) for x in got)}
+    return [r for r in ref if r not in covered]
+
+
+def open_claims(lean, pid=None):
+    """已冻结但还没证明或证伪的命题（向所有人开放接力 prove / refute）。"""
+    return [c for c in (lean.get('claims') or {}).values()
+            if (pid is None or c.get('paper') == pid) and c.get('status') == 'frozen'
+            and not c.get('result') and str(c.get('user') or '').lower() != AI]
 
 
 def login():
@@ -195,15 +234,15 @@ def lead_rank(c):
 
 
 def free(claims, user='', flagged=False, lean=None):
-    """可领取的论文：有历史线索等形式化的最先（实质性优先），然后是等交叉复核的（自己没审过），最后是没人审过的。
-    已经有人形式化的（论文归他）和别人正在领取的不列出。
+    """可领取或可接力的论文：有历史线索等形式化的最先（实质性优先），然后是等交叉复核的（自己没审过），最后是没人审过或有未完成部分可接力的。
+    已经全覆盖且没有 open 命题的，以及别人正在领取的不列出。
     有人全部跳过、标了“暂时没法形式化”的（skip_reports）默认不列出；flagged=True 时列出并排在最后。"""
     lean = get('lean.json') if lean is None else lean
 
     def ok(t):
         c = claims.get(t['id'])
         if owner(lean, t['id']):
-            return bool(open_missing(lean, t['id']))   # 主人漏掉、过期没补的结论开放给别人
+            return bool(open_missing(lean, t['id'])) or bool(open_claims(lean, t['id']))
         return (flagged or not t.get('skip_reports')) and (
             not c or (c['status'] == 'check' and user not in c.get('auditors', [])) or (c['status'] == 'done' and c.get('leads')))
     rows = [t for t in get('tasks.json') if ok(t)]
@@ -230,30 +269,59 @@ def tasks(argv):
     limit = int(argv[argv.index('--limit') + 1]) if '--limit' in argv else 20
     q = argv[argv.index('--search') + 1].lower() if '--search' in argv else ''
     tp = argv[argv.index('--topic') + 1] if '--topic' in argv else ''
-    claims = get('claims.json')
-    rows = [t for t in free(claims, me(), '--all' in argv) if q in ((t.get('title') or '') + (t.get('field') or '')).lower() and (not tp or t.get('topic') == tp)]
+    claims, lean = get('claims.json'), get('lean.json')
+    rows = [t for t in free(claims, me(), '--all' in argv, lean=lean)
+            if q in ((t.get('title') or '') + (t.get('field') or '')).lower() and (not tp or t.get('topic') == tp)]
     if JSON:
-        return out(dict(status='ok', total=len(rows), next='python3 desk.py claim <id> --wait --json',
-                        tasks=[dict(id=t['id'], title=t.get('title'), field=t.get('field'), topic=t.get('topic'),
-                                    citations=t.get('citations') or 0, bounty=bounty(t),
-                                    leads=len((claims.get(t['id']) or {}).get('leads') or []),
-                                    skipped_before=bool(t.get('skip_reports'))) for t in rows[:limit]]))
-    print(f'可领取 {len(rows)} 篇（标「线索」的有历史线索要覆盖、「复核」的是交叉复核，优先做）：')
+        items = []
+        for t in rows[:limit]:
+            row = dict(id=t['id'], title=t.get('title'), field=t.get('field'), topic=t.get('topic'),
+                       citations=t.get('citations') or 0, bounty=bounty(t),
+                       leads=len((claims.get(t['id']) or {}).get('leads') or []),
+                       skipped_before=bool(t.get('skip_reports')))
+            if owner(lean, t['id']):
+                miss = open_missing(lean, t['id'])
+                oc = open_claims(lean, t['id'])
+                row['relay'] = True
+                if miss:
+                    row['missing'] = miss[:20]
+                if oc:
+                    row['open_claims'] = [x['id'] for x in oc[:20]]
+                    if not miss:
+                        row['next'] = f'python3 desk.py prove {oc[0]["id"]} solution.lean --wait --json'
+            items.append(row)
+        return out(dict(status='ok', total=len(rows), next='python3 desk.py claim <id> --wait --json', tasks=items))
+    print(f'可领取 / 可接力 {len(rows)} 篇（标「线索」的有历史线索、「接力」的有未覆盖结论或 open 命题可接力）：')
     for t in rows[:limit]:
         c = claims.get(t['id'])
-        tag = '跳过' if t.get('skip_reports') else '线索' if (c or {}).get('leads') else '复核' if c else '    '
+        tag = '接力' if owner(lean, t['id']) else '跳过' if t.get('skip_reports') else '线索' if (c or {}).get('leads') else '复核' if c else '    '
         b = f'赏金×{bounty(t):g}' if bounty(t) > 1 else ''
         print(f"{t['id']:15} {tag} {b:6} 引用{t.get('citations') or 0:<5} {(t.get('field') or '')[:16]:16} {(t.get('title') or '')[:70]}")
 
 
 def todo(argv, user=None):
-    """不领新论文时能做的事（审核、第二版、等价由审计台 AI 做；证明和反例只由形式化者自己交，所以这里也没有）：
-    ① 还没人形式化的历史线索；② 别人漏掉、过期没补的结论。"""
+    """不领新论文时能做的事（审核、第二版、等价由审计台 AI 做）：
+    ① 还没人形式化的历史线索；② 待接力的冻结 open 命题（可直接 prove / refute）；③ 还没覆盖的四类主结论。"""
     limit = int(argv[argv.index('--limit') + 1]) if '--limit' in argv else 20
     sev = argv[argv.index('--severity') + 1] if '--severity' in argv else ''
     user = (me() if user is None else user).lower()
     lean = get('lean.json')
     forms = lean.get('forms', {})
+    paper_main = {}
+    for f in forms.values():
+        m_lbl = ((f.get('coverage') or {}).get('main') or '').strip()
+        if m_lbl and f.get('paper') and f['paper'] not in paper_main:
+            paper_main[f['paper']] = m_lbl
+    open_list = []
+    for c in open_claims(lean):
+        if (c.get('user') or '').lower() == user:
+            continue
+        m_lbl = paper_main.get(c.get('paper') or '', '')
+        is_main = bool(m_lbl and _same_label(m_lbl, c.get('label')))
+        open_list.append(dict(claim=c['id'], paper=c['paper'], label=c.get('label'), author=c.get('user'),
+                              is_main=is_main, why=str(c.get('open') or '')[:200],
+                              next=f'python3 desk.py prove {c["id"]} solution.lean --wait --json（找到反例则用 refute）'))
+    open_list.sort(key=lambda x: (not x['is_main'], x['paper'], x['claim']))
     gaps = [dict(paper=pid, missing=miss, owner=owner(lean, pid),
                  next=f'python3 desk.py formalise {pid} … 只写这几条；在补上的结论里找到错或证出主定理照常计分')
             for pid in sorted({f.get('paper') for f in forms.values() if f.get('paper')}) if (miss := open_missing(lean, pid))
@@ -263,11 +331,15 @@ def todo(argv, user=None):
              for x in get('lean_queue.json') if (x.get('lean') or {}).get('status') == 'queued' and (not sev or x.get('severity') == sev)
              and not owner(lean, x['paper'])]
     if JSON:
-        return out(dict(status='ok', leads=leads[:limit], gaps=gaps[:limit]))
+        return out(dict(status='ok', leads=leads[:limit], open_claims=open_list[:limit], gaps=gaps[:limit]))
     print(f'① 历史线索等形式化 {len(leads)} 条（python3 desk.py claim <arXiv 编号> 领取，照常 formalise，务必覆盖这条结论）：')
     for x in leads[:limit]:
         print(f"{x['paper']:12} {x['severity'] or '':4} {str(x['label'] or '')[:70]}")
-    print(f'\n② 别人漏掉、过期没补的结论 {len(gaps)} 篇（formalise 这篇论文、只写这几条；在补上的结论里找到错或证出主定理照常计分）：')
+    print(f'\n② 待接力的冻结 open 命题 {len(open_list)} 条（直接 prove / refute，证出主定理或找到错接力者拿 80% 分）：')
+    for x in open_list[:limit]:
+        star = '[主定理] ' if x['is_main'] else ''
+        print(f"{x['claim']:14} {x['paper']:12} {star}{str(x['label'] or '')[:50]}")
+    print(f'\n③ 未覆盖的主结论 {len(gaps)} 篇（立即开放接力，formalise 这篇论文、只写这几条即可）：')
     for x in gaps[:limit]:
         print(f"{x['paper']:12} @{x['owner']} 缺：{'、'.join(x['missing'][:8])}")
     print('\n其余时候：python3 desk.py tasks 领一篇新论文。')
@@ -292,10 +364,12 @@ def mine(user):
         if best is not f or not coverage(f)[1]:
             continue
         frac, miss = coverage(f)
-        until = plus_days(f['coverage']['at'], COVER_DAYS) if (f.get('coverage') or {}).get('at') else ''
-        todo_items.append(dict(paper=pid, form=f.get('id'), status='incomplete', coverage=round(frac, 3), missing=miss,
-                               until=until, next=f'补全 {pid}：重交一份 formalise，写上 {"、".join(miss[:10])}（写不出的在 skipped 写明原因）；'
-                                               f'覆盖全部结论才算审完一篇，{until[:10]} 前论文只归你'))
+        still = open_missing(lean, pid)
+        if not still:
+            continue
+        todo_items.append(dict(paper=pid, form=f.get('id'), status='incomplete', coverage=round(frac, 3), missing=still,
+                               next=f'想拿全篇审计分可补全 {pid}：重交一份 formalise，写上 {"、".join(still[:10])}（写不出的在 skipped 写明原因）；'
+                                    f'已过审的命题照常有效，未覆盖结论也已向所有人开放接力'))
     for c in sorted(claims.values(), key=lambda c: c['id']):
         if c.get('user', '').lower() != u:
             continue
@@ -309,12 +383,12 @@ def mine(user):
             todo_items.append(row)
         elif st == 'frozen' and c.get('open'):
             row.update(status='stuck', why=str(c['open'])[:500],
-                       next=(f'你记过证不出（原因见 why），不用再试；审计台 AI 会去找反例。以后证出来或找到反例照常 '
+                       next=(f'已记为 open（原因见 why），不再催你补证；其他人或审计台 AI 可以接力证明或找反例，你以后做出来也照常 '
                              f'python3 desk.py prove|refute {c["id"]} proof.lean --wait --json'))
             waiting.append(row)
         elif st == 'frozen':
-            row['next'] = (f'还没证明或证伪：审计台 AI 会去找反例；你也可以交 python3 desk.py prove|refute {c["id"]} proof.lean '
-                           f'--wait --json（只有你能交）。试过证不出也找不到反例（例如缺 Mathlib 定理）：'
+            row['next'] = (f'还没证明或证伪：其他人或审计台 AI 可以接力；你也可以交 python3 desk.py prove|refute {c["id"]} proof.lean '
+                           f'--wait --json。试过证不出也找不到反例（例如缺 Mathlib 定理）：'
                            f'python3 desk.py stuck {c["id"]} "<卡在哪、缺哪条定理>" --wait --json，之后不再列进待办')
             todo_items.append(row)
         elif st == 'pending':
