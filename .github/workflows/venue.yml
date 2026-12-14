@@ -1,0 +1,24 @@
+name: venue
+# 标出纯预印本：tools/venue.py 查 OpenAlex、Semantic Scholar、arXiv，给 tasks.json、papers.json 补 preprint / venue。
+# 单独一个 workflow、自己的并发组：不拖慢 expire 和快车道审核。
+# 联网查询只在推送重试循环外跑一次（存到 $RUNNER_TEMP），循环里只把结果写回最新的 data/，推送冲突重来不会重新查。
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+
+concurrency: { group: venue, cancel-in-progress: false }
+
+jobs:
+  venue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - name: fetch
+        env:
+          OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
+        run: python3 tools/venue.py --fetch "$RUNNER_TEMP/venue.json"
+      - uses: ./.github/actions/commit-and-reply
+        with: { run: 'python3 tools/venue.py --apply "$RUNNER_TEMP/venue.json"', message: 'venue: mark preprints', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
