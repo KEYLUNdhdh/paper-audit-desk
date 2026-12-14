@@ -1005,10 +1005,14 @@ def apply_misformal(s, c, v):
     """形式化错误报告的 AI 判定：每份审核都判 problem 就作废这条命题、采纳最早的报告；有一份有效的 ok 就驳回；
     模型没给出明确结论的，下一轮再试（最多 ai_desk.TRIES 轮，之后留给维护者 /retire）。"""
     notes = []
+    reviews = v.get('reviews') or []
+    # 取票后慢车道可能刚证完等价。写回时已确认的命题不能凭旧的一票作废，
+    # 保留报告并让下一轮按最新状态取两票，这次不消耗重试次数。
+    if not v.get('error') and len(reviews) == 1 and reviews[0].get('verdict') == 'problem' and confirmed(c, s):
+        return notes
     m = c.setdefault('ai_misformal', dict(tries=0))
     m['tries'] += 0 if transient(v.get('error')) else 1
     opened = sorted((r for r in c['reports'] if r.get('status') == 'open'), key=lambda r: r['issue'])
-    reviews = v.get('reviews') or []
     if v.get('error') or not opened or c['status'] == 'retired' or not reviews:
         if v.get('error'):
             m['error'] = str(v['error'])[:300]

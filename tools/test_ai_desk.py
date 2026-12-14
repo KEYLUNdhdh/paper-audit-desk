@@ -680,6 +680,33 @@ class OneShot(base.FlowBase):
         self.assertIn('这是你自己的命题', next(n['text'] for n in notes if n['issue'] == 20))
         self.assertFalse([r for r in lean_desk.credits(lean_desk.state()) if r['kind'] == 'correct'])
 
+    def test_misformal_rechecks_confirmation_at_record_time(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), lane='fast')
+        cid = 'A10.claim_2'
+        self.act(f'misformal {cid}', '原文只针对小于三的自然数，形式化漏掉了这个前提。', 'bob', 20, cmd='misformal')
+        model = Model(review={'claim_2': dict(verdict='problem', note='缺少 n < 3')})
+        stale = ai_desk.misformal(lean_desk.state(), cid, fetch=lambda url: PAPER, ask=model)
+        self.assertEqual(len(stale['reviews']), 1)
+
+        # 快车道取到一票后、写回前，慢车道先完成独立第二版和等价证明。
+        self.sweep(Model(), lane='slow')
+        s = lean_desk.state()
+        c = s['claims'][cid]
+        self.assertTrue(lean_desk.confirmed(c, s))
+        credits = lean_desk.credits(s)
+        c['ai_misformal'] = dict(tries=ai_desk.TRIES - 1)
+        self.assertEqual(lean_desk.apply_ai(s, stale, write=True), [])
+        self.assertTrue(lean_desk.confirmed(c, s))
+        self.assertEqual(lean_desk.credits(s), credits)
+        self.assertEqual(c['reports'][0]['status'], 'open')
+        self.assertEqual([x['id'] for x in ai_desk.misformal_todo(s)], [cid])
+
+        fresh = ai_desk.misformal(s, cid, fetch=lambda url: PAPER, ask=model)
+        self.assertEqual(len(fresh['reviews']), 2)
+        lean_desk.apply_ai(s, fresh, write=True)
+        self.assertEqual((c['status'], c['reports'][0]['status']), ('retired', 'accepted'))
+
     def test_misformal_without_clear_verdict_waits(self):
         self.act('formalise 2501.00001', base.FORM, 'alice', 10)
         self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}))
