@@ -18513,8 +18513,10 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 3,
-    "error": "HTTP 400 step: {\"error\":{\"message\":\"The input you provided is invalid [trace_id=e345af978ce34cc238ee821bcd79365f]\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}"
+    "tries": 2,
+    "error": "HTTP 400 step: {\"error\":{\"message\":\"The input you provided is invalid [trace_id=e345af978ce34cc238ee821bcd79365f]\",\"type\":\"invalid_request_error\",\"param\":null,\"code\":null}}",
+    "revived": 1,
+    "escalate": true
    }
   },
   "A2540s2": {
@@ -45727,8 +45729,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 3,
-    "error": "已到本轮时长上限"
+    "tries": 0
    }
   },
   "A3235": {
@@ -53746,8 +53747,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 3,
-    "error": "已到本轮时长上限"
+    "tries": 0
    }
   },
   "A3265": {
@@ -71263,11 +71263,13 @@
    "reports": [],
    "result": null,
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "回复里没有 Lean 证伪、Python 搜索或 {\"verdict\": \"holds\"}"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1633.claim_2": {
@@ -71292,11 +71294,13 @@
    "reports": [],
    "result": null,
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "回复里没有 Lean 证伪、Python 搜索或 {\"verdict\": \"holds\"}"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1633.claim_3": {
@@ -71739,13 +71743,15 @@
    "reports": [],
    "result": null,
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "Your search script exited with 1 and printed:",
      "Traceback (most recent call last):\n  File \"/tmp/recompute-fnevckc7/check.py\", line 106, in <module>\n    for p,n in [(3,3),(3,5),(7,3),(11,3)]:run(p,n)\n                                          ~~~^^^^^\n  File \"/tmp/recompute-fnevckc7/check.py\", line 54, in run\n    if a[-1]==1 and irreducible(a,p,n):f=a;break\n                    ~~~~~~~~~~~^^^^^^^\n  File \"/tmp/recompute-fnevckc7/check.py\", line 30, in irreducible\n    d=gcd(f[:],mod([(-v)%p for v in hh]+[0],f,p),p)\n  File \"/tmp/recompute-fnevckc7/",
      "Continue: search more, write the Lean refutation, or answer holds."
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1633.claim_16": {
@@ -71797,13 +71803,15 @@
    "reports": [],
    "result": null,
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "Your search script exited with 1 and printed:",
      "PRIME MZERO 7 2 s 5\next built 27 [1, 0, 1, 1]\next ok 27\next built 27 [0, 1, 1, 1]\next ok 27\next built 27 [2, 0, 0, 1]\next ok 27\next built 27 [1, 1, 0, 1]\next ok 27\next built 343 [1, 0, 0, 1]\nEXT MZERO 343 (2, 0, 0) s (2, 0, 0) coefs [1, 0, 0, 1]\nTraceback (most recent call last):\n  File \"/tmp/recompute-ubbpx9k3/check.py\", line 87, in <module>\n    PY\nNameError: name 'PY' is not defined\n",
      "Continue: search more, write the Lean refutation, or answer holds."
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1633.claim_18": {
@@ -71828,13 +71836,15 @@
    "reports": [],
    "result": null,
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "Your search script exited with 1 and printed:",
      "building 3 3\nTraceback (most recent call last):\n  File \"/tmp/recompute-61th5f_q/check.py\", line 104, in <module>\n    F=GF(p,n)\n  File \"/tmp/recompute-61th5f_q/check.py\", line 47, in __init__\n    if self.order(el)==self.q-1:primitive=el;break\n       ^^^^^^^^^^\nAttributeError: 'GF' object has no attribute 'order'\n",
      "Continue: search more, write the Lean refutation, or answer holds."
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1633.claim_19": {
@@ -71996,13 +72006,15 @@
    "reports": [],
    "result": null,
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "Your search script exited with 1 and printed:",
      "683 682 ((0, 1, 1, 1), 0, 116622, [116622, 512, 512, 512], [1364, 464442, -1364, 1364])\n683 371 ((-1, -1, -1, -1), 166, 682, [682, 682, 682, 682], [114576, 238018, 111848, 1364])\n7 2 ((-1, 1, -1, 0), 0, 7, [0, 7, 7, 7], [12, 30, -12, 12])\n11 2 ((1, 1, -1, -1), 2, 10, [10, 10, 10, 10], [40, 50, 0, 20])\n19 2 ((-1, 1, -1, 1), 4, 19, [0, 19, 19, 19], [108, 162, 36, 36])\nTraceback (most recent call last):\n  File \"/tmp/recompute-5f_kadfk/check.py\", line 18, in <module>\n    PY\nNameError: name 'PY' is n",
      "Continue: search more, write the Lean refutation, or answer holds."
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1634.claim_1": {
@@ -73223,7 +73235,7 @@
     "tries": 3,
     "errors": []
    },
-   "judge_tries": 3
+   "judge_tries": 0
   },
   "A1640.claim_9": {
    "id": "A1640.claim_9",
@@ -73318,11 +73330,13 @@
    "reports": [],
    "result": null,
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "回复里没有 Lean 证伪、Python 搜索或 {\"verdict\": \"holds\"}"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1640.claim_12": {
@@ -73347,13 +73361,15 @@
    "reports": [],
    "result": null,
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "error: Sub/S1640h12.lean:19:31: unsolved goals",
      "error: Sub/S1640h12.lean:27:4: unsolved goals",
      "error: Sub/S1640h12.lean:36:23: Application type mismatch: The argument"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1640.claim_13": {
@@ -73432,13 +73448,15 @@
    "reports": [],
    "result": null,
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "Your search script exited with 124 and printed:",
      "(1, 1, 1) FAIL ((0, Fraction(0, 1)),) ()\n(1, 1, 2) FAIL ((0, Fraction(0, 1)), (1, Fraction(0, 1))) ()\n(1, 2, 1) FAIL ((0, Fraction(0, 1)),) ()\n(1, 1, 3) FAIL ((0, Fraction(0, 1)), (1, Fraction(0, 1))) ()\n(1, 3, 1) FAIL ((0, Fraction(0, 1)),) ()\n(1, 2, 2) FAIL ((0, Fraction(0, 1)), (1, Fraction(0, 1))) ()\n(1, 2, 3) FAIL ((0, Fraction(0, 1)), (1, Fraction(0, 1))) ()\n(2, 1, 1) FAIL ((0, Fraction(0, 1)), (1, Fraction(0, 1))) ()\n(2, 1, 2) FAIL ((0, Fraction(0, 1)), (1, Fraction(0, 1)), (2, Fraction(0",
      "Continue: search more, write the Lean refutation, or answer holds."
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1640.claim_16": {
@@ -73463,13 +73481,15 @@
    "reports": [],
    "result": null,
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "error: Sub/S1640h16.lean:9:10: Unknown identifier `FinMatroid`",
      "error: Sub/S1640h16.lean:8:45: unsolved goals",
      "error: build failed"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1640.claim_17": {
@@ -73494,11 +73514,13 @@
    "reports": [],
    "result": null,
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "回复里没有 Lean 证伪、Python 搜索或 {\"verdict\": \"holds\"}"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1640.claim_18": {
@@ -76298,11 +76320,13 @@
    "result": null,
    "frozen_at": "2026-12-11T17:08:25Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "回复里没有 Lean 证伪、Python 搜索或 {\"verdict\": \"holds\"}"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1682.claim_1": {
@@ -80611,11 +80635,13 @@
    "result": null,
    "frozen_at": "2026-12-11T07:45:30Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "回复里没有 Lean 证伪、Python 搜索或 {\"verdict\": \"holds\"}"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1793.claim_1": {
@@ -80988,11 +81014,13 @@
    "result": null,
    "frozen_at": "2026-12-11T07:50:11Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "回复里没有 Lean 证伪、Python 搜索或 {\"verdict\": \"holds\"}"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1808.claim_1": {
@@ -81187,11 +81215,13 @@
    "result": null,
    "frozen_at": "2026-12-11T07:51:30Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "回复里没有 Lean 证伪、Python 搜索或 {\"verdict\": \"holds\"}"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1814.claim_1": {
@@ -81416,13 +81446,15 @@
    "result": null,
    "frozen_at": "2026-12-11T07:53:57Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "Your search script exited with 0 and printed:",
      "1 0 1 2 False\n1 1 1 3 False\n1 2 1 4 False\n1 3 1 5 False\n1 4 1 6 False\n\n2 0 2 16 False\n2 1 3 68 False\n2 2 4 168 False\n2 3 5 328 False\n2 4 6 560 False\n\n3 0 6 512 False\n3 1 16 11480 False\n3 2 30 75776 False\n3 3 48 304964 False\n3 4 70 928256 False\n\n4 0 24 65536 False\n4 1 125 15032160 False\n4 2 336 406647040 False\n4 3 693 4705333024 False\n4 4 1232 33630031872 False\n\n5 0 120 33554432 False\n5 1 1296 158295908512 False\n5 2 5040 28194108997632 False\n5 3 13440 1358867591837312 False\n5 4 29160 309176949566",
      "Continue: search more, write the Lean refutation, or answer holds."
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1822.claim_1": {
@@ -86044,11 +86076,13 @@
    "result": null,
    "frozen_at": "2026-12-11T06:11:34Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "回复里没有 Lean 证伪、Python 搜索或 {\"verdict\": \"holds\"}"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A1987.claim_1": {
@@ -91940,13 +91974,15 @@
    "result": null,
    "frozen_at": "2026-12-12T01:03:24Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "Your search script exited with 1 and printed:",
      "COUNTEREXAMPLE 3 ('sameResidue', 8)\nTraceback (most recent call last):\n  File \"/tmp/recompute-8ucfbjcs/check.py\", line 58, in <module>\n    PY\nNameError: name 'PY' is not defined\n",
      "Continue: search more, write the Lean refutation, or answer holds."
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A2374.claim_1": {
@@ -92213,13 +92249,15 @@
    "result": null,
    "frozen_at": "2026-12-12T01:03:24Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "Your search script exited with 1 and printed:",
      "Traceback (most recent call last):\n  File \"/tmp/recompute-qqi4v72x/check.py\", line 30, in <module>\n    r=check(p,d)\n  File \"/tmp/recompute-qqi4v72x/check.py\", line 20, in check\n    assert num%p and a%p==0\n           ^^^^^^^^^^^^^^^^\nAssertionError\n",
      "Continue: search more, write the Lean refutation, or answer holds."
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A2371.claim_2": {
@@ -92516,11 +92554,13 @@
    "result": null,
    "frozen_at": "2026-12-11T23:33:23Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "回复里没有 Lean 证伪、Python 搜索或 {\"verdict\": \"holds\"}"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A2382.claim_1": {
@@ -92976,11 +93016,13 @@
    "result": null,
    "frozen_at": "2026-12-11T21:45:45Z",
    "ai_hunt": {
-    "tries": 3,
+    "tries": 2,
     "holds": false,
     "errors": [
      "回复里没有 Lean 证伪、Python 搜索或 {\"verdict\": \"holds\"}"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A2396.claim_1": {
@@ -93134,7 +93176,7 @@
    "ai_second": {
     "tries": 1
    },
-   "judge_tries": 3
+   "judge_tries": 0
   },
   "A2394.claim_1": {
    "id": "A2394.claim_1",
@@ -93426,11 +93468,13 @@
    "result": null,
    "frozen_at": "2026-12-11T18:29:22Z",
    "ai_hunt": {
-    "tries": 4,
+    "tries": 2,
     "holds": false,
     "errors": [
      "回复里没有 Lean 证伪、Python 搜索或 {\"verdict\": \"holds\"}"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A2406.claim_3": {
@@ -105793,10 +105837,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2527.claim_4": {
@@ -128976,10 +129017,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 4,
-    "errors": [
-     "模型出错：[Errno 104] Connection reset by peer"
-    ]
+    "tries": 0
    }
   },
   "A2601.claim_10": {
@@ -129036,10 +129074,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：空回复"
-    ]
+    "tries": 0
    }
   },
   "A2601.claim_11": {
@@ -130994,7 +131029,7 @@
     "tries": 3,
     "errors": []
    },
-   "judge_tries": 3
+   "judge_tries": 0
   },
   "A2660.claim_3": {
    "id": "A2660.claim_3",
@@ -131205,7 +131240,7 @@
    "ai_second": {
     "tries": 1
    },
-   "judge_tries": 3
+   "judge_tries": 0
   },
   "A2660.claim_6": {
    "id": "A2660.claim_6",
@@ -132415,7 +132450,7 @@
     "tries": 1,
     "errors": []
    },
-   "judge_tries": 3
+   "judge_tries": 0
   },
   "A2675.claim_2": {
    "id": "A2675.claim_2",
@@ -132603,7 +132638,7 @@
    "ai_second": {
     "tries": 1
    },
-   "judge_tries": 3
+   "judge_tries": 0
   },
   "A2675.claim_5": {
    "id": "A2675.claim_5",
@@ -134387,12 +134422,14 @@
    "open": "缺屏障混合偏导交换和凸性不等式，特别要单独处理导数为零。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 5,
+    "tries": 2,
     "holds": false,
     "errors": [
      "error: Sub/S2678h26.lean:8:45: unsolved goals",
      "error: build failed"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A2678.claim_27": {
@@ -135002,11 +135039,8 @@
    "open": "缺固定比例下广义 Laguerre 最大根的渐近估计，有限数值不能代替。",
    "frozen_at": "2026-12-12T19:59:01Z",
    "ai_hunt": {
-    "tries": 4,
-    "holds": false,
-    "errors": [
-     "模型出错：HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
-    ]
+    "tries": 0,
+    "holds": false
    }
   },
   "A2660s2.claim_1": {
@@ -148264,10 +148298,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2710.claim_3": {
@@ -148801,10 +148832,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2710.claim_14": {
@@ -150709,10 +150737,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2720.claim_10": {
@@ -153289,10 +153314,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2728.claim_56": {
@@ -153477,10 +153499,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2728.claim_61": {
@@ -156222,10 +156241,7 @@
     ]
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2739.claim_3": {
@@ -156287,10 +156303,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2739.claim_4": {
@@ -168138,10 +168151,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2738.claim_13": {
@@ -168811,10 +168821,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2787.claim_12": {
@@ -173275,10 +173282,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2798.claim_2": {
@@ -174314,10 +174318,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2802.claim_7": {
@@ -174420,10 +174421,7 @@
     ]
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2802.claim_9": {
@@ -175050,10 +175048,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2807.claim_4": {
@@ -180643,10 +180638,12 @@
    },
    "frozen_at": "2026-12-13T09:19:41Z",
    "ai_second": {
-    "tries": 3,
+    "tries": 2,
     "errors": [
      "failed to solve universe constraint\n  1 =?= max 1 (u_1 + 1)\nwhile trying to unify\n  Type : Type 1\nwith\n  Type (max 0 u_1) : Type (max 1 (u_1 + 1))"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A2824.claim_14": {
@@ -180812,10 +180809,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2824.claim_17": {
@@ -183763,10 +183757,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2823.claim_27": {
@@ -191981,10 +191972,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2887.claim_2": {
@@ -192278,10 +192266,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2887.claim_7": {
@@ -198490,10 +198475,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2892.claim_100": {
@@ -201319,12 +201301,14 @@
    },
    "frozen_at": "2026-12-13T09:19:41Z",
    "ai_second": {
-    "tries": 3,
+    "tries": 2,
     "errors": [
      "Function expected at\n  (PiTensorProduct.tprod ℚ) fun x => Fin m → ℚ\nbut this term has type\n  PiTensorProduct ℚ fun i => Type\n\nNote: Expected a function because this term is being applied to the argument\n  (fun i => Pi.single (f i) (1 : ℚ))",
      "Function expected at\n  (PiTensorProduct.tprod k) W\nbut this term has type\n  PiTensorProduct k fun i => Type v\n\nNote: Expected a function because this term is being applied to the argument\n  w",
      "Function expected at\n  (PiTensorProduct.tprod ℚ) fun x => Fin m → ℚ\nbut this term has type\n  PiTensorProduct ℚ fun i => Type\n\nNote: Expected a function because this term is being applied to the argument\n  (fun _ => v)"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A2895.claim_1": {
@@ -201534,10 +201518,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2866.claim_1": {
@@ -206060,10 +206041,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2916.claim_24": {
@@ -212966,10 +212944,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2940.claim_4": {
@@ -213269,10 +213244,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A2940.claim_9": {
@@ -227308,10 +227280,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3024.claim_10": {
@@ -232952,10 +232921,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3038.claim_3": {
@@ -233242,10 +233208,7 @@
     ]
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3050.claim_1": {
@@ -237973,10 +237936,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3056.claim_2": {
@@ -238964,10 +238924,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3066.claim_2": {
@@ -239358,10 +239315,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3066.claim_8": {
@@ -239553,10 +239507,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3066.claim_11": {
@@ -239618,10 +239569,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3066.claim_12": {
@@ -241017,10 +240965,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3069.claim_9": {
@@ -242722,10 +242667,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3070.claim_4": {
@@ -243506,10 +243448,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3064.claim_2": {
@@ -244671,10 +244610,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3064.claim_19": {
@@ -245247,10 +245183,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3064.claim_27": {
@@ -245308,10 +245241,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3074.claim_1": {
@@ -247814,10 +247744,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3076.claim_10": {
@@ -247929,10 +247856,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3076.claim_12": {
@@ -248160,10 +248084,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3076.claim_17": {
@@ -248391,10 +248312,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3081.claim_1": {
@@ -249827,10 +249745,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3081.claim_28": {
@@ -249892,10 +249807,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3081.claim_29": {
@@ -250546,10 +250458,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3078.claim_1": {
@@ -258647,10 +258556,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3140.claim_6": {
@@ -258708,10 +258614,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3140.claim_7": {
@@ -258769,10 +258672,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3140.claim_8": {
@@ -258890,10 +258790,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3140.claim_10": {
@@ -258951,10 +258848,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3140.claim_11": {
@@ -259012,10 +258906,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3140.claim_12": {
@@ -259315,10 +259206,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3140.claim_17": {
@@ -259436,10 +259324,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3140.claim_19": {
@@ -259497,10 +259382,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3140.claim_20": {
@@ -271202,10 +271084,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3225.claim_27": {
@@ -271387,11 +271266,13 @@
    "frozen_at": "2026-12-13T13:32:46Z",
    "severity": "实质性",
    "ai_second": {
-    "tries": 3,
+    "tries": 2,
     "errors": [
      "Application type mismatch: The argument\n  q\nhas type\n  AddMonoidAlgebra R ℤ\nbut is expected to have type\n  ℤ →₀ ?m.6\nin the application\n  Finsupp.mapDomain (fun k => 2 * k) q",
      "Type mismatch\n  fun₀ | -n => 1\nhas type\n  ℤ →₀ ℕ\nbut is expected to have type\n  AddMonoidAlgebra R ℤ"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A3225.claim_32": {
@@ -282346,10 +282227,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3235.claim_54": {
@@ -304560,10 +304438,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3249.claim_1": {
@@ -307440,10 +307315,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3260.claim_4": {
@@ -323167,10 +323039,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3271.claim_92": {
@@ -331395,12 +331264,14 @@
    },
    "frozen_at": "2026-12-13T14:16:37Z",
    "ai_second": {
-    "tries": 3,
+    "tries": 2,
     "errors": [
      "Type mismatch\n  {p | A ∈ p}\nhas type\n  Set (Filter ℕ)\nbut is expected to have type\n  Set (Ultrafilter ℕ)",
      "expected token",
      "Unknown identifier `MeasureTheory.IsRadonMeasure`"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A3307.claim_34": {
@@ -332032,14 +331903,16 @@
    "frozen_at": "2026-12-13T14:16:37Z",
    "severity": "实质性",
    "ai_second": {
-    "tries": 4,
+    "tries": 2,
     "errors": [
      "failed to synthesize instance of type class\n  DecidableEq G\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
      "failed to synthesize instance of type class\n  SDiff (Finset G)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
      "failed to synthesize instance of type class\n  DecidableEq G\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
      "failed to synthesize instance of type class\n  SDiff (Finset G)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
      "failed to synthesize instance of type class\n  Max (Finset G)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A3307.claim_49": {
@@ -345334,11 +345207,13 @@
    },
    "frozen_at": "2026-12-13T14:49:57Z",
    "ai_second": {
-    "tries": 3,
+    "tries": 2,
     "errors": [
      "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Nat.instInfSet', which is 'noncomputable'",
      "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Nat.instInfSet', which is 'noncomputable'"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A3322.claim_3": {
@@ -345618,10 +345493,12 @@
    },
    "frozen_at": "2026-12-13T14:49:57Z",
    "ai_second": {
-    "tries": 3,
+    "tries": 2,
     "errors": [
      "failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Nat.instInfSet', which is 'noncomputable'"
-    ]
+    ],
+    "revived": 1,
+    "escalate": true
    }
   },
   "A3322.claim_8": {
@@ -345678,10 +345555,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3322.claim_9": {
@@ -345738,10 +345612,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3322.claim_10": {
@@ -366439,10 +366310,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3348.claim_96": {
@@ -372214,10 +372082,7 @@
     ]
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3370.claim_8": {
@@ -372279,10 +372144,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3370.claim_9": {
@@ -392598,10 +392460,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3416.claim_8": {
@@ -392658,10 +392517,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3416.claim_9": {
@@ -393220,10 +393076,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3420.claim_8": {
@@ -395132,10 +394985,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3422.claim_4": {
@@ -395192,10 +395042,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3422.claim_5": {
@@ -396098,10 +395945,7 @@
     ]
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3421.claim_1": {
@@ -398706,10 +398550,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3424.claim_9": {
@@ -406826,10 +406667,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3434.claim_2": {
@@ -409219,10 +409057,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3443.claim_7": {
@@ -413449,10 +413284,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3451.claim_5": {
@@ -413668,10 +413500,7 @@
     ]
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3451.claim_9": {
@@ -413794,10 +413623,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3451.claim_11": {
@@ -418362,10 +418188,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3461.claim_10": {
@@ -419085,10 +418908,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3465.claim_1": {
@@ -420439,10 +420259,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 0
    }
   },
   "A3471.claim_9": {
