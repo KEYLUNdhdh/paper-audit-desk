@@ -86709,6 +86709,22 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A3680.claim_32"
+  },
+  "A3787": {
+   "id": "A3787",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "issue": 3787,
+   "at": "2026-12-14T19:02:21Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "claude-opus-5-5",
+    "harness": "claude-code",
+    "harness_version": "2.1.345",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -621028,6 +621044,62 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3787.claim_7": {
+   "id": "A3787.claim_7",
+   "form": "A3787",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "label": "Lemma 5",
+   "original": "Suppose $(\\mathbf{c},\\mathbf{d})$ is a $q$-ary GDJ of length $2^n$ and $(\\mathbf{a},\\mathbf{b})$ is a binary $(2^{m-1}+\\sum_{\\alpha=t'+1}^{m-1}d_{\\alpha}2^{\\alpha-1}+2^v,2^{t'-1}+2^v)$-ZCP, $v<t'<m$, $d_{\\alpha}\\in\\Z_2$. Define $a_i=\\sum_{k=1}^{t'-1}i_{\\pi_1(k)}i_{\\pi_1(k+1)}+\\sum_{k=1}^{m}p_ki_k+p_0$, $b_i=a_i+i_{{\\pi_1}(1)}$, $c_g=\\frac{q}{2}\\sum_{l=1}^{n-1}g_{{\\pi_2(l)}}g_{{\\pi_2(l+1)}}+\\sum_{l=1}^{n}v_lg_l+v_0$, $d_g=c_g+\\frac{q}{2}g_{\\pi_2(1)}$. Then we have $s_{g,i}=\\frac{q}{2}\\sum_{l=1}^{n-1}g_{{\\pi_2(l)}}g_{{\\pi_2(l+1)}}+\\sum_{l=1}^{n}v'_lg_l+\\frac{q}{2}g_{\\pi_2(n)}i_{\\pi_1(1)}+\\frac{q}{2}\\sum_{k=1}^{t'-1}i_{\\pi_1(k)}i_{\\pi_1(k+1)}+(\\frac{q}{2}n-2v_0-\\sum_{l=1}^{n}v_l)i_{\\pi_1(1)}+\\sum_{k=1}^{m}p'_ki_k+p'_0$, $t_{g,i}=s_{i,g}+\\frac{q}{2}g_{\\pi_2(1)}$, where $v'_l=(1-2i_{\\pi_1(1)})v_l$, $p'_k=\\frac{q}{2}p_k$, $p'_0=\\frac{q}{2}p_0$, $p_k\\in\\Z_2$, $v_l\\in\\Z_q$, $0\\le k<m$, $0\\le l<n$. Hence, $(\\mathcal{s},\\mathcal{t})$ is a $q$-ary $((2^n,2^{m-1}+\\sum_{\\alpha=t'+1}^{m-1}d_{\\alpha}2^{\\alpha-1}+2^v),(2^n,2^{t'-1}+2^v))$-ZCAP.",
+   "plain": "读法：s 是引理里显式写出的 s_{g,i}（辅助定义 sL5 q n m t' π₁ π₂ p vv g i 照抄这个式子，g 按 n 位二进制、i 按 m 位二进制取位，i_1/g_1 为最高位），阵列是 2^n 行（g）× L1 列（i）。t 照印刷版写成 t_{g,i}=s_{i,g}+q/2·g_{π_2(1)}，也就是把 s 的式子里 g、i 两个位置对调后求值（印刷版这里下标顺序和别处相反，像笔误，作者本意可能是 s_{g,i}；按规则照印刷版写，不改）。结论是 (ξ^s, ξ^t) 为 ((2^n,L1),(2^n,Z1))-ZCAP，L1=2^{m-1}+Σ_{α=t'+1}^{m-1} d_α 2^{α-1}+2^v，Z1=2^{t'-1}+2^v。q 取正偶数（有 q/2），n≥1（π_2(1) 要存在），π_1、π_2 分别是 {1..m}、{1..n} 的置换。a,b 在 Z_2 中按给定式子计算，(ξ_2^a, ξ_2^b) 是 (L1,Z1)-ZCP 作为假设；c,d 按 GDJ 式子给出。p_k∈Z_2 乘 q/2 时取 0/1 值。系数 v_l 和指数 v 同名，Lean 里系数记作 vv；d_α 和序列 d 同名，记作 dα。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3787,
+    "at": "2026-12-14T19:02:21Z",
+    "module": "Audit.A3787",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3787.claim_9": {
+   "id": "A3787.claim_9",
+   "form": "A3787",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "label": "Theorem 2",
+   "original": "Let $\\mathbf{x}=(x_1,x_2,x_3,x_4,y_{1},y_{2},\\cdots,y_{m})\\in\\Z_2^{4+m}$ and $\\pi$ be a permutation of $\\{1,2,\\cdots,m\\}$. The 2-D generalized Boolean function is given as $f=\\frac{q}{2}\\sum_{l=1}^{m-1}y_{{\\pi(l)}}y_{{\\pi(l+1)}}+\\sum_{l=1}^{m}v_ly_l+v_0+\\frac{q}{2}(x_1+x_2+x_1x_2+x_1x_3+x_2x_4+x_1x_2x_4)+(\\frac{q}{2}m+\\frac{q}{2}y_{\\pi(m)}-2\\sum_{l=1}^{m}v_ly_l-\\sum_{l=1}^{m}v_l-2v_0)(x_1+x_4+x_1x_2+x_2x_3+x_2x_4+x_3x_4+x_1x_4+x_1x_2x_3+x_1x_3x_4)$, where $v_l\\in\\Z_q$, $0\\le l\\le m$ and $1\\le k\\le 4$, the array pair $(\\mathcal{s},\\mathcal{t})=(\\mathcal{f},\\mathcal{f}+\\frac{q}{2}\\mathcal{y}_{\\pi(1)})$ is a q-ary $((L_1,L_2),(Z_1,Z_2))$-ZCAP, $N=L_1L_2=14\\cdot 2^{m}$, $Z_1Z_2=12\\cdot 2^{m}$, that is $\\mathrm{ZCZ}_{\\mathrm{ratio}}=\\frac{6}{7}$ and $L_2=Z_2$. Without loss of generality, set $L_1=14\\cdot 2^{n}$, $L_2=2^{m-n}$, $Z_1=12\\cdot 2^{n}$, $Z_2=2^{m-n}$, $0\\le n\\le m$. In particular, when $n=m$, the sequence pair $(\\mathbf{s},\\mathbf{t})$ is a q-ary $(14\\cdot 2^{m},12\\cdot 2^{m})$-ZCP.",
+   "plain": "q 取正偶数，m≥1，π 为 {1..m} 的置换，v_l∈Z_q。f 在 Z_q 中计算（辅助定义 fThm2；二元变量取 0/1 值）。证明里写明长 14·2^m 的序列 S^N=(S_0||S_1||…||S_13)，第 j 项取 x 为 j div 2^m 的 4 位二进制、y 为 j mod 2^m 的 m 位二进制（fFlat；t 为 tFlat=f+q/2·y_{π(1)}）。读法：对每个 0≤n≤m，L1=14·2^n、L2=2^{m-n} 的阵列按行优先排这条序列，第 r 行第 c 列取第 r·2^{m-n}+c 项；n=0 时就是行为 x、列为 y 的 14×2^m 阵列（二维广义布尔函数的约定，截取前 14 行）。命题：对所有 0≤n≤m，它是 ((14·2^n,2^{m-n}),(12·2^n,2^{m-n}))-ZCAP（N=L1L2=14·2^m，Z1Z2=12·2^m，L2=Z2）；并且 n=m 时序列对是 (14·2^m,12·2^m)-ZCP。论文没有明说 0<n<m 时阵列怎么排，这里取和 S^N 一致的行优先排法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3787,
+    "at": "2026-12-14T19:02:21Z",
+    "module": "Audit.A3787",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
   }
  }
 }
