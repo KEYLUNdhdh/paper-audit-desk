@@ -98,6 +98,7 @@ jobs:
     needs: [plan, sweep]
     if: ${{ always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.shards != '0' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     permissions: { contents: write, issues: write }
     steps:
       - uses: actions/checkout@v4
@@ -118,8 +119,22 @@ jobs:
     needs: [plan, record]
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
-    permissions: { contents: write }
+    timeout-minutes: 15
+    permissions: { contents: write, actions: write }
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/commit-and-reply
         with: { run: 'python3 tools/ci.py expire && (python3 tools/activity.py || true)', message: 'expire stale claims, refresh review state and activity', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
+      # 自续跑 + 互为看门狗：GitHub 定时任务常丢 10–18 小时，本轮结束后若有剩余待办立刻续跑下一轮，同时巡查并唤醒空闲的慢车道（已有 pending 时跳过，绝不顶掉队列）
+      - name: chain next round and watch slow lane
+        if: always() && !cancelled()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}
+          DESK_AI_SHARDS: ${{ vars.DESK_AI_SHARDS }}
+          DESK_AI_FAST_SHARDS: ${{ vars.DESK_AI_FAST_SHARDS }}
+          DESK_AI_HUNT_PAUSE: ${{ vars.DESK_AI_HUNT_PAUSE }}
+        run: |
+          git fetch -q --no-tags origin main && git reset -q --hard origin/main || true
+          python3 tools/trigger_desk_ai.py both

@@ -42,13 +42,16 @@ jobs:
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_USER: ${{ github.event.issue.user.login }}
         with: { run: 'python3 tools/ci.py add', message: "add: ${{ github.event.issue.title }}", close: 'true', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
-      # 进了待审区就马上叫审计台 AI 巡检一轮（判断能不能审计），不等整点定时（定时常被推迟好几个小时）
+      # 进了待审区就马上叫审计台 AI 巡检一轮（已有 pending 排队时自动跳过，避免多条 add 互相顶掉造成取消）
       - name: start desk-ai
-        env: { GH_TOKEN: '${{ github.token }}' }
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}
+          DESK_AI_FAST_SHARDS: ${{ vars.DESK_AI_FAST_SHARDS }}
         run: |
-          git pull -q origin main || true
-          python3 -c "import json,sys; sys.exit(0 if any(p.get('status')=='pending' for p in json.load(open('data/proposals.json'))) else 1)" 2>/dev/null \
-            && gh workflow run desk-ai.yml --ref main || true
+          git fetch -q --no-tags origin main && git reset -q --hard origin/main || true
+          python3 tools/trigger_desk_ai.py fast
 
   # Python 审计提交已于 2026-12-10 停收：回复改用 Lean 流程（.github/workflows/lean.yml），不再复跑脚本
   submit:
@@ -85,9 +88,23 @@ jobs:
   expire:
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    permissions: { contents: write }
+    timeout-minutes: 15
+    permissions: { contents: write, actions: write }
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/commit-and-reply
         # 顺带从 issue 重算用户页热力图（data/activity.json）
         with: { run: 'python3 tools/ci.py expire && (python3 tools/activity.py || true)', message: 'expire stale claims, refresh review state and activity', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
+      # 独立整点看门狗：万一快/慢两条车道同时意外中断，在这里兜底唤醒
+      - name: watch desk-ai
+        if: always() && !cancelled()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}
+          DESK_AI_SHARDS: ${{ vars.DESK_AI_SHARDS }}
+          DESK_AI_FAST_SHARDS: ${{ vars.DESK_AI_FAST_SHARDS }}
+          DESK_AI_HUNT_PAUSE: ${{ vars.DESK_AI_HUNT_PAUSE }}
+        run: |
+          git fetch -q --no-tags origin main && git reset -q --hard origin/main || true
+          python3 tools/trigger_desk_ai.py both

@@ -22,6 +22,7 @@ import json
 import os
 import sys
 import urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -48,7 +49,10 @@ def issue_no(ref):
 
 
 def aggregate(issues, lean, credits):
-    created = {it['number']: it['created_at'] for it in issues if it.get('number')}
+    if isinstance(issues, dict):
+        created = {int(k): v for k, v in issues.items() if str(k).isdigit() and v}
+    else:
+        created = {it['number']: it['created_at'] for it in issues if it.get('number')}
     claims = lean.get('claims') or {}
 
     frozen, review_at, equiv_at = {}, {}, {}
@@ -105,20 +109,66 @@ def aggregate(issues, lean, credits):
             for u, row in sorted(users.items(), key=lambda x: x[0].lower())}
 
 
-def fetch_issues():
+def missing_equiv_issues(lean, cached):
+    """找出 lean.json 里缺 at 且缓存里还没有创建时间的等价证明 issue 编号。"""
+    need = set()
+    for c in (lean.get('claims') or {}).values():
+        for e in c.get('equiv') or []:
+            if not e.get('at') and isinstance(e.get('issue'), int) and str(e['issue']) not in cached:
+                need.add(e['issue'])
+    return sorted(need)
+
+
+def _api_headers():
     token = os.environ.get('GH_TOKEN') or os.environ.get('GITHUB_TOKEN')
     headers = {'Accept': 'application/vnd.github+json', 'User-Agent': 'paper-audit-desk-activity'}
     if token:
         headers['Authorization'] = 'Bearer ' + token
+    return headers
+
+
+def fetch_issues(need=None):
+    """按页取仓库 issue 的创建时间；提供 need 集合时找齐所需编号即提前停止，免得扫完几千条。"""
+    headers = _api_headers()
+    remaining = set(need) if need else None
     out, page = [], 1
     while True:
         url = f'https://api.github.com/repos/{REPO}/issues?state=all&per_page=100&page={page}&sort=created&direction=asc'
         with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as r:
             rows = json.load(r)
-        out += [{'number': x.get('number'), 'created_at': x.get('created_at')} for x in rows if not x.get('pull_request')]
-        if len(rows) < 100:
+        for x in rows:
+            if not x.get('pull_request'):
+                num = x.get('number')
+                out.append({'number': num, 'created_at': x.get('created_at')})
+                if remaining is not None:
+                    remaining.discard(num)
+        if len(rows) < 100 or (remaining is not None and not remaining):
             return out
         page += 1
+
+
+def fetch_issue_dates(nums, max_workers=8):
+    """仅补取缺失的 issue 创建时间：少量走单条并行，大批量首次回填走提前终止分页。"""
+    if not nums:
+        return {}
+    if len(nums) > 20:
+        rows = fetch_issues(need=nums)
+        want = set(nums)
+        return {str(r['number']): r['created_at'] for r in rows if r.get('number') in want and r.get('created_at')}
+    headers = _api_headers()
+
+    def one(n):
+        url = f'https://api.github.com/repos/{REPO}/issues/{n}'
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=15) as r:
+            row = json.load(r)
+        return str(n), row.get('created_at') or ''
+
+    out = {}
+    with ThreadPoolExecutor(max_workers=min(max_workers, len(nums))) as ex:
+        for k, v in ex.map(one, nums):
+            if v:
+                out[k] = v
+    return out
 
 
 def load(name, default):
@@ -127,16 +177,24 @@ def load(name, default):
 
 
 def main():
-    try:
-        issues = fetch_issues()
-    except Exception as e:  # 取不到 issue 也能算：只有等价证明的日期要用，缺了记在 FALLBACK_DAY
-        print('取 issue 失败，等价证明的日期按', FALLBACK_DAY, '算：', e, file=sys.stderr)
-        issues = []
-    users = aggregate(issues, load('lean.json', {}), load('lean_credits.json', []))
-    if load('activity.json', {}).get('users') == users:
+    lean = load('lean.json', {})
+    credits = load('lean_credits.json', [])
+    old = load('activity.json', {})
+    cached = {str(k): v for k, v in (old.get('issue_dates') or {}).items() if str(k).isdigit() and v}
+    missing = missing_equiv_issues(lean, cached)
+    if missing:
+        try:
+            cached.update(fetch_issue_dates(missing))
+        except Exception as e:  # 取不到 issue 也能算：只有等价证明的日期要用，缺了记在 FALLBACK_DAY
+            print('取 issue 失败，等价证明的日期按', FALLBACK_DAY, '算：', e, file=sys.stderr)
+    users = aggregate(cached, lean, credits)
+    if old.get('users') == users and (old.get('issue_dates') or {}) == cached:
         return 0
     stamp = datetime.now(CN).strftime('%Y-%m-%d %H:%M')
-    (DATA / 'activity.json').write_text(json.dumps({'updated': stamp, 'users': users}, ensure_ascii=False,
+    payload = {'updated': stamp, 'users': users}
+    if cached:
+        payload['issue_dates'] = dict(sorted(cached.items(), key=lambda kv: int(kv[0])))
+    (DATA / 'activity.json').write_text(json.dumps(payload, ensure_ascii=False,
                                                    separators=(',', ':')) + '\n', encoding='utf-8')
     print('activity.json：', len(users), '人')
     return 0

@@ -336,8 +336,9 @@ def record(out):
                 reply(f'Lean 证明通过：`{ids[0]}`（{c["label"]}）成立。', 'ok', claims=ids, module=f'Sub.S{n}')
         else:
             d = s['claims'][ids[1]]
-            c['equiv'].append(dict(other=ids[1], user=it['user'], issue=n))
-            d['equiv'].append(dict(other=ids[0], user=it['user'], issue=n))
+            now = ci.now()
+            c['equiv'].append(dict(other=ids[1], user=it['user'], issue=n, at=now))
+            d['equiv'].append(dict(other=ids[0], user=it['user'], issue=n, at=now))
             reply(f'等价证明通过：`{ids[0]}` ↔ `{ids[1]}`。' + ('两份形式化出自不同的人，算独立的双人形式化。'
                                                              if c['user'] != d['user'] else '但两份形式化是同一个人写的，不算独立。'),
                   'ok', claims=ids, module=f'Sub.S{n}', independent=c['user'] != d['user'])
@@ -515,8 +516,9 @@ def add_ai_equiv(s, c, sid, e, write, last):
             path = lean_check.module_path(f'Sub.S{sid[1:]}')
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(lean_check.wrap(f'Sub.S{sid[1:]}', list(dict.fromkeys(imports + mods)), body), encoding='utf-8')
-        c['equiv'].append(dict(other=b, user=AI_USER, issue=f['issue'], module=f'Sub.S{sid[1:]}'))
-        s['claims'][b]['equiv'].append(dict(other=c['id'], user=AI_USER, issue=f['issue'], module=f'Sub.S{sid[1:]}'))
+        now = ci.now()
+        c['equiv'].append(dict(other=b, user=AI_USER, issue=f['issue'], module=f'Sub.S{sid[1:]}', at=now))
+        s['claims'][b]['equiv'].append(dict(other=c['id'], user=AI_USER, issue=f['issue'], module=f'Sub.S{sid[1:]}', at=now))
         notes.append(progress(c['result']['issue'], c['id'], f'审计台 AI 没看 `{c["id"]}` 的 Lean，按原文盲写了第二版 `{b}`，并证明了两版等价'
                               f'（内核核对）。' + ('这条的证明现在生效（算进「审完一篇」，是主定理的另加分）。' if c['status'] == 'proved'
                                                  else '这条现在是 Lean 确认，接着自动定性、核对版本、重算反例。')))

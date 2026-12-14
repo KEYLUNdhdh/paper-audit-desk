@@ -31,8 +31,8 @@ runs:
           git config --local --unset-all http.https://github.com/.extraheader || true
           git remote set-url origin "https://x-access-token:${PUSH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
         fi
-        for i in 1 2 3 4 5 6 7 8; do
-          git fetch -q origin main && git reset -q --hard origin/main
+        for i in $(seq 1 25); do
+          git fetch -q --no-tags origin main && git reset -q --hard origin/main
           rm -f comment.md comment.quiet
           bash -c "$CMD"   # 整条交给 bash：run 里可以写 a && b（直接 $CMD 会把 && 当成参数）
           # data/ 是状态；lean/Audit、lean/Sub 是 Lean 流程记录下来的形式化和证明
@@ -40,8 +40,8 @@ runs:
           git diff --cached --quiet && break
           git commit -q -m "$MSG"
           git push -q origin HEAD:main && break
-          echo "推送冲突，第 $i 次重来"; sleep $((i * 2))
-          [ "$i" = 8 ] && { echo '重试 8 次仍然冲突'; exit 1; }
+          echo "推送冲突，第 $i 次重来"; sleep $(( (RANDOM % 3) + 1 ))
+          [ "$i" = 25 ] && { echo '重试 25 次仍然冲突'; exit 1; }
         done
         [ -n "$NUM" ] || exit 0
         # 成功的结果（comment.quiet）追加到 issue 正文：改正文不发通知。正文太长等原因改不了，就退回发评论。

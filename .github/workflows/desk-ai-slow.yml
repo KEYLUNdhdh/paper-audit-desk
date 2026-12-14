@@ -116,7 +116,8 @@ jobs:
     needs: [plan, sweep]
     if: ${{ always() && !cancelled() && needs.plan.result == 'success' && needs.plan.outputs.shards != '0' }}
     runs-on: ubuntu-latest
-    permissions: { contents: write, issues: write }
+    timeout-minutes: 20
+    permissions: { contents: write, issues: write, actions: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -128,3 +129,16 @@ jobs:
         env: { GH_TOKEN: '${{ github.token }}' }
         # 要提交者处理的发评论；第二版、等价这类进度写进 issue 正文的进度区（改正文不发邮件）
         run: python3 tools/issue_notes.py notes.json
+      # 自续跑 + 唤醒快车道：慢车道还有积压就立刻续跑下一轮，同时唤醒快车道处理新确认条目（已有 pending 时跳过，绝不活锁）
+      - name: chain next round and wake fast lane
+        if: always() && !cancelled()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}
+          DESK_AI_SHARDS: ${{ vars.DESK_AI_SHARDS }}
+          DESK_AI_FAST_SHARDS: ${{ vars.DESK_AI_FAST_SHARDS }}
+          DESK_AI_HUNT_PAUSE: ${{ vars.DESK_AI_HUNT_PAUSE }}
+        run: |
+          git fetch -q --no-tags origin main && git reset -q --hard origin/main || true
+          python3 tools/trigger_desk_ai.py both

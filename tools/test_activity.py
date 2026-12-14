@@ -1,6 +1,9 @@
+import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import activity  # noqa: E402
@@ -35,6 +38,50 @@ class AggregateTest(unittest.TestCase):
         })
         # 全年合计等于按审计台流程得的总分
         self.assertEqual(sum(sum(d.values()) for d in got.values()), sum(c['points'] for c in credits if c['source'] == 'desk'))
+
+    def test_missing_equiv_issues_skips_at_and_cached(self):
+        lean = {'claims': {
+            'A1.claim_1': {'equiv': [
+                {'other': 'A2.claim_1', 'issue': 10, 'at': '2026-12-13 01:00'},
+                {'other': 'A3.claim_1', 'issue': 11},
+                {'other': 'A4.claim_1', 'issue': 12},
+            ]},
+        }}
+        self.assertEqual(activity.missing_equiv_issues(lean, {'11': '2026-12-11T00:00:00Z'}), [12])
+        self.assertEqual(activity.missing_equiv_issues(lean, {'11': '2026-12-11T00:00:00Z', '12': '2026-12-12T00:00:00Z'}), [])
+
+    def test_aggregate_accepts_cached_issue_date_dict(self):
+        lean = {'claims': {
+            'A1.claim_1': {'form': 'A1', 'user': 'a', 'status': 'refuted',
+                           'reviews': [], 'result': {'at': '2026-12-10T02:00:00Z'},
+                           'equiv': [{'other': 'A2.claim_1', 'user': 'c', 'issue': 9}]},
+            'A2.claim_1': {'form': 'A2', 'user': 'c', 'status': 'pending', 'reviews': [],
+                           'equiv': [{'other': 'A1.claim_1', 'user': 'c', 'issue': 9}]},
+        }}
+        credits = [{'user': 'c', 'kind': 'equiv', 'ref': '#9', 'points': 2, 'source': 'desk'}]
+        self.assertEqual(activity.aggregate({'9': '2026-12-10T17:00:00Z'}, lean, credits), {'c': {'2026-12-11': 2}})
+
+    def test_main_uses_cached_issue_dates_without_network_calls(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            (d / 'lean.json').write_text(json.dumps({'claims': {
+                'A1.claim_1': {'form': 'A1', 'user': 'a', 'status': 'refuted',
+                               'reviews': [], 'result': {'at': '2026-12-10T02:00:00Z'},
+                               'equiv': [{'other': 'A2.claim_1', 'user': 'c', 'issue': 9}]},
+                'A2.claim_1': {'form': 'A2', 'user': 'c', 'status': 'pending', 'reviews': [],
+                               'equiv': [{'other': 'A1.claim_1', 'user': 'c', 'issue': 9}]},
+            }}), encoding='utf-8')
+            (d / 'lean_credits.json').write_text(json.dumps([
+                {'user': 'c', 'kind': 'equiv', 'ref': '#9', 'points': 2, 'source': 'desk'},
+            ]), encoding='utf-8')
+            (d / 'activity.json').write_text(json.dumps({
+                'updated': '2026-12-10 12:00',
+                'users': {'c': {'2026-12-11': 2}},
+                'issue_dates': {'9': '2026-12-10T17:00:00Z'},
+            }), encoding='utf-8')
+            with mock.patch.object(activity, 'DATA', d), \
+                 mock.patch.object(activity, 'fetch_issue_dates', side_effect=AssertionError('should not fetch')):
+                self.assertEqual(activity.main(), 0)
 
 
 if __name__ == '__main__':

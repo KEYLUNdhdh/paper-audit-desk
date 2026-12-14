@@ -41,7 +41,11 @@ def merge(body, items):
 
 
 def gh(*args, **kw):
-    return subprocess.run(['gh', *args], capture_output=True, text=True, **kw)
+    timeout = kw.pop('timeout', 30)
+    try:
+        return subprocess.run(['gh', *args], capture_output=True, text=True, timeout=timeout, **kw)
+    except subprocess.TimeoutExpired:
+        return subprocess.CompletedProcess(['gh', *args], 124, '', 'timeout')
 
 
 def send(notes, run=gh):

@@ -48,7 +48,8 @@ jobs:
     needs: check
     if: always() && needs.check.result != 'skipped'
     runs-on: ubuntu-latest
-    permissions: { contents: write, issues: write }
+    timeout-minutes: 15
+    permissions: { contents: write, issues: write, actions: write }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -61,6 +62,17 @@ jobs:
           ISSUE_BODY: ${{ github.event.issue.body }}
           ISSUE_USER: ${{ github.event.issue.user.login }}
         with: { run: 'python3 tools/lean_desk.py record out && (python3 tools/activity.py || true)', message: "lean: ${{ github.event.issue.title }}", close: 'true', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
+      # 刚记完新提交立即检查并唤醒空闲的快/慢车道；已有 pending 排队时跳过，绝不触发取消活锁
+      - name: wake desk-ai
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}
+          DESK_AI_SHARDS: ${{ vars.DESK_AI_SHARDS }}
+          DESK_AI_FAST_SHARDS: ${{ vars.DESK_AI_FAST_SHARDS }}
+          DESK_AI_HUNT_PAUSE: ${{ vars.DESK_AI_HUNT_PAUSE }}
+        run: python3 tools/trigger_desk_ai.py both
 
   # 审核（review A<n>）和形式化错误报告（misformal A<n>.claim_k）不需要编译
   review:
@@ -69,7 +81,8 @@ jobs:
       || startsWith(github.event.issue.title, 'misformal ') || startsWith(github.event.issue.title, 'appeal ')
       || startsWith(github.event.issue.title, 'stuck '))
     runs-on: ubuntu-latest
-    permissions: { contents: write, issues: write }
+    timeout-minutes: 15
+    permissions: { contents: write, issues: write, actions: write }
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/commit-and-reply
@@ -84,6 +97,16 @@ jobs:
           run: "python3 tools/lean_desk.py ${{ startsWith(github.event.issue.title, 'review') && 'review' || startsWith(github.event.issue.title, 'appeal') && 'appeal' || startsWith(github.event.issue.title, 'stuck') && 'stuck' || 'misformal' }} && (python3 tools/activity.py || true)"
           message: "lean: ${{ github.event.issue.title }}"
           close: "${{ startsWith(github.event.issue.title, 'review') || startsWith(github.event.issue.title, 'stuck') }}"
+      - name: wake desk-ai
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}
+          DESK_AI_SHARDS: ${{ vars.DESK_AI_SHARDS }}
+          DESK_AI_FAST_SHARDS: ${{ vars.DESK_AI_FAST_SHARDS }}
+          DESK_AI_HUNT_PAUSE: ${{ vars.DESK_AI_HUNT_PAUSE }}
+        run: python3 tools/trigger_desk_ai.py both
 
   # 维护者裁决：/retire 作废命题；/misprint、/substantive 给证伪定性（同时自动核对 arXiv 最新版）；有新版本时 /checked；
   # /unformalisable 确认全部跳过的论文移出待领池；/freeze claim_k 推翻审核里的 problem
@@ -95,7 +118,8 @@ jobs:
           || startsWith(github.event.comment.body, '/unformalisable') || startsWith(github.event.comment.body, '/freeze'))
       && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)
     runs-on: ubuntu-latest
-    permissions: { contents: write, issues: write }
+    timeout-minutes: 15
+    permissions: { contents: write, issues: write, actions: write }
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/commit-and-reply
@@ -106,4 +130,14 @@ jobs:
           COMMENT: ${{ github.event.comment.body }}
           COMMENTER: ${{ github.event.comment.user.login }}
         with: { run: 'python3 tools/lean_desk.py maintain && (python3 tools/activity.py || true)', message: "lean: ${{ github.event.issue.title }}", close: 'true', app-id: '${{ vars.DESK_APP_ID }}', app-key: '${{ secrets.DESK_APP_KEY }}' }
+      - name: wake desk-ai
+        if: success()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}
+          DESK_AI_SHARDS: ${{ vars.DESK_AI_SHARDS }}
+          DESK_AI_FAST_SHARDS: ${{ vars.DESK_AI_FAST_SHARDS }}
+          DESK_AI_HUNT_PAUSE: ${{ vars.DESK_AI_HUNT_PAUSE }}
+        run: python3 tools/trigger_desk_ai.py both
 
