@@ -485,6 +485,69 @@ class Mine(unittest.TestCase):
 
 
 class Coverage(unittest.TestCase):
+    def test_subitem_is_not_another_result_number(self):
+        import ci
+        for same in (desk._same_label, ci.same):
+            with self.subTest(module=same.__module__):
+                self.assertFalse(same('Theorem 1', 'Theorem 2(1), r=3'))
+                self.assertFalse(same('Theorem 1', 'Thm. 2 （1）'))
+                self.assertFalse(same('Theorem 3', 'Thm. 2(1) and (3)'))
+                self.assertTrue(same('Theorem 2', 'Thm. 2 (1)'))
+                self.assertTrue(same('Theorem 4', 'Theorems 2, 3 and 4'))
+                self.assertTrue(same('Equation 1', 'Eq. (1)'))
+        f = dict(paper='p', user='me', coverage=dict(results=['Theorem 1', 'Theorem 2'], missing=['Theorem 2(1)']))
+        for api in (desk, ci):
+            self.assertEqual(api.open_missing(dict(forms={'A1': f}), 'p'), ['Theorem 2'])
+
+    def test_todo_does_not_promote_subitems_or_references_to_main(self):
+        forms = {'A1': dict(paper='p', user='me', coverage=dict(main='Theorem 1'))}
+        labels = ['Theorem 2(1)', 'Sharpness example following Theorem 1', 'THEOREM  1']
+        claims = {str(i): dict(id=str(i), paper='p', user='me', status='frozen', label=label)
+                  for i, label in enumerate(labels)}
+        data = {'lean.json': dict(forms=forms, claims=claims), 'lean_queue.json': []}
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'get', data.get), mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
+            desk.todo([], user='other')
+        rows = json.loads(buf.getvalue())['open_claims']
+        self.assertEqual([r['label'] for r in rows if r['is_main']], ['THEOREM  1'])
+
+    def test_distinct_subitems_and_multiple_missing_parts_of_one_result(self):
+        import ci
+        split = dict(paper='p', user='me', coverage=dict(
+            results=['Lemma 2.5(a)', 'Lemma 2.5(b)'], missing=['Lem. 2.5 (b)']))
+        whole = dict(coverage=dict(results=['Lemma 2.3', 'Lemma 2.4'],
+                                   missing=['Lemma 2.4 (ii)', 'Lemma 2.4 (iii)']))
+        for api in (desk, ci):
+            self.assertEqual(api.open_missing(dict(forms={'A1': split}), 'p'), ['Lemma 2.5(b)'])
+            self.assertEqual(api.coverage(whole), (0.5, whole['coverage']['missing']))
+            repeated = dict(coverage=dict(results=['Lemma 1', 'Lemma 2', 'Lemma 2'], missing=['Lemma 2']))
+            self.assertEqual(api.coverage(repeated), (0.5, ['Lemma 2']))
+        for same in (desk._same_label, ci.same):
+            self.assertFalse(same('Theorem 1.1(i)', 'Thm. 1.1 (ii)'))
+            self.assertFalse(same('Proposition 4.2(1)', 'Proposition 4.2(2)'))
+            self.assertTrue(same('Proposition 4.2', 'Prop. 4.2(2)'))
+
+    def test_numbered_labels_match_server_for_coverage_and_relay(self):
+        import ci
+        owner = dict(paper='p', user='me', issue=1,
+                     coverage=dict(results=['Proposition 2.2', 'Lemma 2.4', 'Theorem 3'],
+                                   missing=['Prop. 2.2(3)', 'Lemma 2.4 (ii)']))
+        lean = dict(forms={'A1': owner})
+        self.assertEqual(desk.coverage(owner), ci.coverage(owner))
+        self.assertEqual(desk.open_missing(lean, 'p'), ['Proposition 2.2', 'Lemma 2.4'])
+        lean['forms']['A2'] = dict(paper='p', user='other', issue=2, coverage=dict(results=['Lem. 2.4']))
+        self.assertEqual(desk.open_missing(lean, 'p'), ci.open_missing(lean, 'p'))
+        self.assertEqual(desk.open_missing(lean, 'p'), ['Proposition 2.2'])
+
+    def test_label_aliases_keep_the_kind_and_number(self):
+        import ci
+        self.assertEqual(desk.KINDS, ci.KINDS)
+        for a, b in [('Thm. 2.3', 'Theorem 2.3(4)'), ('Cor. 3', 'Corollary 3'),
+                     ('Lemmas 3 and 4', 'Lem. 4'), ('Lemma 2', 'Theorem 2'),
+                     ('Theorem 2.3', 'Theorem 2.30'), ('  Main   Result ', 'main result')]:
+            with self.subTest(a=a, b=b):
+                self.assertEqual(desk._same_label(a, b), ci.same(a, b))
+
     def test_mine_and_todo_open_gaps_immediately_and_ignore_non_core(self):
         cov = lambda at: dict(results=['Theorem 1', 'Lemma 2', 'Lemma 3', 'Example 4'],
                               missing=['Lemma 3', 'Example 4'], at=at)
