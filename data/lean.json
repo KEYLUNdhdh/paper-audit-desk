@@ -74528,6 +74528,83 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A3571": {
+   "id": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "issue": 3571,
+   "at": "2026-12-14T06:29:35Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.1 (Advanced Composition)",
+     "original": "For all $\\eps, \\delta, \\delta' \\geq 0$, the class of $(\\eps,\\delta')$-differentially private mechanisms satisfies $(\\sqrt{2k\\ln(1/\\delta)}\\eps + k\\eps(e^\\eps-1)/2, k\\delta'+\\delta)$-differential privacy under $k$-fold adaptive composition.",
+     "why": "原文是对“机制类在 k 折自适应复合下”的整体陈述：要先建机制级基础设施（相邻数据库关系 + 以 Markov 核 M_i : Kernel (前 i-1 个输出) 𝒪 表示的自适应复合算子），本会话没有建立这套基础设施，无法写出忠实的 Lean 命题，因此跳过（不是 open，而是“暂时没法形式化”）。"
+    },
+    {
+     "label": "Theorem 3.5 (Gaussian is CDP)",
+     "original": "Let $f:\\dba\\to\\Rt$ have sensitivity $\\Delta(f)$. Then the Gaussian mechanism with noise magnitude $\\sigma$ is $(\\tau^2/2,\\tau)$-CDP, where $\\tau=\\Delta(f)/\\sigma$.",
+     "why": "需要把 llr (gaussianReal a v) (gaussianReal b v) 显式算出来（高斯密度的 Radon–Nikodym 导数）并求其在高斯下的分布/MGF；本会话未能完成这段测度论计算。"
+    },
+    {
+     "label": "Corollary 3.6 (Group CDP for the Gaussian Mechanism)",
+     "original": "The Gaussian mechanism with noise magnitude $\\sigma$ satisfies $((s\\Delta f/\\sigma)^2/2, s\\Delta f)$-CDP.",
+     "why": "同 Theorem 3.5 一样需要高斯机制的形式化；本会话未完成。（附注：印刷版的 τ 参数写成 $s\\Delta f$，与 Theorem 3.5 的 $\\Delta f/\\sigma$ 相比少了 $\\sigma$，看起来是笔误；因为无法形式化高斯机制，这里只记录不判定。）"
+    },
+    {
+     "label": "Theorem 3.7 (Composition of CDP)",
+     "original": "For every integer $k$, every $\\mu_1,\\dots,\\mu_k,\\tau_1,\\dots,\\tau_k\\geq 0$, and $(U,V)=((U^{(1)},V^{(1)}),\\dots,(U^{(k)},V^{(k)}))$ constructed as in the composition game, $\\DsubG(U||V)\\preceq(\\sum_i\\mu_i,(\\sum_i\\tau_i^2)^{1/2})$.",
+     "why": "需要把“k 步复合博弈”形式化成 Markov 核的 compProd、并在同一条过滤上把各步 privacy loss 写成一个条件 subgaussian 序列；这套核复合 + 条件期望的塔性质本会话未建立。"
+    },
+    {
+     "label": "Theorem 3.8 (DP $\\Rightarrow$ CDP)",
+     "original": "Let $\\M$ be any $\\eps$-DP algorithm. Then $\\M$ is $(\\eps(e^\\eps-1)/2,\\eps)$-CDP.",
+     "why": "需要 Lemma 3.10/3.11（KL 的 ε(e^ε-1)/2 界）的一般（非有限支撑）形式，以及 loss 落在 [-ε-μ,ε-μ] 上的 Hoeffding 组合；前者未完成，故整条未形式化。"
+    },
+    {
+     "label": "Theorem 4.1 (Group CDP)",
+     "original": "Let $\\M$ be $(\\mu,\\tau)$-CDP and $\\dba,\\dbb$ differ on exactly $s$ rows, with $\\tau s\\log^3 s$ small and $\\mu\\leq\\tau^2/2$. Then $\\DsubG(\\M(\\dba)||\\M(\\dbb))\\preceq((s\\tau)^2/2+\\tilde{O}((s\\tau)^{2.5}), s\\tau+\\tilde{O}((s\\tau)^{1.5}))$.",
+     "why": "原文结论用 $\\tilde{O}(\\cdot)$ 渐进记号、没有给出具体常数，无法直接写成一个精确的 Lean 命题（必须先约定常数与对数因子）；加上底层依赖 Lemma 4.2/4.3 也没完成，故跳过。"
+    },
+    {
+     "label": "Lemma 4.2 (Group expectation)",
+     "original": "…$\\DKL(D||D'')\\leq\\mu_1+\\mu_2+\\tau_1\\tau_2+((2\\tau_1^2\\tau_2)+((\\tau_1+3\\tau_1^2)\\mu_2))$.",
+     "why": "证明直接调用 Lemma 2.10（本会话已证伪其印刷形式），且印刷结论与证明末尾给出的系数（2 与 3 的 τ_1²τ_2 不一致）；在把 Lemma 2.10 的正确版本（|E[X]| 而非 E[X]）与 KL 链搭好之前不形式化。"
+    },
+    {
+     "label": "Lemma 4.3 (Group standard)",
+     "original": "…$\\Ex_{x\\sim D}[e^{\\lambda(\\ln\\frac{D[x]}{D''[x]}-\\DKL(D||D''))}]\\leq e^{\\frac{\\lambda^2}{2}(2\\tau+34\\tau^{1.5})^2}$.",
+     "why": "证明依赖 Claim 4.4/4.5、Fact 2.7/2.8 与按 λ·τ 的 Case I/II Taylor 展开，工作量超出本会话。"
+    },
+    {
+     "label": "Fact 2.7 (Subgaussian Variance)",
+     "original": "The variance of any $\\tau$-subgaussian random variable $Y$ is bounded by $\\Var(Y)\\leq\\tau^2$.",
+     "why": "需要 mgf 在 0 处的二阶导数（或等价的极限 lim_{t→0} 2(e^{τ²t²/2}-1)/t²）与方差的关系，本会话没接完这段解析论证。"
+    },
+    {
+     "label": "Fact 2.8 (Subgaussian Moments)",
+     "original": "$\\Ex[Y^k]\\leq(\\lceil k/2\\rceil!)\\cdot 2^{\\lceil k/2\\rceil+1}\\cdot\\tau^k$.",
+     "why": "依赖 Fact 2.7 与高阶矩估计，未完成。"
+    },
+    {
+     "label": "Claim 4.4 ($\\Ex[\\ln^2\\frac{D}{D''}]$ bound)",
+     "original": "$\\Ex_{x\\sim D}[\\ln^2\\frac{D[x]}{D''[x]}]\\leq 2(\\tau_1^2+\\tau_2^2)+2\\mu_1^2+2\\mu_2^2+50\\tau_1\\tau_2^2\\leq4\\tau^2+51\\tau^3\\leq4\\tau^2+26\\tau^{2.5}$.",
+     "why": "依赖 Fact 2.7/2.8 的二阶矩估计与 Lemma 2.10 的正确形式，未完成。"
+    },
+    {
+     "label": "Claim 4.5 (tail series bound)",
+     "original": "$\\sum_{k=3}^\\infty\\frac{\\lambda^k}{k!}\\Ex_{x\\sim D}[\\ln^k\\frac{D}{D''}]\\leq 33\\tau_1^{2.5}\\lambda^2+32\\tau_2^{2.5}\\lambda^2\\leq 55\\tau^{2.5}\\lambda^2$.",
+     "why": "需要对 k≥3 的 Tail 级数逐项估计（Claim 4.4 的高阶版本），未完成。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-v4.1-flash",
+    "harness": "pi",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -473394,6 +473471,290 @@
      "effort": "high",
      "harness_signal": "AI_AGENT",
      "harness_confidence": "high"
+    }
+   }
+  },
+  "A3571.claim_1": {
+   "id": "A3571.claim_1",
+   "form": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 2.6 (Subgaussian Concentration)",
+   "original": "If $X$ is $\\tau$-subgaussian for $\\tau > 0$, then for every $t \\geq 0$: $\\Pr[X \\geq t\\cdot\\tau] \\leq e^{-t^2/2}$ and $\\Pr[X \\leq -t\\cdot\\tau] \\leq e^{-t^2/2}$.",
+   "plain": "对任意概率空间 (Ω, μ) 上的实随机变量 X 与实数 τ>0、t≥0：若 X 是 τ-subgaussian（定义 2.5，即 ∀λ, E[e^{λX}] ≤ e^{λ²τ²/2}，在 Lean 里写成 Mathlib 的 HasSubgaussianMGF，常数取 τ²），则 μ{X ≥ tτ} ≤ e^{-t²/2} 且 μ{X ≤ -tτ} ≤ e^{-t²/2}（两个尾部界都在结论里）。附 prove_claim_1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3571,
+    "at": "2026-12-14T06:29:35Z",
+    "module": "Audit.A3571",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3571.claim_2": {
+   "id": "A3571.claim_2",
+   "form": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 2.9 (Sum of Subgaussians)",
+   "original": "Let $X_1,\\ldots,X_k$ be (jointly distributed) real-valued random variables such that for every $i \\in [k]$, and for every $(x_1,\\ldots,x_{i-1}) \\in \\Supp(X_1,\\ldots,X_{k-1})$, the random variable $(X_i|X_1=x_1,\\ldots,X_{i-1}=x_{i-1})$ is $\\tau_i$-subgaussian. Then $\\sum_{i \\in [k]} X_i$ is $\\tau$-subgaussian, where $\\tau = \\sqrt{\\sum_{i \\in [k]} \\tau_i^2}$.",
+   "plain": "条件 subgaussian 用 Mathlib 的过滤 (Filtration ℕ mΩ) + StronglyAdapted + HasCondSubgaussianMGF 表达（“给定前 i-1 个变量后 X_i 是 τ_i-subgaussian”正是条件 MGF 界）。常数用 c_i=τ_i² (NNReal) 表示，结论为 ∑ X_i 的常数是 ∑ c_i，即 τ=√(∑τ_i²)。附 prove_claim_2（直接是 Mathlib 的 sum_of_hasCondSubgaussianMGF）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3571,
+    "at": "2026-12-14T06:29:35Z",
+    "module": "Audit.A3571",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3571.claim_3": {
+   "id": "A3571.claim_3",
+   "form": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 2.10 (Expected Product with Exponential in Subgaussian)",
+   "original": "Let $X$ and $Y$ be jointly distributed random variables, where $Y$ is $\\tau$-subgaussian for $\\tau \\leq 1/3$. Then $\\Ex[X\\cdot e^Y] \\leq \\Ex[X] + \\sqrt{\\Ex[X^2]}\\cdot(\\tau+3\\tau^2) \\leq \\Ex[X] + (\\sqrt{\\Var(X)}+\\Ex[X])\\cdot(\\tau+3\\tau^2)$.",
+   "plain": "按原文写成两条不等式的合取（E[Xe^Y] ≤ E[X]+√(E[X²])(τ+3τ²)，以及 E[X]+√(E[X²])(τ+3τ²) ≤ E[X]+(√Var(X)+E[X])(τ+3τ²)）。**该命题按印刷形式为假**：取 X≡-1、Y≡0、τ=1/3（Y 显然 1/3-subgaussian），则 E[X]=-1、Var(X)=0、√(E[X²])=1，第一条为 -1 ≤ -1/3（真），第二条退化为 -1/3 ≤ -5/3（假）。根因是第二步用了 √(E[X²]) ≤ √(Var X) + E[X]，而正确的不等式是 √(E[X²]) ≤ √(Var X) + |E[X]|；当 E[X]<0 时该步失效。附 refute_claim_3。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3571,
+    "at": "2026-12-14T06:29:35Z",
+    "module": "Audit.A3571",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3571.claim_4": {
+   "id": "A3571.claim_4",
+   "form": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Corollary 3.4 (Concentrated Privacy Loss)",
+   "original": "For every $(\\mu,\\tau)$-CDP algorithm $\\M$, for all pairs of adjacent databases $\\dba,\\dbb$, taking $Y$ to be the distribution of $\\M(\\dba)$ and $Z$ the distribution of $\\M(\\dbb)$: $\\Pr[\\Loss_{(Y||Z)} \\geq \\mu + (t\\cdot\\tau)] \\leq \\exp(-t^2/2)$ (for $t \\geq 0$).",
+   "plain": "把 “(μ,τ)-CDP” 展开成定义 3.2 的两条：privacy loss 的期望 ≤ μ，且中心化后的 loss 是 τ-subgaussian。于是 {Loss ≥ μ+tτ} ⊆ {Loss-E[Loss] ≥ tτ}，用 claim_1 的尾部界得 e^{-t²/2}。附 prove_claim_4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3571,
+    "at": "2026-12-14T06:29:35Z",
+    "module": "Audit.A3571",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3571.claim_5": {
+   "id": "A3571.claim_5",
+   "form": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 3.9 (Hoeffding's Lemma)",
+   "original": "Let $X$ be a zero-mean random variable such that $\\Pr[X \\in [a,b]] = 1$. Then $\\E[e^{\\lambda X}] \\leq e^{(1/8)\\lambda^2(b-a)^2}$.",
+   "plain": "等价于：X 落在 [a,b] 且均值为 0 时，X 是 (b-a)/2-subgaussian（常数 ((b-a)/2)²，即 MGF ≤ e^{λ²(b-a)²/8}）。附 prove_claim_5（用 Mathlib 的 hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero 与常数换算）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3571,
+    "at": "2026-12-14T06:29:35Z",
+    "module": "Audit.A3571",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3571.claim_6": {
+   "id": "A3571.claim_6",
+   "form": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 3.10 (Dwork-Rothblum-Vadhan)",
+   "original": "For any two distributions $D$ and $D'$ such that $\\Delta_\\infty(D||D'), \\Delta_\\infty(D'||D) \\leq \\eps$: $\\DKL(D||D') \\leq \\DKL(D||D') + \\DKL(D'||D) \\leq \\eps\\cdot(e^{\\eps}-1)$.",
+   "plain": "在有限类型上的分布（概率权重 p、q，逐点 max-divergence 界 p≤e^ε q 且 q≤e^ε p）里陈述。卡在：要证 KL(p||q)+KL(q||p) = Σ_x (p_x-q_x)log(p_x/q_x) ≤ ε(e^ε-1)，需要按比值 r_x=p_x/q_x ∈ [e^{-ε},e^ε] 把 Finset.univ 分成三段、再用 ln t ≤ t-1 与两段的“质量守恒”约束（Σp=Σq=1）做代数收尾；我在 Lean 里没把这段 Finset 分段求和 + 对数估计接完。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在把 Σ_x (p_x - q_x)·log(p_x/q_x) 按比值三档拆成 Finset 分段求和，并用 Σp=Σq=1 得到的 (e^ε-1)A=(1-e^{-ε})B 收尾；逐点 ln t ≤ t-1 已能塑形，但分段求和的 Lean 重排没写完。"
+  },
+  "A3571.claim_7": {
+   "id": "A3571.claim_7",
+   "form": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 3.11 (KL is tight for max-divergent pairs)",
+   "original": "For any two distributions $D$ and $D'$ such that $\\Delta_\\infty(D,D') = \\eps$: $\\DKL(D||D') \\leq \\eps\\cdot(e^{\\eps}-1)/2$.",
+   "plain": "形式化时把 Δ∞(D,D')=ε（对称 max-divergence）读成逐点双向界 p≤e^ε q、q≤e^ε p。它依赖 3.10（claim_6）、3.13（claim_8）、3.14（claim_9）三块，三者都还没证完（3.13 还要显式构造分裂分布 M/M'），所以整条停在这里。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明路线是 3.10 + 3.13 + 3.14 的组合（先用 3.13 归约到 MD 分布，再用 3.14 对称化，得到 ε(e^ε-1)/2）；这三块依赖都停在未完成状态，故本条也没接完。"
+  },
+  "A3571.claim_8": {
+   "id": "A3571.claim_8",
+   "form": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 3.13 (max-divergent reduction)",
+   "original": "For any two distributions $D$ and $D'$, there exist MD distributions $M$ and $M'$ such that $\\Delta_\\infty(M,M') = \\Delta_\\infty(D,D')$ and $\\DKL(D,D') \\leq \\DKL(M,M')$. (The support of $D,D'$ may differ from that of $M,M'$.)",
+   "plain": "形式化为：存在 α×Bool 上的概率权重 M、M'，它们是 MD 分布（比值 ∈ {e^{-ε},1,e^ε}）且 KL(p||q) ≤ KL(M||M')。卡在：要按原文对每个 x 用 α(x) 选 α、σ 并构造 M[x]=p_x e^{σε}(e^{αε}-1)/(e^{σε}-1)、M[s_x]=D[x]-M[x]，再逐点验证 Prop 3.15 的不等式（claim_10/claim_11）并把点态不等式求和成 KL 比较；构造与求和的重排没在 Lean 里接完。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在按原文构造分裂分布 M[x], M[s_x]（含 p_x e^{σε}(e^{αε}-1)/(e^{σε}-1) 形式的权重与剩余质量）并证明其非负、求和为 1，然后逐点调用 Prop 3.15 的不等式再求和比较 KL；这一整套构造性重排没写完。"
+  },
+  "A3571.claim_9": {
+   "id": "A3571.claim_9",
+   "form": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 3.14 (KL divergence of MD distributions is symmetric)",
+   "original": "For any MD distributions $M$ and $M'$, as in Definition 3.12: $\\DKL(M,M') = \\DKL(M',M)$.",
+   "plain": "MD 分布即逐点 log(M[x]/M'[x]) ∈ {-ε,0,ε}。要证 KL(M||M') = KL(M'||M)，关键恒等式是 KL(M||M')-KL(M'||M) = Σ_x (M_x+M'_x)log(M_x/M'_x)；按三档比值分段后它等于 (e^ε+1)A-(e^{-ε}+1)B，而 ΣM=ΣM'=1 给出 A(e^ε-1)=B(1-e^{-ε})，即 B=Ae^ε，代回得 0。卡在把这三档分段的 Finset 求和与上述代数恒等式在 Lean 里对齐。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡在证明 Σ_x (M_x+M'_x)·log(M_x/M'_x)=0：需要按 log 比值 ∈{-ε,0,ε} 用 Finset.filter 分三段求和，再用 ΣM=ΣM'=1 推出 (e^ε+1)A=(e^{-ε}+1)B；分段求和与代数收尾没接完。"
+  },
+  "A3571.claim_10": {
+   "id": "A3571.claim_10",
+   "form": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Claim 3.16 (Case I of Proposition 3.15)",
+   "original": "For $\\eps \\geq 0, \\alpha \\in [0,1]$: $\\alpha\\cdot(-1+e^{-\\eps}) \\geq e^{-\\alpha\\cdot\\eps} - 1$.",
+   "plain": "对 ε≥0、α∈[0,1]：用实指数 Bernoulli 不等式 (1+s)^p ≤ 1+p·s（p∈[0,1]，s=e^{-ε}-1≥-1）即得 e^{-αε} ≤ 1+α(e^{-ε}-1)。附 prove_claim_10。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3571,
+    "at": "2026-12-14T06:29:35Z",
+    "module": "Audit.A3571",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3571.claim_11": {
+   "id": "A3571.claim_11",
+   "form": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Claim 3.17 (Case II of Proposition 3.15)",
+   "original": "For $\\eps \\geq 0, \\alpha \\in [-1,0)$: $\\alpha\\cdot(-1+e^{\\eps}) \\leq -e^{-\\alpha\\cdot\\eps} + 1$.",
+   "plain": "原文定义域是 α∈[-1,0)（半开）；形式化取闭区间 α∈[-1,0]（α=0 时两边都是 0，仍然成立）。令 β=-α∈[0,1]，用 Bernoulli (1+s)^β ≤ 1+β·s（s=e^ε-1≥0）得 e^{βε} ≤ 1+β(e^ε-1)，整理即所求。附 prove_claim_11。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3571,
+    "at": "2026-12-14T06:29:35Z",
+    "module": "Audit.A3571",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3571.claim_12": {
+   "id": "A3571.claim_12",
+   "form": "A3571",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Fact 4.6 (powers of sums)",
+   "original": "For a real value $k \\geq 1$ and for any two reals $a,b$: $(a+b)^k \\leq 2^{k-1}\\cdot(a^k+b^k)$.",
+   "plain": "用 Mathlib 的 NNReal.rpow_add_le_mul_rpow_add_rpow（实数指数幂的次可加性/凸性）直接得到。注意：Lean 的 Real.rpow 对负底数取的是“约定值”（可直接算出 (a+b)^k 与 a^k 的怪值），所以“任意两个实数”这句话在 Real.rpow 的约定下并不是字面成立；数学上有意义的读法是 a,b ≥ 0（此时幂就是通常的实数幂）。故本条把 a,b ≥ 0 作为假设写进命题，并在说明里点明这一约定差别。附 prove_claim_12。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3571,
+    "at": "2026-12-14T06:29:35Z",
+    "module": "Audit.A3571",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
     }
    }
   }
