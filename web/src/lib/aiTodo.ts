@@ -7,6 +7,7 @@ import type { AiUsageRow, LeanData, Proposal } from './types'
 const AI_USER = 'desk-ai'
 const TRIES = 3 // 同一件事最多跨几轮巡检重试
 const HUNT_TRIES = 3 // 找反例：没做完的最多试三轮；AI 判断成立的不再试
+const HUNT_PER_PAPER = 5 // 与 ai_desk._cap_hunts 一致，已用掉的名额也算在内
 /** 没有巡检记录时的默认每轮配额，和 ai_desk.py 的 LIMITS 一致。 */
 const LIMITS: Record<string, number> = { review: 10, misformal: 5, main: 30, cover: 30, hunt: 3, second: 3, differ: 3, judge: 3, screen: 30 }
 
@@ -94,6 +95,66 @@ const secondId = (cid: string) => {
 
 const roundsOf = (n: number, limit: number) => (n ? Math.ceil(n / Math.max(1, limit)) : 0)
 
+// ci.same 除了忽略大小写和多余空白，也按编号认出 “Theorem 7” 和 “Thm. 7”。
+const kinds = new Map<string, string>()
+for (const group of ['theorem thm', 'lemma lem', 'proposition prop', 'corollary cor', 'example ex',
+  'definition def', 'conjecture', 'remark', 'table', 'figure', 'algorithm', 'construction',
+  'claim', 'observation', 'equation eq eqs']) {
+  const names = group.split(' ')
+  for (const name of names) kinds.set(name, names[0])
+}
+
+function labelAtoms(label: string) {
+  const atoms = new Set<string>()
+  let kind: string | undefined
+  for (const token of label.match(/[a-z]+|\d+(?:\.\d+)*/g) || []) {
+    if (/^\d/.test(token)) {
+      if (kind) atoms.add(kind + ' ' + token)
+    } else if (token !== 'and' && token !== 'or') {
+      kind = kinds.get(token) || kinds.get(token.replace(/s+$/, ''))
+    }
+  }
+  return atoms
+}
+
+function capHunts(forms: Rec[], claims: Rec[], candidates: Rec[]) {
+  const main = new Map<string, string>()
+  const spent = new Map<string, number>()
+  const groups = new Map<string, Rec[]>()
+  const norm = (s: unknown) => lower(s).trim().replace(/\s+/g, ' ')
+  for (const f of forms) {
+    const label = norm(f.coverage?.main)
+    if (label && f.paper && !main.has(f.paper)) main.set(f.paper, label)
+  }
+  for (const c of claims) {
+    if (c.ai_hunt?.holds || tries(c.ai_hunt) >= HUNT_TRIES || c.result?.user === AI_USER) {
+      spent.set(c.paper, (spent.get(c.paper) || 0) + 1)
+    }
+  }
+  for (const c of candidates) {
+    const group = groups.get(c.paper) || []
+    group.push(c)
+    groups.set(c.paper, group)
+  }
+  const selected: Rec[] = []
+  for (const [paper, group] of groups) {
+    const left = HUNT_PER_PAPER - (spent.get(paper) || 0)
+    if (left <= 0) continue
+    if (group.length > left) {
+      const label = main.get(paper)
+      const atoms = labelAtoms(label || '')
+      const priority = (c: Rec) => {
+        const name = norm(c.label)
+        const isMain = label && (label === name || [...labelAtoms(name)].some((a) => atoms.has(a)))
+        return (isMain ? 0 : 2) + (tries(c.ai_hunt) ? 0 : 1)
+      }
+      group.sort((a, b) => priority(a) - priority(b) || a.id.localeCompare(b.id))
+    }
+    selected.push(...group.slice(0, left))
+  }
+  return selected
+}
+
 export function buildAiTodo(
   lean: LeanData | null | undefined,
   usage?: AiUsageRow[] | null,
@@ -172,7 +233,10 @@ export function buildAiTodo(
   // 找反例：冻结了、还没人证明或证伪的命题（跳过已被新版覆盖的旧提交）
   const huntAll = cs.filter((c) => c.status === 'frozen' && !c.result && !c.attached && human(c) && !superseded.has(c.form))
   const huntHolds = huntAll.filter((c) => (c.ai_hunt || {}).holds)
-  const hunt = huntAll.filter((c) => !(c.ai_hunt || {}).holds && tries(c.ai_hunt) < HUNT_TRIES)
+  const candidates = huntAll.filter((c) => !c.ai_hunt?.holds && tries(c.ai_hunt) < HUNT_TRIES)
+  const hunt = capHunts(fs, cs, candidates)
+  // 名额之外的候选没有试满次数。
+  const huntExhausted = huntAll.length - huntHolds.length - candidates.length
 
   // 第二版与等价：证伪的命题，和审计包里干净最新版上证明成立的命题，还差独立第二版等价的；证伪的先做
   const needsSecond = (c: Rec) => c.status === 'refuted' || (c.status === 'proved' && !!(forms[c.form] || {}).package)
@@ -188,7 +252,7 @@ export function buildAiTodo(
   const secondAll = cs.filter(activeSecond)
   const second = secondAll.filter((c) => (forms[secondId(c.id)] ? tries(c.ai_equiv) : tries(c.ai_second)) < TRIES)
   // 两版哪里不同：等价试满还没证出的，两家模型对照原文判断是哪一版读错了（differ()）。是第二版的后续，并进第二版这一类
-  const differAll = cs.filter((c) => activeSecond(c) && !c.differ
+  const differAll = secondAll.filter((c) => !c.differ
     && !!forms[secondId(c.id)] && tries(c.ai_equiv) >= TRIES)
   const differ = differAll.filter((c) => tries(c.ai_differ) < TRIES)
 
@@ -258,7 +322,7 @@ export function buildAiTodo(
   const differCap = effectivePerRound('slow', 'differ', limits.differ)
   const secondStage: TodoStage = {
     ...stage('slow', 'second', '第二版与等价', '已证伪的命题和审计包里证明成立的命题，AI 盲写独立第二版并证明等价；等价试满没证出的，两家模型对照原文判断哪一版读错了',
-      [...secondItems, ...differItems], secondAll.length + differAll.length, limits.second, true),
+      [...secondItems, ...differItems], secondAll.length, limits.second, true),
     rounds: Math.max(roundsOf(secondItems.length, secondCap), roundsOf(differItems.length, differCap)),
     ...(differAll.length ? { sub: { label: '两版不同、判谁读错', count: differItems.length, limit: differCap } } : {}),
   }
@@ -273,7 +337,7 @@ export function buildAiTodo(
     stage('slow', 'cover', '补清点覆盖率', '早期的形式化，补清点论文里哪些结论没编码', cover.map(fromForm), coverAll.length, limits.cover),
     stage('slow', 'main', '补标主定理', '清点过的形式化，补标哪条是论文的主定理（算分要用）',
       main.map((f) => ({ ...fromForm(f), label: `${((f.coverage || {}).results || []).length} 条结论` })), mainAll.length, limits.main),
-    { ...stage('slow', 'hunt', '冻结命题找反例', '已冻结、还没人证明或证伪的命题，AI 试着证伪', hunt.map((c) => fromClaim(c)), huntAll.length - huntHolds.length, limits.hunt),
+    { ...stage('slow', 'hunt', '冻结命题找反例', '已冻结、还没人证明或证伪的命题，AI 试着证伪', hunt.map((c) => fromClaim(c)), hunt.length + huntExhausted, limits.hunt),
       holds: huntHolds.length },
     secondStage,
   ]

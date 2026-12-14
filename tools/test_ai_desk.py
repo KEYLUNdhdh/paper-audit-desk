@@ -2204,4 +2204,5 @@ class ReviewReplyExplainsStatus(unittest.TestCase):
         self.assertIn(f'- disputed：{ci.STATUS_ZH["disputed"]}', text)
         self.assertNotIn('- proved：', text)              # 图例只列这次出现的状态
         self.assertIn('appeal', text)                     # 有 disputed 才提示复审
+        self.assertIn('"next": "python3 desk.py mine --json"', text)
         self.assertNotIn('论文错了', ci.STATUS_ZH['refuted'])   # 没确认前不能说论文错了

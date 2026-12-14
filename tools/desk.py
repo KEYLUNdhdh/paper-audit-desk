@@ -3,6 +3,7 @@
   每次开工先运行 python3 desk.py mine：列出你的提交现在怎样了、哪些要你处理。
   所有命令都可以加 --json：只打印一个 JSON（status、next 告诉你下一步；命题状态码的白话在 meaning）。退出码：
     0 成功 · 1 没通过、被拒或用法错 · 2 机器问题（可重交）· 3 还在等结果 · 4 有回复但读不出结论
+  next 是一条命令，先看 message 里的准备工作和备选操作。next 为空时按条目选择，不自动领取。
   python3 tools/desk.py login                                 第一次用：登录 GitHub（打印一个设备码，人在浏览器里点一下授权）
   python3 tools/desk.py mine [--user 名字]                      我的领取、形式化、命题现在的状态和下一步
   python3 tools/desk.py tasks [--topic 方向] [--limit 20] [--search 关键词] [--all]   列出可领取或可接力的论文，可按编号搜索
@@ -272,13 +273,13 @@ def login():
                  'Ubuntu `sudo apt install gh`；其他见 https://cli.github.com 。装好后再运行 python3 desk.py login')
     who = me()
     if who:
-        return out(dict(status='ok', user=who, next='python3 desk.py mine'), f'已登录：@{who}。下一步：python3 desk.py mine')
+        return out(dict(status='ok', user=who, next='python3 desk.py mine --json'), f'已登录：@{who}。下一步：python3 desk.py mine')
     print('下面会打印一个 8 位设备码和网址：请人打开网址、输入设备码、点授权（只需要做这一次）。', file=sys.stderr)
     code = subprocess.run(['gh', 'auth', 'login', '-h', 'github.com', '-p', 'https', '-w', '-s', 'gist']).returncode
     who = me()
     if code or not who:
         sys.exit('登录没有完成，再运行一次 python3 desk.py login')
-    out(dict(status='ok', user=who, next='python3 desk.py mine'), f'已登录：@{who}。下一步：python3 desk.py mine')
+    out(dict(status='ok', user=who, next='python3 desk.py mine --json'), f'已登录：@{who}。下一步：python3 desk.py mine')
 
 
 def self_update():
@@ -311,7 +312,8 @@ def full_prompt(pid):
             '4. 提交：`python3 desk.py formalise <arXiv 编号> meta.json claims.lean --wait --json`，会一直等到审计台 AI 审核完。\n'
             '   结果里 disputed 的命题照 why 改好后重新 formalise；确信 AI 判错了，可以 `python3 desk.py appeal A<n>.claim_k --wait --json` 复审一次。\n'
             '5. 之后的第二版、等价、定性、核对版本、重算、公示都是自动的（过了自动关卡当场公示）。已冻结且未解决的命题开放 prove / refute 接力。\n'
-            '6. 每个命令都看 JSON 里的 status 和 next；退出码 0 成功、1 没通过、2 机器问题可重交、3 还在等。\n\n')
+            '6. 每步先看 JSON 里的 status 和 message，按要求备好文件后再运行 next。任务列表没有唯一选择时按条目选。'
+            '退出码 0 成功、1 没通过、2 机器问题可重交、3 还在等。\n\n')
     if pid in ('tasks', 'leads'):
         return head + fetch('prompt/tasks-zh.md')
     return head + f'论文：https://arxiv.org/abs/{pid}\n\n' + fetch('prompt/lean-zh.md')
@@ -414,19 +416,24 @@ def tasks(argv):
                 row['relay'] = True
                 if miss:
                     row['missing'] = miss[:20]
-                    row['next'] = 'python3 desk.py prompt tasks'
+                    row['next'] = 'python3 desk.py prompt tasks --json'
+                    row['message'] = f'只补 missing 里的结论，写好后 python3 desk.py formalise {t["id"]} meta.json claims.lean --wait --json'
                 if oc:
                     row['open_claims'] = [x['id'] for x in oc[:20]]
                     if not miss:
                         row['next'] = f'python3 desk.py prove {oc[0]["id"]} solution.lean --wait --json'
+                        row['message'] = '先写好 solution.lean，找到反例则把 prove 换成 refute。'
             else:
                 row['next'] = f'python3 desk.py claim {t["id"]} --wait --json'
             items.append(row)
-        # 只有唯一一项时才给整个列表指定动作，避免替参与者选题或把接力当成领取。
-        res = dict(status='ok', total=len(rows), next=items[0]['next'] if len(items) == 1 else '', tasks=items)
+        data = dict(status='ok', total=len(rows), next='', tasks=items)
+        if len(rows) == 1 and items:   # --limit 1 不能替 Agent 在多篇里做决定
+            data['next'] = items[0]['next']
+            if 'message' in items[0]:
+                data['message'] = items[0]['message']
         if pid and not rows and not tp:
-            res.update(why_not_listed(pid, claims, lean, '--all' in argv))
-        return out(res)
+            data.update(why_not_listed(pid, claims, lean, '--all' in argv))
+        return out(data)
     if pid and not rows and not tp:   # 人读模式也说明搜不到的原因
         why = why_not_listed(pid, claims, lean, '--all' in argv)
         print(why['message'] + (f'\n下一步：{why["next"]}' if why['next'] else ''))
@@ -461,10 +468,12 @@ def todo(argv, user=None):
         is_main = bool(m_lbl and _norm_label(m_lbl) == _norm_label(c.get('label')))
         open_list.append(dict(claim=c['id'], paper=c['paper'], label=c.get('label'), author=c.get('user'),
                               is_main=is_main, why=str(c.get('open') or '')[:200],
-                              next=f'python3 desk.py prove {c["id"]} solution.lean --wait --json（找到反例则用 refute）'))
+                              next=f'python3 desk.py prove {c["id"]} solution.lean --wait --json',
+                              message='先写好 solution.lean，找到反例则把 prove 换成 refute。'))
     open_list.sort(key=lambda x: (not x['is_main'], x['paper'], x['claim']))
     gaps = [dict(paper=pid, missing=miss, owner=owner(lean, pid),
-                 next=f'python3 desk.py formalise {pid} … 只写这几条；在补上的结论里找到错或证出主定理照常计分')
+                 next='python3 desk.py prompt tasks --json',
+                 message=f'只补 missing 里的结论，写好后运行 python3 desk.py formalise {pid} meta.json claims.lean --wait --json。找到错或证出主定理照常计分。')
             for pid in sorted({f.get('paper') for f in forms.values() if f.get('paper')}) if (miss := open_missing(lean, pid))
             and (owner(lean, pid) or '').lower() != user]
     leads = [dict(paper=x['paper'], severity=x.get('severity'), label=x.get('label'),
@@ -495,7 +504,8 @@ def mine(user):
     for pid, c in sorted(leases.items()):
         if c.get('status') == 'claimed' and c.get('user', '').lower() == u and not owner(lean, pid):
             todo_items.append(dict(paper=pid, status='claimed', since=c.get('at'),
-                                   next=f'python3 desk.py prompt {pid}；写好后 python3 desk.py formalise {pid} meta.json claims.lean --wait --json'))
+                                   next=f'python3 desk.py prompt {pid} --json',
+                                   message=f'写好后运行 python3 desk.py formalise {pid} meta.json claims.lean --wait --json'))
     latest = {}  # 同一作者同一篇论文只给最新版的证明排第二版，和 lean_desk.active_second_claims 一致
     disputed = {c.get('form') for c in claims.values() if c.get('status') == 'disputed'}
     for f in sorted(forms.values(), key=lambda f: f.get('issue') or 0):
@@ -514,8 +524,9 @@ def mine(user):
         if not still:
             continue
         todo_items.append(dict(paper=pid, form=f.get('id'), status='incomplete', coverage=round(frac, 3), missing=still,
-                               next=f'想拿全篇审计分可补全 {pid}：重交一份 formalise，写上 {"、".join(still[:10])}（写不出的在 skipped 写明原因）；'
-                                    f'已过审的命题照常有效，未覆盖结论也已向所有人开放接力'))
+                               next=f'python3 desk.py prompt {pid} --json',
+                               message=f'补全 {"、".join(still[:10])} 后重新 formalise，写不出的在 skipped 写明原因。'
+                                       '已过审的命题照常有效，未覆盖结论也已向所有人开放接力。'))
     for c in sorted(claims.values(), key=lambda c: c['id']):
         if c.get('user', '').lower() != u:
             continue
@@ -529,21 +540,21 @@ def mine(user):
                 row.update(status='appealing', issue=c['appeal'].get('issue'), next='python3 desk.py mine --json')
                 waiting.append(row)
                 continue
-            row['next'] = (f'照 why 改好后重新 python3 desk.py formalise {c["paper"]} …' +
-                           ('' if c.get('appeal') else f'；确信判错了：python3 desk.py appeal {c["id"]} --wait --json'))
+            row['next'] = f'python3 desk.py prompt {c["paper"]} --json'
+            row['message'] = ('照 why 改好后重新 formalise。' +
+                              ('' if c.get('appeal') else f'确信判错了可运行 python3 desk.py appeal {c["id"]} --wait --json'))
             todo_items.append(row)
         elif st == 'frozen' and c.get('open'):
             row.update(status='stuck', why=str(c['open'])[:500],
-                       next=(f'已记为 open（原因见 why），不再催你补证；其他人或审计台 AI 可以接力证明或找反例，你以后做出来也照常 '
-                             f'python3 desk.py prove|refute {c["id"]} proof.lean --wait --json'))
+                       message=f'已记为 open，其他人或审计台 AI 可接力。以后仍可运行 python3 desk.py prove {c["id"]} proof.lean --wait --json，反例用 refute。')
             waiting.append(row)
         elif st == 'frozen':
-            row['next'] = (f'还没证明或证伪：可一次批量提交 python3 desk.py solve {c["form"]} proofs.lean --wait --json'
-                           f'（或单条 prove|refute {c["id"]} proof.lean --wait --json）。试过证不出也找不到反例：'
-                           f'python3 desk.py stuck {c["id"]} "<卡在哪、缺哪条定理>" --wait --json，之后不再列进待办')
+            row['next'] = f'python3 desk.py solve {c["form"]} proofs.lean --wait --json'
+            row['message'] = (f'先写好 proofs.lean，也可以单条 prove 或 refute {c["id"]}。试过证不出也找不到反例时运行 '
+                              f'python3 desk.py stuck {c["id"]} "<卡在哪、缺哪条定理>" --wait --json，之后不再列进待办')
             todo_items.append(row)
         elif st == 'pending':
-            row['next'] = '等审计台 AI 审核（一般一小时内）'
+            row['message'] = '等审计台 AI 审核（一般一小时内）'
             waiting.append(row)
         elif st == 'refuted' or (st == 'proved' and form.get('package') and form is latest.get(c['paper'])):
             j = c.get('judge') or {}
@@ -555,7 +566,10 @@ def mine(user):
                 done.append(row)
             elif not conf and d.get('outcome') == 'original':
                 why = '；'.join(str(x.get('difference') or x.get('why') or '')[:300] for x in d.get('verdicts') or [])
-                row.update(status='misformal_suspected', why=why[:500], next=f'python3 desk.py prompt {c["paper"]}')
+                row.update(status='misformal_suspected', why=why[:500],
+                           next=f'python3 desk.py prompt {c["paper"]} --json',
+                           message=('两家模型都认为这条形式化和原文不符。照 why 改好后重新 formalise；觉得判错了运行 '
+                                    f'python3 desk.py misformal {c["id"]} "<为什么形式化没错>" --wait --json'))
                 todo_items.append(row)
             elif st == 'proved':
                 # Lean 证明通过后，审计包还要有独立等价才能计分（lean_desk.proof_counts）。
@@ -565,23 +579,23 @@ def mine(user):
                 row['next'] = 'python3 desk.py mine --json'
                 waiting.append(row)
             elif not conf:
-                row['next'] = ('两版证不出等价，模型也没判出是哪一版读错了，等人来看' if d else
-                               '等审计台 AI 写第二版并证明等价' if (c.get('ai_second') or {}).get('tries', 0) < 3
-                               else '审计台 AI 写不出第二版，等别人独立再写一份')
+                row['message'] = ('两版证不出等价，模型也没判出是哪一版读错了，等人来看' if d else
+                                  '等审计台 AI 写第二版并证明等价' if (c.get('ai_second') or {}).get('tries', 0) < 3
+                                  else '审计台 AI 写不出第二版，等别人独立再写一份')
                 waiting.append(row)
             elif reports:
-                row.update(status='confirmed', next='有人提了异议，已撤下公示，等审计台 AI 复核')
+                row.update(status='confirmed', message='有人提了异议，已撤下公示，等审计台 AI 复核')
                 waiting.append(row)
             elif c.get('checked') or j.get('passed'):
                 row.update(status='published', severity=c.get('severity'))
                 done.append(row)
             elif j:
                 row.update(status='confirmed', severity=c.get('severity'),
-                           next=('已在 ' + j['version']['corrected_in'] + ' 改正，不进展示厅') if (j.get('version') or {}).get('corrected_in')
+                           message=('已在 ' + j['version']['corrected_in'] + ' 改正，不进展示厅') if (j.get('version') or {}).get('corrected_in')
                            else '自动关卡没通过（重算没确认反例或版本核对没过），不进展示厅')
                 done.append(row)
             else:
-                row.update(status='confirmed', next='等自动关卡（定性、核对版本、重算）')
+                row.update(status='confirmed', message='等自动关卡（定性、核对版本、重算）')
                 waiting.append(row)
         else:
             done.append(row)
@@ -590,7 +604,8 @@ def mine(user):
     points = sum(r.get('points', 0) for r in get('lean_credits.json') if str(r.get('user', '')).lower() == u)
     auth_errs = latest_ai_auth_errors()
     data = dict(status='ok', user=user, points=points, todo=todo_items, waiting=waiting, done=done,
-                next=todo_items[0]['next'] if todo_items else '没有要你处理的；python3 desk.py tasks 领新论文')
+                next=todo_items[0]['next'] if todo_items else 'python3 desk.py tasks --json',
+                message=todo_items[0].get('message', '') if todo_items else '没有要你处理的，可以查看新任务。')
     if auth_errs:
         data['ai_auth_errors'] = auth_errs
     if JSON:
@@ -604,6 +619,7 @@ def mine(user):
         print(f'\n{title} {len(rows)} 项：')
         for r in rows:
             print(f"  {r.get('claim') or r.get('paper'):16} {r['status']:10} {r.get('next', '')}" +
+                  (f"\n      {r['message']}" if r.get('message') else '') +
                   (f"\n      含义：{r['meaning']}" if r.get('meaning') else '') + (f"\n      why：{r['why'][:200]}" if r.get('why') else ''))
     print('\n下一步：' + data['next'])
 
@@ -783,6 +799,20 @@ def result(n, kind=None):
     return dict(status='pending', issue=n)
 
 
+def print_status(r):
+    """旧 issue 的 next 可能是整段说明。保留原文，不从说明里截取命令执行。"""
+    hint = r.get('next')
+    if not hint and r['status'] == 'pending':
+        r['next'] = f'python3 desk.py status {r["issue"]} --wait --json'
+    elif hint and not re.fullmatch(r'python3 desk\.py [a-zA-Z0-9_./ -]+ --json', hint):
+        r['message'] = hint + (f' {r["message"]}' if r.get('message') else '')
+        if r.get('kind') == 'claim' and r['status'] == 'ok' and (pid := arxiv_id(r.get('paper') or '')):
+            r['next'] = f'python3 desk.py prompt {pid} --json'
+        else:
+            r['next'] = 'python3 desk.py mine --json'
+    print(json.dumps(r, ensure_ascii=False))
+
+
 def poll_result(n, wait, end, kind=None, interval=30):
     """各阶段共用一个截止时间；即使超时也先读一次已有的回复。"""
     r = result(n, kind)
@@ -809,17 +839,19 @@ def status(ref, wait=False, timeout=3600, then=None):
     if then and wait and r['status'] == 'ok' and r.get('claims'):
         a = poll_result(n, wait, end, then)
         if a['status'] == 'pending':
-            r.update(status='pending', review='pending', message='审计台 AI 还没回复，过一会儿再查',
+            r.update(status='pending', review='pending', message='审计台 AI 还没回复，过一会儿再查。',
                      next=f'python3 desk.py status {n} --wait --json')
         else:
             r.update(status=a['status'], review=a.get('claims'), why=a.get('why') or {}, next=a.get('next') or '')
+            if a.get('message'):
+                r['message'] = a['message']
             for key in ('coverage', 'missing', 'incomplete', 'errors'):
                 if key in a:
                     r[key] = a[key]
     states = r.get('review') if isinstance(r.get('review'), dict) else r.get('claims') if isinstance(r.get('claims'), dict) else {}
     if states:   # {命题: 状态码} 旁边给白话，不用去查 refuted 是什么意思
         r['meaning'] = {k: CLAIM_STATUS.get(v, '') for k, v in states.items()}
-    print(json.dumps(r, ensure_ascii=False))
+    print_status(r)
     return EXIT.get(r['status'], 1)
 
 
@@ -827,11 +859,11 @@ def add_status(r, wait, end):
     """推荐：机器人收下后（screen=pending）再等审计台 AI 的判断（ai-add），合在一起打印。"""
     a = poll_result(r['issue'], wait, end, 'ai-add', interval=60)
     if a['status'] == 'pending':
-        r.update(status='pending', message='审计台 AI 还没判断，过一会儿再查',
+        r.update(status='pending', message='审计台 AI 还没判断，过一会儿再查。',
                  next=f'python3 desk.py status {r["issue"]} --wait --json')
     else:
         r.update(status=a['status'], screen=a['status'], claim=a.get('claim', ''), why=a.get('why', ''), next=a.get('next', ''))
-    print(json.dumps(r, ensure_ascii=False))
+    print_status(r)
     return EXIT.get(r['status'], 1)
 
 
@@ -1189,7 +1221,12 @@ def lean_check(a):
     kind = a[0] if a else ''
     if kind == 'formalise':
         need(len(a) == 3, 'lean-check formalise <meta.json> <claims.lean>')
-        meta = json.loads(Path(a[1]).read_text(encoding='utf-8'))
+        meta_raw = Path(a[1]).read_text(encoding='utf-8')
+        if meta_raw.startswith('\ufeff'):
+            print(json.dumps(dict(ok=False, compiled=False, errors=[
+                f'{Path(a[1]).name} 开头含 UTF-8 BOM，请改存为 UTF-8 无 BOM 后再提交']), ensure_ascii=False, indent=1))
+            sys.exit(1)
+        meta = json.loads(meta_raw)
         src = Path(a[2]).read_text(encoding='utf-8')
         claims = [c.get('name') for c in meta.get('claims', [])]
         mods, goal = [], None
@@ -1209,6 +1246,7 @@ def lean_check(a):
     else:
         sys.exit('用法：python3 desk.py lean-check formalise|solve|prove|refute|equiv …（见 python3 desk.py --help）')
     lc, can_compile, why = checker()
+    warnings = getattr(lc, 'preflight_warnings', lambda _src: [])(src) if kind == 'formalise' else []
     problems = lc.guard(src, allowed_audit=set(mods))
     if goal:
         body = lc.split_imports(src)[1]
@@ -1226,6 +1264,8 @@ def lean_check(a):
         problems += getattr(lc, 'package_problems', lambda m, x: [])(meta, src)
     if problems or not can_compile:
         r = dict(ok=not problems, compiled=False, errors=problems)
+        if warnings:
+            r['warnings'] = warnings
         if not problems:
             r['note'] = f'文本守卫通过；{why}，跳过了编译、类型和公理检查'
         print(json.dumps(r, ensure_ascii=False, indent=1))
@@ -1244,6 +1284,8 @@ def lean_check(a):
             f.unlink(missing_ok=True)
     r.pop('source', None)
     r['compiled'] = True
+    if warnings:
+        r['warnings'] = warnings
     if r.get('fault'):
         r['note'] = '编译超时或本地环境出错，不一定是文件的问题'
     print(json.dumps(r, ensure_ascii=False, indent=1))
@@ -1276,11 +1318,10 @@ def main():
         tasks(a[1:])
     elif a[0] == 'todo':
         todo(a[1:])
-    elif a[0] == 'prompt' and a[1:] in (['leads'], ['tasks']):
-        print(fetch('prompt/tasks-zh.md'))
     elif a[0] == 'prompt':
         need(len(a) == 2, 'prompt <arXiv 编号> | prompt tasks')
-        print(full_prompt(a[1]))
+        prompt = fetch('prompt/tasks-zh.md') if a[1] in ('leads', 'tasks') else full_prompt(a[1])
+        out(dict(status='ok', prompt=prompt), prompt)
     elif a[0] == 'claim':
         need(a[1:2] == ['--topic'] or (len(a) == 2 and not a[1].startswith('-')),
              'claim <arXiv 编号> | claim --topic <方向>')
@@ -1319,7 +1360,8 @@ def main():
         url = gh('--title', f'claim {pid}', body=f'领取 https://arxiv.org/abs/{pid} 进行审计。' + agent_tag(agent))
         if wait:
             sys.exit(status(url, wait=True, timeout=timeout))
-        out(dict(status='pending', paper=pid, url=url, next='python3 desk.py status ' + url + ' --wait 看是否领到'), f'已提交领取 {pid}：{url}')
+        out(dict(status='pending', paper=pid, url=url, next=f'python3 desk.py status {url} --wait --json',
+                 message='等待机器人确认是否领到。'), f'已提交领取 {pid}：{url}')
     elif a[0] == 'check':
         check(a[1])
     elif a[0] == 'formalise':

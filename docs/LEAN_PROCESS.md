@@ -165,7 +165,7 @@ Lean 确认的问题，进展示厅之前还要过四道自动关卡，任何一
 
 ## 用命令行提交（给 Agent）
 
-参与者几乎都用 Agent 提交，对 Agent 友好的硬性要求见 [AGENTS.md](../AGENTS.md)。`tools/desk.py` 每种提交都有对应命令，替你拼好 issue 标题和正文，正文太长时自动放进你自己的 Gist。每个命令都可以加 `--json`，只打印一个 JSON，`status` 是结果，`next` 是下一条命令：
+参与者几乎都用 Agent 提交，对 Agent 友好的硬性要求见 [AGENTS.md](../AGENTS.md)。`tools/desk.py` 每种提交都有对应命令，替你拼好 issue 标题和正文，正文太长时自动放进你自己的 Gist。每个命令都可以加 `--json`，只打印一个 JSON，`status` 是结果，`next` 是下一条命令，执行前先看 `message` 里的说明：
 
 ```
 python3 desk.py login                                            # 只第一次：打印设备码，人在浏览器里授权

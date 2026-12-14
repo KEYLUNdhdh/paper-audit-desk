@@ -1,6 +1,6 @@
 """desk.py 给 Agent 用的命令：status 读机器人结论、提交命令拼 issue、lean-check 本地检查。
   python3 -m unittest tools/test_desk.py"""
-import io, json, subprocess, sys, tempfile, unittest
+import io, json, shlex, subprocess, sys, tempfile, unittest
 from contextlib import redirect_stdout
 from pathlib import Path
 from unittest import mock
@@ -321,6 +321,29 @@ class LeanCheckWithoutLean(unittest.TestCase):
             self.assertIn('claim_1', ' '.join(r['errors']))
 
 
+    def test_formalise_bom_and_nonblocking_warnings(self):
+        with tempfile.TemporaryDirectory() as t:
+            meta, src = Path(t, 'meta.json'), Path(t, 'claims.lean')
+            raw = json.dumps(dict(claims=[dict(name='claim_1', label='T1', original='x')]))
+            clean = 'import Mathlib\ndef claim_1 : Prop := True\ntheorem prove_claim_1 : claim_1 := trivial\n'
+            meta.write_text('\ufeff' + raw, encoding='utf-8')
+            src.write_text(clean, encoding='utf-8')
+            code, r = self.run_check('formalise', str(meta), str(src))
+            self.assertEqual((code, r['ok'], r['compiled']), (1, False, False))
+            self.assertEqual(r['errors'], ['meta.json 开头含 UTF-8 BOM，请改存为 UTF-8 无 BOM 后再提交'])
+            meta.write_text(raw, encoding='utf-8')
+            src.write_text('\ufeff' + clean, encoding='utf-8')
+            code, r = self.run_check('formalise', str(meta), str(src))
+            self.assertEqual((code, r['ok']), (1, False))
+            self.assertIn('UTF-8 BOM', r['errors'][0])
+            self.assertFalse(any('至少要有一行 import' in e or '不可见字符' in e for e in r['errors']))
+            for body in ('True', '∀ k : ℕ, (2 : ℝ) ^ (k - 1) > 0',
+                         '∀ τ : ℝ, 1 / Real.log τ > 0', "∀ f : ℕ → ℝ, ∏' n, f n = 1"):
+                src.write_text(clean.replace(':= True', ':= ' + body), encoding='utf-8')
+                code, r = self.run_check('formalise', str(meta), str(src))
+                self.assertEqual((code, r['ok']), (0, True))
+                self.assertEqual('warnings' in r, body != 'True')
+
     def test_package_checked_before_submitting(self):
         """陈述先行与 solve 本地检查：不附证明可过；写了过短 open 会报错；solve 缺 prove_/refute_ 会报错。"""
         with tempfile.TemporaryDirectory() as t:
@@ -360,6 +383,82 @@ class LeanCheckWithoutLean(unittest.TestCase):
             self.assertIn('prove_claim_1 写成了否定类型 ¬ claim_1，若为反例请改名为 refute_claim_1', r['errors'])
 
 
+class NextCommand(unittest.TestCase):
+    """把上一条输出的 next 原样交回命令行，不能夹说明或额外参数。"""
+    def run_cli(self, cmd):
+        argv = shlex.split(cmd)
+        self.assertEqual(argv[:2], ['python3', 'desk.py'])
+        self.assertEqual(argv[-1], '--json')
+        buf = io.StringIO()
+        with mock.patch.object(sys, 'argv', argv[1:]), mock.patch.object(desk, 'self_update'), \
+                mock.patch.object(desk, 'JSON', False), redirect_stdout(buf):
+            try:
+                desk.main()
+            except SystemExit as e:
+                self.assertEqual(e.code, 0, cmd)
+        return json.loads(buf.getvalue())
+
+    def test_claim_to_status_to_prompt_with_old_bot_reply(self):
+        url = 'https://github.com/o/r/issues/42'
+        legacy = 'python3 desk.py prompt math/0207208，形式化后 python3 desk.py formalise math/0207208 meta.json claims.lean --wait'
+        reply = dict(kind='claim', status='ok', paper='math/0207208', next=legacy)
+        with mock.patch.object(desk, 'get', return_value={}), mock.patch.object(desk, 'gh', return_value=url) as gh, \
+                mock.patch.object(desk, 'detect_agent', return_value={'model': 'unknown'}), \
+                mock.patch.object(desk, 'result', return_value=reply) as result, mock.patch.object(desk, 'fetch', return_value='规则'):
+            claim = self.run_cli('python3 desk.py claim math/0207208 --json')
+            self.assertEqual(claim['next'], f'python3 desk.py status {url} --wait --json')
+            status = self.run_cli(claim['next'])
+            self.assertEqual(result.call_args.args[0], 42)
+            self.assertEqual(status['message'], legacy)
+            prompt = self.run_cli(status['next'])
+            self.assertIn('https://arxiv.org/abs/math/0207208', prompt['prompt'])
+            self.assertEqual(prompt['status'], 'ok')
+            self.assertEqual(gh.call_count, 1)
+
+    def test_tasks_leaves_the_choice_to_the_agent(self):
+        data = {'tasks.json': [dict(id='2501.00001', citations=9), dict(id='2501.00002')],
+                'claims.json': {}, 'lean.json': {}}
+        with mock.patch.object(desk, 'get', side_effect=data.__getitem__), mock.patch.object(desk, 'me', return_value='me'):
+            self.assertEqual(self.run_cli('python3 desk.py tasks --limit 1 --json')['next'], '')
+            for n in (2, 1, 0):
+                data['tasks.json'] = data['tasks.json'][:n]
+                r = self.run_cli('python3 desk.py tasks --json')
+                for item in r['tasks']:
+                    self.assertEqual(item['next'], f'python3 desk.py claim {item["id"]} --wait --json')
+                self.assertEqual(r['next'], r['tasks'][0]['next'] if n == 1 else '')
+
+    def test_relay_and_prompt_formats(self):
+        data = {'tasks.json': [dict(id='2501.00001')], 'claims.json': {}, 'lean_queue.json': [],
+                'lean.json': dict(forms={'A1': dict(paper='2501.00001', user='other', issue=1,
+                                                     coverage=dict(results=['Lemma 1'], missing=['Lemma 1']))})}
+        with mock.patch.object(desk, 'get', side_effect=data.__getitem__), mock.patch.object(desk, 'me', return_value='me'), \
+                mock.patch.object(desk, 'fetch', return_value='# 接力'):
+            tasks = self.run_cli('python3 desk.py tasks --json')
+            todo = self.run_cli('python3 desk.py todo --json')
+            self.assertEqual(tasks['next'], todo['gaps'][0]['next'])
+            self.assertEqual(self.run_cli(tasks['next']), dict(status='ok', prompt='# 接力'))
+            buf = io.StringIO()
+            with mock.patch.object(sys, 'argv', ['desk.py', 'prompt', 'tasks']), mock.patch.object(desk, 'self_update'), \
+                    mock.patch.object(desk, 'JSON', False), redirect_stdout(buf):
+                desk.main()
+            self.assertEqual(buf.getvalue(), '# 接力\n')
+
+    def test_review_to_solve_after_writing_proofs(self):
+        review = dict(status='ok', claims={'A42.claim_1': 'frozen'}, message='先写好 proofs.lean',
+                      next='python3 desk.py solve A42 proofs.lean --wait --json')
+        initial = dict(status='ok', kind='formalise', issue=42, claims=['A42.claim_1'])
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'result', side_effect=[initial, review]), redirect_stdout(buf):
+            self.assertEqual(desk.status('42', wait=True, then='ai-review'), 0)
+        r = json.loads(buf.getvalue())
+        self.assertEqual(r['message'], review['message'])
+        proof = 'theorem prove_claim_1 : Audit.A42.claim_1 := trivial'
+        with mock.patch.object(Path, 'is_file', return_value=True), mock.patch.object(Path, 'read_text', return_value=proof), \
+                mock.patch.object(desk, 'submit', side_effect=lambda *args: desk.out(dict(status='ok'))) as submit:
+            self.assertEqual(self.run_cli(r['next'])['status'], 'ok')
+            self.assertEqual((submit.call_args.args[0], submit.call_args.args[3]), ('solve A42', True))
+
+
 class Todo(unittest.TestCase):
     def test_lists_what_others_can_take(self):
         cl = lambda cid, status, user, **kw: dict(id=cid, form=cid.split('.')[0], paper='1', label=cid, status=status, user=user, **kw)
@@ -385,6 +484,8 @@ class Todo(unittest.TestCase):
         self.assertEqual(sorted(r), ['gaps', 'leads', 'open_claims', 'status'])
         self.assertEqual([x['label'] for x in r['leads']], ['Theorem 3'])
         self.assertEqual(sorted(x['claim'] for x in r['open_claims']), ['A1.claim_1', 'A1.claim_4'])
+        self.assertEqual(r['open_claims'][0]['next'], 'python3 desk.py prove A1.claim_1 solution.lean --wait --json')
+        self.assertIn('refute', r['open_claims'][0]['message'])
 
 
 class Free(unittest.TestCase):
@@ -536,8 +637,14 @@ class Mine(unittest.TestCase):
         self.assertEqual(r['points'], 5)
         self.assertEqual([x.get('claim') or x['paper'] for x in r['todo']], ['2', 'A1.claim_1', 'A1.claim_2'])
         self.assertEqual(r['todo'][1]['why'], '漏了 n ≥ 3')
-        self.assertIn('appeal A1.claim_1', r['todo'][1]['next'])
-        self.assertIn('stuck A1.claim_2', r['todo'][2]['next'])           # 证不出时怎么标记
+        self.assertEqual(r['next'], 'python3 desk.py prompt 2 --json')
+        self.assertEqual(r['todo'][1]['next'], 'python3 desk.py prompt 1 --json')
+        self.assertIn('appeal A1.claim_1', r['todo'][1]['message'])
+        self.assertEqual(r['todo'][2]['next'], 'python3 desk.py solve A1 proofs.lean --wait --json')
+        self.assertIn('stuck A1.claim_2', r['todo'][2]['message'])
+        for row in r['waiting']:
+            self.assertFalse(row.get('next'))
+            self.assertTrue(row['message'])
         self.assertEqual({x['claim']: x['status'] for x in r['waiting']},
                          {'A1.claim_4': 'pending', 'A1.claim_5': 'stuck'})   # 记过证不出的不进待办
         self.assertEqual(next(x for x in r['waiting'] if x['claim'] == 'A1.claim_5')['why'], '缺 Mathlib 的 Weil 界')
@@ -573,7 +680,8 @@ class Mine(unittest.TestCase):
         r = json.loads(buf.getvalue())
         self.assertEqual([x['claim'] for x in r['done']], ['A1.claim_1', 'A2.claim_1', 'A3.claim_2'])
         self.assertEqual([(x['claim'], x['why']) for x in r['todo']], [('A3.claim_3', '多了假设')])
-        self.assertEqual(r['next'], 'python3 desk.py prompt p')
+        self.assertEqual(r['next'], 'python3 desk.py prompt p --json')
+        self.assertIn('python3 desk.py misformal ', r['message'])
         waiting = {x['claim']: x for x in r['waiting']}
         self.assertIn('第二版', waiting['A3.claim_1']['why'])
         self.assertIn('等人', waiting['A3.claim_4']['why'])
@@ -754,12 +862,13 @@ class WaitForReview(unittest.TestCase):
             code = desk.status('42', wait=True, timeout=0, then='ai-review')
         r = json.loads(buf.getvalue())
         self.assertEqual((code, r['id'], r['review']['A42.claim_2'], r['why']['A42.claim_2']), (0, 'A42', 'disputed', '漏了前提'))
+        self.assertEqual((r['next'], r['message']), ('python3 desk.py mine --json', '改好重交'))
         buf = io.StringIO()
         with mock.patch.object(desk.subprocess, 'run', fake_run(comments(), graphql=issue_body(body, 'github-actions'))), \
                 redirect_stdout(buf):
             code = desk.status('42', wait=True, timeout=0, then='ai-review')
         r = json.loads(buf.getvalue())
-        self.assertEqual((code, r['status'], r['review']), (3, 'pending', 'pending'))
+        self.assertEqual((code, r['status'], r['review'], r['next']), (3, 'pending', 'pending', 'python3 desk.py status 42 --wait --json'))
 
 
 if __name__ == '__main__':
@@ -785,7 +894,8 @@ class Add(unittest.TestCase):
         buf = io.StringIO()
         with mock.patch.object(desk.subprocess, 'run', fake_run(comments(), graphql=issue_body(body, 'github-actions'))), redirect_stdout(buf):
             code = desk.status('42', wait=False)
-        self.assertEqual((code, json.loads(buf.getvalue())['status']), (3, 'pending'))
+        r = json.loads(buf.getvalue())
+        self.assertEqual((code, r['status'], r['next']), (3, 'pending', 'python3 desk.py status 42 --wait --json'))
 
     def test_local_duplicate_does_not_open_issue(self):
         calls = []
@@ -813,6 +923,7 @@ class StatusMeaning(unittest.TestCase):
         with mock.patch.object(desk, 'get', lambda name: data[name]), mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
             desk.mine('me')
         r = json.loads(buf.getvalue())
+        self.assertEqual(r['next'], 'python3 desk.py tasks --json')
         rows = {x['claim']: x['meaning'] for x in r['done'] + r['waiting']}
         self.assertEqual(rows, {'A1.claim_1': desk.CLAIM_STATUS['proved'], 'A1.claim_2': desk.CLAIM_STATUS['pending']})
         buf = io.StringIO()

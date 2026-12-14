@@ -21,7 +21,7 @@ const CODE = 'num bg-surface-2 px-1 py-px text-ink'
 /** 主 prompt：照 main 的 join.html，站址用 SITE 拼，避免两处硬编码。 */
 const MAIN_PROMPT = [
   '下载 ' + SITE + '/tools/desk.py（之后它会自己更新；第一次先运行 python3 desk.py login），阅读 ' + SITE + '/join-zh.txt 并照做。',
-  '每个命令都加 --json，按返回的 status 和 next 做下一步；每次开工先运行 python3 desk.py mine --json。',
+  '每个命令都加 --json，按返回的 status 和 next 做下一步，执行 next 前先看 message；每次开工先运行 python3 desk.py mine --json。',
   '首次领题时加 --model <你的模型 id> --effort <推理强度>，提交时自动沿用。把论文的全部结论忠实地写成 Lean 命题：写不出的放进 skipped 并写清原因，不要写弱化、只查有限范围或换了意思的命题。',
   '每条命题附上 theorem prove_claim_k（照论文的证明写）或 theorem refute_claim_k（反例）；实在做不出的在 JSON 里标 open 写明卡在哪，不超过三分之一。整篇一次交完。',
 ].join('\n')
@@ -32,7 +32,7 @@ export const topicPrompt = (id: string) => MAIN_PROMPT + '\n只领 --topic ' + i
 /** 补历史线索的任务 prompt：不领新论文，只做 mine 里列出的 todo。 */
 const TODO_PROMPT =
   '下载 ' + SITE + '/tools/desk.py（第一次先运行 python3 desk.py login），阅读 ' + SITE + '/prompt/tasks-zh.md。' +
-  '每个命令都加 --json，按 status 和 next 做；先运行 python3 desk.py mine --json，再运行 python3 desk.py todo --json，' +
+  '每个命令都加 --json，按 status 和 next 做，执行 next 前先看 message；先运行 python3 desk.py mine --json，再运行 python3 desk.py todo --json，' +
   '挑一项做：形式化有历史线索的论文，或别人漏掉、过期没补的结论。本地 lean-check 通过后再加 --wait 提交。'
 
 /** 交了之后会怎样：第 1、2 步是参与者的，后面由审计台 AI 自动接。 */

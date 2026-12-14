@@ -55,8 +55,11 @@ def send(notes, run=gh):
         if n.get('key'):
             quiet.setdefault(n['issue'], []).append((n['key'], n['text']))
         else:
-            run('issue', 'comment', str(n['issue']), '--body', PREFIX + n['text'])
-            comments += 1
+            out = run('issue', 'comment', str(n['issue']), '--body', PREFIX + n['text'])
+            if out.returncode:
+                print(f'#{n["issue"]}: 未确认评论发送成功（gh 退出码 {out.returncode}），请先核对该 issue 的评论', file=sys.stderr)
+            else:
+                comments += 1
     for issue, items in quiet.items():
         out = run('issue', 'view', str(issue), '--json', 'body', '-q', '.body')
         if out.returncode:   # 取不到正文就不能改，否则会把提交者的正文整个换掉
@@ -71,8 +74,15 @@ def send(notes, run=gh):
     return comments, edits
 
 
+def report(notes, run=gh):
+    """先处理完全部回复，再报告未送达的评论。进度区更新仍然允许跳过。"""
+    expected = sum(1 for n in notes if not n.get('key'))
+    comments, edits = send(notes, run=run)
+    print(f'评论 {comments}/{expected} 条，进度写进 {edits} 个 issue 的正文')
+    return 0 if comments == expected else 1
+
+
 if __name__ == '__main__':
     f = Path(sys.argv[1] if len(sys.argv) > 1 else 'notes.json')
     if f.exists():
-        c, e = send(json.loads(f.read_text(encoding='utf-8')))
-        print(f'评论 {c} 条，进度写进 {e} 个 issue 的正文')
+        sys.exit(report(json.loads(f.read_text(encoding='utf-8'))))
