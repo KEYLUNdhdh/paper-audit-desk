@@ -73425,6 +73425,87 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3557": {
+   "id": "A3557",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "issue": 3557,
+   "at": "2026-12-14T06:03:56Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Remark 1.1 (Physical interpretation)",
+     "why": "物理诠释性文字（注入单位电流、电势差），数学内核是等式 R_ij = (e_i-e_j)^T Q^dagger (e_i-e_j) = (e_i-e_j)^T V，其中 Q^dagger 是 Moore-Penrose 伪逆。Mathlib 4.36 没有 Moore-Penrose 伪逆（无 pseudoInverse、无广义逆的四个刻画、无奇异性分解），连 Q^dagger 这个记号都无法写出，因此无法写出该命题。"
+    },
+    {
+     "label": "Lemma 2.1 (Structural Properties of Kron Reduction)",
+     "why": "三条都依赖非奇异 M-矩阵理论：1) Q(alpha,alpha) 可逆（需不可约对角占优矩阵非奇异 / 接地 Laplacian 正定）；2) 闭包性（Q_red 的符号结构与行和）；3) 伴随矩阵 Q_ac 逐元非负。Mathlib 4.36 没有 M-矩阵、没有 Perron-Frobenius、没有『对角占优矩阵之逆非负』这类反演正性定理，证明所需的核心引理全部不存在；本环境预算内证不出，而 open 又不允许超过三分之一，故不形式化。"
+    },
+    {
+     "label": "Lemma 3.1 (Properties of augmented Laplacian)",
+     "why": "第 1) 条（Q_hat 是不可约对称无环 Laplacian）Combinatorially expressible，但第 2) 条要 Q_hat 与 Q 的谱关系（lambda_1(Q_hat)=0<lambda_1(Q)，以及与 Q_red 的交错），第 3) 条要 3x3 分块 Schur 补的交换图计算。Mathlib 无 Schur 补与主子矩阵之间的特征值交错定理，第 2) 条无法证明；整条命题无法只写一半。"
+    },
+    {
+     "label": "Definition 3.2 (Iterative Kron reduction)",
+     "why": "这是一条定义（引入序列 Q^ell = Q^{ell-1}/Q^{ell-1}_{k_ell k_ell} 这个记号），本身不是可证可伪的命题；它的良定义性由 Lemma 3.3 第 1) 条承担。按合同『只写带编号的命题』，定义不当作 claim，也不宜伪造成存在唯一性命题。"
+    },
+    {
+     "label": "Lemma 3.3 (Properties of iterative Kron reduction)",
+     "why": "四条（良定义性、闭包性、结构性质、有效电阻）逐条依赖 Lemma 3.1、Theorem 3.4、Theorem 3.7 与有效电阻（Q^dagger）理论；这些前置结论在 Mathlib 4.36 里都不存在（无 M-矩阵反演正性、无特征值交错、无 Moore-Penrose 伪逆），故无法形式化。"
+    },
+    {
+     "label": "Theorem 3.4 (Topological Properties of Kron Reduction)",
+     "why": "核心是『i,j 在 G_red 中相邻 iff 在 G 中存在一条内部顶点全在 I_n\\alpha 里的路径』，证明需要 Kron 约化后非对角元符号（Q_red[i,j]<0 iff 有效电导>0），即伴随矩阵 Q_ac 逐元非负——这是 M-矩阵反演正性。Mathlib 4.36 无此理论，无法证明。"
+    },
+    {
+     "label": "Theorem 3.5 (Spectral Properties of Kron Reduction)",
+     "why": "全部四条都是 Kron 约化矩阵的谱性质（特征值交错 lambda_r(Q) <= lambda_r(Q_red) <= lambda_r(Q[alpha,alpha]) <= lambda_{r+n-|alpha|}(Q)、零特征值重数、非零特征值保持、特征向量）。Mathlib 4.36 有 Hermitian 矩阵特征值，但完全没有主子矩阵/Schur 补的特征值交错（Cauchy interlacing 与 Schur complement interlacing）与零特征值重数理论，无法证明。"
+    },
+    {
+     "label": "Lemma 3.6 (Spectral Interlacing Property)",
+     "why": "引用的正是 Yangfeng 定理 3.1：半正定 Hermitian 矩阵 A 与 A/A[beta,beta] 的特征值交错 lambda_r(A) <= lambda_r(A/A[beta,beta]) <= lambda_r(A(beta,beta)) <= lambda_{r+|beta|}(A)。Mathlib 4.36 没有任何特征值交错定理，也没有 Schur 补的半正定性与谱的刻画，无法证明。"
+    },
+    {
+     "label": "Theorem 3.7 (Algebraic Properties of Kron Reduction)",
+     "why": "四条分别是：不可约性的闭包（需 Q_ac 逐元非负 + 符号/路径论证）、逐元单调性 Q_red[i,j] <= Q[i,j]（需 Q_alpha-beta Q_beta-beta^{-1} Q_beta-alpha 逐元非负）、自环与串联边的显式公式、对角元严格为正。核心仍是 M-矩阵反演正性，Mathlib 4.36 完全没有，无法证明。"
+    },
+    {
+     "label": "Theorem 3.9 (Resistive Properties of Kron Reduction)",
+     "why": "三条都直接使用有效电阻 R_ij = (e_i-e_j)^T Q^dagger (e_i-e_j)，即 Moore-Penrose 伪逆（Q^dagger、Q_red^dagger、Q_hat^dagger）。Mathlib 4.36 没有 Moore-Penrose 伪逆的定义与性质，命题无法写出。"
+    },
+    {
+     "label": "Lemma 3.10 (Alternative Derivation of the Effective Resistance)",
+     "why": "第 1) 式 (L + (delta/n) 1_{n x n})^{-1} = L^dagger + (1/delta n) 1_{n x n} 与第 2)、3) 式都含 L^dagger（无环 Laplacian 的 Moore-Penrose 伪逆）。Mathlib 4.36 无 Moore-Penrose 伪逆，命题无法写出。"
+    },
+    {
+     "label": "Lemma 3.11 (Impedance and Effective Resistance Matrix)",
+     "why": "三种情形都以 Q^dagger、L^dagger、Q_hat^dagger 表述（Q^dagger[i,j] = L^dagger[i,j] - 1/n^2 等）。Mathlib 4.36 无 Moore-Penrose 伪逆，命题无法写出。"
+    },
+    {
+     "label": "Theorem 3.12 (Equivalence of Uniformity in Effective Resistance and Kron Reduction)",
+     "why": "两种情形的结论都用有效电阻矩阵 R（由 Q^dagger 定义）表述：R_ij = 2/(|alpha| a) 与 Q_red[i,j] = -1/(2R_ij) 等。Mathlib 4.36 无 Moore-Penrose 伪逆，命题无法写出。"
+    },
+    {
+     "label": "Remark 3.13 (Physical networks and graph topologies with uniform resistance)",
+     "why": "纯物理解释性文字（理想网络的电阻均匀分布、EIT 中的应用），不含独立的数学命题；其数学内容已在 Theorem 3.12 中，而 Theorem 3.12 因 Moore-Penrose 伪逆缺失已被跳过。"
+    },
+    {
+     "label": "Lemma 3.14 (Uniform Laplacian Matrices and their Inverses)",
+     "why": "第 1) 条 Q^dagger = (1/(n^2 a))(n I_n - 1_{n x n}) 与第 3) 条（R = Q^dagger 的均匀结构）都用 Moore-Penrose 伪逆；Mathlib 4.36 无此定义。第 2) 条虽然只用普通逆，但命题是三条的合取，不能只写其中一条。"
+    },
+    {
+     "label": "Theorem 3.15 (Perturbation of the Interior Network)",
+     "why": "第 2) 条的有效电阻扰动公式含 Q^dagger（及其转置）；Mathlib 4.36 无 Moore-Penrose 伪逆，整条命题（第 1)、2) 条的合取）无法写出。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-v4.1-flash",
+    "harness": "pi",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -467510,6 +467591,34 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A3557.claim_1": {
+   "id": "A3557.claim_1",
+   "form": "A3557",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Lemma 3.8 (Sherman-Morrison Formula)",
+   "original": "Let $A,B \\in \\mbb C^{n \\times n}$ and let $A$ be non-singular. If $A+B$ is nonsingular, then $(A+B)^{-1} = A^{-1} - A^{-1}(I + BA^{-1})^{-1}BA^{-1}$. If additionally $B = \\Delta \\cdot u v^{T}$ for $\\Delta \\in \\mbb R$ and $u,v \\in \\mbb R^{n}$, then $(A+\\Delta\\cdot u v^{T})^{-1} = A^{-1} - \\frac{\\Delta}{1 + \\Delta \\cdot v^{T}A^{-1}u}\\,A^{-1}u v^{T}A^{-1}$.",
+   "plain": "Sherman-Morrison formula, both printed identities. Let n be a natural number and let A and B be complex n by n matrices. (1) If A is nonsingular and A + B is nonsingular, then the inverse of A + B equals A-inverse minus A-inverse times the inverse of (I + B times A-inverse) times B times A-inverse. (2) If in addition B equals Delta times the outer product of the real column vectors u and v (Delta a real number, u and v vectors of n real numbers), and still A + Delta u v-transpose is nonsingular, then the inverse of A + Delta u v-transpose equals A-inverse minus the scalar Delta divided by (1 + Delta times v-transpose A-inverse u), times the matrix A-inverse u v-transpose A-inverse. Formalisation: matrices are Matrix (Fin n) (Fin n) C, the transpose v-transpose A-inverse is Matrix.vecMul v A-inverse, the outer product u v-transpose is Matrix.vecMulVec u v, the scalar v-transpose A-inverse u is dotProduct v (A-inverse.mulVec u), and nonsingularity is IsUnit of the determinant, which is exactly the hypothesis needed to make the inverse Matrix.inv well behaved. The real data Delta, u, v are inserted into the complex matrix by the canonical coercion R to C, verbatim as printed. No hypothesis is added: the second identity keeps the standing hypothesis that A + B (with B = Delta u v-transpose) is nonsingular.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3557,
+    "at": "2026-12-14T06:03:56Z",
+    "module": "Audit.A3557",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
     }
    }
   }
