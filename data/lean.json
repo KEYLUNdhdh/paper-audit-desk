@@ -80693,6 +80693,77 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3673": {
+   "id": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "issue": 3673,
+   "at": "2026-12-14T10:38:41Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Theorem I",
+     "why": "第 3 页三种误差标准和通信轮数。正文 D 是距离平方，定理 V 的 D 是距离，局部步长分母又分别含 6 和 8。无法用附录的随机输出定理直接定义三条逆复杂度界而保持印刷参数及其依赖。"
+    },
+    {
+     "label": "Theorem III",
+     "why": "第 5 页没有为摘要速率直接指定初始控制量、两种控制更新选项与输出权重。选零初始化或初始梯度会改变含 NF/S 的项，不能用定理 VII 的 D̃ 擅自替换。"
+    },
+    {
+     "label": "Theorem IV",
+     "why": "第 6 页用完整算法和阈值 ε，附录 F 的 (28) 使用当前轮精确控制，(29) 还能输出轮内迭代。不同输出律和步长上限不能由同一个简化过程代表。"
+    },
+    {
+     "label": "Theorem V",
+     "why": "第 19 页先存在权重和本地步长再任取 ηg≥1，但正步长上界随 ηg 增大趋零。缺少步长是否为 ηg 的函数及各情形常数依赖范围的唯一读法，不能将量词倒置。"
+    },
+    {
+     "label": "Theorem VII",
+     "why": "第 25 页 D̃ 含可能随机的初始控制量，期望界右端未指明再取期望还是条件化。另有 (19) 两个控制公式的符号差异，尚不能唯一指定三种输出分布。"
+    },
+    {
+     "label": "Lemma 12",
+     "why": "第 26 页控制滞后的定义对 j 求和，被加项却使用 i。期望还套在控制均值外。若按自由 i 读与按全体客户平均读，服务器方差界的假设不同。"
+    },
+    {
+     "label": "Lemma 13",
+     "why": "第 27 页依赖 (19) 的两个等式。将 (18) 代入左式会额外得到两倍服务器与客户端控制之差。只用最右的随机梯度均值将改掉印刷更新。"
+    },
+    {
+     "label": "Lemma 14",
+     "why": "第 28 页漂移界依赖上一轮控制滞后，(26 页) 定义里 i 与 j 没有对应，无法忠实确定应比较某个客户还是平均滞后。"
+    },
+    {
+     "label": "Lemma 15",
+     "why": "第 30 页势函数同时涉及前后两轮控制滞后。求和下标与均值的条件层次未闭合，替换为控制误差的二阶矩会改变该势函数。"
+    },
+    {
+     "label": "Lemma 16",
+     "why": "第 31 页要同时建模服务器条件增量和无条件二阶矩。式 (19) 的控制符号与 (18) 代入值不一致，预测点历史无法按两个等号同时重建。"
+    },
+    {
+     "label": "Lemma 17",
+     "why": "第 32 页滞后量和漂移已取期望，但梯度范数仍依赖随机的上一轮状态。未找到既保持该项随机又与控制更新两个等式相容的历史过程。"
+    },
+    {
+     "label": "Lemma 18",
+     "why": "第 33 页要求滞后采样点与当前控制量共同演化。式 (19) 左式与第 31 页用历史梯度均值表示控制量的恒等式一般不相等，无法无选择地合并。"
+    },
+    {
+     "label": "Lemma 19",
+     "why": "第 34 页势函数包含跨轮滞后与抽样更新。采用 (19) 左端、(19) 末端、或算法 1 的更新会得到不同的联合分布，单独形式化最后的标量递推会遗漏算法假设。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "CODEX_THREAD_ID",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -549122,6 +549193,471 @@
      "harness": "codex",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A3673.claim_1": {
+   "id": "A3673.claim_1",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 1",
+   "original": "pp.14–15 · Ψ_R = Õ(μd₀ exp(−μηmax R)+c/(μR)), wᵣ=(1−μη)^{1−r}.",
+   "plain": "任意非负序列、μ>0、0<m≤1/μ、c≥0 和 R≥1/(2mμ)。将 r 从 1 平移到 0，保留 R+1 项。按证明调参所用比值，以 1+log(max(1,μ²Rd₀/c)) 的固定次幂表示可隐藏的对数，c=0 时用 1。按证明取单侧上界，权重有限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3673.claim_2": {
+   "id": "A3673.claim_2",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 2",
+   "original": "p.15 · Ψ_R ≤ d₀/[ηmax(R+1)] + 2√(c₁d₀)/√(R+1) + 2(d₀/(R+1))^(2/3)c₂^(1/3).",
+   "plain": "任意非负 d、步长上限、c 与轮数。原文量词写 c 而式中写 c₁,c₂，保留 c 并按随后分情况计算将两系数读为任意非负数。权重全为 1。分母要求正步长。反例取上限 1、R=1、d 恒零、两系数为 1，避免零分母。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3673.claim_3": {
+   "id": "A3673.claim_3",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 3",
+   "original": "p.16 · ‖u+v‖² ≤ (1+a)‖u‖²+(1+1/a)‖v‖², ‖Σvᵢ‖² ≤ τΣ‖vᵢ‖².",
+   "plain": "任意维数、有限向量族、两个任意下标及任意 a>0。两条不等式合为一个合取。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3673.claim_4": {
+   "id": "A3673.claim_4",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 4",
+   "original": "p.16 · E‖ΣΞᵢ‖² ≤ ‖Σξᵢ‖²+τ²σ². Conditional case: E‖ΣΞᵢ‖² ≤ 2‖Σξᵢ‖²+2τσ².",
+   "plain": "一般概率空间上的有限维实内积空间向量。第一部分用无条件均值，第二部分用既往变量生成的 σ 代数及事件积分等式定义条件均值。原文指出 ξᵢ 可以随机，右侧没有外层期望，按几乎处处比较。反例只否定第二部分，因此否定合取。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3673.claim_5": {
+   "id": "A3673.claim_5",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 5",
+   "original": "p.17 · ⟨∇h(x),z−y⟩ ≥ h(z)−h(y)+(μ/4)‖y−z‖²−β‖z−x‖².",
+   "plain": "对任意 x,y,z，梯度满足 A3 和 A5，μ≥0，β>0。由梯度沿线段的导数估计推出二次上界，不把该上界作为额外前提。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3673.claim_6": {
+   "id": "A3673.claim_6",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 6",
+   "original": "p.17 · ‖x−η∇h(x)−y+η∇h(y)‖² ≤ (1−μη)‖x−y‖².",
+   "plain": "在引理 5 同一组光滑与凸性条件下，0≤η≤1/β。证明由函数值的上下界推出梯度内积估计，再展开平方范数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3673.claim_7": {
+   "id": "A3673.claim_7",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 7",
+   "original": "pp.19–20 · E‖xʳ−x*‖² ≤ (1−μt/2)E‖xʳ⁻¹−x*‖²+t²σ²/(KS)+(1−S/N)4t²G²/S−t(Ef(xʳ⁻¹)−f*)+3βtℰᵣ.",
+   "plain": "t=Kηgηl。保留 A1 两种形式、A3–A5、统一抽取 S 个客户端以及式 (10)(11)。按第 20 页脚注把 Eᵣ 读成已知第 r 轮后的条件期望，ℰᵣ 按 k=1,…,K。随机量的比较取几乎处处。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已把服务器增量展开成局部梯度和，核对了 K=S=N=1 时的光滑下降项。一般抽样还须消去跨客户协方差，并统一条件漂移和无条件均方项。单客户端检验不足以证明或否定原式。"
+  },
+  "A3673.claim_8": {
+   "id": "A3673.claim_8",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 8",
+   "original": "p.21 · 3βtℰᵣ ≤ (2t/3)(E[f(xʳ⁻¹)]) − f(x*) + t²σ²/(2Kηg²)+18βt³G².",
+   "plain": "按引理 7 定义本地路径和条件漂移。式子使用全部客户的本地更新，不含服务器的抽样求和。印刷式的 −f(x*) 在系数括号之外。恒为 1 的损失和零梯度满足全部条件，漂移为零，右侧为负。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3673.claim_9": {
+   "id": "A3673.claim_9",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 9",
+   "original": "p.23 · xʳ ≥ xʳ⁻¹(1−2μηᵣ)^K + ηᵣGΣ_{t<K}[1−(1−2μηᵣ)^t]/2 ⇒ xʳ ≥ c min(x₀,G/(μR)).",
+   "plain": "依 D.4 取正初值、正 G 和 μ、K≥2、0<ηᵣ≤1/μ。c 在步长序列之前选取，1≤r≤R。只审计引理给出的递推下界。取 K=3、步长和其余参数为 1，第一轮取零，其余取 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3673.claim_20": {
+   "id": "A3673.claim_20",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 20",
+   "original": "pp.36–37 · E‖∇f(xₖ)‖² ≤ N⁻¹Σ‖∇f(Eyᵢₖ)‖² + N⁻²ΣE‖∇f(yᵢₖ)‖².",
+   "plain": "固定轮前历史，P 是该轮新样本的分布。梯度仿射刻画二次函数，使用 (28) 的当前点全梯度校正，按 (29) 平均，所有客户端参与。保留 N 和 N² 两个分母。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已将二次梯度分成均值项和中心项，均值项可直接用引理 3。余下需从种子独立推出整条客户端随机路径独立，再将中心内积逐项积分为零。手算 N=1 没有给出反例。"
+  },
+  "A3673.claim_21": {
+   "id": "A3673.claim_21",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 21",
+   "original": "p.37 · N⁻¹Σ ξᵢₖʳ ≥ Eᵣ₋₁ f(xₖʳ)−f(x*), N⁻¹Σ ξ̃ᵢₖʳ ≥ f(Eᵣ₋₁ xₖʳ)−f(x*).",
+   "plain": "印刷求和上限为小写 n，依 (29) 的客户总数读作 N。固定轮前历史，任意客户端向量族。δ 弱凸写作对每个中心加 δ/2 倍平方距离后凸。ξ̃ 中均值向量已在轮前确定，重复条件期望仍为该常量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3673.claim_22": {
+   "id": "A3673.claim_22",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 22",
+   "original": "p.38 · Eᵣ₋₁,ₖ₋₁‖yᵢₖ−x‖² ≤ (1+1/(2K))‖yᵢ,ₖ₋₁−x‖²+7Kη²‖∇f(yᵢ,ₖ₋₁)‖²+η²σ².",
+   "plain": "固定一步前的历史，x 为轮起点、y 为上一步客户端向量。显式代入 (28) 和 A4。二次函数的梯度差将 A2 的谱范数与下界写成对所有向量差的约束。步长限制用乘法表达，δ=0 不产生除零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3673.claim_23": {
+   "id": "A3673.claim_23",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 23",
+   "original": "p.38 · η ≤ max(1/(2δK),1/β). E f(xʳ)−f(E xʳ) ≤ 3Kβσ²/N, or βσ²Σ_{j<K}(1−μη)^j/N under A3.",
+   "plain": "固定轮前历史。第一条对所有二次函数成立的断言和强凸时的第二条合取。按原式用 max，等价为两个步长上界至少满足一个。单客户一步、β=σ=1、δ=1/8、η=4 时，样本损失为 t²/2±t，第一条两边的差额上界不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "refute_claim_23",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3673.claim_24": {
+   "id": "A3673.claim_24",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 24",
+   "original": "p.39 · ξₖ ≤ (1−μη/6)ξₖ₋₁−(η/6)E‖∇f(yₖ₋₁)‖²+7βη²σ². ξ̃ uses ∇f(Eyₖ₋₁) and no noise term.",
+   "plain": "给定历史，定义每个客户端的两个势函数，保留三项步长限制、当前校正和两个下降式。a 是附录 F 的二次函数中心。非强凸时 μ=0 令最后一个步长限制自动成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已用引理 22 核对漂移系数，并分开随机路径和均值路径。仍需在同一步中吸收 Hessian 差的交叉项，尤其第二个势函数不能直接带入方差项。单客户确定性二次式未得到反例。"
+  },
+  "A3673.claim_25": {
+   "id": "A3673.claim_25",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma 25",
+   "original": "p.40 · (η/6)Σ wₖ Eᵣ₋₁‖∇f(xₖʳ)‖² ≤ f(Eᵣ₋₂xʳ⁻¹)−f*−w_K(f(Eᵣ₋₁xʳ)−f*)+Σwₖ8ησ²/N.",
+   "plain": "固定 r−2 轮历史，使用同一抽样律的两次独立抽样，先更新 Y，再以第一轮结果为起点更新 Z。式中条件期望保留两个时点，按第一轮结果几乎处处比较。取单客户端单步，噪声 −1 和 399 的概率分别为 399/400 和 1/400。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "refute_claim_25",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3673.claim_26": {
+   "id": "A3673.claim_26",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Theorem II",
+   "original": "p.4 · K≥2, σ=0, N=S, f(xʳ)−f(x*) ≥ Ω(G²/(μR²)).",
+   "plain": "任意正 G、μ，存在光滑强凸客户函数、A1 参数和非最优起点。等权、全参与、精确梯度，每轮 K 步。按正文指向的 D.4 采用 ηg=1、同轮步长相同且至多 1/μ。Ω 读成统一正倍数，1≤r≤R。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "直接检验 D.4 展示的函数后发现第二个客户为线性，不能满足逐客户正强凸。改为二次扰动会改变精确迭代式。引理 9 的反例只满足其单侧递推，并非所有 FedAvg 轨迹，不能据此否定存在性下界。"
+  },
+  "A3673.claim_27": {
+   "id": "A3673.claim_27",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Theorem VI",
+   "original": "p.22 · A1, A6 ⇒ f(xʳ)−f(x*) ≥ Ω(min(f(x⁰)−f(x*),G²/(μR²))).",
+   "plain": "按 D.4 的确定性全参与下界场景量化正 G、μ，选择一组强凸损失和具有正误差的起点，再任取非自适应的客户凸组合权重及各轮正步长。与正文定理 II 不同，取初始误差和速率的较小者。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已将本地 K 步和凸组合精确写成迭代。由二客户公式直接比较 α 和 1/2 时，漂移项方向依赖权重与梯度符号，尚不能给出对所有固定权重成立的同一实例。也未证出任意实例都能被某种权重破坏。"
+  },
+  "A3673.claim_28": {
+   "id": "A3673.claim_28",
+   "form": "A3673",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Theorem VIII",
+   "original": "p.36 · Theorem VIII, (28)–(29). E‖∇f(x̄)‖² ≤ Õ(βσ²/(μRKN)+μD²e^(−μRK/(20β+44δK+20μK))) or O(σ√(βF)/√(RKN)+(β+δK)F/(RK)).",
+   "plain": "保留两分支，ηg=1、全参与、A2/A4/A5，D 按附录 V 取初距，Õ 取各正尺度对数的多项式。依第 41 页均匀概率 1/(KR) 和引理 25 的求和范围，输出从每轮第 1 至 K 步选取，ηl>0。一般凸分支按印刷 R≥1 的统一界理解，b 是迭代值下界。反例取最优起点、带噪梯度和 R=K=N=1。若允许第零步或只断言渐近界，该反例不适用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3673,
+    "at": "2026-12-14T10:38:41Z",
+    "module": "Audit.A3673",
+    "name": "refute_claim_28",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
     }
    }
   }
