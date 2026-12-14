@@ -765,6 +765,108 @@
   "at": "2026-12-18T07:46:05Z"
  },
  {
+  "paper": "2501.15444",
+  "sev": "轻微",
+  "title": "Proposition 4.3",
+  "text": "照印刷版：一般 k，界在 ℚ 中陈述。字面反例 n=1、k=1、f=2，集 {[1],[-1]} 两两 unbiased，第一界右端为 0，2≤0 为假。出处 [Corollary 10, BKR] 应有额外假设（如 n≥2），印刷版未写。已 refute。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2606.claim_11",
+  "issue": 2606,
+  "at": "2026-12-14T11:09:38Z"
+ },
+ {
+  "paper": "1504.08055",
+  "sev": "笔误",
+  "title": "Example 2.2 (1)",
+  "text": "照印刷版：对所有 n≥1 和所有 k ≤ n-1 断言 ι_k(K_n)=1 且 ι_k(\\bar{K_n})=0。按论文自己的定义（Example 2.1(3)：{K_{1,k+1}}-isolating 等价于剩余点集最大度 ≤ k），K_n 里 R(S) 诱导 K_{n-|S|}，故 ι_k(K_n) 是使 n-|S|-1 ≤ k 的最小 |S|，即 ι_k(K_n)=n-1-k（k<n 时；k≥n-1 时为 0）。所以印刷版的「=1」只在 k=n-2 时成立（n=1,k=0 时 ι_0(K_1)=0；n=4,k=0 时 ι_0(K_4)=3，都不是 1）。本命题照印刷版写（k ≤ n-1 时 =1），故为假；反例取 n=2,k=1：K_2 的最大度为 1 ≤ k，空集已是 1-isolating，ι_1(K_2)=0。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3276.claim_3",
+  "issue": 3276,
+  "at": "2026-12-14T11:09:38Z"
+ },
+ {
+  "paper": "2501.01178",
+  "sev": "笔误",
+  "title": "Theorem 4 proof, filter for 3k+2 as printed",
+  "text": "右侧仍未出现 x。取 n=1、x=0 得 0 和 3。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3306.claim_26",
+  "issue": 3306,
+  "at": "2026-12-14T11:09:38Z"
+ },
+ {
+  "paper": "1806.08855",
+  "sev": "轻微",
+  "title": "Appendix, Section 9.2, Item B",
+  "text": "按原文印刷版形式化：取 c = 1.666、δ = 10⁻⁶，对 10 < k ≤ 20000 及 ρ₁=ρ₂=0, ρ₃=1/8, ρ_j=1 (4 ≤ j ≤ k-1)，式 (26)-(27) 满足 0.028-相容性且修改右端后的式 (28) 满足 0.004-稳健性。按印刷版该结论不成立（已证伪）：在 k = 11 处式 (26)-(27) 的相容边距仅约 0.00686（经严格多项式上界证得 ≤ 0.00830 < 0.028）。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3526.claim_32",
+  "issue": 3526,
+  "at": "2026-12-14T11:09:38Z"
+ },
+ {
+  "paper": "1408.1288",
+  "sev": "轻微",
+  "title": "Proposition 2.3 (printed)",
+  "text": "照印刷版的字面量词，只取 r≥1（r=0 时印刷式 n/r 无定义、Lean 里靠 n/0=0 与 0^0=1 的默认值才成立，故排除并在命题里保留 r>n 的情形；n 不限）。论文只在 r≤n 下使用 C(n,r)，但印刷版没有这个限制：r>n≥1 时左边 (n/r)^r>0 而 C(n,r)=0，第一条不等式不成立 → 附反例证伪（refute_claim_4，n=1,r=2）。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3624.claim_4",
+  "issue": 3624,
+  "at": "2026-12-14T11:09:38Z"
+ },
+ {
+  "paper": "1603.01887",
+  "sev": "笔误",
+  "title": "Claim 4.5 (Higher-order Taylor remainder bound in Lemma 4.3 Case II, as printed)",
+  "text": "在 Lemma 4.3 Case II 全部假设（含 0 < τ ≤ 1/4 与 |λ| < 1/(8√τ)）下按印刷形式化为两条不等式的合取。该陈述按印刷形式为假：第二条不等式中 33 + 32 = 65 > 55！取单点分布 α = Unit, D = D' = D'' = 1, τ = τ_1 = τ_2 = 1/4, μ_1 = μ_2 = 0, λ = 1/8（满足 |1/8| < 1/(8√(1/4)) = 1/4 及全部假设），第二条不等式退化为 65 · (1/4)^{2.5} · (1/8)² ≤ 55 · (1/4)^{2.5} · (1/8)²，矛盾。注意这不影响主引理 Lemma 4.3 的正确性（claim_24 已绕过该有误中间引理直接证毕）。附 refute_claim_26。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3633.claim_26",
+  "issue": 3633,
+  "at": "2026-12-14T11:09:38Z"
+ },
+ {
   "paper": "1811.07679",
   "sev": "笔误",
   "title": "Theorem 2.4, PDF p. 6, mesh pattern 12",
