@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
-namespace Audit.A3663s9
+namespace Audit.A3748s9
 
 structure LinearCode (F : Type) [Field F] where
   n : Nat
@@ -37,4 +37,4 @@ def claim_1 : Prop :=
             ∀ j, j ∈ R →
               ∀ l : Fin C.k, coeff j * C.points j l = C.points i l
 
-end Audit.A3663s9
+end Audit.A3748s9
