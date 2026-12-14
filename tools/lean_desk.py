@@ -817,14 +817,21 @@ def apply_ai(s, v, write=False):
         return notes
     if kind == 'appeal':
         a = c.get('appeal') or {}
-        a['tries'] = a.get('tries', 0) + n
-        if v.get('error') or a.get('status') != 'open' or c['status'] != 'disputed':
+        if a.get('status') != 'open' or c['status'] != 'disputed' or v.get('issue', a['issue']) != a['issue']:
             return notes
-        r = v.get('review') or {}
-        missing = [k for k in CHECKLIST if (r.get('checklist') or {}).get(k) is not True]
+        a['tries'] = a.get('tries', 0) + n
+        r = v['review'] if isinstance(v.get('review'), dict) else {}
+        ok = ai_says_ok(r, c)
+        problem = r.get('verdict') == 'problem' and isinstance(r.get('note'), str) and r['note'].strip()
+        if v.get('error') or not (ok or problem):
+            # 模型漏答、格式无效都不是维持原判。用尽重试后允许重新申请，不记审核记录。
+            if not _ai_retryable(a):
+                c.pop('appeal')
+                retry = f'python3 desk.py appeal {c["id"]} --wait --json'
+                notes.append((a['issue'], f'复审未取得有效结论，不占用复审机会。请重新运行 `{retry}`。' +
+                              result_tag('ai-appeal', 'fault', next=retry)))
+            return notes
         readback = r.get('readback') if isinstance(r.get('readback'), str) else ''
-        ok = (r.get('verdict') == 'ok' and not missing and len(readback.strip()) >= READBACK_MIN
-              and squash(readback) != squash(c.get('plain')))
         c['reviews'].append(dict(user=AI_USER, issue=a.get('issue'), verdict='ok' if ok else 'problem', appeal=True,
                                  note=str(r.get('note', ''))[:1000], readback=readback[:1000], at=ci.now()))
         a['status'] = 'upheld' if ok else 'rejected'
@@ -986,7 +993,9 @@ def apply_screen(v, n=1):
 
 def ai_says_ok(r, c):
     """审计台 AI 的一份审核算不算有效的 ok（和复审同一条线：清单全过、有自己的复述）。"""
-    missing = [k for k in CHECKLIST if (r.get('checklist') or {}).get(k) is not True]
+    if not isinstance(r.get('checklist'), dict):
+        return False
+    missing = [k for k in CHECKLIST if r['checklist'].get(k) is not True]
     readback = r.get('readback') if isinstance(r.get('readback'), str) else ''
     return (r.get('verdict') == 'ok' and not missing and len(readback.strip()) >= READBACK_MIN
             and squash(readback) != squash(c.get('plain')))
