@@ -82614,6 +82614,87 @@
    "version": "v2",
    "skipped": [],
    "second_of": "A3358.claim_49"
+  },
+  "A3688": {
+   "id": "A3688",
+   "paper": "0912.3599",
+   "user": "jingyi0818",
+   "issue": 3688,
+   "at": "2026-12-14T11:36:51Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 1.1 (main theorem, square and rectangular cases)",
+     "why": "概率型渐近结论：支撑集均匀随机取自基数为 m 的集合，断言存在未给出数值的常数 c、rho_r、rho_s 使 PCP 以概率至少 1-c*n^{-10} 精确恢复。忠实写出需形式化有限集上的均匀分布、事件概率 >= 1-c*n^{-10}，以及相干性 incoherence (1.2)-(1.3)、切空间投影 P_T、核范数与秩界 rank(L0)<=rho_r*n*mu^{-1}*(log n)^{-2}；Mathlib v4.36.0 无核范数/矩阵 Bernstein 浓度不等式/相干性投影库，常数亦未指定，无法在有限篇幅内忠实写出并证明。"
+    },
+    {
+     "label": "Theorem 1.2 (matrix completion from corrupted data)",
+     "why": "概率型渐近结论：Omega_obs 均匀随机基数 m=0.1*n^2、每个观测项以概率 tau 独立损坏，断言存在常数 c、rho_r、tau_s 使 PCP 以概率 >=1-c*n^{-10} 精确恢复。需形式化独立 Bernoulli 损坏模型、投影 P_{Omega_obs}、相干性条件与核范数；Mathlib 无相应概率-矩阵浓度框架，常数未给出，无法忠实写出证明。"
+    },
+    {
+     "label": "Theorem 2.3 (derandomization of random signs)",
+     "why": "关于两类随机模型（符号 i.i.d.±1 且位置服从 Ber(2*rho_s)，与符号固定且位置服从 Ber(rho_s)）成功概率相等/不减的结论。需构造 Hadamard 积的耦合 S0'=Delta∘(|S|∘E) 并证明与 S0 同分布，依赖概率分布相等、独立随机变量与高概率语义；Mathlib 缺少所需随机矩阵耦合与去随机化框架，无法忠实表达。"
+    },
+    {
+     "label": "Lemma 2.4 (dual certificate sufficient condition)",
+     "why": "确定性对偶证书充分条件：假设 ||P_Omega P_T||<1，若存在 (W,F) 满足 UV*+W=lambda(sgn(S0)+F)、P_T W=0、||W||<1、P_Omega F=0、||F||_infty<1，则 (L0,S0) 是 (1.1) 的唯一解。证明依赖核范数在 L0 处的次梯度表征（nuclear norm subdifferential: {UV*+W0 | P_T W0=0, ||W0||<=1}）与切空间投影 P_T、支撑投影 P_Omega、算子范数；Mathlib v4.36.0 完全没有次梯度/次微分与核范数理论，P_T 投影 API 亦无，无法忠实写出证明。文中附注 ||P_Omega P_T||<1 等价于 Omega交T={0}，同样依赖这些缺失定义。"
+    },
+    {
+     "label": "Lemma 2.5 (relaxed dual certificate)",
+     "why": "确定性对偶证书充分条件：假设 ||P_Omega P_T||<=1/2 且 lambda<1，若存在 (W,F,D) 满足 UV*+W=lambda(sgn(S0)+F+P_Omega D)、P_T W=0、||W||<=1/2、P_Omega F=0、||F||_infty<=1/2、||P_Omega D||_F<=1/4，则 (L0,S0) 唯一。证明依赖核范数次梯度、切空间投影 P_T 与 Frobenius 范数的分解不等式；Mathlib 无次梯度/次微分、核范数与 P_T 投影理论，无法忠实写出证明。"
+    },
+    {
+     "label": "Theorem 2.6 (sampling of projections, from reference [8] Thm 4.1)",
+     "why": "高概率算子范数集中不等式：Omega_0~Ber(rho_0) 时 ||P_T - rho_0^{-1} P_T P_{Omega_0} P_T|| <= epsilon，条件 rho_0 >= C_0*epsilon^{-2}*mu*r*log n / n，含未指定的数值常数 C_0 与高概率语义。需切空间投影 P_T、算子范数、Bernoulli 采样与矩阵浓度（ epsilon-net / Bernstein），Mathlib 均无，无法忠实写出证明。"
+    },
+    {
+     "label": "Corollary 2.7 (bound on ||P_Omega P_T||^2)",
+     "why": "概率型结论：Omega~Ber(rho) 时 ||P_Omega P_T||^2 <= rho + epsilon，条件 1-rho >= C_0*epsilon^{-2}*mu*r*log n / n。依赖定理 2.6 的高概率投影浓度、P_T 投影与算子范数；Mathlib 缺少这些对象与浓度不等式，无法忠实形式化证明。"
+    },
+    {
+     "label": "Lemma 2.8 (golfing scheme bounds on W^L)",
+     "why": "三个高概率范数界：(a)||W^L||<1/4、(b)||P_Omega(UV*+W^L)||_F<lambda/4、(c)||P_{Omega^perp}(UV*+W^L)||_infty<lambda/4，其中 W^L 由 (2.5) 的 golfing scheme 递归 Y_j=Y_{j-1}+q^{-1} P_{Omega_j} P_T (UV*-Y_{j-1}) 定义，Omega_j 是 Bernoulli 采样。需形式化递归构造、随机投影、Frobenius/integral/算子三种范数及 Bernstein 浓度，Mathlib 无相应框架，无法忠实写出证明。"
+    },
+    {
+     "label": "Lemma 2.9 (bounds on W^S)",
+     "why": "高概率范数界：(a)||W^S||<1/4、(b)||P_{Omega^perp} W^S||_infty<lambda/4，其中 W^S=lambda*P_{T^perp}(P_Omega-P_Omega P_T P_Omega)^{-1} sgn(S0) 由 Neumann 级数 (2.7) 定义，且 S0 符号 i.i.d. 对称。需逆算子/Neumann 级数、P_T 投影、随机符号与浓度不等式，Mathlib 无对应理论，无法忠实写出证明。"
+    },
+    {
+     "label": "Lemma 3.1 (sup-norm concentration for fixed Z in T)",
+     "why": "高概率不等式：Z in T 固定、Omega_0~Ber(rho_0) 时 ||Z-rho_0^{-1} P_T P_{Omega_0} Z||_infty <= epsilon ||Z||_infty，条件 rho_0 >= C_0*epsilon^{-2}*mu*r*log n / n，含未指定常数 C_0。证明用 Bernstein 不等式（在附录）。需 P_T 投影、逐元素上确界范数与 Bernoulli 浓度，Mathlib 缺少，无法忠实写出证明。"
+    },
+    {
+     "label": "Lemma 3.2 (operator norm bound for random sampling, from reference [8] Thm 6.3)",
+     "why": "高概率不等式：Z 固定、Omega_0~Ber(rho_0) 时 ||(I-rho_0^{-1} P_{Omega_0})Z|| <= C_0' sqrt(n log n / rho_0) ||Z||_infty，含未指定常数 C_0' 与高概率语义。需随机采样算子范数浓度，Mathlib 无相应定理，无法忠实写出证明。"
+    },
+    {
+     "label": "Lemma 7.1 (dual certificate for incomplete corrupted data)",
+     "why": "确定性对偶证书充分条件：假设 ||P_{Gamma^perp} P_T||<1，若存在 (W,F) 满足 UV*+W=lambda(sgn(S0')+F)、P_T W=0、||W||<1、P_{Gamma^perp} F=0、||F||_infty<1，则 (L0,S0') 是唯一解。证明依赖核范数的次梯度表征（subdifferential of nuclear norm at L0）与 Frobenius/算子/核三种矩阵范数；Mathlib v4.36.0 完全没有次梯度/次微分与核范数理论，无法忠实写出证明。"
+    },
+    {
+     "label": "Lemma 7.2 (relaxed dual certificate for incomplete data)",
+     "why": "确定性对偶证书充分条件：假设对所有 M 有 ||P_T P_{Gamma^perp} M||_F <= n ||P_{T^perp} P_{Gamma^perp} M||_F 且 lambda>4/n，若存在 (W,F,D) 满足 UV*+W+P_T D=lambda(sgn(S0')+F) 及一组范数界，则 (L0,S0') 唯一。证明依赖核范数次梯度与切空间投影 P_T 的 API；Mathlib 无次梯度/次微分与核范数理论，无法忠实写出证明。"
+    },
+    {
+     "label": "Lemma 7.3 (Lemma 7.2 hypothesis holds whp)",
+     "why": "高概率结论：在定理 1.2 假设下，||P_T P_{Gamma^perp} M||_F <= n ||P_{T^perp} P_{Gamma^perp} M||_F 对所有 M 以高概率成立。证明用定理 2.6 的随机投影浓度、P_T 投影与 Frobenius 范数；Mathlib 缺相应投影 API 与浓度不等式，无法忠实写出证明。"
+    },
+    {
+     "label": "Theorem 1.1, rectangular-case extension",
+     "why": "矩形情形 n1 x n2 的结论：lambda=1/sqrt(n_(1))、概率 >=1-c*n_(1)^{-10}、条件 rank(L0)<=rho_r*n_(2)*mu^{-1}*(log n_(1))^{-2} 且 m<=rho_s*n1*n2。与主定理同因：需随机均匀支撑、相干性、切空间投影、核范数与未指定数值常数，Mathlib 无相应定义，无法忠实写出证明。"
+    },
+    {
+     "label": "Theorem 1.2, rectangular-case extension",
+     "why": "矩形情形结论：lambda=1/sqrt(0.1*n_(1))、m=0.1*n1*n2、概率 >=1-c*n_(1)^{-10}。与定理 1.2 主情形同因：需独立 Bernoulli 损坏、相干性、切空间投影、核范数与随机矩阵浓度，Mathlib 无相应定义，无法忠实写出证明。"
+    }
+   ],
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -561216,6 +561297,34 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3688.claim_1": {
+   "id": "A3688.claim_1",
+   "form": "A3688",
+   "paper": "0912.3599",
+   "user": "jingyi0818",
+   "label": "Theorem 2.2 (elimination theorem)",
+   "original": "Suppose the solution to (1.1) with input data M0 = L0 + S0 is unique and exact, and consider M0' = L0 + S0', where S0' is a trimmed version of S0 (Definition 2.1: supp(S0') subset of supp(S0) and S0'_{ij} = S0_{ij} whenever S0'_{ij} != 0). Then the solution to (1.1) with input M0' is exact as well.",
+   "plain": "把 PCP (1.1) 的目标函数写成 f(L) + lam*g(S)，其中 f 是核范数 ||L||_*（奇异值之和）、g 是矩阵逐元素绝对值之和 ||S||_1、lam>=0。前提：对输入 M0=L0+S0，最优解唯一且恰为 (L0,S0)——写成对所有 L+S=L0+S0 有 f(L)+lam*g(S) >= f(L0)+lam*g(S0)，且取等时 L=L0、S=S0。S0' 是 S0 的 trimmed 版本（非零处取值相同，因而支撑包含于 S0 的支撑）。结论：对输入 M0'=L0+S0'，最优值在 (L0,S0') 处取到，且任何取等的解都满足 L=L0、S=S0'。证明只用 ||.||_1 的三角不等式、支撑不交时的可加性 g(S0)=g(S0')+g(S0-S0')、以及最优性与唯一性；核范数 f 只作为任意函数出现，不需其任何性质，故命题对一般 f 也成立（比原文更强，非弱化）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "jingyi0818",
+    "issue": 3688,
+    "at": "2026-12-14T11:36:51Z",
+    "module": "Audit.A3688",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
