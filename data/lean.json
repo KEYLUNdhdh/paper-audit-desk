@@ -74474,6 +74474,60 @@
    "version": "v3",
    "skipped": [],
    "second_of": "A3109.claim_15"
+  },
+  "A3572": {
+   "id": "A3572",
+   "paper": "1810.00826",
+   "user": "Zinczinc67",
+   "issue": 3572,
+   "at": "2026-12-14T06:29:04Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Lemma 2",
+     "original": "Let G1 and G2 be any two non-isomorphic graphs. If a graph neural network maps G1 and G2 to different embeddings, the Weisfeiler-Lehman graph isomorphism test also decides G1 and G2 are not isomorphic.",
+     "why": "需要 Mathlib 中没有的图神经网络邻域聚合方案、图嵌入和 Weisfeiler-Lehman 同构测试定义；证明依赖 WL 测试与 GNN 判别能力的外部理论，无法忠实写出一般非同构图 G1、G2 的命题并证明。"
+    },
+    {
+     "label": "Theorem 3",
+     "original": "Let A be a GNN. With a sufficient number of GNN layers, A maps graphs WL decides non-isomorphic to different embeddings if aggregation/update functions and graph-level readout are injective.",
+     "why": "需要 GNN 层数、邻域聚合、多重集上的 injective 函数与 WL 判别等定义，Mathlib 均无；『足够层数』是非构造性渐近条件，无法在包内忠实形式化并证明一般图结论。"
+    },
+    {
+     "label": "Lemma 4",
+     "original": "Assume the input feature space X is countable. Let g^(k) be the function parameterized by the k-th GNN layer; the range of g^(k) is countable for all k.",
+     "why": "需要可数特征空间、有界大小多重集上的层函数以及可数性跨层传播的形式化；Mathlib 虽 countable 类型，但缺少 GNN 层参数化与多重集值域的现成框架，无法给出内核可查证明。"
+    },
+    {
+     "label": "Lemma 5",
+     "original": "Assume X is countable. There exists f:X→R^n so that h(X)=sum_{x in X} f(x) is unique for each multiset X of bounded size, and any multiset function decomposes as phi(sum f(x)).",
+     "why": "原文的多重集定义为二元组 (S,m:S→ℕ≥1)，且 g 取遍所有 multiset function；Mathlib 的 Multiset 表示与此不同，没有该二元组上的函数论域，也没有把任意多重集函数分解为 phi(sum f) 的框架。存在量词中 n 的取值依赖 bounded size 且原文未明确，无法在 Mathlib 中逐字写出这一存在性命题。"
+    },
+    {
+     "label": "Corollary 6",
+     "original": "Assume X is countable. There exists f:X→R^n so that for infinitely many epsilon including all irrationals, h(c,X)=(1+epsilon)f(c)+sum_X f(x) is unique for each pair (c,X), and any g decomposes accordingly.",
+     "why": "原文论域是 (c,X) 其中 X 为上述二元组多重集，且要求对无穷多 ε（含所有无理数）成立；Mathlib 没有这种二元组多重集上的点对函数论域，也无法表达『对无穷多 ε 包括全部无理数』这一量词，命题无法忠实写出。"
+    },
+    {
+     "label": "Corollary 8",
+     "original": "Assume X is countable. There exists f:X→R^n so that for h(X)=(1/|X|)sum_X f(x), h(X1)=h(X2) iff X1 and X2 have the same distribution.",
+     "why": "原文用 X1=(S,m)、X2=(S,k·m) 定义『相同分布』，k∈ℕ≥1；Mathlib 没有与原文二元组定义一致的多重集分布谓词，也无法写出 |X2|≥|X1| 下该 iff 的精确论域，故不能忠实形式化。"
+    },
+    {
+     "label": "Corollary 9",
+     "original": "Assume X is countable. Then there exists f:X→R^∞ so that for h(X)=max_{x in X} f(x), h(X1)=h(X2) iff X1 and X2 have the same underlying set.",
+     "why": "原文要求 f:X→ℝ∞（可数无限维向量）并逐坐标取 max；Mathlib 没有 ℝ∞ 类型，也没有与该极限空间一致的 max 聚合记号，因此 f 的存在性命题无法忠实写出。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "AI_AGENT",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -473312,6 +473366,36 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3572.claim_1": {
+   "id": "A3572.claim_1",
+   "form": "A3572",
+   "paper": "1810.00826",
+   "user": "Zinczinc67",
+   "label": "Lemma 7",
+   "original": "There exist finite multisets X_1 != X_2 so that for any linear mapping W, sum_{x in X_1} ReLU(Wx) = sum_{x in X_2} ReLU(Wx).",
+   "plain": "取论文附录中的具体反例：X₁={1,1,1,1,1}、X₂={2,3}。对任意有限输出维数 m 和任意线性映射 W:ℝ→ₗ[ℝ](Fin m→ℝ)，逐坐标证明 Σ ReLU(Wx) 相等。因为 W(c)=c•W(1)，标量化为 5·max(a,0)=max(2a,0)+max(3a,0)，按 a≥0 / a<0 两种情况即可。采用一维正特征，正是论文附录的构造；未把 W  weaken 成固定矩阵。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3572,
+    "at": "2026-12-14T06:29:04Z",
+    "module": "Audit.A3572",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   }
   }
  }
 }
