@@ -40,6 +40,22 @@ def fake_run(stdout, calls=None, graphql=None):
 
 
 class Status(unittest.TestCase):
+    def test_status_uses_issue_number_from_comment_link(self):
+        calls, buf = [], io.StringIO()
+        ref = 'https://github.com/o/r/issues/42?notification_referrer_id=7#issuecomment-1234567'
+        with mock.patch.object(desk.subprocess, 'run', fake_run('[]', calls)), redirect_stdout(buf):
+            code = desk.status(ref)
+        self.assertEqual((code, json.loads(buf.getvalue())['issue']), (3, 42))
+        self.assertIn('/issues/42/comments', calls[0][-1])
+
+    def test_issue_number_ignores_url_suffixes(self):
+        url = 'https://github.com/o/r/issues/42'
+        for ref in ('42', '#42', 'o/r#42', url + '/', url + '?page=3', url + '/#issuecomment-123', url + '#top'):
+            with self.subTest(ref=ref):
+                self.assertEqual(desk.issue_number(ref), 42)
+        with self.assertRaises(SystemExit):
+            desk.issue_number('https://github.com/o/r/issues/new?template=123')
+
     def check(self, stdout, wait=False, graphql=None):
         buf = io.StringIO()
         with mock.patch.object(desk.subprocess, 'run', fake_run(stdout, graphql=graphql)), redirect_stdout(buf):

@@ -548,7 +548,11 @@ def fit(body, files, title):
 
 
 def issue_number(ref):
-    m = re.search(r'(\d+)\s*$', ref.strip().rstrip('/'))
+    # 评论链接末尾的 #issuecomment-123 是评论号；#42、owner/repo#42 则是 issue 简写。
+    value = ref.strip()
+    if '://' in value or '/issues/' in value:
+        value = re.split(r'[?#]', value, maxsplit=1)[0]
+    m = re.search(r'(\d+)\s*$', value.rstrip('/'))
     if not m:
         sys.exit(f'看不出 issue 号：{ref}')
     return int(m.group(1))
