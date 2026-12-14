@@ -227,7 +227,7 @@ export default function Join() {
         >
           <SubmissionFlow topic={topic} />
           <p className="score-note">
-            审完一篇论文的 20 分由参与者按覆盖的结论条数分配。证出主定理或找到问题各加 30 分，笔误加 5 分。分值再乘以论文知名度倍数，上限为 50 倍，里程碑论文至少 20 倍。详见{' '}
+            审完一篇论文的 20 分由参与者按覆盖的结论条数分配。证出主定理或找到问题各加 30 分，笔误或轻微问题（不影响主定理）加 5 分。分值再乘以论文知名度倍数，上限为 50 倍，里程碑论文至少 20 倍。详见{' '}
             <a className="link-quiet" href={LEAN_PROCESS} target="_blank" rel="noreferrer">流程说明</a>、
             <a className="link-quiet" href={AUDIT_STANDARD} target="_blank" rel="noreferrer">审计标准</a>。
           </p>

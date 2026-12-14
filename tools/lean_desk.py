@@ -7,7 +7,7 @@ issue 标题                                  做什么
   equiv A<n>.claim_k A<m>.claim_j           证明两份独立形式化等价（theorem solution : … ↔ …）
   misformal A<n>.claim_k                    报告命题形式化写错了（审计台 AI 复核，判不一致就作废；维护者也可 /retire）
 维护者在全部跳过的 formalise issue 下评论 /unformalisable（确认移出待领池）、/freeze claim_k（推翻 AI 的 problem，冻结这条）；
-在上述 issue 下评论：/retire（作废这条命题）、/misprint 或 /substantive（给证伪定性；机器人同时查 arXiv 最新版，没有新版本就记为 L2、进展示厅）、
+在上述 issue 下评论：/retire（作废这条命题）、/misprint、/minor 或 /substantive（给证伪定性：笔误 / 轻微 / 实质性；机器人同时查 arXiv 最新版，没有新版本就记为 L2、进展示厅）、
 /checked（有新版本时，维护者核对新版没改这条后手工补上）。
 
   python3 tools/lean_desk.py check <dir>    无权限 job：编译检查（formalise/prove/refute/equiv），结果写 <dir>/verdict.json
@@ -771,6 +771,8 @@ def apply_ai(s, v, write=False):
         return notes + apply_misformal(s, c, v)
     if kind == 'differ':
         return notes + apply_differ(s, c, v, n, write)
+    if kind == 'judge' and (v.get('rejudge') or (v.get('error') and c.get('judge'))):
+        return notes + apply_rejudge(c, v, n)
     if kind == 'judge':
         c['judge_tries'] = c.get('judge_tries', 0) + n
         if v.get('error'):
@@ -779,13 +781,13 @@ def apply_ai(s, v, write=False):
         if not confirmed(c, s) or c.get('judge'):
             return notes
         c.pop('judge_error', None)
-        j = {k: v.get(k) for k in ('severity', 'agree', 'reasons', 'version', 'recompute', 'fact')}
+        j = {k: v.get(k) for k in ('severity', 'agree', 'reasons', 'scale', 'version', 'recompute', 'fact')}
         j['at'] = ci.now()
         j['passed'] = bool((j.get('recompute') or {}).get('ok') and (j.get('version') or {}).get('ok'))
         if j['passed']:
             j['publish_at'] = j['at']   # 过了关卡当场公示，没有公示期
         c['judge'] = j
-        if c.get('severity_by') != 'maintainer' and j.get('severity') in ('笔误', '实质性'):
+        if c.get('severity_by') != 'maintainer' and j.get('severity') in SEVERITIES:
             c['severity'] = j['severity']
         ver = j.get('version') or {}
         if j['passed']:
@@ -800,6 +802,42 @@ def apply_ai(s, v, write=False):
         notes.append((c['result']['issue'], msg))
         return notes
     return notes
+
+
+SEVERITIES = ('笔误', '轻微', '实质性')
+SEVERITY_NOTE = {'笔误': '作者本意成立，只是写错了符号、下标或常数', '轻微': '作者本意确实不成立，但不影响论文的主定理和主要贡献',
+                 '实质性': '主定理本身或它的证明所依赖的结论不成立'}
+
+
+def rejudge_todo(s, tries=3):
+    """三档定性（2026-12-14）上线前按两档判成实质性的问题：按三档重新定性一次（只重判定性，版本和重算沿用原结果）。
+    维护者亲自定性过的不动。"""
+    return [c for c in s['claims'].values()
+            if c.get('judge') and (c['judge'].get('scale') or 2) < 3 and c.get('severity', '实质性') == '实质性'
+            and c.get('severity_by') != 'maintainer' and confirmed(c, s)
+            and (c.get('rejudge_tries', 0) < tries or transient(c.get('rejudge_error')))]
+
+
+def apply_rejudge(c, v, n):
+    """记下按三档重新定性的结果。原来两档的定性留在 judge.two_level 里；定性变了就在证伪 issue 里说一声。"""
+    c['rejudge_tries'] = c.get('rejudge_tries', 0) + n
+    j = c['judge']
+    if v.get('error'):
+        c['rejudge_error'] = str(v['error'])[:300]
+        return []
+    if not v.get('rejudge') or (j.get('scale') or 2) >= 3 or v.get('severity') not in SEVERITIES:
+        return []
+    c.pop('rejudge_error', None)
+    j['two_level'] = {k: j.get(k) for k in ('severity', 'agree', 'reasons')}
+    j.update(severity=v['severity'], agree=bool(v.get('agree')), reasons=v.get('reasons'), scale=3, rejudged_at=ci.now())
+    old = c.get('severity', '实质性')
+    if c.get('severity_by') == 'maintainer' or v['severity'] == old:
+        return []
+    c['severity'] = v['severity']
+    return [(c['result']['issue'],
+             f'`{c["id"]}` 按三档（笔误 / 轻微 / 实质性）重新定性：由{old}改为**{c["severity"]}**（{SEVERITY_NOTE[c["severity"]]}）'
+             + ('' if j['agree'] else '，两次判断不一致，按较轻的记') + '。积分按笔误那档算。'
+             f'觉得判错了，可以开 `[异议] ` issue。')]
 
 
 def notify(s):
@@ -1020,7 +1058,7 @@ def _ai_backlog(s):
         1 for c in claims
         if confirmed(c, s) and not c.get('judge') and not c.get('checked')
         and (c.get('judge_tries', 0) < 3 or transient(c.get('judge_error')))
-    )
+    ) + len(rejudge_todo(s))
     active_sec = active_second_claims(s)
     second = sum(
         1 for c in active_sec
@@ -1162,7 +1200,7 @@ def stuck():
 
 
 def maintain():
-    """维护者在 Lean 流程的 issue 下评论 /retire、/misprint、/substantive。"""
+    """维护者在 Lean 流程的 issue 下评论 /retire、/misprint、/minor、/substantive。"""
     it = ci.issue()
     kind, groups = parse_title(it['title'])
     cmd = os.environ.get('COMMENT', '').strip().split()[0] if os.environ.get('COMMENT', '').strip() else ''
@@ -1202,8 +1240,8 @@ def maintain():
         c['checked'] = dict(user=os.environ.get('COMMENTER', ''), at=ci.now(), version='manual')
         msg = (f'维护者核对了 arXiv 最新版（和已发表版本的勘误），这条没有改正。`{cid}` 记为 **Lean 确认**，进入展示厅。'
                f'仍需人工核实（L3）和联系作者（L4）。')
-    elif cmd in ('/misprint', '/substantive') and c['status'] == 'refuted':
-        c['severity'] = '笔误' if cmd == '/misprint' else '实质性'
+    elif cmd in ('/misprint', '/minor', '/substantive') and c['status'] == 'refuted':
+        c['severity'] = {'/misprint': '笔误', '/minor': '轻微', '/substantive': '实质性'}[cmd]
         c['severity_by'] = 'maintainer'
         msg = f'`{cid}` 的证伪记为{c["severity"]}。'
         if confirmed(c, s) and not c.get('checked'):
@@ -1222,7 +1260,7 @@ def maintain():
         elif not confirmed(c, s):
             msg += '\n\n还没有独立第二版的等价证明，等价通过后再定性一次，机器人才会核对版本。'
     else:
-        return ci.say('可用：/retire；对已证伪的命题 /misprint、/substantive（证伪且有等价的第二版时，同时核对 arXiv 最新版）；'
+        return ci.say('可用：/retire；对已证伪的命题 /misprint、/minor、/substantive（证伪且有等价的第二版时，同时核对 arXiv 最新版）；'
                       '有新版本时 /checked；formalise issue 下 /unformalisable、/freeze claim_k')
     ci.save(STATE, s)
     sync(s)
@@ -1249,8 +1287,8 @@ def confirmed(c, s):
 
 
 def findings(s, old):
-    """展示厅（data/findings.json）：每篇论文一条，取能公开的 Lean 确认问题（ci.published），实质性优先、最新的在前。
-    有等关卡（pending）的实质性问题就不算「只有笔误」：那篇在首页「复核中」里，别两处都列。
+    """展示厅（data/findings.json）：每篇论文一条，取能公开的 Lean 确认问题（ci.published），实质性 > 轻微 > 笔误、同档最新的在前。
+    有等关卡（pending）的实质性问题就不算「只有笔误或轻微问题」：那篇在首页「复核中」里，别两处都列。
     old 里不是本流程产生的条目（source 不是 desk，即 2026-12 以前的早期结果）原样保留在后面。"""
     best = {}
     for c in s['claims'].values():
@@ -1259,29 +1297,30 @@ def findings(s, old):
         sev, j = c.get('severity', '实质性'), c.get('judge') or {}
         at = (c.get('checked') or {}).get('at') or j.get('publish_at', '')
         prev = best.get(c['paper'])
-        if prev and (prev['sev'] == '实质性', prev['at']) >= (sev == '实质性', at):
-            continue   # 实质性优先，同一定性取最新的；以前新的笔误会顶掉旧的实质性
+        if prev and (SEVERITY_RANK.get(prev['sev'], 0), prev['at']) >= (SEVERITY_RANK.get(sev, 0), at):
+            continue   # 重的优先，同一定性取最新的；以前新的笔误会顶掉旧的实质性
         best[c['paper']] = dict(paper=c['paper'], sev=sev, title=c['label'], text=j.get('fact') or c.get('plain') or c.get('original', ''),
                                 checks=dict(lean=True, python=bool((j.get('recompute') or {}).get('ok')), version=True,
                                             human=False, author=False),
                                 source='desk', ref=c['id'], issue=c['result']['issue'], at=at)
     stage = stages(s)
     new = [f for f in sorted(best.values(), key=lambda f: f['at'], reverse=True)
-           if not (f['sev'] == '笔误' and f['paper'] in stage)]   # 还有实质性问题在等关卡：在「复核中」，不算只有笔误
+           if not (f['sev'] != '实质性' and f['paper'] in stage)]   # 还有实质性问题在等关卡：在「复核中」，不算只有笔误或轻微问题
     return new + [f for f in old if f.get('source') != 'desk' and f['paper'] not in best]
 
 
 REVIEWED = ('frozen', 'proved', 'refuted')
+SEVERITY_RANK = {'笔误': 0, '轻微': 1, '实质性': 2}
 
 
 def stages(s):
     """每篇论文走得最远的实质性问题阶段：published（过自动关卡、已公示）> pending（等关卡）。
-    口径和 overview() 一致；findings() 也用它判断是不是「只有笔误」。"""
+    口径和 overview() 一致；findings() 也用它判断是不是「只有笔误或轻微问题」。轻微问题（不影响主定理）和笔误一样不算。"""
     rank = dict(published=2, pending=1)
     stage = {}
     for c in s['claims'].values():
-        if c.get('status') == 'second' or c.get('severity', '实质性') == '笔误':
-            continue   # 审计台 AI 的第二版不算命题；笔误单独统计
+        if c.get('status') == 'second' or c.get('severity', '实质性') != '实质性':
+            continue   # 审计台 AI 的第二版不算命题；笔误和轻微问题单独统计
         j = c.get('judge') or {}
         if not ci.lean_confirmed(c, s['claims']) or any(r.get('status') == 'open' for r in c.get('reports', [])):
             continue
@@ -1296,16 +1335,16 @@ def stages(s):
 def overview(s, old):
     """首页读数（data/overview.json）：首页不加载 1.6MB 的 lean.json，这里先算好。口径和 web/src/lib/stats.ts 一致：
     audited 是至少一条人写的命题审核通过（冻结、证明成立、证伪）的论文；confirmed 是能进展示厅的（ci.published）论文；
-    found 是找到问题的论文（Lean 证伪且第二版等价、没人异议、不是笔误，和积分里的「找到问题」同一口径），
-    stage 取这篇走得最远的一条：published 已公示（过了自动关卡就公示，没有公示期）> pending 等自动关卡；misprints 是只有笔误的篇数。
+    found 是找到问题的论文（Lean 证伪且第二版等价、没人异议、定性是实质性，和积分里的「找到问题」同一口径），
+    stage 取这篇走得最远的一条：published 已公示（过了自动关卡就公示，没有公示期）> pending 等自动关卡；misprints 是只有笔误或轻微问题的篇数。
     审计台 AI 的第二版不算命题。open_tasks 由 ci.sync_counts 维护，原样保留。内容没变就不改 updated，免得每次同步都多一次提交。"""
     human = [c for c in s['claims'].values() if c.get('status') != 'second']
     reviewed = [c for c in human if c.get('status') in REVIEWED]
     confirmed = [c for c in human if ci.published(c, s['claims'])]
     stage = stages(s)
-    # 笔误只看能公示的，和 findings() 同一口径；有实质性问题在等关卡的论文不算「只有笔误」
+    # 笔误和轻微问题只看能公示的，和 findings() 同一口径；有实质性问题在等关卡的论文不算「只有笔误或轻微问题」
     misprint = {c['paper'] for c in human
-                if c.get('severity', '实质性') == '笔误' and ci.published(c, s['claims'])}
+                if c.get('severity', '实质性') != '实质性' and ci.published(c, s['claims'])}
     new = dict(audited=sorted({c['paper'] for c in reviewed}), statements=len(reviewed),
                confirmed=sorted({c['paper'] for c in confirmed}), confirmed_claims=len(confirmed),
                found=[dict(paper=p, stage=stage[p]) for p in sorted(stage)], misprints=len(misprint - set(stage)))
@@ -1395,7 +1434,7 @@ def credits(s, mult=lambda paper: 1):
         r = c.get('result') or {}   # 确认的问题记在交证伪的那次提交上；证伪是别人交的，就记在形式化上
         by = r if r.get('kind') == 'refute' and str(r.get('user', '')).lower() == c['user'].lower() else s['forms'].get(c['form'])
         substantive = c.get('severity', '实质性') == '实质性'
-        # 一篇论文只算一次「找到错」：有实质性的就不再算笔误
+        # 一篇论文只算一次「找到错」：有实质性的就不再算笔误；轻微问题（不影响主定理）按笔误那档算
         row = tagged(dict(user=c['user'], kind='problem' if substantive else 'problem_misprint', paper=c['paper'], ref=c['id'], mult=m,
                           points=round(P['problem' if substantive else 'problem_misprint'] * m)), by)
         once(once_rows, row)

@@ -390,6 +390,68 @@ class OneShot(base.FlowBase):
         c = self.claim('A10.claim_2')
         self.assertEqual((c['severity'], c['judge']['agree']), ('笔误', False))
 
+    def test_minor_does_not_count_as_found_problem(self):
+        """轻微（作者本意不成立，但不影响主定理）：不算「找到问题」，和笔误一样单列、按笔误那档计分。"""
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        model = Model(review={'claim_2': REVIEW_OK}, severity=('minor', 'minor'))
+        self.sweep(model)
+        c = self.claim('A10.claim_2')
+        self.assertEqual((c['severity'], c['judge']['agree'], c['judge']['scale']), ('轻微', True, 3))
+        judge_prompt = next(p for p in model.prompts if 'MISPRINT' in p)
+        self.assertIn('MINOR', judge_prompt)
+        self.assertIn('main theorem, as identified by the desk: not identified', judge_prompt)   # 还没标主定理：让模型自己看摘要
+        self.assertEqual([(x['ref'], x['sev']) for x in ci.load('findings.json', [])], [('A10.claim_2', '轻微')])
+        s = lean_desk.state()
+        self.assertEqual(lean_desk.stages(s), {})
+        self.assertEqual(lean_desk.overview(s, {})['misprints'], 1)
+        got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(s))
+        self.assertEqual(got, [('alice', 'problem_misprint', 5)])
+
+    def test_substantive_vs_minor_disagreement_takes_minor(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        self.sweep(Model(review={'claim_2': REVIEW_OK}, severity=('substantive', 'minor')))
+        c = self.claim('A10.claim_2')
+        self.assertEqual((c['severity'], c['judge']['agree']), ('轻微', False))
+
+    def test_unknown_severity_answer_is_misprint(self):
+        self.assertEqual([ai_desk.severity_of(x) for x in ('Substantive', 'minor', 'misprint', '', None, 'major')],
+                         ['实质性', '轻微', '笔误', '笔误', '笔误', '笔误'])
+
+    def test_two_level_substantive_is_rejudged_on_three_levels_once(self):
+        """三档上线前判成实质性的：只重新定性一次，版本和重算沿用原结果，定性变了在证伪 issue 里说明。"""
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        self.sweep(Model(review={'claim_2': REVIEW_OK}, severity=('substantive', 'substantive')))
+        s = lean_desk.state()
+        c = s['claims']['A10.claim_2']
+        c['judge'].pop('scale')                      # 假装是两档时代的定性
+        s['forms']['A10'].setdefault('coverage', {})['main'] = 'Theorem 1'
+        ci.save(lean_desk.STATE, s)
+        before = dict(c['judge'])
+        self.assertEqual([x['id'] for x in lean_desk.rejudge_todo(s)], ['A10.claim_2'])
+        model = Model(severity=('minor', 'minor'))
+        res, notes = self.sweep(model, lane='fast')
+        self.assertEqual([r['kind'] for r in res['results']], ['judge'])
+        self.assertFalse(any(p.startswith('Write a self-contained Python') for p in model.prompts))   # 不重算
+        self.assertIn('main theorem, as identified by the desk: Theorem 1', next(p for p in model.prompts if 'MISPRINT' in p))   # 标过主定理就喂给定性
+        c = self.claim('A10.claim_2')
+        j = c['judge']
+        self.assertEqual((c['severity'], j['severity'], j['scale']), ('轻微', '轻微', 3))
+        self.assertEqual(j['two_level']['severity'], '实质性')
+        for k in ('passed', 'publish_at', 'version', 'recompute', 'fact'):
+            self.assertEqual(j[k], before[k])
+        self.assertTrue(any('由实质性改为**轻微**' in n['text'] for n in notes))
+        self.assertEqual(lean_desk.rejudge_todo(lean_desk.state()), [])   # 只重判一次
+        got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(lean_desk.state()))
+        self.assertEqual(got, [('alice', 'problem_misprint', 5)])
+
+    def test_maintainer_severity_is_not_rejudged(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        self.sweep(Model(review={'claim_2': REVIEW_OK}, severity=('substantive', 'substantive')))
+        s = lean_desk.state()
+        s['claims']['A10.claim_2']['judge'].pop('scale')
+        s['claims']['A10.claim_2']['severity_by'] = 'maintainer'
+        self.assertEqual(lean_desk.rejudge_todo(s), [])
+
     def test_corrected_in_newer_version_is_not_published(self):
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
         _, notes = self.sweep(Model(review={'claim_2': REVIEW_OK}, unchanged=False), latest=lambda pid: 'v3')

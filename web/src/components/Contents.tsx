@@ -10,7 +10,7 @@ const contents: Record<string, Record<string, string>> = {
     topics: '按方向领题', flow: '提交后的流程',
     'tasks-title': '任务 prompt', recommend: '推荐一篇论文', 'ai-rules': '给 AI 的边界',
   },
-  '/findings': { 'lean-confirmed-title': '已公示的问题', reviewing: '复核中', misprints: '只有笔误', history: '历史线索' },
+  '/findings': { 'lean-confirmed-title': '已公示的问题', reviewing: '复核中', misprints: '只有笔误或轻微问题', history: '历史线索' },
   '/results': { bounty: '赏金榜', lean: 'Lean 命题列表', archive: '旧流程档案' },
   '/user': { 'profile-name': '个人资料', heat: '过去一年', doing: '手上正在领的论文', people: '所有用户' },
   '/community': { rank: '贡献排名', models: '模型榜', pioneers: '审计先驱者', claims: '领取记录', help: '一起来做' },

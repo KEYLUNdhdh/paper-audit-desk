@@ -108,12 +108,13 @@ jobs:
           DESK_AI_HUNT_PAUSE: ${{ vars.DESK_AI_HUNT_PAUSE }}
         run: python3 tools/trigger_desk_ai.py both
 
-  # 维护者裁决：/retire 作废命题；/misprint、/substantive 给证伪定性（同时自动核对 arXiv 最新版）；有新版本时 /checked；
+  # 维护者裁决：/retire 作废命题；/misprint、/minor、/substantive 给证伪定性（同时自动核对 arXiv 最新版）；有新版本时 /checked；
   # /unformalisable 确认全部跳过的论文移出待领池；/freeze claim_k 推翻审核里的 problem
   maintain:
     if: >-
       github.event_name == 'issue_comment'
       && (startsWith(github.event.comment.body, '/retire') || startsWith(github.event.comment.body, '/misprint')
+          || startsWith(github.event.comment.body, '/minor')
           || startsWith(github.event.comment.body, '/substantive') || startsWith(github.event.comment.body, '/checked')
           || startsWith(github.event.comment.body, '/unformalisable') || startsWith(github.event.comment.body, '/freeze'))
       && contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association)

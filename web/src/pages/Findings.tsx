@@ -3,7 +3,7 @@ import PreviewList from '../components/PreviewList'
 import { useEffect, useMemo } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { useData } from '../lib/useData'
-import { paperQuery, str } from '../lib/format'
+import { isMinorSev, paperQuery, str } from '../lib/format'
 import ReviewRing, { StageReturn } from '../components/ReviewRing'
 import PageHero from '../components/PageHero'
 import Tag from '../components/Tag'
@@ -96,7 +96,8 @@ export default function Findings() {
         checks: f.checks,
         script: f.script,
         source: f.source,
-        misprint: f.source === 'desk' && f.sev === '笔误',
+        misprint: f.source === 'desk' && isMinorSev(f.sev),
+        sev: str(f.sev),
         ref: f.ref,
         issue: f.issue,
         label: '',
@@ -113,6 +114,7 @@ export default function Findings() {
           script: undefined,
           source: 'desk',
           misprint: false,
+          sev: '',
           ref: undefined,
           issue: undefined,
           label: str(x.label),
@@ -132,7 +134,7 @@ export default function Findings() {
     // 早期结果（AI4math 内部流水线，没走本台两版等价）同样公示，保留来源标签
     const early = confirmed.filter((f) => f.kind === 'finding' && f.source !== 'desk')
     const ours = confirmed.filter((f) => !f.misprint && !early.includes(f))
-    // 已公示笔误的论文可能另有实质性问题待复核，优先展示复核进度。
+    // 已公示笔误或轻微问题的论文可能另有实质性问题待复核，优先展示复核进度。
     const found = new Set(data.overview?.found?.map(f => f.paper))
     const misprints = confirmed.filter(f => f.misprint && !found.has(f.paper))
     // 只有 pending 仍在复核，旧记录的 publishing 已公示。
@@ -186,7 +188,7 @@ export default function Findings() {
                         <PaperLink id={f.paper} title={f.title} marker />
                         <PubMark info={pubs[f.paper]} />
                       </span>
-                      <Tag tag={f.misprint ? { label: '笔误', tone: 'neutral' } :
+                      <Tag tag={f.misprint ? { label: f.sev, tone: 'neutral' } :
                         f.kind === 'finding' && f.source !== 'desk' ? { label: '早期结果', tone: 'neutral' } : { label: 'Lean 确认', tone: 'vermilion' }} />
                     </summary>
                     {/* Keep the text searchable. Typeset each proof only on first open. */}
@@ -290,13 +292,13 @@ export default function Findings() {
         </section>
 
         {misprints.length > 0 && (
-          <details id="misprints" aria-label="只有笔误" className="evidence-list"
+          <details id="misprints" aria-label="只有笔误或轻微问题" className="evidence-list"
             open={misprintOpen ?? (stage === 'misprints' || misprints.some(f => f.paper === paperParam))}
             onToggle={e => setMisprintOpen(e.currentTarget.open)}>
             <summary id="misprint-title" className="text-base font-semibold cursor-pointer py-3">
-              只有笔误 <span className="ml-1 text-sm font-normal text-dim"><span className="num">{misprints.length}</span> 篇</span>
+              只有笔误或轻微问题 <span className="ml-1 text-sm font-normal text-dim"><span className="num">{misprints.length}</span> 篇</span>
             </summary>
-            <p className="my-4 max-w-3xl text-sm leading-7 text-dim">复核发现符号、下标或常数等笔误，原意仍成立。这些论文不计入问题总数。</p>
+            <p className="my-4 max-w-3xl text-sm leading-7 text-dim">复核发现的是笔误（符号、下标或常数写错，原意仍成立），或轻微问题（结论确实不成立，但不影响论文的主定理和主要贡献）。这些论文不计入问题总数。</p>
             {renderList(misprints)}
           </details>
         )}

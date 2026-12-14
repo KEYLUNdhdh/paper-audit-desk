@@ -96,7 +96,7 @@ function MenuLinks({ section, active, show, close }: Props & { section: Section;
         {page('/findings', '全部问题', undefined, stages?.total)}
         {page('/findings?stage=published', '已公示', 'lean-confirmed-title', stages?.published)}
         {page('/findings?stage=reviewing', '复核中', 'reviewing', stages?.pending)}
-        {page('/findings?stage=misprints', '只有笔误', 'misprints')}
+        {page('/findings?stage=misprints', '只有笔误或轻微问题', 'misprints')}
       </div>
     )
     case 'papers': return (

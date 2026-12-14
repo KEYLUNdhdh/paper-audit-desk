@@ -1191,7 +1191,7 @@ async function suiteHome() {
     !!d.stageLink && d.stageLink.nums.join(',') === stageNums.join(',')
       && ['已公示', '等 AI 复核'].every(t => d.stageLink.text.includes(t)) && !d.stageLink.text.includes('公示中')
       && (st.early > 0 ? d.stageLink.text.includes('含早期结果') : true)
-      && (expected.misprints > 0 ? d.stageLink.text.includes('只有笔误') : true),
+      && (expected.misprints > 0 ? d.stageLink.text.includes('只有笔误或轻微问题') : true),
     { link: d.stageLink, expected: stageNums });
 
   await evaluate("document.querySelector('#pool .matrix-view').click(); 1");
@@ -1547,7 +1547,7 @@ async function suiteFindings() {
       && sections.published.every((x, i) => x.tag === (i < oursExpected.length ? 'Lean 确认' : '早期结果')),
     sections && { h2: sections.h2, count: sections.h2Count, published: sections.published, expected: publishedExpected });
   const misExpected = expected.misprintFindings;
-  check('findings「只有笔误」单列 desk 来源 sev=笔误 的论文，默认折叠，不算进已公示，篇数与看板「只有笔误」一致',
+  check('findings「只有笔误或轻微问题」单列 desk 来源 sev=笔误/轻微 的论文，默认折叠，不算进已公示，篇数与看板一致',
     !!sections && (misExpected.length === 0
       ? sections.misprintOpen === null
       : sections.misprintOpen === false && sections.misprintCount === String(misExpected.length)
@@ -3061,8 +3061,8 @@ function buildExpected() {
   // The queue can carry a confirmed counterexample ahead of public review.
   const awaitingReview = new Set(found.filter(f => f.stage === 'pending').map(f => f.paper));
   const queueConfirmed = leanQueue.filter(x => !awaitingReview.has(x.paper) && x.lean && x.lean.status === 'lean_confirmed' && !findingPapers.has(x.paper)).map(x => x.paper);
-  // 只有笔误的（desk 来源、sev 是笔误）不算「找到问题」，问题页单列「只有笔误」
-  const isDeskMisprint = f => String(f.source == null ? '' : f.source) === 'desk' && String(f.sev || '') === '笔误';
+  // 只有笔误或轻微问题的（desk 来源、sev 是笔误或轻微）不算「找到问题」，问题页单列「只有笔误或轻微问题」
+  const isDeskMisprint = f => String(f.source == null ? '' : f.source) === 'desk' && ['笔误', '轻微'].includes(String(f.sev || ''));
   const deskFindings = findings.filter(f => String(f.source == null ? '' : f.source) === 'desk' && !isDeskMisprint(f)).map(f => f.paper);
   // 另有实质性问题在等 AI 复核的（overview.found 里）不算「只有笔误」，和首页 misprints 同一口径，放进「复核中」
   const foundPapers = new Set(found.map(f => String(f.paper)));

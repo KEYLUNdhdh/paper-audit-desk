@@ -145,7 +145,7 @@ function AgentDetails({ row }: { row: AgentRow }) {
     .sort(([a], [b]) => EFFORT_ORDER.indexOf(a) - EFFORT_ORDER.indexOf(b))
   return (
     <dl className="agent-details">
-      {num(row.problem) > 0 && <div><dt>问题或笔误</dt><dd>{fmtInt(row.problem)} 篇</dd></div>}
+      {num(row.problem) > 0 && <div><dt>问题、笔误或轻微问题</dt><dd>{fmtInt(row.problem)} 篇</dd></div>}
       {num(row.audit) > 0 && <div><dt>审完论文</dt><dd>{fmtInt(row.audit)} 篇</dd></div>}
       {num(row.main) > 0 && <div><dt>证出主定理</dt><dd>{fmtInt(row.main)} 篇</dd></div>}
       {num(row.formalise) > 0 && <div><dt>形式化</dt><dd>{fmtInt(row.formalise)} 篇</dd></div>}
@@ -311,7 +311,7 @@ function Matrix({ data }: { data: AgentsData | null | undefined }) {
             <b>{modelName(picked.model)} × {harnessName(picked.harness)}</b>
             {picked.audit !== undefined ? <span>审完论文 {fmtInt(picked.audit)} 篇</span> : <span>形式化 {fmtInt(picked.formalise)} 篇</span>}
             {picked.main !== undefined ? <span>证出主定理 {fmtInt(picked.main)} 篇</span> : <span>证明 {fmtInt(picked.prove)} 条</span>}
-            <span>问题或笔误 {fmtInt(picked.problem)} 篇</span>
+            <span>问题、笔误或轻微问题 {fmtInt(picked.problem)} 篇</span>
           </div>
         )}
       </div>

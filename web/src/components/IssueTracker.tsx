@@ -36,7 +36,7 @@ export default function IssueTracker({ stages, misprints }: { stages: ProblemSta
         ))}
       </div>
       {stages.early > 0 && <p>含早期结果 <Link className="link-quiet" to="/findings?stage=early"><b>{fmtInt(stages.early)}</b> 篇</Link></p>}
-      {misprints > 0 && <p>另有 <Link className="link-quiet" to="/findings?stage=misprints"><b>{fmtInt(misprints)}</b> 篇只有笔误</Link>，未计入总数</p>}
+      {misprints > 0 && <p>另有 <Link className="link-quiet" to="/findings?stage=misprints"><b>{fmtInt(misprints)}</b> 篇只有笔误或轻微问题</Link>，未计入总数</p>}
     </section>
   )
 }

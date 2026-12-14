@@ -27,6 +27,9 @@ export const fmtDate = (iso?: string | null): string => {
   return new Date(t).toISOString().slice(0, 10)
 }
 
+/** 笔误或轻微问题（不影响主定理）：不算「找到问题」，问题页单列，积分按笔误那档。与 tools/lean_desk.py 的 stages() 一致。 */
+export const isMinorSev = (sev: unknown): boolean => str(sev) === '笔误' || str(sev) === '轻微'
+
 export const fmtInt = (v: Num): string => num(v).toLocaleString('en-US')
 
 /** 相对时间：刚刚 / N 分钟前 / N 小时前 / N 天前；超过 30 天回落到日期。 */

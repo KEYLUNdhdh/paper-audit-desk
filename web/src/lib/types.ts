@@ -13,7 +13,7 @@ export interface Overview {
   confirmed_claims?: Num
   /** 找到问题的论文（不含笔误）和它走到哪一步：published 已公示、pending 等自动关卡（旧数据可能有 publishing，按已公示算）。 */
   found?: Array<{ paper: string; stage: 'published' | 'pending' | string }>
-  /** 只有笔误的论文篇数。 */
+  /** 只有笔误或轻微问题（不影响主定理）的论文篇数。 */
   misprints?: Num
   open_tasks?: Num
 }

@@ -7,7 +7,7 @@ import SubmissionPulse from '../components/SubmissionPulse'
 import { Panel } from '../components/Panel'
 import { Link, useLocation, useOutletContext, useSearchParams } from 'react-router-dom'
 import { useData } from '../lib/useData'
-import { fmtInt, num, str } from '../lib/format'
+import { fmtInt, isMinorSev, num, str } from '../lib/format'
 import { earlyPapers, overviewSets, participants, poolStats, problemStages, type PoolCounts } from '../lib/stats'
 import type { Direction, Finding, Task } from '../lib/types'
 import { matrixGroups, states } from '../lib/matrix'
@@ -53,7 +53,7 @@ export default function Dashboard() {
     const dirs = data.directions || []
     const ov = data.overview
     // 展示厅只放本台流程确认的；早期结果计入公示总数，在问题页标明来源
-    const findings = (data.findings || []).filter((f) => str(f.source) === 'desk' && f.sev !== '笔误')
+    const findings = (data.findings || []).filter((f) => str(f.source) === 'desk' && !isMinorSev(f.sev))
 
     const titles: Record<string, string> = {}
     ;[...tasks, ...(data.papers || [])].forEach((p) => { titles[p.id] = str(p.title) })

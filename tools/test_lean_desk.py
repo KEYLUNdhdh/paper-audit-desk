@@ -143,6 +143,12 @@ class Flow(FlowBase):
         self.act('refute A10.claim_2', '', 'alice', 15, cmd='maintain', comment='/misprint')
         got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(lean_desk.state()))
         self.assertIn(('alice', 'problem_misprint', 5), got)
+        # 维护者判为轻微：按笔误那档，也是 5
+        msg = self.act('refute A10.claim_2', '', 'alice', 15, cmd='maintain', comment='/minor')
+        self.assertIn('轻微', msg)
+        self.assertEqual(lean_desk.state()['claims']['A10.claim_2']['severity'], '轻微')
+        got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(lean_desk.state()))
+        self.assertIn(('alice', 'problem_misprint', 5), got)
 
     def test_ok_review_needs_own_readback_and_as_printed(self):
         form = FORM.replace('"original": "Every n > 1 has a prime factor."}',
