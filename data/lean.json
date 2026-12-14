@@ -84919,6 +84919,39 @@
    "version": "v2",
    "skipped": [],
    "second_of": "A3649.claim_39"
+  },
+  "A3735": {
+   "id": "A3735",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "issue": 3735,
+   "at": "2026-12-14T13:49:27Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 3.1",
+     "why": "完整陈述同时包含有限样本经验 Bellman 算子的高概率集中事件、零计数项的特殊有限填充，以及把 (I−γP^π)^{-1} 作用于状态-动作比值 μ/πhat_β 的记号；论文没有定义 P^π 在状态-动作函数上的作用延拓。只形式化精确 Bellman 特例会弱化原定理，故不写替代命题。"
+    },
+    {
+     "label": "Theorem 3.2",
+     "why": "完整定理的高概率集中事件和零计数约定只以文字给出，且印刷的 α 阈值括号损坏，还含 [D_CQL]^{-1}；当 π=πhat_β 时该逆数无定义。主不等式虽可写，但仅写主不等式会遗漏定理的阈值与概率结论，故 skipped。"
+    },
+    {
+     "label": "Theorem 3.3",
+     "why": "定理没有定义 D_TV 的归一化，也没有说明 Qhat^k 与真实 Q^k 的共同初始化，以及备份策略 π_k、soft 策略 π_{Qhat^k} 与实际策略 πhat^{k+1} 的关系；不同读法不等价。为避免补设或弱化，整条 skipped。"
+    },
+    {
+     "label": "Theorem D.2",
+     "why": "印刷版定理以“if:”结束，后面没有任何 α_k 条件；proof 只使用 NTK 小学习率线性化近似，并在末段说可照 D.1 选择 α_k，但没有给出可核验的正式条件。不能把推测的条件补进命题。"
+    }
+   ],
+   "agent": {
+    "model": "step-5",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -579461,6 +579494,119 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3735.claim_1": {
+   "id": "A3735.claim_1",
+   "form": "A3735",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Theorem 3.4",
+   "original": "At any iteration k, CQL expands the difference in expected Q-values under the behavior policy πβ(a|s) and μ_k, such that for large enough values of α_k, for all s: E_{a∼πβ}[Qhat^k(s,a)] − E_{a∼μ_k}[Qhat^k(s,a)] > E_{a∼πβ}[Q^k(s,a)] − E_{a∼μ_k}[Q^k(s,a)].",
+   "plain": "有限表格 MDP 的字面 gap-expanding 结论，k≥1，behavior 策略固定，μ_k 与逐迭代惩罚 α_k 均可变。对每个固定过去惩罚序列 past，把“α_k 足够大”形式化为存在阈值 α₀，使任意当前惩罚 α≥α₀ 都满足严格不等式。反例取 k=1、μ_n=πβ，此时 CQL 惩罚恒为 0，Qhat^k 与 Q^k 始终相等，左右 gap 都为 0，任何 α 都不能使 0>0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3735.claim_2": {
+   "id": "A3735.claim_2",
+   "form": "A3735",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Theorem 3.5",
+   "original": "Let Qhat^π be the fixed point of Equation (2). Then π*(a|s) := argmax_π E_{s∼ρ(s)}[Vhat^π(s)] is equivalently obtained by argmax_π { J(π,Mhat) − α/(1−γ) E_{s∼d^π_{Mhat}(s)}[D_CQL(π,πhat_β)(s)] }, where D_CQL(π,πhat_β)(s) := Σ_a π(a|s)(π(a|s)/πhat_β(a|s)−1).",
+   "plain": "有限 MDP，ρ 为初始分布。CQL 的 Vhat 用改动奖励 r(s,a)−α(π(a|s)/πhat_β(a|s)−1) 的折扣回报定义；J 与 d^π 分别用同一初始分布的折扣回报和折扣占用率定义。命题断言两个目标的 argmax 集合相同。证明是折扣回报—占用率恒等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3735.claim_3": {
+   "id": "A3735.claim_3",
+   "form": "A3735",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Theorem D.1",
+   "original": "Assume Q(s,a)=w^T F(s,a), D=diag(d^{πβ}(s)πβ(a|s)), and F^T D F is invertible. Then the policy expectation of the Q-value from Equation (2) at iteration k+1 lower-bounds the corresponding tabular value if α_k ≥ max( D^T[F(F^T D F)^{-1}F^T−I]((B^π Qhat^k)(s,a)) / D^T[F(F^T D F)^{-1}F^T](D[(π(a|s)−πβ(a|s))/πβ(a|s)]), 0 ).",
+   "plain": "把状态-动作对编号为有限类型 ι、特征维数编号为 κ，并保留印刷公式的矩阵乘法次序。印刷式是向量除以向量，这里按逐分量阈值读取；Qhat 使用 proof 的一阶最优条件给出的线性 CQL 更新 Qhat=A0D·(target−α(π/πβ−1))，其中 A0=F(F^TDF)^{-1}F^T（Bellman 目标为 0）。反例为 1 状态 2 动作、F=(1,2)^T、D=diag(1/2,1/2)、πβ=(1/2,1/2)、π=(3/4,1/4)、α=1：印刷分子为 0、分母为负，阈值条件满足，但 Qhat=(1/10,1/5)、Vhat=1/8>0=V。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3735.claim_4": {
+   "id": "A3735.claim_4",
+   "form": "A3735",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Theorem D.3",
+   "original": "For any policy π(a|s), any α>0, and for all k>0, the value of the policy under Q-function iterates from ν-CQL is guaranteed to be a lower bound on the exact value iterate only if ν(a|s)=πβ(a|s).",
+   "plain": "按印刷文字的字面量词读取：先固定任意 π、α>0、k>0，若该 π 的下界保证成立，则 ν=πβ；不把它改写成“对所有 π 一致保证”的必要条件。proof 实际采用后一种 maxmin 量词，因此本条是 as-printed 字面反驳，属于可能争议。反例取零奖励吸收 MDP、πβ=(1/2,1/2)、π=ν=(1,0)、α=1、k=1。此时 ν-CQL 与真实迭代完全相同，下界保证成立，但 ν≠πβ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3735.claim_5": {
+   "id": "A3735.claim_5",
+   "form": "A3735",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Lemma D.3.1",
+   "original": "Let Qhat^π be the fixed point of Equation (2). Then π*(a|s) := argmax_π E_{s∼ρ(s)}[Vhat^π(s)] is equivalently obtained by argmax_π { J(π,Mhat) − α/(1−γ) E_{s∼d^π_{Mhat}(s)}[D_CQL(π,πhat_β)(s)] }.",
+   "plain": "与 Theorem 3.5 相同的附录重述；采用完全相同的有限 MDP、改动奖励、折扣回报和占用率定义，并给出同一恒等式证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3735.claim_6": {
+   "id": "A3735.claim_6",
+   "form": "A3735",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Theorem 3.6",
+   "original": "Let π* be obtained by optimizing Equation (5). Then J(π*,M) ≥ J(πhat_β,M)−ζ with high probability 1−δ, where ζ=2(C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)^2) E_{s∼d^{π*}_{Mhat}(s)}[√|A|/√|D(s)| · √(D_CQL(π*,πhat_β)(s)+1)] − (J(π*,Mhat)−J(πhat_β,Mhat)).",
+   "plain": "有限概率空间、有限 MDP、随样本 ω 变化的经验 MDP、计数表与最优策略 π*(ω)；高概率事件用有限概率质量函数表示。集中性假设采用附录 D.3 的逐状态-动作版本，并保留定理 underbrace 的经验回报差下界。反例用两个独立 Bernoulli(p) 稀有奖励，p=1/1000，计数表取常值，事件“两条奖励均为 0”的概率为 (1−p)^2>1/2；在该事件上取 2 状态经验 MDP，π*(ω) 恒为停留策略，safe-improvement 严格不等式失败。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3735.claim_7": {
+   "id": "A3735.claim_7",
+   "form": "A3735",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Theorem D.4",
+   "original": "Let π* be the policy obtained by optimizing Equation (26). Then J(π*,M) ≥ J(πhat_β,M) − 2(C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)^2) E_{s∼d^{π*}_{Mhat}(s)}[√|A|/√|D(s)| · √(D_CQL(π*,πhat_β)(s)+1)] + α/(1−γ) E_{s∼d^{π*}_{Mhat}(s)}[D_CQL(π*,πhat_β)(s)].",
+   "plain": "附录 D.4 的陈述本身没有概率限定，因此在附录 D.3 的集中性“好事件”上取确定性版本。经验 MDP 由有限样本计数、奖励样本和下一状态样本定义。反例与 Theorem 3.6 使用同一个 2 状态、402 条样本的例子，但无需概率空间：π*  stay 在 c，真实回报 p/5，右界为 8p/15−2p√(2/3)/5>p/5。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3735.claim_8": {
+   "id": "A3735.claim_8",
+   "form": "A3735",
+   "paper": "2006.04779",
+   "user": "wzhyhxn",
+   "label": "Lemma D.4.1",
+   "original": "For any MDP M, an empirical MDP Mhat generated by sampling actions according to πhat_β(a|s), and a policy π: |J(π,Mhat)−J(π,M)| ≤ (C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)^2) E_{s∼d^π_{Mhat}(s)}[√|A|/√|D(s)| · √(D_CQL(π,πhat_β)(s)+1)].",
+   "plain": "按印刷 PDF 保留分母的平方根（arXiv 源码漏写了该平方根）。有限经验 MDP 与集中性假设同上。已尝试把论文 proof 中的奖励差、占用分布差和 Cauchy–Schwarz 步骤直接形式化；卡点是将真实与经验 MDP 的占用分布差合并为所示的单一期望界，Mathlib v4.36.0 没有现成的有限 MDP performance-difference/simulation 引理。已用 2 状态、402 样本检查 Theorem D.4/3.6 的反例；该例在 π*=stay 时本引理成立，故未找到反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已逐行核对印刷版与源码：PDF 第 26 页分母确为 √|D(s)|，源码 appendix.tex:409 漏根号，不能据源码证伪。证明尝试：(1) 按 proof 将回报差拆成奖励误差与占用分布误差；(2) 用有限状态分布的总变差控制第二项；(3) 用 D_CQL+1=Σ_a π(a|s)^2/πhat_β(a|s) 与 Cauchy–Schwarz 得到根号项。卡点是第 (2) 步需要一般有限 MDP 的 simulation/performance-difference 引理，Mathlib v4.36.0 未提供，本轮自行形式化未闭环。反例搜索：同一 2 状态、402 样本构造中，π*=stay 时本引理成立；未找到反例。"
   }
  }
 }
