@@ -602,16 +602,23 @@ def incomplete(s, f, v):
 
 
 # 401/403 是密钥失效或无权限，不归临时故障（会在 ai_usage 里单独记出来，免得静默卡死）；
-# 402（余额耗尽）、429（限流）、5xx、网络/超时以及「缺少第二家独立模型渠道」才算临时故障，不扣重试次数。
+# 402（余额耗尽）、429（限流）、5xx、网络/超时、本轮时长上限以及「缺少第二家独立模型渠道」才算临时故障，不扣重试次数。
 TRANSIENT = re.compile(r'HTTP (402|408|429|5\d\d)|HTTP Error (402|408|429|5\d\d)|'
                        r'urlopen error|timed out|[Tt]imeout|Remote end closed|'
                        r'Connection (reset|refused|aborted)|IncompleteRead|空回复|'
+                       r'已到本轮时长上限|下轮再证等价|'
                        r'缺少第二家独立模型渠道|没有可用的模型渠道')
 
 
 def transient(err):
-    """网络、超时、限流、对方服务器出错：不是这件活本身做不出，不占重试次数（下一轮照常再试）。"""
+    """网络、超时、限流、本轮预算上限、对方服务器出错：不是这件活本身做不出，不占重试次数（下一轮照常再试）。"""
     return bool(err) and bool(TRANSIENT.search(str(err)))
+
+
+def transient_errors(errs):
+    """检查错误列表是否全为临时/预算/网络/限流故障（非空且每条都命中 TRANSIENT）。"""
+    xs = [str(e) for e in (errs or []) if str(e).strip()]
+    return bool(xs) and all(transient(x) for x in xs)
 
 
 def apply_ai(s, v, write=False):
@@ -676,7 +683,7 @@ def apply_ai(s, v, write=False):
     if kind == 'main':   # 补标主定理（统一积分）：只记在覆盖率清点上，不回复
         f = s['forms'].get(v.get('form'))
         if f and f.get('coverage'):
-            f.setdefault('ai_main', dict(tries=0))['tries'] += 1
+            f.setdefault('ai_main', dict(tries=0))['tries'] += n
             if not v.get('error') and 'main' not in f['coverage']:
                 f['coverage']['main'] = str(v.get('main') or '')[:80]
         return notes
@@ -687,14 +694,17 @@ def apply_ai(s, v, write=False):
         sid = second_id(c['id'])
         if v.get('existing') or (v.get('error') and sid in s['forms']):   # 只重试了等价（出错时巡检没标 existing）
             info = c.setdefault('ai_equiv', dict(tries=0))
-            info['tries'] += n
-            info['errors'] = [str(x)[:300] for x in ([v['error']] if v.get('error') else (v.get('equiv') or {}).get('errors') or [])[:3]]   # 留着给人看卡在哪
+            eq_errs = [str(x)[:300] for x in ([v['error']] if v.get('error') else (v.get('equiv') or {}).get('errors') or [])[:3]]
+            eq_n = 0 if (transient(v.get('error')) or (not (v.get('equiv') or {}).get('ok') and transient_errors(eq_errs))) else 1
+            info['tries'] += eq_n
+            info['errors'] = eq_errs   # 留着给人看卡在哪
             if v.get('error') or not needs_second(c, s) or sid not in s['forms'] or c.get('equiv'):
                 return notes
             notes += add_ai_equiv(s, c, sid, v.get('equiv') or {}, write, last=info['tries'] >= 3)
             return notes
         info = c.setdefault('ai_second', dict(tries=0))
-        info['tries'] += n
+        sec_n = 0 if (transient(v.get('error')) or (not v.get('ok') and transient_errors(v.get('errors')))) else 1
+        info['tries'] += sec_n
         if not needs_second(c, s) or sid in s['forms']:
             return notes
         if not v.get('ok'):
@@ -703,6 +713,7 @@ def apply_ai(s, v, write=False):
                 notes.append(progress(c['result']['issue'], c['id'], f'审计台 AI 试了 3 轮也没写出 `{c["id"]}` 的第二版。'
                                       + ('这条的证明暂不计分。' if c['status'] == 'proved' else '这条停在「未确认」，不进问题页，也不计分。')))
             return notes
+        info.pop('escalate', None)
         if lean_check.guard(v['source']):
             return notes
         if write:
@@ -721,12 +732,16 @@ def apply_ai(s, v, write=False):
         return notes
     if kind == 'hunt':
         info = c.setdefault('ai_hunt', dict(tries=0))
-        info['tries'] += n
+        hunt_n = 0 if (transient(v.get('error')) or (not v.get('ok') and not v.get('holds') and transient_errors(v.get('errors')))) else 1
+        info['tries'] += hunt_n
         if v.get('error') or not v.get('ok'):
             info.update(holds=bool(v.get('holds')), errors=(v.get('errors') or [])[:3] if not v.get('holds') else [])
+            if v.get('holds'):
+                info.pop('escalate', None)
             if v.get('error'):
                 info['errors'] = [v['error']]
             return notes
+        info.pop('escalate', None)
         f = s['forms'][c['form']]
         module = f'Audit.{c["form"]}'
         if c['status'] != 'frozen' or c.get('result') or lean_check.guard(v['source'], allowed_audit={module}):
@@ -1034,8 +1049,80 @@ def _ai_retryable(rec, limit=3):
     r = rec or {}
     if r.get('tries', 0) < limit:
         return True
-    err = r.get('error') or ' '.join(str(x) for x in (r.get('errors') or []))
-    return transient(err)
+    if transient(r.get('error')) or transient_errors(r.get('errors')):
+        return True
+    return False
+
+
+def revive_stale(s, limit=3):
+    """自动复活存量里「试满没做完」的旧账（在 ci.expire 里自动跑，有上限绝不死循环）：
+    1. 因临时故障/本轮时长上限/已退场 Step 报错/早期未记 judge_error 误扣满次数的：清零 tries 立即重跑；
+    2. 在旧版/轻量模型下真实试满 3 次的 review / second / hunt / judge：自动给 1 次强模型抢救机会
+       （revived=1, escalate=True），由 ai_desk 自动升级强模型再试一次；equiv 真实失败不强行复活，照常进 differ。
+    返回 {类别: 复活条数}（只含非零项）。"""
+    counts = {}
+    forms = s.get('forms') or {}
+    claims = list((s.get('claims') or {}).values())
+    by_form = {}
+    for c in claims:
+        by_form.setdefault(c['form'], []).append(c)
+    sup = superseded_forms(s)
+    active_sec = active_second_claims(s)
+
+    def _bump(kind):
+        counts[kind] = counts.get(kind, 0) + 1
+
+    def _revive_rec(rec, kind, allow_escalate=True):
+        if not rec or rec.get('tries', 0) < limit:
+            return
+        if transient(rec.get('error')) or transient_errors(rec.get('errors')):
+            rec['tries'] = 0
+            rec.pop('error', None)
+            rec.pop('errors', None)
+            _bump(kind)
+            return
+        if allow_escalate and not rec.get('revived'):
+            rec['tries'] = max(0, limit - 1)
+            rec['revived'] = 1
+            rec['escalate'] = True
+            _bump(kind)
+
+    # 1. review（待审且尚未被 AI 审过）
+    for f in forms.values():
+        if f.get('user') == AI_USER:
+            continue
+        fcs = by_form.get(f['id'], ())
+        if any(c['status'] == 'pending' for c in fcs) and not any(any(r['user'] == AI_USER for r in c.get('reviews', ())) for c in fcs):
+            _revive_rec(f.get('ai_review'), 'review', allow_escalate=True)
+
+    # 2. second 与 equiv（有效第二版队列）
+    for c in active_sec:
+        sid = second_id(c['id'])
+        if sid not in forms:
+            _revive_rec(c.get('ai_second'), 'second', allow_escalate=True)
+        else:
+            # equiv 只复活误扣满次数的临时/时长上限项；真实证不出的保留进 differ
+            _revive_rec(c.get('ai_equiv'), 'equiv', allow_escalate=False)
+
+    # 3. hunt（未覆盖的冻结命题，未判 holds）
+    for c in claims:
+        if (c['status'] == 'frozen' and not c.get('result') and not c.get('attached')
+                and c.get('user') != AI_USER and c['form'] not in sup and not (c.get('ai_hunt') or {}).get('holds')):
+            _revive_rec(c.get('ai_hunt'), 'hunt', allow_escalate=True)
+
+    # 4. judge（已确认未定性未核对）：早期未记 judge_error 或临时报错直接清零，否则给 1 次抢救机会
+    for c in claims:
+        if confirmed(c, s) and not c.get('judge') and not c.get('checked') and c.get('judge_tries', 0) >= limit:
+            err = c.get('judge_error')
+            if not err or transient(err):
+                c['judge_tries'] = 0
+                c.pop('judge_error', None)
+                _bump('judge')
+            elif not c.get('judge_revived'):
+                c['judge_tries'] = max(0, limit - 1)
+                c['judge_revived'] = 1
+                _bump('judge')
+    return counts
 
 
 def _ai_backlog(s):

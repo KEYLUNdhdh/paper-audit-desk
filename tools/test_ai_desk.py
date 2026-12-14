@@ -1998,6 +1998,52 @@ class ReliabilityAndFastSharding(base.FlowBase):
         # tries==0 的 5 条按 EQUIV_FAST_BATCH=4 拆成 4 + 1；tries==1 的 2 条按 EQUIV_BATCH=2 打包为 2；缺第二版的 1 条独立
         self.assertEqual(sizes, [(4, 0, True), (1, 0, True), (2, 1, True), (1, 1, False)])
 
+    def test_budget_timeout_in_nested_errors_does_not_burn_tries_and_revive_stale_is_bounded(self):
+        # 1) equiv 返回嵌套的「已到本轮时长上限」不能扣 ai_equiv.tries
+        s = dict(
+            forms={'A1': dict(id='A1', paper='2501.00001', version='v1', user='alice', issue=1, package=True),
+                   'A1s1': dict(id='A1s1', paper='2501.00001', version='v1', user=lean_desk.AI_USER, issue=1, second_of='A1.claim_1'),
+                   'A2': dict(id='A2', paper='2501.00002', version='v1', user='alice', issue=2, ai_review=dict(tries=3, error='已到本轮时长上限'))},
+            claims={
+                'A1.claim_1': dict(id='A1.claim_1', form='A1', paper='2501.00001', label='Thm 1', user='alice',
+                                   status='refuted', reviews=[], equiv=[], result=dict(kind='refute', issue=1, at='2026-12-13')),
+                'A1s1.claim_1': dict(id='A1s1.claim_1', form='A1s1', paper='2501.00001', label='Thm 1', user=lean_desk.AI_USER,
+                                     status='second', reviews=[], equiv=[]),
+                'A1.claim_2': dict(id='A1.claim_2', form='A1', paper='2501.00001', label='Thm 2', user='alice',
+                                   status='refuted', reviews=[], equiv=[], result=dict(kind='refute', issue=1, at='2026-12-13'),
+                                   ai_second=dict(tries=3, errors=['Type mismatch'])),
+                'A1.claim_3': dict(id='A1.claim_3', form='A1', paper='2501.00001', label='Thm 3', user='alice',
+                                   status='frozen', reviews=[], equiv=[], ai_hunt=dict(tries=3, errors=['unsolved goals'])),
+                'A1.claim_4': dict(id='A1.claim_4', form='A1', paper='2501.00001', label='Thm 4', user='alice',
+                                   status='refuted', reviews=[], equiv=[dict(other='A9.claim_1')], judge_tries=3,
+                                   result=dict(kind='refute', issue=1, at='2026-12-13')),
+                'A9.claim_1': dict(id='A9.claim_1', form='A9', paper='2501.00001', label='Thm 4', user='bob',
+                                   status='second', reviews=[], equiv=[]),
+                'A2.claim_1': dict(id='A2.claim_1', form='A2', paper='2501.00002', label='Thm 1', user='alice',
+                                   status='pending', reviews=[], equiv=[]),
+            },
+        )
+        lean_desk.apply_ai(s, dict(kind='second', claim='A1.claim_1', ok=True, existing=True,
+                                   equiv=dict(ok=False, attempts=0, errors=['模型出错：已到本轮时长上限'])))
+        self.assertEqual(s['claims']['A1.claim_1']['ai_equiv']['tries'], 0)
+
+        # 2) revive_stale 自动复活误扣满次数的旧账 + 给真实失败项 1 次强模型抢救（再次运行幂等，绝不死循环）
+        s['claims']['A1.claim_1']['ai_equiv'] = dict(tries=3, errors=['模型出错：已到本轮时长上限'])
+        rev1 = lean_desk.revive_stale(s)
+        self.assertEqual(rev1, dict(review=1, equiv=1, second=1, hunt=1, judge=1))
+        self.assertEqual(s['forms']['A2']['ai_review']['tries'], 0)
+        self.assertEqual(s['claims']['A1.claim_1']['ai_equiv']['tries'], 0)
+        self.assertEqual(s['claims']['A1.claim_2']['ai_second']['tries'], 2)
+        self.assertTrue(s['claims']['A1.claim_2']['ai_second']['escalate'])
+        self.assertEqual(s['claims']['A1.claim_3']['ai_hunt']['tries'], 2)
+        self.assertTrue(s['claims']['A1.claim_3']['ai_hunt']['escalate'])
+        self.assertEqual(s['claims']['A1.claim_4']['judge_tries'], 0)
+
+        # 模拟抢救仍失败满 3 次：revived=1 已用完，再次 revive_stale 返回空，不死循环
+        s['claims']['A1.claim_2']['ai_second']['tries'] = 3
+        s['claims']['A1.claim_3']['ai_hunt']['tries'] = 3
+        self.assertEqual(lean_desk.revive_stale(s), {})
+
 
 
 

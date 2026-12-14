@@ -1059,6 +1059,7 @@ def hunt(s, cid, fetch=None, ask=None, check_sol=None, run=None):
     before = (c.get('ai_hunt') or {}).get('errors') or []
     first = ('\nAn earlier round on this statement stopped without a verdict. Where it stopped:\n'
              + '\n'.join(str(e)[:1500] for e in before) + '\nPick up from there.\n') if before else ''
+    escalate = bool((c.get('ai_hunt') or {}).get('escalate'))
 
     def check(text):
         src = lean_block(text)
@@ -1083,7 +1084,8 @@ def hunt(s, cid, fetch=None, ask=None, check_sol=None, run=None):
                                                            name=name, goal=goal, lean=lean, paper=paper, feedback=fb)),
                      check, attempts=HUNT_ATTEMPTS, feedback=first, final=HUNT_FINAL)
     last = dict(ok=False, errors=['没有可用的模型'])
-    for ask_one in chain(ask):
+    hunt_asks = equiv_chain(ask, retry_round=1) if (escalate and ask is None) else chain(ask)
+    for ask_one in hunt_asks:
         if _past_deadline():
             break
         try:
@@ -1621,9 +1623,11 @@ def second(s, cid, fetch=None, ask=None, check=None, check_sol=None, attempts=AT
     """给已证伪的 A<n>.claim_k 盲写第二版 A<n>s<k>.claim_1：给论文原文、结论编号和形式化者引的原文
     （只用来定位是哪一条，LaTeX 里没有编号），不给原来的 Lean。若同论文同结论已有独立盲写第二版则直接复用。
     编译通过后接着尝试证明两版等价。"""
-    asks, check = chain(ask), check or lean_check.check_formalisation
-    check_sol = check_sol or lean_check.check_solution
     c = s['claims'][cid]
+    escalate = bool((c.get('ai_second') or {}).get('escalate'))
+    asks = equiv_chain(ask, retry_round=1) if (escalate and ask is None) else chain(ask)
+    check = check or lean_check.check_formalisation
+    check_sol = check_sol or lean_check.check_solution
     f = s['forms'][c['form']]
     sid = lean_desk.second_id(cid)
     got = {}
@@ -2240,12 +2244,11 @@ def screen(p, ask=None, names=None):
 
 # ---- 巡检 ----
 def _retryable(rec, limit=TRIES):
-    """没试满次数，或者上次是因为平台/额度/网络故障（如 HTTP 402 余额耗尽）失败的，继续重试。"""
+    """没试满次数，或者上次是因为平台/额度/网络/本轮时长上限故障失败的，继续重试。"""
     r = rec or {}
     if r.get('tries', 0) < limit:
         return True
-    err = r.get('error') or ' '.join(str(x) for x in (r.get('errors') or []))
-    return lean_desk.transient(err)
+    return lean_desk.transient(r.get('error')) or lean_desk.transient_errors(r.get('errors'))
 
 
 def todo(s):
@@ -2317,6 +2320,9 @@ def group_seconds(s, sec_claims, batch_size=None):
             chunks.append([c])
             continue
         existing = lean_desk.second_id(c['id']) in s['forms']
+        if not existing and (c.get('ai_second') or {}).get('escalate'):
+            chunks.append([c])   # 强模型抢救条单独跑，不和普通批量混在一起
+            continue
         tier = 0 if (not existing or ((c.get('ai_equiv') or {}).get('tries', 0) == 0)) else 1
         cap = (min(bs, EQUIV_FAST_BATCH) if tier == 0 else min(bs, EQUIV_BATCH)) if existing else bs
         key = (existing, tier, c['paper'], (s['forms'].get(c['form']) or {}).get('version', ''))
@@ -2583,18 +2589,16 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
             prefetch_papers(sec_chunks)
             seen_sec = {c['id'] for grp in sec_chunks for c in grp}
             if pause_hunt:
-                # second/equiv 积压高：优先全力清 second → differ → cover/main，暂停 hunt
-                print(f'[{tag}] second/equiv 积压 {len(init_seconds)} >= {hunt_pause}，本轮暂停 hunt、优先清 second', flush=True)
-                batch(make_second_jobs(sec_chunks), 'second')
-                dif_jobs = list(part(init_differs[:limits['differ']]))
-                seen_dif = {c['id'] for c in dif_jobs}
-                for c in todo(s)[5]:
-                    if c['id'] in seen_sec and c['id'] not in seen_dif:
-                        dif_jobs.append(c)
-                        seen_dif.add(c['id'])
-                batch([(differ, s, c['id'], fetch, ask) for c in dif_jobs], 'differ')
+                # 趁后台 Mathlib LSP 冷预热（~30s）先把不需 Lean 编译的 cover / main / 存量 differ 清掉，杜绝 differ 长期饿死，再全力清 second/equiv
+                print(f'[{tag}] second/equiv 积压 {len(init_seconds)} >= {hunt_pause}，本轮暂停 hunt、预热期先清 cover/differ 再全力清 second', flush=True)
                 batch([(cover, s, f['id'], fetch, ask) for f in part(init_covers[:limits['cover']])], 'cover')
                 batch([(main_theorem, s, f['id'], fetch, ask) for f in part(init_mains[:limits['main']])], 'main')
+                init_dif_slice = list(part(init_differs[:limits['differ']]))
+                seen_dif = {c['id'] for c in init_dif_slice}
+                batch([(differ, s, c['id'], fetch, ask) for c in init_dif_slice], 'differ')
+                batch(make_second_jobs(sec_chunks), 'second')
+                extra_dif = [c for c in todo(s)[5] if c['id'] in seen_sec and c['id'] not in seen_dif]
+                batch([(differ, s, c['id'], fetch, ask) for c in extra_dif], 'differ')
             else:
                 batch([(cover, s, f['id'], fetch, ask) for f in part(init_covers[:limits['cover']])], 'cover')
                 batch([(main_theorem, s, f['id'], fetch, ask) for f in part(init_mains[:limits['main']])], 'main')
@@ -2615,11 +2619,15 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
             _, init_seconds, *_ = todo(s)
             pause_hunt = len(init_seconds) >= hunt_pause
             if pause_hunt:
-                print(f'[{tag}] second/equiv 积压 {len(init_seconds)} >= {hunt_pause}，本轮暂停 hunt、优先清 second', flush=True)
-                batch(make_second_jobs(group_seconds(s, pick_seconds(init_seconds, limits))), 'second')
-                batch([(differ, s, c['id'], fetch, ask) for c in todo(s)[5][:limits['differ']]], 'differ')
+                print(f'[{tag}] second/equiv 积压 {len(init_seconds)} >= {hunt_pause}，本轮暂停 hunt、预热期先清 cover/differ 再全力清 second', flush=True)
                 batch([(cover, s, f['id'], fetch, ask) for f in todo(s)[4][:limits['cover']]], 'cover')
                 batch([(main_theorem, s, f['id'], fetch, ask) for f in main_todo(s)[:limits['main']]], 'main')
+                init_dif = todo(s)[5][:limits['differ']]
+                seen_dif = {c['id'] for c in init_dif}
+                batch([(differ, s, c['id'], fetch, ask) for c in init_dif], 'differ')
+                batch(make_second_jobs(group_seconds(s, pick_seconds(init_seconds, limits))), 'second')
+                extra_dif = [c for c in todo(s)[5][:limits['differ']] if c['id'] not in seen_dif]
+                batch([(differ, s, c['id'], fetch, ask) for c in extra_dif], 'differ')
             else:
                 batch([(cover, s, f['id'], fetch, ask) for f in todo(s)[4][:limits['cover']]], 'cover')   # 早期没清点覆盖率的形式化：补清点后才能算审完
                 batch([(main_theorem, s, f['id'], fetch, ask) for f in main_todo(s)[:limits['main']]], 'main')   # 补标主定理（统一积分要用）

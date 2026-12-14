@@ -885,8 +885,13 @@ def expire():
     except Exception as e:  # noqa: BLE001
         print('补引用数失败：', e)
     refresh()  # 过期的交叉复核领取会重新开放；赏金倍数随引用数更新
-    import lean_desk  # Lean 分随规则和引用数变化，每小时全量重算一次
-    lean_desk.sync(lean_desk.state())
+    import lean_desk  # Lean 分随规则和引用数变化，每小时全量重算一次；顺带自动复活存量旧账（有上限不死循环）
+    st = lean_desk.state()
+    revived = lean_desk.revive_stale(st)
+    if revived:
+        save(lean_desk.STATE, st)
+        print('revived', revived)
+    lean_desk.sync(st)
     print('released', gone)
 
 
