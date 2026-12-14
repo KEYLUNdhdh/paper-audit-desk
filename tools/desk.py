@@ -830,9 +830,13 @@ def add_status(r, wait, end):
 def arxiv_id(ref):
     """arXiv 编号的各种写法 → 不带版本号的编号：2501.01234、arXiv:2501.01234v2、https://arxiv.org/abs/…、/pdf/….pdf、math/0207208。"""
     x = re.sub(r'^(?:https?://)?(?:www\.)?arxiv\.org/(?:abs|pdf)/', '', ref.strip(), flags=re.I)
-    x = re.sub(r'^arxiv:\s*', '', x, flags=re.I).removesuffix('.pdf').strip('/')
-    x = re.sub(r'v\d+$', '', x)
-    return x if re.fullmatch(r'\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?/\d{7}', x) else None
+    x = re.split(r'[?#]', x, maxsplit=1)[0]
+    x = re.sub(r'^arxiv:\s*', '', x, flags=re.I)
+    x = re.sub(r'\.pdf$', '', x, flags=re.I).strip('/')
+    # 和 ci.norm_id 同一口径：小写、去版本号、去旧编号里的子类（math.NT/0207208 → math/0207208）。
+    x = re.sub(r'v\d+$', '', x.lower())
+    x = re.sub(r'^([a-z-]+)\.[a-z]{2}/', r'\1/', x)
+    return x if re.fullmatch(r'\d{4}\.\d{4,5}|[a-z-]+/\d{7}', x) else None
 
 
 def add(argv, wait):

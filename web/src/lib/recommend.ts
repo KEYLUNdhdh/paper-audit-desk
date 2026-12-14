@@ -4,9 +4,11 @@ import { NEW_ISSUE, SITE } from './site'
 /** arXiv 编号的各种写法 → 不带版本号的编号；看不出就返回 null。和 tools/desk.py 的 arxiv_id 一致。 */
 export function arxivId(ref: string): string | null {
   let x = ref.trim().replace(/^(?:https?:\/\/)?(?:www\.)?arxiv\.org\/(?:abs|pdf)\//i, '')
+  x = x.split(/[?#]/, 1)[0]
   x = x.replace(/^arxiv:\s*/i, '').replace(/\.pdf$/i, '').replace(/^\/+|\/+$/g, '')
-  x = x.replace(/v\d+$/, '')
-  return /^\d{4}\.\d{4,5}$/.test(x) || /^[a-z-]+(?:\.[A-Z]{2})?\/\d{7}$/.test(x) ? x : null
+  // 和 tools/ci.py norm_id 同一口径：小写、去版本号、去旧编号里的子类（math.NT/0207208 → math/0207208）。
+  x = x.toLowerCase().replace(/v\d+$/, '').replace(/^([a-z-]+)\.[a-z]{2}\//, '$1/')
+  return /^\d{4}\.\d{4,5}$/.test(x) || /^[a-z-]+\/\d{7}$/.test(x) ? x : null
 }
 
 export type Check =

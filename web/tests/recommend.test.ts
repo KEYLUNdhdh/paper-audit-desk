@@ -3,10 +3,14 @@ import { arxivId, checkPaper, recommendIssueUrl } from '../src/lib/recommend'
 
 describe('arxivId', () => {
   it('accepts ids, links, versions and old-style ids', () => {
-    for (const x of ['2501.01234', 'arXiv:2501.01234v2', 'https://arxiv.org/abs/2501.01234', 'arxiv.org/pdf/2501.01234v3.pdf']) {
+    for (const x of ['2501.01234', 'arXiv:2501.01234v2', 'https://arxiv.org/abs/2501.01234',
+      'arxiv.org/pdf/2501.01234v3.pdf', 'https://arxiv.org/pdf/2501.01234.PDF?download=1']) {
       expect(arxivId(x)).toBe('2501.01234')
     }
     expect(arxivId('math/0207208v1')).toBe('math/0207208')
+    expect(arxivId('arXiv:math/0207208v2#page=1')).toBe('math/0207208')
+    expect(arxivId('https://ARXIV.ORG/pdf/math.NT/0207208V3.pdf')).toBe('math/0207208')
+    expect(arxivId('HEP-TH/9212084v1')).toBe('hep-th/9212084')
     expect(arxivId('hello')).toBeNull()
   })
 })

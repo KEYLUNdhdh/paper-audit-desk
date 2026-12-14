@@ -786,6 +786,14 @@ class WaitForReview(unittest.TestCase):
         self.assertEqual((code, r['status'], r['review'], r['next']), (3, 'pending', 'pending', 'python3 desk.py status 42 --wait --json'))
 
 
+class ArxivId(unittest.TestCase):
+    def test_pdf_urls_with_query_or_uppercase_suffix(self):
+        self.assertEqual(desk.arxiv_id('https://arxiv.org/pdf/2501.01234.PDF?download=1'), '2501.01234')
+        self.assertEqual(desk.arxiv_id('arXiv:math/0207208v2#page=1'), 'math/0207208')
+        self.assertEqual(desk.arxiv_id('https://ARXIV.ORG/pdf/math.NT/0207208V3.pdf'), 'math/0207208')
+        self.assertEqual(desk.arxiv_id('HEP-TH/9212084v1'), 'hep-th/9212084')
+
+
 if __name__ == '__main__':
     unittest.main()
 
