@@ -374,6 +374,9 @@ def why_not_listed(pid, claims, lean, show_all=False):
         if reviewed:
             return dict(reason='audited', message=f'{pid} 已审（@{who} 的命题审核通过），没有未覆盖结论或 open 命题可接力。',
                         next='python3 desk.py todo --json')
+        if who.lower() == me().lower():   # 归属人搜自己的论文：去 mine 处理 pending / disputed
+            return dict(reason='owned_no_relay', message=f'{pid} 是你交的，还没有命题过审；用 mine 看审核进度和要改的命题。',
+                        next='python3 desk.py mine --json')
         return dict(reason='owned_no_relay', message=f'{pid} 已有归属（@{who} 整篇交过，还没有命题过审），目前没有可接力的部分。',
                     next='python3 desk.py todo --json')
     if t.get('skip_reports') and not show_all:
@@ -424,6 +427,10 @@ def tasks(argv):
         if pid and not rows and not tp:
             res.update(why_not_listed(pid, claims, lean, '--all' in argv))
         return out(res)
+    if pid and not rows and not tp:   # 人读模式也说明搜不到的原因
+        why = why_not_listed(pid, claims, lean, '--all' in argv)
+        print(why['message'] + (f'\n下一步：{why["next"]}' if why['next'] else ''))
+        return
     print(f'可领取 / 可接力 {len(rows)} 篇（标「线索」的有历史线索、「接力」的有未覆盖结论或 open 命题可接力）：')
     for t in rows[:limit]:
         c = claims.get(t['id'])
