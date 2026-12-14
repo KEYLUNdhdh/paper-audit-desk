@@ -81118,7 +81118,23 @@
     "harness_version": "unknown",
     "effort": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.1",
+     "Theorem 1.3",
+     "Lemma 2.1"
+    ],
+    "missing": [
+     "Theorem 1.1",
+     "Theorem 1.3"
+    ],
+    "main": "Theorem 1.1",
+    "at": "2026-12-14T11:37:30Z"
+   }
   },
   "A3678": {
    "id": "A3678",
@@ -81163,7 +81179,26 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 2.2",
+     "Theorem 2.5",
+     "Corollary 2.6",
+     "Theorem 3.4",
+     "Theorem 3.9",
+     "Theorem 3.10",
+     "Lemma 3.13",
+     "Lemma 3.14",
+     "Lemma 3.15"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-14T11:37:30Z"
+   }
   },
   "A3649s52": {
    "id": "A3649s52",
@@ -81724,7 +81759,23 @@
     "harness_version": "unknown",
     "effort": "unknown"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 4",
+     "Theorem 6",
+     "Corollary 7",
+     "Corollary 9",
+     "Corollary 10",
+     "Theorem 11"
+    ],
+    "missing": [],
+    "main": "Theorem 4",
+    "at": "2026-12-14T11:37:30Z"
+   }
   },
   "A3680": {
    "id": "A3680",
@@ -81826,7 +81877,38 @@
     "harness_version": "unknown",
     "effort": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Corollary 1.2 (cor:approx-factor)",
+     "Proposition 2.2 (prop:cnormal-linear-transform)",
+     "Proposition 2.6 (prop:per-loewner)",
+     "Proposition 2.7 (prop:per-rank-1)",
+     "Proposition 2.8 (prop:per-int-rep)",
+     "Lemma 3.2 (lem:primal-dual-sdp)",
+     "Theorem 3.3 (thm:sdp-rounding)",
+     "Lemma 4.1 (lem:per-rel)",
+     "Lemma 4.2 (lem:rel-sdp-equiv)",
+     "Lemma 4.3 (lem:per-rank-1)",
+     "Theorem 4.4 (thm:approx-factor-prod-linear-complex)",
+     "Corollary 4.6 (circulant, Low Rank Instances)",
+     "Proposition A.1 (prop:approx-asymptotics)"
+    ],
+    "missing": [
+     "Corollary 1.2 (cor:approx-factor)",
+     "Proposition 2.6 (prop:per-loewner)",
+     "Lemma 3.2 (lem:primal-dual-sdp)",
+     "Lemma 4.1 (lem:per-rel)",
+     "Lemma 4.2 (lem:rel-sdp-equiv)",
+     "Lemma 4.3 (lem:per-rank-1)",
+     "Corollary 4.6 (circulant, Low Rank Instances)"
+    ],
+    "main": "Theorem 4.4 (thm:approx-factor-prod-linear-complex)",
+    "at": "2026-12-14T11:37:30Z"
+   }
   },
   "A3543s1": {
    "id": "A3543s1",
@@ -433131,13 +433213,46 @@
    },
    "notified": "2026-12-14T02:16:55Z",
    "frozen_at": "2026-12-14T08:53:15Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "Lemma 2.4 (the two-set separation lemma: if K, L are closed convex sets containing 0 and f ∉ K+L then some φ has ⟨f,φ⟩>1 while ⟨g,φ⟩≤1 on K and on L) is genuinely false as stated, because K+L need not be closed for unbounded closed convex sets — the Lean refutation exhibits a line K and a closed convex region L in R^2 with f in the closure of K+L but not in K+L, so the Hahn–Banach step in the printed proof is invalid. However, every use the paper makes of it (Lemma 2.5 transfer:density and Lemma 2.6 transfer:colouring, and hence Theorems 4.x/9.x and the main theorems 1.2–1.6) takes K = {g : 0 ≤ g ≤ ν} (a compact box, or its r-fold product) and L a norm ball, so adding 'one of K, L is compact' repairs the lemma with no loss of scope; the Lean file proves exactly this repaired version and th",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "轻微",
+      "reason": "Lemma 2.4 (the `2convexsets` separation lemma) is false as stated: K+L need not be closed, so Hahn-Banach cannot be applied directly to K+L, as in the formal counterexample. It is used only to prove the density and colouring transference lemmas, where K is the compact box 0≤g≤ν (resp. its product) and L is a closed norm ball, so K+L is closed and separation holds after adding that compactness/closed-sum hypothesis. Hence the main sparse Ramsey, Turán, stability, Szemerédi and removal theorems are unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "phi=(Fraction(1, 1), Fraction(0, 1)) <f,phi>=0  violated-on=K witness=(Fraction(4, 1), Fraction(0, 1)) value=2\nphi=(Fraction(-2, 1), Fraction(5, 1)) <f,phi>=-5/2  violated-on=K witness=(Fraction(-2, 1), Fraction(0, 1)) value=2\nphi=(Fraction(0, 1), Fraction(0, 1)) <f,phi>=0  violated-on=f witness=(Fraction(0, 1), Fraction(-1, 1)) value=0\nphi=(Fraction(0, 1), Fraction(-1, 1)) <f,phi>=1/2  violated-on=f witness=(Fraction(0, 1), Fraction(-1, 1)) value=1/2\nphi=(Fraction(0, 1), Fraction(-2, 1)) <f,phi>=1  violated-on=f witness=(Fraction(0, 1), Fraction(-1, 1)) value=1\nphi=(Fraction(0, 1), Fraction(-3, 1)) <f,phi>=3/2  violated-on=L witness=(Fraction(5, 1), Fraction(-5, 6)) value=5/4\nphi=(Fraction(0, 1), Fraction(-4, 1)) <f,phi>=2  violated-on=L witness=(Fraction(3, 1), Fraction(-3, 4)) value=3/2\nphi=(Fraction(0, 1), Fraction(-7, 2)) <f,phi>=7/4  violated-on=L witness=(Fraction(11, 3), Fraction(-11, 14)) value=11/8\nConcrete instance: phi=(Fraction(0, 1), Fraction(-4, 1)), <f,phi>=2>1 and phi0=0, but h=(Fraction(3, 1), Fraction(-3, 4)) in L gives <h,phi>=3/2>1\nK,L closed convex containing 0; f=(0,-1) notin K+L; no phi can satisfy all three requirements simultaneously.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Paper's inner product on a finite set Y: <u,v> = E_y u(y)v(y).\n# Here Y = {0,1}, so <u,v> = (u0*v0 + u1*v1)/2.\ndef inner(u, v):\n    return (u[0] * v[0] + u[1] * v[1]) / Fraction(2)\n\n# Counterexample from the Lean refutation of claim_2 (Lemma 2.4):\n#   K = {g : g1 = 0}\n#   L = {h : h0 >= -1, h1 >= -1, (h0+1)(h1+1) >= 1}\n#   f = (0,-1)\ndef in_K(g):\n    return g[1] == 0\n\ndef in_L(h):\n    return h[0] >= -1 and h[1] >= -1 and (h[0] + 1) * (h[1] + 1) >= 1\n\nzero = (Fraction(0), Fraction(0))\nf = (Fraction(0), Fraction(-1))\n\nassert in_K(zero) and in_L(zero)          # 0 in K and 0 in L\n# K is a hyperplane (closed, convex).  L is closed; it is convex because,\n# after shifting u=h0+1>=0, v=h1+1>=0, the condition uv>=1 is convex:\n# for (u1,v1),(u2,v2) with u_i v_i>=1 one has\n# (tu1+(1-t)u2)(tv1+(1-t)v2) >= t*u1*v1+(1-t)*u2*v2 >= 1 by AM-GM\n# applied to u1v2, u2v1 whose product is >=1.  (Checked numerically below.)\n\n# f not in K+L: if g in K, h in L and g+h=f, then h1 = f1-g1 = -1,\n# so (h0+1)(h1+1) = (h0+1)*0 = 0 < 1, contradicting h in L.\nfor h0 in [Fraction(-1), Fraction(0), Fraction(3), Fraction(10)]:\n    h1 = Fraction(-1)\n    assert not in_L((h0, h1))\n\n# Numerical convexity sanity check for L on random rational points.\nimport random\nrandom.seed(1)\ndef rand_frac():\n    return Fraction(random.randint(-4, 8), random.randint(1, 4))\nfor _ in range(2000):\n    a = rand_frac(); b = rand_frac()\n    if a < 0: a = -a\n    if b < 0: b = -b\n    # points in L via u>=0,v>=0,uv>=1 shifted back\n    x = (a + Fraction(1, max(a, Fraction(1, 10**6))) - 1, b + Fraction(1, max(b, Fraction(1, 10**6))) - 1)\n    # simpler: sample directly and keep those in L\n    x = (rand_frac(), rand_frac()); y = (rand_frac(), rand_frac())\n    if in_L(x) and in_L(y):\n        t = Fraction(random.randint(0, 10), 10)\n        z = (t * x[0] + (1 - t) * y[0], t * x[1] + (1 - t) * y[1])\n        assert in_L(z)\n\ndef find_violation(phi):\n    \"\"\"For every phi, return a witness violating one required inequality.\n    Required: <f,phi> > 1, <g,phi> <= 1 on K, <h,phi> <= 1 on L.\"\"\"\n    p0, p1 = phi\n    if p0 != 0:\n        # g = (4/phi0, 0) is in K, but <g,phi> = 2 > 1.\n        g = (Fraction(4) / p0, Fraction(0))\n        assert in_K(g)\n        val = inner(g, phi)\n        assert val == 2 and val > 1\n        return (\"K\", g, val)\n    # phi0 = 0:  <f,phi> = -phi1/2\n    if p1 >= -2:\n        val = inner(f, phi)\n        assert val <= 1\n        return (\"f\", f, val)\n    # phi0 = 0, phi1 < -2: eps in (0,1), h=(eps^{-1}-1, -1+eps) is in L,\n    # and <h,phi> = (-1+eps)*phi1/2 = 1 + (-phi1-2)/4 > 1.\n    eps = (-p1 - 2) / (2 * (-p1))\n    assert 0 < eps < 1\n    h = (1 / eps - 1, -1 + eps)\n    assert in_L(h)\n    val = inner(h, phi)\n    assert val == 1 + (-p1 - 2) / 4 and val > 1\n    return (\"L\", h, val)\n\n# The case split in find_violation covers all phi (phi0 != 0 / = 0 with\n# phi1 >= -2 / phi1 < -2), with exact rational arithmetic.\nexamples = [\n    (Fraction(1), Fraction(0)),\n    (Fraction(-2), Fraction(5)),\n    (Fraction(0), Fraction(0)),\n    (Fraction(0), Fraction(-1)),\n    (Fraction(0), Fraction(-2)),\n    (Fraction(0), Fraction(-3)),\n    (Fraction(0), Fraction(-4)),\n    (Fraction(0), Fraction(-7, 2)),\n]\nfor phi in examples:\n    kind, w, val = find_violation(phi)\n    print(f\"phi={phi} <f,phi>={inner(f, phi)}  violated-on={kind} witness={w} value={val}\")\n\nphi = (Fraction(0), Fraction(-4))\nkind, h, val = find_violation(phi)\nprint(f\"Concrete instance: phi={phi}, <f,phi>={inner(f,phi)}>1 and phi0=0, \"\n      f\"but h={h} in L gives <h,phi>={val}>1\")\nprint(\"K,L closed convex containing 0; f=(0,-1) notin K+L; no phi can satisfy all three requirements simultaneously.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T11:37:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T11:37:30Z"
    }
   },
   "A3450.claim_3": {
@@ -505132,13 +505247,46 @@
     "tries": 1
    },
    "frozen_at": "2026-12-14T08:53:15Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The refuted statement is the biconditional used in the proof of Lemma \\ref{ldisjoint} (Section 2.3): \"u,v are adjacent in NEPS(Σ_1,…,Σ_ν;β) if and only if β(u,v)_j = β_j for every j\", formalised as claim_53 for all vertex pairs u,v and all β; it fails for non-adjacent pairs (e.g. edgeless factors, where β(u,v) is a unit vector but no edge exists), as srNonedge shows. The intended claim, restricted to pairs that are adjacent in the product (equivalently, adding the hypothesis ∃β with rdEdge P β u v), is true and is proved in Lean (srEdgeReadingProof), and the lemma actually asserted — disjointness of the edge sets for β≠β' — is proved outright (claim_9). Theorem 3.1 (tadj) and all energy/spectrum results depend only on that disjointness and on the Kronecker formula, so the main theorem and ",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In the proof of Lemma ldisjoint, the paper asserts adjacency in NEPS(beta) iff the difference vector equals beta, but the intended and used implication is only adjacency implies difference vector equals beta, which yields the true disjointness statement. Theorem 3.1 (tadj) uses Lemma ldisjoint only to treat terms for distinct beta separately, so the converse slip does not affect the main theorem.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "nu = 1, V_1 = [0, 1], E_1 = set() (zero adjacency matrix)\nbeta = (1,), u = (0,), v = (1,)\nbeta(u,v) = (1,)\nPrinted iff claims adjacent (beta(u,v)==beta): True\nActual NEPS adjacency (requires edge in Sigma_1 when beta_1=1): False\n0--1 is not an edge of Sigma_1, so u v is not an edge of NEPS(Sigma_1;beta), although beta(u,v) = beta = (1,).\nCONFIRMED\n",
+     "script": "from itertools import product\n\n# Paper (arXiv:1010.3884v1), Section 2, Lemma ldisjoint definition:\n# NEPS(Sigma_1,...,Sigma_nu; beta) has edge (u)(v) iff\n#   u_i = v_i          if beta_i = 0\n#   u_i v_i in E_i     if beta_i = 1\n# Printed claim: this holds iff beta(u,v) = beta, where\n#   beta(u,v)_j = 0 if u_j = v_j, else 1.\n\n# Counterexample instance used by the Lean refutation (srNonedge):\n# nu = 1, Sigma_1 on vertices {0,1} with the zero adjacency matrix\n# (no edges), beta = (1,), u = (0,), v = (1,).\n\nnu = 1\nvertices = [0, 1]                 # V_1 = {0,1}\nedges = set()                     # E_1 = empty; adjacency matrix is zero\nbeta = (1,)                       # beta in {0,1}^nu\nu = (0,)\nv = (1,)\n\ndef diff_vector(u, v):\n    return tuple(0 if u[j] == v[j] else 1 for j in range(nu))\n\ndef claimed_adjacent(u, v, beta):\n    # Printed statement: adjacent iff beta(u,v) = beta.\n    return diff_vector(u, v) == beta\n\ndef actual_adjacent(u, v, beta):\n    # Paper's own NEPS edge definition.\n    for j in range(nu):\n        if beta[j] == 0:\n            if u[j] != v[j]:\n                return False\n        else:  # beta_j = 1 requires u_j v_j in E_j\n            if tuple(sorted((u[j], v[j]))) not in edges and (u[j], v[j]) not in edges:\n                return False\n    return True\n\nd = diff_vector(u, v)\nclaimed = claimed_adjacent(u, v, beta)\nactual = actual_adjacent(u, v, beta)\n\nprint(f\"nu = {nu}, V_1 = {vertices}, E_1 = {edges} (zero adjacency matrix)\")\nprint(f\"beta = {beta}, u = {u}, v = {v}\")\nprint(f\"beta(u,v) = {d}\")\nprint(f\"Printed iff claims adjacent (beta(u,v)==beta): {claimed}\")\nprint(f\"Actual NEPS adjacency (requires edge in Sigma_1 when beta_1=1): {actual}\")\nprint(f\"0--1 is not an edge of Sigma_1, so u v is not an edge of NEPS(Sigma_1;beta), \"\n      f\"although beta(u,v) = beta = (1,).\")\n\nif claimed != actual:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T11:37:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T11:37:30Z"
    }
   },
   "A3591.claim_54": {
@@ -548405,6 +548553,15 @@
      "note": "The paper gives \"mean(Y)=n q^2/12 and std(Y)=sqrt(n) q^2/[6 sqrt(5)]\" for Y as the sum of squares of independent uniform round-off variables in its model. The Lean omits independence, or any uncorrelatedness of the squares, so the displayed variance does not follow from the stated marginal hypotheses alone.",
      "readback": "For every probability space and measure, every n and q>0, and every family X_i merely assumed measurable with each marginal uniform on (-q/2,q/2), the Lean asserts that the integral of the sum of squared X_i equals n q^2/12 and that the square root of its integral variance equals sqrt(n) q^2/(6 sqrt(5)).",
      "at": "2026-12-14T10:15:19Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3681,
+     "verdict": "problem",
+     "appeal": true,
+     "note": "The paper states: 'Here, $\\operatorname{mean}(Y) = \\nrow q^2/12$ and $\\operatorname{std}(Y) = \\sqrt{\\nrow} q^2/[6\\sqrt{5}]$' for $Y=\\sum_k X_k^2$ with $X_k\\sim Uniform(-q/2,q/2)$, followed by 'Y is no larger than $\\operatorname{mean}(Y) + \\lambda \\operatorname{std}(Y)$ with high probability' and $\\epsilon^2=\\nrow q^2/12+\\lambda\\sqrt{\\nrow}q^2/[6\\sqrt{5}]$ with $\\lambda=2$. The Lean assumes only the marginal laws, omitting the independence needed for the variance of the sum to be n times the individual variance (perfectly correlated X_i are a counterexample satisfying the Lean hypotheses), and it omits altogether the concentration statement and the epsilon-radius formula that follow the moments in print.",
+     "readback": "For every measurable space and probability measure, every n and q>0, and every measurable family X_i whose individual distributions are all Uniform(-q/2,q/2) on Ioc (-q/2,q/2), the Lean asserts that Y=sum_i (X_i)^2 has mean n q^2/12 and that the square root of its mean squared deviation from n q^2/12 equals sqrt(n) q^2/(6 sqrt(5)); it assumes no independence between the X_i and states no concentration bound or epsilon radius.",
+     "at": "2026-12-14T11:37:30Z"
     }
    ],
    "equiv": [],
@@ -548424,12 +548581,13 @@
      "effort": "unknown"
     }
    },
-   "notified": "2026-12-14T10:15:19Z",
+   "notified": "2026-12-14T11:37:30Z",
    "appeal": {
     "user": "wanghaoyu-hue",
     "issue": 3681,
     "at": "2026-12-14T11:00:38Z",
-    "status": "open"
+    "status": "rejected",
+    "tries": 1
    }
   },
   "A3659.claim_46": {
@@ -548602,6 +548760,15 @@
      "note": "The caption says \"(a) Example of a sparse signal used in the 1D experiments. There are $50$ non-zero coefficients taking values $\\pm 1$.\", and the text says the ten signals were generated \"by choosing $50$ indices uniformly at random\". The Lean proposition is about a hardcoded 1024-entry list that appears nowhere in the TeX (the figure is an external EPS), so it records the translator's own realization rather than the printed figure's sample locations; the support positions, the σ = 0.05 recoveries in (b)/(d) and the compressible example in (c) are not stated at all. I also could not confirm from the source that the invented list really has exactly 50 nonzeros, so even the count is unverifiable against print.",
      "readback": "The translator-supplied integer list srFig2Y49 is asserted to have length 1024, to contain exactly 50 entries different from 0, and to have every entry equal to −1, 0 or 1; nothing is said about where those entries sit, about any measurement matrix, or about the recovered signals in panels (b) and (d) or the compressible example in (c).",
      "at": "2026-12-14T10:15:19Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3682,
+     "verdict": "problem",
+     "appeal": true,
+     "note": "The caption states: '(a) Example of a sparse signal used in the 1D experiments. There are $50$ non-zero coefficients taking values $\\pm 1$,' and also describes panels (b)-(d). The Lean proposition only checks the length, nonzero count, and value set of a hard-coded list; it does not assert that the list's spike positions are those plotted in Figure 2(a), nor anything about panels (b)-(d). The plotted positions come from an EPS file not present in the LaTeX text, so this extracted list is not tied to the printed figure as written.",
+     "readback": "The concrete integer list srFig2Y49 has length 1024, exactly 50 of its entries are nonzero, and every entry is -1, 0, or 1.",
+     "at": "2026-12-14T11:37:30Z"
     }
    ],
    "equiv": [],
@@ -548621,12 +548788,13 @@
      "effort": "unknown"
     }
    },
-   "notified": "2026-12-14T10:15:19Z",
+   "notified": "2026-12-14T11:37:30Z",
    "appeal": {
     "user": "wanghaoyu-hue",
     "issue": 3682,
     "at": "2026-12-14T11:00:52Z",
-    "status": "open"
+    "status": "rejected",
+    "tries": 1
    }
   },
   "A3659.claim_50": {
@@ -556747,11 +556915,33 @@
    "label": "Lemma 2.1 (i) (Scaling)",
    "original": "Let $(s_0,\\dots,s_n)$ be an attainable tuple. (Scaling) For any real $\\lambda$, $(s_0, \\lambda s_1, \\dots, \\lambda^n s_n)$ is attainable.",
    "plain": "设 (s_0,...,s_n) 是可及元组，即存在实数 y_1,...,y_n 使 s_k 等于归一化初等对称均值 s_k(y)；对任意实数 lam，新元组 (s_0, lam*s_1, ..., lam^n*s_n) 仍可及。按论文定义把可及性写成存在 witnesses y，缩放后取 lam*y_i，并用初等对称均值的齐次性证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3677,
+     "verdict": "ok",
+     "note": "The paper states: \"(i) (Scaling) For any real $\\lambda$, $(s_0, \\lambda s_1, \\dots, \\lambda^n s_n)$ is attainable.\" The Lean universally quantifies n, the attainable tuple s, and λ : ℝ (no sign or nonvanishing restriction, as printed), and produces exactly the tuple λ^k s_k, with the k = 0 slot preserved because λ^0 = 1 even for λ = 0 (which correctly yields (1,0,…,0), attainable from y = 0). The definition of attainable via existence of real y and esymmMean = (choose n k)⁻¹ · sum over k-subsets matches the paper's normalization, and the hypothesis is satisfiable (e.g. y ≡ 1 gives (1,…,1)); the out-of-range k > n case never arises since indices are Fin (n+1), so no 0⁻¹ or truncated-subtraction junk is used.",
+     "readback": "For every natural number n and every real (n+1)-tuple s : Fin (n+1) → ℝ that is attainable (i.e. there is y : Fin n → ℝ with s k = (choose n k)⁻¹ · Σ over k-element subsets of the products of the y_i for all k ≤ n), and for every real λ, the rescaled tuple k ↦ λ^k · s k is again attainable; in particular the k = 0 entry is unchanged since λ^0 = 1.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3677,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3677",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -556765,7 +556955,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3678.claim_1": {
    "id": "A3678.claim_1",
@@ -556775,8 +556966,17 @@
    "label": "Theorem 2.2",
    "original": "Let $C(\\textbf{X}_{n+1})$ be such as in Definition 2.1. If both $F(y|\\x)$ and $\\hF(y|\\x)$ are continuous for every $\\x \\in \\mathcal{X}$, then $1-\\alpha \\leq \\mathbb{P}(Y_{n+1} \\in C(\\textbf{X}_{n+1})) \\leq 1-\\alpha+\\frac{1}{n+1}$.",
    "plain": "完整设定：数据 (X_i,Y_i)（i=1..n+1）i.i.d. 取自联合律 ν；F、F̂ 只假设连续（与印刷版一致，不加 CDF 公理或原子性）；校准集 T={F̂(X_i,Y_i): i=1..n}；Dist-split 带 C(x)={y: q(α/2;T) ≤ F̂(x,y) ≤ q(1-α/2;T)}，q 为经验分位数（sInf 定义）。结论：1-α ≤ P(Y_{n+1}∈C(X_{n+1})) ≤ 1-α+1/(n+1)。反例：n=1、α=3/10、ν=单位正方形上的均匀乘积测度、F=F̂=clamp 到 [0,1] 的 CDF。此时校准集只有一个元素，两个分位数都等于它，C(X_{n+1}) 是单点集，覆盖概率为 P(Y_1=Y_0)=0 < 1-α=7/10。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3678,
+     "verdict": "problem",
+     "note": "The paper says: 'If both $F(y|\\x)$ and $\\hF(y|\\x)$ are continuous for every $\\x \\in \\mathcal{X}$, then $1-\\alpha \\leq \\mathbb{P}(Y_{n+1} \\in C(\\textbf{X}_{n+1})) \\leq 1-\\alpha+\\frac{1}{n+1}$', where F is the conditional distribution of the data and $\\hF$ is fitted on the independent half $\\mathbb{D}'$. In the Lean, F is a completely free continuous function with no link to ν (it is never required to be the conditional CDF of ν), and ν may be atomic, so the score distribution can have ties; the continuity hypothesis then does no work. Concretely n=1, α=0.9, ν = δ_{(0,0)}, Fhat x y = y gives a band {0} containing Y_{n+1} with probability 1, while 1−α+1/(n+1)=0.6, so the written proposition is false. Also Fhat is a fixed deterministic function rather than an estimate from an independent sample, i.e. the printed unconditional statement is replaced by a universally quantified conditional version.",
+     "readback": "For every natural n ≥ 1, every real α with 0 < α < 1, every probability measure ν on ℝ×ℝ, and every pair of functions F, Fhat : ℝ → ℝ → ℝ each continuous in the response argument for every x, one forms the product (i.i.d.) measure on Fin (n+1) → ℝ×ℝ, uses the first n coordinates as calibration scores Fhat(X_i)(Y_i) and the last coordinate as the test point, and asserts that the probability of the event 'Y_{n+1} lies in {y : empQuant(α/2) ≤ Fhat(X_{n+1})(y) ≤ empQuant(1−α/2)}' (empQuant being sInf of the thresholds at which the empirical CDF of the calibration scores reaches the level) is between 1−α and 1−α+1/(n+1).",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -556793,7 +556993,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3678.claim_2": {
    "id": "A3678.claim_2",
@@ -556803,8 +557004,17 @@
    "label": "Theorem 2.5",
    "original": "Let $C_n(\\X_{n+1})$ be the prediction band in \\cref{def:dist_split} and $C^*(\\X_{n+1})$ be the optimal prediction interval according to $L((a,b),Y_{n+1}) = \\alpha (b-a)+(a-\\nY)_{+} + (\\nY-b)_{+}$. Under \\cref{ass:consistent_cde,ass:continuity}, $\\lambda(C_n(\\X_{n+1}) \\Delta C^*(\\X_{n+1})) = o_{\\P}(1)$.",
    "plain": "读法：定理的证明只用了 Lemma 3.15（C_n 收敛到 [F⁻¹(α/2), F⁻¹(1-α/2)]），所以它的数学内容是「这个极限区间必须是印刷版损失 L 的最优区间」。我在 Lean 里把这条内容写成：对 Y~Uniform(0,1)、期望损失 E(a,b)=∫₀¹ L((a,b),y)dy，对每个 α∈(0,1)，区间 (α/2,1-α/2) 是最小区间。反例取 α=1/5：印刷版损失在 (1/5,4/5) 处期望损失 4/25，在 (1/10,9/10) 处为 17/100，后者更大，所以 (1/10,9/10) 不是最小点。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3678,
+     "verdict": "problem",
+     "note": "Theorem 2.5 as printed states: 'Under \\cref{ass:consistent_cde,ass:continuity}, $\\lambda(C_n(\\X_{n+1}) \\Delta C^*(\\X_{n+1})) = o_{\\P}(1)$, where $\\lambda$ is the Lebesgue measure.' The Lean contains no sample size n, no prediction band C_n, no symmetric difference or Lebesgue measure, no convergence in probability, and neither Assumption 2.3 nor 2.4; it instead asserts a fixed-sample optimality statement for the single distribution Uniform(0,1). Moreover the written statement is false: with loss coefficient α (not α/2) the uniform minimizer is (α, 1−α) — e.g. α=0.5 gives loss 0.25 at (0.5,0.5) versus 0.3125 at (0.25,0.75) — so the Lean silently mixes the paper's α-coefficient loss with the .5α/1−.5α quantiles.",
+     "readback": "For every real α with 0 < α < 1, the pair (α/2, 1−α/2) is a minimizer, over the set of pairs (a,b) with a ≤ b, of the deterministic function ∫_{0}^{1} [α(b−a) + max(a−y,0) + max(y−b,0)] dy, i.e. the expected interval-type loss when Y is uniform on [0,1].",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -556821,7 +557031,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3678.claim_3": {
    "id": "A3678.claim_3",
@@ -556831,8 +557042,17 @@
    "label": "Section 3.1 (Multiclass classification analogue of Theorem 3.10 (ii))",
    "original": "$d_g^2(\\x_a,\\x_b)=\\sum_{y \\in \\mathcal{Y}} \\left(\\widehat{\\mathbb{P}}(Y=y|\\x_a)-\\widehat{\\mathbb{P}}(Y=y|\\x_b)\\right)^2$. Theorems analogous to those presented in the last section hold in the classification setting as well.",
    "plain": "读法：分类情形的 profile 是 g_x(t) = Σ_{y: p_y ≥ t} p_y，oracle 截断 t*(x,α) = sSup{t: 1-α ≤ g_x(t)}。Theorem 3.10(ii) 的类比断言：只要所有 α 的 oracle 截断相同，印刷版的 d_g² 就必须为 0。反例取两个类别的概率向量 (1/5,4/5) 与 (4/5,1/5)：两者只是标号互换，profile 与截断完全相同，但 d_g²=18/25≠0，因为印刷版公式按类别下标相减、不具置换不变性。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3678,
+     "verdict": "problem",
+     "note": "The paper only asserts 'Theorems analogous to those presented in the last section hold in the classification setting as well', with Theorem 3.10 (ii) reading 'if $\\sim'$ is any other equivalence relation such that $\\x_a \\sim' \\x_b$ implies that $t^*(\\x_a,\\alpha)=t^*(\\x_b,\\alpha)$ for every $\\alpha \\in (0,1)$, then $\\x_a \\sim' \\x_b \\Rightarrow \\x_a \\sim \\x_b$'. The Lean fixes the label space to exactly two classes (the paper's $\\mathcal{Y}$ is an arbitrary discrete set) and replaces the arbitrary relation $\\sim'$ by the maximal 'equal cutoffs' relation, so it is a special case, not the stated result. It is also false as written: p = (1,0) and q = (0,1) are probability vectors with identical profiles (g(t)=1 for t ≤ 1, 0 otherwise), hence identical tstar2 for every α, yet dg2 p q = 2 ≠ 0; the sSup-based cutoff also need not be the 'smallest predictive region with coverage 1−α' for atomic distributions.",
+     "readback": "For any two functions p, q from a two-element label set Fin 2 to ℝ that are nonnegative and sum to 1, if for every α ∈ (0,1) the cutoffs tstar2 p α = sSup{t : 1−α ≤ ∑_y (if t ≤ p y then p y else 0)} and tstar2 q α coincide, then ∑_y (p y − q y)^2 = 0.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -556849,7 +557069,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3649s52.claim_1": {
    "id": "A3649s52.claim_1",
@@ -557539,11 +557760,33 @@
    "label": "Equation (1), global objective",
    "original": "\\begin{align}\n\\label{eq:obj}\n\\min_w~f(w) = \\sum_{k=1}^N p_k F_k(w)= \\mathbb{E}_k [F_k(w)],\n\\end{align}\nwhere $N$ is the number of devices, $p_k$ $\\geq$ $0$, and $\\sum_k p_k$=$1$. In general, the local objectives measure the local empirical risk over possibly differing data distributions $\\mathcal{D}_k$, i.e., $F_k(w) \\eqdef \\E{x_k \\sim \\mathcal{D}_k}{f_k(w;x_k)}$, with $n_k$ samples available at each device $k$. Hence, we can set $p_k$=$\\frac{n_k}{n}$, where $n$= $\\sum_k n_k$ is the total number of data points. In this work, we consider $F_k(w)$ to be possibly non-convex.",
    "plain": "按设备样本数归一化的权重确实非负且总和为 1。有限本地损失取算术均值时，全局加权经验风险等于合并样本的均值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "The paper says \"where $N$ is the number of devices, $p_k$ $\\geq$ $0$, and $\\sum_k p_k$=$1$\" and \"Hence, we can set $p_k$=$\\frac{n_k}{n}$, where $n$= $\\sum_k n_k$ is the total number of data points.\" The Lean states exactly this weighting plus the two averaging identities of Eq. (1) (it records the objective, not the min operator, which is the usual reading). Division by ∑ n_i is guarded by 0 < ∑ n_i and the empirical mean's division by n_i is guarded by ∀ i, 0 < n_i, so no x/0 default is used; devices with n_i = 0 simply get weight 0.",
+     "readback": "For every number of devices N, dimension d and sample-count vector (n_i) with positive total n = ∑ n_i, there exist nonnegative device weights summing to one, namely p_i = n_i/n, such that the weighted global objective ∑ p_i F_i(w) equals (∑ n_i F_i(w))/n for every family F and every w, and, when every n_i > 0, the same global objective applied to the per-device uniform empirical means (1/n_i)∑_j loss_i_j(w) equals the single pooled average (∑_i ∑_j loss_i_j(w))/n.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -557557,7 +557800,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_2": {
    "id": "A3679.claim_2",
@@ -557567,11 +557811,33 @@
    "label": "Definition 1",
    "original": "\\begin{definition}[$\\gamma$-inexact solution]\\label{def: inexactness}\nFor a function $h(w; w_0) = F(w) + \\frac{\\mu}{2}\\|w-w_0\\|^2$, and $\\gamma\\in [0,1]$, we say $w^*$ is a $\\gamma$-inexact solution of $\\min_w h(w; w_0)$\nif \n$\\|\\nabla h(w^*; w_0)\\| \\leq \\gamma \\|\\nabla h(w_0; w_0)\\|$, where $\\nabla h(w; w_0) = \\nabla F(w) + \\mu (w-w_0)$.\nNote that a smaller $\\gamma$ corresponds to higher accuracy.\n\\end{definition}",
    "plain": "在参考点 z 上建立近端目标的 Fréchet 导数。比较候选 x 与参考点的梯度范数，保留 0≤γ≤1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Definition 1 reads: \"For a function $h(w; w_0) = F(w) + \\frac{\\mu}{2}\\|w-w_0\\|^2$, and $\\gamma\\in [0,1]$, we say $w^*$ is a $\\gamma$-inexact solution ... if $\\|\\nabla h(w^*; w_0)\\| \\leq \\gamma \\|\\nabla h(w_0; w_0)\\|$, where $\\nabla h(w; w_0) = \\nabla F(w) + \\mu (w-w_0)$.\" The Lean reproduces h, the gradient formula (including that ∇h(w₀;w₀)=∇F(w₀)=g z), the closed range γ∈[0,1] and the non-strict inequality; the differentiability conjunct is exactly the chain-rule identity for the stated ∇h. No restriction on μ is added or dropped, and no division/nat-subtraction junk occurs.",
+     "readback": "For every dimension d, every F : ℝ^d → ℝ together with g that is its gradient at every point, every μ, γ and points z, x: the map w ↦ F(w) + (μ/2)‖w−z‖² is Fréchet differentiable at x with derivative represented by g(x)+μ(x−z), and 'x is a γ-inexact solution of the prox problem centred at z' holds exactly when 0≤γ≤1 and ‖g(x)+μ(x−z)‖ ≤ γ‖g(z)‖.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -557585,7 +557851,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_3": {
    "id": "A3679.claim_3",
@@ -557595,8 +557862,17 @@
    "label": "Algorithm 1",
    "original": "\\begin{algorithm}[h]\n    \\begin{algorithmic}\n\t\\caption{Federated Averaging (\\fedavg)}\n\t\\label{alg:FEDAVG}\n\t\\STATE {\\bf Input:}  $K$, $T$, $\\eta$, $E$, $w^0$, $N$, $p_k$, $k=1,\\cdots, N$\n\t\\FOR  {$t=0, \\cdots, T-1$}\n\t\t\\STATE Server selects a subset $S_t$ of $K$ devices at random (each device $k$ is chosen with probability $p_k$)\n\t\t\\STATE Server sends $w^t$ to all chosen devices \n\t\t\\STATE Each device $k \\in S_t$ updates $w^t$ for $E$ epochs of SGD on $F_k$ with step-size $\\eta$ to obtain $w_k^{t+1}$\n\t\t\\STATE Each device $k \\in S_t$ sends $w_k^{t+1}$ back to the server\n\t\t\\STATE Server aggregates the $w$'s as {\\small$w^{t+1} = \\frac{1}{K}\\sum_{k \\in S_t} w_k^{t+1}$}\n\t\\ENDFOR\n\t\\end{algorithmic}\n\\end{algorithm}",
    "plain": "按包含事件读第 4 页算法 1 的概率语句，K 元子集的包含概率总和等于 K，原权重总和为 1。Lean 反例取 N=K=2。逐位置边缘概率的读法另见第 13–14 页。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "problem",
+     "note": "The paper prints \"Server selects a subset $S_t$ of $K$ devices at random (each device $k$ is chosen with probability $p_k$)\". Encoding inclusion probability literally as p_k together with |S s| = K and Σ_k p_k = 1 is contradictory: summing the inclusion probabilities gives K, so the asserted existential is false for every K ≥ 2 (and Ω = 0 is impossible since FedWeights demands total = 1). Thus the proposition is unprovable as written, not merely a faithful rendering of a loose sentence. Also the printed algorithm is a loop \"FOR {$t=0, \\cdots, T-1$}\" with w^{t+1} fed back as the next starting point; the Lean encodes only one isolated round with a fixed w and no T, no recursion.",
+     "readback": "For every N and K with 0 < K ≤ N, every device-weight vector p on Fin N (nonnegative, summing to 1), every dimension d, starting model w, step size η, epoch count E and per-device stochastic-gradient family, there exist a finite sample space Ω with weights q, a family S of device subsets each of cardinality exactly K whose q-inclusion probability of device k equals p.weight k, and outputs out s equal to (1/K)·Σ_{j∈S s} of E steps of SGD x ↦ x − η·b_t(x) started at w.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -557613,7 +557889,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_4": {
    "id": "A3679.claim_4",
@@ -557623,11 +557900,33 @@
    "label": "Definition 2",
    "original": "\\begin{definition}[$\\gamma_k^t$-inexact solution]\\label{def: variable_inexactness}\nFor a function $h_k(w; w_t) = F_k(w) + \\frac{\\mu}{2}\\|w-w_t\\|^2$, and $\\gamma\\in [0,1]$, we say $w^*$ is a $\\gamma_k^t$-inexact solution of $\\min_w h_k(w; w_t)$\nif $\\|\\nabla h_k(w^*; w_t)\\| \\leq \\gamma_k^t \\|\\nabla h_k(w_t; w_t)\\|$, where $\\nabla h_k(w; w_t) = \\nabla F_k(w) + \\mu (w-w_t)$.\nNote that a smaller $\\gamma_k^t$ corresponds to higher accuracy.\n\\end{definition}",
    "plain": "近端残差在每个设备 i 和轮次 t 分别采用 γ t i。函数在所有点的可微性和参考点前提齐全。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Definition 2 states: \"if \\(\\|\\nabla h_k(w^*; w_t)\\| \\leq \\gamma_k^t \\|\\nabla h_k(w_t; w_t)\\|\\), where \\(\\nabla h_k(w; w_t) = \\nabla F_k(w) + \\mu (w-w_t)\\)\". Since the proximal gradient at the center reduces to \\(\\nabla F_k(w_t)\\), the Lean equivalence and derivative formula match the printed definition.",
+     "readback": "For differentiable local functions and gradients, every center, proximal coefficient, round, device, and candidate point, the proximal objective has the stated gradient, and gamma-inexactness is equivalent to gamma lying in [0,1] and the proximal gradient at the candidate being at most gamma times the norm of the local gradient at the center.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -557641,7 +557940,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_5": {
    "id": "A3679.claim_5",
@@ -557651,8 +557951,17 @@
    "label": "Algorithm 2",
    "original": "\\begin{algorithm}[h]\n\t\\begin{algorithmic}\n\t\t\\caption{\\fedprox (Proposed Framework)}\n\t\t\\label{alg:FEDPROX}\t\n\t\t\\STATE {\\bf Input:}  $K$, $T$, $\\mu$, $\\gamma$, $w^0$, $N$, $p_k$, $k=1,\\cdots, N$\n\t\t\\FOR  {$t=0, \\cdots, T-1$}\n\t\t\t\\STATE Server selects a subset $S_t$ of $K$ devices at random (each device $k$ is chosen with probability $p_k$)\n\t\t\t\\STATE Server sends $w^t$ to all chosen devices\n\t\t\t\\STATE Each chosen device $k \\in S_t$ finds a $w_k^{t+1}$ which is a $\\gamma_k^t$-inexact minimizer of:\n\t\t\t$w_k^{t+1} \\approx \\arg\\min_w~h_k(w; ~w^{t}) = F_k(w) + \\frac{\\mu}{2}\\|w-w^{t}\\|^2$\n\t\t\t\\STATE Each device $k \\in S_t$ sends $w_k^{t+1}$ back to the server\n\t\t\t\\STATE Server aggregates the $w$'s as\n\t\t\t{\\small$w^{t+1} = \\frac{1}{K} \\sum_{k \\in S_t} w_k^{t+1}$}\n\t\t\\ENDFOR\n\t\\end{algorithmic}\n\\end{algorithm}",
    "plain": "按包含事件读算法 2。反例的本地零梯度使每个设备均可满足精度前提，失败位置仅为包含概率的归一化。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "problem",
+     "note": "The printed algorithm says \"Server selects a subset $S_t$ of $K$ devices at random (each device $k$ is chosen with probability $p_k$)\" and \"$w^{t+1} = \\frac{1}{K} \\sum_{k \\in S_t} w_k^{t+1}$\". Reading 'chosen with probability p_k' as the marginal inclusion probability while also forcing (S s).card = K makes the required sampling scheme impossible: summing the marginals gives K, but FedWeights forces Σ_k p_k = 1, so the existential conclusion can only hold for K = 1, yet the claim asserts it for all 0 < K ≤ N (the paper runs K = 10). In addition the whole t = 0,…,T−1 loop is absent: there is one fixed w instead of the evolving w^t, and γ is indexed only by device, not by device and round (γ_k^t). The averaging and the inexactness predicate themselves match the printed subproblem.",
+     "readback": "For every N and K with 0 < K ≤ N, every device-weight vector p on Fin N with nonnegative entries summing to 1, every dimension d, every point w, every μ, every family of gradient maps g_i and every per-device level γ_i, assuming each device i admits some γ_i-inexact point (0 ≤ γ_i ≤ 1 and ‖g_i u + μ(u−w)‖ ≤ γ_i‖g_i w‖), there exist a finite index type Fin Ω with weights q, a family of device subsets S s each of cardinality exactly K, local points and outputs such that for every device k the q-probability of k belonging to S equals p_k, every selected local point is γ_i-inexact at the same fixed w, and each output equals (1/K)·Σ_{i∈S s} lv s i.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -557669,7 +557978,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_6": {
    "id": "A3679.claim_6",
@@ -557679,12 +557989,22 @@
    "label": "Proximal convexification",
    "original": "In our experiments (Section~\\ref{sec:exps}), we demonstrate that tolerating partial work is beneficial in the presence of systems heterogeneity and our modified local subproblem in \\fedprox results in more robust and stable convergence compared to vanilla \\fedavg for heterogeneous datasets. In Section~\\ref{sec:conv_analysis}, we also see that the usage of the proximal term makes \\fedprox more amenable to theoretical analysis (i.e., the local objective may be more well-behaved). In particular, if $\\mu$ is chosen accordingly, the Hessian of $h_k$ may be positive semi-definite. Hence, when $F_k$ is non-convex, $h_k$ will be convex, and when $F_k$ is convex, it becomes $\\mu$-strongly convex.",
    "plain": "保持 Hessian 下界与 μ 的关系。第一项允许原局部函数非凸。凸局部函数的第二项保留 μ 强凸和完整两点线段条件。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "The paper says \"if $\\mu$ is chosen accordingly, the Hessian of $h_k$ may be positive semi-definite. Hence, when $F_k$ is non-convex, $h_k$ will be convex, and when $F_k$ is convex, it becomes $\\mu$-strongly convex.\" The Lean's ∇²F ⪰ −L_ I together with the non-strict L_ ≤ μ gives exactly the positive-semi-definite (possibly zero) Hessian the prose describes, and the strong-convexity constant is μ, matching h_k = F_k + (μ/2)‖w−w^t‖². The hypotheses are satisfiable (e.g. F ≡ 0, L_ = μ = 0) and no default-value traps occur; this is unnumbered prose, not a numbered theorem.",
+     "readback": "For every dimension d, function F with gradient map g, constants μ and L_ and centre z, if g is the Fréchet gradient of F everywhere, g is differentiable everywhere with ⟨v, Dg(x)v⟩ ≥ −L_‖v‖², 0 ≤ L_ and L_ ≤ μ, then w ↦ F(w) + (μ/2)‖w−z‖² is convex on all of the space, and moreover if F itself is convex then this proximal function satisfies the μ-strong-convexity inequality f(ax+by) ≤ a f(x)+b f(y) − (μ/2)ab‖x−y‖² for all a,b ≥ 0 with a+b=1.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "需在同一近端目标上从 Hessian 正半定给出全线段凸性，并核验凸局部目标加入二次项的 μ 强凸形式。"
+   "open": "需在同一近端目标上从 Hessian 正半定给出全线段凸性，并核验凸局部目标加入二次项的 μ 强凸形式。",
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_7": {
    "id": "A3679.claim_7",
@@ -557694,8 +558014,17 @@
    "label": "FedAvg as a FedProx special case",
    "original": "{Finally, we note that since \\fedprox makes only lightweight modifications to \\fedavg, this allows us to reason about the behavior of the widely-used \\fedavg method, and enables easy integration of \\fedprox into existing packages/systems, such as TensorFlow Federated and LEAF~\\cite{TFF, caldas2018leaf}. In particular, we note that \\fedavg is a special case of \\fedprox with (1) $\\mu=0$, (2) the local solver specifically chosen to be SGD, and (3) a constant $\\gamma$ (corresponding to the number of local epochs) across devices and updating rounds (i.e., no notion of systems heterogeneity). \\fedprox is in fact much more general in this regard, as it allows for partial work to be performed across devices and any local (possibly non-iterative) solver to be used on each device.}",
    "plain": "μ 为零，各轮各设备使用同一个 γ，给同一 SGD 轨迹、轮数和设备集合。Lean 核验本地迭代和服务器平均均相同。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "problem",
+     "note": "The paper says FedAvg is a special case 'with (1) μ=0, (2) the local solver specifically chosen to be SGD, and (3) a constant γ ... across devices and updating rounds'. The Lean version permits K=0, for which its aggregation uses (0:ℝ)⁻¹=0 rather than the paper's intended 1/K average, and it does not impose the algorithm's positive selected-device count or random-selection setting, so the printed algorithmic identification is not reproduced exactly.",
+     "readback": "For arbitrary numbers of devices and selected devices, dimensions, local gradients, trajectories, device subsets, epoch counts, step sizes and a constant gamma, if every subset has cardinality K and every local SGD endpoint is gamma-inexact at proximal coefficient zero, then at each round every FedProx-gradient SGD update at mu=0 equals the corresponding FedAvg SGD update and their K-normalised subset averages are equal.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -557712,7 +558041,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_8": {
    "id": "A3679.claim_8",
@@ -557722,11 +558052,33 @@
    "label": "Definition 3",
    "original": "\\begin{definition}[$B$-local dissimilarity]\\label{def: similarity}\nThe local functions $F_k$ are $B$-locally dissimilar at $w$ if ${\\E{k}{\\|\\nabla F_k(w)\\|^2}}\\! \\leq\\!{\\|\\nabla f(w)\\|^2}B^2$. We further define $B(w)\\!=\\! \\sqrt{\\frac{\\E{k}{\\|\\nabla F_k(w)\\|^2}}{\\|\\nabla f(w)\\|^2}}$ for\\footnote{As an exception we define $B(w)=1$ when $\\E{k}{\\|\\nabla F_k(w)\\|^2}=\\|\\nabla f(w)\\|^2$, i.e. $w$ is a stationary solution that all the local functions $F_k$ agree on.} $\\|\\nabla f(w)\\|\\!\\neq\\!0$. \n\\end{definition}",
    "plain": "用非负平方根系数 B，逐点逐设备按权求平方范数，与均值梯度平方相乘比较。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Definition 3 states: 'The local functions F_k are B-locally dissimilar at w if E_k[‖∇F_k(w)‖^2] ≤ ‖∇f(w)‖^2 B^2.' With the weighted mean representing ∇f(w)=Σ_k p_k∇F_k(w), the Lean inequality has the same direction, indices and squared quantities.",
+     "readback": "For every finite device set, dimension, nonnegative normalised device weights, collection of local vectors and nonnegative B, B-local dissimilarity holds exactly when the weighted mean of squared local-vector norms is at most the squared norm of the weighted mean vector times B squared.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -557740,7 +558092,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_9": {
    "id": "A3679.claim_9",
@@ -557750,8 +558103,17 @@
    "label": "Definition 3 footnote, stationary equality",
    "original": "The local functions $F_k$ are $B$-locally dissimilar at $w$ if ${\\E{k}{\\|\\nabla F_k(w)\\|^2}}\\! \\leq\\!{\\|\\nabla f(w)\\|^2}B^2$. We further define $B(w)\\!=\\! \\sqrt{\\frac{\\E{k}{\\|\\nabla F_k(w)\\|^2}}{\\|\\nabla f(w)\\|^2}}$ for\\footnote{As an exception we define $B(w)=1$ when $\\E{k}{\\|\\nabla F_k(w)\\|^2}=\\|\\nabla f(w)\\|^2$, i.e. $w$ is a stationary solution that all the local functions $F_k$ agree on.} $\\|\\nabla f(w)\\|\\!\\neq\\!0$.",
    "plain": "按脚注的等价断言核验。两设备梯度均为 1 时平方相等，参考点的全局梯度仍为 1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "problem",
+     "note": "The paper footnote says: 'we define B(w)=1 when E_k[‖∇F_k(w)‖^2]=‖∇f(w)‖^2, i.e. w is a stationary solution that all the local functions F_k agree on.' It does not conclude that ∇f(w), here the weighted mean, is zero; constant nonzero local values satisfy the equality with a nonzero mean, so the Lean conclusion changes the printed footnote.",
+     "readback": "For every finite device set, normalised weights and collection of real local values, equality between the weighted mean of their squares and the square of their weighted mean is claimed to imply that the weighted mean itself is zero.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -557768,7 +558130,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_10": {
    "id": "A3679.claim_10",
@@ -557778,11 +558141,33 @@
    "label": "Identical objectives give dissimilarity one",
    "original": "As a sanity check, when all the local functions are the same, we have $B(w) = 1$ for all $w$.",
    "plain": "相同梯度使二阶矩等于均值平方。脚注分支同时覆盖共同平稳及共同非平稳情形。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Printed: \"As a sanity check, when all the local functions are the same, we have $B(w) = 1$ for all $w$.\" With a constant family, ∑ p_i‖c‖² = ‖c‖² = ‖∑ p_i c‖² because the weights sum to one, so the equality branch of the B-definition fires and returns 1; this also covers c = 0, matching the footnote \"we define $B(w)=1$ when $\\E{k}{\\|\\nabla F_k(w)\\|^2}=\\|\\nabla f(w)\\|^2$\". Universal over all points (all c) and all weightings, as printed.",
+     "readback": "For every N, d, every probability weighting p on the N devices and every single gradient vector c, if all devices have the same gradient c at the point in question, then the dissimilarity value B computed from that family is defined and equals 1.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -557796,7 +558181,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_12": {
    "id": "A3679.claim_12",
@@ -557806,11 +558192,33 @@
    "label": "Lower bound on dissimilarity",
    "original": "However, in the federated setting, the data distributions are often heterogeneous and $B >1$ due to sampling discrepancies even if the samples are assumed to be IID. Let us also consider the case where $F_k\\left(\\cdot\\right)$'s are associated with empirical risk objectives. If the samples on all the devices are homogeneous, i.e., they are sampled in an IID fashion, then as $\\min_k~n_k$ $\\to \\infty$, it follows that $B(w) \\to 1$ for every $w$ as all the local functions converge to the same expected risk function in the large sample limit.  Thus, $B(w) \\geq 1$ and the larger the value of $B(w)$, the larger is the dissimilarity among the local functions.",
    "plain": "逐点量化。B(w) 有定义时按脚注或平方根定义，Jensen 给出 B(w)≥1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Printed: \"Thus, $B(w) \\geq 1$ and the larger the value of $B(w)$, the larger is the dissimilarity among the local functions.\" The Lean's non-strict bound 1 ≤ b is exactly this; it holds because ‖∑ p_i v_i‖² ≤ ∑ p_i‖v_i‖² for weights summing to one, and the exceptional branch returns 1. The undefined case (‖∇f‖ = 0 without agreement) is represented by none and is correctly excluded rather than being assigned a junk value.",
+     "readback": "For every N, d, weighting p, family of device gradient vectors v and real b, whenever the dissimilarity value B of that family is defined and equals b, one has 1 ≤ b.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -557824,7 +558232,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_13": {
    "id": "A3679.claim_13",
@@ -557834,11 +558243,33 @@
    "label": "Assumption 1",
    "original": "\\begin{assumption}[Bounded dissimilarity]\\label{assumption: 1}\nFor some $\\epsilon>0$, there exists a $B_\\epsilon$ such that for all the points $w\\in \\mathcal{S}_\\epsilon^c = \\{w~|~\\|\\nabla f(w)\\|^{2}> \\epsilon\\}$, $B(w)\\leq B_\\epsilon$.\n\\end{assumption}",
    "plain": "严格阈值 ε<‖∇f(w)‖²。存在同一有限 Bε 覆盖全部达阈值的点，零梯度不产生除零见证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Printed: \"For some $\\epsilon>0$, there exists a $B_\\epsilon$ such that for all the points $w\\in \\mathcal{S}_\\epsilon^c = \\{w~|~\\|\\nabla f(w)\\|^{2}> \\epsilon\\}$, $B(w)\\leq B_\\epsilon$.\" The Lean keeps the strict threshold ‖∇f‖² > ε and ε > 0, and the stated equivalence with the Definition-3 inequality is exact on that set because ‖∇f‖² > ε > 0 there and Bε ≥ 0 (so sqrt(S/m) ≤ Bε ↔ S ≤ m Bε²); the added sign condition on Bε is harmless since B ≥ 1. The paper's \"for some ε>0\" is carried by the predicate fedBounded (used as ∃ ε, fedBounded … in claim_14), so nothing is weakened.",
+     "readback": "For every N, d, weighting p, gradient family g and every ε > 0, the bounded-dissimilarity predicate at ε (there is a real Bε bounding the defined B-values at all points with ‖∇f(w)‖² > ε) holds if and only if there is a nonnegative Bε such that at every point with ‖∇f(w)‖² > ε the device-average squared gradient norm is at most ‖∇f(w)‖²·Bε².",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -557852,7 +558283,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_14": {
    "id": "A3679.claim_14",
@@ -557862,11 +558294,33 @@
    "label": "Theorem 4",
    "original": "\\begin{theorem}[Non-convex \\fedprox convergence: $B$-local dissimilarity]\\label{lemma: decrease_0}\nLet Assumption~\\ref{assumption: 1} hold.\nAssume the functions $F_k$ are non-convex, $L$-Lipschitz smooth, and there exists $L_- > 0$, such that $\\nabla^2 F_k\\succeq -L_- \\mathbf{I}$, with $\\bar{\\mu} \\eqdef \\mu-L_->0$. Suppose that $w^t$ is not a stationary solution and the local functions $F_k$ are $B$-dissimilar, i.e. $B(w^t)\\leq B$. If $\\mu$, $K$, and $\\gamma$ in Algorithm \\ref{alg:FEDPROX} are chosen such that\n\\medmuskip=1mu\n\\thinmuskip=1mu\n\\thickmuskip=1mu\n\\begin{align*}\n&\\rho = \\left(\\frac{1}{\\mu} - \\frac{\\gamma B}{\\mu}-\\frac{B(1+\\gamma)\\sqrt{2}}{\\bar{\\mu}\\sqrt{K}} - \\frac{LB(1+\\gamma)}{\\bar{\\mu}\\mu} \\right.\\nonumber \\\\& \\left.- \\frac{L(1+\\gamma)^2B^2}{2\\bar{\\mu}^2} - \\frac{LB^2(1+\\gamma)^2}{\\bar{\\mu}^2 K}\\bigg({2\\sqrt{2K}+2}\\bigg) \\right)>0 ,\n\\end{align*}\n%\nthen at iteration $t$ of Algorithm \\ref{alg:FEDPROX}, we have the following expected decrease in the global objective: $$\\E{S_t}{f(w^{t+1})} \\leq f(w^{t}) - \\rho \\|\\nabla f(w^t)\\|^2,$$ where $S_t$ is the set of $K$ devices chosen at iteration $t$.\n\\end{theorem}",
    "plain": "第 6 页六项 ρ 原样。基于局部 Hessian、平滑性、同一误差界和全局梯度非零，直接取 Taylor 上界再用边缘概率与凸性，给出原期望下降。证明未使用附录的 1/K 上界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Printed: \"If $\\mu$, $K$, and $\\gamma$ in Algorithm 2 are chosen such that $\\rho = (\\frac{1}{\\mu} - \\frac{\\gamma B}{\\mu}-\\frac{B(1+\\gamma)\\sqrt{2}}{\\bar{\\mu}\\sqrt{K}} - \\frac{LB(1+\\gamma)}{\\bar{\\mu}\\mu} - \\frac{L(1+\\gamma)^2B^2}{2\\bar{\\mu}^2} - \\frac{LB^2(1+\\gamma)^2}{\\bar{\\mu}^2 K}({2\\sqrt{2K}+2}))>0$, then ... $\\E{S_t}{f(w^{t+1})} \\leq f(w^{t}) - \\rho \\|\\nabla f(w^t)\\|^2$\". Every ρ term, including 2√(2K)+2 and the 1/K factors, is reproduced verbatim, K > 0 is enforced so √K and the K-divisions are not junk, and the sampling law encodes \"a subset $S_t$ of $K$ devices at random (each device $k$ is chosen with probability $p_k$)\" with distinct devices and per-slot marginals p_k. The word \"non-convex\" is not imposed, but the paper itself treats it as non-restrictive (Corollary 7 adds convexity to \"the assertions of Theorem 4\"), and the configuration is satisfiable (e.g. identical quadratics, γ=0, K=10, small L/μ).",
+     "readback": "For any N, K, d, device weights p, a sampling law on K-tuples of distinct devices whose per-slot marginals are p_k, local functions F_i with gradients g_i that are L-Lipschitz and whose derivatives are bounded below by −Lm·I with Lm > 0 and μ − Lm > 0, a uniform γ ∈ [0,1], a non-stationary point w (weighted mean gradient ≠ 0), device points u_i that are γ-inexact proximal minimizers at w, and B ≥ 0 with the B-dissimilarity inequality at w: if Assumption 1 holds for some ε and the printed ρ(L, Lm, μ, γ, B, K) is positive, then the expectation over the sampled tuple of f((1/K)∑_j u_{s j}) is at most f(w) − ρ‖∇f(w)‖².",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -557880,7 +558334,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_15": {
    "id": "A3679.claim_15",
@@ -557890,11 +558345,33 @@
    "label": "Remark 5",
    "original": "\\begin{remark}\nFor $\\rho$ in Theorem \\ref{lemma: decrease_0} to be positive, we need $\\gamma B<1$ and $\\tfrac{B}{\\sqrt{K}}<1$.\nThese conditions help to quantify the trade-off between dissimilarity (B) and the algorithm parameters ($\\gamma$, $K$). \n\\end{remark}",
    "plain": "按 Remark 5 本体检验正 ρ 的必要条件，保留两处严格不等式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Printed: \"For $\\rho$ in Theorem 4 to be positive, we need $\\gamma B<1$ and $\\tfrac{B}{\\sqrt{K}}<1$.\" The Lean states these as necessary conditions (ρ > 0 ⇒ both strict inequalities), i.e. the implication direction is not reversed, and both are in fact derivable from the printed ρ under the ambient Theorem-4 hypotheses it also assumes. K > 0 keeps √K and the K-divisions away from Lean's 0-defaults, and the premise is satisfiable (e.g. B=1, γ=0, K=100, Lm=1, μ=2, L tiny gives ρ > 0).",
+     "readback": "For all real L, Lm, μ, γ, B and natural K with 0 ≤ L, 0 < Lm, 0 < μ − Lm, 0 ≤ γ ≤ 1, 1 ≤ B and 0 < K, if the ρ of Theorem 4 is strictly positive then γB < 1 and B/√K < 1.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -557908,7 +558385,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_16": {
    "id": "A3679.claim_16",
@@ -557918,8 +558396,17 @@
    "label": "Remark 5 lead-in, sufficiency",
    "original": "We next provide sufficient (but not necessary) conditions that ensure $\\rho > 0$ in Theorem \\ref{lemma: decrease_0} such that sufficient decrease is attainable after each round.\n\n\\vspace{.5em}\n\\begin{remark}\nFor $\\rho$ in Theorem \\ref{lemma: decrease_0} to be positive, we need $\\gamma B<1$ and $\\tfrac{B}{\\sqrt{K}}<1$.\nThese conditions help to quantify the trade-off between dissimilarity (B) and the algorithm parameters ($\\gamma$, $K$). \n\\end{remark}",
    "plain": "按紧邻 Remark 5 的引导句检验两式是否充分。反例使用 L=1、L₋=1、μ=2、γ=0、B=1 和 K=2，保留正分母。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "problem",
+     "note": "The printed remark says: \"For $\\rho$ in Theorem \\ref{lemma: decrease_0} to be positive, we need $\\gamma B<1$ and $\\tfrac{B}{\\sqrt{K}}<1$.\" That is a necessity statement (ρ>0 ⇒ γB<1 and B/√K<1), whereas the Lean puts γB<1 and B/√K<1 in the hypotheses and concludes ρ>0, i.e. the converse. The lead-in sentence calls them \"sufficient (but not necessary) conditions\", but the only conditions actually printed are the remark's necessary ones, and the sufficiency reading is false (take L huge with γB<1, B/√K<1: the L-terms drive ρ negative). The ρ formula itself, the μ̄=μ−Lm convention and the strict bounds are copied correctly.",
+     "readback": "For all reals L, Lm, μ, γ, B and every natural K with L>0, Lm>0, μ−Lm>0, 0≤γ≤1, B≥1 and K>0, if γB<1 and B/√K<1 then the printed expression ρ (1/μ − γB/μ − B(1+γ)√2/((μ−Lm)√K) − LB(1+γ)/((μ−Lm)μ) − L(1+γ)²B²/(2(μ−Lm)²) − LB²(1+γ)²/((μ−Lm)²K)(2√(2K)+2)) is strictly positive.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -557936,7 +558423,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_17": {
    "id": "A3679.claim_17",
@@ -557946,8 +558434,17 @@
    "label": "Theorem 6",
    "original": "\\begin{theorem}[Convergence rate: \\fedprox]\\label{coro: conv_FEDPROX}\nGiven some $\\epsilon>0$, assume that for $B\\geq B_\\epsilon$, $\\mu$, $\\gamma$, and $K$ the assumptions of Theorem \\ref{lemma: decrease_0} hold at each iteration of \\fedprox. Moreover, $f(w^0)-f^* = \\Delta$. Then, after $T = O(\\frac{\\Delta}{\\rho \\epsilon})$ iterations of \\fedprox, we have $\\frac{1}{T}\\sum_{t=0}^{T-1}\\E{}{\\|\\nabla f(w^t)\\|^2} \\leq \\epsilon$.\n\\end{theorem}",
    "plain": "目标序列及梯度矩分别表示全期望。对 T 的每次迭代施加原下降式并保留初始差、下界及至少一次迭代的取整。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "problem",
+     "note": "The paper states: \"Then, after $T = O(\\frac{\\Delta}{\\rho \\epsilon})$ iterations of \\fedprox, we have $\\frac{1}{T}\\sum_{t=0}^{T-1}\\E{}{\\|\\nabla f(w^t)\\|^2} \\leq \\epsilon$\", with Δ=f(w⁰)−f* and the assumptions of Theorem 4 (Assumption 1, B≥B_ε, L-smoothness, μ̄>0, the specific ρ) holding at every iteration. The Lean instead states a generic telescoping fact about two completely uninterpreted real sequences: nothing ties `objective t` to E[f(w^t)], `gradientMoment t` to E‖∇f(w^t)‖² (it is not even required to be nonnegative), `lower` to f*, or ρ to the Theorem-4 expression, and no FedProx iterate/expectation appears. The file already contains the machinery (FedTrajectory, fedTrajectoryMoment) used in claim_19, so this stripped statement does not say what Theorem 6 says.",
+     "readback": "For any two real sequences `objective` and `gradientMoment`, any real `lower`, ρ>0 and ε>0, if `lower ≤ objective t` for all t and `objective (t+1) ≤ objective t − ρ·gradientMoment t` for all t, then there exists a positive natural T with T ≤ (objective 0 − lower)/(ρ·ε) + 1 such that the average of gradientMoment over t=0,…,T−1 is ≤ ε.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -557964,7 +558461,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_19": {
    "id": "A3679.claim_19",
@@ -557974,12 +558472,22 @@
    "label": "Remark 8",
    "original": "\\begin{remark}[Comparison with SGD]\n\\label{rem:sgd}\nWe note that \\fedprox achieves the same asymptotic convergence guarantee as SGD: Under the bounded variance assumption, for small $\\epsilon$, if we replace $B_\\epsilon$ with its upper-bound in Corollary \\ref{coro: bounded_var_sim} and choose $\\mu$ large enough, the iteration complexity of \\fedprox when the subproblems are solved exactly and $F_k(\\cdot)$'s are convex is $O(\\frac{L\\Delta}{\\epsilon} + \\frac{L\\Delta\\sigma^2}{\\epsilon^2})$, the same as SGD \\cite{ghadimi2013stochastic}.\n\\end{remark}",
    "plain": "凸、精确子问题、逐点方差界。正阈值 ε 足够小时选择足够大的 μ，对实际 FedProx 轨迹保持两项复杂度和全期望梯度平方。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Printed: \"Under the bounded variance assumption, for small $\\epsilon$, if we replace $B_\\epsilon$ with its upper-bound in Corollary \\ref{coro: bounded_var_sim} and choose $\\mu$ large enough, the iteration complexity of \\fedprox when the subproblems are solved exactly and $F_k(\\cdot)$'s are convex is $O(\\frac{L\\Delta}{\\epsilon} + \\frac{L\\Delta\\sigma^2}{\\epsilon^2})$\". The Lean keeps convexity, exactness (γ=0 for all k,t), bounded variance at every w, \"small ε\" via ε≤ε0, \"μ large enough\" via explicit lower thresholds on μ, and the O(·) via a constant C fixed before ε with the harmless +1; f* is the infimum of f and the accuracy criterion is the same averaged E‖∇f(w^t)‖²≤ε as Theorem 6. Degenerate N=0 or K=0 make the trajectory type empty but the substantive cases are covered, and ε>0, T>0 avoid division junk.",
+     "readback": "For any device count N, batch size K, dimension d, weights p, local objectives F_k with gradients g_k that are L-Lipschitz (L>0), convex and with nonnegative Hessian quadratic form, any f* that is the greatest lower bound of the global objective, and any σ with E_k‖∇F_k(w)−∇f(w)‖² ≤ σ² for all w, there exist constants C>0 and ε0>0 such that for every 0<ε≤ε0 one can pick μ>0 with μ≥3L and με≥4Lσ², and then for every FedProx trajectory from w⁰ whose local points are exact (γ=0) prox solutions there is T>0 with T ≤ 1 + C(LΔ/ε + LΔσ²/ε²) (Δ = f(w⁰)−f*) whose time-averaged expected squared gradient norm is ≤ ε.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "每轮期望漂移和方差预算另有 Lean 算术证据，尚需在实际局部精确求解的完整轨迹上接通两项迭代阶。"
+   "open": "每轮期望漂移和方差预算另有 Lean 算术证据，尚需在实际局部精确求解的完整轨迹上接通两项迭代阶。",
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_20": {
    "id": "A3679.claim_20",
@@ -557989,12 +558497,22 @@
    "label": "Corollary 9",
    "original": "\\begin{corollary}[Convergence: Variable $\\gamma$'s]\n\\label{coro: variable_gamma}\nAssume the functions $F_k$ are non-convex, $L$-Lipschitz smooth, and there exists $L_- > 0$, such that $\\nabla^2 F_k\\succeq -L_- \\mathbf{I}$, with $\\bar{\\mu} \\eqdef \\mu-L_->0$. Suppose that $w^t$ is not a stationary solution and the local functions $F_k$ are $B$-dissimilar, i.e. $B(w^t)\\leq B$. If $\\mu$, $K$, and $\\gamma_k^t$ in Algorithm \\ref{alg:FEDPROX} are chosen such that\n\\medmuskip=1mu\n\\thinmuskip=1mu\n\\thickmuskip=1mu\n\\begin{align*}\n&\\rho^t = \\left(\\frac{1}{\\mu} - \\frac{\\gamma^t B}{\\mu}-\\frac{B(1+\\gamma^t)\\sqrt{2}}{\\bar{\\mu}\\sqrt{K}} - \\frac{LB(1+\\gamma^t)}{\\bar{\\mu}\\mu} \\right.\\nonumber \\\\& \\left.- \\frac{L(1+\\gamma^t)^2B^2}{2\\bar{\\mu}^2} - \\frac{LB^2(1+\\gamma^t)^2}{\\bar{\\mu}^2 K}\\bigg({2\\sqrt{2K}+2}\\bigg) \\right)>0 ,\n\\end{align*}\n%\nthen at iteration $t$ of Algorithm \\ref{alg:FEDPROX}, we have the following expected decrease in the global objective: $$\\E{S_t}{f(w^{t+1})} \\leq f(w^{t}) - \\rho^t \\|\\nabla f(w^t)\\|^2,$$ where $S_t$ is the set of $K$ devices chosen at iteration $t$ and $\\gamma_t=\\max_{k \\in S_t}~{\\gamma_k^t}$.\n\\end{corollary}",
    "plain": "第 7 页随机集合中的最大 γ 保留在右侧。按右侧每个正概率实现点读原式，左侧仍对整个样本法则取全期望。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "problem",
+     "note": "Printed: \"$\\E{S_t}{f(w^{t+1})} \\leq f(w^{t}) - \\rho^t \\|\\nabla f(w^t)\\|^2$, where $S_t$ is the set of $K$ devices chosen at iteration $t$ and $\\gamma_t=\\max_{k \\in S_t}~{\\gamma_k^t}$.\" In the Lean the left-hand side `fedExpect q.samples (…)` is the full expectation and does not depend on the universally quantified batch s, while the right-hand side uses ρ evaluated at that s's max-γ; the statement therefore demands the decrease bound simultaneously for every batch's ρ, i.e. with the largest ρ (smallest max-γ) over all batches. That decouples γ_t from the actually drawn S_t and is strictly stronger than (and generally false relative to) the printed per-round claim, e.g. when one device has γ near 1 and others γ=0. Everything else (ρ formula, μ̄>0, B-dissimilarity, non-stationarity, γ∈[0,1], averaging over K sampled devices) matches.",
+     "readback": "For any N, K, d, weights p, sampling law q, local functions F_i with gradients g_i that are L-Lipschitz and have Hessian ⪰ −Lm·I with Lm>0 and μ−Lm>0, any current point w with ∇f(w)≠0, any B≥0 with E_i‖∇F_i(w)‖² ≤ ‖∇f(w)‖²B², any γ_i∈[0,1] and local points u_i that are γ_i-inexact prox solutions at w, and assuming ρ(max_{j} γ_{s(j)})>0 for every positive-probability batch s: for every positive-probability batch s, the expectation over ALL batches of f(the uniform K-average of u along the batch) is ≤ f(w) − ρ(max_j γ_{s(j)})·‖∇f(w)‖².",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "尚需把各抽样集合的最大 γ 与全样本期望的右侧系数对齐；局部逐位置边缘概率不能直接交换两者。"
+   "open": "尚需把各抽样集合的最大 γ 与全样本期望的右侧系数对齐；局部逐位置边缘概率不能直接交换两者。",
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_21": {
    "id": "A3679.claim_21",
@@ -558004,8 +558522,17 @@
    "label": "Corollary 10",
    "original": "\\begin{corollary}[Bounded variance equivalence]\\label{coro: bounded_var_sim}\nLet Assumption~\\ref{assumption: 1} hold.\nThen, in the case of bounded variance, i.e., $\\E{k}{\\|\\nabla F_k(w) - \\nabla f(w)\\|^2}\\leq \\sigma^2$, for any $\\epsilon>0$ it follows that $B_\\epsilon \\leq \\sqrt{1+\\frac{\\sigma^2}{\\epsilon}}$.\n\\end{corollary}",
    "plain": "按假设 1 里任选的统一 Bε 读明写不等式。常梯度时同样允许选 Bε=2，反例限定此读法。按 A.2 可以选一个更小的有效见证，两种结论留证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "problem",
+     "note": "Printed: \"Let Assumption~\\ref{assumption: 1} hold. Then, in the case of bounded variance ... for any $\\epsilon>0$ it follows that $B_\\epsilon \\leq \\sqrt{1+\\frac{\\sigma^2}{\\epsilon}}$\", and the proof takes B_ε to be the ratio itself (\"$B_{\\epsilon}=\\sqrt{\\frac{E_k[\\|\\nabla F_k(w)\\|^{2}]}{\\|\\nabla f(w)\\|^2}} \\le \\sqrt{1+\\frac{\\sigma^2}{\\epsilon}}$), i.e. it exhibits √(1+σ²/ε) as an admissible bound. The Lean instead universally quantifies Bε subject only to 'B(w) ≤ Bε on the region' (Assumption 1's \"there exists a $B_\\epsilon$\"), so any inflated bound (e.g. Bε=2 with all g_i equal, σ=0) satisfies the hypotheses while violating the conclusion. Additionally the parameter space is specialised to ℝ (g : Fin N → ℝ → ℝ), whereas the printed result concerns the general model vector w.",
+     "readback": "For any device count N, weights p, scalar gradient maps g_i : ℝ → ℝ, and reals ε>0, Bε, σ: if at every scalar w with ‖∑_i p_i g_i(w)‖² > ε the B-value of Definition 3 is defined and ≤ Bε, and if the p-weighted variance of the gradients is ≤ σ² at every w, then Bε ≤ √(1+σ²/ε).",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -558022,7 +558549,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_22": {
    "id": "A3679.claim_22",
@@ -558032,11 +558560,33 @@
    "label": "Theorem 11",
    "original": "\\begin{theorem}[Non-convex \\fedprox convergence: Bounded variance]\\label{lemma: decrease_1}\nLet the assertions of Theorem \\ref{lemma: decrease_0} hold. In addition, let the iterate $w^{t}$ be such that $\\left\\|\\nabla f(w^{t})\\right\\|^{2}\\geq\\epsilon$, and let $\\E{k}{\\|\\nabla F_k(w) - \\nabla f(w)\\|^2}\\leq \\sigma^2$ hold instead of the dissimilarity condition.\nIf $\\mu$, $K$ and $\\gamma$ in Algorithm \\ref{alg:FEDPROX} are chosen such that\n\\medmuskip=0mu\n\\thinmuskip=0mu\n\\thickmuskip=0mu\n\\begin{align*}\n&\\rho = \\left(\\frac{1}{\\mu} - \\left(\\frac{\\gamma }{\\mu}+\\frac{(1+\\gamma)\\sqrt{2}}{\\bar{\\mu}\\sqrt{K}} + \\frac{L(1+\\gamma)}{\\bar{\\mu}\\mu}\\right)\\sqrt{1+\\frac{\\sigma^2}{\\epsilon}} \\right.\\nonumber \\left.- \\left(\\frac{L(1+\\gamma)^2}{2\\bar{\\mu}^2} + \\frac{L(1+\\gamma)^2}{\\bar{\\mu}^2 K}\\bigg({2\\sqrt{2K}+2}\\bigg)\\right)\\left(1+\\frac{\\sigma^2}{\\epsilon}\\right) \\right)>0, \\label{eq: rho2}\n\\end{align*}\nthen at iteration $t$ of Algorithm \\ref{alg:FEDPROX}, we have the following expected decrease in the global objective: \n$$\\E{S_t}{ f(w^{t+1})} \\leq f(w^{t}) - \\rho \\|\\nabla f(w^t)\\|^2 \\,,$$ where $S_t$ is the set of $K$ devices chosen at iteration $t$.\n\\end{theorem}",
    "plain": "Theorem 11 的梯度平方闭阈值和逐点方差界代替局部不相似条件。保留 μ、K、γ 和六项系数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Paper: \"In addition, let the iterate $w^{t}$ be such that $\\left\\|\\nabla f(w^{t})\\right\\|^{2}\\geq\\epsilon$, and let $\\E{k}{\\|\\nabla F_k(w) - \\nabla f(w)\\|^2}\\leq \\sigma^2$ hold instead of the dissimilarity condition.\" Substituting B = √(1+σ²/ε) into fedRho reproduces exactly the printed ρ of Theorem 11 (linear group times √(1+σ²/ε), quadratic group times (1+σ²/ε)), the non-strict bound ε ≤ ‖∇f‖² is kept, and the dissimilarity hypothesis is replaced by the variance bound as printed. μ>0, μ-Lm>0 and K>0 (from q.positive) make all divisions and √K legitimate; the descriptive \"non-convex\" qualifier is not an extra restriction on the smoothness/Hessian hypotheses actually used.",
+     "readback": "For every device count N, batch size K, dimension d, device weights p (nonnegative, summing to 1), a sampling scheme q whose K slots are injective on positive-weight samples and whose per-slot marginals equal p, local losses F with gradients g, constants L, Lm, μ, γ, an iterate w and local updates u, and ε, σ: if each g i is the gradient of F i, each g i is L-Lipschitz with 0 ≤ L, each ∇²F i ⪰ -Lm I with 0 < Lm and μ - Lm > 0, 0 ≤ γ ≤ 1, the weighted mean gradient at w is nonzero, every u i is γ-inexact for h(w)=F i(w)+μ/2‖w-w‖², 0 < ε, ε ≤ ‖Σ p_i g i w‖², the device gradient variance Σ p_i ‖g i w - Σ p_j g j w‖² ≤ σ², and the printed ρ evaluated at B = √(1+σ²/ε) is positive, then the q-expectation of f((1/K)Σ_j u(s j)) is at most f(w) - ρ‖Σ p_i g i w‖².",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558050,7 +558600,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_23": {
    "id": "A3679.claim_23",
@@ -558060,11 +558611,33 @@
    "label": "Section 5.3, variance lower bound",
    "original": "In particular, we track the variance of gradients on each device, $E_k[\\|\\nabla F_k(w) - \\nabla f(w)\\|^2]$, which is lower bounded by $B_\\epsilon$ (see Bounded Variance Equivalence Corollary \\ref{coro: bounded_var_sim}).",
    "plain": "第 10 页 §5.3.3 的方差下界方向照印。相同且恒为 1 的两个梯度使方差为 0，仍符合 Bε=1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Paper: \"we track the variance of gradients on each device, $E_k[\\|\\nabla F_k(w) - \\nabla f(w)\\|^2]$, which is lower bounded by $B_\\epsilon$ (see Bounded Variance Equivalence Corollary \\ref{coro: bounded_var_sim}).\" The Lean keeps this printed (dimensionally odd) direction B ≤ variance rather than silently repairing it to Corollary 10's B_ε ≤ √(1+σ²/ε), and restricts to the set ‖∇f(w)‖² > ε where B_ε is defined, so the division inside the dissimilarity never hits 0 and differentiability rules out junk deriv values. Premises are non-vacuously satisfiable (e.g. two quadratics with slopes w±10, ε=1, B=20), and the scalar-parameter model is the file's uniform convention for the empirical dissimilarity quantities.",
+     "readback": "For every N, nonnegative device weights p summing to 1, differentiable scalar local losses F_k : ℝ → ℝ, and reals ε, B with 0 < ε such that the dissimilarity √(E_k[(F_k'(w))²]/(f'(w))²) is ≤ B at every w with (f'(w))² > ε, it holds at every such w that B ≤ E_k[(F_k'(w) - f'(w))²], where f = Σ p_k F_k.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "refute_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -558078,7 +558651,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z",
+   "severity": "实质性"
   },
   "A3679.claim_24": {
    "id": "A3679.claim_24",
@@ -558088,11 +558663,33 @@
    "label": "Appendix A.1, local residual relation",
    "original": "Using our notion of $\\gamma$-inexactness for each local solver (Definition~\\ref{def: inexactness}), we can define $e_k^{t+1}$ such that:\n\t{\\small\\begin{align}\n\t\t&\\nabla F_k(w_k^{t+1}) + \\mu (w_k^{t+1}-w^{t}) - e_k^{t+1} = 0,\\nonumber\\\\ &\\|e_k^{t+1}\\|\\leq \\gamma \\|\\nabla F_k(w^{t})\\| \\, .\n\t\t\\end{align}}",
    "plain": "残差是近端梯度。按逐客户端的原残差等式、原基点和范数界读回。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Paper: \"$\\nabla F_k(w_k^{t+1}) + \\mu (w_k^{t+1}-w^{t}) - e_k^{t+1} = 0,\\ \\|e_k^{t+1}\\|\\leq \\gamma \\|\\nabla F_k(w^{t})\\|$\". The Lean's fedInexact unfolds to ‖g x + μ•(x-z)‖ ≤ γ‖g z + μ•(z-z)‖ = γ‖g z‖, i.e. exactly Definition 1's condition with ∇h(w_0;w_0)=∇F(w_0), so e can be taken to be the residual; no division or truncation is involved and the hypotheses are clearly satisfiable (e.g. γ=1).",
+     "readback": "For any dimension d, gradient map g, scalars μ, γ and points z, x with 0 ≤ γ ≤ 1 and ‖g x + μ•(x-z)‖ ≤ γ‖g z‖ (γ-inexactness), there exists a vector e with g x + μ•(x-z) - e = 0 and ‖e‖ ≤ γ‖g z‖.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558106,7 +558703,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_25": {
    "id": "A3679.claim_25",
@@ -558116,11 +558714,33 @@
    "label": "Appendix A.1, expected update identity",
    "original": "\\noindent Now let us define $\\bar{w}^{t+1} = \\E{k}{w_k^{t+1}}$. Based on this definition, we know\n\t{\\small\\begin{align}\n\t\t\\bar{w}^{t+1} - w^t = \\frac{-1}{\\mu} \\E{k}{\\nabla F_k(w_k^{t+1})} + \\frac{1}{\\mu}\\E{k}{e_k^{t+1}}.\n\t\t\\end{align}}",
    "plain": "以相同设备权重对局部一阶等式取期望，保留负梯度项、正残差项和原 μ。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Paper: \"$\\bar{w}^{t+1} - w^t = \\frac{-1}{\\mu} \\E{k}{\\nabla F_k(w_k^{t+1})} + \\frac{1}{\\mu}\\E{k}{e_k^{t+1}}$\" with $\\bar w^{t+1}=\\E{k}{w_k^{t+1}}$. The Lean averages the per-device residual equations with the same weights p (which sum to 1, so the μ•(u i - w) terms give μ(fedMean p u - w)), and the explicit μ ≠ 0 hypothesis blocks the 1/0 = 0 trap while being implied by the paper's μ̄ > 0 setting.",
+     "readback": "For any N, d, device weights p (nonnegative, sum 1), gradient maps g, base point w, local points u and residuals e, and any μ ≠ 0, if g i (u i) + μ•(u i - w) - e i = 0 for every device i, then the p-weighted mean of u minus w equals (-1/μ)•(p-weighted mean of g i (u i)) plus (1/μ)•(p-weighted mean of e).",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558134,7 +558754,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_26": {
    "id": "A3679.claim_26",
@@ -558144,11 +558765,33 @@
    "label": "Appendix A.1, distance to exact proximal minimizer",
    "original": "\\noindent Let us define $\\bar{\\mu} = \\mu - L_->0$ and $\\hat{w}_k^{t+1} = \\arg\\min_w~h_k(w; w^{t})$. Then, due to the $\\bar{\\mu}$-strong convexity of $h_k$, we have\n\t{\\small\\begin{align}\n\t\t\\|\\hat{w}_k^{t+1}-w_k^{t+1}\\|\\leq \\frac{\\gamma}{\\bar{\\mu}}\\|\\nabla F_k(w^t)\\|.\n\t\t\\end{align}}\n\tNote that once again, due to the $\\bar{\\mu}$-strong convexity of $h_k$, we know that $\\|\\hat{w}_k^{t+1}- w^t\\|\\leq \\frac{1}{\\bar{\\mu}}\\|\\nabla F_k(w^t)\\|$. Now we can use the triangle inequality to get",
    "plain": "同一近端目标比精确驻点与候选、精确驻点与参考点，分别用 γ/(μ−L₋) 与 1/(μ−L₋)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Paper: \"$\\|\\hat{w}_k^{t+1}-w_k^{t+1}\\|\\leq \\frac{\\gamma}{\\bar{\\mu}}\\|\\nabla F_k(w^t)\\|$\" and \"$\\|\\hat{w}_k^{t+1}- w^t\\|\\leq \\frac{1}{\\bar{\\mu}}\\|\\nabla F_k(w^t)\\|$\" with $\\bar\\mu=\\mu-L_->0$. Both bounds, with the same non-strict inequalities and the same reference point z = w^t inside ‖g z‖, are reproduced; stationarity of wStar is equivalent to being the argmin under the (μ-Lm)-strong convexity supplied by the Hessian lower bound, and μ-Lm > 0 keeps the divisions meaningful.",
+     "readback": "For any d, gradient map g with ∇²F ⪰ -Lm I in the sense that g is differentiable everywhere with ⟪v, Dg v⟫ ≥ -Lm‖v‖², and μ - Lm > 0, if w is a γ-inexact point of h(·;z) and wStar satisfies g wStar + μ•(wStar - z) = 0 (the exact minimizer of the strongly convex subproblem), then ‖wStar - w‖ ≤ (γ/(μ-Lm))‖g z‖ and ‖wStar - z‖ ≤ (1/(μ-Lm))‖g z‖.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558162,7 +558805,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_27": {
    "id": "A3679.claim_27",
@@ -558172,11 +558816,33 @@
    "label": "Appendix A.1, local displacement bound",
    "original": "Note that once again, due to the $\\bar{\\mu}$-strong convexity of $h_k$, we know that $\\|\\hat{w}_k^{t+1}- w^t\\|\\leq \\frac{1}{\\bar{\\mu}}\\|\\nabla F_k(w^t)\\|$. Now we can use the triangle inequality to get \n\t{\\small\\begin{align}\n\t\t\\|w_k^{t+1}-w^{t}\\|\\leq \\frac{1+\\gamma}{\\bar{\\mu}}\\|\\nabla F_k(w^{t})\\|. \\label{eq: bound_0}\n\t\t\\end{align}}",
    "plain": "从强单调性核验候选离参考点的界，保留误差系数和近端曲率正值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Paper: \"$\\|w_k^{t+1}-w^{t}\\|\\leq \\frac{1+\\gamma}{\\bar{\\mu}}\\|\\nabla F_k(w^{t})\\|$\" (eq. bound_0), obtained there by the triangle inequality from the two bounds of the previous step. The Lean states exactly this with μ̄ = μ - Lm > 0, γ ∈ [0,1] from fedInexact, and ‖∇F_k(w^t)‖ = ‖g z‖; the denominator is strictly positive so no junk value arises, and γ = 0, w = z gives a satisfiable instance.",
+     "readback": "For any d, gradient map g whose derivative is bounded below by -Lm in the quadratic-form sense, μ with μ - Lm > 0, γ ∈ [0,1] and points z, w with w a γ-inexact solution of the proximal subproblem centred at z, the displacement satisfies ‖w - z‖ ≤ ((1+γ)/(μ-Lm))‖g z‖.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558190,7 +558856,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_28": {
    "id": "A3679.claim_28",
@@ -558200,11 +558867,33 @@
    "label": "Appendix A.1, expected displacement bound",
    "original": "Therefore,\n\t{\\small\\begin{align}\n\t\t&\\|\\bar{w}^{t+1}-w^{t}\\| \\leq \\E{k}{ \\|w_k^{t+1}-w^{t}\\|} \\leq \\frac{1+\\gamma}{\\bar{\\mu}}\\E{k}{\\|\\nabla F_k(w^{t})\\|}\\nonumber \\leq \\frac{1+\\gamma}{\\bar{\\mu}}\\sqrt{\\E{k}{\\|\\nabla F_k(w^{t})\\|^2}}\\leq \\frac{B(1+\\gamma)}{\\bar{\\mu}}\\|\\nabla f(w^{t})\\|,\\label{eq: bound1}\n\t\t\\end{align}}",
    "plain": "原页逐客户端位移、范数期望、均方根和 B 处的四段链，使用同一权重。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "This is exactly the printed chain \"\\|\\bar{w}^{t+1}-w^{t}\\| \\leq \\E{k}{ \\|w_k^{t+1}-w^{t}\\|} \\leq \\frac{1+\\gamma}{\\bar{\\mu}}\\E{k}{\\|\\nabla F_k(w^{t})\\|}\\nonumber \\leq \\frac{1+\\gamma}{\\bar{\\mu}}\\sqrt{\\E{k}{\\|\\nabla F_k(w^{t})\\|^2}}\\leq \\frac{B(1+\\gamma)}{\\bar{\\mu}}\\|\\nabla f(w^{t})\\|\". The per-device hypothesis is eq. (bound_0) with m playing μ̄, fedMean p g is ∇f(w^t) = Σ p_k∇F_k(w^t), and fedBLocal is Definition 3 with masses p_k. All divisions are by m > 0, the Jensen/Cauchy–Schwarz steps use Σ p = 1 and p ≥ 0, and the hypotheses are satisfiable (e.g. u_i = w).",
+     "readback": "For any device count N, dimension d, weights p (nonnegative, sum 1), families of vectors g_i and u_i, point w and reals m > 0, γ ≥ 0, B ≥ 0, if every ‖u_i − w‖ ≤ ((1+γ)/m)‖g_i‖ and Σ_i p_i‖g_i‖² ≤ ‖Σ_i p_i g_i‖²B², then the full four-step chain holds: ‖Σ p_i u_i − w‖ ≤ Σ p_i‖u_i − w‖ ≤ ((1+γ)/m)Σ p_i‖g_i‖ ≤ ((1+γ)/m)√(Σ p_i‖g_i‖²) ≤ (B(1+γ)/m)‖Σ p_i g_i‖.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558218,7 +558907,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_29": {
    "id": "A3679.claim_29",
@@ -558228,8 +558918,17 @@
    "label": "Appendix A.1, gradient mismatch bound",
    "original": "Now let us define $M_{t+1}$ such that {\\small$\\bar{w}^{t+1}-w^t = \\frac{-1}{\\mu} \\big( \\nabla f(w^t) + M_{t+1}\\big)$}, i.e.\n$M_{t+1} = \\E{k}{\\nabla F_k(w_k^{t+1})-\\nabla F_k(w^t)-e_k^{t+1}}$.\n\tWe can bound $\\|M_{t+1}\\|$:\n\t{\\small\\begin{align}\n\t\t\\|M_{t+1}\\| & \\leq \\E{k}{L\\|w_k^{t+1} - w_k^t\\| + \\|e_k^{t+1}\\|}\\le\\Bigg(\\frac{L(1+\\gamma)}{\\bar{\\mu}}+ \\gamma\\Bigg)\\times\\E{k}{ \\|\\nabla F_k(w^t)\\|}  \\leq \\Bigg(\\frac{L(1+\\gamma)}{\\bar{\\mu}}+ \\gamma\\Bigg)B\\|\\nabla f(w^t)\\| \\, ,\n\t\t\\end{align}}\n\twhere the last inequality is also due to bounded dissimilarity assumption.",
    "plain": "保留原页首个误差界中进入范数的客户端前一轮下标。反例同时满足残差等式和光滑性；以全局参考点作差的后续排法另留证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "problem",
+     "note": "The printed line is \"\\|M_{t+1}\\| \\leq \\E{k}{L\\|w_k^{t+1} - w_k^t\\| + \\|e_k^{t+1}\\|}\\le\\Bigg(\\frac{L(1+\\gamma)}{\\bar{\\mu}}+ \\gamma\\Bigg)\\times\\E{k}{ \\|\\nabla F_k(w^t)\\|} \\leq \\Bigg(\\frac{L(1+\\gamma)}{\\bar{\\mu}}+ \\gamma\\Bigg)B\\|\\nabla f(w^t)\\|\". The Lean keeps the printed (mis)indexed w_k^t as a free `previous i`, which is correct as-printed behaviour, but it states only the first of the three inequalities and drops the whole (L(1+γ)/μ̄+γ)B‖∇f(w^t)‖ bound that gives the step its content. In addition it specialises the ambient space to ℝ (g : Fin N → ℝ → ℝ, w : ℝ), whereas the paper's F_k live on ℝ^d and every other claim in the file uses ClientVector d, so the quantified range is narrower than printed.",
+     "readback": "For any N, weights p, scalar functions g_i : ℝ → ℝ that are L-Lipschitz (L ≥ 0), a scalar w and per-device scalars previous_i, next_i, e_i with g_i(next_i) + μ(next_i − w) − e_i = 0 and |e_i| ≤ γ|g_i(w)|, the norm of the weighted mean of g_i(next_i) − g_i(w) − e_i is at most Σ_i p_i (L|next_i − previous_i| + |e_i|).",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -558246,7 +558945,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_30": {
    "id": "A3679.claim_30",
@@ -558256,12 +558956,22 @@
    "label": "Appendix A.1, smooth descent for full mean",
    "original": "Based on the L-Lipschitz smoothness of $f$ and Taylor expansion, we have\n\t{\\small\\begin{align}\n\t\t&f(\\bar{w}^{t+1})\\leq f(w^t) + \\langle \\nabla f(w^t), \\bar{w}^{t+1}-w^t\\rangle + \\frac{L}{2}\\|\\bar{w}^{t+1}-w^t\\|^2\\nonumber\\\\\n\t\t&\\leq f(w^t) -\\frac{1}{\\mu} \\|\\nabla f(w^t)\\|^2 -\\frac{1}{\\mu} \\langle\\nabla f(w^t), M_{t+1}\\rangle \\nonumber+ \\frac{L(1+\\gamma)^2B^2}{2\\bar{\\mu}^2}\\|\\nabla f(w^t)\\|^2\n\t\t\\nonumber \\\\\n\t\t&\\leq f(w^t)-\\left(\\frac{1-\\gamma B}{\\mu} - \\frac{LB(1+\\gamma)}{\\bar{\\mu}\\mu} - \\frac{L(1+\\gamma)^2B^2}{2\\bar{\\mu}^2} \\right)\\times\\|\\nabla f(w^t)\\|^2.\\label{eq: bound3}\n\t\t\\end{align}}",
    "plain": "将原页 Taylor 线性项、误差项 M、二次余项与最后的下降系数逐级列出。此处对象为所有设备的加权更新均值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "This reproduces the three-line display ending in \"\\leq f(w^t)-\\left(\\frac{1-\\gamma B}{\\mu} - \\frac{LB(1+\\gamma)}{\\bar{\\mu}\\mu} - \\frac{L(1+\\gamma)^2B^2}{2\\bar{\\mu}^2} \\right)\\times\\|\\nabla f(w^t)\\|^2\" with identical constants and signs. M is defined exactly as in the proof, \"M_{t+1} = \\E{k}{\\nabla F_k(w_k^{t+1})-\\nabla F_k(w^t)-e_k^{t+1}}\", and y − w = −(1/μ)(c+M) follows from the inexactness identity, with μ > Lm ≥ 0 keeping every denominator nonzero. Lm ≥ 0 rather than L_- > 0 is the paper's own broader usage (the convex case L_- = 0 in Appendix A.3) and μ̄ > 0 is kept strict.",
+     "readback": "For any N, d, weights p, local functions F_i with gradients g_i that are L-Lipschitz and whose derivatives satisfy ⟪v, Dg_i v⟫ ≥ −Lm‖v‖², with 0 ≤ L, 0 ≤ Lm, μ − Lm > 0, γ ≥ 0, B ≥ 0, each u_i a γ-inexact minimizer of F_i + (μ/2)‖·−w‖² and Σ p_i‖g_i(w)‖² ≤ ‖Σ p_i g_i(w)‖²B², writing c = Σ p_i g_i(w), y = Σ p_i u_i, M = Σ p_i(g_i(u_i) − g_i(w) − e_i), one has f(y) ≤ f(w) + ⟪c, y−w⟫ + (L/2)‖y−w‖² ≤ f(w) − (1/μ)‖c‖² − (1/μ)⟪c,M⟫ + L(1+γ)²B²/(2(μ−Lm)²)‖c‖² ≤ f(w) − [(1−γB)/μ − LB(1+γ)/((μ−Lm)μ) − L(1+γ)²B²/(2(μ−Lm)²)]‖c‖².",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "平滑 Taylor 项已核验，尚需把原附录中的 M 及其余两段不等式连成同一 Lean 证明。"
+   "open": "平滑 Taylor 项已核验，尚需把原附录中的 M 及其余两段不等式连成同一 Lean 证明。",
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_31": {
    "id": "A3679.claim_31",
@@ -558271,12 +558981,22 @@
    "label": "Appendix A.1, local Lipschitz bound",
    "original": "From the above inequality it follows that if we set the penalty parameter $\\mu$ large enough, we can get a decrease in the objective value of $f(\\bar{w}^{t+1})-f(w^{t})$ which is proportional to $\\|\\nabla f(w^t)\\|^2$. However, this is not the way that the algorithm works. In the algorithm, we only use $K$ devices that are chosen randomly to approximate $\\bar{w}^t$. So, in order to find the $\\E{}{ f(w^{t+1})}$, we use local Lipschitz continuity of the function $f$.\n\t{\\small\\begin{align}\n\t\tf(w^{t+1}) \\leq f(\\bar{w}^{t+1}) + L_0 \\|w^{t+1}-\\bar{w}^{t+1}\\|, \\label{eq: bound5}\n\t\t\\end{align}}\n\twhere $L_0$ is the local Lipschitz continuity constant of function $f$ and we have\n\t{\\small\\begin{align}\n\t\t&L_0\\leq \\|\\nabla f(w^{t})\\| + L\\max(\\|\\bar{w}^{t+1}-w^{t}\\|, \\|w^{t+1}-w^{t}\\|)\\nonumber \\leq\\|\\nabla f(w^{t})\\| + L(\\|\\bar{w}^{t+1}-w^{t}\\|+ \\|w^{t+1}-w^{t}\\|).\n\t\t\\end{align}}",
    "plain": "保留线段两端和参考点，从局部 Lipschitz 常数到最大值上界、两范数和上界的原链。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "Matches \"f(w^{t+1}) \\leq f(\\bar{w}^{t+1}) + L_0 \\|w^{t+1}-\\bar{w}^{t+1}\\|\" together with \"L_0\\leq \\|\\nabla f(w^{t})\\| + L\\max(\\|\\bar{w}^{t+1}-w^{t}\\|, \\|w^{t+1}-w^{t}\\|) \\leq\\|\\nabla f(w^{t})\\| + L(\\|\\bar{w}^{t+1}-w^{t}\\|+ \\|w^{t+1}-w^{t}\\|)\", with x = w̄^{t+1}, y = w^{t+1}, w = w^t. Both the max form and the sum form are kept, in the printed order, and the existential L0 is genuinely realisable (take L0 = ‖g w‖ + L·max(...), nonnegative since fedGradSmooth forces L ≥ 0), so nothing is vacuous.",
+     "readback": "For any dimension d, function F with gradient g that is L-Lipschitz (L ≥ 0) and any points w, x, y, there exists L0 ≥ 0 with L0 ≤ ‖g w‖ + L·max(‖x−w‖, ‖y−w‖), that this max-bound is itself ≤ ‖g w‖ + L(‖x−w‖ + ‖y−w‖), and F y ≤ F x + L0‖y−x‖.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "尚需沿连接参考更新与抽样更新的整条线段，用精确 Lipschitz 梯度和均值值定理建立这个局部常数。"
+   "open": "尚需沿连接参考更新与抽样更新的整条线段，用精确 Lipschitz 梯度和均值值定理建立这个局部常数。",
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_32": {
    "id": "A3679.claim_32",
@@ -558286,11 +559006,33 @@
    "label": "Appendix A.1, expected loss comparison",
    "original": "Therefore, if we take expectation with respect to the choice of devices in round $t$ we need to bound\n\t{\\small\\begin{align}\n\t\t\\E{S_t}{f(w^{t+1})} \\leq f(\\bar{w}^{t+1}) + Q_{t},\\label{eq: bound2}\n\t\t\\end{align}}\n\twhere $Q_t = \\E{S_t}{L_0 \\|w^{t+1}-\\bar{w}^{t+1}\\|}$. Note that the expectation is taken over the random choice of devices to update.\n\t{\\small\\begin{align}\n\t\tQ_t &\\leq \\bE_{S_t}\\bigg[\\bigg(\\|\\nabla f(w^{t})\\| + L(\\|\\bar{w}^{t+1}-w^{t}\\|+ \\|w^{t+1}-w^{t}\\|)\\bigg)\\times\\|w^{t+1}-\\bar{w}^{t+1}\\|\\bigg] \\nonumber\\\\\n\t\t&\\leq \\bigg(\\|\\nabla f(w^{t})\\| + L\\|\\bar{w}^{t+1}-w^{t}\\|\\bigg)\\E{S_t}{ \\|w^{t+1}-\\bar{w}^{t+1}\\|}+ L\\E{S_t}{\\|w^{t+1}-w^{t}\\|\\cdot\\|w^{t+1}-\\bar{w}^{t+1}\\|}\\nonumber\\\\\n\t\t&\\leq \\bigg(\\|\\nabla f(w^{t})\\| + 2L\\|\\bar{w}^{t+1}-w^{t}\\|\\bigg)\\E{S_t}{ \\|w^{t+1}-\\bar{w}^{t+1}\\|}+ L\\E{S_t}{\\|w^{t+1}-\\bar{w}^{t+1}\\|^2} \\label{eq: S_t}\n\t\t\\end{align}}",
    "plain": "以参考点的梯度范数 G 和两类位移界读回第 13 页的 Q 定义、期望目标和两个矩项。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "This is \"\\E{S_t}{f(w^{t+1})} \\leq f(\\bar{w}^{t+1}) + Q_{t}\" with \"Q_t = \\E{S_t}{L_0 \\|w^{t+1}-\\bar{w}^{t+1}\\|}\" and the final line \"Q_t\\leq \\Bigg(\\|\\nabla f(w^{t})\\| + 2L\\|\\bar{w}^{t+1}-w^{t}\\|\\Bigg)\\E{S_t}{ \\|w^{t+1}-\\bar{w}^{t+1}\\|}+ L\\E{S_t}{\\|w^{t+1}-\\bar{w}^{t+1}\\|^2}\"; G abstracts ‖∇f(w^t)‖ and q abstracts the sampling law of S_t. The L0 hypothesis uses the printed sum-form bound (not the max form), the constant term F(bar) is pulled out using Σ q = 1, and L ≥ 0 is exactly what the triangle-inequality step needs; no division or truncated subtraction occurs.",
+     "readback": "For any finite index type J with weights q (nonnegative, sum 1), dimension d, function F, points bar and w, samples sample_a, reals L ≥ 0 and G, and constants L0_a satisfying L0_a ≤ G + L(‖bar−w‖ + ‖sample_a−w‖) and F(sample_a) ≤ F(bar) + L0_a‖sample_a−bar‖, one has Σ_a q_a F(sample_a) ≤ F(bar) + Q and Q ≤ (G + 2L‖bar−w‖)·Σ_a q_a‖sample_a−bar‖ + L·Σ_a q_a‖sample_a−bar‖², where Q = Σ_a q_a L0_a‖sample_a−bar‖.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558304,7 +559046,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_33": {
    "id": "A3679.claim_33",
@@ -558314,11 +559057,33 @@
    "label": "Appendix A.1, first moment bound",
    "original": "From \\eqref{eq: bound1}, we have that $\\|\\bar{w}^{t+1}-w^{t}\\|\\leq \\frac{B(1+\\gamma)}{\\bar{\\mu}} \\|\\nabla f(w^{t})\\|$. Moreover,\n\t{\\small\\begin{align}\n\t\t\\E{S_t}{\\|w^{t+1}-\\bar{w}^{t+1}\\|}\\leq \\sqrt{\\E{S_t}{\\|w^{t+1}-\\bar{w}^{t+1}\\|^2}}\n\t\t\\end{align}}",
    "plain": "原页对选样偏移的第一矩和二阶矩平方根比较，非均匀权重同样适用。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "The paper states \"\\(\\E{S_t}{\\|w^{t+1}-\\bar{w}^{t+1}\\|}\\leq \\sqrt{\\E{S_t}{\\|w^{t+1}-\\bar{w}^{t+1}\\|^2}}\\)\". The Lean is the same first-moment/Jensen inequality for a general weighted finite family, with weights encoded by FedWeights.",
+     "readback": "For every finite index type with a probability weighting, dimension, and family of vectors, the weighted expectation of the norms is at most the square root of the weighted expectation of the squared norms.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558332,7 +559097,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_34": {
    "id": "A3679.claim_34",
@@ -558342,8 +559108,17 @@
    "label": "Appendix A.1, subsampling variance bound",
    "original": "and\n\t{\\small\\begin{align}\n\t\t&\\E{S_t}{\\|w^{t+1}-\\bar{w}^{t+1}\\|^2}\\leq \\frac{1}{K}\\E{k}{\\|w_k^{t+1}-\\bar{w}^{t+1}\\|^2}\\nonumber\\\\\n\t\t&\\leq\\frac{2}{K}\\E{k}{\\|w_k^{t+1}-w^{t}\\|^2}, ~~~\\text{(as $\\bar{w}^{t+1} = \\E{k}{w_k^{t+1}}$)}\\nonumber\\\\\n\t\t& \\leq \\frac{2}{K}\\frac{(1+\\gamma)^2}{\\bar{\\mu}^2}\\E{k}{\\|\\nabla F_k(w^t)\\|^2} ~~~~\\text{(from \\eqref{eq: bound_0})}\\nonumber\\\\\n\t\t& \\leq \\frac{2B^2}{K}\\frac{(1+\\gamma)^2}{\\bar{\\mu}^2}\\|\\nabla f(w^t)\\|^2,\n\t\t\\end{align}}\n\twhere the first inequality is a result of $K$ devices being chosen randomly to get $w^t$ and the last inequality is due to bounded dissimilarity assumption.",
    "plain": "保留四段 1/K 方差链、非重复抽样和逐位置边缘。四设备二选中用同号配对；第一段被证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "problem",
+     "note": "The paper applies the chain to vector iterates, e.g. \"\\(\\E{S_t}{\\|w^{t+1}-\\bar{w}^{t+1}\\|^2}\\leq \\frac{1}{K}\\E{k}{\\|w_k^{t+1}-\\bar{w}^{t+1}\\|^2}\\)\" for a random K-subset \\(S_t\\). The Lean restricts \\(v\\) and \\(grad\\) to real scalars and replaces the random subset law by injectivity plus one-coordinate marginals, which do not encode the joint sampling distribution in the paper.",
+     "readback": "For real-valued client values and gradients, weights, injective draws whose one-coordinate marginals match the client weights, and pointwise displacement and dissimilarity bounds, the expected squared deviation of the K-device average from the full mean is bounded through the displayed chain by a term proportional to B squared times the squared full gradient mean.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -558360,7 +559135,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_35": {
    "id": "A3679.claim_35",
@@ -558370,11 +559146,33 @@
    "label": "Appendix A.1, expected loss penalty coefficient",
    "original": "If we replace these bounds in \\eqref{eq: S_t} we get\n\t{\\small\\begin{align}\n\t\tQ_t\\leq \\Bigg(\\frac{B(1+\\gamma)\\sqrt{2}}{\\bar{\\mu}\\sqrt{K}}+ \\frac{LB^2(1+\\gamma)^2}{\\bar{\\mu}^2 K}\\bigg({2\\sqrt{2K}+2}\\bigg)\\Bigg)\\|\\nabla f(w^{t})\\|^2 \\label{eq: bound4}\n\t\t\\end{align}}\n\tCombining \\eqref{eq: bound3}, \\eqref{eq: bound2}, \\eqref{eq: bound5} and \\eqref{eq: bound4} and using the notation $\\alpha = \\frac{1}{\\mu}$ we get\n\t{\\small\\begin{align*}\n\t\t&\\E{S_t}{f(w^{t+1})} \\leq f(w^{t}) - \\Bigg(\\frac{1}{\\mu} - \\frac{\\gamma B}{\\mu}-\\frac{B(1+\\gamma)\\sqrt{2}}{\\bar{\\mu}\\sqrt{K}} - \\frac{LB(1+\\gamma)}{\\bar{\\mu}\\mu}\\nonumber\\\\& - \\frac{L(1+\\gamma)^2B^2}{2\\bar{\\mu}^2} - \\frac{LB^2(1+\\gamma)^2}{\\bar{\\mu}^2 K}\\bigg({2\\sqrt{2K}+2}\\bigg) \\Bigg)\\|\\nabla f(w^t)\\|^2. \n\t\t\\end{align*}}",
    "plain": "按印版仅核对由前面诸界推出的 Q 系数。第二矩输入保留为前提，其采样推导独立由附录上一项核验。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "The paper derives \"\\(Q_t\\leq \\Bigg(\\frac{B(1+\\gamma)\\sqrt{2}}{\\bar{\\mu}\\sqrt{K}}+ \\frac{LB^2(1+\\gamma)^2}{\\bar{\\mu}^2 K}\\bigg({2\\sqrt{2K}+2}\\bigg)\\Bigg)\\|\\nabla f(w^{t})\\|^2\\)\". The Lean scalar hypotheses are exactly the preceding bounds for displacement, first, second, and Q, and its conclusion has the same coefficient and \\(2\\sqrt{2K}+2\\) term.",
+     "readback": "For nonnegative scalar magnitudes satisfying the displacement, first-moment, second-moment, and Q upper-bound hypotheses, Q is at most the displayed coefficient involving B, gamma, mu-bar, L, and K times G squared.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558388,7 +559186,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_36": {
    "id": "A3679.claim_36",
@@ -558398,11 +559197,33 @@
    "label": "Appendix A.2, gradient variance identity",
    "original": "\\paragraph{Proof.} We have,\n\\begin{align*}\n   &E_k[\\|\\nabla F_k(w) - \\nabla f(w)\\|^2]=E_k[\\|\\nabla F_k(w)\\|^{2}] - \\|\\nabla f(w)\\|^2\\leq \\sigma^2\\nonumber\\\\\n    &\\Rightarrow E_k[\\|\\nabla F_k(w)\\|^{2}] \\le \\sigma^2+\\|\\nabla f(w)\\|^2\\nonumber\\\\\n   &\\Rightarrow B_{\\epsilon}=\\sqrt{\\frac{E_k[\\|\\nabla F_k(w)\\|^{2}]}{\\|\\nabla f(w)\\|^2}} \\le \\sqrt{1+\\frac{\\sigma^2}{\\epsilon}}.\n\\end{align*}",
    "plain": "按 A.2 展开中心化平方，并用加权均值的两处交叉项归并。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "The appendix proof states \"\\(E_k[\\|\\nabla F_k(w) - \\nabla f(w)\\|^2]=E_k[\\|\\nabla F_k(w)\\|^{2}] - \\|\\nabla f(w)\\|^2\\)\". The Lean identity is precisely fedVariance equals fedSquare minus the squared norm of fedMean under the sum-to-one weights.",
+     "readback": "For a weighted finite family of vectors, the weighted variance around the weighted mean equals the weighted expectation of squared norms minus the squared norm of the weighted mean.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558416,7 +559237,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_38": {
    "id": "A3679.claim_38",
@@ -558426,8 +559248,17 @@
    "label": "Appendix A.3, telescoped iteration complexity",
    "original": "Note that the expectation in \\eqref{eq:final_step} is a conditional expectation conditioned on the previous iterate. Taking expectation of both sides, and telescoping, we have that the number of iterations to at least generate one solution with squared norm of gradient less than $\\epsilon$ is $O(\\frac{LB^2\\Delta}{\\epsilon})$.",
    "plain": "按附录在凸、精确、B 的取值范围内核验迭代数 O(LB²Δ/ε)。结论是某个正概率状态在有限预算内严格小于 ε。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "problem",
+     "note": "The paper assumes \"\\(1<<B\\leq 0.5\\sqrt{K}\\)\", chooses \"\\({\\mu}\\approx {6LB^2}\\)\", and concludes only \"\\(\\E{S_t}{f(w^{t+1})} \\lessapprox f(w^{t}) - \\frac{1}{24LB^2}\\|\\nabla f(w^{t})\\|^2\\)\" and complexity \\(O(\\frac{LB^2\\Delta}{\\epsilon})\\). The Lean silently replaces \\(\\ll\\), \\(\\approx\\), and \\(\\lessapprox\\) by \\(1\\leq B\\), exact \\(\\mu=6LB^2\\), an added \\(1+\\), and adds dissimilarity at every \\(w\\), so it is not as printed.",
+     "readback": "Under convexity, smoothness, global dissimilarity for every point, an exact trajectory for mu equals 6LB squared, and 1 at most B at most sqrt(K)/2, there are constants C and epsilon0 such that every smaller positive epsilon admits a positive iteration bound 1 plus C times LB squared Delta over epsilon and a positively weighted outcome before that bound whose squared global gradient norm is below epsilon.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -558444,7 +559275,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_51": {
    "id": "A3679.claim_51",
@@ -558454,11 +559286,33 @@
    "label": "Table 1",
    "original": "\\begin{table}[h]\n\t\\begin{center}\n\t    \\vspace{-2mm}\n\t\t\\caption{Statistics of four real federated datasets.}\n\t\t\\vspace{0.15in}\n\t\t\\label{table: data}\n\t\t\\begin{tabular}{ lllll } \n\t\t\t\\toprule\n\t\t\t\\textbf{Dataset} & \\textbf{Devices} & \\textbf{Samples} & \n\t\t\t\\multicolumn{2}{l}{\\textbf{Samples/device}} \\\\\n\t\t\t\\cmidrule(l){4-5}\n\t\t\t& &  & mean & stdev \\\\\n\t\t\t\\hline\n\t\t\tMNIST & 1,000 & 69,035 & 69 & 106  \\\\\n\t\t\tFEMNIST  & 200 & 18,345 & 92 & 159 \\\\\n\t\t\tShakespeare & 143 & 517,106 & 3,616 & 6,808 \\\\\n\t\t\tSent140 & 772 &  40,783 & 53 & 32 \\\\\n\t\t\t\\bottomrule\n\t\t\\end{tabular}\n\t\\end{center}\n\t\\vspace{-2mm}",
    "plain": "第 8 页逐格对应四个数据集的原印值。由总量复核四个显示均值的舍入一致性。标准差保留原表列值，缺逐设备日志作原样重算。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "The paper's Table 1, \"Statistics of four real federated datasets.\", lists exactly these device counts, sample totals, means and standard deviations, and the Lean reproduces them verbatim in the printed order. The added consistency condition is the rounding of the 'Samples/device mean' column: 69.035, 91.725, 3616.126, 52.828 are all within 1/2 of 69, 92, 3616, 53, so it holds and does not alter any printed number. Division is guarded by 0 < devices, so no x/0 default is used; the stdev column is recorded as data, not re-derived.",
+     "readback": "The stored table equals exactly the four printed rows (MNIST 1000 devices / 69035 samples / mean 69 / stdev 106; FEMNIST 200 / 18345 / 92 / 159; Shakespeare 143 / 517106 / 3616 / 6808; Sent140 772 / 40783 / 53 / 32), and for every row the device count is positive and the rational number samples/devices differs from the printed integer mean by less than 1/2.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558472,7 +559326,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_54": {
    "id": "A3679.claim_54",
@@ -558482,11 +559337,33 @@
    "label": "Figure 3",
    "original": "\\caption{Effectiveness of setting $\\mu$ adaptively based on the current model performance. We increase $\\mu$ by 0.1 whenever the loss increases and decreases it by 0.1 whenever the loss decreases for 5 consecutive rounds. We initialize $\\mu$ to 1 for Synthetic IID (in order to be adversarial to our methods), and initialize $\\mu$ to 0 for Synthetic (1,1).",
    "plain": "仅忠实陈述图 3 的初值与两条变化规则。loss 上升增加 1/10，连续五轮严格下降降低 1/10。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "The caption states \"We increase $\\mu$ by 0.1 whenever the loss increases and decreases it by 0.1 whenever the loss decreases for 5 consecutive rounds. We initialize $\\mu$ to 1 for Synthetic IID ... and initialize $\\mu$ to 0 for Synthetic (1,1).\", which is exactly the two implications and the two initial values encoded. The five-decrease predicate is guarded by 5 ≤ r, so the natural subtraction r−5 never truncates, and the two triggers are mutually exclusive (an increase at r contradicts a decrease at r), so such μ trajectories really exist. Only the caption's update protocol is asserted; the empirical \"works well\" observation is separately skipped.",
+     "readback": "For any two loss sequences (one for the IID synthetic set, one for Synthetic (1,1)) there exist two μ-sequences starting at 1 and 0 respectively, such that for every round r: if the loss increases from r to r+1 then μ(r+1) = μ(r) + 0.1, and if the loss strictly decreased at each of the five consecutive steps ending at r+1 (which requires r+1 ≥ 5) then μ(r+1) = μ(r) − 0.1.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_54",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558500,7 +559377,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_58": {
    "id": "A3679.claim_58",
@@ -558510,8 +559388,17 @@
    "label": "Figure 7",
    "original": "In Figure \\ref{fig:accuracy_full_e20}, we show the testing accuracy associated with the experiments described in Figure \\ref{fig:loss_all_e20}. We calculate the accuracy improvement numbers by identifying the accuracies of \\fedprox and \\fedavg when they have either converged, started to diverge, or run sufficient number of rounds (e.g., 1000 rounds), whichever comes earlier. We consider the methods to converge when the loss difference in two consecutive rounds $|f_t-f_{t-1}|$ is smaller than 0.0001, and consider the methods to diverge when we see $f_{t}-f_{t-10}$ greater than 1. \n\n\\begin{figure*}[h]\n    \\centering\n    \\includegraphics[width=1\\textwidth]{Figs/full_accuracy.pdf}\n    \\caption{The testing accuracy of the experiments in Figure \\ref{fig:loss_all_e20}. \\fedprox achieves on average 22\\% improvement in terms of testing accuracy in highly heterogeneous settings (90\\% stragglers).}\n    \\label{fig:accuracy_full_e20}",
    "plain": "图 7 先按每种方法及每个数据集各自的最早事件选测试准确率，再做五组等权平均。1000 是示例，保留截止参数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "problem",
+     "note": "The stopping convention matches the printed text \"We consider the methods to converge when the loss difference in two consecutive rounds $|f_t-f_{t-1}|$ is smaller than 0.0001, and consider the methods to diverge when we see $f_{t}-f_{t-10}$ greater than 1.\" But Figure 7's actual assertion, \"\\fedprox achieves on average 22\\% improvement in terms of testing accuracy in highly heterogeneous settings (90\\% stragglers)\", is nowhere in the proposition: there is no 22% (or any) value asserted for gain, no 90%-straggler hypothesis, and no identification of which Boolean is FedProx. As written the statement is a trivially true existence/definition for completely arbitrary input data (t = cutoff always triggers the event), so it carries none of the figure's reported content.",
+     "readback": "For arbitrary loss and test-accuracy data indexed by a Boolean 'method', five datasets and rounds, and an arbitrary cutoff, there exist stopping rounds (the earliest t ≤ cutoff at which either |loss t − loss(t−1)| < 0.0001 with t ≥ 1, or loss t − loss(t−10) > 1 with t ≥ 10, or t = cutoff) for each method/dataset, and a real number 'gain' equal to the average over the five datasets of the accuracy of method 'true' at its own stop minus that of method 'false' at its own stop.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -558528,7 +559415,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_62": {
    "id": "A3679.claim_62",
@@ -558538,11 +559426,33 @@
    "label": "Figure 11",
    "original": "\\caption{Full results of choosing $\\mu$ adaptively on all the synthetic datasets. We increase $\\mu$ by 0.1 whenever the loss increases and decreases it by 0.1 whenever the loss decreases for 5 consecutive rounds. We initialize $\\mu$ to 1 for the IID data (Synthetic-IID) (in order to be adversarial to our methods), and initialize it to 0 for the other three non-IID datasets.",
    "plain": "图 11 的 IID 初值 1，其他三组为 0。两个严格触发规则对四组均适用。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "The caption reads \"We increase $\\mu$ by 0.1 whenever the loss increases and decreases it by 0.1 whenever the loss decreases for 5 consecutive rounds. We initialize $\\mu$ to 1 for the IID data (Synthetic-IID) ..., and initialize it to 0 for the other three non-IID datasets.\" The Fin 3 index matches the three non-IID synthetic sets (0,0), (0.5,0.5), (1,1), and the initial values and both update triggers are encoded with the printed constants. The 5 ≤ r guard prevents natural-subtraction truncation and the two triggers cannot conflict, so the required μ trajectories exist; the empirical \"works well in practice\" observation is separately skipped.",
+     "readback": "For any loss sequence for the IID synthetic dataset and any three loss sequences for the three non-IID synthetic datasets, there exist μ-sequences with initial value 1 for the IID case and 0 for each of the three others, each obeying: μ(r+1) = μ(r)+0.1 whenever the loss increases from r to r+1, and μ(r+1) = μ(r)−0.1 whenever the loss strictly decreased at the five consecutive steps ending at r+1 (only possible when r+1 ≥ 5).",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_62",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558556,7 +559466,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_64": {
    "id": "A3679.claim_64",
@@ -558566,11 +559477,33 @@
    "label": "Appendix C.1, synthetic data parameters",
    "original": "\\item\\textbf{Synthetic:} We set $(\\alpha, \\beta)$=(0,0), (0.5,0.5) and (1,1) respectively to generate three non-identical distributed datasets (Figure \\ref{fig: synthetic_statistical}). In the IID data (Figure \\ref{fig: iid}), we set the same $W, b \\sim \\mathcal{N}(0,1)$ on all devices and $X_k$ to follow the same distribution $\\mathcal{N}(v, \\Sigma)$ where each element in the mean vector $v$ is zero and $\\Sigma$ is diagonal with $\\Sigma_{j,j}=j^{-1.2}$. For all synthetic datasets, there are $30$ devices in total and",
    "plain": "核验 30 台、60 维、10 类、三个 α β 数据组、IID 平均为零和对角指标 j 的边界。W、b 采用共同配置，样本数量分布的未指定信息逐项说明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "The paper states: 'We set (α,β)=(0,0), (0.5,0.5) and (1,1) respectively' and, for IID data, 'the same W,b ∼ N(0,1) on all devices' with 'Σ_{j,j}=j^{-1.2}' and 'there are 30 devices in total'. The Lean parameters match these values and the 60-to-10 dimensions stated in the synthetic-data setup.",
+     "readback": "The claim encodes 30 devices, dimension 60, output classes 10, the non-IID parameter pairs (0,0), (0.5,0.5) and (1,1), IID device parameters with mean 0 and variance 1, zero IID mean-vector entries, and diagonal covariance entries (i+1)^(-6/5) with all off-diagonal entries zero.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_64",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558584,7 +559517,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_65": {
    "id": "A3679.claim_65",
@@ -558594,11 +559528,33 @@
    "label": "Appendix C.2, implementation parameters",
    "original": "\\end{itemize}\n\n\\subsection{Implementation Details}\n\\label{app:implementation}\n(\\textbf{Implementation}) In order to draw a fair comparison with \\fedavg, we use SGD as a local solver for \\fedprox, and adopt a slightly different device sampling scheme than that in Algorithms~\\ref{alg:FEDAVG} and~\\ref{alg:FEDPROX}: sampling devices uniformly and averaging updates with weights proportional to the number of local data points (as originally proposed in~\\citet{mcmahan2016FedAvg}). While this sampling scheme is not supported by our analysis, we observe similar relative behavior of \\fedprox vs. \\fedavg whether or not it is employed (Figure \\ref{fig: compare_sampling}). Interestingly, we also observe that the sampling scheme proposed herein results in more stable performance for both methods. This suggests an added benefit of the proposed framework.\n\n(\\textbf{Machines}) We simulate the federated learning setup (1 server and $N$ devices) on a commodity machine with 2 Intel$^\\text{\\textregistered}$ Xeon$^\\text{\\textregistered}$ E5-2650 v4 CPUs and 8 NVidia$^\\text{\\textregistered}$ 1080Ti GPUs. \n\n\n(\\textbf{Hyperparameters}) We randomly split the data on each local device into an 80\\% training set and a 20\\% testing set. We fix the number of selected devices per round to be 10 for all experiments on all datasets. \nWe also do a grid search on the learning rate based on \\fedavg. We do not decay the learning rate through all rounds. For all synthetic data experiments, the learning rate is 0.01. For MNIST, FEMNIST, Shakespeare, and Sent140, we use the learning rates of 0.03, 0.003, 0.8, and 0.3. We use a batch size of 10 for all experiments.\n\n(\\textbf{Libraries}) All code is implemented in Tensorflow Version 1.10.1~\\cite{tensorflow2015-whitepaper}. Please see \\href{https://github.com/litian96/FedProx}{github.com/litian96/FedProx}  for full details.",
    "plain": "附录 C.2 的算法设置、设备数、划分比例、全部学习率、批大小、软硬件参数逐项对应。兼核划分比例和及学习率为正。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "The paper states that it uses 'SGD as a local solver', uniform sampling with sample-count weighting, an '80% training set and a 20% testing set', '10' selected devices, TensorFlow 'Version 1.10.1', '2 Intel Xeon E5-2650 v4 CPUs and 8 NVidia 1080Ti GPUs', and the listed learning rates. It also states: 'We do not decay the learning rate through all rounds'.",
+     "readback": "The claim fixes 10 selected devices, batch size 10, an 80/20 train-test split, the learning-rate list [0.01,0.03,0.003,0.8,0.3], TensorFlow 1.10.1, 2 CPUs and 8 GPUs, and a protocol using SGD, uniform device sampling, aggregation weighted by local sample count, no learning-rate decay, one server, Xeon E5-2650 v4 CPUs and 1080Ti GPUs.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_65",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558612,7 +559568,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3679.claim_66": {
    "id": "A3679.claim_66",
@@ -558622,11 +559579,33 @@
    "label": "Appendix C.3.4, uniform work for sampling comparison",
    "original": "We show the training loss, testing accuracy, and dissimilarity measurement of \\fedprox on a set of synthetic data using two different device sampling schemes in Figure \\ref{fig: compare_sampling}. Since our goal is to compare these two sampling schemes, we let each device perform the uniform amount of work ($E=20$) for both methods.",
    "plain": "附录 C.3.4 把两组采样实验的 E 都固定为 20。图 12 的训练效果比较单核。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3679,
+     "verdict": "ok",
+     "note": "The paper says: 'Since our goal is to compare these two sampling schemes, we let each device perform the uniform amount of work (E=20) for both methods.' The Lean statement covers both scheme values with the same value 20.",
+     "readback": "For every sampling scheme, the number of local epochs used in the sampling-comparison protocol is 20.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3679,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3679",
+    "name": "prove_claim_66",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -558640,7 +559619,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3680.claim_1": {
    "id": "A3680.claim_1",
@@ -560302,11 +561282,33 @@
    "label": "Proposition (prop:per-rank-1)",
    "original": "For any v in C^n, per(v v^dagger) = n! prod_{i=1}^n |v_i|^2.",
    "plain": "命题 prop:per-rank-1：对任意 n 和任意复向量 v : Fin n → ℂ，秩一矩阵 vv†（元素 v_i * conj(v_j)）的 permanent 等于 n! 乘以所有 |v_i|² 的乘积。|v_i|² 用 Complex.normSq（实数）cast 到 ℂ；permanent 用 Mathlib 的 Matrix.permanent（按 σ 对列求和 ∏ᵢ M (σ i) i），与论文定义一致。附完整证明 prove_claim_1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3683,
+     "verdict": "ok",
+     "note": "The paper states: \"For any $v \\in \\C^n$, $\\per(vv^\\dagger) = n! \\prod_{i=1}^n \\abs{v_i}^2$.\" The Lean entry v i * star (v j) is exactly (v v†)_{ij} with the paper's convention A† = (A*)^T, and Complex.normSq is |v_i|²; Matrix.permanent sums over all permutations of Fin n, matching eq:def-per. No extra hypothesis is needed (the statement is for arbitrary v, not HPSD-restricted), and the degenerate n = 0 case is harmless (empty product 1 = 0! = permanent of the empty matrix), so no junk values arise.",
+     "readback": "For every natural number n and every vector v : Fin n → ℂ, the permanent of the n×n matrix whose (i,j) entry is v i * conj (v j) (i.e. v v†) equals n! (cast to ℂ) times the product over all i : Fin n of |v i|² (Complex.normSq, cast to ℂ).",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3683,
+    "at": "2026-12-14T11:37:30Z",
+    "module": "Audit.A3683",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -560320,7 +561322,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3683.claim_2": {
    "id": "A3683.claim_2",
@@ -560330,11 +561333,21 @@
    "label": "Proposition (prop:approx-asymptotics)",
    "original": "For all positive integers r, 1/(2r) < gamma - L_r < (r+2)/(2r(r+1)), where L_r = H_{r-1} - log(r), H_r the r-th harmonic number and gamma the Euler-Mascheroni constant.",
    "plain": "命题 prop:approx-asymptotics（附录）：对一切正整数 r，1/(2r) < γ − L_r < (r+2)/(2r(r+1))，其中 L_r = H_{r-1} − log r，H_n 是第 n 个调和数，γ 是欧拉常数。忠实写好一般量词（∀ r≥1），不代入特例。H_{r-1} 用 Mathlib 的 harmonic (r-1)（ℚ cast 到 ℝ，其定义 Σ_{k=1}^{n} 1/k 与论文一致），γ 用 Real.eulerMascheroniConstant。仅陈述，证明暂缓（论文用 Δ_k 面积估计，需实分析细节），待陈述冻结后另行 solve。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3683,
+     "verdict": "ok",
+     "note": "The paper states: \"For all positive integers $r$, $\\frac{1}{2r} < \\gamma - L_r < \\frac{r+2}{2r(r+1)}$\", with L_r = H_{r-1} - log(r) as defined in Corollary 1.2. The Lean quantifies over all r ≥ 1 (not finitely many), uses harmonic (r-1) so the truncated subtraction r-1 is safe, and r ≥ 1 keeps 2*r, r+1 and Real.log r away from the division-by-zero / log 0 defaults. Both bounds are strict and the constants (r+2)/(2r(r+1)) are exactly as printed; the misprinted \"H_n - \\log(r)\" occurring inside the proof is not part of the statement, so following the statement's H_{r-1} is correct.",
+     "readback": "For every natural number r with 1 ≤ r, writing L_r as harmonic(r−1) (the rational harmonic number H_{r−1}) cast to ℝ minus Real.log r, both strict inequalities hold: 1/(2r) < γ − L_r and γ − L_r < (r+2)/(2r(r+1)), where γ is Real.eulerMascheroniConstant.",
+     "at": "2026-12-14T11:37:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-14T11:37:30Z"
   },
   "A3543s1.claim_1": {
    "id": "A3543s1.claim_1",
