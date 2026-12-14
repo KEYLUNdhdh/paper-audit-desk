@@ -76437,6 +76437,22 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3603": {
+   "id": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "issue": 3603,
+   "at": "2026-12-14T07:36:44Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -490367,6 +490383,777 @@
      "effort": "max"
     }
    }
+  },
+  "A3603.claim_1": {
+   "id": "A3603.claim_1",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Lemma (unnumbered, Section 2, pp. 2–3)",
+   "original": "For any graph $G$ (not necessarily regular), there exists a size-preserving bijection between $\\c I(G) \\x \\c I(G)$ and $\\c J(G)$.",
+   "plain": "任意有限简单无向图。每个子集以顶点到 Bool 的示性函数表示。PairI 表示两个独立集的有序对，PairJ 还原 J 的两个条件，即两集之间没有边，且并集的诱导子图可二染色。证明给出保留两集基数之和的双射。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_2": {
+   "id": "A3603.claim_2",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Section 2, involution on K(G), p. 3",
+   "original": "Let $\\c K(G)$ be the set of pairs $(A, B)$ of subsets of $V(G)$ such that $G[A\\cup B]$ is bipartite. Note that $\\c I(G) \\x \\c I(G) \\subset K(G)$ and $\\c J(G) \\subset \\c K(G)$. We construct a size-preserving involution of $\\c K(G)$ as follows. For any $(A, B) \\in \\c K$, let $W_1 \\cup W_2$ be the chosen bipartition of $W = A \\cup B$. Then let the involution send $(A, B)$ to \\[ ((A \\cap W_1) \\cup (B \\cap W_2), (A \\cap W_2) \\cup (B \\cap W_1)). It is easy to check that this is a size-preserving involution of $\\c K(G)$ that maps $\\c I(G) \\x \\c I(G)$ to $\\c J(G)$ and vice-versa.",
+   "plain": "按并集固定一份二染色。在第二色上交换两个集的成员资格。证明 I×I 属于 K，此映射在 K 上封闭、自逆、保大小，且将 I×I 与 J 互换。J 包含于 K 已写在定义里。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_3": {
+   "id": "A3603.claim_3",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Section 2, bipartite double cover, p. 3",
+   "original": "This is the bipartite graph with vertices $(v, i)$, where $v \\in V(G)$ and $i \\in \\{0, 1\\}$, and an edge between $(v, 0)$ and $(w, 1)$ whenever $vw$ is an edge in $G$. Then, independent sets in $G \\x K_2$ correspond to pairs $(A,B)$ of subsets of $V(G)$ such that $A$ is independent from $B$. When $G$ is a $d$-regular graph, so is $G \\x K_2$.",
+   "plain": "用两个 V 的不交和表示两层，每条原边产生两条跨层边。顶点数翻倍、二部性和正则度保持分别核查。任意子集都拆成一对集合，独立的充要条件是这一对之间没有边，大小相加。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_4": {
+   "id": "A3603.claim_4",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Equation (4), p. 3",
+   "original": "\\lambda\\ge0,\\quad P(\\lambda, G \\x K_2) = \\hspace{-1em} \\sum_{I \\in \\c I(G \\x K_2)} \\hspace{-1em} \\lambda^{\\abs{I}} = \\hspace{-1.5em} \\sum_{\\substack{A, B \\subset V(G) \\\\ A \\text{ indep.~from } B}} \\hspace{-1.5em} \\lambda^{\\abs{A} + \\abs{B}} \\geq \\hspace{-1em} \\sum_{(A,B) \\in \\c J(G)} \\hspace{-1em} \\lambda^{\\abs{A} + \\abs{B}} = \\hspace{-1em} \\sum_{A, B \\in \\c I(G)} \\hspace{-1em} \\lambda^{\\abs{A} + \\abs{B}} = P(\\lambda, G)^2,",
+   "plain": "任意有限图及非负活动。poly 是所有独立集的权重和，psum 以两集合的大小之和为指数。完整保留式中两端、每个中间求和及其相邻的等号或不等号，按引理用同一对合换元。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_5": {
+   "id": "A3603.claim_5",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, biweighted homomorphism bound after (10), p. 4",
+   "original": "A biweighted version generalizing \\eqref{eq:biweighted} was also given in \\cite{GT}. Z^\\Lambda(G, H) \\leq \\(Z^\\Lambda(K_{d,d}, H)\\)^{N/2d}.",
+   "plain": "正度数 d 的有限正则二部简单图，给定二分。目标为任意有限对称关系，允许自环。两侧分别给每种颜色正权重 a、b，按同态将顶点权重相乘再求和。左、右两侧在完全二部图中仍按对应的活动赋权。辅助证明也允许权重为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_6": {
+   "id": "A3603.claim_6",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Equation (10), p. 4",
+   "original": "It was shown in \\cite{GT} that for any $d$-regular, $N$-vertex bipartite $G$, any graph $H$, and any system $\\Lambda$ of positive activities on $V(H)$, we have, generalizing \\eqref{eq:hom} \\begin{equation} \\label{eq:hom-weighted} Z^\\Lambda(G, H) \\leq \\(Z^\\Lambda(K_{d,d}, H)\\)^{N/2d}. \\end{equation}",
+   "plain": "任意有限 d 正则二部简单图，d 正。H 为允许自环的有限无向图，a 是任意正活动。Z 对所有映射求和，非同态的贡献是零，同态贡献为各顶点活动之积。证明从双加权式令两侧权重相同得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_7": {
+   "id": "A3603.claim_7",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Equation (9), p. 4",
+   "original": "Galvin and Tetali \\cite{GT} generalized Kahn's result and showed that for any $d$-regular, $N$-vertex bipartite graph $G$, and any graph $H$ (possibly with self-loops), \\begin{equation} \\label{eq:hom} \\abs{\\Hom(G, H)} \\leq \\abs{\\Hom(K_{d,d}, H)}^{N/2d}, \\end{equation}",
+   "plain": "任意有限 d 正则二部简单图与允许自环的有限无向目标图，d 正。homCount 是保持邻接的映射总数，由式 (10) 的活动全为 1 得出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_8": {
+   "id": "A3603.claim_8",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, independent sets as homomorphisms, p. 4",
+   "original": "Graph homomorphisms generalize the notion of independent sets, since we can take $H$ to be the graph $K_2$ with a self-loop adjoined to one vertex.",
+   "plain": "目标有两个相邻顶点，只有 false 带自环。顶点取 true 代表被选中。逐映射给出同态与独立集的充要条件，并证明两个计数相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_9": {
+   "id": "A3603.claim_9",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Equation (7), with the Galvin–Tetali relaxation, p. 3",
+   "original": "For instance, Kahn \\cite{Kahn2} later showed that for an $N$-vertex, $d$-regular bipartite graph $G$ with vertex bipartition $\\c O \\cup \\c E$, we have \\begin{equation} \\label{eq:biweighted} \\sum_{I \\in \\c I(G)} \\mu^{\\abs{I \\cap \\c O}} \\lambda^{\\abs{I \\cap \\c E}} \\leq \\( (1 + \\mu)^d + (1 + \\lambda)^d - 1\\)^{N/2d} \\end{equation} for all $\\lambda, \\mu \\geq 1$. This was later relaxed to $\\lambda, \\mu \\geq 0$ by Galvin and Tetali \\cite{GT}, who studied the general problem of counting weighted graph homomorphisms, again using entropy methods.",
+   "plain": "任意二分的正度数 d 正则二部图。O 是 false 一侧，E 是 true 一侧。阶数 N 为顶点总数，μ 和 λ 都可取 0，包含文中先列出的均至少为 1 的版本。由双加权同态界代入独立集目标图。在有限和中零的零次幂按空积取 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_10": {
+   "id": "A3603.claim_10",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Equation (3), bipartite case, p. 2",
+   "original": "In particular, a generalization of Conjecture \\ref{conj:Kahn} was obtained for $N$-vertex, $d$-regular bipartite $G$: \\begin{equation} \\label{eq:hardcore} P(\\lambda, G) \\leq \\(2 (1+\\lambda)^d - 1 \\)^{N/2d} \\end{equation} for all $\\lambda \\geq 0$",
+   "plain": "所有有限 d 正则二部图，d 正，所有 λ≥0。两侧取相同活动，得到独立多项式的上界。并图等号情形另见 claim_15。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_11": {
+   "id": "A3603.claim_11",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Equation (5), p. 3",
+   "original": "When $G$ is a $d$-regular graph, so is $G \\x K_2$. P(\\lambda, G \\x K_2) \\leq P(\\lambda, K_{d,d} )^{N/d}.",
+   "plain": "任意有限正度数正则图的二部双覆盖，使用原图的 N，指数为 N/d。K_{d,d} 的独立多项式保留为原文同一对象。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_12": {
+   "id": "A3603.claim_12",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2, p. 2",
+   "original": "For any $N$-vertex, $d$-regular graph $G$, and any $\\lambda \\geq 0$, \\[ P(\\lambda, G) \\leq P\\(\\lambda, K_{d,d} \\)^{N/2d} = \\(2 (1+\\lambda)^d - 1 \\)^{N/2d}. \\]",
+   "plain": "原图不假定二部。d≥1 是文中分母 2d 的定义域，允许任意有限顶点数，不假定 2d 整除 N。对所有 λ≥0 先用式 (4) 和 (5) 夹住平方，再开方。另证明 K_{d,d} 的独立多项式等于 2(1+λ)^d−1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_13": {
+   "id": "A3603.claim_13",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Conjecture 1 (Alon and Kahn), equation (2), and Corollary 3, p. 2",
+   "original": "i(G) \\leq i\\(K_{d,d}\\)^{N/2d} = \\(2^{d+1} - 1 \\)^{N/2d} For any $N$-vertex, $d$-regular graph $G$, \\[ i(G) \\leq i\\(K_{d,d}\\)^{N/2d} = \\(2^{d+1} - 1 \\)^{N/2d}. \\]",
+   "plain": "猜想 1 与推论 3 是同一结论。对所有 d 正的有限正则图在定理 2 中置 λ=1，独立集总数包含空集，给出与完全二部图计数的比较和显式值。二部情形及 d≤5 的特殊情形均包含在内。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_14": {
+   "id": "A3603.claim_14",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, disjoint-union identity preceding (8), p. 4",
+   "original": "For a nonnegative integer $t$, let $t \\cdot G$ denote a disjoint union of $t$ copies of $G$. Then $P(\\lambda, t \\cdot G) = P(\\lambda, G)^t$.",
+   "plain": "任意非负整数 t 和任意有限图 G，用 Fin t × V 作顶点集，仅同一份内保留原边。逐份分解同态，再特化到硬核模型。作为多项式恒等式对任意实数 λ 成立，也包括 t=0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_15": {
+   "id": "A3603.claim_15",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Sharpness in the abstract and following (2) and (3), pp. 1–2",
+   "original": "Alon speculated that perhaps $i(G)$ is maximized (for $N$ divisible by $2d$) when $G$ is a disjoint union of $N/2d$ complete $d$-regular bipartite graphs $K_{d,d}$. where equality is once again attained when $G$ is a disjoint union of $K_{d,d}$'s.",
+   "plain": "对所有 d≥1、t≥0，t 份 K_{d,d} 的不交并是 2dt 个顶点的 d 正则二部图，非负活动下的加权上界、独立集数上界同时取等。任意满足 2d 整除 N 的非负整数 N 均有这一形式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_16": {
+   "id": "A3603.claim_16",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Equation (8) and sufficiency, p. 4",
+   "original": "So it would suffice to prove that \\begin{equation} \\label{eq:expand} P(\\lambda, d \\cdot G) \\leq P\\( \\lambda, \\frac{N}{2} \\cdot K_{d,d} \\). \\end{equation}",
+   "plain": "本段在讨论二部情形。d 正，活动非负。先证明二部正则图的顶点数为偶数，再取 N/2 份完全二部图，证明原文比较及其与单图上界的等价性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_17": {
+   "id": "A3603.claim_17",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Granville conjecture as quoted in the introduction, pp. 1–2",
+   "original": "Granville conjectured that $i(G) \\leq 2^{(1/2 + o(1))N}$ for $N$-vertex, $d$-regular graphs $G$, where $o(1) \\to 0$ as $d \\to \\infty$.",
+   "plain": "存在一个随 d 趋于无穷而趋于 0 的误差函数，对所有正 d 和全部有限 d 正则图统一成立。由精确上界推出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_18": {
+   "id": "A3603.claim_18",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Alon bound, equation (1), p. 2",
+   "original": "i(G) \\leq 2^{(1/2 + O(d^{-0.1}))N}",
+   "plain": "大 O 上界写作存在绝对正常数 K，对每个正 d 和所有有限 d 正则图同时有指数 (1/2+K d^(-1/10))N。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_19": {
+   "id": "A3603.claim_19",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Galvin bound quoted after (2), p. 2",
+   "original": "The best previous bound, given recently by Galvin \\cite{Galvin}, is \\[ i(G) \\leq \\exp_2 \\(\\frac{N}{2} \\( 1 + \\frac{1}{d} + \\frac{O(1)}{d} \\sqrt{\\frac{\\log d}{d}}\\) \\). \\]",
+   "plain": "保留指数中的 N/2、1+1/d 及对数平方根修正。O(1) 用统一正常数表达，log 用自然对数，固定对数底的倍数可吸收进常数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_20": {
+   "id": "A3603.claim_20",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Asymptotic expansion following (2), p. 2",
+   "original": "For comparison, the bound in \\eqref{eq:Kahn-conj}, which is tight whenever $N$ is divisible by $2d$, has the asymptotic expansion \\[ \\(2^{d+1} - 1 \\)^{N/2d} = \\exp_2 \\(\\frac{N}{2} \\( 1 + \\frac 1 d - \\frac{1+o(1)}{(2\\ln 2) d 2^d} \\) \\), \\] where $o(1) \\to 0$ as $d \\to \\infty$.",
+   "plain": "给出仅依赖 d 的误差 ε，证明其随 d 趋于无穷而趋于 0，且替代印刷式中的 o(1) 后对所有正 d 和自然数 N 精确相等。常数项保留 2 ln 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_21": {
+   "id": "A3603.claim_21",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Conjectured extension of (10) to non-bipartite graphs, p. 4",
+   "original": "It was conjectured that \\eqref{eq:hom-weighted} holds also when $G$ is non-bipartite. Z^\\Lambda(G, H) \\leq \\(Z^\\Lambda(K_{d,d}, H)\\)^{N/2d}.",
+   "plain": "原文在讨论部分转述的猜想，并非本文定理。G 非二部、正度数正则。H 是任意有限无向目标图，可含自环，活动全正。反例取三角形为源，H 由两个仅带自环的顶点组成，活动均为 1。两个连通源图各只有两种常值同态，2 大于 2 的 3/4 次幂。此反例不涉及定理 2 或二部情形的式 (10)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "refute_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_22": {
+   "id": "A3603.claim_22",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, no weight-preserving injection in general, pp. 4–5",
+   "original": "For example, take $G = H = K_3$. Then there are $36$ elements in $\\Hom(2 \\cdot K_3, K_3)$ with weight $\\lambda_1^2\\lambda_2^2\\lambda_3^2$ whereas there are only $24$ elements in $\\Hom(K_3 \\x K_2, H)$ with that weight.",
+   "plain": "把权重作为形式单项式，保权即保留每种颜色出现的次数。两个三角形的全部 36 个三染色都各色使用两次，双覆盖中仅 24 个符合该单项式，故不存在保权单射。权重展开为按颜色计数的乘积也在文件中证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_23": {
+   "id": "A3603.claim_23",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, last assertion for all ℓ ≥ 5, p. 5",
+   "original": "However, the silver lining is that there does exist a weight-preserving injection from $\\Hom(2\\ell \\cdot K_3, K_3)$ to $\\Hom(\\ell \\cdot K_3 \\x K_2, K_3)$ for all $\\ell \\geq 5$.",
+   "plain": "对每个整数 ℓ≥5，从 2ℓ 个三角形的三染色到 ℓ 个三角形双覆盖的三染色存在保权单射。追踪各色次数相对每份两次的偏差。用中心与六个相邻偏差构成的递推给出目标纤维的下界，证明从 5 开始不小于 36^ℓ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_24": {
+   "id": "A3603.claim_24",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Biweighted coefficient counterexample after (8), p. 4",
+   "original": "We note that the term-by-term conjecture is false for the bi-weighted version in the sense of \\eqref{eq:biweighted}. Indeed, for the 2-regular bipartite graph $G = K_3 \\x K_2$, there exists two independent sets in $2 \\cdot G$ with 3 vertices on each side of the bipartition, but there do not exist such independent sets in $3 \\cdot K_{2,2}$.",
+   "plain": "对 G=K₃×K₂ 验证正则度和二部性。两份 G 中左右各选 3 个顶点的独立集恰有两个，三份 K_{2,2} 中没有。由此否定双加权的逐项推广。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_25": {
+   "id": "A3603.claim_25",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Remark following (6), Galvin reduction, p. 3",
+   "original": "Galvin \\cite{GalvinPC} noted that the proof presented here can also be used to reduce \\eqref{eq:edge-weighted} to the bipartite case. i(G) \\leq \\prod_{uv \\in E(G)} \\(2^{d(u)} + 2^{d(v)} - 1\\)^{1/d(u)d(v)},",
+   "plain": "任意没有孤立点的有限图。证明双覆盖二部且仍无孤立点，式 (6) 的右端在双覆盖上等于原图右端的平方。因此只需对双覆盖证明不等式。edgeProduct 通过顶点的有限编号每条无向边只乘一次。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_26": {
+   "id": "A3603.claim_26",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Remark, Kahn conjecture, equation (6), p. 3",
+   "original": "Kahn \\cite{Kahn} also conjectured that, for any graph $G$ without isolated vertices \\begin{equation} \\label{eq:edge-weighted} i(G) \\leq \\prod_{uv \\in E(G)} \\(2^{d(u)} + 2^{d(v)} - 1\\)^{1/d(u)d(v)}, \\end{equation} where $E(G)$ denotes the set of edges of $G$ and $d(v)$ the degree of vertex $v$.",
+   "plain": "此处是引述的猜想。无孤立点，不要求正则，每条无向边因子为 (2^du+2^dv−1) 的 1/(du·dv) 次幂。补充证明按原文先作双覆盖，再按度数从小到大对一侧逐个使用 Hölder 不等式，并用对数凸性控制不同的指数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_27": {
+   "id": "A3603.claim_27",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Remark following (6), maximum degree at most five, p. 3",
+   "original": "Recently Galvin and the author \\cite{GZ} showed that \\eqref{eq:edge-weighted} is true if the maximum degree of $G$ is at most 5. i(G) \\leq \\prod_{uv \\in E(G)} \\(2^{d(u)} + 2^{d(v)} - 1\\)^{1/d(u)d(v)},",
+   "plain": "沿用式 (6) 没有孤立点的前提，所有顶点的度数至多 5。用上面的一般证明推出原文引用的有界度版本。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3603,
+    "at": "2026-12-14T07:36:44Z",
+    "module": "Audit.A3603",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3603.claim_28": {
+   "id": "A3603.claim_28",
+   "form": "A3603",
+   "paper": "0909.3354",
+   "user": "tianhao2316-beep",
+   "label": "Unnumbered term-by-term conjecture after (8), p. 4",
+   "original": "We conjecture that \\eqref{eq:expand} is true term-by-term, that is, for every $k$, the number of the independent sets of size $k$ in $d \\cdot G$ is at most that of $\\frac{N}{2} \\cdot K_{d,d}$. P(\\lambda, d \\cdot G) \\leq P\\( \\lambda, \\frac{N}{2} \\cdot K_{d,d} \\).",
+   "plain": "原文在二部情形讨论的单变量逐项猜想。任意正 d、任意有限 d 正则二部图及任意自然数 k，比较 d 份 G 与 N/2 份 K_{d,d} 的大小恰为 k 的独立集数。这里不固定左右各自的选取数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证明式 (8) 对任意非负活动成立，并按大小分解多项式。Hölder 对实数值的比较不能逐项传递，独立控制左右次数的单射还被原文的 (3,3) 反例排除。按行列置换覆盖每侧 1 至 9 个顶点的正则二部邻接矩阵，另抽查每侧 10 至 17 个顶点，共 1017823 组矩阵逐项用整数比较，未见反例。缺少所有阶数保总大小的计数比较。"
   }
  }
 }
