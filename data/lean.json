@@ -74605,6 +74605,22 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3573": {
+   "id": "A3573",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "issue": 3573,
+   "at": "2026-12-14T06:36:09Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -473757,6 +473773,247 @@
      "effort": "high"
     }
    }
+  },
+  "A3573.claim_1": {
+   "id": "A3573.claim_1",
+   "form": "A3573",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Lemma 1.2",
+   "original": "θ_{S,S′} ≤ δ_{S+S′} ≤ θ_{S,S′} + max(δ_S,δ_{S′}).",
+   "plain": "按定义 1.1，对任意有限列族及正整数 S、S′，要求 S+S′ 不超过列数。用欧氏空间上的线性映射表示实矩阵，系数在所选集合以外补零。Delta 和 Theta 用 IsLeast 指定满足限制等距、限制正交不等式的最小非负常数。前半用两组向量的和、差极化，后半把至多 S+S′ 个指标分成两组，分别控制对角项与交叉项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3573,
+    "at": "2026-12-14T06:36:09Z",
+    "module": "Audit.A3573",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3573.claim_2": {
+   "id": "A3573.claim_2",
+   "form": "A3573",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Lemma 1.3",
+   "original": "S ≥ 1, δ_{2S} < 1, |T| ≤ S, f = F_T c. Then there is a unique coefficient vector c with ‖c‖₀ ≤ S such that f = Σ_j c_j v_j (the sparse coefficient vector is uniquely reconstructed).",
+   "plain": "按原文证明中的精确断言：若 δ_{2S}<1，则满足 ‖c‖₀≤S（支撑集大小≤S）且 F c = f 的系数向量 c 唯一，即任意两个 S-稀疏向量 x,y 若 F x=F y 则 x=y。注意原文正文写的是「集合 T 和系数被唯一恢复」，但其证明给出的、也是审计台认可的核心断言是稀疏系数向量唯一；「T 作为输入时选取的下标集合也唯一」并非原文证明的结论（允许零系数时二阶单位阵即反例），故按稀疏向量唯一来写。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3573,
+    "at": "2026-12-14T06:36:09Z",
+    "module": "Audit.A3573",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3573.claim_3": {
+   "id": "A3573.claim_3",
+   "form": "A3573",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Theorem 1.4",
+   "original": "S ≥ 1, δ_S + θ_S + θ_{S,2S} < 1, supp(c) ⊆ T, |T| ≤ S, f = Fc.  (P₁) min ‖d‖₁ subject to Fd=f has unique minimizer c.",
+   "plain": "θ_S 按第 2 节的写法取 θ_{S,S}。所有常数都按定义 1.1 的指标范围量化，因而 3S≤m。在严格不等式下，任意至多 S 稀疏的实向量 c 都是自身观测下唯一的 ℓ₁ 极小解。对任意可行且异于 c 的向量要求范数严格更大。证明对符号向量应用引理 2.2，由对偶配对的等号条件消去集合外的坐标，再用限制等距性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3573,
+    "at": "2026-12-14T06:36:09Z",
+    "module": "Audit.A3573",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3573.claim_4": {
+   "id": "A3573.claim_4",
+   "form": "A3573",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Theorem 1.5",
+   "original": "FA=0, S ≥ 1, δ_S + θ_S + θ_{S,2S} < 1, y=Af+e, ‖e‖₀≤S.  (P′₁) min_{g∈ℝⁿ} ‖y−Ag‖₁ has unique minimizer f.",
+   "plain": "保留第 1.1 节的 m>n 和编码矩阵 A 满列秩约定，后者由线性映射单射表示。F 只需满足 FA=0 和定理 1.4 的常数条件。任意输入 f 和至多 S 稀疏的误差 e 产生观测 y。若 g≠f，则 y−Ag 是与 e 不同且 F 像相同的可行向量，故其 ℓ₁ 范数严格更大。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3573,
+    "at": "2026-12-14T06:36:09Z",
+    "module": "Audit.A3573",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3573.claim_5": {
+   "id": "A3573.claim_5",
+   "form": "A3573",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Lemma 2.1",
+   "original": "δ_S<1, |T|≤S, supp(c)⊆T. ∃ w∈H, F_T* w=c_T, ‖w‖≤K(δ_S)‖c‖, ∃ E⊆J∖T, |E|≤S′, |⟨w,v_j⟩|≤θ_{S,S′}‖c‖/((1−δ_S)√S′) (j∉T∪E), (∑_{j∈E}|⟨w,v_j⟩|²)^(1/2)≤θ_S‖c‖/(1−δ_S).",
+   "plain": "H 是列张成空间。两个正指标 S、S′ 只受出现的常数定义域限制。原文在例外集合外用 θ_{S,S′}，在例外集合上的二范数界用 θ_S，即 θ_{S,S}。证明中的对应估计却用 θ_{S,S′}。按印刷版取 S=1、S′=3，四列为 e₁,e₁,e₁,e₂，首列系数为 1。δ₁=0、θ₁,₁=1、θ₁,₃=√2。另两条重复列必须同时属于 E，故 E 上的二范数至少 √2，超过 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3573,
+    "at": "2026-12-14T06:36:09Z",
+    "module": "Audit.A3573",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3573.claim_6": {
+   "id": "A3573.claim_6",
+   "form": "A3573",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Lemma 2.2",
+   "original": "S≥1, δ_S+θ_{S,2S}<1, supp(c)⊆T, |T|≤S. ∃ w∈H, F_T* w=c_T, |⟨w,v_j⟩|≤θ_S‖c‖/((1−δ_S−θ_{S,2S})√S) (j∉T).",
+   "plain": "任意支撑在 T 上的实向量 c 都有列空间中的对偶向量，集合内逐坐标精确匹配，集合外满足原式的非严格上界。原文迭代引用了引理 2.1，后者的印刷版存在下标问题。这里另证同一结论，先把零空间向量在 T 外按绝对值分块，控制两块及其余项，再用 Hahn–Banach 延拓及列空间上的 Riesz 表示得到 w。未把引理 2.1 当成假设。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3573,
+    "at": "2026-12-14T06:36:09Z",
+    "module": "Audit.A3573",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3573.claim_7": {
+   "id": "A3573.claim_7",
+   "form": "A3573",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Lemma 3.1",
+   "original": "r=S/m, H(r)=−r log r−(1−r)log(1−r), f(r)=√(m/p)(√r+√(2H(r))).  ∀ ε>0, Pr(1+δ_S > [1+(1+ε)f(r)]²) ≤ 2 exp(−m H(r) ε/2).",
+   "plain": "对 p 行 m 列的矩阵按条目取独立 N(0,1/p) 的乘积概率测度，1≤S<m 保证熵函数在定义域内。事件按限制等距不等式在给定阈值失效来写，与最小常数严格超过阈值等价。保留引理陈述的有限维数量词。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原证明的极端奇异值集中界带有 o(1) 修正，且最后要求 m、p 充分大。尚缺能直接推出印刷版全部维数概率界的非渐近双尾估计。在 S=1 时按独立列平方范数的卡方分布，数值核算 m=2 至 64、p=2 至 64 的偶数及 ε∈{0.01,0.1,0.25,0.5,1,2,3,5}，共 16128 组，未见反例。"
+  },
+  "A3573.claim_8": {
+   "id": "A3573.claim_8",
+   "form": "A3573",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Theorem 5.1",
+   "original": "|α|_{(k)}≤B k^(−s), s≥1.  α♯∈argmin{‖z‖₁ : Fz=Fα}.  S≤K, δ_S+2θ_S+θ_{S,2S}<1, λ=K/S  ⟹  sup_{α∈ℱ_s(B)} ‖α−α♯‖₂ ≤ C (K/λ)^(−(s−1/2)).",
+   "plain": "原文未明说 C 的全部依赖关系。按一致误差率读作每个固定信号类的 C 可依赖 s、B，对维数和满足条件的矩阵一致。排序用从 1 起的秩，对类内所有信号及各自的极小解表述上界。保留 s=1 端点。反例取 s=B=S=1，m=4N+1，K=3N+1。每组四列的第一坐标为 1/5，其余非零坐标取该组三维正四面体的顶点，另设首列为首个标准基向量。δ₁=θ₁,₁=21/100、θ₁,₂=21√2/100，均固定。第 i 组四个系数同为 1/(4i)，首项为零，观测却与首项为 H_N/5 的单稀疏向量相同，H_N 是调和和。由定理 1.4，后者是唯一极小解，误差无界。若 C 允许任意依赖维数，这一反例不适用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3573,
+    "at": "2026-12-14T06:36:09Z",
+    "module": "Audit.A3573",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3573.claim_9": {
+   "id": "A3573.claim_9",
+   "form": "A3573",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Theorem 1.6",
+   "original": "Assume p ≤ m and let F be a p by m matrix whose entries are i.i.d. Gaussian with mean zero and variance 1/p. Then the condition of Theorem 1.4 holds with overwhelming probability provided r = S/m is small enough so that r < r*(p,m), where r* is given in Section 3.5 (overwhelming probability = probability decaying exponentially in m).",
+   "plain": "沿用 claim_7 的 gaussEntries（p×m 独立 N(0,1/p)）与 gaussMap。阈值 r<r*(p,m) 按第 3.5 节判据 ρ_{p/m}(r)<1（gaussRho，含 gaussDeviation=√(m/p)(√x+√(2H(x)))）。Theorem 1.4 条件写成存在 d,b,a' 使 Delta F S d、Theta F S S b、Theta F S (2S) a' 且 d+b+a'<1。指数衰减写成：存在统一常数 c>0（量词在最外层，对所有 m,p,S 一致），失效概率 ≤ exp(−c·m)。全部量词按印刷版：∀ m p S，1≤p≤m、1≤S、3S≤m。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "印刷版的指数衰减率依赖第 3 节极端奇异值集中估计（Gordon 逃逸定理一类），原文证明带 o(1) 与「m、p 充分大」渐近条件，未给出 Mathlib 可核对的非渐近统一常数 c；Mathlib 也没有高斯矩阵最小/最大奇异值的这类尾界。S=1 时按独立列平方范数卡方分布做数值核查未见反例，但有限核查不能代替一般证明，故记为 open。"
+  },
+  "A3573.claim_10": {
+   "id": "A3573.claim_10",
+   "form": "A3573",
+   "paper": "math/0502327",
+   "user": "Zinczinc67",
+   "label": "Corollary 1.7",
+   "original": "Suppose A is an n by m Gaussian matrix and set p = m − n. Under the hypotheses of Theorem 1.6, the solution to (P'_1) is unique and equal to f.",
+   "plain": "A 为高斯随机 n×m 编码矩阵（按第 1.1 节与 (P′₁) 的用法：映射 ℝⁿ→ℝᵐ，m>n，即 A : Vec n →ₗ Vec m，随机性直接放在 A 的条目上，gaussEntries m n 生成、gaussMap 构成线性映射），p=m−n，F : Vec m→ₗVec p 为 A 的零化子（F.comp A=0）。f∈Vec n 为待恢复信号，阈值 r<r*(p,m) 按第 3.5 节判据 ρ_{p/m}(r)<1（gaussRho）。Theorem 1.6 条件写成存在 d,b,a' 使 Delta F S d、Theta F S S b、Theta F S (2S) a' 且 d+b+a'<1。(P′₁) 解唯一且等于 f 写成：对任意 S-稀疏误差 e∈Vec m 与任意 g≠f，y=A f+e 时 lOne(y−A f)<lOne(y−A g)。指数衰减率 c 的量词在最外层，对所有 m,n,S,f 一致，不依赖 f。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "推论依赖 Theorem 1.6 的概率保证，还需把高斯 A 的零化子 F 视为独立高斯矩阵（原文用高斯的正交不变性），该结论在 Mathlib 中没有可直接调用的对应；证明所需高斯矩阵奇异值尾界同样缺失，故记为 open。"
   }
  }
 }
