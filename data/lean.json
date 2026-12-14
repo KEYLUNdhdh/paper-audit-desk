@@ -89462,6 +89462,27 @@
    "version": "v3",
    "skipped": [],
    "second_of": "A3526.claim_43"
+  },
+  "A3825": {
+   "id": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "issue": 3825,
+   "at": "2026-12-14T23:44:48Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "§II.B Eq.(39) 投影算子的输入输出类型",
+     "why": "印版把属于长度 n 输入态 ρ 的 Π_T 放在长度 mn 的输出 Kraus 算子之间。文中允许不同输入输出维数和任意 m，矩阵乘积在印版类型下无定义。正文提到的另一投影属于 mn 输出典型子空间，置换会改变式子，保留作单列拟修正。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -671763,6 +671784,858 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3825.claim_1": {
+   "id": "A3825.claim_1",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1",
+   "original": "\\begin{theo}\nGiven a quantum channel ${\\cal N}$, then the entanglement-assisted capacity\nof the quantum channel $C_E$ is equal to the\nmaximal quantum mutual information\n\\begin{equation}\nC_E = \\max_{\\rho\\in{\\cal H}_{\\rm{in}}} H(\\rho) + H({\\cal N}(\\rho))\n-H(({\\cal N}\\otimes{\\cal I})\\Phi_\\rho).\n\\label{CE-capacity-theorem}\n\\end{equation}\n\nHere the capacity $C_E$ is defined as the supremum of\nEq.~(\\ref{framework}) when $\\psi$ ranges over Boolean states and\n${\\cal A}$, ${\\cal B}$ over all protocols where Alice and Bob\nstart with an arbitrarily large number of shared EPR\npairs\\footnote{It is sufficient to use standard EPR\npairs---maximally entangled two-qubit states---as the entanglement\nresource because any other entangled state can be efficiently\nprepared from EPR pairs by the process of entanglement dilution\nusing an asymptotically negligible $o(n)$ amount of forward\nclassical communication~\\cite{LP99}.},\nbut have no access to any communication channels other than ${\\cal\nN}$.\n\\end{theo}",
+   "plain": "按有限维任意 CPTP 信道，最大化量子互信息。操作容量采用任意共享 EPR 对、只能经该信道前向通信、Boolean 消息和渐近最坏正确率。直接和逆向编码证明未整体核验。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "按有限维任意 CPTP 信道，最大化量子互信息。操作容量采用任意共享 EPR 对、只能经该信道前向通信、Boolean 消息和渐近最坏正确率。直接和逆向编码证明未整体核验。"
+  },
+  "A3825.claim_2": {
+   "id": "A3825.claim_2",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 1",
+   "original": "\\begin{lem}\n\\label{typical-lemma}\nLet ${\\cal N}$ be a noisy quantum channel and $\\rho$ a density matrix\non the input space of this channel.  Then we can find a sequence\nof frequency typical subspaces $T_n$ corresponding to $\\rho^{\\otimes n}$,\nsuch that if $\\pi_{T_n}$ is the unit trace density matrix proportional\nto the projection onto $T_n$, then\n\\beq\n\\lim_{n \\rightarrow \\infty} \\frac{1}{n} H({\\cal N}^{\\otimes n}(\\pi_{T_n})) = H({\\cal N}(\\rho)).\n\\eeq\n\\end{lem}",
+   "plain": "保留频数典型子空间、单位迹投影、可任选一致序列以及日趋块长无穷的输出熵极限，与下面重述新增的维数和第二信道极限分开。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留频数典型子空间、单位迹投影、可任选一致序列以及日趋块长无穷的输出熵极限，与下面重述新增的维数和第二信道极限分开。"
+  },
+  "A3825.claim_3": {
+   "id": "A3825.claim_3",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 1 (restated in II.B)",
+   "original": "\\begin{lem}\nSuppose $\\rho$ is a density matrix over a Hilbert space ${\\cal H}$\nof dimension $d$, and $\\cal N$,\n$\\cal E$, are two trace-preserving completely positive maps.\nThen there is a sequence of frequency-typical subspaces\n$T_n \\subset {\\cal H}^{\\otimes n}$ corresponding to $\\rho^{\\otimes n}$\nsuch that\n\\beq\n\\lim_{n \\rightarrow \\infty} \\frac{1}{n} \\dim T_n = H(\\rho),\n\\label{Slimit}\n\\eeq\n\\beq\n\\lim_{n \\rightarrow \\infty} \\frac{1}{n} H({\\cal N}^{\\otimes n}(\\pi_{T_n}))\n=  H({\\cal N}(\\rho)),\n\\label{nlimit}\n\\eeq\nand\n\\beq\n\\lim_{n \\rightarrow \\infty} \\frac{1}{n} H({\\cal E}^{\\otimes n}(\\pi_{T_n}))\n=  H({\\cal E}(\\rho)),\n\\label{elimit}\n\\eeq\nwhere $\\pi_{T_n}$ is the projection matrix onto $T_n$ normalized to\nhave trace 1.\n\\end{lem}",
+   "plain": "保留印版 (19) 维数没有对数以及 (20)、(21) 两个熵极限。二能级最大混合态和两条恒等信道中，每个正半宽的偶长典型集至少包含 2^k 个按对互补的词，维数除以块长不能趋近于 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_4": {
+   "id": "A3825.claim_4",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2",
+   "original": "\\begin{lem}\n\\label{show-unitary}\nSuppose that ${{\\cal N}}$ and ${{\\cal N}}'$ are related as\ndescribed above.  Let us define\n\\begin{equation}\nC = \\max_{\\rho \\in {\\cal H_{\\rm{in}}}} H(\\rho) + H({\\cal N}(\\rho)) - H({\\cal N} \\otimes {\\cal I}(\\Phi_\\rho))\n\\label{C}\n\\end{equation}\nand\n\\begin{equation}\nC' = \\max_{\\rho' \\in {\\cal H}_{\\rm{in}} \\otimes\n{\\cal H}_{\\rm{anc}}} H(\\rho') + H({\\cal N}'(\\rho'))\n- H({\\cal N}' \\otimes {\\cal I}(\\Phi_{\\rho'})).\n\\label{Cprime}\n\\end{equation}\nThen $C \\geq C'$.\n\\end{lem}",
+   "plain": "保留全部态、超算子和参考系统以及原邻近定义的 von Neumann 熵，仍待一般矩阵不等式的证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留全部态、超算子和参考系统以及原邻近定义的 von Neumann 熵，仍待一般矩阵不等式的证明。"
+  },
+  "A3825.claim_5": {
+   "id": "A3825.claim_5",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3",
+   "original": "\\begin{lem}\n\\label{concavity-lemma}\nLet $\\rho_0$ and $\\rho_1$ be two density matrices, and\nlet $\\rho = p_0 \\rho_0 + p_1 \\rho_1$ be their weighted average. Then\n\\begin{eqnarray}\n\\label{concavity}\n\\nonumber\nH(\\rho) - H((\\hat{\\cal N} \\otimes {\\cal I})(\\Phi_\\rho)) &\\geq&\\!\\! \\phantom{+\\ }\np_0(H(\\rho_0) - H((\\hat{\\cal N} \\otimes {\\cal I})(\\Phi_{\\rho_0}))) \\\\\n&& \\!\\! + \\  p_1(H(\\rho_1)\n- H((\\hat{\\cal N} \\otimes {\\cal I})(\\Phi_{\\rho_1}))).\n\\end{eqnarray}\n\\end{lem}",
+   "plain": "保留两个任意量子信道和其联合输入及边缘态，原文的熵不等式保持三项与完整的参考系统，证明待核。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留两个任意量子信道和其联合输入及边缘态，原文的熵不等式保持三项与完整的参考系统，证明待核。"
+  },
+  "A3825.claim_6": {
+   "id": "A3825.claim_6",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2",
+   "original": "\\begin{theo}[Classical Reverse Shannon Theorem]\\label{CRST}\nLet $N$ be a DMC with Shannon capacity $C$ and $\\epsilon$ a\npositive constant.  Then for each block size $n$ there is a\ndeterministic simulation protocol $S_n$ for $N^n$ which makes use\nof a noiseless forward classical channel and prior random\ninformation (without loss of generality a Bernoulli sequence $R$)\nshared between sender and receiver. When $R$ is chosen randomly,\nthe number of bits of forward communication used by the protocol\n$S_n$ on channel input $x\\in\\{1...d_I\\}^n$ is a random variable;\nlet it be denoted $m_n(x)$. The simulation is exactly faithful in\nthe sense that for all $n$ the stochastic matrix for $S_n$, when\n$R$ is chosen randomly, is identical to that for $N^n$, \\beq\n\\forall_{nxy} (S_n)_{yx}=(N^n)_{yx}, \\eeq and it is asymptotically\nefficient in the sense that the probability that the protocol uses\nmore than $n(C+\\epsilon)$ bits of forward communication approaches\nzero in the limit of large $n$, \\beq\n\\lim_{n\\rightarrow\\infty}\\max_{x\\in\\{1...d_I\\}^n}\nP(m_n(x)>n(C+\\epsilon))=0. \\eeq\n\\end{theo}",
+   "plain": "对任意有限离散无记忆信道和正误差，协议在每个块长随机化后逐输入逐输出精确模拟，随机前向比特数的超限概率在所有输入中取最大后仍趋零。已验证若干类型性质，统一模拟尾界仍待总证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "对任意有限离散无记忆信道和正误差，协议在每个块长随机化后逐输入逐输出精确模拟，随机前向比特数的超限概率在所有输入中取最大后仍趋零。已验证若干类型性质，统一模拟尾界仍待总证明。"
+  },
+  "A3825.claim_7": {
+   "id": "A3825.claim_7",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 1",
+   "original": "\\begin{coro}[Efficient simulation of one noisy channel by another]\n\\hspace*{.1in} \\\\ In the presence of shared random information between sender and\nreceiver, any two classical channels of equal capacity can\nsimulate one another, in the sense of eq.~(\\ref{MNsim}), with unit\nasymptotic efficiency.\n\\end{coro}",
+   "plain": "对任意两个容量相等的有限经典信道，保留共享随机数、两方向的各自协议、模拟速率趋于一和 Eq.(4) 的逐输入保真极限。待证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "对任意两个容量相等的有限经典信道，保留共享随机数、两方向的各自协议、模拟速率趋于一和 Eq.(4) 的逐输入保真极限。待证。"
+  },
+  "A3825.claim_8": {
+   "id": "A3825.claim_8",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 2",
+   "original": "\\begin{coro}[Efficient simulation of noisy channels on constrained\nsources] Let $N$ be a DMC, $q$ be a probability distribution over\nthe source alphabet, and $I(N,q)$ be the channel's constrained\ncapacity, equal to the single-letter input:output mutual\ninformation on source $q$. Then, in the presence of shared random\ninformation $R$ between sender and receiver, the action of $N$ on\nany extended source having $q$ for each of its marginal\ndistributions can be simulated in the manner of Theorem \\ref{CRST}\nwith perfect fidelity and a forward noiseless communication cost\nasymptotically approaching $I(N,q)$: viz.\n$\\forall_\\epsilon\\lim_{n\\rightarrow\\infty}\nP(m_n>n(I(N,q)+\\epsilon))=0$.  Here $m_n$ denotes the number of\nbits of forward communication used by the protocol when $R$ is\nchosen randomly with a uniform distribution and inputs are chosen\nrandomly according to the constrained extended source.\n\\end{coro}",
+   "plain": "完整保留任意扩展源仅要求每个边缘相同。身份二元信道上，取一半均匀 n 位串、一半全零，单坐标边缘 P(1)=1/4。固定共享随机数后，精确模拟几乎处处对每个串正确，编码必须单射。短于 n−2 的码字数不足，因此在某个严格低于 1 的传输率下，平均超限概率最终至少 1/4。印版单字母率 H₂(1/4) 严格小于 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_9": {
+   "id": "A3825.claim_9",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "Table I",
+   "original": "independence is illustrated in Table~\\ref{chan-table}, which compares the\ncapacities of several simple channels for which they are known exactly.\nThe channels incidentally illustrate four different degrees of qualitative\nquantumness: the first can carry qubits unassisted, the second\nrequires classical assistance to do so, the third has no quantum\ncapacity at all but still exhibits quantum behavior in that its\ncapacity is increased by entanglement, while the fourth is completely\nclassical, and so unaffected by entanglement.\n\n\\begin{table}\n\n\\label{chan-table}\n\n\\caption{Capacities of several quantum channels.}\n\n\\begin{center}\n{\\small\n\\begin{tabular}{l|c c c c}\nChannel &$Q$ & $Q_2$ & $C$ & $C_E$ \\\\ \\hline\nNoiseless qubit channel         &   $\\;$1$\\;$  & $\\;$1$\\;$ & 1       & 2     \\\\\n50\\% erasure qubit channel     & 0  & 1/2 & 1/2     & 1      \\\\\n2/3 depolarizing qubit channel  & 0  & 0   &  0.0817$^*$ & 0.2075 \\\\\nNoiseless bit channel =  & 0  & 0   & 1       & 1      \\\\\n100\\% dephasing qubit channel & &  & & \\\\\n\\hline\n\\end{tabular}\n}\n\\parbox{3.5in}{\\footnotesize\n$^*$Proved in \\protect{\\cite{CKing}}.}\n\\end{center}\n\\end{table}\n%ADDED Reference to King, deleted restriction on Holevo capacity.\n\nContrary to an earlier conjecture of ours, we have found channels for\nwhich $Q\\!>\\! 0$\nbut $C \\!=\\! C_E$.  One example is a channel mapping three qubits to\ntwo qubits which is switched between two different behaviors",
+   "plain": "逐格保留四种操作容量 Q、Q₂、C、C_E 和四条实际信道。C 与 Q 采用真正块编码和解码，Q₂ 加双向经典交互，C_E 加任意 EPR 对。退极化的两个数按原表四位小数读出；整张表的极限容量仍待逐格证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "逐格保留四种操作容量 Q、Q₂、C、C_E 和四条实际信道。C 与 Q 采用真正块编码和解码，Q₂ 加双向经典交互，C_E 加任意 EPR 对。退极化的两个数按原表四位小数读出；整张表的极限容量仍待逐格证明。"
+  },
+  "A3825.claim_10": {
+   "id": "A3825.claim_10",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "Gaussian one-mode entanglement-assisted capacity",
+   "original": "Gaussian channel.\n(See \\cite{HW99} for a much\nmore detailed treatment of quantum Gaussian channels.)\nCoherent states are an overcomplete basis, and\na quantum channel may be defined by its action\non coherent states.\nWe restrict our discussion to quantum Gaussian channels with one mode\nand no squeezing, which are those most analogous to classical Gaussian\nchannels.\nThese channels have an attenuation/amplification\nparameter $k$, and a noise parameter $N$.\nThe channel amplifies the\nsignal (necessarily introducing noise) if $k > 1$,\nand attenuates the signal if $k < 1$.\n%%PWS Added stuff about Heisenberg uncertainty principle\nAmplification/attenuation of the quantum state intuitively corresponds\nto multiplying the average position and momentum coordinates by the\nnumber $k^2$.  If this were possible for $k > 1$ without introducing any\nextra noise, it would enable one to violate the Heisenberg uncertainty\nprinciple and measure the position and momentum coordinates simultaneously\nto any degree of accuracy by first amplifying the signal and then \nsimultaneously measuring these coordinates with optimal quantum uncertainty.  \nTo ensure that the channel is a completely positive map, amplification \nthus must necessarily entail introduce extra quantum noise.  \nThe channel ${\\cal N}$ with noise $N$ and \nattenuation/amplification\nparameter $k$ acts on coherent states as\n\\begin{eqnarray}\n\\nonumber\n{\\cal N} (\\proj{\\alpha}) &=& D_{k^2 \\alpha} T_N\nD^\\dag_{k^2 \\alpha\\phantom{{}+k^2-1}}\n{\\rm{\\ \\ \\ \\ for \\ }} k \\leq 1\\\\\n{\\cal N} (\\proj{\\alpha}) &=& D_{k^2 \\alpha} T_{N+k^2-1}\nD^\\dag_{k^2 \\alpha }\n{\\rm{\\ \\ \\ \\ for \\ }} k \\geq 1.\n\\end{eqnarray}\n\nThe entanglement-assisted capacity of Gaussian channels was\ncalculated in \\cite{HW99}.  The density matrix $\\rho$ maximizing $C_E$\nis a thermal state of average energy $S$, and the entanglement-assisted\ncapacity is given by\n\\beq\nC_E = g(S) + g(S') - g(\\frac{D+S' -S -1}{2}) - g(\\frac{D-S' +S -1}{2}).\n\\label{Gaussian-CE}\n\\eeq\nHere $S$ is the average input energy; $S'$ is the average output energy:\n\\begin{eqnarray}\n\\nonumber\nS' &=& k^2 S + N \\phantom{ + k^2 - 1 }\\, \\  \\mathrm{\\,\\ \\ \\ \\ for \\ } k \\leq 1\\\\\nS' &=& k^2 S + N + k^2 - 1\\,  \\ \\mathrm{\\ \\ \\ for \\ } k \\geq 1;\n\\end{eqnarray}\nand\n\\begin{equation}\nD = \\sqrt{(S + S' + 1)^2 - 4 k^2 S(S+1)}.\n\\label{general-D}\n\\end{equation}\nThe first term of (\\ref{Gaussian-CE}), $g(S)$, is the entropy of the\ninput; the second term, $g(S')$, is the entropy of the output; and the\nremaining two terms of (\\ref{Gaussian-CE}) are the entropy of a\npurification of the thermal state $T_S$ after half of it has passed\nthrough the channel.",
+   "plain": "限印版单模无压缩 Gaussian 信道，保留无限光子数空间的迹类状态、平均信号能量、增益与噪声。热态作为最优输入及公式是待证结论。尤其保留 Eq.(74) 印版的 k²α。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "限印版单模无压缩 Gaussian 信道，保留无限光子数空间的迹类状态、平均信号能量、增益与噪声。热态作为最优输入及公式是待证结论。尤其保留 Eq.(74) 印版的 k²α。"
+  },
+  "A3825.claim_11": {
+   "id": "A3825.claim_11",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "Amplitude damping channel",
+   "original": "\\subsection{The Amplitude Damping Channel}\n\nThe amplitude damping channel describes a qubit channel which sends states\nwhich decay by attenuation from $\\ket{1}$ to $\\ket{0}$, but which do not\nundergo any other noise.  This channel can be described by two Krauss\noperators,\n\\[\nA_1 = \\left(\n\\begin{array}{cc}\n1 & 0 \\\\\n0 & \\sqrt{1-p}\\\\\n\\end{array}\n\\right)\n\\rm{\\ \\ \\ and \\ \\ \\ }\nA_2 = \\left(\n\\begin{array}{cc}\n0 & \\sqrt{p}\\\\\n0 & 0 \\\\\n\\end{array}\n\\right)\n\\]\nwhere\n\\[\n{\\cal N}: \\rho \\rightarrow \\sum_{j=1}^2 A_j \\rho A_j^\\dag \\,.\n\\]\n\n\\begin{figure}[tbp]\n%\\epsfxsize=3.5in\n\\epsfxsize=5.65in\n\\epsfbox{CEfig7.eps}\\medskip\n\\caption{(a) The capacity functions $C_E$ and $C_H$ for the amplitude \ndamping channel are plotted against the damping\nprobability $p$.  (b) The ratio $C_E/C_H$ is plotted.\nThis curve is so steep near $p=1$ that for $p=1\\!  - \\! 10^{-50}$, the\ncomputed value of the ratio\n$C_E/C_H$ was only 3.8; the limiting value of 4 for $p=1$ was derived\nanalytically.\n}\n\\label{damplitude-plots}\n\\end{figure}\n\nThe maximization over $\\rho$ to find $C_E$ can be reduced to an\noptimization over one parameter, as symmetry considerations show\nthat $\\rho$ is of the form\n\\[\n\\rho_x = \\left(\\begin{array}{cc} 1-x & 0 \\\\ 0 & x \\end{array}\\right),\n\\]\nThis makes the optimization numerically tractable, and\nthe dependence of $C_E$ on $p$ is shown in\nFig.~\\ref{damplitude-plots}.\nAs the damping probability $p$ goes to one, we can analytically\nfind the highest-order term in the expression for $C_E$, giving\n\\beq\nC_E \\approx - x (1-p)\\log(1-p)\n\\eeq\nfor $0 < x < 1$.\nHere we use ``$\\approx$'' to mean that the ratio of the two sides\napproaches 1 as $p$ goes to 1.\n\nFor the same channel, $C_H$ can also be obtained by optimizing\nover a one-parameter family which uses two signal states $\\rho_{x,+}$\nand $\\rho_{x,-}$\nwith equal probability\\cite{Fuchs}.  These signal states are\n\\beq\n\\rho_{x,\\pm} = \\left(\\begin{array}{cc} 1-x & \\pm\\sqrt{x(1-x)} \\\\\n\\pm\\sqrt{x(1-x)} & x \\end{array}\\right).\n\\eeq\nAs $p$ goes to one, again we can analytically find the highest-order\nterm for $C_H$, which is\n\\beq\nC_H  \\approx - x(1-x)(1-p)\\log(1-p).\n\\eeq\nThus, as $p$ goes to 1, the values of $x$ maximizing $C_E$ and $C_H$\nrespectively approach $1$ and $1/2$, and\nthe ratio $C_E /C_H $ approaches four.  These functions are shown\ngraphically in Fig.~\\ref{damplitude-plots}.  In our previous paper\n\\cite{CEprl}, we showed that for the qubit depolarizing channel,\nthe ratio $C_E/C_H$\napproached 3 as the depolarizing probability approached 1, and for\nthe $d$-dimensional depolarizing channel, the ratio approached $d+1$.",
+   "plain": "对真实的两个 Kraus 算子给出的衰减概率，保留从全体密度态降到对角 ρ_x 的 C_E 优化和两等概率信号的 C_H 优化。各自相应最优性证明待核。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "对真实的两个 Kraus 算子给出的衰减概率，保留从全体密度态降到对角 ρ_x 的 C_E 优化和两等概率信号的 C_H 优化。各自相应最优性证明待核。"
+  },
+  "A3825.claim_12": {
+   "id": "A3825.claim_12",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "Quantum reverse Shannon conjecture",
+   "original": "\\section{Discussion---Quantum Reverse Shannon Conjecture}\nWe conjecture (QRSC) that in the presence of unlimited shared\nentanglement between sender and receiver, all quantum channels of\nequal $C_E$ can simulate one another with unit asymptotic\nefficiency, in the sense of eq.~(\\ref{MNsim}). By the results of\nthe previous section, the conjecture holds for classical channels\n(where the shared random information required for the classical\nreverse Shannon theorem is obtained from shared entanglement). In\nour previous paper \\cite{CEprl} we showed that the QRSC also holds\nfor another class of channels, the so-called Bell-diagonal\nchannels, which commute with teleportation and superdense coding.\nFor these channels, the single-use entanglement-assisted classical\ncapacity of the channel via superdense coding is equal to the\nforward classical communication cost of simulating it via\nteleportation. The QRSC asserts this equality holds asymptotically\nfor all quantum channels, even when (as for the amplitude damping\nchannel) it is does not hold for single uses of the channel. We\nhope that the arguments used to prove the classical reverse\nShannon theorem can be extended to demonstrate its quantum analog.\n\nIf the QRSC is true, one useful corollary would be the inability\nof a classical feedback channel from Bob to Alice to increase $C_E$. A\ncausality argument shows that a feedback channel cannot increase $C_E$\nfor noiseless quantum channels. If we could simulate noisy quantum\nchannels by noiseless ones, this would imply that if a feedback\nchannel increased $C_E$ for any noisy channel, it would have to\nincrease $C_E$ for noiseless ones as well, violating causality.\n\nWe thank Igor Devetak, David DiVincenzo, Alexander Holevo, Michael\nNielsen and Barbara Terhal for helpful discussions, and the\nreferees for careful reading and advice resulting in significant\nimprovements.\n\n\\begin{thebibliography}{10}\n\\setlength{\\itemsep}{0pt}\n\\setlength{\\parsep}{0pt}\n\\setlength{\\parskip}{0pt}\n\n\\bibitem{AS} N. Alon and J. H. Spencer, {\\em The Probabilistic Method,}\nJohn Wiley and Sons, New York (1991).\n\\bibitem{AK} A. Ashikhmin and E. Knill, ``Nonbinary quantum stabilizer codes,''\n{\\em IEEE Trans.\\ Inf.\\ Theory} {\\bf 47,} pp. 3065--3072 (2001);\nLANL eprint quant-ph/0005008.\n\\bibitem{BNS97}H. Barnum, M.~A. Nielsen, and B. Schumacher, ``Information\ntransmission through noisy quantum channels,'' {\\em Phys.\\  Rev.\\  A} {\\bf 57,}\npp. 4153--4175 (1998);  LANL eprint quant-ph/9702049.\n\\bibitem{BST}H. Barnum, J. A. Smolin, and B. M. Terhal, ``The quantum\ncapacity is properly defined without encodings,''\n{\\em Phys.\\ Rev.\\  A} {\\bf 58,} pp.\\ 3496--3501 (1998); LANL e-print\nquant-ph/9711032.\n\\bibitem{BBPS} C.~H. Bennett, H.~J. Bernstein, S. Popescu, and B. Schumacher,",
+   "plain": "对所有同 C_E 真实量子信道和无限共享纠缠，按 Eq.(4) 与 p.5 字面保真度表达双向单位速率。取同一个制备 I/2 的信道，m>0 次目标为 I/2^m，任意归一输出按印版保真度至多 1/4。通常 Uhlmann 保真度加缺失矩阵平方根的读法单独保留。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_13": {
+   "id": "A3825.claim_13",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§IV 输入和联合类型类数的多项式上界",
+   "original": "\nIt can readily be seen that the probability of failure in step\n5---i.e., of there being no string of the correct Hamming distance\nin the preagreed set $Z(R,n)$---decreases exponentially with $n$\nas long as $\\epsilon>0$. Thus the probability of needing to use\nmore than $C(1+\\epsilon)$ bits of forward communication\napproaches zero as required by Eq.~(\\ref{BSC2}). On the other\nhand, regardless of whether step 5 succeeds or fails, the final\noutput is correctly distributed (satisfying Eq.~(\\ref{BSC2}))\nsince it has the correct distribution of Hamming distances from\nthe input $x$, and, for each Hamming distance, is equidistributed\namong all strings at that Hamming distance from $x$. The theorem\nfollows.\n\n\nFor a general discrete memoryless channel the protocol must be\nmodified to take account of the nonbinary input and output\nalphabets, and the fact that the output entropy may be different",
+   "plain": "输入类型按每种符号频数，联合类型按符号对频数。每个频数有 n+1 种取值，得到固定字母表的多项式计数上界及明确常数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_14": {
+   "id": "A3825.claim_14",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§IV 联合类型内的转移概率相等",
+   "original": "hand, regardless of whether step 5 succeeds or fails, the final\noutput is correctly distributed (satisfying Eq.~(\\ref{BSC2}))\nsince it has the correct distribution of Hamming distances from\nthe input $x$, and, for each Hamming distance, is equidistributed\namong all strings at that Hamming distance from $x$. The theorem\nfollows.\n\n\nFor a general discrete memoryless channel the protocol must be\nmodified to take account of the nonbinary input and output\nalphabets, and the fact that the output entropy may be different",
+   "plain": "保留频数等价的作者定义，即同一位置排列同时作用于输入和输出。证明并行 DMC 的概率乘积在该排列下完全相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_15": {
+   "id": "A3825.claim_15",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§IV 原印严格不等式 Cₖ<C",
+   "original": "distance also needs to be generalized. The new protocol uses the\nnotion of {\\em type class\\/}\\cite{CT,C-K}. Two $n$-character\nstrings belong to the same type class if they have equal letter\nfrequencies (for example four a's, three b's, twelve c's etc.),\nand are therefore equivalent under some permutation of letter\npositions. We will consider input type classes (ITCs) and joint\ninput/output type classes (JTC), the latter being defined as a\nset of input/output pairs (x,y) equivalent under some common\npermutation of the input and output letter positions. In other\nwords, $(x_1,y_1)$ and $(x_2,y_2)$ belong to the same JTC if and\nonly if there exists a permutation of letter positions, $\\pi$,\nsuch that $\\pi(x_1)=x_2$ and $\\pi(y_1)=y_2$. Evidently, for any\ngiven input and output alphabet size, the number of ITCs, and the\nnumber of JTC are each polynomial in $n$. Let $k=1,2...K_n$\nindex the ITCs, and $\\ell=1,2...L_n$ the JTC for inputs of",
+   "plain": "保持均匀输入类型类、归一互信息及原印严格小于。取唯一输入、唯一输出的 DMC，整体容量和类型类归一互信息都是零。原后段写出的非严格上界与此不等式另列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_16": {
+   "id": "A3825.claim_16",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§II.A Eq.(13) 印版 Weyl 求和",
+   "original": "as in \\cite{AK}.\nTo achieve the capacity given by the above formula (\\ref{nomax})\nwith $\\rho = I/d$, Alice and Bob start\nby sharing\na $d$-dimensional maximally entangled state $\\phi$.  Alice applies one of the\n$d^2$ transformations $U_{j,k}$ to her part of $\\phi$, and then sends\nit through the channel ${\\cal N}$.\nBob gets one of the $d^2$ quantum\nstates $({\\cal N}\\otimes {\\cal I}) (U_{j,k} \\otimes {\\cal I}) \\phi$.  It is straightforward to\nshow that averaging over the matrices $U_{j,k}$ effectively\ndisentangles Alice's and Bob's pieces, so we obtain\n\\begin{eqnarray}\n\\sum_{j,k=1}^d ({\\cal N}\\otimes {\\cal I}) (U_{j,k} \\otimes {\\cal I}) \\phi\n&=& {\\cal N}(\\Tr_B \\phi) \\otimes \\Tr_A \\phi \\nonumber \\\\\n&=& {\\cal N}(\\rho) \\otimes \\rho\n\\end{eqnarray}\nwhere $\\rho = \\frac{1}{d}I$.  The entropy of this quantity is the first\nterm of Holevo's formula \\ref{Holevo}, and\ngives the first\ntwo terms of (\\ref{nomax}).  The entropy of each of the\n$d^2$ states $({\\cal N}\\otimes {\\cal I})(U_{j,k} \\otimes {\\cal I})\\phi$ is\n$H(({\\cal N} \\otimes {\\cal I})(\\Phi_\\rho))$, since each of the\n$(U_{j,k}\\otimes {\\cal I})(\\phi)$",
+   "plain": "保留印版求和中未写归一系数，不改变 Weyl 族和最大纠缠态。取二能级恒等信道，左式 (00,00) 系数为 1 与右式 1/4 不同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_17": {
+   "id": "A3825.claim_17",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§I 原印混态保真度与自身相等的条件",
+   "original": "channel ${\\cal N}$; ${\\cal B}$ is a decoding subprotocol, to be\nperformed by Bob, which receives $n$ (possibly entangled) channel\noutputs and produces an $m$-qubit output for the entire protocol;\nfinally $F(\\psi,{\\cal A},{\\cal B},{\\cal N})$ is the {\\em fidelity}\nof this output relative to the input $\\psi$, i.e., the probability\nthat the output state would pass a test determining whether it is\nequal to the input (more generally, the fidelity of one mixed\nstate $\\rho$ relative to another $\\sigma$ is\n$F=(\\tr(\\sqrt\\rho\\;\\sigma\\sqrt{\\rho}))^2$). Different capacities\nare defined depending on the specification of $\\Gamma$, ${\\cal A}$\nand ${\\cal B}$. The classical capacities $C$ and $C_E$ are defined\nby restricting $\\psi$ to a standard orthonormal set of states,\nwithout loss of generality the ``Boolean'' states labelled by bit\nstrings $\\Gamma_m=\\{\\ket{0},\\ket{1}\\}^{\\otimes m}$; for the",
+   "plain": "对实印 trace 中未出现额外矩阵平方根的式子，取最大混合态 I/2 与自身。Lean 得精确值 1/4，从而打破所述同态保真条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "refute_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_18": {
+   "id": "A3825.claim_18",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§II.B Eq.(40) 输出态压缩的印版维数极限",
+   "original": "$T_{mn, {\\delta_2}, {\\cal N}(\\rho)}$ with fidelity $1-\\epsilon$;\nthat is, that\n\\beq\n\\sum_k \\bra{\\bar{s}} \\otimes_k A_k^\\dag \\Pi_{T_{n,\\delta_1,\\rho}} \\otimes_k A_k\n\\ket{\\bar{s}} \\geq 1-\\epsilon.\n\\eeq\nThis will prove the theorem, as by averaging over all $\\delta_1$-typical\nstates $\\ket{\\bar{s}}$ we obtain a source with density matrix\n${\\cal N}^{\\otimes n}(\\pi_{T_{n,\\delta_1,\\rho}})$ whose projection\nhas average fidelity $1-\\epsilon$.  This implies, via the theorems on\nSchumacher compression, that\n\\begin{eqnarray}\nH ( {\\cal N}^{\\otimes n}(\\pi_{T_{n,\\delta_1, \\rho}})) &\\leq&\n\\lim_{m \\rightarrow \\infty}\n\\frac{1}{m} \\dim \\,  T_{mn,{\\delta_2}, {\\cal N}(\\rho)} \\nonumber \\\\\n&\\leq&\nn (H({\\cal N}(\\rho)) + \\delta_3)\n\\end{eqnarray}",
+   "plain": "保留 Eq.(40) 一般量词包括信道、频数窗、谱极值、输出投影验收及两侧熵不等式，并用二能级均匀态和恒等信道抵触。反例的投影验收为一，裸维数除以块数仍不能趋于有限值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_19": {
+   "id": "A3825.claim_19",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§II.B 用输入维数平方约束 Kraus 算子数",
+   "original": "We first need some\nnotation.  Let the eigenvalues and eigenvectors of $\\rho$ be\n$\\lambda_j$ and $\\ket{v_j}$, with $1 \\leq j \\leq d$.\nLet the noisy channel $\\cal N$ map a $d$-dimensional space to\na $d_{\\mathrm{out}}$-dimensional space.\nChoose a Krauss representation for ${\\cal N}$, so that\n\\[\n{\\cal N}(\\sigma) = \\sum_{k=1}^{c} A_k \\sigma A_k^\\dag \\,,\n\\]\nwhere $c \\leq d^2$ and\n$\\sum_{k=1}^{c} A_k^\\dag A_k = I$.\nThen we have\n\\[\n{\\cal N}(\\rho) = \\sum_{j=1}^d \\sum_{k=1}^{c} \\lambda_j A_k \\proj{v_j}\nA_k^\\dag.\n\\]\nWe let",
+   "plain": "原文允许 d_out≠d。保留用不超过 d² 个 Kraus 算子实现同一任意信道的断言，取 d=1、输出 I/2 的 CPTP 信道。零个 Kraus 违反归一，一个 Kraus 得秩至多一的外积，不能是 I/2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "refute_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_20": {
+   "id": "A3825.claim_20",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§II.B Eq.(38) 中心窗口的印版概率界",
+   "original": "\\end{eqnarray*}\nTogether, these bounds show that\n\\begin{equation}\n\\Pr[ \\,|\\N_{\\ket{w_k}}(\\ket{r}) - (\\omega_k + \\Delta_k')mn  |\\,\n< \\delta mn] < 2 e^{-2\\delta^2 mn}.\n\\end{equation}\nIf we take",
+   "plain": "照录印版绝对偏差小于阈值的中心区间事件及指数上界。取确定型通道和两个独立位置，中心区间概率一，原印上界严格小于一。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "refute_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_22": {
+   "id": "A3825.claim_22",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§III.A Eq.(79) 放大器容量的印版界",
+   "original": "Conversely, Alice and Bob can simulate a quantum Gaussian channel by using\na classical complex Gaussian channel: Alice measures her state (in the\ncoherent state basis), sends the result through the classical channel,\nand Bob prepares a coherent state that depends on the signal he receives.\nIf Alice starts with a state\n$\\ket{\\alpha}$, when she measures it, she obtains a complex\nnumber $\\alpha + \\epsilon$ where $\\epsilon$ is a Gaussian with mean 0 and\nvariance $1$.  She can then multiply by $k^2$ to get\n$k^2 \\alpha + k^2 \\epsilon$.  To simulate the quantum Gaussian\nchannel, she must send this state through a classical channel with noise\n$N-k^2$ if $k \\leq 1$, and $N-1$ if $k \\geq 1$.  This classical channel must\nthen have classical capacity greater than $C_E$ for the quantum Gaussian\nchannel it is simulating.  The arguments in this\nparagraph thus give bounds of\n\\beq\n\\log \\left( 1 + \\frac{k^2 S}{N+1} \\right)  \\leq C_E \\leq\n\\log \\left( 1 + \\frac{S+1}{N/k^2-1} \\right)\n\\label{r-0-bounds-littlek}\n\\eeq\nfor $k \\geq 1$, and of\n\\beq",
+   "plain": "保持 k≥1 分支，且用所有分母为正的精确例 k=3、N=14、S=4。原 CE 中热熵参数为整数；以正对数和整数幂比证明实际公式严格小于原印下界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "refute_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_23": {
+   "id": "A3825.claim_23",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§III.A Eq.(80) 衰减器容量的印版界",
+   "original": "\\eeq\nfor $k \\geq 1$, and of\n\\beq\n\\log \\left( 1 + \\frac{S}{N/k^2+1} \\right)  \\leq C_E \\leq\n\\log \\left( 1 + \\frac{k^2 (S+1)}{N-1} \\right)\n\\label{r-0-bounds-bigk}\n\\eeq\nfor $k \\leq 1$.  If we hold $S/N$ fixed, and let both these variables",
+   "plain": "保持 k≤1 分支，且用所有分母为正的精确例 k=1/2、N=4、S=24。原 CE 公式严格小于下界，整数幂比较与对数单调性的 Lean 证明保留原有常数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "refute_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_24": {
+   "id": "A3825.claim_24",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§III.A 热态光子数分布、平均值及熵",
+   "original": "\nWe also need thermal states, which are the equilibrium distribution\nof the harmonic oscillator for a fixed temperature.  The thermal\nstate with average energy $S$ is the state\n\\begin{eqnarray}\n\\nonumber\nT_S &= &\\frac{1}{S+1}\\sum_{j=0}^\\infty\n\\left( \\frac{S}{S+1}\\right)^j \\proj{n=j}\\\\\n&=& \\frac{1}{\\pi S}\\int e^{-|z|^2/S}\\proj{z}\\, d^2 z.\n\\end{eqnarray}\nThe entropy of the thermal state $T_S$ is\n\\beq\ng(S) = (S+1)\\log(S+1) - S \\log(S)\\, .\n\\eeq\n\nWe are now ready to define the quantum analog of the classical",
+   "plain": "对任意非负信号能量，归一、非负、有限平均光子数与几何分布 von Neumann 对角熵 g(S) 均逐式核对。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_25": {
+   "id": "A3825.claim_25",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§III.A Eq.(81) 双模压缩态的热边缘",
+   "original": "The squeezed state used, with squeezing parameter $r \\geq 0$, is expressed in\nthe number basis as\n\\beq\n\\ket{s_r} =\n\\frac{1}{\\cosh r} \\sum_{j=0}^\\infty (\\tanh r)^j \\ket{n_A=j}\\ket{n_B=j},\n\\eeq\nwhere $n_A$ and $n_B$ are the photon numbers in Alice's and Bob's modes,\nrespectively.\n%In terms of the annihilation and creation operators, this is\n%\\[\n%\\ket{s_r} = e^{r (a_A a_B + a_A^\\dag a_B^\\dag)} \\ket{0}\\ket{0}\n%\\]\nThis state is squeezed, which means that it cannot be represented as a\nmixture of coherent states with positive coefficients.\nIn this state, the uncertainty in the difference of Alice and Bob's\nposition coordinates, $x_A - x_B$, is reduced, as is the uncertainty\nin the sum of their momentum coordinates $p_A + p_B$.  The conjugate\nvariables, $x_A + x_B$ and $p_A - p_B$, have increased uncertainty.  If\nAlice and Bob measure their position coordinates, the difference of these\ncoordinates is a Gaussian variable with mean $0$ and variance $e^{-2r}$,\nwhile the sum is a Gaussian with mean $0$ and variance $e^{2r}$.\nSimilarly, if they measure their momentum coordinates, the sum\nhas variance $e^{-2r}$ while the difference has variance $e^{2r}$.\nFurther, if either Alice's or Bob's\nstate is considered separately, it is a thermal state with average energy\n$\\sinh^2 r$.\n",
+   "plain": "保留两模共同光子数基、非负压缩参数和两边缘，求和核验两边缘的热模型和平均能量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_26": {
+   "id": "A3825.claim_26",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§III.A 连续变量隐形传态上界的最优压缩参数",
+   "original": "who then displaces his half of the shared state using $D(x_m + i p_m)$.\n\nUsing continuous-variable teleportation, Alice can simulate a quantum\nGaussian\nchannel with $k=1$, average input energy $S$ and noise $N$ by sending\nthe value $x_m + i p_m$ over\na classical complex Gaussian\nchannel with average input energy $S+(\\cosh r)^2$ and noise $N-e^{-2r}$.\nThis gives a bound equal to the classical capacity of this channel:\n\\beq\nC_E \\leq \\log\\left(1 + \\frac{S + (\\cosh r)^2}{N-e^{-2r}}\\right).\n\\label{r-bound-upper}\n\\eeq\nFinding the $r$ which minimizes this expression gives\n\\beq\ne^{2r} = \\frac{D_1+1}{N}\n\\eeq\nwhere\n\\beq\nD_1 = \\sqrt{(N+1)^2 + 4NS}\n\\eeq",
+   "plain": "固定 k=1 及印版噪声和信号范围，在全部许可压缩参数上证明给出的上界最优值和取得时的 t=e^(2r)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_27": {
+   "id": "A3825.claim_27",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§III.A 连续变量密集编码下界的最优压缩参数",
+   "original": "\nSimilarly, if Alice uses superdense coding \\cite{cont-dense}\nto send a continuous variable\nto Bob, her protocol simulates a classical Gaussian channel.  The\naverage energy\ninput to this channel is $S-\\sinh^2 r$ and the noise is $N+e^{-2r}$,\nso we obtain the bound\n\\beq\nC_E \\geq \\log \\left(1 + \\frac{S-\\sinh^2 r}{N+e^{-2r}}\\right).\n\\label{r-bound-lower}\n\\eeq\nMaximizing this expression, we find the maximum is at\n$e^{2r} = (D_1-1)/N$, and the bound obtained is\n\\beq\nC_E \\geq \\log\\left( 1 + \\frac{S - (D_1 - N-1)/(2N)}{N}\\right).\n\\eeq\nNote that the bounds (\\ref{r-bound-upper}) and (\\ref{r-bound-lower})\nreduce to the bounds of (\\ref{r-0-bounds-littlek}) and\n(\\ref{r-0-bounds-bigk})\nwhen there is no entanglement\nin the squeezed state, i.e., when $r=0$.",
+   "plain": "固定 k=1，保留印版允许的非负压缩及范围，验证最大下界及全域取得的参数，包括零信号情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_28": {
+   "id": "A3825.claim_28",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§III.A 零压缩时两种容量界的退化",
+   "original": "C_E \\geq \\log\\left( 1 + \\frac{S - (D_1 - N-1)/(2N)}{N}\\right).\n\\eeq\nNote that the bounds (\\ref{r-bound-upper}) and (\\ref{r-bound-lower})\nreduce to the bounds of (\\ref{r-0-bounds-littlek}) and\n(\\ref{r-0-bounds-bigk})\nwhen there is no entanglement\nin the squeezed state, i.e., when $r=0$.",
+   "plain": "令压缩参数 r=0 且信道增益 k=1，并保留经典模拟的正噪声 N−1，证明连续变量上下界分别退化为原 (79)/(80) 相应的式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_29": {
+   "id": "A3825.claim_29",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§III.A 固定信噪比时四界的经典极限",
+   "original": "for $k \\leq 1$.  If we hold $S/N$ fixed, and let both these variables\ngo to infinity, we find that these bounds all go to $\\log(1 + k^2S/N)$,\nwhich corresponds to the classical Shannon bound (since the signal \nstrength at the receiver is $k^2 S$). \n%% PWS Added above line\n",
+   "plain": "任取正增益和固定正信噪比，沿任意 N 趋正无穷且 S/N 固定的序列，把印版每个界等比除以 N，并验证都收敛到同一经典对数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_30": {
+   "id": "A3825.claim_30",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§IV 二元对称信道的经典容量",
+   "original": "\nTo illustrate the central idea of the simulation, we prove the\ntheorem first for a binary symmetric channel (BSC), then extend\nthe proof to a general discrete memoryless channel.  Let $N$ be a\nbinary symmetric channel of crossover probability $p$.  Its\ncapacity $C$ is $1\\!-\\!H_2(p)=1+p\\log_2\np+(1\\!-\\!p)\\log_2(1\\!-\\!p)$. To prove the theorem in this case it",
+   "plain": "对整个闭区间误码概率，保留原印 1−H₂(p)。上界由二元输出熵至多一、固定的条件熵得到；输入均匀分布达到上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_31": {
+   "id": "A3825.claim_31",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§III.B 振幅阻尼的印版 Kraus 归一",
+   "original": "\nThe amplitude damping channel describes a qubit channel which sends states\nwhich decay by attenuation from $\\ket{1}$ to $\\ket{0}$, but which do not\nundergo any other noise.  This channel can be described by two Krauss\noperators,\n\\[\nA_1 = \\left(\n\\begin{array}{cc}\n1 & 0 \\\\\n0 & \\sqrt{1-p}\\\\\n\\end{array}\n\\right)\n\\rm{\\ \\ \\ and \\ \\ \\ }\nA_2 = \\left(\n\\begin{array}{cc}\n0 & \\sqrt{p}\\\\\n0 & 0 \\\\\n\\end{array}\n\\right)\n\\]\nwhere\n\\[\n{\\cal N}: \\rho \\rightarrow \\sum_{j=1}^2 A_j \\rho A_j^\\dag \\,.",
+   "plain": "对 0≤p≤1 的全部衰减概率，直接验证两幅实际 2×2 矩阵的 Kraus 归一恒等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_32": {
+   "id": "A3825.claim_32",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§III.B 两个原印信号态是归一纯态",
+   "original": "For the same channel, $C_H$ can also be obtained by optimizing\nover a one-parameter family which uses two signal states $\\rho_{x,+}$\nand $\\rho_{x,-}$\nwith equal probability\\cite{Fuchs}.  These signal states are\n\\beq\n\\rho_{x,\\pm} = \\left(\\begin{array}{cc} 1-x & \\pm\\sqrt{x(1-x)} \\\\\n\\pm\\sqrt{x(1-x)} & x \\end{array}\\right).\n\\eeq\nAs $p$ goes to one, again we can analytically find the highest-order\nterm for $C_H$, which is\n\\beq",
+   "plain": "对任意 x 在闭单位区间以及正负两个值，原矩阵来自一个归一实际两维向量的外积。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_33": {
+   "id": "A3825.claim_33",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§III.B 固定 x 处两种容量的近完全衰减渐近式",
+   "original": "\\beq\nC_E \\approx - x (1-p)\\log(1-p)\n\\eeq\nfor $0 < x < 1$.\nHere we use ``$\\approx$'' to mean that the ratio of the two sides\napproaches 1 as $p$ goes to 1.\n\nFor the same channel, $C_H$ can also be obtained by optimizing\nover a one-parameter family which uses two signal states $\\rho_{x,+}$\nand $\\rho_{x,-}$\nwith equal probability\\cite{Fuchs}.  These signal states are\n\\beq\n\\rho_{x,\\pm} = \\left(\\begin{array}{cc} 1-x & \\pm\\sqrt{x(1-x)} \\\\\n\\pm\\sqrt{x(1-x)} & x \\end{array}\\right).\n\\eeq\nAs $p$ goes to one, again we can analytically find the highest-order\nterm for $C_H$, which is\n\\beq\nC_H  \\approx - x(1-x)(1-p)\\log(1-p).\n\\eeq\nThus, as $p$ goes to 1, the values of $x$ maximizing $C_E$ and $C_H$\nrespectively approach $1$ and $1/2$, and",
+   "plain": "按原文取严格 0<x<1 固定，保留 p 从下方趋于一、两个主项及以比值趋一的渐近约定。固定 x 的两条式 (88)、(90) 逐条复核。最优 x 的极限另列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_34": {
+   "id": "A3825.claim_34",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§III.B 容量最优点及容量比极限",
+   "original": "respectively approach $1$ and $1/2$, and\nthe ratio $C_E /C_H $ approaches four.  These functions are shown\ngraphically in Fig.~\\ref{damplitude-plots}.  In our previous paper\n\\cite{CEprl}, we showed that for the qubit depolarizing channel,\nthe ratio $C_E/C_H$",
+   "plain": "原文的结论包含两个最优参数和比值极限。保留三者并量化任意选择的最优点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原文的结论包含两个最优参数和比值极限。保留三者并量化任意选择的最优点。"
+  },
+  "A3825.claim_35": {
+   "id": "A3825.claim_35",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§I 四种容量由资源包含得到的不等式",
+   "original": "capacities, in order to provide motivation for section IV of\nthe paper, on what we call the reverse Shannon theorem.\n\nAside from the constraints $Q\\!\\leq\\!C\\!\\leq\\!C_E$, and $Q\\!\\leq\\!Q_2$,\nwhich are obvious consequences of the definitions, the four capacities\nappear to vary rather independently.  It is conjectured that\n$Q_2 \\! \\leq \\! C$, but this has not been proved to date.  Except in",
+   "plain": "保留 Q≤C≤C_E 和 Q≤Q₂。将量子编码限制到 Boolean 输入、允许共享零对 EPR，以及允许双向交互的模型嵌入不使用经典互动的实际块电路，得到可达率集合包含。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3825,
+    "at": "2026-12-14T23:44:48Z",
+    "module": "Audit.A3825",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3825.claim_36": {
+   "id": "A3825.claim_36",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§I 双向经典辅助量子容量的猜想",
+   "original": "the paper, on what we call the reverse Shannon theorem.\n\nAside from the constraints $Q\\!\\leq\\!C\\!\\leq\\!C_E$, and $Q\\!\\leq\\!Q_2$,\nwhich are obvious consequences of the definitions, the four capacities\nappear to vary rather independently.  It is conjectured that\n$Q_2 \\! \\leq \\! C$, but this has not been proved to date.  Except in\nspecial cases, it is not possible, without knowing the parameters of a\nchannel, to infer any one of its four capacities from the other three. This",
+   "plain": "按原文猜想保留任意有限维信道 Q₂≤C。Q₂ 模型允许任意有限自适应经典交互树，C 不允许额外通信。猜想仍列待证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "按原文猜想保留任意有限维信道 Q₂≤C。Q₂ 模型允许任意有限自适应经典交互树，C 不允许额外通信。猜想仍列待证。"
+  },
+  "A3825.claim_37": {
+   "id": "A3825.claim_37",
+   "form": "A3825",
+   "paper": "quant-ph/0106052",
+   "user": "wanghaoyu-hue",
+   "label": "§I 开关信道的四项容量",
+   "original": "two qubits which is switched between two different behaviors\nby the first input qubit.  The channel operates as follows:\nThe first qubit is measured\nin the $\\ket{0},\\, \\ket{1}$ basis.  If the result is $\\ket{0}$, then the\nother two qubits are dephased (i.e., measured in the $\\ket{0}$, $\\ket{1}$\nbasis) and transmitted as classical bits; if the\nresult is $\\ket{1}$, the first qubit is transmitted intact and the\nsecond qubit is replaced by the completely mixed state.\nThis channel has $Q \\!= \\!Q_2 \\!= \\!1$ (achieved by setting the first\nqubit to $\\ket{1}$) and\n$C \\!= \\!C_E \\!=\\! 2$.\n\nThis complex situation naturally raises the question of how many\nindependent parameters are needed to characterize the important\nasymptotic, capacity-like properties of a general quantum channel. A\nfull understanding of quantum channels would enable us to calculate not\nonly their capacities, but more generally, for any two channels ${\\cal\nM}$ and ${\\cal N}$, the asymptotic efficiency (possibly zero) with which\n${\\cal M}$ can simulate ${\\cal N}$, both alone and in the presence of",
+   "plain": "原印选择位先测量，随后传输两个数据位的两种分支。保留 Q=Q₂=1 与 C=C_E=2 的完整断言。把字面 first qubit 读成已测量的控制位的备用模型单列，容量断言未证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原印选择位先测量，随后传输两个数据位的两种分支。保留 Q=Q₂=1 与 C=C_E=2 的完整断言。把字面 first qubit 读成已测量的控制位的备用模型单列，容量断言未证。"
   }
  }
 }
