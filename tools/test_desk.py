@@ -612,7 +612,7 @@ class Discovery(unittest.TestCase):
         r = self.command('tasks', '--topic', 'ai')
         self.assertNotIn('desk.py claim ', r['next'])
         self.assertEqual(r['tasks'][1]['missing'], ['Lemma 1'])
-        self.assertEqual(r['tasks'][1]['next'], 'python3 desk.py prompt tasks')
+        self.assertEqual(r['tasks'][1]['next'], 'python3 desk.py prompt tasks --json')
         self.tasks.append(dict(id='2501.00003', topic='ai', title='Comment on 2501.00001'))
         self.data['lean.json']['claims'].clear()
         self.assertEqual(self.command('tasks', '--search', '2501.00001')['total'], 0)
