@@ -28,7 +28,7 @@ PRIORITY = ['ai', 'econ', 'graph', 'code', 'seq', 'nt', 'alg', 'other']   # 优�
 TOKEN = re.compile(r"[A-Za-z_][A-Za-z0-9_'!?₀-₉]*(?:\.[A-Za-z_][A-Za-z0-9_'!?₀-₉]*)*")
 DECL = re.compile(r'^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|nonrec|partial|unsafe)\s+)*'
                   r'(?:def|abbrev|structure|class|inductive|theorem|lemma|instance|opaque|axiom)\s+([^\s:({\[]+)')
-NS = re.compile(r'^\s*(namespace|end)\s+([^\s]+)\s*$')
+NS = re.compile(r'^\s*(namespace|section|end)(?:\s+([^\s]+))?\s*$')
 
 
 def read_jsonl(path):
@@ -55,16 +55,36 @@ def mathlib_names(root):
         for line in text.splitlines():
             m = NS.match(line)
             if m:
-                parts = m.group(2).split('.')
                 if m.group(1) == 'namespace':
-                    stack.extend(parts)
-                elif stack[-len(parts):] == parts:
-                    del stack[-len(parts):]
+                    stack.append(('namespace', m.group(2).split('.')))
+                elif m.group(1) == 'section':
+                    stack.append(('section', m.group(2).split('.') if m.group(2) else []))
+                elif not m.group(2):
+                    # Lean permits a bare `end`, which closes the most recent
+                    # namespace or section command. Keep frames so
+                    # `namespace A.B; end` removes both components, while a
+                    # section's `end` does not accidentally close its namespace.
+                    if stack:
+                        stack.pop()
+                else:
+                    target = m.group(2).split('.')
+                    while target and stack:
+                        _, frame = stack[-1]
+                        if len(target) >= len(frame) and target[-len(frame):] == frame:
+                            target = target[:-len(frame)]
+                            stack.pop()
+                        elif len(target) <= len(frame) and frame[-len(target):] == target:
+                            kind, _ = stack[-1]
+                            stack[-1] = (kind, frame[:-len(target)])
+                            target = []
+                        else:
+                            break
                 continue
             m = DECL.match(line)
             if m:
                 name = m.group(1).removeprefix('_root_.')
-                names.add('.'.join(stack + [name]) if stack and not m.group(1).startswith('_root_.') else name)
+                prefix = [part for kind, frame in stack if kind == 'namespace' for part in frame]
+                names.add('.'.join(prefix + [name]) if prefix and not m.group(1).startswith('_root_.') else name)
     return names
 
 

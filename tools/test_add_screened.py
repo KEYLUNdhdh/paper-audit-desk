@@ -58,6 +58,16 @@ class AddScreened(unittest.TestCase):
             self.assertIn(n, names)
         self.assertNotIn('SimpleGraph.LCDCode', names)
 
+    def test_mathlib_index_closes_bare_end_namespaces(self):
+        path = self.root / 'ml' / 'Mathlib' / 'bare_end.lean'
+        path.write_text('''namespace First\ndef one : True := trivial\nend\nnamespace Second\ndef two : True := trivial\nend\nnamespace Third\nsection Local\ndef three : True := trivial\nend\ndef four : True := trivial\nend\n''', encoding='utf-8')
+        names = add_screened.mathlib_names(self.root / 'ml' / 'Mathlib')
+        self.assertIn('First.one', names)
+        self.assertIn('Second.two', names)
+        self.assertIn('Third.three', names)
+        self.assertIn('Third.four', names)
+        self.assertNotIn('First.Second.two', names)
+
     def test_add_checks_and_limits(self):
         sc = self.jsonl('screened.jsonl', [row('2101.00001', cites=5), row('2101.00002', cites=50), row('2101.00003'),
                                            row('2101.00004', keep=False), row('2001.00001'), row('2101.00005', topic='nt'),
