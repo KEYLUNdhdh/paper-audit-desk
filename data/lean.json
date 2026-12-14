@@ -85049,6 +85049,35 @@
    "version": "v2",
    "skipped": [],
    "second_of": "A3451.claim_7"
+  },
+  "A3766": {
+   "id": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "issue": 3766,
+   "at": "2026-12-14T17:35:50Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Private analogue of compression-version Occam’s razor",
+     "why": "v3 第12–13页及正式刊本第804–805页均用 similar 比较两种期望样本数，省略比较函数、依赖的参数、判定是否停止的精度与时间。倍增请求和限制假设长度无法唯一决定两种停止时的期望关系，给出具体因子或停止规则会新增断言。"
+    },
+    {
+     "label": "Transparency of local simulation under efficient SQ queries",
+     "why": "第25页及正式刊本第816–817页的前向使用连续 Laplace，所有单点的概率为零，逆向查询却要取输出原子且除以正 q(w)。正文未给实数输出编码、量化网格、精度或运行成本，换成密度或离散质量分别改变透明性定义与复杂度命题。"
+    },
+    {
+     "label": "Remark: Computability Issues with Generic Learners",
+     "why": "v3 第13页在可识别的有限编码假设类下断言随机图灵机的期望时间有限。有限不同假设可枚举，输入的实数隐私参数、指数概率的编码精度及是否需要精确采样未界定。精确实现给定随机映射与用有理概率近似后达到同类保证是两个不同命题，原段未区分。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -600592,6 +600621,716 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3766.claim_1": {
+   "id": "A3766.claim_1",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 2.2",
+   "original": "\\begin{claim}[Composition and Post-processing]\\label{claim:composition}\nIf a randomized algorithm $\\AAA$ runs $k$ algorithms $\\AAA_{1},...,\\AAA_{k}$, where each $\\AAA_i$ is\n$\\eps_i$-differentially private, and outputs a function of the results (that is, $\\AAA(\\z) = g(\\AAA_{1}(\\z),\\linebreak\\AAA_{2}(\\z),...,\\AAA_{k}(\\z))$ for some probabilistic algorithm $g$),  then $\\AAA$ is $(\\sum_{i=1}^{k}\\eps_i)$-differentially private.\n\\end{claim}",
+   "plain": "各子机制共享数据库、独立运行，然后用仅依赖这些输出的随机化核后处理。所有相邻数据库及输出事件的倍率为 exp(∑ εᵢ)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_2": {
+   "id": "A3766.claim_2",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2.3",
+   "original": "\\begin{theorem} [Dwork \\etal\\cite{DMNS06}]\\label{thm:DMNS}\nFor a function $f: D^n \\rightarrow \\R$, define its global sensitivity $GS_f = \\max_{\\mathrm{z},\\mathrm{z'}}|f(\\mathrm{z})-f(\\mathrm{z'})|$ where the maximum is over all neighboring databases $\\mathrm{z},\\mathrm{z'}$. Then, an algorithm that on input $\\mathrm{z}$ returns $f(\\mathrm{z})+\\eta$ where $\\eta \\sim \\Lap(GS_f/\\eps)$ is $\\eps$-differentially private.\n\\end{theorem}",
+   "plain": "任意实值查询的相邻差值最大值为 sensitivity，ε>0。Laplace 响应的尺度为 sensitivity/ε，对任意实数输出事件比较相邻输入的概率。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_3": {
+   "id": "A3766.claim_3",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.3",
+   "original": "\\begin{lemma}[following \\cite{MT07}] \\label{lem:mtt}\nThe algorithm $\\mathcal{A}^{\\epsilon}_q$ is $\\epsilon$-differentially private.\n\\end{lemma}",
+   "plain": "任意有限非空假设空间、标签和长度 n，以全部错分计数和 exp 权重定义规范化输出分布。对所有正 ε、相邻训练集和输出事件检验纯差分隐私。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_4": {
+   "id": "A3766.claim_4",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 3.4",
+   "original": "\\begin{theorem}[Generic Private Learner]\\label{thm:PACvsPPAC} For all $d \\in \\N$, any concept class $\\CCC_d$ whose cardinality is at most $\\exp({\\poly(d)})$ is privately agnostically learnable using $\\HHH_d=\\CCC_d$. More precisely, the learner uses $n=O((\\ln |\\HHH_d  | +\\ln \\frac 1 {\\beta})\\cdot \\max\\{\\frac{1}{\\epsilon\\alpha},\\frac{1}{\\alpha^2}\\})$ labeled examples from $\\DDD$, where $\\eps, \\alpha$, and $\\beta$ are parameters of the private learner. (The learner might not be efficient.)\n\\end{theorem}",
+   "plain": "存在绝对常数 C，任意有限标签和非空有限概念类，任意联合分布的独立样本。私有指数机制以概率至少 1−β 达到最优有限类风险加 α，样本下界使用最大逆幂乘对数和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_5": {
+   "id": "A3766.claim_5",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 3.6",
+   "original": "\\begin{corollary} \\label{thm:vcoccam}\n%For any $d \\in \\N$, the class of concepts\nEvery concept class $\\CCC_d$ is privately agnostically learnable using hypothesis class $\\HHH_d=\\CCC_d$ with\n$n=O((VCDIM(\\CCC_d)\\cdot \\ln |X_d  | +\\ln \\frac 1 {\\beta})\\cdot \\max\\{\\frac{1}{\\epsilon\\alpha},\\frac{1}{\\alpha^2}\\})$ labeled examples from $\\DDD$. Here, $\\eps, \\alpha$, and $\\beta$ are parameters of the private agnostic learner,\n and $VCDIM(\\CCC_d)$ is the VC dimension of $\\CCC_d$.\n(The learner is not necessarily efficient.)\n\\end{corollary}",
+   "plain": "任意有限非空样本域及布尔概念族。保留 VC 维数和 ln(card X) 的乘积、置信项与两个逆幂的最大值，构造在同一假设类中的私有 agnostic learner。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_6": {
+   "id": "A3766.claim_6",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.1",
+   "original": "\\begin{lemma}[Utility of $\\AAA$]\\label{lem:parity-utility}  Let $\\XXX$ be a distribution over $X=\\{0,1\\}^d$. Let $\\mathrm{z}=(z_1,\\dots,z_n)$, where for all $i \\in [n]$, the entry $z_i=(x_i,c(x_i))$ with $x_i$ drawn i.i.d.\\ from  $\\XXX$  and $c \\in \\parity$.  If $n\\geq \\frac 8 {\\eps \\alpha}\\left(d\\ln 2+ \\ln 4 \\right)$ then $$\\Pr[\\AAA(\\mathrm{z},\\eps)=h \\text{ with } \\mathrm{ \\it error}(h)\\leq \\alpha]\\geq \\frac 1 4\\:.$$\n\\end{lemma}",
+   "plain": "独立保留概率 ε/4 的训练样本和先验拒绝概率 1/2，均匀输出训练一致奇偶函数。对任意概念和输入分布，达到印版样本下界后真误差至多 α 的总成功概率至少 1/4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_7": {
+   "id": "A3766.claim_7",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.2",
+   "original": "\\begin{lemma} [Privacy of $\\AAA$]  \\label{lem:parity-privacy}Algorithm $\\AAA$ is $\\eps$-differentially private.\n\\end{lemma}",
+   "plain": "全称量化印版 A 可运行的每个 ε、样本行数及维数，按相邻输入库的所有输出事件声明 ε 隐私。ε=4 时两库对零奇偶输出分别为 1/2 与 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_8": {
+   "id": "A3766.claim_8",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 4.3",
+   "original": "\\begin{claim} \\label{claim:ratio-bound}\n$\\displaystyle\\frac{\\Pr[\\AAA(\\mathrm{z})=h \\ | \\  i\\in S]}{\\Pr[\\AAA(\\mathrm{z})=h \\ | \\  i\\notin S]}\\leq 2$, for all $\\mathrm{z}\\in D^n$ and all hypotheses $h\\in \\parity$.\n\\end{claim}",
+   "plain": "对任意样本库、被选数据行和输出奇偶函数，在正分母语境下计算选入与删去该行的条件概率之比，上界 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_9": {
+   "id": "A3766.claim_9",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.4",
+   "original": "\\begin{theorem}\\label{thm:parity-in-PPAC}\nAlgorithm $\\AAA^*$ efficiently and privately PAC learns \\parity\\ (according to Definition~\\ref{def:private-general}) with $O\\left(\\frac{d \\log(1/\\beta)}{\\eps\\alpha}%+\\frac{\\log^2(1/\\beta)}{\\eps\\alpha}\n\\right)$ samples.\n\\end{theorem}",
+   "plain": "印版的定理特指 A*，要求实际印版程序、所有输入上的 ε 隐私、多项式时间及 PAC 成功，样本量按原文 ε、α、β 和 d 依赖。反例针对照印 A* 在合法置信参数下的负块数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_10": {
+   "id": "A3766.claim_10",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.5",
+   "original": "\\begin{lemma}[Privacy of $\\AAA^*$]\\label{lem:parity-amplified-privacy}\nAlgorithm $\\AAA^*$ is $\\eps$-differentially private.\n\\end{lemma}",
+   "plain": "对实际印版 A* 同时要求完整程序可运行及所有相邻库上的差分隐私。固定合法 β 后首个自然数块数在印版中为负，不能产生满足原定义的总随机算法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_11": {
+   "id": "A3766.claim_11",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4.6",
+   "original": "\\begin{lemma}[Utility of $\\AAA^*$]\\label{lem:parity-amplified-utility}\n$\\AAA^*(\\cdot,\\eps,\\cdot,\\cdot)$  PAC learns $\\parity$ with sample complexity $n = O(\\frac {d \\log(1/\\beta)}{\\eps\\alpha})$.\n\\end{lemma}",
+   "plain": "同一印版 A* 按原本的误差和置信参数，对任意奇偶目标及 iid 输入分布保证 PAC 样本阶。算法须先按印版取块数、运行各块和评估，再随机输出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_12": {
+   "id": "A3766.claim_12",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.6",
+   "original": "\\begin{lemma}\\label{lem:sim1}\nIf, for sufficiently large constant $c$, database $\\z$ has $n\\geq c \\cdot \\frac{\\log(1/\\beta)b^2}{\\eps^{2}\\tau^{2}}$\nentries sampled i.i.d.\\ from a distribution $\\DDD$ on $D$ then algorithm\n$\\AAA_g$ approximates $\\E_{u\\sim\\DDD}[g(u)]$ within additive error $\\pm \\tau$ with probability at least $1-\\beta$.\n\\end{lemma}",
+   "plain": "任意有界查询与独立同分布记录，向每个真实值分别加入印版尺度的独立 Laplace 噪声。原常数样本下界下要求误差 τ、失败率 β；选大 ε 使 n=1 后给出反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_13": {
+   "id": "A3766.claim_13",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.7",
+   "original": "\\begin{theorem}[Local simulation of SQ]\\label{thm:local-sim-of-sq}\nLet $\\AAA_{\\text{SQ}}$ be an SQ algorithm that makes at most $t$ queries to an SQ oracle $SQ_\\DDD$, each with tolerance\nat least $\\tau$. The simulation above is $\\eps$-differentially private.\nIf, for sufficiently large constant $c$, database $\\z$ has $n\\geq c \\cdot \\frac{t\\log(t/\\beta)b^2}{\\eps^{2}\\tau^{2}}$\nentries sampled i.i.d.\\ from the distribution $\\DDD$ then the simulation above gives the same output as\n$\\AAA_{\\text{SQ}}$  with probability at least $1-\\beta$.\n\nFurthermore, the\nsimulation is noninteractive if the original SQ algorithm $\\AAA_{\\text{SQ}}$ is nonadaptive.\nThe simulation is efficient if $\\AAA_{\\text{SQ}}$ is efficient.\n\\end{theorem}",
+   "plain": "完整保留局部随机化、非自适应对应与按最小容差和查询次数给出的开销。分别核对固定合法 SQ oracle 的同输出及合法转录两种读法，合法大 ε 的单查询反例同时适用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_14": {
+   "id": "A3766.claim_14",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.8",
+   "original": "\\begin{lemma} \\label{lem:sim2-a}\n%sofya: commented out D and n as they are not used; changed the query complexity of $\\BBB$\n%shiva-Reads wierd. So took half of old lemma and half of new lemma. Plus fixed the bug.\n%Every local algorithm $\\AAA$ with input $\\mathrm{z}$, containing entries drawn i.i.d.\\ from $\\DDD$, can be simulated by an SQ algorithm $\\BBB$. For every interactive (resp.\\ noninteractive) local algorithm $\\AAA$ making $t$ queries to $LR_{\\mathrm{z}}$, the corresponding algorithm $\\BBB$ is adaptive (resp.\\ nonadaptive), in expectation uses $t\\cdot e^{\\eps}$ queries to $SQ_\\DDD$ with tolerance $\\tau = \\Theta(\\beta/t)$, and the statistical difference between $\\BBB$'s and $\\AAA$'s output distributions is at most $\\beta$.\nLet $\\mathrm{z}$ be a database with entries drawn i.i.d.\\ from a distribution $\\DDD$.\nFor every noninteractive (resp.\\ interactive) local algorithm $\\AAA$ making $t$ queries to $LR_{\\mathrm{z}}$,\nthere exists a nonadaptive (resp.\\ adaptive) statistical query algorithm $\\BBB$ that in expectation makes\n$O(t\\cdot e^{\\eps})$ queries to $SQ_\\DDD$ with accuracy $\\tau = \\Theta(\\beta/(e^{2\\eps}t))$, such that the\nstatistical difference between $\\BBB$'s and $\\AAA$'s output distributions is at most~$\\beta$.\n\\end{lemma}",
+   "plain": "任意 t 步局部隐私算法，模拟要求全事件概率距离至多 β，期望查询 O(t exp ε)，并存在绝对正的容差常数给出 Θ(β/(t exp(2ε))) 及交互对应。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留期望成本、容差和原有交互选项，待完成拒绝采样与全转录事件的统一耦合定理。"
+  },
+  "A3766.claim_15": {
+   "id": "A3766.claim_15",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 5.9",
+   "original": "\\begin{claim} \\label{claim:sim2-na} For every noninteractive local algorithm $\\AAA$ making $t$ nonadaptive queries to $LR_{\\mathrm{z}}$,\nthere exists a nonadaptive statistical query algorithm $\\BBB$ that in expectation makes $t\\cdot e^{\\eps}$ queries to $SQ_\\DDD$ with accuracy $\\tau = \\Theta(\\beta/(e^{2\\eps}t))$, such that the statistical difference between $\\BBB$'s and $\\AAA$'s output distributions is at most $\\beta$.\n\\end{claim}",
+   "plain": "任意非自适应局部算法及合法 SQ 响应，对应一个非自适应 SQ 模拟，保留全事件概率公差和印版精确期望上界 t exp ε。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留精确期望 te^ε。已复核印版给出的拒绝系数的期望偏差，仍需证实存在另一个满足印版开销的非自适应模拟。"
+  },
+  "A3766.claim_16": {
+   "id": "A3766.claim_16",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 5.10",
+   "original": "\\begin{claim} \\label{claim:sim2-a} For every interactive local algorithm $\\AAA$ making $t$ queries to $LR_{\\mathrm{z}}$, there exists an adaptive statistical query algorithm $\\BBB$ that in expectation makes $O(t\\cdot e^{\\eps})$ queries $SQ_\\DDD$ with accuracy $\\tau = \\Theta(\\beta/(e^{2\\eps}t))$, such that the statistical difference between $\\BBB$'s and $\\AAA$'s output distributions is at most $\\beta$.\n\\end{claim}",
+   "plain": "任意交互局部随机应答机，存在自适应 SQ 模拟，在相同分布上以比值估计控制整次运行的概率距离和总查询开销。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "近似分子分母的相对误差引理已核验，尚须构造整个交互转录的耦合并核定总期望成本。"
+  },
+  "A3766.claim_17": {
+   "id": "A3766.claim_17",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.14",
+   "original": "\\begin{theorem}\\label{thm:nasq-nilr}\nLet $\\CCC$ be a concept class over $X$. Let $\\XXX$ be a distribution over $X$. Let $z=(z_1,\\dots,z_n)$ denote a database where every $z_i=(x_i,c(x_i))$ with $x_i$ drawn i.i.d.\\ from $\\XXX$ and $c \\in \\CCC$. Concept class $\\CCC$ is locally learnable using $\\HHH$ by an interactive local learner  with inputs $\\alpha,\\beta$, and with access to $LR_{\\mathrm{z}}$ \\emph{if and only if} $\\CCC$ is SQ learnable using $\\HHH$ by an adaptive SQ learner with inputs $\\alpha,\\beta$, and access to $SQ_{c,\\XXX}$.\n\nFurthermore, the simulations guarantee the following additional properties:\n(i)  an \\emph{efficient} SQ learner is simulatable by an \\emph{efficient} local learner that uses only \\emph{transparent} randomizers;\n(ii) an \\emph{efficient} local  learner  that uses only \\emph{transparent} randomizers is simulatable by an \\emph{efficient} SQ learner;\n(iii) a \\emph{nonadaptive} SQ (resp.\\ noninteractive local) learner is simulatable by a \\emph{noninteractive} local (resp.\\ nonadaptive SQ) learner.\n\\end{theorem}",
+   "plain": "对同一概念族比较 SQ 与局部学习的双向关系，区分计算效率与非交互变体。使用明确规定的透明随机化器和查询计算开销。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "从算法级到学习类的双向等价已完整写出，尚需证明有效查询成本和透明随机化器的保持。"
+  },
+  "A3766.claim_18": {
+   "id": "A3766.claim_18",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 5.15",
+   "original": "\\begin{corollary}\n\\label{cor:sep1}\nConcept classes learnable by local learners are a strict subset of concept classes PAC learnable privately. This holds both with and without computational restrictions.\n\\end{corollary}",
+   "plain": "分别在通常及有效率模式下，任意局部可学习类包含于私有 PAC 类，并存在能私有 PAC 学而不能局部学的严格见证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需要将先前私有奇偶学习构造与随机化 SQ 下界送入同一学习模型以得到严格包含。"
+  },
+  "A3766.claim_19": {
+   "id": "A3766.claim_19",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.16",
+   "original": "\\begin{theorem}\\label{thm:nasqnotsq}{~}\n  \\begin{enumerate}\n  \\item There exists an efficient adaptive  SQ learner for\n    $\\mparity$ over the uniform distribution.\n\n  \\item No nonadaptive SQ learner can  learn $\\mparity$ (with a\n    polynomial number of queries) even under the uniform\n    distribution on examples. Specifically, there is an SQ oracle $\\cal O$ such that any nonadaptive SQ learner that\n    makes $t$ queries to $\\mathcal{O}$ over the uniform distribution, all with tolerance at least $2^{-d/3}$,  satisfies\n    the following: if the concept $c_{\\bar{r},\\bar{a}}$ is drawn\n    uniformly at random from the set of $\\mparity$ concepts, then, with probability at least $\\frac\n    1 2 - \\frac t {2^{d/3+2}}$ over $c_{\\bar r, \\bar a}$, the output hypothesis $h$ of the\n    learner has $\\trueerror(c_{\\bar{r},\\bar{a}},h) \\geq \\frac 1 4$.\n  \\end{enumerate}\n\\end{theorem}",
+   "plain": "对均匀 MASKED-PARITY 写入可高效交互学习和即使不限运行时间也不能用多项式个非自适应查询的分离。另保留 t、容差至少 2^(−d/3)、错误至少 1/4 和原下界概率。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "两轮算法和印版中间算式已核验，仍需 Walsh 正交、全部预定查询并集和随机学习机的统一下界。"
+  },
+  "A3766.claim_20": {
+   "id": "A3766.claim_20",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 5.17",
+   "original": "\\begin{corollary}\n\\label{cor:sep2}\nThe concept classes learnable by nonadaptive SQ learners (resp.\\ noninteractive local learners) under the uniform distribution are a strict subset of the concept classes learnable by adaptive SQ learners (resp.\\ interactive local learners) under the uniform distribution. This holds both with and without computational restrictions.\n\\end{corollary}",
+   "plain": "同一均匀数据模型、两个运行效率选择，分别声明非自适应 SQ 对自适应 SQ、非交互局部对交互局部的严格包含，保留存在见证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "普通包含已核验，严格见证仍需与原模型的 SQ／局部双向模拟统一并核定复杂度。"
+  },
+  "A3766.claim_21": {
+   "id": "A3766.claim_21",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.18",
+   "original": "\\begin{prop}[\\thmref{nasqnotsq}, part (1), in detail]\n  The algorithm $\\AAA_{\\sf MP}$  {\\em efficiently} learns $\\mparity$ (with probability 1)  in 2 rounds using $d+1$ SQ queries computed over the uniform distribution with minimum tolerance $\\frac 1{4d+1}$.\n\\end{prop}",
+   "plain": "两轮 d+1 查询，第一轮估每位 r 的均值 rⱼ/(2d) 并以 1/(4d) 作严格阈值，第二轮估掩码均值 a/2 并以 1/4 作阈值。对每个满足原样容差的 oracle 恢复目标。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_22": {
+   "id": "A3766.claim_22",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem A.1",
+   "original": "\\begin{theorem}[Multiplicative Chernoff Bounds (e.g.~\\cite{chern,AV79})] \\label{thm:chern}\nLet $X_1,\\dots,X_n$ be i.i.d.\\,Bernoulli random variables with $\\Pr[X_i=1]=\\mu$. Then for every  $\\phi \\in (0,1]$,\n$$\\Pr \\left [ \\frac{\\sum_i X_i}{n} \\geq (1+\\phi)\\mu\\right ] \\leq \\exp\\left(-\\frac{\\phi^2 \\mu n}{3}\\right)$$  and\n$$Pr \\left [ \\frac{\\sum_i X_i}{n} \\leq (1-\\phi)\\mu \\right ] \\leq \\exp\\left(-\\frac{\\phi^2\\mu n}{2}\\right)\\,.$$ \\end{theorem}",
+   "plain": "一般概率空间的独立同分布 Bernoulli 样本，正样本数，公共取 1 概率 u。φ∈(0,1] 时保留归一化均值的上下两个弱尾界及分母 3、2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_23": {
+   "id": "A3766.claim_23",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem A.2",
+   "original": "\\begin{theorem}[Real-valued Additive Chernoff-Hoeffding Bound~\\cite{hoeff}] \\label{thm:hoeff}\nLet $X_1,\\dots,X_n$ be i.i.d.\\,random variables with $\\E[X_i]=\\mu$ and $a \\leq X_i \\leq b$ for all $i$. Then for every $\\delta > 0$, $$\\Pr \\left [ \\left | \\frac{\\sum_i X_i}{n} -  \\mu \\right | \\geq \\delta  \\right ] \\leq 2\\exp\\left(\\frac{-2\\delta^2 n}{(b-a)^2}\\right).$$\n\\end{theorem}",
+   "plain": "一般概率空间上任意正样本数的实值 iid 样本，均值相同且几乎处处在闭区间 [a,b]。所有正 δ 的归一化均值两侧尾由印版的 2 exp(−2δ²n/(b−a)²) 控制。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_24": {
+   "id": "A3766.claim_24",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma A.3",
+   "original": "\\begin{lemma}[Sums of Laplace Random Variables]\\label{lem:laplace}\nLet $X_{1},...,X_{n}$ be i.i.d.\\,random variables drawn from  $\\Lap(\\lambda)$ (i.e., with probability density $h(x) = \\frac{1}{2\\lambda}\\exp\\left(-\\frac{|x|}{\\lambda}\\right)$). Then for every $\\delta>0$,\n$$\\Pr\\left [  \\left| \\frac{\\sum_{i=1}^n X_i}{n}  \\right | \\geq  \\delta\\right ] = \\exp\\left (-\\frac{\\delta^{2}n}{4\\lambda^2}\\right )\\,.$$\n\\end{lemma}",
+   "plain": "任意正整数样本数，正尺度与正阈值。独立同尺度 Laplace 加和后二侧均值尾等于原印指数；单位尺度、单位阈值和单样本的精确积分给出 exp(−1) 而右侧为 exp(−1/4)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "refute_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_26": {
+   "id": "A3766.claim_26",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Implications of the Private Agnostic Learner",
+   "original": "\\paragraph{Implications of the Private Agnostic Learner}\n\nThe private agnostic learner has the following important consequence: If some concept class $\\CCC_d$ is learnable by any algorithm $\\AAA$, not necessarily a private one, and $\\AAA$'s output length in bits is polynomially bounded, then there is a (possibly exponential time) private algorithm that learns $\\CCC_d$ using a polynomial number of samples. Since $\\AAA$'s output is polynomially long, $\\AAA$'s hypothesis class $\\HHH_d$ must have size at most $2^{\\poly(d)}$. Since $\\AAA$ learns $\\CCC_d$ using $\\HHH_d$, class $\\HHH_d$ must contain a good hypothesis. Thus, our private learner will learn $\\CCC_d$ using $\\HHH_d$  with  sample complexity linear in $\\log|\\HHH_d|$.",
+   "plain": "以任意维数有限假设集合、可注入的位编码和任意目标分布表达短输出隐含私有 PAC 样本界。学习器的普通成功边际给出候选低风险，指数机制产生私有输出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_30": {
+   "id": "A3766.claim_30",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Nonadaptive weak SQ learner for MASKED-PARITY",
+   "original": "The learning theory literature distinguishes between {\\em strong} learning, in which the learning algorithm is required to produce hypotheses with arbitrarily low error (as in \\defref{PAC}, where the parameter $\\alpha$ can be arbitrarily small), and {\\em weak} learning, in which the learner is only required to produce a hypothesis with error bounded below $1/2$ by a polynomially small margin. The separation proved in this section (\\thmref{nasqnotsq}) applies only to {\\em strong} learning: although no nonadaptive SQ learner can produce a hypothesis with error much better than $1/4$,  it is simple to design a nonadaptive weak SQ learner for $\\mparity$ under the uniform distribution with error exactly 1/4.",
+   "plain": "对每个正维数，固定 d 个非自适应容差查询和所有有效回答，在 b=1 上精确预测，在 b=0 上对均匀输入恰有一半错，整体误差 1/4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_32": {
+   "id": "A3766.claim_32",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "MASKED-PARITY in the uniform b=0 distribution",
+   "original": "\\paragraph{Distribution-free vs Distribution-specific Learning} The results of this section concern the learnability of $\\mparity$ under the uniform distribution. The class $\\mparity$ does not separate adaptive from nonadaptive {\\em distribution-free} learners, since $\\mparity$ cannot be learned by any SQ learner under the distribution which is uniform over examples with $b=0$ (in that case, learning $\\mparity$ is equivalent to learning $\\parity$ under the uniform distribution). Separating adaptive from nonadaptive {\\em distribution-free} SQ learning remains an open problem.\\anote{Is it really open?}",
+   "plain": "限制 b=0 后标签成为奇偶式，坐标字段是独立均匀变量。对任意原查询证明平均掉坐标仍在原取值界且查询期望相同，并保留每个输出假设错误率的平均关系。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3766,
+    "at": "2026-12-14T17:35:50Z",
+    "module": "Audit.A3766",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3766.claim_31": {
+   "id": "A3766.claim_31",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Equivalence in the weak SQ learning model",
+   "original": "In fact, it is impossible to obtain an analogue of our separation for weak  learning.  The characterization of SQ learnable classes in terms of ``SQ dimension'' by Blum \\etal\\cite{BFJKMR-1994} implies that adaptive and nonadaptive SQ algorithms are equivalent for weak learning.\nThis\nis not explicit in \\cite{BFJKMR-1994}, but follows from the fact that the weak learner constructed for classes with low SQ dimension is non-adaptive. (Roughly, the learner works by checking if the concept at hand is approximately equal to one of a polynomial number of alternatives; these alternatives depend on the input distribution and the concept class, but not on the particular concept at hand.)",
+   "plain": "对每个学习族和输入分布，比较能够取得逆多项式优势、常数成功概率、逆多项式容差和多项式次数的两种弱 SQ 学习器。保留任意有效 oracle，非自适应查询预先确定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证低维条件下多项式候选的非自适应筛选，待将弱 SQ 维数刻画与全部原文算法复杂度连接。"
+  },
+  "A3766.claim_34": {
+   "id": "A3766.claim_34",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Remark after Lemma 4.6",
+   "original": "\\begin{remark} In the non-private case $O((d+\\ln (1/\\beta))/\\alpha)$ labels are sufficient for\nlearning $\\parity$. Theorem~\\ref{thm:parity-in-PPAC} shows that the upper bounds on the sample size of private\nand non-private learners differ only by a factor of $O(\\ln(1/\\beta)/\\eps)$.\\end{remark}",
+   "plain": "对任意奇偶目标与独立同分布的标注样本给出两套 PAC 样本复杂度。非私有成本为 (d+ln(1/β))/α，私有成本再乘 ln(1/β)/ε，私有机制另须满足相邻库事件约束。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已核验无取整且 ε 无上限的字面样本界在点分布失败，待把单点证书连接到同一全分布样本律。"
+  },
+  "A3766.claim_25": {
+   "id": "A3766.claim_25",
+   "form": "A3766",
+   "paper": "0803.0924",
+   "user": "wanghaoyu-hue",
+   "label": "Remark on asymptotic private versus nonprivate sample costs",
+   "original": "\\begin{remark}\nIn the non-private agnostic case, the standard Occam's razor bound  %(see, \\eg~\\cite{Kearns94})\n guarantees that $O((\\log|\\CCC_d|+\\log (1/\\beta))/\\alpha^2)$ labeled examples suffice to agnostically learn a concept class $\\CCC_d$. The bound of \\thmref{PACvsPPAC} %shows that (Occam's razor) upper bounds on the sample size of private and non-private agnostic learners only differ\ndiffers\n by a factor of $O(\\frac{\\alpha}{\\eps})$ if $\\alpha > \\eps$, and does not differ at all\n%if the same asymptotic complexity\n otherwise. For (non-agnostic) PAC learning, the dependence on $\\alpha$ in the sample size for both the private and non-private versions improves to $1/\\alpha$. In that case the upper bounds for private and non-private learners differ by  a factor of $O(1/\\eps)$.   Finally, the theorem can be extended to settings where $\\HHH_d \\neq \\CCC_d$, but in this case using the same sample complexity the learner outputs a hypothesis whose error is close to the best error attainable  by a function in $\\HHH_d$.\n\\end{remark}",
+   "plain": "量化所有有限概念和假设空间以及兼容样本律。Agnostic 段比较 1/α² 和 max(1/α²,1/(εα))，保留 α>ε 与其补集，并允许用另外的有限 H 最优风险为基线。Realizable PAC 的两套样本阶改用 1/α，私有样本比较含 1/ε，并保留输出概率与 ε 隐私。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证任意有限 H 的 agnostic 段及精确倍率拆分，PAC 段仍需把无取整的局部下界接入通用定义。"
   }
  }
 }
