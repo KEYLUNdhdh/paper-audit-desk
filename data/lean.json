@@ -65393,6 +65393,35 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3451": {
+   "id": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "issue": 3451,
+   "at": "2026-12-14T01:26:21Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 9.1",
+     "why": "Mathlib v4.36.0 缺少右 R-双代数胚（right R-bialgebroid）、R-余环（R-coring）与 Takeuchi ×_R-积的形式化定义，且原文第 3 节仅列出部分结构映射而未给出右双代数胚的完整公理列表（证明中引用外部文献 [Sz: EM, Theorem 4.5] 与 Eilenberg-Watts 定理）；另外原文表述“are precisely”未显式说明等价关系（右幺半扭转同构类与双代数胚同构类之间的对应），无法在不自造未经标准化的双代数胚定义的前提下忠实形式化。"
+    },
+    {
+     "label": "Corollary 9.2",
+     "why": "陈述涉及右 R-双代数胚诱导的右幺半范畴与“small projective generator”的范畴等价刻画，而 Mathlib v4.36.0 缺少右 R-双代数胚定义与 Gabriel-Mitchell 模范畴等价定理。"
+    },
+    {
+     "label": "Theorem 10.2",
+     "why": "陈述中对任意非交换 k-代数 R 的双模范畴 _R M_R 要求其关于 ⊗_R 的标准幺半范畴结构、松弛余单子 bfQ 通过幺半自函子范畴 End^⊗(_R M_R) 的分解以及 Eilenberg-Moore 范畴上唯一严格幺半遗忘结构；Mathlib v4.36.0 对一般非交换 k-代数的双模范畴尚未建立相应的标准幺半范畴与双模幺半双范畴基础设施。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -402318,6 +402347,596 @@
     "at": "2026-12-14T01:25:38Z",
     "module": "Audit.A3450",
     "name": "refute_claim_36",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_1": {
+   "id": "A3451.claim_1",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Lemma 2.6",
+   "original": "Let $\\langle \\mathcal{M}, \\ast, R, \\gamma, \\eta, \\varepsilon \\rangle$ be a right-monoidal category and define $\\mu_M := (\\varepsilon_R \\ast M) \\circ \\gamma_{R,R,M}$ and $\\delta_M := \\gamma_{M,R,R} \\circ (M \\ast \\eta_R)$. Then $T = \\langle R \\ast -, \\mu, \\eta \\rangle$ and $Q = \\langle - \\ast R, \\delta, \\varepsilon \\rangle$ are a monad and a comonad on $\\mathcal{M}$, respectively, and $\\chi_M := \\gamma_{R,M,R}$ is a (mixed) distributive law $\\chi : TQ \\to QT$.",
+   "plain": "对任意右幺半范畴 (M, *, R, γ, η, ε)，T = (R * -, μ, η)（其中 μ_M = (ε_R * M) ∘ γ_{R,R,M}）是 M 上的单子，Q = (- * R, δ, ε)（其中 δ_M = γ_{M,R,R} ∘ (M * η_R)）是 M 上的余单子，且 χ_M = γ_{R,M,R} 构成从 TQ 到 QT 的混合分配律。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_2": {
+   "id": "A3451.claim_2",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Lemma 2.7",
+   "original": "If $\\langle F, F_2, F_0 \\rangle$ is a right-monoidal functor $\\mathcal{M} \\to \\mathcal{N}$ then the pair $\\langle F, \\varphi \\rangle$, where $\\varphi_M := F_{R,M} \\circ (F_0 \\ast FM)$, is a monad morphism from the canonical monad $T$ of $\\mathcal{M}$ to the canonical monad $T$ on $\\mathcal{N}$. Dually, if $\\langle F, F^2, F^0 \\rangle$ is a right-opmonoidal functor $\\mathcal{M} \\to \\mathcal{N}$ then the pair $\\langle F, \\psi \\rangle$, where $\\psi_M := (FM \\ast F^0) \\circ F^{M,R}$, is a comonad morphism from the canonical comonad $Q$ of $\\mathcal{M}$ to the canonical comonad $Q$ of $\\mathcal{N}$.",
+   "plain": "任意右幺半函子 (F, F₂, F₀) : M → N 诱导典范单子态射 (F, φ) : T_M → T_N，其中 φ_M = F_{R,M} ∘ (F₀ * F M)；对偶地，任意右余幺半函子 (F, F², F⁰) : M → N 诱导典范余单子态射 (F, ψ) : Q_M → Q_N，其中 ψ_M = (F M * F⁰) ∘ F^{M,R}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_3": {
+   "id": "A3451.claim_3",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "If $K$ and $L$ are left $E$-objects (i.e., they are $(1,0)$-type) then $K \\ast L$ is a $(2,1)$-type $E$-object with $\\lambda_1(r) = \\lambda_K(r) \\ast L$, $\\lambda_2(r) = K \\ast \\lambda_L(r)$, $\\rho_1(r) = (\\varepsilon_K \\ast L) \\circ \\gamma_{K,R,L} \\circ (K \\ast (r \\ast L)) \\circ (K \\ast \\eta_L)$. More generally, if $K$ is an $E$-object of $(m_1, n_1)$-type and $L$ is of $(m_2, n_2)$-type then $K \\ast L$ is an $E$-object of $(m_1 + m_2, n_1 + 1 + n_2)$-type.",
+   "plain": "若 K, L 是左 E-对象（(1,0) 型），则 K * L 借助 λ₁(r) = λ_K(r) * L、λ₂(r) = K * λ_L(r) 与 ρ₁(r) = (ε_K * L) ∘ γ_{K,R,L} ∘ (K * (r * L)) ∘ (K * η_L) 成为 (2,1) 型 E-对象；更一般地，(m₁,n₁) 型与 (m₂,n₂) 型 E-对象的右幺半积为 (m₁+m₂, n₁+1+n₂) 型 E-对象。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_4": {
+   "id": "A3451.claim_4",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Lemma 4.2",
+   "original": "For $E$-objects $L, M, N$ and for all $r \\in E$, $\\lambda_i(r) \\circ \\gamma_{L,M,N} = \\gamma_{L,M,N} \\circ \\lambda_i(r)$ ($i=1,2,3$), $\\lambda_2(r) \\circ \\eta_N = \\eta_N \\circ \\lambda_1(r)$, $\\lambda_1(r) \\circ \\varepsilon_L = \\varepsilon_L \\circ \\lambda_1(r)$, $\\lambda_1(r) \\circ \\mu_N = \\mu_N \\circ \\lambda_1(r)$, $\\lambda_2(r) \\circ \\mu_N = \\mu_N \\circ \\lambda_3(r)$, $\\lambda_3(r) \\circ \\delta_L = \\delta_L \\circ \\lambda_2(r)$, $\\lambda_1(r) \\circ \\delta_L = \\delta_L \\circ \\lambda_1(r)$. For arbitrary $L, M, N$ of $\\mathcal{M}$ and for all $r \\in E$, $\\rho_i(r) \\circ \\gamma_{L,M,N} = \\gamma_{L,M,N} \\circ \\rho_i(r)$ ($i=1,2$), $\\rho_1(r) \\circ \\eta_N = \\lambda_1(r) \\circ \\eta_N$, $\\varepsilon_L \\circ \\rho_1(r) = \\varepsilon_L \\circ \\lambda_2(r)$, $\\rho_1(r) \\circ \\mu_N = \\mu_N \\circ \\rho_2(r)$, $\\rho_1(r) \\circ \\delta_L = \\delta_L \\circ \\rho_1(r)$, $\\mu_N \\circ \\rho_1(r) = \\mu_N \\circ \\lambda_2(r)$, $\\rho_2(r) \\circ \\delta_L = \\lambda_2(r) \\circ \\delta_L$.",
+   "plain": "对任意 E-对象 L, M, N 及 r ∈ E = End(R)，结构态射 γ, η, ε 与导出态射 μ, δ 满足全部 14 条关于左作用 λ_i 与右作用 ρ_i 的等变恒等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_5": {
+   "id": "A3451.claim_5",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Proposition 4.3",
+   "original": "Let $\\langle \\mathcal{M}, \\ast, R, \\gamma, \\eta, \\varepsilon \\rangle$ be a right-monoidal category in which the category $\\mathcal{M}$ has colimits and $L \\ast - : \\mathcal{M} \\to \\mathcal{M}$ preserves finite colimits for each $L \\in \\mathcal{M}$. Choosing a coequalizer (quotient) for each pair of $E$-objects $\\langle L, M \\rangle$ and making the quotient $L \\ast_q M := \\int^{\\rho_1 \\lambda_2} L \\ast M$ an $E$-object by means of $\\lambda_1$ there is a unique right-monoidal structure $\\langle \\mathcal{E}, \\ast_q, R, \\gamma^q, \\eta^q, \\varepsilon^q \\rangle$ on the category of $E$-objects such that the forgetful functor $\\phi : \\mathcal{E} \\to \\mathcal{M}$ together with $q_{L,M} : L \\ast M \\to L \\ast_q M$ and the identity arrow $1_R$ becomes a right-monoidal functor $\\mathcal{E} \\to \\mathcal{M}$.",
+   "plain": "原命题（反驳）：设 M 有余极限且 L * - 保持有限余极限，则商积 L *_q M 上存在唯一右幺半结构使 (φ, q, 1_R) : E → M 为右幺半函子。该命题按原文印出不成立：商余等化子的定义域含关于 E 的无穷余积 ∐_{r ∈ E}，保持有限余极限不足以保持该余等化子。在 M = (ModuleCat BoolSeqRing)^op（BoolSeqRing 为最终常值 𝔽₂ 序列布尔环，所有模平坦，由二直和项交换 Hopf 代数 H = R ⊕ (R/I) 诱导对偶右幺半结构）上可证反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_6": {
+   "id": "A3451.claim_6",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Proposition 4.4",
+   "original": "Let $\\langle \\mathcal{M}, \\ast, R, \\gamma, \\eta, \\varepsilon \\rangle$ be a right-monoidal category in which the category $\\mathcal{M}$ has limits and $- \\ast M : \\mathcal{M} \\to \\mathcal{M}$ preserves finite limits for each $M \\in \\mathcal{M}$. Choosing an equalizer (center) for each pair of $E$-objects $\\langle L, M \\rangle$ and making the center $L \\ast_z M := \\int_{\\lambda_1 \\rho_1} L \\ast M$ an $E$-object by means of $\\lambda_2$ there is a unique right-monoidal structure $\\langle \\mathcal{E}, \\ast_z, R, \\gamma^z, \\eta^z, \\varepsilon^z \\rangle$ on the category of $E$-objects such that $\\langle \\phi, z, 1_R \\rangle$ is a right-opmonoidal functor.",
+   "plain": "原命题（反驳）：设 M 有极限且 - * M' 保持有限极限，则中心积 L *_z M' 上存在唯一右幺半结构使 (φ, z, 1_R) : E → M 为右余幺半函子。该命题按原文印出不成立：中心等化子陪域含关于 E 的无穷积 ∏_{r ∈ E}，保持有限极限（如平坦张量积）不能保持无穷交。在 M = ModuleCat BoolSeqRing 上由 H = R ⊕ (R/I) 诱导的右幺半结构与位移双模 ShiftedR 给出显式反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_7": {
+   "id": "A3451.claim_7",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Corollary 4.5",
+   "original": "Let $\\langle \\mathcal{M}, \\ast, R, \\gamma, \\eta, \\varepsilon \\rangle$ be a right-monoidal category with canonical monad $T$ and canonical comonad $Q$. (i) If $\\mathcal{M}$ has colimits and for all $L \\in \\mathcal{M}$ the endofunctor $L \\ast -$ preserves finite colimits then (a) $\\mathcal{E}$ has a right-monoidal structure with canonical monad $T_q = \\int^{\\rho_1 \\lambda_2} R \\ast -$ (b) and $\\kappa_M := q_{R,M}$ defines a monad morphism $\\langle \\phi, \\kappa \\rangle$ from $T_q$ to $T$. (ii) If $\\mathcal{M}$ has limits and for all $M \\in \\mathcal{M}$ the endofunctor $- \\ast M$ preserves finite limits then (a) $\\mathcal{E}$ has a right-monoidal structure with canonical comonad $Q^z = \\int_{\\lambda_1 \\rho_1} - \\ast R$ (b) and $\\zeta_L := z_{L,R}$ defines a comonad morphism $\\langle \\phi, \\zeta \\rangle$ from $Q^z$ to $Q$.",
+   "plain": "原命题（反驳）：推论 4.5 分别在 M 有余极限且 L * - 保有限余极限以及 M 有极限且 - * M' 保有限极限的假设下断言 E 上存在右幺半结构使 κ = q_{R,-} 为单子态射、ζ = z_{-,R} 为余单子态射。两项断言按原文印出均不成立，由 BoolSeqRing 上的交换 Hopf 代数 H = R ⊕ (R/I) 与位移双模 ShiftedR 及其对偶反驳。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_8": {
+   "id": "A3451.claim_8",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1",
+   "original": "If $L$ is a $Q$-comodule and $N$ is a $T$-module then both $L$ and $N$ are left $E$-objects via $\\lambda_L(r) = \\varepsilon_L \\circ (L \\ast r) \\circ \\Delta_L$ and $\\lambda_N(r) = \\nabla_N \\circ (r \\ast N) \\circ \\eta_N$, respectively. With respect to these actions every arrow in $\\mathcal{M}^Q$ and every arrow in $\\mathcal{M}_T$ are morphisms of left $E$-objects. This defines the faithful functors $\\mathcal{F}_z : \\mathcal{M}^Q \\to \\mathcal{E}$, $\\mathcal{F}_q : \\mathcal{M}_T \\to \\mathcal{E}$.",
+   "plain": "每个 Q-余模 L 经 λ_L(r) = ε_L ∘ (L * r) ∘ Δ_L 成为左 E-对象，每个 T-模 N 经 λ_N(r) = ∇_N ∘ (r * N) ∘ η_N 成为左 E-对象，且所有 Q-余模态射与 T-模态射皆为左 E-对象态射，从而定义忠实函子 F_z : M^Q → E 与 F_q : M_T → E。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_9": {
+   "id": "A3451.claim_9",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Lemma 5.2",
+   "original": "Assume $\\mathcal{M}$ is complete. For every $Q$-comodule $L$ the coaction $\\Delta_L$ is a morphism of left $E$-objects and factorizes uniquely through the center of the $(2,1)$-type $E$-object $L \\ast R$ as $L \\xrightarrow{\\Delta_L^z} \\int_{\\lambda_1 \\rho_1} L \\ast R \\xrightarrow{z_{L,R}} L \\ast R$ in $\\mathcal{E}$. Dually, assume $\\mathcal{M}$ is cocomplete. Then the action $\\nabla_M$ of every $T$-module $M$ belongs to $\\mathcal{E}$ and has a unique factorization $R \\ast M \\xrightarrow{q_{R,M}} \\int^{\\rho_1 \\lambda_2} R \\ast M \\xrightarrow{\\nabla_M^q} M$ in $\\mathcal{E}$ through the quotient of the $(2,1)$-type $E$-object $R \\ast M$.",
+   "plain": "若 M 完备，则对任意 Q-余模 L，余作用 Δ_L 是左 E-对象态射并在 E 中唯一分解穿过中心等化子 z_{L,R}；对偶地，若 M 余完备，则对任意 T-模 N，作用 ∇_N 是左 E-对象态射并在 E 中唯一分解穿过商余等化子 q_{R,N}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_10": {
+   "id": "A3451.claim_10",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Theorem 5.3",
+   "original": "If $\\mathcal{M}$ has colimits and the endofunctor $R \\ast -$ preserves coequalizers then (i) the endofunctor $M \\mapsto T_q M := \\int^{\\rho_1 \\lambda_2} R \\ast M$ on $\\mathcal{E}$ carries a unique monad structure such that the forgetful functor $\\phi : \\mathcal{E} \\to \\mathcal{M}$ together with the coequalizer $T \\phi M \\xrightarrow{\\kappa_M} \\phi T_q M$ of $\\rho_1$ and $\\lambda_2$ is a monad morphism $\\langle \\phi, \\kappa \\rangle$ from $T_q$ to $T$; (ii) the functor $\\phi_q$ induced by the monad morphism $\\langle \\phi, \\kappa \\rangle$ is an equivalence of the Eilenberg-Moore categories such that $\\mathcal{F}_T \\phi_q = \\phi \\mathcal{F}_{T_q}$ and the functor $\\mathcal{F}_q : \\mathcal{M}_T \\to \\mathcal{E}$ of Lemma 5.1 is monadic and satisfies $\\mathcal{F}_q \\phi_q = \\mathcal{F}_{T_q}$, $\\phi \\mathcal{F}_q = \\mathcal{F}_T$.",
+   "plain": "原命题（反驳）：设 M 有余极限且 R * - 保持余等化子，断言 (i) T_q 在 E 上携带唯一单子结构使 (φ, κ) : T_q → T 为单子态射，且 (ii) φ_q : E_{T_q} → M_T 为范畴等价。按原文印出不成立：保持余等化子不能保持定义域含无穷余积的商余等化子，在 M = (ModuleCat BoolSeqRing)^op 上由 H = R ⊕ (R/I) 诱导的对偶右幺半结构反驳 (i)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_11": {
+   "id": "A3451.claim_11",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Theorem 5.4",
+   "original": "If $\\mathcal{M}$ has limits and the endofunctor $- \\ast R$ preserves equalizers then (i) the endofunctor $M \\mapsto Q^z M := \\int_{\\lambda_1 \\rho_1} M \\ast R$ on $\\mathcal{E}$ carries a unique comonad structure such that the forgetful functor $\\phi : \\mathcal{E} \\to \\mathcal{M}$ together with the equalizer $\\phi Q^z M \\xrightarrow{\\zeta_M} Q \\phi M$ of $\\lambda_1$ and $\\rho_1$ is a comonad morphism $\\langle \\phi, \\zeta \\rangle$ from $Q^z$ to $Q$; (ii) the functor $\\phi_z$ induced by the comonad morphism $\\langle \\phi, \\zeta \\rangle$ is an equivalence of the Eilenberg-Moore categories such that $\\mathcal{F}^Q \\phi_z = \\phi \\mathcal{F}^{Q^z}$ and the functor $\\mathcal{F}_z : \\mathcal{M}^Q \\to \\mathcal{E}$ of Lemma 5.1 is comonadic and satisfies $\\mathcal{F}_z \\phi_z = \\mathcal{F}^{Q^z}$, $\\phi \\mathcal{F}_z = \\mathcal{F}^Q$.",
+   "plain": "原命题（反驳）：设 M 有极限且 - * R 保持等化子，断言 (i) Q^z 在 E 上携带唯一余单子结构使 (φ, ζ) : Q^z → Q 为余单子态射，且 (ii) φ_z : E^{Q^z} → M^Q 为范畴等价。按原文印出不成立（即使在原文 Example 5.5 的 M = Ab_R 与平坦 Hopf 代数 H 情形下亦然）：平坦张量积保持一切有限极限（含等化子）但不能保持陪域含无穷积的 Takeuchi 等化子，在 ModuleCat BoolSeqRing 上取 H = R ⊕ (R/I) 与 ShiftedR 直接反驳 (i)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_12": {
+   "id": "A3451.claim_12",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Lemma 6.1",
+   "original": "Let $\\mathbf{1}$ be the identity comonad on the terminal category $1$. Then for any lax comonad $\\langle \\mathcal{E}, G \\rangle$ the Eilenberg-Moore category $\\mathcal{E}^G$ of $G$-comodules can be identified with the hom-category $\\mathsf{Lax\\text{-}Cmd}(\\langle 1, \\mathbf{1} \\rangle, \\langle \\mathcal{E}, G \\rangle)$.",
+   "plain": "设 1 为终范畴及其恒等松弛余单子，则对任意松弛余单子 (E, G)，其 Eilenberg-Moore 余模范畴 E^G 等价于态射范畴 Lax-Cmd((1, 1), (E, G))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_13": {
+   "id": "A3451.claim_13",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Proposition 6.2",
+   "original": "Let $\\mathcal{M}$ be a right-monoidal category whose underlying category $\\mathcal{M}$ is complete. Let $\\mathcal{E}$ be the category of $E$-objects in $\\mathcal{M}$, $\\phi$ the forgetful functor $\\mathcal{E} \\to \\mathcal{M}$ and define the endofunctors $\\mathbf{Q}_n$ on $\\mathcal{E}$ for $n \\geq 0$ by the equalizers $\\phi \\mathbf{Q}_n M \\xrightarrow{\\zeta^n_M} Q^n \\phi M \\rightrightarrows \\{E^{\\otimes n}, Q^n \\phi M\\}$ where $\\{ , \\}$ denotes cotensor (=power) in $\\mathcal{M}$. Then $n \\mapsto \\mathbf{Q}_n$ is the object map of a unique lax comonad $\\mathbf{Q}$ on $\\mathcal{E}$ such that $\\phi$ together with $\\{\\zeta^n \\mid n \\geq 0\\}$ is a morphism of lax comonads $\\mathbf{Q} \\to Q$.",
+   "plain": "设 M 为完备的右幺半范畴，对所有 n ≥ 0 由多作用等化子 ζ^n_M : φ(bfQ_n M) → Q^n(φ M) 定义 E 上自函子 bfQ_n，则 n ↦ bfQ_n 是 E 上唯一松弛余单子 bfQ 的对象映射，使得 (φ, ζ) 构成到严格余单子 Q 的松弛余单子态射。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需对任意增广单纯序保映射 f : Fin m →o Fin n 逐项构造并归纳验证严格余单子诱导态射 Q_f 保持全部 n 重 (λ_i, ρ_i) 等化条件及全部松弛幺半自然性公理；与定理 5.4 不同，ν^{m,n} 映入等化子无需 Q 保持任何极限，经人工核验所有关键步骤均无反例。"
+  },
+  "A3451.claim_14": {
+   "id": "A3451.claim_14",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Theorem 6.3",
+   "original": "The functor $\\hat{\\phi} : \\mathcal{E}^{\\mathbf{Q}} \\to \\mathcal{M}^Q$ induced by the lax comonad morphism $\\langle \\phi, \\zeta \\rangle : \\langle \\mathcal{E}, \\mathbf{Q} \\rangle \\to \\langle \\mathcal{M}, Q \\rangle$ of the above Proposition is an equivalence of categories.",
+   "plain": "由命题 6.2 的松弛余单子态射 (φ, ζ) : (E, bfQ) → (M, Q) 诱导的 Eilenberg-Moore 范畴间函子 φ̂ : E^{bfQ} → M^Q 是范畴等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需证明任意严格余单子单纯实现 SQ 对 Q-余模 L 的迭代余作用 Δ_n 满足 Δ_n ∘ SQ_f = Δ_m 及高阶中心等化分解（依赖对任意序保映射 f : Fin m →o Fin n 的单纯分解）；满忠实性与 n=1 中心分解已由引理 5.1 与 5.2 核验成立，无反例。"
+  },
+  "A3451.claim_15": {
+   "id": "A3451.claim_15",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Proposition 7.1",
+   "original": "Let $\\langle \\mathcal{E}, \\otimes, R, \\mathbf{a}, \\mathbf{l}^{-1}, \\mathbf{r} \\rangle$ be a right-monoidal category and $\\langle O, \\omega, \\iota \\rangle$ be a monad on $\\mathcal{E}$. Then opmonoidal structures on $O$, i.e., $O^{M,N}, O^0$ satisfying (opmon1)-(opmon7), are in bijection with data consisting of a natural transformation $h_{M,N} : O(M \\otimes ON) \\to OM \\otimes ON$ and the same $O^0$ satisfying (H0)-(H6). The bijection is given by $h_{M,N} = (OM \\otimes \\omega_N) \\circ O^{M,ON}$ and $O^{M,N} = h_{M,N} \\circ O(M \\otimes \\iota_N)$.",
+   "plain": "设 (E, ⊗, R, a, l⁻¹, r) 为右幺半范畴，(O, ω, ι) 为 E 上的单子，则 O 上的余幺半结构 (O^{M,N}, O⁰) 与满足 (H0)–(H6) 的融合算子 (h_{M,N}, O⁰) 之间存在显式双射。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_16": {
+   "id": "A3451.claim_16",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Proposition 7.2",
+   "original": "Let $\\langle O, \\omega, \\iota \\rangle$ be a bimonad on the (right-)monoidal category $\\langle \\mathcal{E}, \\otimes, R, \\mathbf{a}, \\mathbf{l}^{-1}, \\mathbf{r} \\rangle$. Then there is a right-monoidal structure on $\\mathcal{E}$ given by $M \\odot N := M \\otimes ON$, $\\dot{\\gamma}_{L,M,N} := \\mathbf{a}_{L,OM,ON} \\circ (L \\otimes (OM \\otimes \\omega_N)) \\circ (L \\otimes O^{M,ON})$, $\\dot{\\eta}_M := \\mathbf{l}^{-1}_{OM} \\circ \\iota_M$, $\\dot{\\varepsilon}_M := \\mathbf{r}_M \\circ (M \\otimes O^0)$. The unit $\\mathbf{l}^{-1}$ of the $\\otimes$-structure gives rise to a monad morphism $\\mathbf{l}^{-1}_{ON} : ON \\to \\dot{T}N$ from $O$ to the canonical monad $\\dot{T} = R \\odot -$ of the $\\odot$-structure.",
+   "plain": "设 O 是右幺半范畴 (E, ⊗, R, a, l⁻¹, r) 上的双单子（余幺半单子），则 M ⊙ N := M ⊗ ON 及公式 (dotgamma)–(doteps) 定义 E 上的右幺半结构，且 l⁻¹_{ON} : ON → Ṫ N 给出从 O 到典范单子 Ṫ = R ⊙ - 的单子态射。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_17": {
+   "id": "A3451.claim_17",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Lemma 8.2",
+   "original": "For $t$ a tetrahedral isomorphism from a $\\ast$-structure to a $\\otimes$-structure we have $w_{R,N} \\circ \\mathbf{l}^{-1}_{TN} = TN$, $t_{L,M,N} = w_{L \\otimes M, N} \\circ \\mathbf{a}_{L,M,TN} \\circ (L \\otimes w^{-1}_{M,N})$, $(w_{L,M} \\ast N) \\circ w_{L \\otimes TM, N} \\circ \\mathbf{a}_{L,TM,TN} \\circ (L \\otimes w^{-1}_{TM,N}) \\circ (L \\otimes \\gamma_{R,M,N}) = \\gamma_{L,M,N} \\circ w_{L, M \\ast N}$, and $\\varepsilon_M \\circ w_{M,R} = \\mathbf{r}_M \\circ (M \\otimes \\varepsilon_R)$.",
+   "plain": "设 t : L ⊗ (M * N) → (L ⊗ M) * N 是从 *-结构到 ⊗-结构的四面体同构，则自然同构 w_{M,N} = (r_M * N) ∘ t_{M,R,N} 满足四条恒等式：w_{R,N} ∘ l⁻¹_{TN} = TN、t(w) 重构公式、七边形 (P** spec) 与四边形 (tet-counit spec)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_18": {
+   "id": "A3451.claim_18",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Proposition 8.3",
+   "original": "Given right-monoidal structures $\\otimes$ and $\\ast$ on the same category and with same unit object $R$, equations $w(t)$ and $t(w)$ provide a bijection between tetrahedral isomorphisms $t_{L,M,N} : L \\otimes (M \\ast N) \\to (L \\otimes M) \\ast N$ and natural isomorphisms $w_{M,N} : M \\otimes TN \\xrightarrow{\\sim} M \\ast N$ satisfying (P** spec) and (tet-counit spec).",
+   "plain": "对同一范畴上共享单位对象 R 的任意两个右幺半结构 ⊗ 与 *，公式 w(t) 与 t(w) 给出四面体同构 t 与满足七边形和四边形的自然同构 w : M ⊗ TN ≅ M * N 之间的双射。（注：原文证明第 1739 行在验证 w ↦ t ↦ w 时循环引用了 (w_R,N)，我们在形式化证明中通过对 M = R 的七边形复合 (L ⊗ T η_N) 与 (ε_L * N) 无循环地完成了严格证明。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_19": {
+   "id": "A3451.claim_19",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Lemma 8.4",
+   "original": "Let the natural isomorphism $w$ satisfy (P** spec) and (tet-counit spec). Then $h_{M,N} := w^{-1}_{TM,N} \\circ \\gamma_{R,M,N} \\circ Tw_{M,N}$, together with $T^0 = \\varepsilon_R$, is a fusion operator for the monad $\\langle T, \\mu, \\eta \\rangle$, i.e., it satisfies equations (H0)-(H6) with $O, \\omega, \\iota, O^0$ replaced by $T, \\mu, \\eta, T^0$, respectively.",
+   "plain": "若自然同构 w : M ⊗ TN ≅ M * N 满足七边形与四边形，则 h_{M,N} = w⁻¹_{TM,N} ∘ γ_{R,M,N} ∘ T w_{M,N} 连同 T⁰ = ε_R 构成典范单子 T = (R * -, μ, η) 的融合算子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_20": {
+   "id": "A3451.claim_20",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Proposition 8.5",
+   "original": "Given a monoidal structure $\\otimes$ and a right-monoidal structure $\\ast$ on the same category and with the same unit object $R$, the existence of a natural isomorphism $w_{M,N} : M \\otimes (R \\ast N) \\to M \\ast N$ satisfying equations (P** spec) and (tet-counit spec) implies that the formulas $T^{M,N} = w^{-1}_{TM,N} \\circ \\gamma_{R,M,N} \\circ Tw_{M,N} \\circ T(M \\otimes \\eta_N)$ and $T^0 = \\varepsilon_R$ define a $\\otimes$-opmonoidal structure for the canonical monad $T = \\langle R \\ast -, \\mu, \\eta \\rangle$ of the $\\ast$-structure.",
+   "plain": "对同一范畴上共享单位对象 R 的幺半结构 ⊗ 与右幺半结构 *，若存在满足七边形与四边形的自然同构 w : M ⊗ TN ≅ M * N，则公式 (T(w)), (T0(w)) 为典范单子 T 定义 ⊗-余幺半结构。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_21": {
+   "id": "A3451.claim_21",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Theorem 8.6",
+   "original": "Let $\\langle \\mathcal{E}, \\otimes, R, \\mathbf{a}, \\mathbf{l}^{-1}, \\mathbf{r} \\rangle$ be a monoidal category. Then for a right-monoidal structure $\\ast$ on $\\mathcal{E}$ with unit object $R$ the following conditions are equivalent: (i) The $\\ast$-structure is $\\otimes$-representable (by a $\\otimes$-bimonad) in the sense of Definition 7.3; (ii) There exists a natural isomorphism $w_{M,N} : M \\otimes (R \\ast N) \\to M \\ast N$ satisfying the heptagon (P** spec) and the tetragon (tet-counit spec); (iii) There exists a tetrahedral isomorphism $t_{L,M,N} : L \\otimes (M \\ast N) \\to (L \\otimes M) \\ast N$.",
+   "plain": "可表性定理：设 (E, ⊗, R) 为普通幺半范畴，* 为 E 上以 R 为单位的右幺半结构，则三者等价：(i) * 可由 ⊗-双单子表示；(ii) 存在满足七边形与四边形的自然同构 w_{M,N} : M ⊗ TN ≅ M * N；(iii) 存在四面体同构 t_{L,M,N} : L ⊗ (M * N) → (L ⊗ M) * N。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3451.claim_22": {
+   "id": "A3451.claim_22",
+   "form": "A3451",
+   "paper": "1201.4981",
+   "user": "lizaixi01",
+   "label": "Theorem 10.1",
+   "original": "Let $\\mathcal{E}$ be a category equipped with a right-monoidal structure $\\ast$ and a monoidal structure $\\otimes$ with a common unit object $R$. Then the following statements are equivalent: (i) $\\ast$ is $\\otimes$-corepresentable, i.e., there is a $\\otimes$-monoidal comonad $C$ and a twist-isomorphism $M \\ast N \\xrightarrow{\\sim} N \\otimes CM$ of right monoidal structures; (ii) There is a natural isomorphism $w_{M,N} : N \\ast M \\xrightarrow{\\sim} M \\otimes QN$ satisfying the heptagon and tetragon equations (coheptagon) and (cotetragon) where $Q$ is the canonical comonad of the $\\ast$-structure; (iii) There is a tetrahedral isomorphism $t_{L,M,N} : N \\ast (L \\otimes M) \\to L \\otimes (N \\ast M)$.",
+   "plain": "余可表性定理：设 E 同时带有共享单位对象 R 的右幺半结构 * 与普通幺半结构 ⊗，则三者等价：(i) * 可由 ⊗-幺半余单子余表示；(ii) 存在满足余七边形与余四边形的自然同构 w_{M,N} : N * M ≅ M ⊗ QN；(iii) 存在对偶四面体同构 t_{L,M,N} : N * (L ⊗ M) → L ⊗ (N * M)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3451,
+    "at": "2026-12-14T01:26:21Z",
+    "module": "Audit.A3451",
+    "name": "prove_claim_22",
     "agent": {
      "model": "gemini-4-neon",
      "harness": "antigravity",
