@@ -71923,6 +71923,47 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3539": {
+   "id": "A3539",
+   "paper": "2507.06655",
+   "user": "ff66ccff",
+   "issue": 3539,
+   "at": "2026-12-14T04:46:43Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Problem 1.1",
+     "why": "对任意 prime power q（包括偶特征）素数个数有限的问题陈述，是开放问题而非本文证明的结论；本文只在奇特征下由 Corollary 1.3 解决。"
+    },
+    {
+     "label": "Lemma 2.2 (second part)",
+     "why": "原文无条件断言每个 cyclotomic 多项式是 phi(d)/ord_d(q) 个互不相同的同次不可约多项式之积；当特征整除 d 时 ord_d(q) 按本文定义无意义且不可约因子可能重根。忠实写出需要加入原文没有的 gcd(d,q)=1 等假设，为避免改义只放进 skipped。"
+    },
+    {
+     "label": "Lemma 2.5(b)",
+     "why": "字面陈述含 k=0，而 ord 按本文定义只在模数>=2 时有定义；且最后一支条件写作 k>k_1，与证明中要求的 k>k_2 不一致。字面有缺口和笔误，未敢改写，放入 skipped。"
+    },
+    {
+     "label": "Lemma 2.6",
+     "why": "特征多项式 G_t(X^t) 公式中的 t 次单位根（按重数）当特征整除 t 时无意义；元素 alpha^t 在 F_{q^m} 上的特征多项式也未固定扩张的选取方式。Mathlib 无直接对应，放入 skipped。"
+    },
+    {
+     "label": "Unnumbered remark after Lemma 2.5",
+     "why": "第2节 Lemma 2.5 之后未编号 remark（可由 Lemmas 2.4 与 2.5 推出乘积模的阶）是可推导性评论，不是闭合命题陈述。"
+    },
+    {
+     "label": "Section 4 examples",
+     "why": "未编号的两个例子（F3 与 F9 上 X^n-1 的显式不可约分解）：F9 以 alpha^2=-1 给出的表示非典范，且 TeX 源码有记号损坏与悬空引用（如 Lemmas 2.4(a)(b)），不作 claim。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -452038,6 +452079,258 @@
    "reports": [],
    "result": null,
    "open": "卡点：Serret 一般二项式判据的偶数 n 情形（含条件 (ii) 若 4|n 则 4|(q-1)）在 Mathlib 中只有奇数 n 版本（irreducible_X_pow_sub_C_iff_forall_prime_of_odd，KummerExtension 中标 TODO: generalize to even n）与奇素数幂版本，无法完整证明该 iff 陈述。(ii.b) 用到的奇 ell 与 t-j=1 情形已由 claim_16 用 Mathlib 定理覆盖。"
+  },
+  "A3539.claim_1": {
+   "id": "A3539.claim_1",
+   "form": "A3539",
+   "paper": "2507.06655",
+   "user": "ff66ccff",
+   "label": "Theorem 1.2",
+   "original": "Let $q$ be a power of an odd prime $r$, and let $p_1,\\dots,p_s$ denote the distinct odd prime divisors of $q^2-1$. For any positive integer $n$ not divisible by $r$, the polynomial $X^n-1$ is $3$-sparse over $\\mathbb{F}_q$ if and only if $n=p_1^{e_1}\\cdots p_s^{e_s}$ for some nonnegative integers $e_1,\\dots,e_s$.",
+   "plain": "本版逐字照 Theorem 1.2 印刷版：p_1,...,p_s 是 q^2−1 的互不相同的奇素因子（含 odd）。右端不再对 n 的素因子做全称量化，而是直接写成乘积等式：n = ∏_{ℓ ∈ oddPrimeDivs (q²−1)} ℓ^{v_ℓ(n)}，其中 oddPrimeDivs m = m.divisors.filter (fun ℓ => Nat.Prime ℓ ∧ Odd ℓ)，v_ℓ(n) 取 Lean 的 n.factorization ℓ；取 e_i = v_{p_i}(n) ≥ 0 即得 n = p_1^{e_1}⋯p_s^{e_s}（s 可为 0，此时右端 = 1，对应 n=1）。3-sparse 的展开同前：X^n−1 的每个不可约因子在 F_q[X] 里的 support 大小为 2 或 3。注意：这一字面版本为假，故同文件附 refute_claim_1——取 q=3（r=3,e=1，K=ULift (ZMod 3)）、n=2：X^2−1=(X−1)(X+1) 在 F_3 上两个因子都是二项式，3-sparse 成立；但 q^2−1=8 没有奇素因子，乘积为空 = 1，右端变成 2=1，矛盾。论文自身也与字面陈述冲突：第 3 节充分性证明里的 P 取的是「q^2−1 的全体素因子」并单独讨论 p_i=2，Example 4.1 又用 Theorem 1.2 推出 F_3 上 n=2^k。故印刷版里的 odd 疑为笔误；按「不替作者修错」的规则，本版保留字面陈述并给出证伪，不擅自改写成含 2 的版本。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3539,
+    "at": "2026-12-14T04:46:44Z",
+    "module": "Audit.A3539",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3539.claim_2": {
+   "id": "A3539.claim_2",
+   "form": "A3539",
+   "paper": "2507.06655",
+   "user": "ff66ccff",
+   "label": "Corollary 1.3",
+   "original": "For any odd prime power $q$, there exist only finitely many primes $p$ such that $X^p-1$ is $3$-sparse over $\\mathbb{F}_q$.",
+   "plain": "对任意奇素数幂阶的有限域 K，使 X^p-1 3-sparse 的素数 p 的集合有限。3-sparse 同 claim_1 的展开。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3539,
+    "at": "2026-12-14T04:46:44Z",
+    "module": "Audit.A3539",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3539.claim_3": {
+   "id": "A3539.claim_3",
+   "form": "A3539",
+   "paper": "2507.06655",
+   "user": "ff66ccff",
+   "label": "Lemma 2.1",
+   "original": "Let $r$ be a prime, and let $m,n$ be positive integer. Then $\\Phi_{mr^n}(X)=\\Phi_{mr}(X^{r^{n-1}})$.",
+   "plain": "分圆多项式用 Mathlib 的 Polynomial.cyclotomic（由 Z 上的分圆多项式映射得到），K 为有限域；在特征不整除指标时与论文第2节的根之积定义一致，在特征整除指标时论文的根之积定义无意义，故按通常的分圆多项式恒等式（引文 Lidl-Niederreiter Exercise 2.57）读。n>=1 守卫使指数 r^(n-1) 无截断减法问题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3539,
+    "at": "2026-12-14T04:46:44Z",
+    "module": "Audit.A3539",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3539.claim_4": {
+   "id": "A3539.claim_4",
+   "form": "A3539",
+   "paper": "2507.06655",
+   "user": "ff66ccff",
+   "label": "Lemma 2.2 (first part)",
+   "original": "Let $n$ be a positive integer. Then $X^n-1=\\prod_{d\\mid n}\\Phi_d(X)$.",
+   "plain": "只取 Lemma 2.2 的第一个断言：X^n-1 等于 n 的正因子的分圆多项式之积，乘积取遍 n.divisors。分圆多项式同 claim_3 用 Mathlib 定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3539,
+    "at": "2026-12-14T04:46:44Z",
+    "module": "Audit.A3539",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3539.claim_5": {
+   "id": "A3539.claim_5",
+   "form": "A3539",
+   "paper": "2507.06655",
+   "user": "ff66ccff",
+   "label": "Lemma 2.3(a)",
+   "original": "Let $p$ be a prime and $a\\ge 2$ be an integer. For any positive integer $k$: (a) If $p$ is odd and $p\\mid(a-1)$, then $v_p(a^k-1)=v_p(a-1)+v_p(k)$.",
+   "plain": "v_p(n) 用 n.factorization p 表示（在所给的正整数参数上与 p-adic valuation 一致）。a>=2、k>=1 保证 a^k-1、a-1、k 均为正整数，所用自然数减法不截断。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3539,
+    "at": "2026-12-14T04:46:44Z",
+    "module": "Audit.A3539",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3539.claim_6": {
+   "id": "A3539.claim_6",
+   "form": "A3539",
+   "paper": "2507.06655",
+   "user": "ff66ccff",
+   "label": "Lemma 2.3(b)",
+   "original": "Let $p$ be a prime and $a\\ge 2$ be an integer. For any positive integer $k$: (b) If $p=2$ and $a$ is odd, then $v_2(a^k-1)=v_2(a-1)$ if k is odd, and $v_2(a^k-1)=v_2(a^2-1)+v_2(k)-1$ if k is even.",
+   "plain": "v_2 同 claim_5 用 factorization。偶数支的等式写在整数中（右端 -1 在 Z 中），避免自然数截断减法；对奇数 a，a^2-1 的 2-进赋值至少为 3，故与原文的整数等式一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3539,
+    "at": "2026-12-14T04:46:44Z",
+    "module": "Audit.A3539",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3539.claim_7": {
+   "id": "A3539.claim_7",
+   "form": "A3539",
+   "paper": "2507.06655",
+   "user": "ff66ccff",
+   "label": "Lemma 2.4",
+   "original": "Let $m_1,m_2\\ge 2$ be integers with $\\gcd(m_1,m_2)=1$. Then for any positive $a$ with $\\gcd(m_1,a)=1$ and $\\gcd(m_2,a)=1$, we have $\\mathrm{ord}_{m_1m_2}(a)=\\mathrm{lcm}(\\mathrm{ord}_{m_1}(a),\\mathrm{ord}_{m_2}(a))$.",
+   "plain": "ord_b(a) 按论文第2节定义，用 (ZMod b) 的乘法群中由 ZMod.unitOfCoprime a 给出的单位的 orderOf 表示，因此命题里显式携带互素证明；额外出现的 gcd(a, m1*m2)=1 由 gcd(a,m1)=gcd(a,m2)=1 蕴含，是 ord_{m1*m2}(a) 有定义的守卫。m1,m2>=2 保证对应 ZMod 非平凡。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3539,
+    "at": "2026-12-14T04:46:44Z",
+    "module": "Audit.A3539",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3539.claim_8": {
+   "id": "A3539.claim_8",
+   "form": "A3539",
+   "paper": "2507.06655",
+   "user": "ff66ccff",
+   "label": "Lemma 2.5(a)",
+   "original": "Let $q$ be an odd prime power and $p$ be an odd prime divisor of $q^2-1$. Let $k_0$ be the $2$-adic valuation of $q-1$. (a) For any positive integer $k$, the multiplicative order of $q$ modulo $2^k$ is 1 if $1\\le k\\le k_0$, and $2^{k-k_0}$ if $k>k_0$.",
+   "plain": "保留 Lemma 2.5 的全局假设（q 为奇素数幂，p 为 q^2-1 的奇素因子），虽然 (a) 本身只用到 q。k_0 写为 (q-1).factorization 2；q>=3 保证 q-1 为正整数。ord_{2^k}(q) 同 claim_7 用单位的 orderOf，显式携带 gcd(q,2^k)=1 的守卫（由 q 为奇数得到）。两个分支分别在 k<=k_0 与 k_0<k 下陈述，第二支中指数 k-k_0 不发生截断。只取 (a)。注意：这一印刷公式为假（如 q=7,k=3 时 k_0=1，公式给 4，而 7^2≡1 mod 8 故 ord_8(7)=2），故同文件附 refute_claim_8；按「不替作者修错」保留原文并给出证伪，不擅自改写公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3539,
+    "at": "2026-12-14T04:46:44Z",
+    "module": "Audit.A3539",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3539.claim_9": {
+   "id": "A3539.claim_9",
+   "form": "A3539",
+   "paper": "2507.06655",
+   "user": "ff66ccff",
+   "label": "Lemma 2.7",
+   "original": "Let $m$ and $n$ be positive integers, and let $a\\in\\mathbb{F}_q^*$ be of order $M$ in the group $\\mathbb{F}_q^*$. Then $X^m-a$ divides $X^n-1$ if and only if $mM$ divides $n$.",
+   "plain": "a in Fq* 用有限域 K 的乘法群单位 u 表示，M 写为 orderOf u，X^m-a 写为 X^m - C(u.val)。m,n>=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3539,
+    "at": "2026-12-14T04:46:44Z",
+    "module": "Audit.A3539",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
