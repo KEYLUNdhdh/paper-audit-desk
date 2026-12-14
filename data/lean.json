@@ -76564,6 +76564,37 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3629": {
+   "id": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "issue": 3629,
+   "at": "2026-12-14T08:38:45Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Remark 1.1 (Physical interpretation)",
+     "why": "Expository prose remark interpreting the effective resistance formula R_{ij} = (e_i - e_j)^T Q^dagger (e_i - e_j) physically as the nodal voltage difference under unit current injection e_i - e_j = Q V; it is not a numbered theorem, lemma, proposition, or corollary. The Moore-Penrose pseudoinverse and effective resistance definition are implemented directly in claims.lean (moorePenrose, effRes) and all resistive theorems (Theorem 3.9, Lemma 3.10, Lemma 3.11, Theorem 3.12, Lemma 3.14, Theorem 3.15) are formalized and proved."
+    },
+    {
+     "label": "Definition 3.2 (Iterative Kron reduction)",
+     "why": "Numbered definition introducing the iterative Kron reduction sequence Q^l = Q^{l-1} / Q^{l-1}_{k_l k_l} with Q^0 = Q and k_l = n + 1 - l, rather than a provable/refutable mathematical proposition. The definition itself is implemented as oneStepKron / iterKron in claims.lean, and its well-posedness, closure, quotient identity, and row-sum recurrence are formalized and proved in claim_3 (Lemma 3.3)."
+    },
+    {
+     "label": "Remark 3.13 (Physical networks and graph topologies with uniform resistance)",
+     "why": "Expository prose remark discussing engineering motivation (ideal electrical networks, EIT, power grids) and citing asymptotic/qualitative literature examples of graphs with uniform effective resistance (|alpha| = 2, symmetric trees, small-world networks, random geometric graphs, lattices); it contains no standalone formal theorem statement. The rigorous uniformity equivalence theorem itself is formalized and proved in claim_12 (Theorem 3.12)."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -506233,6 +506264,426 @@
    "reports": [],
    "result": null,
    "open": "证不出：卡在论文第 3 节的数值估计。论文先证 E ≤ [r^{(1+o(1))r/2−6/5}/n^{(1+o(1))(r+1)/2−6/5}]^N，再用 (r+1)/2−6/5 ≥ 3/10 与 r≤n 得到结论；其中 ∏ 上每项 <1 依赖凸函数 f(α)=α((r+1)log n−r log r)/2−log α+log(r/n) 在端点 (log n)^{-2} 与 (1−ε/2)/(r+1) 都 <0，论文只写「both conditions hold for all sufficiently large n」，没有给出显式下界，无法在 Lean 里完成。另缺：Mathlib 没有 K_p(n,r) 独立族的概率模型与一阶矩估计。反例试过：这是期望值的渐近上界，有限 n 没有确定真值，无法用暴力反例；小 n 时 p 可能超过 1，命题本身只在渐近意义下有意义。"
+  },
+  "A3629.claim_1": {
+   "id": "A3629.claim_1",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Lemma 2.1 (Structural Properties of Kron Reduction)",
+   "original": "Let $Q \\in \\mathbb{R}^{n \\times n}$ be a symmetric irreducible loopy Laplacian matrix and let $\\alpha$ be a proper subset of $\\mathcal{I}_{n}$ with $|\\alpha| \\geq 2$. Then the following statements hold: 1) Existence: The Kron-reduced matrix $Q_{\\mathrm{red}} = Q/Q(\\alpha,\\alpha)$ is well defined. 2) Closure: If $Q$ is a symmetric loopy, strictly loopy, or loop-less Laplacian matrix, respectively, then $Q_{\\mathrm{red}}$ is a symmetric loopy, strictly loopy, or loop-less Laplacian matrix, respectively. 3) Accompanying matrix: The accompanying matrix $Q_{\\mathrm{ac}} \\triangleq -Q[\\alpha,\\alpha)Q(\\alpha,\\alpha)^{-1} \\in \\mathbb{R}^{|\\alpha| \\times (n-|\\alpha|)}$ is nonnegative. If the subgraph among the interior nodes is connected and each boundary node is adjacent to at least one interior node, then $Q_{\\mathrm{ac}}$ is positive. If additionally, $Q \\equiv L$ is a loop-less Laplacian, then $Q_{\\mathrm{ac}} = L_{\\mathrm{ac}} \\triangleq -L[\\alpha,\\alpha)L(\\alpha,\\alpha)^{-1}$ is column stochastic.",
+   "plain": "For any symmetric irreducible loopy Laplacian Q in R^{n x n} (symmetric, nonpositive off-diagonals, nonnegative row sums, connected underlying simple graph graphOf Q) and any proper subset alpha of Fin n with |alpha| >= 2: (1) the interior principal block Q(alpha, alpha) = subMat Q alpha^c alpha^c is nonsingular (IsUnit det), so the Schur complement schurComp Q alpha = Q / Q(alpha, alpha) is well defined; (2) schurComp Q alpha is a symmetric loopy Laplacian, and preserves strict loopiness (at least one positive row sum) and loop-lessness (all row sums zero); (3) the accompanying matrix acMat Q alpha = -Q[alpha, alpha) Q(alpha, alpha)^{-1} is entrywise nonnegative, entrywise strictly positive if the induced interior subgraph graphOf (subMat Q alpha^c alpha^c) is connected and every boundary node is adjacent to at least one interior node, and column stochastic (each column sums to 1, together with nonnegativity) when Q is loop-less.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_2": {
+   "id": "A3629.claim_2",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Lemma 3.1 (Properties of augmented Laplacian)",
+   "original": "Consider the symmetric and irreducible strictly loopy Laplacian $Q \\in \\mathbb{R}^{n \\times n}$ and the corresponding augmented Laplacian matrix $\\widehat{Q} \\in \\mathbb{R}^{(n+1) \\times (n+1)}$ defined in (3.1). The following statements hold: 1) Algebraic properties: $\\widehat{Q}$ is an irreducible and symmetric loop-less Laplacian matrix. 2) Spectral properties: The eigenvalues of $Q$ and $\\widehat{Q}$ interlace each other: $0 = \\lambda_{1}(\\widehat{Q}) < \\lambda_{1}(Q) \\leq \\lambda_{2}(\\widehat{Q}) \\leq \\lambda_{2}(Q) \\leq \\dots \\leq \\lambda_{n}(\\widehat{Q}) \\leq \\lambda_{n}(Q) \\leq \\lambda_{n+1}(\\widehat{Q})$. 3) Kron reduction: Consider the strictly loopy Laplacian $Q_{\\mathrm{red}} = Q/Q(\\alpha,\\alpha)$ and the loop-less Laplacian $\\widehat{Q}_{\\mathrm{red}} \\triangleq \\widehat{Q}/\\widehat{Q}(\\{\\alpha,n+1\\},\\{\\alpha,n+1\\})$, both obtained by Kron reduction of the interior nodes $\\mathcal{I}_{n} \\setminus \\alpha$. Then the diagram commutes; equivalently, $\\widehat{Q}_{\\mathrm{red}}$ is the augmented Laplacian associated to $Q_{\\mathrm{red}}$.",
+   "plain": "Under Section 3's standing labeling alpha = I_k with 2 <= k < n and a symmetric irreducible strictly loopy Laplacian Q in R^{n x n}: (1) augmentedLaplacian Q in R^{(n+1) x (n+1)} is an irreducible symmetric loop-less Laplacian; (2) arranging eigenvalues in ascending order via eigAsc (reversing Mathlib's antitone eigenvalues0), 0 = lambda_1(Q_hat) < lambda_1(Q) and lambda_r(Q_hat) <= lambda_r(Q) <= lambda_{r+1}(Q_hat) for every r in Fin n; (3) kronRedAug Q = Q_hat / Q_hat({alpha, n+1}, {alpha, n+1}) equals augmentedLaplacian (kronRed Q). Note on printed eq. (3.2): the bottom-right block prints \\sum_{i=1}^{n} A_{red}[i,i] instead of \\sum_{i \\in \\alpha} A_{red}[i,i] (an out-of-bounds index typo, since A_{red} is |alpha| x |alpha|); the immediately preceding sentence and commutative diagram state that Q_hat_{red} is the augmented Laplacian of Q_{red}, which is what kronRedAug = augmentedLaplacian (kronRed Q) formalizes.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_3": {
+   "id": "A3629.claim_3",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Lemma 3.3 (Properties of iterative Kron reduction)",
+   "original": "Consider the matrix sequence $\\{Q^{\\ell}\\}_{\\ell=1}^{n-|\\alpha|}$ defined via iterative Kron reduction in equation (3.3). The following statements hold: 1) Well-posedness: Each matrix $Q^{\\ell}$, $\\ell \\in \\{1,\\dots,n-|\\alpha|\\}$, is well defined, and the classes of loopy, strictly loopy, and loop-less Laplacian matrices are closed throughout the iterative Kron reduction. 2) Quotient property: The Kron-reduced matrix $Q_{\\mathrm{red}} = Q/Q(\\alpha,\\alpha)$ can be obtained by iterative reduction of all interior nodes $k_{\\ell} \\in \\mathcal{I}_{n} \\setminus \\alpha$, that is, $Q_{\\mathrm{red}} \\equiv Q^{n-|\\alpha|}$. 3) Diagonal dominance: The $i$th row sum of $Q^{\\ell}$, $i \\in \\{1,\\dots,n-\\ell\\}$, is given by $\\sum_{j=1}^{n-\\ell} Q^{\\ell}_{ij} = A_{ii}^{\\ell} = A_{ii}^{\\ell-1}$ if $A^{\\ell-1}_{k_{\\ell}k_{\\ell}} = 0$, and $A_{ii}^{\\ell-1} + A^{\\ell-1}_{ik_{\\ell}}(1 - L^{\\ell-1}_{k_{\\ell}k_{\\ell}}/(L^{\\ell-1}_{k_{\\ell}k_{\\ell}} + A^{\\ell-1}_{k_{\\ell}k_{\\ell}}))$ if $A^{\\ell-1}_{k_{\\ell}k_{\\ell}} > 0$.",
+   "plain": "Under Section 3's standing assumptions (2 <= k < n, Q a symmetric irreducible loopy Laplacian of order n) and the iterative Kron reduction sequence iterKron l Q (eliminating the last node index n - l in 0-based Fin (n - (l - 1)), matching 1-based k_l = n + 1 - l): (1) for every l in {1, ..., n - k}, the pivot entry Q^{l-1}_{k_l, k_l} is strictly positive (hence nonzero, making Q^l well defined), and iterKron l Q preserves the loopy, strictly loopy, and loop-less Laplacian classes; (2) kronRed Q equals iterKron (n - k) Q (up to the canonical index cast Fin k = Fin (n - (n - k))); (3) for every l in {1, ..., n - k} and every i in Fin (n - l), the i-th row sum of Q^l equals its self-loop weight A^l_{ii} = adjOf Q^l i i and satisfies the exact two-case recurrence (3.5), where the denominator L^{l-1}_{k_l k_l} + A^{l-1}_{k_l k_l} equals the strictly positive pivot Q^{l-1}_{k_l k_l}.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_4": {
+   "id": "A3629.claim_4",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Theorem 3.4 (Topological Properties of Kron Reduction)",
+   "original": "Let $G$, $G_{\\mathrm{red}}$, and $\\widehat{G}$ be the undirected weighted graphs associated to $Q$, $Q_{\\mathrm{red}} = Q/Q(\\alpha,\\alpha)$, and the augmented loopy Laplacian $\\widehat{Q}$, respectively. The following statements hold: 1) Edges: Two nodes $i,j \\in \\alpha$ are connected by an edge in $G_{\\mathrm{red}}$ if and only if there is a path from $i$ to $j$ in $G$ whose nodes all belong to $\\{i,j\\} \\cup (\\mathcal{I}_{n} \\setminus \\alpha)$. 2) Self-loops: A node $i \\in \\alpha$ features a self-loop in $G_{\\mathrm{red}}$ if and only if there is a path from $i$ to the grounded node $n+1$ in $\\widehat{G}$ whose nodes all belong to $\\{i\\} \\cup (\\mathcal{I}_{n} \\setminus \\alpha)$. Equivalently, a node $i \\in \\alpha$ features a self-loop in $G_{\\mathrm{red}}$ if and only if $i$ features a self-loop in $G$ or there is a path from $i$ to a loopy interior node $j \\in \\mathcal{I}_{n} \\setminus \\alpha$ whose nodes all belong to $\\{i,j\\} \\cup (\\mathcal{I}_{n} \\setminus \\alpha)$. 3) Reduction of connected components: If the interior nodes $\\beta \\subseteq \\mathcal{I}_{n} \\setminus \\alpha$ form a connected subgraph of $G$, then the boundary nodes $\\bar{\\alpha} \\subseteq \\alpha$ adjacent to $\\beta$ in $G$ form a clique in $G_{\\mathrm{red}}$. Moreover, if one node in $\\beta$ features a self-loop in $G$, then all boundary nodes adjacent to $\\beta$ in $G$ feature self-loops in $G_{\\mathrm{red}}$.",
+   "plain": "Under Section 3's standing assumptions (2 <= k < n, symmetric irreducible loopy Laplacian Q): (1) distinct boundary nodes i, j in Fin k are adjacent in graphOf (kronRed Q) iff there is a simple path (Walk.IsPath) from i to j in graphOf Q whose vertices all lie in {i, j} union interior nodes; (2) a boundary node i has a positive self-loop adjOf (kronRed Q) i i > 0 iff there is a simple path in graphOf (augmentedLaplacian Q) from i to the grounded node Fin.last n whose non-grounded vertices lie in {i} union interior nodes, and equivalently iff i has a self-loop in G or there is a simple path in G from i to some loopy interior node j whose vertices lie in {i, j} union interior nodes (note on printed wording: the text writes 'path from i to the grounded node n+1 in G_hat whose nodes all belong to {i} union (I_n \\ alpha)', omitting the endpoint n+1 itself; including Fin.last n in the support condition is the only non-vacuous reading consistent with the next sentence); (3) for any subset beta of interior nodes inducing a connected subgraph of G, all distinct boundary nodes adjacent to beta are adjacent in G_red (forming a clique), and if any node in beta has a self-loop in G, every boundary node adjacent to beta has a self-loop in G_red.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_5": {
+   "id": "A3629.claim_5",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Theorem 3.5 (Spectral Properties of Kron Reduction)",
+   "original": "The following statements hold for the spectrum of the Kron-reduced matrix $Q_{\\mathrm{red}} = Q/Q(\\alpha,\\alpha)$: 1) Spectral interlacing: For any $r \\in \\mathcal{I}_{|\\alpha|}$ it holds that $\\lambda_{r}(Q) \\leq \\lambda_{r}(Q_{\\mathrm{red}}) \\leq \\lambda_{r}(Q[\\alpha,\\alpha]) \\leq \\lambda_{r+n-|\\alpha|}(Q)$. 2) Effect of self-loops: Specifically, for any $r \\in \\mathcal{I}_{|\\alpha|}$ it holds that $\\lambda_{r}(L_{\\mathrm{red}}) + \\max_{i \\in \\alpha} \\{ A_{\\mathrm{red}}[i,i] \\} \\geq \\lambda_{r}(L) + \\min_{i \\in \\mathcal{I}_{n}} \\{ A_{ii} \\}$ and $\\lambda_{r}(L_{\\mathrm{red}}) + \\min_{i \\in \\mathcal{I}_{|\\alpha|}} \\{ A_{\\mathrm{red}}[i,i] \\} \\leq \\lambda_{r+n-|\\alpha|}(L) + \\max_{i \\in \\mathcal{I}_{n}} \\{ A_{ii} \\}$.",
+   "plain": "Under Section 3's standing assumptions (2 <= k < n, symmetric irreducible loopy Laplacian Q), with ascending eigenvalues eigAsc and loop-less Laplacians L = looplessOf Q and L_red = looplessOf (kronRed Q): for every r in Fin k, (1) eigAsc Q r <= eigAsc (kronRed Q) r <= eigAsc (blockAA Q) r <= eigAsc Q (r + n - k); (2) eigAsc L_red r + max_{i in Fin k} A_red[i,i] >= eigAsc L r + min_{i in Fin n} A_{ii} and eigAsc L_red r + min_{i in Fin k} A_red[i,i] <= eigAsc L (r + n - k) + max_{i in Fin n} A_{ii}, using Finset.sup' and Finset.inf' on the nonempty finite types Fin k and Fin n.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_6": {
+   "id": "A3629.claim_6",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Lemma 3.6 (Spectral Interlacing Property)",
+   "original": "Let $A$ be a Hermitian positive semidefinite matrix of order $n$ and let $\\beta$ be a non-empty proper subset of $\\mathcal{I}_{n}$ such that $A[\\beta,\\beta]$ is nonsingular. Then for any $r \\in \\mathcal{I}_{n-|\\beta|}$, it holds that $\\lambda_{r}(A) \\leq \\lambda_{r}(A/A[\\beta,\\beta]) \\leq \\lambda_{r}(A(\\beta,\\beta)) \\leq \\lambda_{r+|\\beta|}(A)$.",
+   "plain": "For any complex n x n Hermitian positive semidefinite matrix A (formalized via IsHermitianPSD A: A.IsHermitian and Re(x^* A x) >= 0 for all x in Fin n -> C, equivalent to standard Hermitian PSD since x^* A x is real) and any nonempty proper subset beta of Fin n such that subMat A beta beta is nonsingular (IsUnit det): the Schur complement S = A / A[beta, beta] = subMat A beta^c beta^c - subMat A beta^c beta * (subMat A beta beta)^{-1} * subMat A beta beta^c and the principal submatrix subMat A beta^c beta^c are Hermitian, and for every r in Fin (card beta^c), their ascending eigenvalues satisfy eigAsc A r <= eigAsc S r <= eigAsc (subMat A beta^c beta^c) r <= eigAsc A (r + |beta|).",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_7": {
+   "id": "A3629.claim_7",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Theorem 3.7 (Algebraic Properties of Kron Reduction)",
+   "original": "Consider the Kron-reduced matrix $Q_{\\mathrm{red}}$ and the accompanying matrices $Q_{\\mathrm{ac}} = -Q[\\alpha,\\alpha)Q(\\alpha,\\alpha)^{-1}$ and $L_{\\mathrm{ac}} = -L[\\alpha,\\alpha)L(\\alpha,\\alpha)^{-1}$ defined in Lemma 2.1. The following statements hold: 1) Closure of irreducibility: If $Q$ is irreducible, then $Q_{\\mathrm{red}}$ is irreducible. 2) Monotonicity of elements: For all $i,j \\in \\alpha$ it holds that $Q_{\\mathrm{red}}[i,j] \\leq Q[\\alpha,\\alpha][i,j]$. Equivalently, $A_{\\mathrm{red}}[i,j] \\geq A[\\alpha,\\alpha][i,j]$ for all $i,j \\in \\alpha$. 3) Effect of self-loops I: Define $\\Delta_{i} \\triangleq A_{ii} \\geq 0$, for $i \\in \\mathcal{I}_{n}$, so that loopy and loop-less Laplacians $Q$ and $L$ are related by $Q = L + \\mathrm{diag}(\\{\\Delta_{i}\\}_{i \\in \\mathcal{I}_{n}})$. Then the Kron-reduced matrix takes the form $Q_{\\mathrm{red}} = L/L(\\alpha,\\alpha) + \\mathrm{diag}(\\{\\Delta_{i}\\}_{i \\in \\alpha}) + S$, where $S = L_{\\mathrm{ac}}(I_{n-|\\alpha|} + \\mathrm{diag}(\\{\\Delta_{i}\\}_{i \\in \\mathcal{I}_{n}\\setminus\\alpha}) L(\\alpha,\\alpha)^{-1})^{-1} \\mathrm{diag}(\\{\\Delta_{i}\\}_{i \\in \\mathcal{I}_{n}\\setminus\\alpha}) L_{\\mathrm{ac}}^{T}$ is a symmetric nonnegative $|\\alpha| \\times |\\alpha|$ matrix. Furthermore, the reduced self-loops satisfy $A_{\\mathrm{red}}[i,i] = \\Delta_{i} + \\sum_{j=1}^{n-|\\alpha|} Q_{\\mathrm{ac}}[i,j] \\Delta_{|\\alpha|+j}$ for $i \\in \\alpha$. 4) Effect of self-loops II: If the subgraph among the interior nodes $\\mathcal{I}_{n} \\setminus \\alpha$ is connected, each boundary node $\\alpha$ is connected to at least one interior node in $\\mathcal{I}_{n} \\setminus \\alpha$, and at least one of the interior nodes has a positively weighted self-loop, then $S$ and $Q_{\\mathrm{ac}}$ are both positive matrices.",
+   "plain": "Under Section 3's standing assumptions (2 <= k < n, symmetric irreducible loopy Laplacian Q), with L = looplessOf Q, D_alpha = diag(A_{ii} for i in boundary), D_beta = diag(A_{jj} for j in interior), and S = kronAc L * (1 + D_beta * (blockBB L)^{-1})^{-1} * D_beta * (kronAc L)^T: (1) kronRed Q is an irreducible loopy Laplacian; (2) for all i, j in Fin k, kronRed Q i j <= blockAA Q i j and adjOf (kronRed Q) i j >= blockAA (adjOf Q) i j; (3) kronRed Q = kronRed L + D_alpha + S, the factor (1 + D_beta * (blockBB L)^{-1}) is nonsingular (IsUnit det), S is symmetric and entrywise nonnegative, and adjOf (kronRed Q) i i = Delta_i + sum_j kronAc Q i j * Delta_{k+j} for all i in Fin k; (4) if the interior subgraph graphOf (blockBB Q) is connected, every boundary node is adjacent in graphOf Q to some interior node, and at least one interior node has positive self-loop, then S and kronAc Q are entrywise strictly positive.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_8": {
+   "id": "A3629.claim_8",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Lemma 3.8 (Sherman-Morrison Formula)",
+   "original": "Let $A,B \\in \\mathbb{C}^{n \\times n}$ and let $A$ be non-singular. If $A+B$ is nonsingular, then $(A+B)^{-1} = A^{-1} - A^{-1}(I + BA^{-1})^{-1}BA^{-1}$. If additionally $B = \\Delta \\cdot u v^{T}$ for $\\Delta \\in \\mathbb{R}$ and $u,v \\in \\mathbb{R}^{n}$, then $(A+\\Delta\\cdot u v^{T})^{-1} = A^{-1} - \\frac{\\Delta}{1 + \\Delta \\cdot v^{T}A^{-1}u}\\,A^{-1}u v^{T}A^{-1}$.",
+   "plain": "Sherman-Morrison formula, both printed identities. For any n in N and complex n x n matrices A, B: (1) if A and A + B are nonsingular (IsUnit det), then (A + B)^{-1} = A^{-1} - A^{-1} (I + B A^{-1})^{-1} B A^{-1}; (2) if additionally B = Delta * u v^T for real Delta in R and u, v in Fin n -> R (coerced canonically into C) with A + Delta u v^T nonsingular, then (A + Delta u v^T)^{-1} = A^{-1} - (Delta / (1 + Delta * v^T A^{-1} u)) * A^{-1} u v^T A^{-1}. Nonsingularity of A and A + B implies nonsingularity of I + B A^{-1} and nonvanishing of 1 + Delta * v^T A^{-1} u.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_9": {
+   "id": "A3629.claim_9",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Theorem 3.9 (Resistive Properties of Kron Reduction)",
+   "original": "Consider the Kron-reduced matrix $Q_{\\mathrm{red}} = Q/Q(\\alpha,\\alpha)$, the effective resistance matrix $R$, and the augmented Laplacian matrix $\\widehat{Q}$ defined in (3.1). The following statements hold: 1) Invariance under Kron reduction: The effective resistance $R_{ij}$ between any two boundary nodes $i,j \\in \\alpha$ is equal when computed from $Q$ or $Q_{\\mathrm{red}}$: $R_{ij} = (e_{i} - e_{j})^{T} Q^{\\dagger} (e_{i} - e_{j}) \\equiv (e_{i} - e_{j})^{T} Q_{\\mathrm{red}}^{\\dagger} (e_{i} - e_{j})$, $i,j \\in \\alpha$. 2) Invariance under augmentation: If $Q$ is a strictly loopy Laplacian, then the effective resistance $R_{ij}$ between any two nodes $i,j \\in \\mathcal{I}_{n}$ is equal when computed from $Q$ or $\\widehat{Q}$: $R_{ij} = (e_{i}-e_{j})^{T} Q^{-1} (e_{i}-e_{j}) \\equiv (e_{i}-e_{j})^{T} \\widehat{Q}^{\\dagger} (e_{i}-e_{j})$, $i,j \\in \\mathcal{I}_{n}$. 3) Effect of self-loops: If $Q$ is a strictly loopy Laplacian and $\\bar{R}_{ij} \\triangleq (e_{i}-e_{j})^{T} L^{\\dagger} (e_{i}-e_{j})$, $i,j \\in \\mathcal{I}_{n}$, is the effective resistance computed from the corresponding loop-less Laplacian $L$, then for all $i,j \\in \\mathcal{I}_{n}$ it holds that $R_{ij} \\leq \\bar{R}_{ij}$.",
+   "plain": "Under Section 3's standing assumptions (2 <= k < n, symmetric irreducible loopy Laplacian Q), defining moorePenrose M as the unique matrix satisfying the four Penrose equations (A X A = A, X A X = X, (A X)^T = A X, (X A)^T = X A) and effRes M i j = (e_i - e_j)^T (moorePenrose M) (e_i - e_j): (1) for all boundary nodes i, j in Fin k, effRes Q i j = effRes (kronRed Q) i j; (2) if Q is strictly loopy, then for all i, j in Fin n, effRes Q i j = (e_i - e_j)^T Q^{-1} (e_i - e_j) = effRes (augmentedLaplacian Q) (castSucc i) (castSucc j); (3) if Q is strictly loopy, then effRes Q i j <= effRes (looplessOf Q) i j for all i, j in Fin n.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_10": {
+   "id": "A3629.claim_10",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Lemma 3.10 (Alternative Derivation of the Effective Resistance)",
+   "original": "Let $L \\in \\mathbb{R}^{n \\times n}$ be a symmetric irreducible loop-less Laplacian matrix. Then for any $\\delta \\neq 0$, $(L + (\\delta/n)\\mathbf{1}_{n \\times n})^{-1} = L^{\\dagger} + (1/\\delta n)\\mathbf{1}_{n \\times n}$. Consider the matrix $R$ of effective resistances defined in (1.3). For $\\delta \\neq 0$ it holds that $R_{ij} = (e_{i}-e_{j})^{T} L^{\\dagger} (e_{i}-e_{j}) \\equiv (e_{i}-e_{j})^{T} (L + (\\delta/n)\\mathbf{1}_{n \\times n})^{-1} (e_{i}-e_{j})$, $i,j \\in \\mathcal{I}_{n}$. If further $n \\geq 3$, then by taking node $n$ as reference the following identity holds: $R_{ij} = (e_{i}-e_{j})^{T} L^{\\dagger} (e_{i}-e_{j}) \\equiv (e_{i}-e_{j})^{T} L(n,n)^{-1} (e_{i}-e_{j})$, $i,j \\in \\mathcal{I}_{n-1}$.",
+   "plain": "For any symmetric irreducible loop-less Laplacian L in R^{n x n} (irreducibility implies connected graph on Fin n, hence n >= 1): (1) for every delta != 0, L + (delta / n) * 1_{n x n} is nonsingular (IsUnit det) and its inverse equals moorePenrose L + (1 / (delta * n)) * 1_{n x n}; (2) for every delta != 0 and i, j in Fin n, effRes L i j = (e_i - e_j)^T (L + (delta / n) * 1_{n x n})^{-1} (e_i - e_j); (3) if n >= 3, the grounded (n-1) x (n-1) principal submatrix Lsub = L(n, n) (deleting the last node) is nonsingular and effRes L i j = (e_i - e_j)^T Lsub^{-1} (e_i - e_j) for all i, j in Fin (n - 1).",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_11": {
+   "id": "A3629.claim_11",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Lemma 3.11 (Impedance and Effective Resistance Matrix)",
+   "original": "Let $Q \\in \\mathbb{R}^{n \\times n}$ be a symmetric irreducible loopy Laplacian matrix. Consider the following three cases: 1) Loop-less case: Let $R \\in \\mathbb{R}^{n \\times n}$ be the matrix of effective resistances. Then for $i,j \\in \\mathcal{I}_{n}$, $Q^{\\dagger}[i,j] \\equiv L^{\\dagger}[i,j] = -\\frac{1}{2}(R_{ij} - \\frac{1}{n}\\sum_{k=1}^{n}(R_{ik} + R_{jk}) + \\frac{1}{n^{2}}\\sum_{k=1}^{n}\\sum_{\\ell=1}^{n} R_{k\\ell})$. 2) Strictly loopy case: Consider the grounded node with index $n+1$, the corresponding augmented Laplacian matrix $\\widehat{Q} \\in \\mathbb{R}^{(n+1) \\times (n+1)}$ defined in (3.1), and the corresponding matrix of effective resistances $R \\in \\mathbb{R}^{(n+1) \\times (n+1)}$. Then $\\widehat{Q}^{\\dagger}[i,j] = -\\frac{1}{2}(R_{ij} - \\frac{1}{n+1}\\sum_{k=1}^{n+1}(R_{ik}+R_{jk}) + \\frac{1}{(n+1)^{2}}\\sum_{k=1}^{n+1}\\sum_{\\ell=1}^{n+1} R_{k\\ell})$ for $i,j \\in \\mathcal{I}_{n+1}$, and $Q^{-1}[i,j] = \\frac{1}{2}(R[i,n+1] + R[j,n+1] - R[i,j])$ for $i,j \\in \\mathcal{I}_{n}$. 3) Kron reduced case: The identities (3.14), (3.15), and (3.16) also hold when $Q^{\\dagger}$, $\\widehat{Q}^{\\dagger}$, and $Q^{-1}$ on the left-hand sides are replaced by $Q_{\\mathrm{red}}^{\\dagger}$, $\\widehat{Q}_{\\mathrm{red}}^{\\dagger}$, and $Q_{\\mathrm{red}}^{-1}$, respectively, and $n$ on the right-hand sides is replaced by $|\\alpha|$.",
+   "plain": "For any symmetric irreducible loopy Laplacian Q in R^{n x n}: (1) if Q is loop-less, moorePenrose Q i j is given by formula (3.14) in terms of effRes Q; (2) if Q is strictly loopy, moorePenrose (augmentedLaplacian Q) i j is given by (3.15) on Fin (n + 1) and Q^{-1} i j = (1/2)(R(i, n+1) + R(j, n+1) - R(i, j)) (3.16) on Fin n, where R = effRes (augmentedLaplacian Q); (3) for any boundary set alpha = I_k with 2 <= k < n, the same three identities hold for moorePenrose (kronRed Q), moorePenrose (kronRedAug Q), and (kronRed Q)^{-1} using the original network's effective resistances restricted to alpha (respectively alpha union {n+1}) with n replaced by k.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_12": {
+   "id": "A3629.claim_12",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Theorem 3.12 (Equivalence of Uniformity in Effective Resistance and Kron Reduction)",
+   "original": "Consider the Kron-reduced Laplacian $Q_{\\mathrm{red}} = Q/Q(\\alpha,\\alpha)$ and the corresponding adjacency matrix $A_{\\mathrm{red}}$. Loop-less case: Let $R \\in \\mathbb{R}^{n \\times n}$ be the matrix of effective resistances. Then the following two statements are equivalent: 1) there is $r>0$ such that $R_{ij} = r$ for all distinct $i,j \\in \\alpha$; 2) there is $a>0$ such that $A_{\\mathrm{red}}[i,j] = a>0$ for all distinct $i,j \\in \\alpha$. If both 1) and 2) are true, then $r = \\frac{2}{|\\alpha| a}$. Strictly loopy case: Consider additionally the grounded node $n+1$ and the augmented Laplacian matrices $\\widehat{Q}$ and $\\widehat{Q}_{\\mathrm{red}}$, and let $R \\in \\mathbb{R}^{(n+1) \\times (n+1)}$ be the matrix of effective resistances in the augmented network. Then the following two statements are equivalent: 3) there is $r>0$ such that $R_{ij} = r$ for all distinct $i,j \\in \\alpha$, and there is $g>0$ such that $R[i,n+1] = g$ for all $i \\in \\alpha$; 4) there are $a>0$ and $b \\geq 0$ such that $A_{\\mathrm{red}}[i,j] = a>0$ and $A_{\\mathrm{red}}[i,i] = b \\geq 0$ for all distinct $i,j \\in \\alpha$. If both 3) and 4) are true, then $r = \\frac{2}{|\\alpha| a + b}$ and $g = \\frac{a+b}{b(a|\\alpha|+b)}$.",
+   "plain": "Under Section 3's standing assumptions (2 <= k < n, symmetric irreducible loopy Laplacian Q): in the loop-less case, uniformity of boundary effective resistances (exists r > 0 with effRes Q i j = r for all distinct i, j in Fin k) is equivalent to uniformity of reduced off-diagonal edge weights (exists a > 0 with adjOf (kronRed Q) i j = a for all distinct i, j in Fin k), and whenever both hold, r = 2 / (k * a). In the strictly loopy case, uniformity of both boundary-to-boundary effective resistances (r > 0) and boundary-to-ground effective resistances (g > 0) in augmentedLaplacian Q is equivalent to uniformity of reduced edge weights (a > 0) and reduced self-loops (b >= 0, which is automatically > 0 because kronRed Q is strictly loopy by Lemma 2.1(2)), and whenever both hold, r = 2 / (k * a + b) and g = (a + b) / (b * (a * k + b)).",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_13": {
+   "id": "A3629.claim_13",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Lemma 3.14 (Uniform Laplacian Matrices and their Inverses)",
+   "original": "Let $a>0$ and $b \\geq 0$ and consider the loopy $(n \\times n)$-dimensional Laplacian matrix $Q \\triangleq a(n I_{n} - \\mathbf{1}_{n \\times n}) + b I_{n}$ corresponding to a complete graph with $n$ nodes, uniform positive edge weights $a>0$ between any two distinct nodes, and nonnegative and uniform self-loops $b \\geq 0$ attached to every node. The following statements hold: 1) For zero self-loops $b=0$, the pseudo inverse of $Q$ is the loop-less Laplacian $Q^{\\dagger} = \\frac{1}{n^{2}a^{2}} \\cdot Q = \\frac{1}{n^{2}a} \\cdot (n I_{n} - \\mathbf{1}_{n \\times n})$. 2) For positive self-loops $b>0$, the inverse of $Q$ is the positive matrix $Q^{-1} = -\\frac{a}{b(an+b)}(n I_{n} - \\mathbf{1}_{n \\times n}) + \\frac{1}{b} I_{n}$. 3) Consider the augmented Laplacian $\\widehat{Q}$ defined in (3.1) and given as $\\begin{bmatrix} a(n I_{n} - \\mathbf{1}_{n}) + b I_{n} & -b\\mathbf{1}_{n} \\\\ -b\\mathbf{1}_{n}^{T} & n \\cdot b \\end{bmatrix}$. The pseudo inverse of $\\widehat{Q}$ is given by the (augmented) loop-less Laplacian $\\widehat{Q}^{\\dagger} = \\begin{bmatrix} c(n I_{n} - \\mathbf{1}_{n}) + d I_{n} & -d\\mathbf{1}_{n} \\\\ -d\\mathbf{1}_{n}^{T} & n \\cdot d \\end{bmatrix}$, where $d = 1/(b(n+1)^{2})$ and $c = -d \\cdot (a - (n+2)b)/(an+b)$.",
+   "plain": "For any n >= 1 (matching a graph with n nodes, I_n = {1, ..., n}, and preventing n = 0 division-by-zero), a > 0, and uniformLaplacian n a b = a * (n I_n - 1_{n x n}) + b I_n: (1) for b = 0, moorePenrose Q = (1 / (n^2 a^2)) * Q = (1 / (n^2 a)) * (n I_n - 1_{n x n}); (2) for b > 0, Q is nonsingular (IsUnit det), Q^{-1} = -(a / (b(an + b))) * (n I_n - 1_{n x n}) + (1/b) I_n, and every entry of Q^{-1} is strictly positive; (3) for b > 0, moorePenrose (augmentedLaplacian (uniformLaplacian n a b)) = augmentedLaplacian (uniformLaplacian n c d) with d = 1 / (b(n+1)^2) and c = -d * (a - (n+2)b) / (an + b). Notes on printed part 3): the display writes 1_n inside n I_n - 1_n (dimension typo for 1_{n x n}) and references (3.1), which is defined for strictly loopy Laplacians (hence b > 0, as also required by d = 1/(b(n+1)^2)).",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3629.claim_14": {
+   "id": "A3629.claim_14",
+   "form": "A3629",
+   "paper": "1102.2950",
+   "user": "shittass",
+   "label": "Theorem 3.15 (Perturbation of the Interior Network)",
+   "original": "Consider the Kron-reduced matrix $Q_{\\mathrm{red}} = Q/Q(\\alpha,\\alpha)$, the accompanying matrix $Q_{\\mathrm{ac}} = -Q[\\alpha,\\alpha)Q(\\alpha,\\alpha)^{-1}$, and a symmetric rank one perturbation $W \\triangleq \\Delta \\cdot (e_{i+|\\alpha|} - e_{j+|\\alpha|})(e_{i+|\\alpha|} - e_{j+|\\alpha|})^{T}$ for distinct $i,j \\in \\mathcal{I}_{n-|\\alpha|}$ and such that the perturbed matrix $\\tilde{Q} \\triangleq Q + W$ remains an irreducible loopy Laplacian. The following statements hold: 1) Algebraic perturbation: $Q_{\\mathrm{red}}$ undergoes the rank one perturbation $\\tilde{Q}_{\\mathrm{red}} \\triangleq \\tilde{Q}/\\tilde{Q}(\\alpha,\\alpha) \\equiv Q_{\\mathrm{red}} + \\frac{Q_{\\mathrm{ac}}(e_{i}-e_{j})\\Delta(e_{i}-e_{j})^{T}Q_{\\mathrm{ac}}^{T}}{1 + \\Delta \\cdot R_{\\mathrm{int}}[i,j]}$, where $R_{\\mathrm{int}}[i,j] \\triangleq (e_{i}-e_{j})^{T} Q(\\alpha,\\alpha)^{-1} (e_{i}-e_{j}) \\geq 0$. 2) Resistive perturbation: Let $R$ and $\\tilde{R}$ be the matrices of effective resistances corresponding to $Q$ and $\\tilde{Q}$, respectively. For any $k,\\ell \\in \\mathcal{I}_{n}$ it holds that $\\tilde{R}_{k\\ell} = R_{k\\ell} - \\frac{\\Delta}{1 + \\Delta \\cdot R_{i+|\\alpha|,|j+\\alpha|}} \\|(e_{k}-e_{\\ell})^{T} Q^{\\dagger} (e_{i+|\\alpha|} - e_{j+|\\alpha|})\\|_{2}^{2}$. If $\\Delta > 0$ (respectively $\\Delta < 0$) then $\\tilde{R}_{k\\ell} \\leq R_{k\\ell}$ (respectively $\\tilde{R}_{k\\ell} \\geq R_{k\\ell}$).",
+   "plain": "Under Section 3's standing assumptions (2 <= k < n, symmetric irreducible loopy Laplacian Q), distinct interior indices i, j in Fin (n - k), and real Delta such that Qtilde = Q + Delta * w w^T (with w = e_{k+i} - e_{k+j}) remains an irreducible loopy Laplacian: (1) Rint = u^T Q(alpha, alpha)^{-1} u >= 0 (where u = e_i - e_j in Fin (n - k) -> R) and kronRed Qtilde = kronRed Q + (Delta / (1 + Delta * Rint)) * (kronAc Q * u)(kronAc Q * u)^T; (2) for all p, q in Fin n, effRes Qtilde p q = effRes Q p q - (Delta / (1 + Delta * effRes Q (k+i) (k+j))) * ((e_p - e_q)^T (moorePenrose Q) w)^2, with effRes Qtilde p q <= effRes Q p q whenever Delta > 0 and effRes Qtilde p q >= effRes Q p q whenever Delta < 0. Note: both denominators 1 + Delta * Rint and 1 + Delta * R_{k+i, k+j} are strictly positive because Q and Qtilde are irreducible loopy Laplacians (no division-by-zero); printed eq. (3.21) has a stray vertical bar R_{i+|alpha|, |j+alpha|} for R_{i+|alpha|, j+|alpha|}.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3629,
+    "at": "2026-12-14T08:38:45Z",
+    "module": "Audit.A3629",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
   }
  }
 }
