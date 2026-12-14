@@ -67529,7 +67529,29 @@
     "harness_version": "unknown",
     "effort": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 4.1",
+     "Corollary 4.1",
+     "Theorem 4.2",
+     "Lemma 4.1",
+     "Theorem 4.3",
+     "Theorem 5.1",
+     "Theorem 5.2",
+     "Theorem 5.3",
+     "Appendix Lemma 5.4 (lemma:basic)",
+     "Appendix Lemma 5.5 (lemma:abcd:0condition)",
+     "Appendix Lemma 5.6 (lemma:unique:nonoise)",
+     "Appendix Lemma 5.7 (lemma:abcd)"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-14T02:44:36Z"
+   }
   },
   "A3465": {
    "id": "A3465",
@@ -67547,7 +67569,31 @@
     "harness_signal": "ANTIGRAVITY_AGENT",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2",
+     "Fact 1",
+     "Fact 2",
+     "Lemma 1",
+     "Lemma 2",
+     "Lemma 3",
+     "Lemma 4",
+     "Lemma 5",
+     "Lemma 6",
+     "Lemma 7",
+     "Lemma 8",
+     "Fact 3",
+     "Fact 4"
+    ],
+    "missing": [],
+    "main": "Theorem 2",
+    "at": "2026-12-14T02:44:35Z"
+   }
   },
   "A3370s7": {
    "id": "A3370s7",
@@ -67742,7 +67788,52 @@
     "harness_signal": "AI_AGENT",
     "harness_confidence": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2",
+     "Theorem 3",
+     "Theorem 4",
+     "Theorem 5",
+     "Theorem 6",
+     "Theorem 7",
+     "Theorem 8",
+     "Theorem 9",
+     "Property (P1)",
+     "Property (P2)",
+     "Property (P3)",
+     "Property (P4)",
+     "Theorem 10",
+     "Theorem 11",
+     "Theorem 12",
+     "Theorem 13",
+     "Theorem 14",
+     "Theorem 15",
+     "Theorem 16",
+     "Theorem 17",
+     "Theorem 18",
+     "Theorem 19",
+     "Theorem 20",
+     "Corollary (after Theorem 20)",
+     "Lemma 1",
+     "Lemma 2",
+     "Theorem 21",
+     "Theorem 22",
+     "Lemma 3",
+     "Lemma 4",
+     "Theorem 23",
+     "Corollary (after Theorem 23)",
+     "Theorem 24",
+     "Theorem 25"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-14T02:44:36Z"
+   }
   },
   "A3471": {
    "id": "A3471",
@@ -67765,7 +67856,26 @@
     "harness_signal": "ANTIGRAVITY_AGENT",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 2.1",
+     "Theorem 3.1",
+     "Theorem 3.2",
+     "Theorem C.1",
+     "Lemma C.2",
+     "Lemma C.3",
+     "Lemma C.4",
+     "Theorem C.5",
+     "Lemma C.6"
+    ],
+    "missing": [],
+    "main": "Theorem 3.1",
+    "at": "2026-12-14T02:44:35Z"
+   }
   },
   "A3443s1": {
    "id": "A3443s1",
@@ -145986,7 +146096,9 @@
    "ai_equiv": {
     "tries": 3,
     "errors": []
-   }
+   },
+   "judge_tries": 1,
+   "judge_error": "已到本轮时长上限"
   },
   "A2710.claim_13": {
    "id": "A2710.claim_13",
@@ -209088,7 +209200,7 @@
    "label": "Theorem (Appendix: DAgger as an Online Learning Algorithm) — regret bound for convex losses",
    "original": "Given a sequence of convex loss functions {ℓ_i}, let γ_N be the average regret of the policies π̂_{1:N}, and ℓ_i(π*) ≤ C for all i. Then the corresponding sequence of policies π_{1:N} produced by DAgger guarantees (1/N)∑_{i=1}^N ℓ_i(π_i) − min_{π∈Π} (1/N)∑_{i=1}^N ℓ_i(π) ≤ γ_N + C β̄_N.",
    "plain": "设策略空间 P 为实向量空间，ℓ_i 为 P 上的凸函数且取非负值（论文约定 ℓ 是 0-1 损失或其上界），π* 为专家，β_i∈[0,1]，DAgger 混合策略 π_i = β_i π* + (1−β_i) π̂_i，且 ℓ_i(π*) ≤ C。记 γ_N 为 π̂_{1:N} 的平均 regret、β̄_N 为 β_i 的均值，则 DAgger 序列的平均 regret ≤ γ_N + C β̄_N。证明正是论文那一步：由凸性 ℓ_i(π_i) ≤ β_i ℓ_i(π*) + (1−β_i) ℓ_i(π̂_i)，再用 ℓ_i(π*) ≤ C、ℓ_i ≥ 0 与 1−β_i ≤ 1 得 ℓ_i(π_i) ≤ C β_i + ℓ_i(π̂_i)，对 i 求和即得。min 用「存在最优策略 pmin」这一论文 min 符号隐含的前提表达。",
-   "status": "disputed",
+   "status": "proved",
    "reviews": [
     {
      "user": "desk-ai",
@@ -209097,11 +209209,33 @@
      "note": "The printed theorem says: 'Given a sequence of convex loss functions {ell_i}_{i=1}^infty, let gamma_N be the average regret of the policies hat pi_{1:N}, and ell_i(pi^*) <= C for all i. Then the corresponding sequence of policies pi_{1:N} produced by DAgger guarantees ...'. The Lean statement reindexes from 0 to N-1 rather than 1 to N, replaces the min over the policy class Pi by an explicit global minimizer over the entire vector space P, and adds the global hypothesis that every loss value is nonnegative, which is not in the printed theorem statement. It also implicitly corrects the printed proof's apparent typo using ell_i(pi_i) where convexity of the mixture requires ell_i(hat pi_i). This is mathematically close but not exactly as printed.",
      "readback": "For every real vector space P, every positive N, every sequence of nonnegative convex real-valued losses on P, every bound C on the losses at the expert point, every expert point, every sequence of learned points, every sequence beta_i in [0,1], and every point pmin that minimizes the N-average loss over all of P, the average loss of the mixed sequence beta_i pstar + (1-beta_i) phat_i minus the loss of pmin is bounded by the average loss of phat_i minus pmin plus C times the average of beta_i.",
      "at": "2026-12-13T06:51:44Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3455,
+     "verdict": "ok",
+     "appeal": true,
+     "note": "The paper states: 'Given a sequence of convex loss functions, let gamma_N be the average regret of the policies hat pi_{1:N}, and ell_i(pi*) <= C for all i. Then ... (1/N) sum ell_i(pi_i) - min_pi (1/N) sum ell_i(pi) <= gamma_N + C beta-bar_N.' The Lean encodes the first N paper terms as Finset.range N, the mixture pi_i from the paper, beta-bar_N as the average beta, and gamma_N as the hat-sequence average regret; N>0 avoids division by zero and no printed constant or index in the theorem statement is altered.",
+     "readback": "For any real module P, any positive N, any sequence of convex nonnegative real losses on P, any C, expert point pstar whose losses are at most C, any sequence phat, weights beta in [0,1], and any global minimizer pmin of the summed losses over the first N indices, with pseq_i formed as beta_i times pstar plus (1-beta_i) times phat_i, gamma_N defined as the average loss of phat minus that of pmin, and betaBar the average of beta, the average loss of pseq minus that of pmin is at most gamma_N plus C times betaBar.",
+     "at": "2026-12-14T02:44:36Z"
     }
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 2929,
+    "at": "2026-12-14T02:44:36Z",
+    "module": "Audit.A2929",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "minimax-m4",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -209121,9 +209255,10 @@
     "user": "Zinczinc67",
     "issue": 3455,
     "at": "2026-12-14T01:24:45Z",
-    "status": "open",
-    "tries": 1
-   }
+    "status": "upheld",
+    "tries": 2
+   },
+   "frozen_at": "2026-12-14T02:44:36Z"
   },
   "A2927.claim_1": {
    "id": "A2927.claim_1",
@@ -255070,7 +255205,7 @@
     "tries": 1
    },
    "judge_tries": 2,
-   "judge_error": "已到本轮时长上限"
+   "judge_error": "HTTP Error 429: Unknown Error"
   },
   "A3132.claim_16": {
    "id": "A3132.claim_16",
@@ -263437,13 +263572,45 @@
     }
    },
    "frozen_at": "2026-12-13T13:32:46Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 3,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": false,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted item is the edge count in the proof of Theorem 3.12 (tlgcartesianregular): 'Thus m = ½·2(k-1)n and m-n = (k-2)n', which the Lean counterexample K_2 (k=1, n=2, m=1) contradicts, and which propagates into the 'n(k-2) additional eigenvalues' and '2(k-2)n' energy term of the statement. The authors' own proof says they substitute 'k for the average degree of Σ' into Theorem 3.11, where m = ½ n d̄(Σ); hence the intended count is m = kn/2 and m-n = (k-2)n/2 — they accidentally plugged in 2(k-1), the degree of the line graph, in place of k. Later use confirms the intended value: Corollary 4.14 on Λ(+K_n) takes k=n-1, m=binom(n,2)=kn/2 and gets multiplicity binom(n-1,2)=m-n+1, exactly the corrected formula. So this is a wrong-symbol/constant substitution slip, not a false intended theor",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "实质性",
+      "reason": "In the proof of Theorem 3.12 (tlgcartesianregular) the authors substitute the average degree $2(k-1)$ of $\\Lambda(\\Sigma)$ for that of $\\Sigma$ to get $m=\\frac12\\cdot 2(k-1)n$ and $m-n=n(k-2)$, whereas $\\Sigma$ is $k$-regular on $n$ vertices so $m=kn/2$ and $m-n=n(k-2)/2$. This false edge count is used later, e.g. in Corollary clinetoroidalgrid for $k=4$, whose printed energy $4mn+2\\sum|\\cos+\\cos-1|$ is exactly the $2(k-2)n$ term from Theorem 3.12, although the correct additional $mn$ eigenvalues equal to $2$ contribute only $2mn$ and would make the total eigenvalue count exceed the line-graph order if $2mn$ were used.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Factor graph: K2 on n=2 vertices, adjacency [[0, 1], [1, 0]]\nDegrees: [1, 1], so the graph is 1-regular (k=1, n=2).\nActual size m = (sum of degrees)/2 = 1; m-n = -1.\nPrinted formula gives m = (1/2)*2*(k-1)*n = 0; m-n = (k-2)*n = -2.\nThe single edge of K2 is counted in the actual size, but the printed formula, using k-1=0, predicts no edges.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Paper definitions: a signed graph has adjacency entries 0, +1, -1,\n# degree of a vertex = sum of |adjacency entries| in its row,\n# size m = (sum of degrees)/2, order n = number of vertices.\n# Instance from the Lean refutation of claim_65:\n# a single factor (index type Unit), the graph sgK 2 on Fin 2,\n# i.e. two vertices joined by one positive edge.\n# Its Cartesian product with itself as the only factor is itself.\n# It is 1-regular: n = 2, k = 1.\n\nA = [[0, 1],\n     [1, 0]]  # adjacency matrix of K2 (all-positive)\n\nn = len(A)\ndegrees = [sum(abs(A[i][j]) for j in range(n)) for i in range(n)]\nk = degrees[0]\nassert all(d == k for d in degrees)  # regular of degree k=1\n\n# Actual size by the paper's definition m = (1/2) * sum of degrees.\nm_actual = Fraction(sum(degrees), 2)\n\n# Printed formula in the proof of Theorem 3.12:\n# m = (1/2) * 2 * (k-1) * n, and m - n = (k-2) * n.\nm_printed = Fraction(1, 2) * 2 * (k - 1) * n\nm_minus_n_printed = Fraction(k - 2) * n\nm_minus_n_actual = m_actual - n\n\nprint(f\"Factor graph: K2 on n={n} vertices, adjacency {A}\")\nprint(f\"Degrees: {degrees}, so the graph is {k}-regular (k={k}, n={n}).\")\nprint(f\"Actual size m = (sum of degrees)/2 = {m_actual}; m-n = {m_minus_n_actual}.\")\nprint(f\"Printed formula gives m = (1/2)*2*(k-1)*n = {m_printed}; \"\n      f\"m-n = (k-2)*n = {m_minus_n_printed}.\")\nprint(\"The single edge of K2 is counted in the actual size, \"\n      \"but the printed formula, using k-1=0, predicts no edges.\")\n\nif m_actual != m_printed:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T02:44:36Z",
+    "passed": true,
+    "publish_at": "2026-12-14T02:44:36Z"
    }
   },
   "A3222.claim_66": {
@@ -300997,13 +301164,45 @@
     }
    },
    "frozen_at": "2026-12-13T13:32:46Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Line 124 of Section 1.1 prints P(0;1)_bcc = Γ(1/4)^4/(2^{14/3}π^4) ≈ 1.3932039, but that prefactor gives ≈0.0698, contradicting both the quoted decimal and the fact that the integral is ≥1 (as the Lean refutation shows). The intended value is the classical van Peype/Watson result Γ(1/4)^4/(4π^3) = 1.3932039..., which follows from the paper's own Section 1.2 formula P_bcc(z) = [(2/π)K(k_2)]^2 with k_2^2 = 1/2 − (1/2)√(1−z^2): at z=1, k_2 = 1/√2 and K(1/√2) = Γ(1/4)^2/(4√π), giving exactly Γ(1/4)^4/(4π^3). Thus only the printed constant (2^{14/3}π^4 instead of 4π^3) is a slip; the authors' intended statement, evidenced by their own numerical value and elliptic-integral representation, is true.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Section 1.1 merely lists the quoted Watson value $$P({\\vec 0};1)_{bcc}=1/(2^{14/3}\\pi^4)[\\Gamma(1/4)]^4\\approx1.3932039$$; the displayed constant evaluates to $<1$, whereas the paper's own $z=1$ case of $[2\\pi^{-1}{\\bf K}(k_2)]^2$ with $k_2^2=1/2$ in \\S1.2 gives the stated numeric value, indicating a typo in the constant/exponent. No later argument uses this $\\Gamma(1/4)$ closed form; later b.c.c. uses, e.g. the Ramanujan formulae (bccr) and (bb), depend only on the separately stated coefficient formula $a_{2n}^{(bcc)}={2n\\choose n}^3$.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Left side, exact series terms (C(2n,n)^3/64^n):\n  n=0: 1\n  n=1: 1/8\n  n=2: 27/512\n  n=3: 125/4096\n  n=4: 42875/2097152\n  n=5: 250047/16777216\n  first two terms: 1 + 1/8 = 9/8 = 1.125\n  first six terms sum: 20864151/16777216 = 1.243600308895111\n  all omitted terms are >= 0, so LHS >= 9/8\n\nRight side upper bound:\n  Gamma(1/4) <= 4, pi > 3, 2^(14/3) >= 16\n  RHS <= 4^4/(16*3^4) = 16/81 = 0.19753086419753085\n  (float illustration: Gamma(1/4)~3.625610, RHS~0.069842)\n\nComparison: RHS <= 16/81 < 9/8 <= LHS\nThe stated equality fails: the two rigorous bounds are disjoint.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"\nIndependent check of the Section 1.1 3D b.c.c. Watson integral\n\n    P(0;1)_bcc\n      = 1/(2*pi)^3 * integral_{[-pi,pi]^3}\n            dk1 dk2 dk3 / (1 - cos k1 cos k2 cos k3)\n      = Gamma(1/4)^4 / (2^(14/3) * pi^4).          (*)\n\nThe two sides are not compared by a floating-point numerical\nintegration of the singular-looking triple integral.  Instead,\nrigorous elementary bounds in opposite directions are computed:\n\n* Left side >= 9/8.\n  For 0 <= z < 1, expanding (1-z*cos1*cos2*cos3)^(-1) gives\n\n      P_z = sum_{n>=0} z^(2n) *\n              ((1/(2*pi)) * integral cos^(2n))^3\n          = sum_{n>=0} z^(2n) * (C(2n,n)/4^n)^3,\n\n  because the odd cosine moments vanish and\n  (1/(2*pi)) * integral_{-pi}^{pi} cos^(2n) = C(2n,n)/4^n.\n  All terms are nonnegative.  Letting z -> 1^- (monotone\n  convergence) gives the z=1 integral.  Its first two terms\n  already give 1 + 1/8 = 9/8, computed below with Fraction.\n\n* Right side <= 16/81 < 1.\n  First, Gamma(5/4)=(1/4)Gamma(1/4), and for t=x^4 >= 0,\n      t^(1/4) <= 3/4 + t/4,\n  since x^4 - 4x + 3 = (x-1)^2 (x^2+2x+3) >= 0.\n  Hence, using int_0^infty e^-t dt = int_0^infty t e^-t dt = 1,\n      Gamma(5/4) <= 3/4 + 1/4 = 1,\n  so Gamma(1/4) <= 4 and Gamma(1/4)^4 <= 256.\n  Also pi > 3 and 2^(14/3) >= 2^4 = 16.  Therefore\n      RHS <= 256 / (16 * 3^4) = 16/81 < 9/8 <= LHS.\n  Thus (*) cannot hold.\n\"\"\"\n\nfrom fractions import Fraction\nfrom math import comb, gamma, pi\n\n\ndef main() -> None:\n    # ----- Left side: exact rational partial sum -----\n    # Term n is (C(2n,n)/4^n)^3, as a Fraction.\n    terms = []\n    for n in range(6):\n        term = Fraction(comb(2 * n, n) ** 3, 64 ** n)\n        terms.append(term)\n\n    partial_first_two = terms[0] + terms[1]\n    partial_six = sum(terms)\n\n    print(\"Left side, exact series terms (C(2n,n)^3/64^n):\")\n    for n, term in enumerate(terms):\n        print(f\"  n={n}: {term}\")\n    print(f\"  first two terms: {terms[0]} + {terms[1]} = {partial_first_two} = {float(partial_first_two)}\")\n    print(f\"  first six terms sum: {partial_six} = {float(partial_six)}\")\n    print(\"  all omitted terms are >= 0, so LHS >= 9/8\")\n\n    lhs_lower = partial_first_two\n    assert lhs_lower == Fraction(9, 8)\n\n    # ----- Right side: exact rational upper bound -----\n    # Gamma(1/4) <= 4, pi > 3, 2^(14/3) >= 16.\n    rhs_upper = Fraction(4 ** 4, 16 * 3 ** 4)\n    print(\"\\nRight side upper bound:\")\n    print(\"  Gamma(1/4) <= 4, pi > 3, 2^(14/3) >= 16\")\n    print(f\"  RHS <= 4^4/(16*3^4) = {rhs_upper} = {float(rhs_upper)}\")\n\n    # Floating-point values are printed only as a sanity illustration.\n    g14 = gamma(0.25)\n    rhs_float = g14 ** 4 / ((2 ** (14 / 3)) * pi ** 4)\n    print(f\"  (float illustration: Gamma(1/4)~{g14:.6f}, RHS~{rhs_float:.6f})\")\n    print(f\"\\nComparison: RHS <= {rhs_upper} < {lhs_lower} <= LHS\")\n\n    assert rhs_upper < lhs_lower\n    print(\"The stated equality fails: the two rigorous bounds are disjoint.\")\n    print(\"CONFIRMED\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-14T02:44:36Z",
+    "passed": true,
+    "publish_at": "2026-12-14T02:44:36Z"
    }
   },
   "A3250.claim_9": {
@@ -301064,13 +301263,45 @@
     }
    },
    "frozen_at": "2026-12-13T13:32:46Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is the Section 1.1 line \"$P(\\vec 0;1)_{fcc}=\\frac{9}{4\\pi^3}[\\Gamma(1/3)]^6 \\approx 1.344661$\" (claim_9); the printed prefactor gives 9·369.638/(4π³) ≈ 26.82, which is why the Lean bound LHS ≤ 16 < RHS refutes it, yet the decimal quoted on the same line is the correct Watson value. Replacing the constant 4π³ by 2^{14/3}π^4 reproduces 1.344661 to all quoted digits (and 12/(2^{14/3}π^4)·Γ(1/3)^6 = 1.792881 for the diamond line, consistent with the paper's own P_diamond = (4/3)P_fcc), and the paper itself prints the denominator 2^{14/3}π^4 in the adjacent b.c.c. line — a transposed/mangled constant. The paper's later uses confirm the intended true value: eqn (fcc) for a_n^{(fcc)} and the Section 3.1 form P_fcc(z) = ₃F₂(1/3,1/2,2/3;1,1;z²(3+z)/4) give P_fcc(1) = ₃F₂(...;1",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Section 1.1 merely quotes the Watson values, giving the correct numeric approximation $P(\\vec0;1)_{fcc}\\approx1.344661$ and the correct ratio $P_{diamond}=\\frac43P_{fcc}$, while the $\\Gamma(1/3)$ prefactor $9/(4\\pi^3)$ is inconsistent with that approximation, indicating a transcription error in the constant. No proof in the paper derives that prefactor, and later uses, e.g. the diamond-fcc coefficient relation (\\ref{fcc}) and the $ {}_3F_2$ representations, depend only on the series/ratio, not on the absolute printed prefactor.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "2^(1/3) < 63/50 since (63/50)^3 = 250047/125000 > 2\nLHS <= 8*(63/50)^3 = 250047/15625 = 16.003008\nGamma(1/3) >= integral lower bound = 3032206751/1209323520 = 2.507358 > 5/2: True\nRHS = 9*Gamma(1/3)^6/(4*pi^3) > 9*(5/2)^6/(4*(63/20)^3) = 1953125/111132 = 17.574821\nSo LHS <= 16.003008 < 17 < 17.574821 < RHS; the two sides are not equal.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Printed statement (Section 1.1, 3D f.c.c. Watson integral):\n#   (1/(2*pi)^3) * integral_{[-pi,pi]^3}\n#       dk1 dk2 dk3 / (1 - (cos k1 cos k2 + cos k2 cos k3 + cos k1 cos k3)/3)\n#   = 9/(4*pi^3) * Gamma(1/3)^6.\n#\n# We check it by two independent exact-rational bounds, following the\n# analytic estimates used in the Lean refutation:\n#\n# (A) Left-hand side <= 16.003008 < 17.\n#     For sin k_i != 0,\n#       1 - (c1 c2 + c2 c3 + c1 c3)/3 >= (sin^2 k1+sin^2 k2+sin^2 k3)/3,\n#     as follows from sin^2+cos^2=1 and\n#       (c1-c2)^2, (c2-c3)^2, (c1-c3)^2 >= 0.\n#     By AM-GM the right side is >= (sin^2 k1 sin^2 k2 sin^2 k3)^(1/3), hence\n#       integrand <= prod_i |sin k_i|^(-2/3).\n#     Put M = integral_{-pi}^{pi} |sin x|^(-2/3) dx.  Then the triple\n#     integral is <= M^3.  On [0,pi/4], sin x / x is decreasing, so\n#     sin x >= sin(pi/4)/(pi/4) * x; on [pi/4,pi/2], sin x >= sin(pi/4).\n#     Since sin(pi/4) = 2^(-1/2), integrating x^(-2/3) gives\n#       integral_0^{pi/2} |sin x|^(-2/3) dx <= pi * 2^(1/3),\n#     and by symmetry M <= 4*pi*2^(1/3).  Therefore\n#       LHS <= M^3/(2 pi)^3 <= 8 * (2^(1/3))^3 = 16.\n#     Rationally, 2^(1/3) < 63/50 because (63/50)^3 > 2, giving the\n#     explicit rational bound computed below.\n#\n# (B) Right-hand side > 17.\n#     Gamma(1/3) = integral_0^infty e^{-x} x^(-2/3) dx.\n#     For x >= 0, e^{-x} >= 1 - x + x^2/2 - x^3/6.  Integrating this\n#     polynomial against x^(-2/3) on [0, b], b = (7/6)^3, and dropping\n#     the rest of the (positive) integral gives an exact rational\n#     lower bound > 5/2 for Gamma(1/3).  With pi < 63/20 = 3.15,\n#       RHS = 9 Gamma(1/3)^6 / (4 pi^3)\n#           > 9 (5/2)^6 / (4 (63/20)^3)  > 17,\n#     all checked with Fraction arithmetic below.\n\n# --- (A) rational bound for the left-hand side ---\nt_upper = Fraction(63, 50)                 # 2^(1/3) < 63/50\nassert t_upper ** 3 > 2                     # (63/50)^3 = 250047/125000 > 2\nlhs_upper = 8 * t_upper ** 3                # LHS <= 8 * (2^(1/3))^3 <= this\nprint(f\"2^(1/3) < {t_upper} since (63/50)^3 = {t_upper**3} > 2\")\nprint(f\"LHS <= 8*(63/50)^3 = {lhs_upper} = {float(lhs_upper):.6f}\")\n\n# --- (B1) Gamma(1/3) > 5/2, exactly ---\n# Integral_0^b (1 - x + x^2/2 - x^3/6) x^(-2/3) dx at b = (7/6)^3:\n#   int x^(-2/3) = 3 b^(1/3),  int x^(1/3) = (3/4) b^(4/3),\n#   int x^(4/3)  = (3/7) b^(7/3), int x^(7/3) = (3/10) b^(10/3),\n# with b^(k/3) = (7/6)^k.\nu = Fraction(7, 6)\ngamma_lower_integral = (\n    3 * u\n    - Fraction(3, 4) * u ** 4\n    + Fraction(3, 14) * u ** 7\n    - Fraction(1, 20) * u ** 10\n)\nprint(f\"Gamma(1/3) >= integral lower bound = {gamma_lower_integral} \"\n      f\"= {float(gamma_lower_integral):.6f} > 5/2: {gamma_lower_integral > Fraction(5, 2)}\")\nassert gamma_lower_integral > Fraction(5, 2)\n\n# --- (B2) rational lower bound for the right-hand side ---\npi_upper = Fraction(63, 20)                 # pi < 3.15\nrhs_lower = Fraction(9, 4) * Fraction(5, 2) ** 6 / pi_upper ** 3\nprint(f\"RHS = 9*Gamma(1/3)^6/(4*pi^3) > 9*(5/2)^6/(4*(63/20)^3) \"\n      f\"= {rhs_lower} = {float(rhs_lower):.6f}\")\n\nprint(f\"So LHS <= {float(lhs_upper):.6f} < 17 < {float(rhs_lower):.6f} < RHS; \"\n      f\"the two sides are not equal.\")\nassert lhs_upper < 17 < rhs_lower\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T02:44:36Z",
+    "passed": true,
+    "publish_at": "2026-12-14T02:44:36Z"
    }
   },
   "A3250.claim_10": {
@@ -336605,12 +336836,42 @@
     }
    },
    "frozen_at": "2026-12-13T14:16:38Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
-   "judge_tries": 1,
-   "judge_error": "已到本轮时长上限"
+   "judge_tries": 2,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is the last display in the proof of Theorem 3.1 (\\ref{lambda>0-No-Restr}), where the left-hand sums are evaluated at x while the right-hand double sums are evaluated at a stray y; the Lean counterexample takes x=2, y=1, so the mismatch is purely the variable slip. The theorem's own statement (3.2) and the whole preceding computation use only x, and with y replaced by x the chain is exactly the true inequality proved in Lean as claim_3/prove_claim_3 (via superadditivity of h(1/x), rows_ge/cols_ge). The same y-for-x slip appears in the preceding displayed pair of superadditivity bounds (refuted as claim_6), confirming a typographical rather than mathematical error.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In the proof of Theorem lambda>0-No-Restr the final display replaces x by an unexplained y and writes the left sum as if it were a single term; with the evident correction y=x, read for each fixed i and j, superadditivity of t↦h(1/t) gives the row and column bounds summing to the stated ≥ inequality. The later use in the proof of Theorem Ouimet-thm-ext applies the lemma only with one common integration variable u to obtain complete monotonicity for ρ≤2, never the literal cross-variable x≠y claim. Hence the authors' argument establishes the true statement and the error is typographical.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Instance: m=n=1, mu_11=1, nu_1=1, tau_1=1, x=2, y=1\nnu = [Fraction(1, 1)], tau = [Fraction(1, 1)]\nh(2/1) = h(2) = 0.15651764274966565182\nh(1/1) = h(1) = 0.58197670686932642439\nLeft-hand side   sum_i h(x/nu_i)+sum_j h(x/tau_j) = 2*h(2) = 0.31303528549933130364\nMiddle of chain  sum_{i,j} h(y/mu_ij)+sum_{j,i} h(y/mu_ij) = 2*h(1) = 1.16395341373865284877\nRight-hand side  2*sum_{i,j} h(y/mu_ij) = 2*h(1) = 1.16395341373865284877\nFirst inequality  left >= middle : 0.313035285499331303636161246930847832912013941240452655543152 >= 1.16395341373865284877000401021802311709373860215079227253357  -> False\nSecond inequality middle >= right: 1.16395341373865284877000401021802311709373860215079227253357 >= 1.16395341373865284877000401021802311709373860215079227253357 -> True\nExplanation: the chain would require 2*h(2) >= 2*h(1), but h(t)=1/(exp(t)-1) is strictly decreasing for t>0, so h(2) < h(1) and the left-hand side is strictly smaller than the middle term. Hence the printed final chain fails on this instance.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"\nIndependently check the final chain in the proof of Theorem 3.1\n(arXiv:1911.05883v1, Section 3) on the instance used in the Lean\nrefutation of claim_22:\n\n    m = n = 1,  mu_{11} = 1,  x = 2,  y = 1.\n\nPaper definitions:\n    h(t) = 1 / (exp(t) - 1)          for t > 0\n    nu_i = sum_j mu_{ij},            tau_j = sum_i mu_{ij}\n\nPrinted final chain:\n    sum_i h(x/nu_i) + sum_j h(x/tau_j)\n        >= sum_{i,j} h(y/mu_{ij}) + sum_{j,i} h(y/mu_{ij})\n        >= 2 * sum_{i,j} h(y/mu_{ij}).\n\nFor m = n = 1 and mu_{11} = 1 this is\n    2*h(2) >= 2*h(1) >= 2*h(1).\nSince h is strictly decreasing on (0,inf), h(2) < h(1), so the\nfirst inequality is false.  The arguments and masses are kept as\nexact Fractions; h is evaluated with high-precision Decimal exp.\n\"\"\"\n\nfrom decimal import Decimal, getcontext\nfrom fractions import Fraction\n\n# Instance from the Lean refutation (claim_22)\nm = 1\nn = 1\nmu = [[Fraction(1, 1)]]          # mu_{11} = 1\nx = Fraction(2, 1)\ny = Fraction(1, 1)\n\n# Row masses nu_i and column masses tau_j, exactly.\nnu = [sum(mu[i][j] for j in range(n)) for i in range(m)]       # [1]\ntau = [sum(mu[i][j] for i in range(m)) for j in range(n)]      # [1]\n\nassert all(v > 0 for v in nu + tau)\nassert all(mu[i][j] > 0 for i in range(m) for j in range(n))\n\ndef h_decimal(t_fraction: Fraction) -> Decimal:\n    \"\"\"h(t) = 1/(exp(t)-1), evaluated in high-precision Decimal.\"\"\"\n    getcontext().prec = 60\n    t = Decimal(t_fraction.numerator) / Decimal(t_fraction.denominator)\n    return Decimal(1) / (t.exp() - Decimal(1))\n\n# Left-hand side: sum_i h(x/nu_i) + sum_j h(x/tau_j) = 2*h(2)\nleft = sum(h_decimal(x / nu[i]) for i in range(m)) \\\n     + sum(h_decimal(x / tau[j]) for j in range(n))\n\n# Middle term: sum_{i,j} h(y/mu_ij) + sum_{j,i} h(y/mu_ij) = 2*h(1)\nmiddle = sum(h_decimal(y / mu[i][j]) for i in range(m) for j in range(n)) \\\n       + sum(h_decimal(y / mu[i][j]) for j in range(n) for i in range(m))\n\n# Right-hand side: 2 * sum_{i,j} h(y/mu_ij) = 2*h(1)\nright = Decimal(2) * sum(h_decimal(y / mu[i][j])\n                         for i in range(m) for j in range(n))\n\nprint(\"Instance: m=n=1, mu_11=1, nu_1=1, tau_1=1, x=2, y=1\")\nprint(f\"nu = {nu}, tau = {tau}\")\nprint(f\"h(2/1) = h(2) = {h_decimal(Fraction(2,1)):.20f}\")\nprint(f\"h(1/1) = h(1) = {h_decimal(Fraction(1,1)):.20f}\")\nprint(f\"Left-hand side   sum_i h(x/nu_i)+sum_j h(x/tau_j) = 2*h(2) = {left:.20f}\")\nprint(f\"Middle of chain  sum_{{i,j}} h(y/mu_ij)+sum_{{j,i}} h(y/mu_ij) = 2*h(1) = {middle:.20f}\")\nprint(f\"Right-hand side  2*sum_{{i,j}} h(y/mu_ij) = 2*h(1) = {right:.20f}\")\nprint(f\"First inequality  left >= middle : {left} >= {middle}  -> {left >= middle}\")\nprint(f\"Second inequality middle >= right: {middle} >= {right} -> {middle >= right}\")\n\nfailed = not (left >= middle >= right)\n\nif failed:\n    print(\"Explanation: the chain would require 2*h(2) >= 2*h(1), \"\n          \"but h(t)=1/(exp(t)-1) is strictly decreasing for t>0, \"\n          \"so h(2) < h(1) and the left-hand side is strictly smaller \"\n          \"than the middle term. Hence the printed final chain fails \"\n          \"on this instance.\")\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T02:44:35Z",
+    "passed": true,
+    "publish_at": "2026-12-14T02:44:35Z"
+   }
   },
   "A3308.claim_23": {
    "id": "A3308.claim_23",
@@ -343663,13 +343924,45 @@
     }
    },
    "frozen_at": "2026-12-13T14:49:57Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Theorem 1 prints f(x) = arctan x − 3x/(2+√(1+x²)), but its coefficients C(m) = A(m) − B(m) are built from B(m), the expansion of 3x/(1+2√(1+x²)) given just before (eq. for B(0)=1, B(1)=−1/3), and the proof's Leibniz argument applies to that series. The paper's own Examples for Theorem 1 explicitly write arctan x − 3x/(1+2√(1+x²)) and state that k=1 reproduces Statement 1 (Mortici–Srivastava), whose denominator is 1+2√(1+x²). Hence the '2+√' in the Theorem 1 display (and the preceding expansion) is a swapped-constant slip; with 1+2√ the inequality holds at the refuting point x=1/√3 (f ≈ 2.27e−4 lies between 1.73e−4 and 3.56e−4), whereas the printed version gives f<0.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Theorem 1 prints f(x)=arctan x-3x/(2+sqrt{1+x^2}), but the proof defines C(m)=A(m)-B(m) for B the coefficients of 3x/(1+2sqrt{1+x^2}) derived just above, and applies Leibniz to arctan minus that B-series. The Examples immediately after restate the inequality with denominator 1+2sqrt{1+x^2} and note k=1 gives Statement 1, so the argument and later uses concern the corrected function and only the printed denominator is transposed.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "C(0), C(1), C(2), C(3) = 0 0 1/180 13/1512\nlower sum = x^5 * 61/22680 with x = 1/sqrt(3) > 0\nhence the lower sum is > 0 (x^5 > 0).\npi_up * sqrt3_up * 8/15 = 147/50 < 3 : True\nhence (pi/6)*(2+sqrt(1+x^2)) < 3x, i.e. f(x) < 0.\nnumeric check: lower sum ~= 1.725376e-04, f(x) ~= -2.543933e-02\nThe printed inequality claims lower sum < f(x), but lower sum > 0 > f(x).\nCONFIRMED\n",
+     "script": "import math\nfrom fractions import Fraction\nfrom math import factorial\n\ndef C(m):\n    if m <= 1:\n        return Fraction(0)\n    s = Fraction(0)\n    for i in range(2, m + 1):\n        term = Fraction(factorial(2*i - 2),\n                        factorial(i - 1) * factorial(i) * 2**(2*i - 1))\n        term *= Fraction(3, 4)**i\n        s += term\n    return Fraction(1, 2*m + 1) - Fraction(4**(m-1), 3**m) * (1 - 8*s)\n\n# Counterexample instance from the statement: k = 1, x = 1/sqrt(3).\n# It satisfies 0 < x <= sqrt(3)/2 because x^2 = 1/3 <= 3/4.\nk = 1\nx2 = Fraction(1, 3)          # x^2, exact\nassert x2 <= Fraction(3, 4) and x2 > 0\n\nc = [C(m) for m in range(2*k + 2)]   # m = 0,1,2,3\nprint(\"C(0), C(1), C(2), C(3) =\", c[0], c[1], c[2], c[3])\nassert c[2] == Fraction(1, 180)\nassert c[3] == Fraction(13, 1512)\n\n# Lower sum for k=1, upper index 2k+1 = 3:\n#   sum_{m=0}^3 (-1)^m C(m) x^(2m+1)\n#     = x^5 * (C(2) - C(3) x^2)       (C(0)=C(1)=0, signs +, -, ...)\ncoeff = c[2] - c[3] * x2\nprint(\"lower sum = x^5 *\", coeff, \"with x = 1/sqrt(3) > 0\")\nassert coeff == Fraction(1, 180) - Fraction(13, 1) * Fraction(1, 3) / 1512\nassert coeff > 0\nprint(\"hence the lower sum is > 0 (x^5 > 0).\")\n\n# f(x) = arctan(x) - 3x/(2+sqrt(1+x^2)).\n# Here arctan(1/sqrt(3)) = pi/6 and sqrt(1+x^2) = sqrt(4/3).\n# Exact rational bounds (verified by squaring):\nassert Fraction(4, 3) <= Fraction(6, 5)**2          # sqrt(4/3) <= 6/5\nassert Fraction(3, 1) <= Fraction(7, 4)**2          # sqrt(3) < 7/4\npi_up = Fraction(315, 100)                          # pi < 3.15\nsqrt3_up = Fraction(7, 4)\n\n# f(x) < 0  <=>  (pi/6)*(2+sqrt(1+x^2)) < 3x = 3/sqrt(3).\n# LHS <= (pi_up/6)*(2+6/5) = pi_up*8/15.  It suffices that\n# pi_up*sqrt3_up*8/15 < 3, checked exactly below; all quantities are > 0.\nlhs_bound_times_sqrt3 = pi_up * sqrt3_up * Fraction(8, 15)\nprint(\"pi_up * sqrt3_up * 8/15 =\", lhs_bound_times_sqrt3, \"< 3 :\", lhs_bound_times_sqrt3 < 3)\nassert lhs_bound_times_sqrt3 < 3\nprint(\"hence (pi/6)*(2+sqrt(1+x^2)) < 3x, i.e. f(x) < 0.\")\n\n# Numerical illustration only (the conclusion above is exact).\nx = 1.0 / math.sqrt(3.0)\nlower = sum(((-1)**m) * float(c[m]) * x**(2*m+1) for m in range(4))\nfval = math.atan(x) - 3*x/(2 + math.sqrt(1 + x*x))\nprint(f\"numeric check: lower sum ~= {lower:.6e}, f(x) ~= {fval:.6e}\")\nprint(\"The printed inequality claims lower sum < f(x), but lower sum > 0 > f(x).\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T02:44:35Z",
+    "passed": true,
+    "publish_at": "2026-12-14T02:44:35Z"
    }
   },
   "A3323.claim_5": {
@@ -365423,7 +365716,9 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
-   }
+   },
+   "judge_tries": 0,
+   "judge_error": "HTTP Error 429: Too Many Requests"
   },
   "A3356.claim_1": {
    "id": "A3356.claim_1",
@@ -382441,7 +382736,9 @@
    "ai_equiv": {
     "tries": 2,
     "errors": []
-   }
+   },
+   "judge_tries": 0,
+   "judge_error": "HTTP Error 429: Too Many Requests"
   },
   "A3379.claim_4": {
    "id": "A3379.claim_4",
@@ -383424,7 +383721,9 @@
    "ai_equiv": {
     "tries": 2,
     "errors": []
-   }
+   },
+   "judge_tries": 0,
+   "judge_error": "HTTP Error 429: Too Many Requests"
   },
   "A3382.claim_4": {
    "id": "A3382.claim_4",
@@ -415533,11 +415832,33 @@
    "label": "Lemma 4.1",
    "original": "Let $Q$ be a given matrix. If the optimal solution to $\\min_{W} \\alpha||W||_{2,1} + \\frac{1}{2}||W-Q||_F^2$ is $W^*$, then the $i$-th column of $W^*$ is $[W^*]_{:,i} = \\frac{||Q_{:,i}||_2-\\alpha}{||Q_{:,i}||_2}Q_{:,i}$ if $||Q_{:,i}||_2 > \\alpha$, and $0$ otherwise.",
    "plain": "α 是式 (8) 的正则化系数，按上下文取正数。W 与 Q 是任意有限行列的实矩阵；每列视作欧氏空间的向量，l21 是各列欧氏范数之和，fsq 是各列欧氏范数平方之和，等于 Frobenius 范数平方。若 Wstar 使 α·l21(W)+1/2·fsq(W-Q) 取到全局最小值，则每一列 j 都等于软阈值公式：列范数大于 α 时按系数 (范数-α)/范数 缩放 Q 的对应列，否则为零列。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3464,
+     "verdict": "ok",
+     "note": "Paper: \"Let $Q$ be a given matrix. If the optimal solution to $\\min_{W} \\alpha||W||_{2,1} + \\frac{1}{2}||W-Q||_F^2$ is $W^*$, then the $i$-th column of $W^*$ is ... $\\frac{||Q_{:,i}||_2-\\alpha}{||Q_{:,i}||_2}Q_{:,i}$, if $||Q_{:,i}||_2>\\alpha$; 0, otherwise.\" The Lean definitions match the paper's conventions exactly: l21 = ∑ of column ℓ2 norms, fsq = ∑ of squared column ℓ2 norms = squared Frobenius norm, and the objective carries the 1/2 factor; the optimality hypothesis is a global minimum over all matrices of the same shape, the branch test is the strict a < ‖Q_{:,j}‖ with 0 in the tie case, and the division occurs only where ‖Q_{:,j}‖ > a > 0, so no x/0 default is used and reals avoid truncated subtraction. The only extra hypothesis is 0 < a, which is the paper's implicit convention for this penalty parameter (it is instantiated as λ/μ with λ>0, μ>0) rather than a correction of a printed misprint; the premise is satisfiable since the objective is coercive and strictly convex, so th",
+     "readback": "For all natural numbers m, n, every real scalar a with 0 < a, and every pair of real m×n matrices Q and Wstar, if Wstar is a global minimizer of the function W ↦ a·(∑_j ‖W_{:,j}‖₂) + (1/2)·(∑_j ‖(W−Q)_{:,j}‖₂²) over all real m×n matrices W, then for every column index j the j-th column of Wstar (as a Euclidean vector) equals ((‖Q_{:,j}‖₂ − a)/‖Q_{:,j}‖₂) • Q_{:,j} when a < ‖Q_{:,j}‖₂, and equals the zero vector otherwise (including the case ‖Q_{:,j}‖₂ = a).",
+     "at": "2026-12-14T02:44:36Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3464,
+    "at": "2026-12-14T02:44:36Z",
+    "module": "Audit.A3464",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -415551,7 +415872,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:36Z"
   },
   "A3465.claim_1": {
    "id": "A3465.claim_1",
@@ -415561,12 +415883,22 @@
    "label": "Theorem 1",
    "original": "For $n \\geq 1000$, $r(B_n, C_m) = 3m-2$ if $\\frac{8n}{9}+112 \\le m \\le n$; $3n-1$ if $m = n+1$; $3n$ if $n+2 \\le m \\le \\frac{3n+1}{2}$; and $2m-1$ if $m = \\lceil \\frac{3n}{2} \\rceil + 1$.",
    "plain": "对任意满足 n ≥ 1000 的自然数 n 及 m，以 IsLeast {N | hasBookCycleRamsey 2 n m N} 刻画书-圈拉姆齐数 r(B_n, C_m)（其中 B_n = B_n^(2) 为共享一条公共边的 n 个三角形，C_m 为长 m 的圈）：当 8n/9 + 112 ≤ m ≤ n 时等于 3m - 2；当 m = n + 1 时等于 3n - 1；当 n + 2 ≤ m ≤ (3n + 1)/2 时等于 3n；当 m = ⌈3n/2⌉ + 1 时等于 2m - 1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "The paper states \"For $n \\geq 1000$, r(B_n,C_m) = 3m-2 if $\\frac{8n}{9}+112\\le m\\le n$, 3n-1 if m=n+1, 3n if $n+2\\le m\\le\\frac{3n+1}{2}$, 2m-1 if $m=\\lceil\\frac{3n}{2}\\rceil+1$\". All four branches, their constants and their (non-strict, real-valued) range endpoints are reproduced exactly, including the ceiling in the last branch; IsLeast of the set of N with the colouring property is exactly the Ramsey minimum. Book (2-clique spine plus n distinct outside vertices joined to both) and cycle (closed walk that IsCycle of length m) are correctly encoded, and since n ≥ 1000 the truncated subtractions 3m−2, 3n−1, 2m−1 never truncate.",
+     "readback": "For all natural numbers n and m with n ≥ 1000, four conditional statements hold simultaneously: if 8n/9 + 112 ≤ m ≤ n then 3m − 2 is the least N such that every red/blue colouring of K_N (encoded as a simple graph R on Fin N, blue = complement) has a red book with a 2-vertex spine and n pages or a blue cycle of length m; if m = n+1 that least N is 3n − 1; if n+2 ≤ m ≤ (3n+1)/2 it is 3n; and if m = ⌈3n/2⌉ + 1 it is 2m − 1.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "主定理依赖未在 Mathlib 中形式化的外部深层定理（Lemma 6 Dirac 2-连通周长定理与 Lemma 8 Brandt–Faudree–Goddard 弱泛圈定理）；此外原文 Part (III) 在 |V_2| = m - 1 边界处存在轻微漏洞（见 claim_15 证伪），但该边界可通过 Ore 哈密顿连通性在全图 B 中补全（见 claim_19 证明），故未在定理本身发现反例。"
+   "open": "主定理依赖未在 Mathlib 中形式化的外部深层定理（Lemma 6 Dirac 2-连通周长定理与 Lemma 8 Brandt–Faudree–Goddard 弱泛圈定理）；此外原文 Part (III) 在 |V_2| = m - 1 边界处存在轻微漏洞（见 claim_15 证伪），但该边界可通过 Ore 哈密顿连通性在全图 B 中补全（见 claim_19 证明），故未在定理本身发现反例。",
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_2": {
    "id": "A3465.claim_2",
@@ -415576,12 +415908,22 @@
    "label": "Theorem 2",
    "original": "Let $k \\ge 3$ be a fixed integer. We have $r(B_n^{(k)}, C_n) = (k+1+o_k(1))n$.",
    "plain": "对任意固定的整数 k ≥ 3 及任意 ε > 0，存在 n_0 使得对所有 n ≥ n_0，存在最小整数 N = r(B_n^(k), C_n) 满足 |N - (k + 1)n| ≤ εn。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Paper: \"Let $k\\ge 3$ be a fixed integer. We have $$r(B_n^{(k)}, C_n)= (k+1+o_k(1))n.$$\" The Lean unfolds o_k(1) correctly with k outermost, then ε, then n₀ depending on k and ε, then all n ≥ n₀ (not finitely many). IsLeast of the upward-closed set of N with the Ramsey property is exactly the minimum N in the paper's definition of r(H₁,H₂); the book is encoded as a K_k spine plus n page vertices adjacent to the whole spine (independence of pages is not needed for subgraph containment), and Walk.IsCycle of length n gives C_n. No division or truncation traps occur.",
+     "readback": "For every integer k ≥ 3 and every real ε > 0 there is n₀ such that for all n ≥ n₀ there exists N which is the least natural number with the property that every red-blue colouring of K_N (every simple graph R on Fin N, with Rᶜ the blue graph) yields a red B_n^{(k)} (a k-clique S plus n further vertices each adjacent to all of S) or a blue cycle of length n, and this Ramsey number N satisfies |N − (k+1)n| ≤ ε·n.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证明按 k ≥ 3 归纳：基例 k = 3 依赖 Theorem 1、Lemma 6（Dirac）与 Lemma 8（Brandt–Faudree–Goddard），归纳步 k ≥ 4 依赖 Lemma 2 修正版（Conlon 计数引理，需补充 U_{k+1},...,U_{k+l} 两两不交条件）、Lemma 3（Benevides–Skokan 奇路径吹胀引理）与 Lemma 5（Łuczak 奇圈分解引理），这些深层工具尚未在 Mathlib 中形式化；下界 (k+1)(n-1)+1 成立且未发现主定理反例。"
+   "open": "证明按 k ≥ 3 归纳：基例 k = 3 依赖 Theorem 1、Lemma 6（Dirac）与 Lemma 8（Brandt–Faudree–Goddard），归纳步 k ≥ 4 依赖 Lemma 2 修正版（Conlon 计数引理，需补充 U_{k+1},...,U_{k+l} 两两不交条件）、Lemma 3（Benevides–Skokan 奇路径吹胀引理）与 Lemma 5（Łuczak 奇圈分解引理），这些深层工具尚未在 Mathlib 中形式化；下界 (k+1)(n-1)+1 成立且未发现主定理反例。",
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_3": {
    "id": "A3465.claim_3",
@@ -415591,11 +415933,35 @@
    "label": "Fact 1",
    "original": "Let $(U, W)$ be an $\\epsilon$-regular pair with edge density $d$. If $Y \\subseteq W$ with $|Y| \\ge \\epsilon |W|$, then there exists a subset $U' \\subseteq U$ with $|U'| \\ge (1 - \\epsilon)|U|$ such that each vertex in $U'$ is adjacent to at least $(d - \\epsilon)|Y|$ vertices in $Y$.",
    "plain": "设 (U, W) 是图 G 中的 ε-正则对，边密度为 d = d_G(U, W)。若 Y ⊆ W 满足 |Y| ≥ ε|W|，则存在子集 U' ⊆ U 满足 |U'| ≥ (1 - ε)|U|，使得 U' 中每个顶点在 Y 中的邻点数至少为 (d - ε)|Y|。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Paper: \"If $Y\\subseteq W$ with $|Y|\\ge \\epsilon |W|$, then there exists a subset $U'\\subseteq U$ with $|U'|\\ge (1-\\epsilon)|U|$ such that each vertex in $U'$ is adjacent to at least $(d-\\epsilon)|Y|$ vertices in $Y$.\" The Lean uses d = pairDensity G U W, i.e. the density of the regular pair itself, and counts neighbours with degIn G u Y, exactly the printed quantities. All bounds are non-strict as printed; since ε>0 and W is nonempty, |Y| ≥ ε|W| > 0, so no empty-set density (0/0 = 0) is invoked.",
+     "readback": "For every finite vertex type V, graph G, real ε and finsets U, W, Y: if (U,W) is ε-regular (which in the file also forces ε>0 and U,W nonempty), Y ⊆ W and ε|W| ≤ |Y|, then there is U' ⊆ U with (1-ε)|U| ≤ |U'| such that every u ∈ U' has at least (d_G(U,W) - ε)·|Y| neighbours inside Y, where d_G(U,W) is the file's pair density e(U,W)/(|U||W|).",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3465,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3465",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -415611,7 +415977,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_4": {
    "id": "A3465.claim_4",
@@ -415621,11 +415988,35 @@
    "label": "Fact 2",
    "original": "Let $(U, W)$ be an $\\epsilon$-regular pair in graph $G$. If $X \\subseteq U$, $Y \\subseteq W$ with $|X| \\geq \\gamma |U|$ and $|Y| \\geq \\gamma |W|$ for some $\\gamma > \\epsilon$, then $(X, Y)$ is $\\epsilon'$-regular such that $|d_G(U, W) - d_G(X, Y)| \\le \\epsilon$, where $\\epsilon' = \\max\\{\\epsilon/\\gamma, 2\\epsilon\\}$.",
    "plain": "设 (U, W) 是图 G 中的 ε-正则对，γ > ε，若 X ⊆ U、Y ⊆ W 满足 |X| ≥ γ|U| 且 |Y| ≥ γ|W|，则 (X, Y) 是 ε'-正则对（其中 ε' = max(ε/γ, 2ε)），且 |d_G(U, W) - d_G(X, Y)| ≤ ε。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Paper: \"then $(X,Y)$ is $\\epsilon'$-regular such that $|d_G(U,W)-d_G(X,Y)|\\le\\epsilon$, where $\\epsilon'=\\max\\{\\epsilon/\\gamma, 2\\epsilon\\}$.\" The Lean reproduces both conclusions, the strict hypothesis γ > ε and the non-strict size hypotheses. Because isEpsRegular gives ε>0 and U,W nonempty, γ>ε>0, so ε/γ is a genuine quotient and X,Y are forced nonempty, so the ε'-regularity statement is not about empty sets.",
+     "readback": "For every graph G on a finite type, reals ε, γ and finsets U, W, X, Y: if (U,W) is ε-regular, ε < γ, X ⊆ U, Y ⊆ W, γ|U| ≤ |X| and γ|W| ≤ |Y|, then (X,Y) is ε'-regular with ε' = max(ε/γ, 2ε), and additionally |d_G(U,W) - d_G(X,Y)| ≤ ε.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3465,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3465",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -415641,7 +416032,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_5": {
    "id": "A3465.claim_5",
@@ -415651,11 +416043,35 @@
    "label": "Lemma 1",
    "original": "For every $0 < \\epsilon < 1$ and natural number $m_0$, there exists a natural number $M$ such that every graph $G$ with at least $m_0$ vertices has an equitable partition $V(G) = \\sqcup_{i=1}^m V_i$ with $m_0 \\leq m \\leq M$ parts and subsets $W_i \\subset V_i$ such that $W_i$ is $\\epsilon$-regular for all $i$ and, for all but $\\epsilon m^2$ pairs $(i, j)$ with $1 \\leq i \\neq j \\leq m$, $(V_i, V_j)$, $(W_i, V_j)$ and $(W_i, W_j)$ are $\\epsilon$-regular with $|d_G(W_i, V_j) - d_G(V_i, V_j)| \\leq \\epsilon$ and $|d_G(W_i, W_j) - d_G(V_i, V_j)| \\leq \\epsilon$.",
    "plain": "Conlon 精细 Szemerédi 正则引理：对任意 0 < ε < 1 与自然数 m_0，存在自然数 M，使得任意至少含 m_0 个顶点的有限简单图 G 都有等分划分 V(G) = ⊔_{i=1}^m V_i（m_0 ≤ m ≤ M）及非空子集 W_i ⊆ V_i，满足每个 W_i 均自 ε-正则（即 (W_i, W_i) 为 ε-正则对），且除至多 εm^2 个有序对 (i, j)（i ≠ j）外，(V_i, V_j)、(W_i, V_j)、(W_i, W_j) 均为 ε-正则对且满足 |d_G(W_i, V_j) - d_G(V_i, V_j)| ≤ ε 与 |d_G(W_i, W_j) - d_G(V_i, V_j)| ≤ ε。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Paper: \"For every $0<\\epsilon<1$ and natural number $m_0$, there exists a natural number $M$ such that every graph $G$ with at least $m_0$ vertices has an equitable partition ... with $m_0 \\leq m \\leq M$ parts and subsets $W_i \\subset V_i$ ...\". The quantifier order (ε, m₀, then M, then G) is right, the exceptional set is counted over ordered off-diagonal pairs matching \"pairs $(i,j)$ with $1\\leq i \\neq j \\leq m$\", and both density-deviation conditions are kept. The only harmless rendering is ⊂ as ⊆; since each W i must be ε-regular it is nonempty, so no degenerate empty-part density arises.",
+     "readback": "For every real ε with 0<ε<1 and every natural m₀ there is a natural M such that for every finite type V and graph G with at least m₀ vertices there exist m with m₀ ≤ m ≤ M, an equitable partition P : Fin m → Finset V (pairwise disjoint, covering univ, part sizes differing by at most 1) and subsets W i ⊆ P i each ε-regular as a pair (W i, W i), such that the number of ordered pairs (i,j), i ≠ j, for which it is NOT the case that (V_i,V_j), (W_i,V_j), (W_i,W_j) are all ε-regular with |d(W_i,V_j)-d(V_i,V_j)| ≤ ε and |d(W_i,W_j)-d(V_i,V_j)| ≤ ε, is at most ε m².",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3465,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3465",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -415671,7 +416087,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_6": {
    "id": "A3465.claim_6",
@@ -415681,11 +416098,35 @@
    "label": "Lemma 2",
    "original": "For any $\\delta > 0$ and any natural number $k$, there is $\\eta > 0$ such that if $U_1, \\dots, U_k, U_{k+1}, \\dots, U_{k+\\ell}$ are (not necessarily distinct) vertex sets with $(U_i, U_{i'})$ $\\eta$-regular of density $d_{i, i'}$ for all $1 \\le i < i' \\le k$ and $1 \\le i \\le k < i' \\le k+\\ell$ and $d_{i, i'} \\ge \\delta$ for all $1 \\le i < i' \\le k$, then there is a copy of $K_k$ with vertex $u_i \\in U_i$ for each $1 \\le i \\le k$ which is contained in at least $\\sum_{j=1}^\\ell (\\prod_{i=1}^k d_{i, k+j} - \\delta)|U_{k+j}|$ labeled copies of $K_{k+1}$ with vertex $u_{k+1}$ in $\\cup_{j=1}^\\ell U_{k+j}$.",
    "plain": "按印刷版忠实转写 Conlon 计数引理（自然数 k ≥ 1）：原文明确写明 U_1,...,U_k, U_{k+1},...,U_{k+l} 为（不必互异的）顶点集，遗漏了 Conlon 原文对 U_{k+1},...,U_{k+l} 两两不交的要求，同时将 u_{k+1} 计数在并集 ⋃_{j=1}^l U_{k+j} 中。印刷版不成立：在完全图 K_6 上取 k = 2、δ = 1/2、U_1 = {0}、U_2 = {1}，并取 W_1,...,W_6 为 {2,3,4,5} 的 6 个 2 元子集，则对任意 η > 0 所有对均 η-正则且密度为 1，下界求和为 6，但 |⋃ W_j| = 4 < 6（已在 refute_claim_6 证伪）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Paper: \"there is a copy of $K_k$ with vertex $u_i\\in U_i$ ... which is contained in at least $\\sum_{j=1}^\\ell\\left(\\prod_{i=1}^kd_{i,k+j}-\\delta\\right) |U_{k+j}|$ labeled copies of $K_{k+1}$ with vertex $u_{k+1}$ in $\\cup_{j=1}^\\ell U_{k+j}$.\" The Lean keeps the density lower bound δ only on the pairs inside the first k sets (as printed) and counts the extension vertices in the union, which is exactly the count of K_{k+1} copies containing the fixed K_k. The extra hypothesis 1 ≤ k merely excludes the degenerate K_0 case of \"any natural number k\"; all indices, the product, the −δ and the |U_{k+j}| factors are as printed.",
+     "readback": "For every δ>0 and every natural k ≥ 1 there is η>0 such that for any finite graph G, any l, and any families U : Fin k → Finset V, W : Fin l → Finset V (sets may repeat) with (U i, U j) η-regular of density ≥ δ for all i<j in Fin k and (U i, W j) η-regular for all i,j, there are vertices u i ∈ U i forming a clique (pairwise adjacent for i ≠ j) such that the number of vertices of ⋃_j W j adjacent to all u i is at least ∑_j (∏_i d_G(U i, W j) − δ)·|W j|.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3465,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3465",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -415701,7 +416142,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z",
+   "severity": "实质性"
   },
   "A3465.claim_7": {
    "id": "A3465.claim_7",
@@ -415711,12 +416154,22 @@
    "label": "Lemma 3",
    "original": "For every $0 < \\beta < 1$, there exists an $n_0$ such that for every $n > n_0$ the following holds: Let $G$ be a bipartite graph with bipartition $V(G) = U \\cup W$ such that $|U| = |W| = n$. Furthermore, let the pair $(U, W)$ be $\\epsilon$-regular with density at least $\\beta$ for some $\\epsilon$ satisfying $0 < \\epsilon < \\beta/100$. Then for each $\\ell$, $1 \\le \\ell \\le n - 5\\epsilon n/\\beta$, and for each pair of vertices $u \\in U$, $w \\in W$ with $d_G(u) \\ge 4\\beta n/5$ and $d_G(w) \\ge 4\\beta n/5$, $G$ contains a path of length $2\\ell + 1$ connecting $u$ and $w$.",
    "plain": "Benevides–Skokan (2009) 二分正则对指定长度奇路径引理：对任意 0 < β < 1 存在 n_0，使得对任意 n > n_0、等规模二分图 G = (U ∪ W, E)（|U| = |W| = n）、满足 0 < ε < β/100 且密度 ≥ β 的 ε-正则对 (U, W)、任意 1 ≤ l ≤ n - 5εn/β，以及满足 d_G(u) ≥ 4βn/5 与 d_G(w) ≥ 4βn/5 的 u ∈ U、w ∈ W，存在从 u 到 w 长为 2l + 1 的简单路径。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Paper: \"for each $\\ell$, $1\\le \\ell \\le n-5\\epsilon n/\\beta$, and for each pair of vertices $u \\in U$, $w \\in W$ with $d_G(u)\\ge 4\\beta n/5$ and $d_G(w)\\ge 4\\beta n/5$, $G$ contains a path of length $2\\ell+1$ connecting $u$ and $w$.\" The Lean imposes bipartiteness with parts exactly U, W covering all of V, the strict n > n₀ and 0<ε<β/100, and uses G.degree (the global degree, which equals the degree into the opposite part here). β>0 and n ≥ 1 keep the divisions and the length expression away from junk values; p.IsPath correctly means a path, not just a walk.",
+     "readback": "For every real β with 0<β<1 there is n₀ such that for every n > n₀, every finite graph G whose vertex set is the disjoint union U ⊔ W with all edges going between U and W, |U| = |W| = n, and every ε with 0<ε<β/100 for which (U,W) is ε-regular of density ≥ β: for every natural l with 1 ≤ l and l ≤ n − 5εn/β, and every u ∈ U, w ∈ W of G-degree at least 4βn/5, G contains a path (walk with distinct vertices) from u to w of length exactly 2l+1.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "该引理为 Benevides–Skokan (2009) 外部发表定理（由 Łuczak 1999 加强而来），其证明需要结合正则对中的逐步扩展、DFS/Pósa 旋转与奇长路径吹胀技术，篇幅较长且 Mathlib 尚无现成基础设施；经核对参数常数 4β/5 与 5εn/β 一致，未发现反例。"
+   "open": "该引理为 Benevides–Skokan (2009) 外部发表定理（由 Łuczak 1999 加强而来），其证明需要结合正则对中的逐步扩展、DFS/Pósa 旋转与奇长路径吹胀技术，篇幅较长且 Mathlib 尚无现成基础设施；经核对参数常数 4β/5 与 5εn/β 一致，未发现反例。",
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_8": {
    "id": "A3465.claim_8",
@@ -415726,11 +416179,35 @@
    "label": "Lemma 4",
    "original": "Suppose that $(A, B)$ and $(B, C)$ are $\\epsilon$-regular pairs with density at least $\\beta$ in a graph $G$, here $\\epsilon < \\beta/50$ and $A, B$ and $C$ are pairwise disjoint. If $|A| = |C| = n$ and $|E(B)| \\geq |B|^2/5$, then there is an edge $xy \\in E(B)$ such that $d(x, A) \\geq (\\beta - \\epsilon)n$ and $d(y, C) \\geq (\\beta - \\epsilon)n$.",
    "plain": "设 A, B, C 两两不交，(A, B) 与 (B, C) 均为图 G 中密度至少为 β 的 ε-正则对（ε < β/50），且 |A| = |C| = n、导出子图 G[B] 的边数至少为 |B|^2 / 5，则 B 中存在边 xy，使得 x 在 A 中至少有 (β - ε)n 个邻居，y 在 C 中至少有 (β - ε)n 个邻居。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Paper: \"If $|A|=|C|=n$ and $|E(B)| \\geq |B|^2/5$, then there is an edge $xy \\in E(B)$ such that $d(x,A) \\geq (\\beta-\\epsilon)n$ and $d(y,C) \\geq (\\beta-\\epsilon)n$.\" The Lean's inducedEdgeCount counts edges of G.induce B once each, matching |E(B)|, and degIn gives the neighbour counts into A and C respectively (not swapped). ε>0 comes from isEpsRegular and ε<β/50 forces β>0; the constants 1/5, 1/50 and the non-strict bounds are exactly as printed.",
+     "readback": "For any finite graph G, finsets A, B, C, reals ε, β and natural n: if (A,B) and (B,C) are ε-regular of density ≥ β, ε < β/50, A, B, C are pairwise disjoint, |A| = |C| = n and the number of edges of the induced subgraph G[B] is at least |B|²/5, then there exist x, y ∈ B with xy an edge of G such that x has at least (β−ε)n neighbours in A and y has at least (β−ε)n neighbours in C.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3465,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3465",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -415746,7 +416223,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_9": {
    "id": "A3465.claim_9",
@@ -415756,12 +416234,22 @@
    "label": "Lemma 5",
    "original": "For every $0 < \\delta < 10^{-15}$, $\\alpha > 2\\delta$ and $n \\geq \\mathrm{exp}(\\delta^{-16}/\\alpha)$ the following holds. Each graph $G$ on $n$ vertices which contains no odd cycles longer than $\\alpha n$ contains subgraphs $G'$ and $G''$ such that: (1) $V(G') \\cup V(G'') = V(G)$, $V(G') \\cap V(G'') = \\emptyset$ and each of the sets $V(G')$ and $V(G'')$ is either empty or contains at least $\\alpha \\delta n/2$ vertices; (2) $G'$ is bipartite; (3) $G''$ contains not more than $\\alpha n |V(G'')|/2$ edges; (4) all but at most $\\delta n^2$ edges of $G$ belong to either $G'$ or $G''$.",
    "plain": "Łuczak (1999) 无长奇圈图的分解引理：对任意 0 < δ < 10^(-15)、α > 2δ 及 n ≥ exp(δ^(-16)/α)，若 n 阶图 G 不含长度大于 αn 的奇圈，则可将 V(G) 划分为两两不交的 V_1, V_2（各自要么为空，要么至少含 αδn/2 个顶点）及对应导出子图的子图 G_1 ≤ G[V_1]、G_2 ≤ G[V_2]，使得 G_1 为二分图、|E(G_2)| ≤ αn|V_2|/2，且 G 中至多有 δn^2 条边不属于 G_1 或 G_2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "The paper states: \"For every $0<\\delta<10^{-15}, \\alpha > 2\\delta$ and $n \\geq \\rm{exp}(\\delta^{-16}/\\alpha)$ the following holds. Each graph $G$ on $n$ vertices which contains no odd cycles longer than $\\alpha n$ contains subgraphs $G'$ and $G''$\" with (1) partition into parts each empty or of size ≥ αδn/2, (2) G' bipartite, (3) |E(G'')| ≤ αn|V(G'')|/2, (4) all but δn² edges in G' or G''. The Lean reproduces the constants exactly ((10)⁻¹^15 = 10^{-15}, δ⁻¹^16 = δ^{-16}), the non-strict bound n ≥ exp(...) and the ≤ αn form of \"no odd cycles longer than αn\", and since V₁, V₂ are disjoint the edge-count difference in (4) is exactly the number of edges outside G' ∪ G''. Subtraction is on ℝ (no ℕ truncation), δ > 0 and α > 2δ > 0 keep the inverses/divisions meaningful, and the hypotheses are satisfiable (e.g. a bipartite G with n large).",
+     "readback": "For all real δ and α with 0 < δ < (1/10)^15 = 10^{-15} and α > 2δ, and for every natural n with exp(δ^{-16}/α) ≤ n, every simple graph G on a finite vertex set V of cardinality n that contains no odd cycle of length greater than αn admits two disjoint finsets V₁, V₂ covering V, each either empty or of size at least αδn/2, together with spanning subgraphs G₁ of G[V₁] and G₂ of G[V₂] such that G₁ is bipartite, G₂ has at most αn|V₂|/2 edges, and the number of edges of G minus the total number of edges of G₁ and G₂ is at most δn² (all counts taken as reals).",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "该引理为 Łuczak (1999) 外部发表定理（Claim 7），证明需在正则图与双连通块结构上结合 Gallai/Erdős–Gallai 长路径与奇圈拼接论证，形式化工作量极大；已核对各常数与 (1)-(4) 边界无明显反例。"
+   "open": "该引理为 Łuczak (1999) 外部发表定理（Claim 7），证明需在正则图与双连通块结构上结合 Gallai/Erdős–Gallai 长路径与奇圈拼接论证，形式化工作量极大；已核对各常数与 (1)-(4) 边界无明显反例。",
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_10": {
    "id": "A3465.claim_10",
@@ -415771,12 +416259,22 @@
    "label": "Lemma 6",
    "original": "Let $G$ be a 2-connected graph of order $n$ with minimum degree $\\delta = \\delta(G)$. Then $c(G) \\geq \\min\\{2\\delta, n\\}$.",
    "plain": "Dirac (1952) 2-连通图周长下界定理：设 G 为 2-连通有限简单图（|V| ≥ 3 且删除任意顶点后仍连通），最小度为 δ(G)，则 G 包含长度至少为 min(2δ(G), |V|) 的圈。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Printed: \"Let $G$ be a 2-connected graph of order $n$ with minimum degree $\\delta=\\delta(G)$. Then $c(G)\\geq \\min\\{2\\delta,n\\}$.\" Since any cycle length is automatically at most |V|, asserting a cycle of length ≥ min{2δ,n} is equivalent to the circumference bound, and minDegree is not a junk value because 2-connectivity forces |V| ≥ 3. The Lean adds the standard 3 ≤ |V| to the paper's loose definition (\"it remains connected after the deletion of any vertex\"), which only excludes the degenerate ≤2-vertex cases where circumference is undefined; the substantive hypothesis and bound are unchanged.",
+     "readback": "For every finite graph G whose vertex type has at least 3 elements and such that G−v is connected for every vertex v, there exists a natural number m with min(2·δ(G), |V|) ≤ m such that G contains a cycle of length m; i.e. the circumference is at least min{2δ, n}.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "Dirac 2-连通周长定理（1952）当 δ ≥ n/2 时的哈密顿情形已在 dirac_hamiltonian 中完整证明，一般情形（2δ < n）需结合 2-连通图的 Menger/扇形路径（fan lemma）与最长路径端点的两条不交路径拼接论证，尚缺 Mathlib 中的 Menger 定理支撑；经典定理成立，未尝试寻找反例。"
+   "open": "Dirac 2-连通周长定理（1952）当 δ ≥ n/2 时的哈密顿情形已在 dirac_hamiltonian 中完整证明，一般情形（2δ < n）需结合 2-连通图的 Menger/扇形路径（fan lemma）与最长路径端点的两条不交路径拼接论证，尚缺 Mathlib 中的 Menger 定理支撑；经典定理成立，未尝试寻找反例。",
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_11": {
    "id": "A3465.claim_11",
@@ -415786,11 +416284,35 @@
    "label": "Lemma 7",
    "original": "If a graph $G$ with $n$ vertices satisfies $\\delta(G) \\geq n/2$, then $G$ is pancyclic unless $n = 2r$ and $G = K_{r,r}$.",
    "plain": "Bondy (1971) 泛圈定理：若 n 阶简单图 G 满足 δ(G) ≥ n/2，则 G 要么泛圈（包含 3 到 n 的所有长度的圈），要么存在 r 使得 n = 2r 且 G 同构于完全平衡二分图 K_{r,r}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Printed: \"If a graph $G$ with $n$ vertices satisfies $\\delta(G)\\geq n/2$, then $G$ is pancyclic unless $n=2r$ and $G=K_{r,r}$.\" The non-strict degree bound, the pancyclic range 3..n (matching the paper's definition \"weakly pancyclic with girth 3 and circumference n\"), and the exceptional case n = 2r with G = K_{r,r} are all present; the disjunctive form is the correct reading of \"unless\".",
+     "readback": "For every finite graph G with δ(G) ≥ |V|/2 (as reals), either G contains a cycle of every length m with 3 ≤ m ≤ |V| (pancyclic), or |V| = 2r for some r and G is exactly the complete balanced bipartite graph K_{r,r} given by a partition into two r-element classes with adjacency precisely across the classes.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3465,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3465",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -415806,7 +416328,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_12": {
    "id": "A3465.claim_12",
@@ -415816,12 +416339,22 @@
    "label": "Lemma 8",
    "original": "Let $G$ be a 2-connected nonbipartite graph of order $n$ with $\\delta(G) \\geq n/4 + 250$. Then $G$ is weakly pancyclic unless $G$ has odd girth 7, in which case it has every cycle from 4 up to its circumference except the 5-cycle.",
    "plain": "Brandt–Faudree–Goddard (1998) 弱泛圈定理：设 G 为 2-连通非二分有限简单图，满足 δ(G) ≥ |V|/4 + 250，则 G 要么弱泛圈（包含围长到周长之间的所有圈长），要么奇围长为 7 且包含从 4 到周长之间除 5 以外的所有圈长。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Printed: \"Let $G$ be a 2-connected nonbipartite graph of order $n$ with $\\delta(G)\\geq n/4+250$. Then $G$ is weakly pancyclic unless $G$ has odd girth 7, in which case it has every cycle from 4 up to its circumference except the 5-cycle.\" All three hypotheses and the constant 250 are kept, the exceptional branch quantifies m₂ over actual cycle lengths (so 'up to the circumference' is captured) and excludes exactly m = 5; here |V| ≥ 3 is anyway forced by δ ≥ n/4 + 250, so the extra size clause is harmless.",
+     "readback": "For every finite graph G that is 2-connected (|V| ≥ 3 and every vertex-deleted subgraph connected), non-bipartite, and has δ(G) ≥ |V|/4 + 250, either G has a cycle of every length between any two of its cycle lengths (weakly pancyclic), or G has odd girth exactly 7 (7 is odd, is a cycle length, and is ≤ every odd cycle length) and for every cycle length m₂ and every m with 4 ≤ m ≤ m₂, m ≠ 5, G has a cycle of length m.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "该引理为 Brandt–Faudree–Goddard (1998) 长篇论文（36 页）的核心结果，证明涉及极端多情形分类、局部结构约化与奇围长分析，远超单次形式化篇幅；经典已发表定理，未发现反例。"
+   "open": "该引理为 Brandt–Faudree–Goddard (1998) 长篇论文（36 页）的核心结果，证明涉及极端多情形分类、局部结构约化与奇围长分析，远超单次形式化篇幅；经典已发表定理，未发现反例。",
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_13": {
    "id": "A3465.claim_13",
@@ -415831,11 +416364,35 @@
    "label": "Fact 3",
    "original": "If a graph $G$ with $n$ vertices satisfies $\\delta(G) \\geq cn$ for some constant $c > 0$, then $g(G) \\leq 4$ provided $n > c^{-2}$.",
    "plain": "若 n 阶简单图 G 满足 δ(G) ≥ cn（c > 0）且 n > c^(-2)，则 G 的围长不超过 4，即 G 包含长度为 3 或 4 的圈。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Printed: \"If a graph $G$ with $n$ vertices satisfies $\\delta(G)\\geq cn$ for some constant $c>0$, then $g(G) \\leq 4$ provided $n>c^{-2}$.\" The non-strict degree hypothesis, the strict size hypothesis c⁻¹^2 < n, and the conclusion 'a cycle of length 3 or 4' (equivalent to girth ≤ 4 since girth ≥ 3) all match; c > 0 rules out the Real inverse junk value 0⁻¹ = 0.",
+     "readback": "For every finite graph G and every real c with 0 < c, c·|V| ≤ δ(G) and |V| > (1/c)², there is a cycle length m with 3 ≤ m ≤ 4 realised in G, i.e. the girth is at most 4.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3465,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3465",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -415851,7 +416408,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_14": {
    "id": "A3465.claim_14",
@@ -415861,11 +416419,35 @@
    "label": "Fact 4",
    "original": "Let $G$ be a graph which consists of three connected components $V_1, V_2$ and $V_3$. (i) If the largest connected component has at least $n$ vertices, then the complement $\\overline{G}$ contains a $B_n$. (ii) If one of sets $V_1, V_2$ and $V_3$ contains a non-edge while the other two sets have at least $n$ vertices in total, then the complement $\\overline{G}$ contains a $B_n$.",
    "plain": "设简单图 G 由三个连通分支 V_1, V_2, V_3 组成。(i) 若最大分支至少含 n 个顶点，则补图 Gᶜ 包含书图 B_n = B_n^(2)；(ii) 若三个分支之一内部存在非边（不同两顶点不相邻），且其余两个分支顶点数之和至少为 n，则补图 Gᶜ 包含书图 B_n。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Printed: \"(i) If the largest connected component has at least $n$ vertices, then the complement $\\overline{G}$ contains a $B_n$. (ii) If one of sets $V_1,V_2$ and $V_3$ contains a non-edge while the other two sets have at least $n$ vertices in total, then the complement $\\overline{G}$ contains a $B_n$.\" The three-component hypothesis is encoded by disjointness, covering, induced connectedness and absence of cross edges; both parts use the non-strict 'at least n' bounds, the correct pairing of the non-edge set with the other two sets, and B_n = book with k = 2 in the complement.",
+     "readback": "For every finite graph G whose vertex set is partitioned into three nonempty pairwise non-adjacent sets V₁,V₂,V₃ each inducing a connected subgraph, and every n: (i) if n is at most the maximum of the three sizes then the complement of G contains a book with 2-vertex spine and n pages; and (ii) if some V_i contains two distinct non-adjacent vertices while the other two sets have total size at least n, then the complement contains such a book.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3465,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3465",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -415881,7 +416463,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_15": {
    "id": "A3465.claim_15",
@@ -415891,11 +416474,35 @@
    "label": "Theorem 1 Part (III) proof step (Section 3.1, B[V_2] 2-connected case)",
    "original": "Thus we assume $n \\le |V_1| \\leq m-1$ and $3n-m \\le |V_2| \\le 2n-1$. ... Moreover, if $B[V_2]$ is 2-connected, then the existence of a blue $C_m$ in $B[V_2]$ again follows from Lemma 6, Lemma 8 and Fact 3 since $\\delta(B[V_2]) \\ge n-1 \\geq \\frac{2n-1}{4}+250 \\ge \\frac{|V_2|}{4}+250$ for $n \\ge 502$.",
    "plain": "历史线索 1（按印刷版忠实转写）：在 Theorem 1 Part (III)（n ≥ 1000，n + 2 ≤ m ≤ (3n+1)/2，|V| = 3n，δ(B) ≥ n，B 非二分且补图不含 B_n，B - u 恰有两个连通分支 V_1, V_2，|V_1| ≤ |V_2|，n ≤ |V_1| ≤ m - 1，3n - m ≤ |V_2| ≤ 2n - 1，且 B[V_2] 非二分且 2-连通）中，原文断言 B[V_2] 自身包含蓝色 C_m。印刷版不成立：当 n 为奇数且 m = (3n+1)/2 时，3n - m = m - 1，允许 |V_1| = |V_2| = m - 1 < m；取 n = 1001, m = 1502，B = u + (K_{1501} ⊔ K_{1501}) 满足全部前提，但 B[V_2] 仅有 1501 个顶点，不可能包含 C_{1502}（已在 refute_claim_15 证伪）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Paper: \"Moreover, if $B[V_2]$ is 2-connected, then the existence of a blue $C_m$ in $B[V_2]$ again follows from Lemma \\ref{1-thm-3}, Lemma \\ref{1-thm-2} and Fact \\ref{f1} since $\\delta(B[V_2])\\ge n-1 \\geq \\frac{2n-1}{4}+250 \\ge\\frac{|V_2|}{4}+250$ for $n\\ge502$.\" The Lean reproduces the surrounding Part III assumptions (δ(B) ≥ n, no red B_n, the two components of B−u with n ≤ |V₁| ≤ m−1 and 3n−m ≤ |V₂| ≤ 2n−1) and puts the cycle inside B[V₂], exactly as printed. The hypotheses are realisable (e.g. blue cliques on V₁, V₂ plus u blue-adjacent to everything, red triangle-free), and natural subtractions are safe since m ≥ 1002. Note that in the extreme case m = (3n+1)/2, |V₂| = m−1 the printed step itself is untenable, but the Lean follows the print instead of repairing it.",
+     "readback": "For all n ≥ 1000 and m with n+2 ≤ m ≤ (3n+1)/2, and for every blue graph B on a vertex set V of size 3n with minimum degree ≥ n, which is nonbipartite and whose complement (red graph) contains no B_n, and for every vertex u and disjoint sets V₁, V₂ avoiding u with V₁ ∪ V₂ = V ∖ {u}, both B[V₁] and B[V₂] connected and no blue edge between them, n ≤ |V₁| ≤ m−1, |V₁| ≤ |V₂|, 3n−m ≤ |V₂| ≤ 2n−1, if B[V₂] is nonbipartite and 2-connected (≥3 vertices and stays connected after deleting any vertex), then B[V₂] contains a blue cycle of length m.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3465,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3465",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -415911,7 +416518,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z",
+   "severity": "实质性"
   },
   "A3465.claim_16": {
    "id": "A3465.claim_16",
@@ -415921,11 +416530,35 @@
    "label": "Theorem 2 Step 2 Subcase 2.2 (Section 3.2, monotonicity claim for RHS(d))",
    "original": "$|E(F_B)| \\geq \\sum_{i=1}^d d_{F_B}(v_i) - \\binom{d}{2} \\geq \\left(\\frac{k+1+0.5\\xi}{k+2}-\\sqrt{\\epsilon}\\right)dm - \\binom{d}{2}$. Since $d \\geq m_2$ and the right hand side above is an increasing function of $d$ when $d \\geq m_2$, it follows that ...",
    "plain": "历史线索 2（按印刷版忠实转写）：在 Theorem 2 Step 2 Subcase 2.2 的参数范围（k ≥ 3，0 < ξ < 1/10，β = ξ/(20(k+2)^2)，0 < ε < β^2，m ≥ ⌈1/ε⌉，m_2 = (1/(k+2) - β - √ε)m）下，原文声称函数 RHS(d) = ((k+1+ξ/2)/(k+2) - √ε) d m - d(d-1)/2 在 d ≥ m_2（即使限制于偶圈长 d ∈ [m_2, m]）上是 d 的递增函数。印刷版不成立：该二次函数开口向下，对称轴约在 c·m < m 处，因此在靠近 d = m 处严格递减（取 k = 3, ξ = 1/20, ε = 1/400000000, m = 400000000, d_1 = m - 2, d_2 = m 即得 RHS(d_1) > RHS(d_2)，已在 refute_claim_16 证伪）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Paper: \"Since $d \\geq m_2$ and the right hand side above is an increasing function of $d$ when $d \\geq m_2$, it follows that ...\". The Lean states precisely that monotonicity, with rhs(d) = ((k+1+0.5ξ)/(k+2) − √ε)dm − d(d−1)/2, i.e. the printed −binom(d,2), and with d restricted to even integers ≤ m, which is the context (d = 2s is a cycle length in F on m vertices). The parameter conditions 0<ξ<1/10, β = ξ/(20(k+2)²), 0<ε<β², m ≥ ⌈1/ε⌉ are those of (\\ref{beta-epi}) and m₀. The printed monotonicity is in fact only valid up to d ≈ ((k+1+0.5ξ)/(k+2)−√ε)m + 1/2, so the assertion is dubious, but the Lean keeps it as printed rather than weakening it.",
+     "readback": "For every integer k ≥ 3, every 0 < ξ < 1/10 and every 0 < ε < (ξ/(20(k+2)²))², and every m ≥ ⌈1/ε⌉, writing β = ξ/(20(k+2)²), m₂ = (1/(k+2) − β − √ε)m and rhs(d) = ((k+1+ξ/2)/(k+2) − √ε)·d·m − d(d−1)/2, the function rhs is non-decreasing on the even integers d with m₂ ≤ d ≤ m: whenever d₁, d₂ are even, m₂ ≤ d₁ ≤ d₂ ≤ m, we have rhs(d₁) ≤ rhs(d₂).",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3465,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3465",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -415941,7 +416574,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z",
+   "severity": "实质性"
   },
   "A3465.claim_17": {
    "id": "A3465.claim_17",
@@ -415951,11 +416586,35 @@
    "label": "Theorem 2 Step 2 (Section 3.2, edge count of reduced graph F)",
    "original": "Let $F$ be the reduced graph defined on $\\{v_1, v_2, \\dots, v_m\\}$, in which $v_i$ and $v_j$ are non-adjacent in $F$ if the pairs $(V_i, V_j)$ and $(W_i, V_j)$ are not all $\\epsilon$-regular with $|d_R(W_i, V_j) - d_R(V_i, V_j)| \\leq \\epsilon$. Then the number of edges of $F$ is at least $(1 - \\epsilon)m^2$.",
    "plain": "历史线索 2 别名（按印刷版忠实转写）：在 Theorem 2 Step 2 中，在 m ≥ ⌈1/ε⌉ 个顶点上的简单无向约化图 F 至多缺少 εm^2 个有序非邻对，原文断言 F 的无向边数 |E(F)| ≥ (1 - ε)m^2。印刷版不成立（差因子 2）：任意 m 阶简单无向图至多只有 m(m-1)/2 < m^2 / 2 < (1 - ε)m^2 条边（已在 refute_claim_17 证伪）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "ok",
+     "note": "Paper: \"Then the number of edges of $F$ is at least $(1-\\epsilon)m^2$.\" The hypothesis (at most εm² exceptional ordered pairs i ≠ j) is exactly what Lemma 1 supplies for the reduced graph, and the Lean keeps the printed constant (1−ε)m² verbatim with the ordinary unordered edge count. This bound exceeds m(m−1)/2, so the printed sentence carries an apparent factor-of-2 misprint (the later |E(F_B)| bounds are of order m²/2); the Lean does not silently repair it, which is what as_printed requires. Hypotheses are satisfiable (e.g. F complete), so the statement is not vacuous.",
+     "readback": "For every k ≥ 3, 0 < ξ < 1/10, 0 < ε < (ξ/(20(k+2)²))² and m ≥ ⌈1/ε⌉, every simple graph F on m vertices in which the number of ordered pairs (i,j) with i ≠ j that are non-adjacent is at most ε·m² has at least (1−ε)·m² edges (counted as unordered edges, F.edgeFinset.card).",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3465,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3465",
+    "name": "refute_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -415971,7 +416630,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z",
+   "severity": "实质性"
   },
   "A3465.claim_18": {
    "id": "A3465.claim_18",
@@ -415981,8 +416642,17 @@
    "label": "Theorem 2 Step 2 Subcase 2.2 (Section 3.2, monotonicity claim for RHS(d)) (intended)",
    "original": "Since $d \\geq m_2$ and the right hand side above is an increasing function of $d$ when $d \\geq m_2$, it follows that $|E(F_B)| \\geq \\left(\\frac{k+1+0.5\\xi}{k+2}-\\sqrt{\\epsilon}\\right) m_2 m - \\frac{1}{2} m_2^2$.",
    "plain": "历史线索 2 的作者本意修正版：在 Subcase 2.2 相同参数下，尽管凹二次函数 RHS(d) 在 [m_2, m] 上并不单调递增，但其在区间 [m_2, m] 上的最小值仍取在左端点 m_2（因为 RHS(m_2) ≤ RHS(m) 且函数上凸），故对一切实数 d ∈ [m_2, m] 均有 RHS(m_2) ≤ RHS(d)，足以推出下文不等式 (lbedge)（已在 prove_claim_18 完整证明）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "problem",
+     "note": "The paper asserts \"the right hand side above is an increasing function of $d$ when $d \\geq m_2$\", i.e. a statement about all pairs d₁ ≤ d₂. This Lean instead fixes the left endpoint at m₂ and only claims rhs(m₂) ≤ rhs(d), which is the weaker consequence actually needed for (\\ref{lbedge}) and which is true, whereas the printed monotonicity fails for d near m (rhs is concave with maximum at d ≈ ((k+1+0.5ξ)/(k+2)−√ε)m + 1/2 < m). That is a silent correction of the printed assertion, so it is not as_printed even though it is mathematically better.",
+     "readback": "For every k ≥ 3, 0 < ξ < 1/10, 0 < ε < (ξ/(20(k+2)²))² and m ≥ ⌈1/ε⌉, with β, m₂ and the real function rhs(d) = ((k+1+ξ/2)/(k+2) − √ε)·d·m − d(d−1)/2 as before, every real d with m₂ ≤ d ≤ m satisfies rhs(m₂) ≤ rhs(d); i.e. only the value at the left endpoint m₂ is a lower bound, no monotonicity in d is asserted.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -416001,7 +416671,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-14T02:44:35Z"
   },
   "A3465.claim_19": {
    "id": "A3465.claim_19",
@@ -416011,8 +416682,17 @@
    "label": "Theorem 1 Part (III) boundary case |V_2| = m - 1 (intended)",
    "original": "Thus we assume $n \\le |V_1| \\leq m-1$ and $3n-m \\le |V_2| \\le 2n-1$. ... Moreover, if $B[V_2]$ is 2-connected, then the existence of a blue $C_m$ in $B[V_2]$ again follows from Lemma 6, Lemma 8 and Fact 3.",
    "plain": "历史线索 1 边界情形的作者本意修正版：在 Theorem 1 Part (III) 中，当出现 |V_2| = m - 1（从而必有 |V_1| = |V_2| = m - 1 且 m = (3n+1)/2）时，虽然 B[V_2] 顶点数不足以容纳 C_m，但 u 在 V_1 ∪ V_2 中至少有 n 个蓝邻居，必在 V_1 或 V_2 之一中至少有 2 个蓝邻居 a, b，而该分支满足 2δ ≥ |W| + 1，由 Ore 哈密顿连通性存在连接 a, b 的哈密顿路，与 u 闭合即在全图 B 中得到蓝圈 C_m（已在 prove_claim_19 完整证明）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3465,
+     "verdict": "problem",
+     "note": "Part III only prints \"Thus we assume $n\\le|V_1| \\leq m-1$ and $3n-m\\le |V_2|\\le 2n-1$\" and \"if $B[V_2]$ is 2-connected, then the existence of a blue $C_m$ in $B[V_2]$ ...\"; there is no boundary case |V_2| = m−1 and no statement placing the cycle in B rather than in B[V_2]. The added equality |V₂| = m−1 together with |V₁| ≤ |V₂| ≤ m−1, |V₁|+|V₂| = 3n−1 and m ≤ (3n+1)/2 forces m = (3n+1)/2 with n odd, so this is a single degenerate configuration invented to patch the printed step (where a cycle of length m cannot fit inside B[V₂]). It is a repaired/intended statement, not what the paper prints.",
+     "readback": "For all n ≥ 1000 and n+2 ≤ m ≤ (3n+1)/2, every blue graph B on 3n vertices with minimum degree ≥ n, and every u and disjoint V₁, V₂ avoiding u with V₁ ∪ V₂ = V ∖ {u}, no blue edge between V₁ and V₂, |V₁| ≤ |V₂|, n ≤ |V₁| ≤ m−1 and |V₂| = m−1, the whole graph B contains a blue cycle of length m.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -416031,7 +416711,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-14T02:44:35Z"
   },
   "A3370s7.claim_1": {
    "id": "A3370s7.claim_1",
@@ -416097,11 +416778,35 @@
    "label": "Theorem 1 (Iso)",
    "original": "phi is a distance-preserving map or isometry from (Z_4^n, Lee distance) to (Z_2^{2n}, Hamming distance). Proof: wt(phi(a)) = wt_L(a) and d(phi(a),phi(b)) = d_L(a,b).",
    "plain": "定理 1（Gray 映射等距性）：对任意 n 与任意 a,b∈(Z/4Z)^n，其 Gray 像的汉明距离等于 a,b 的 Lee 距离。原液的 2n 位二元字写成 (beta 段, gamma 段) 两段 n 位向量；β(0,1,2,3)=(0,0,1,1)，γ(c)=α(c)+β(c) 且 α(c)=c mod 2。权重等式由取 b=0 涵盖。证明：单坐标 16 种情形逐一核验，再对坐标求和。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3470,
+     "verdict": "ok",
+     "note": "The paper states: \"$\\phi$ is a distance-preserving map or {\\em isometry} from $(\\ZZ_4^n , \\mbox{Lee distance})$ to $(\\ZZ_2^{2n} , \\mbox{Hamming distance})$\", proved via Eq. (E2.11) $d(\\phi(a),\\phi(b)) = d_L(a,b)$ for all $a,b \\in \\ZZ_4^n$. The Lean universally quantifies n and both vectors, encodes $\\ZZ_2^{2n}$ as a pair of Fin n → ZMod 2 halves (so summing the two halves is exactly the Hamming distance over all 2n coordinates), and reproduces the printed table α,β,γ (0→000, 1→101, 2→011, 3→110) and Lee weights 0,1,2,1 exactly. Subtraction is in ZMod 4 (not truncated Nat subtraction), c.val ∈ {0,1,2,3} so the wildcard branch of leeWt only covers 3, and the n = 0 case is genuinely true (both sides 0), so no junk-value or vacuity issue.",
+     "readback": "For every natural number n and every pair of quaternary vectors a, b : Fin n → ZMod 4, the Hamming distance between their Gray images — computed as the number of disagreeing coordinates in the β-half plus the number in the γ-half, where β(c)=⌊c.val/2⌋, α(c)=c.val mod 2 and γ(c)=α(c)+β(c) in ZMod 2 — equals the Lee distance ∑_i wt_L(a i − b i), with Lee weights 0,1,2,1 on 0,1,2,3 and the difference taken in ZMod 4.",
+     "at": "2026-12-14T02:44:36Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3470,
+    "at": "2026-12-14T02:44:36Z",
+    "module": "Audit.A3470",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -416117,7 +416822,8 @@
      "harness_signal": "AI_AGENT",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:36Z"
   },
   "A3471.claim_1": {
    "id": "A3471.claim_1",
@@ -416127,11 +416833,35 @@
    "label": "Lemma 2.1",
    "original": "Under Assumption 1, the function $\\psi$ has the following properties: $\\psi$ is non-decreasing, continuous, convex on $[0,1]$ and $\\psi(0) = 0$.",
    "plain": "对任意非负且满足分类校准条件（Assumption 1：对任意 η ∈ [0,1] 且 η ≠ 1/2，有 H(η) < H^-(η)）的替代损失函数 φ : ℝ → ℝ，其 ψ 变换 ψ = ψ̃**（其中 ψ̃(θ) = H^-((1+θ)/2) - H((1+θ)/2)，双共轭定义在 [0,1] 上）在 [0,1] 上单调不减、连续、凸，且满足 ψ(0) = 0。注：与 Bartlett et al. (2006) 一致，替代损失默认非负以避免下确界无下界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3471,
+     "verdict": "ok",
+     "note": "The paper states: \"Under Assumption \\ref{assumption: classification-calibrated}, the function $\\psi$ has the following properties: $\\psi$ is non-decreasing, continuous, convex on $[0,1]$ and $\\psi(0) = 0$.\" The Lean reproduces exactly these four properties on the closed interval [0,1], with ψ built as ψ̃** from the printed H and H^- (the conjugate range [0,1] is harmless because ψ̃ is even, and ψ̃(0)=0 gives ψ(0)=0). The extra premise 'φ non-negative everywhere' is the paper's ambient convention on surrogate losses (all losses in Table 1) and is what keeps the sInf's defining H, H^- bounded below, so no sInf/sSup default value is hit; calibrated losses such as hinge, sigmoid, exponential and logistic satisfy the hypotheses.",
+     "readback": "For every function φ : ℝ → ℝ that is non-negative at every real argument and classification-calibrated (for all η in the closed interval [0,1] with η ≠ 1/2, the unrestricted conditional risk H(η) = sInf_α C_η(α) is strictly smaller than the sign-constrained risk H^-(η) = sInf over {α : α(2η−1) ≤ 0}), the ψ-transform (the biconjugate of ψ̃(θ) = H^-((1+θ)/2) − H((1+θ)/2), with the conjugate taken over u ∈ [0,1]) is monotone non-decreasing on [0,1], continuous on [0,1], convex on [0,1], and takes the value 0 at θ = 0.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3471",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -416147,7 +416877,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3471.claim_2": {
    "id": "A3471.claim_2",
@@ -416157,11 +416888,35 @@
    "label": "Theorem 3.1",
    "original": "Let $\\mathcal{R}_\\phi(f):=\\mathbb{E}\\phi(f(\\mathbf{X})Y)$ and $\\mathcal{R}_\\phi^*:=\\min_f \\mathcal{R}_\\phi(f)$. Under Assumption 1, for any non-negative loss function $\\phi$ such that $\\phi(0)\\ge 1$, any measurable $f:\\mathcal{X}\\rightarrow \\mathbb{R}$, any probability distribution on $\\mathcal{X}\\times\\{\\pm 1\\}$, and any $\\lambda>0$, we have $\\mathcal{R}_{\\mathrm{rob}}(f)-\\mathcal{R}_{\\mathrm{nat}}^* \\le \\psi^{-1}(\\mathcal{R}_\\phi(f)-\\mathcal{R}_\\phi^*)+\\Pr[\\mathbf{X}\\in\\mathbb{B}(\\mathrm{DB}(f),\\epsilon),f(\\mathbf{X})Y>0] \\le \\psi^{-1}(\\mathcal{R}_\\phi(f)-\\mathcal{R}_\\phi^*)+\\mathbb{E} \\max_{\\mathbf{X}'\\in\\mathbb{B}(\\mathbf{X},\\epsilon)}\\phi(f(\\mathbf{X}')f(\\mathbf{X})/\\lambda)$.",
    "plain": "按印刷版逐字形式化 Theorem 3.1：对任意维度 d > 0、实例空间 X ⊆ ℝ^d、扰动半径 ε ≥ 0、非负且满足 φ(0) ≥ 1 及分类校准条件的损失函数 φ、X × {-1, 1} 上的概率分布 μ、可测函数 f : ℝ^d → ℝ（边界邻域可测、损失可积）以及 λ > 0（内层上确界有上界且可积），都有两重不等式成立。印刷版存在两处实质性缺陷：(1) 未假设 φ 单调不增（或对 z ≤ 0 有 φ(z) ≥ 1），取连续有界且满足 lim_{x→+∞} φ(x)=0 的分类校准损失 φ_C2（在 z ≤ -1 处取值 1/2 < 1）及处处非零的 f(0)=1, f(x)=-1 (x≠0)，第二重不等式（及首尾不等式）失败（1 > 1/2），refute_claim_2 由此给出严格证伪；(2) 因 R_nat(f) = E 1{f(X)Y ≤ 0} 在 f ≡ 0、η ≡ 1/2 时给出 R_nat = 1 而 R_nat* = 1/2，第一重不等式即使对 hinge/exponential/logistic 损失也失效。作者本意见 claim_3 (intended)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3471,
+     "verdict": "ok",
+     "note": "Printed: \"for any non-negative loss function $\\phi$ such that $\\phi(0)\\ge 1$, any measurable $f$, any probability distribution ..., and any $\\lambda>0$\" with the two-step chain ending in \"$\\bbE \\max_{\\X'\\in\\bbB(\\X,\\epsilon)}\\phi(f(\\X')f(\\X)/\\lambda$\". Both inequalities, the strict boundary condition f(X)Y > 0, the product-form robust error and the argument order f(X')f(X)/λ are transcribed exactly, and R_φ* is an infimum over measurable *integrable* predictors, which avoids the ∫-of-non-integrable = 0 trap. The added measurability/BddAbove/integrability premises only make the Lean integral and supremum denote the printed max; balls are non-empty on X (ε ≥ 0) and μ lives on X, so sSup ∅ = 0 never enters, and ψ^{-1}'s set is non-empty since ψ(0)=0 ≤ R_φ(f) − R_φ*.",
+     "readback": "For every d ≥ 1, X ⊆ ℝ^d, ε ≥ 0, every non-negative φ with φ(0) ≥ 1 that is classification-calibrated, every probability measure μ supported on X × {±1}, every measurable f with measurable boundary neighbourhood and μ-integrable φ(f(x)y), and every λ > 0 for which the inner supremum of φ(f(x')f(x)/λ) over the ε-ball is bounded above at each x ∈ X and integrable, one has the chain R_rob(f) − R_nat* ≤ ψ^{-1}(R_φ(f) − R_φ*) + Pr[X ∈ B(DB(f),ε), f(X)Y > 0] ≤ ψ^{-1}(R_φ(f) − R_φ*) + E sup_{X' ∈ B(X,ε)} φ(f(X')f(X)/λ), where ψ^{-1}(u) = sup{θ ∈ [0,1] : ψ(θ) ≤ u}.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3471",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -416177,7 +416932,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z",
+   "severity": "实质性"
   },
   "A3471.claim_3": {
    "id": "A3471.claim_3",
@@ -416187,8 +416944,17 @@
    "label": "Theorem 3.1 (intended)",
    "original": "Theorem 3.1 with intended hypotheses that $\\phi$ is non-increasing and 0-1 risks use $\\operatorname{sign}(f(\\mathbf{X})) \\ne Y$ (matching Bartlett et al. 2006 at $f=0$).",
    "plain": "Theorem 3.1 的作者本意版本：补充 φ 单调不增（Antitone φ），并将自然/鲁棒/边界风险中的 0-1 误差按 sign(f(X)) ≠ Y（sign(0)=+1）定义（与 Bartlett et al. 2006 及论文第 2.1 节一致）。在此条件下，通过 Radon-Nikodym 条件期望分解、Jensen 不等式及边界指示函数上界，定理两重不等式对所有分布和可测预测器完全成立（已由 prove_claim_3 证明）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3471,
+     "verdict": "problem",
+     "note": "The printed theorem only assumes \"any non-negative loss function $\\phi$ such that $\\phi(0)\\ge 1$\" under Assumption 1; the extra hypothesis 'Antitone φ' is nowhere in the statement and silently narrows the class of losses. Moreover the printed boundary term is \"$\\Pr[\\X\\in\\bbB(\\boundary(f),\\epsilon),f(\\X)Y>0]$\" and R_adv is defined in §2.2 by \"$f(\\X')Y\\le 0$\", whereas this claim uses sign0(f(X)) = Y and sign0(f(X')) ≠ Y; these differ whenever f vanishes (sign0(0)=+1), so the definitions are rewritten toward the proof's sign notation rather than kept as printed. This is the 'corrected/intended' reading, not the printed result.",
+     "readback": "Same chain as claim_2 but with two changes: φ is additionally required to be antitone on all of ℝ, and the robust error is redefined via sign0(f(x')) ≠ y while the boundary term is redefined as Pr[X ∈ B(DB(f),ε), sign0(f(X)) = Y] instead of the printed f(X)Y > 0.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -416207,7 +416973,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-14T02:44:35Z"
   },
   "A3471.claim_4": {
    "id": "A3471.claim_4",
@@ -416217,11 +416984,35 @@
    "label": "Theorem 3.2",
    "original": "Suppose that $|\\mathcal{X}|\\ge 2$. Under Assumption 1, for any non-negative loss function $\\phi$ such that $\\phi(x)\\rightarrow 0$ as $x\\rightarrow +\\infty$, any $\\xi>0$, and any $\\theta\\in[0,1]$, there exists a probability distribution on $\\mathcal{X}\\times \\{\\pm 1\\}$, a function $f:\\mathbb{R}^d\\rightarrow\\mathbb{R}$, and a regularization parameter $\\lambda>0$ such that $\\mathcal{R}_{\\mathrm{rob}}(f)-\\mathcal{R}_{\\mathrm{nat}}^*=\\theta$ and $\\psi\\Big(\\theta-\\mathbb{E} \\max_{\\mathbf{X}'\\in\\mathbb{B}(\\mathbf{X},\\epsilon)}\\phi(f(\\mathbf{X}')f(\\mathbf{X})/\\lambda)\\Big)\\le \\mathcal{R}_\\phi(f)-\\mathcal{R}_\\phi^*\\le \\psi\\left(\\theta-\\mathbb{E} \\max_{\\mathbf{X}'\\in\\mathbb{B}(\\mathbf{X},\\epsilon)}\\phi(f(\\mathbf{X}')f(\\mathbf{X})/\\lambda)\\right)+\\xi$.",
    "plain": "按印刷版逐字形式化 Theorem 3.2：设 |X| ≥ 2，对任意非负、满足 Assumption 1 且 lim_{x→+∞} φ(x)=0 的损失 φ、任意 ξ > 0 及 θ ∈ [0,1]，存在 X × {-1,1} 上的概率分布 μ、可测函数 f 和 λ > 0 使得 R_rob(f) - R_nat* = θ 且 ψ(θ - E max φ) ≤ R_φ(f) - R_φ* ≤ ψ(θ - E max φ) + ξ。印刷版存在实质性错误：附录 B.2 证明假定总可选取严格负的 f(x) < 0 逼近 H^-(η)，但未假设 φ 在 0 处连续；取单调不增的分类校准损失 φ_C4(α) = 0 (α>0), 1/2 (α=0), 1 (α<0)，取 X = {0, 10 e_0}（|X|=2）、ε = 1、θ = 1、ξ = 1/8，则任意分布、f、λ 均有 θ - E max φ ∈ [1/2, 1] ⊂ [0,1] 且超额风险与 ψ(θ - E max φ) 之差恒 ≥ 1/4 > 1/8，已由 refute_claim_4 严格证伪。作者本意见 claim_5 (intended)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3471,
+     "verdict": "ok",
+     "note": "Printed: \"Suppose that $|\\cX|\\ge 2$ ... for any non-negative loss function $\\phi$ such that $\\phi(x)\\rightarrow 0$ as $x\\rightarrow +\\infty$, any $\\xi>0$, and any $\\theta\\in[0,1]$, there exists a probability distribution ..., a function $f:\\R^d\\rightarrow\\R$, and a regularization parameter $\\lambda>0$\". The quantifier order (∀φ,ξ,θ then ∃μ,f,λ), the closed range θ ∈ [0,1], the strict ξ > 0, λ > 0, the equality R_rob − R_nat* = θ and both ψ-bounds with the same argument θ − E max φ(f(X')f(X)/λ) are all as printed; no φ(0) ≥ 1 or continuity assumption is smuggled in. |X| ≥ 2 is rendered as two distinct points of X, and the integrability/BddAbove premises only make the Lean integral and supremum well defined (balls non-empty on X, φ ≥ 0 keeps all sInf's bounded below), so the statement is satisfiable, e.g. by hinge or exponential loss.",
+     "readback": "For every d ≥ 1, every X ⊆ ℝ^d containing two distinct points, every ε ≥ 0, every non-negative classification-calibrated φ with φ(x) → 0 as x → +∞, every ξ > 0 and every θ in the closed interval [0,1], there exist a probability measure μ supported on X × {±1}, a measurable f : ℝ^d → ℝ and λ > 0 (with the φ-risk and the inner-supremum term integrable and the supremum bounded above on each ball) such that R_rob(f) − R_nat* = θ and ψ(θ − E sup_{X'∈B(X,ε)} φ(f(X')f(X)/λ)) ≤ R_φ(f) − R_φ* ≤ ψ(θ − E sup φ(f(X')f(X)/λ)) + ξ.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3471",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -416237,7 +417028,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z",
+   "severity": "实质性"
   },
   "A3471.claim_5": {
    "id": "A3471.claim_5",
@@ -416247,8 +417040,17 @@
    "label": "Theorem 3.2 (intended)",
    "original": "Theorem 3.2 with intended hypotheses that $\\phi$ is continuous at $0$ and $\\theta \\in (0, 1]$ (so $\\theta - \\mathbb{E}\\max \\phi \\in [0, 1]$).",
    "plain": "Theorem 3.2 的作者本意版本：补充 φ 在 0 处连续（保证可用严格负值 α < 0 逼近 H^-(η)）以及 θ ∈ (0, 1]（保证当 λ 充分小时 θ - E max φ 落在 ψ 的定义域 [0, 1] 内）。通过一维双共轭的 Carathéodory 两点凸组合逼近与四点离散分布构造，结论完全成立（已由 prove_claim_5 证明）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3471,
+     "verdict": "problem",
+     "note": "The paper says \"any $\\xi>0$, and any $\\theta\\in[0,1]$\" and imposes only \"non-negative loss function $\\phi$ such that $\\phi(x)\\rightarrow 0$ as $x\\rightarrow +\\infty$\" plus Assumption 1. This claim drops θ = 0 (Set.Ioc 0 1) and adds 'ContinuousAt φ 0', neither of which appears in the printed theorem, so it is a strictly weaker, silently repaired variant. It therefore does not follow the printed text even if the extra conditions make the argument cleaner.",
+     "readback": "The same existence statement as claim_4, but φ is additionally required to be continuous at 0 and θ is restricted to the half-open interval (0,1], i.e. the case θ = 0 allowed by the paper is excluded.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -416267,7 +417069,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-14T02:44:35Z"
   },
   "A3471.claim_6": {
    "id": "A3471.claim_6",
@@ -416277,12 +417080,22 @@
    "label": "Theorem C.1",
    "original": "Let $\\mu$ be an absolutely continuous log-concave probability measure on $\\mathbb{R}$ with even density function and let $\\mu^{\\otimes d}$ be the products of $\\mu$ with dimension $d$. Denote by $d\\mu=e^{-M(x)}$, where $M:\\mathbb{R}\\rightarrow[0,\\infty]$ is convex. Assume that $M(0)=0$. If $\\sqrt{M(x)}$ is a convex function, then for every integer $d$ and any classifier $f$ with $\\Pr[\\operatorname{sign}(f(\\mathbf{X}))=+1]=1/2$, we have $\\liminf_{\\epsilon\\rightarrow+0}\\frac{\\Pr_{\\mathbf{X}\\sim \\mu^{\\otimes d}}[\\mathbf{X}\\in\\mathbb{B}(\\mathrm{DB}(f),\\epsilon)]}{\\epsilon}\\ge c$ for an absolute constant $c>0$. Furthermore, among all such probability measures and classifiers, the linear classifier over products of Gaussian measure with mean $0$ and variance $1/(2\\pi)$ achieves the lower bound.",
    "plain": "对任意满足偶密度 dμ = e^{-M(x)}dx、M(0)=0、M 凸且 √M 凸的 ℝ 上概率测度 μ、任意正整数维度 d > 0 及任意满足 μ^{⊗d}(sign(f(X))=+1) = 1/2 的可测分类器 f，在欧氏范数下边界邻域测度除以 ε 的下极限 ≥ 绝对常数 c > 0（实际为 c = 2），且均值 0 方差 1/(2π) 的高斯乘积测度配合线性分类器 f_0(x)=x_0 达到该下界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3471,
+     "verdict": "ok",
+     "note": "Paper: \"If $\\sqrt{M(x)}$ is a convex function, then for every integer $d$ and any classifier $f$ with $\\Pr[\\sign(f(\\X))=+1]=1/2$, we have $\\liminf_{\\epsilon\\rightarrow+0}\\Pr[\\X\\in\\bbB(\\boundary(f),\\epsilon)]/\\epsilon\\ge c$ for an absolute constant $c>0$\", plus \"the linear classifier over products of Gaussian measure with mean $0$ and variance $1/(2\\pi)$ achieves the lower bound\". The Lean puts ∃c outside all quantifiers (so c is absolute), encodes 'achieves the lower bound' as equality for the first-coordinate linear score under stdGauss (variance 1/(2π)), and uses sign0 with sign(0)=+1 as the paper's convention. The liminf is taken along nhdsWithin 0 (Ioi 0), so ε>0 and the ENNReal division never hits a 0 denominator; d is restricted to d ≥ 1, which is the intended dimension range.",
+     "readback": "There is a single extended-nonnegative constant c with 0 < c < ⊤ such that (i) for every measurable even function M : ℝ → ℝ≥0∞ with M 0 = 0, M convex and √M convex (in the ℝ≥0-weighted sense), and μ = Lebesgue.withDensity (e^{-M}) a probability measure, for every dimension d ≥ 1 and every measurable f : ℝ^d → ℝ whose positive-sign set {sign0(f)=1} has μ^{⊗d}-measure exactly 1/2, c is ≤ the liminf as ε → 0+ of μ^{⊗d}(B(DB(f),ε))/ε, where B(DB(f),ε) = {x | ∃ x', dist x' x ≤ ε, f x * f x' ≤ 0}; and (ii) for every d ≥ 1 that same liminf for the product of the mean-0, variance-1/(2π) Gaussian and the linear score f(x) = x_0 equals c exactly.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "该定理在数学上成立（绝对常数 c = 2），论文中通过直接引用 Lemma C.2（Barthe 2001, Theorem 9 乘积对数凹测度等周不等式）得出。证明卡在 Mathlib v4.36.0 缺少高斯等周不等式（Borell-Sudakov-Tsirelson）、Ehrhard/Bobkov 不等式以及 Barthe (2001) 的高维最优传输/对称重排理论；反例方面已核验 d=1,2 下的高斯分布 N(0,1/(2π))、[-1/2,1/2] 均匀分布及 e^{-(c_p|x|)^p} (p≥2) 分布与线性和球面分类器，均满足下极限 ≥ 2 且高斯半空间恰为 2。"
+   "open": "该定理在数学上成立（绝对常数 c = 2），论文中通过直接引用 Lemma C.2（Barthe 2001, Theorem 9 乘积对数凹测度等周不等式）得出。证明卡在 Mathlib v4.36.0 缺少高斯等周不等式（Borell-Sudakov-Tsirelson）、Ehrhard/Bobkov 不等式以及 Barthe (2001) 的高维最优传输/对称重排理论；反例方面已核验 d=1,2 下的高斯分布 N(0,1/(2π))、[-1/2,1/2] 均匀分布及 e^{-(c_p|x|)^p} (p≥2) 分布与线性和球面分类器，均满足下极限 ≥ 2 且高斯半空间恰为 2。",
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3471.claim_7": {
    "id": "A3471.claim_7",
@@ -416292,12 +417105,22 @@
    "label": "Lemma C.2",
    "original": "Let $\\mu$ be an absolutely continuous log-concave probability measure on $\\mathbb{R}$ with even density function. Denote by $d\\mu=e^{-M(x)}$, where $M:\\mathbb{R}\\rightarrow[0,\\infty]$ is convex. Assume that $M(0)=0$. If $\\sqrt{M(x)}$ is a convex function, then for every integer $d$, we have $I_{\\mu^{\\otimes d}}\\ge I_{\\gamma^{\\otimes d}}$, where $\\gamma$ is the Gaussian measure with mean $0$ and variance $1/(2\\pi)$. In particular, among sets of measure $1/2$ for $\\mu^{\\otimes d}$, the halfspace $[0,\\infty)\\times \\mathbb{R}^{d-1}$ is solution to the isoperimetric problem (4).",
    "plain": "引用 Barthe (2001) Theorem 9：对任意满足偶密度 dμ = e^{-M(x)}dx、M(0)=0、M 凸且 √M 凸的 ℝ 上概率测度 μ 及任意正整数维度 d > 0，其乘积测度 μ^{⊗d} 在测度 1/2 处的等周函数不小于高斯乘积测度 γ^{⊗d}（γ = N(0, 1/(2π))）的等周函数，且半空间 {x : x_0 ≥ 0} 达到该等周问题的下确界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3471,
+     "verdict": "ok",
+     "note": "Paper: \"then for every integer $d$, we have $I_{\\mu^{\\otimes d}}\\ge I_{\\gamma^{\\otimes d}}$, where $\\gamma$ is the Gaussian measure with mean $0$ and variance $1/(2\\pi)$. In particular, among sets of measure $1/2$ for $\\mu^{\\otimes d}$, the halfspace $[0,\\infty)\\times \\R^{d-1}$ is solution to the isoperimetric problem\". The inequality direction, the measure-1/2 constraint, the closed thickening {x : d(x,A) ≤ ε} and the liminf definition of μ⁺ all match; the second conjunct correctly asserts optimality of the first-coordinate halfspace. ENNReal subtraction is safe because cthickening ε A ⊇ A and all measures are finite, and the infimum is over a nonempty family (μ is absolutely continuous), so no ⊤/empty-inf junk arises.",
+     "readback": "For every measurable even M : ℝ → ℝ≥0∞ with M 0 = 0, M convex and √M convex, and μ = volume.withDensity (e^{-M}) a probability measure, and for every d ≥ 1, the isoperimetric constant I (infimum of the boundary measure liminf_{ε→0+}(ν(cthickening ε A) − ν A)/ε over measurable A of ν-measure exactly 1/2) of the d-fold product of the mean-0 variance-1/(2π) Gaussian is ≤ that of μ^{⊗d}, and moreover the halfspace {x | 0 ≤ x_0} has μ^{⊗d}-boundary measure equal to I_{μ^{⊗d}}.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "该引理即 Barthe (2001, JFA) Theorem 9，在数学上成立（对所有满足条件的 μ 有 I_{μ^{⊗d}} = I_{γ^{⊗d}} = 1）。证明卡在 Mathlib v4.36.0 缺少高斯等周不等式、Bobkov 函数等周不等式及 Barthe 1D-to-dD 最优传输/张量化理论；反例方面已检验高斯分布、均匀分布（正方形内半空间与四分之一圆盘）及 |x|^p (p≥2) 对数凹分布，均满足边界测度 ≥ 1 且半空间恰好达到 1。"
+   "open": "该引理即 Barthe (2001, JFA) Theorem 9，在数学上成立（对所有满足条件的 μ 有 I_{μ^{⊗d}} = I_{γ^{⊗d}} = 1）。证明卡在 Mathlib v4.36.0 缺少高斯等周不等式、Bobkov 函数等周不等式及 Barthe 1D-to-dD 最优传输/张量化理论；反例方面已检验高斯分布、均匀分布（正方形内半空间与四分之一圆盘）及 |x|^p (p≥2) 对数凹分布，均满足边界测度 ≥ 1 且半空间恰好达到 1。",
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3471.claim_8": {
    "id": "A3471.claim_8",
@@ -416307,11 +417130,35 @@
    "label": "Lemma C.4",
    "original": "If $\\|\\mathbf{x}\\|_p\\le b$ and $\\|\\mathbf{w}\\|_q\\le a$, where $2\\le p<\\infty$ and $1/p+1/q=1$, then $\\forall\\gamma>0$, $\\log_2 \\mathcal{N}_\\infty(\\mathcal{L},\\gamma,n)\\le 36(p-1)\\frac{a^2b^2}{\\gamma^2}\\log_2[2\\lceil 4ab/\\gamma+2\\rceil+1]$.",
    "plain": "按印刷版逐字形式化 Lemma C.4（引用 Zhang 2002 Theorem 4）：对任意 d, n > 0、2 ≤ p < ∞、1/p + 1/q = 1、a, b, γ > 0 及任意满足 ‖x_i‖_p ≤ b 的 n 个样本点 x_1,...,x_n ∈ ℝ^d，线性函数类 {w : ‖w‖_q ≤ a} 在样本上的 ℓ_∞ 覆盖数 N_∞(L, γ, n) 有限且满足 log_2 N_∞ ≤ 36(p-1)(a^2 b^2 / γ^2) log_2(2⌈4ab/γ + 2⌉ + 1)。印刷版漏掉了 Zhang (2002) Theorem 4 对数内的因子 n（原定理为 log_2[2⌈4ab/γ + 2⌉ n + 1]），导致右侧与 n 无关；取 p = q = 2, a = b = 1, γ = 1/3, d = n = 2^1621 与标准正交基向量，由抽屉原理得 N_∞ ≥ 2^1621 从而 log_2 N_∞ ≥ 1621 > 1620 > 右侧，已由 refute_claim_8 严格证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3471,
+     "verdict": "ok",
+     "note": "Paper: \"If $\\|\\x\\|_p\\le b$ and $\\|\\w\\|_q\\le a$, where $2\\le p<\\infty$ and $1/p+1/q=1$, then $\\forall\\gamma>0$, $\\log_2 \\cN_\\infty(\\cL,\\gamma,n)\\le 36(p-1)\\frac{a^2b^2}{\\gamma^2}\\log_2[2\\lceil 4ab/\\gamma+2\\rceil+1]$\". The constant 36, the ceiling term and the log base 2 are reproduced verbatim; p < ∞ is automatic for p : ℝ, and Mathlib's metric on Fin n → ℝ is the sup metric, so Metric.coveringNumber really is the empirical ℓ_∞ covering number of the linear class on the given sample. The explicit conjunct coveringNumber ≠ ⊤ blocks the ENNReal.toNat ⊤ ↦ 0 / log 0 = 0 default, and the extra 0 < a, 0 < b, 0 < n are harmless non-degeneracy assumptions.",
+     "readback": "For all dimensions d ≥ 1, sample sizes n ≥ 1, reals p, q, a, b, γ with γ > 0, p ≥ 2, 1/p + 1/q = 1, a > 0, b > 0, and every sample xs : Fin n → Fin d → ℝ with (∑_j |xs i j|^p)^{1/p} ≤ b for each i, the covering number at radius γ of the set of evaluation vectors {u | ∃ w, (∑_j |w j|^q)^{1/q} ≤ a, u i = ∑_j w j * xs i j} (in the sup metric that Mathlib puts on Fin n → ℝ) is finite, and log₂ of that covering number is at most 36(p−1)(a²b²/γ²)·log₂(2⌈4ab/γ+2⌉+1).",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3471",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -416327,7 +417174,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z",
+   "severity": "实质性"
   },
   "A3471.claim_9": {
    "id": "A3471.claim_9",
@@ -416337,11 +417186,35 @@
    "label": "Theorem C.5",
    "original": "Suppose that the data is 2-norm bounded by $\\|\\mathbf{x}\\|_2\\le b$. Consider the family $\\Gamma$ of linear classifier $\\mathbf{w}$ with $\\|\\mathbf{w}\\|_2=1$. Let $\\mathcal{R}_{\\mathrm{rob}}(\\mathbf{w}):=\\mathbb{E}_{(\\mathbf{X},Y)\\sim\\mathcal{D}}\\mathbf{1}[\\exists \\mathbf{X}^{\\mathrm{rob}}\\in\\mathbb{B}_2(\\mathbf{X},\\epsilon) \\text{ such that } Y\\mathbf{w}^T\\mathbf{X}^{\\mathrm{rob}}\\le 0]$. Then with probability at least $1-\\delta$ over $n$ random samples $(\\mathbf{x}_i,y_i)\\sim\\mathcal{D}$, for all margin width $\\gamma>0$ and $\\mathbf{w}\\in\\Gamma$, we have $\\mathcal{R}_{\\mathrm{rob}}(\\mathbf{w})\\le \\frac{1}{n}\\sum_{i=1}^n\\mathbf{1}(\\exists\\mathbf{x}_i^{\\mathrm{rob}}\\in\\mathbb{B}(\\mathbf{x}_i,\\epsilon)\\text{ s.t. }y_i\\mathbf{w}^T\\mathbf{x}_i^{\\mathrm{rob}}\\le2\\gamma)+\\sqrt{\\frac{C}{n}\\left(\\frac{b^2}{\\gamma^2}\\ln n+\\ln\\frac{1}{\\delta}\\right)}$.",
    "plain": "按印刷版逐字形式化 Theorem C.5：存在绝对常数 C ∈ ℝ，使得对任意维度 d > 0、样本数 n > 0、范数上界 b > 0、扰动半径 ε ≥ 0、置信参数 δ ∈ (0,1) 及支撑在 {‖x‖_2 ≤ b} × {±1} 的概率分布 μ，在 n 个独立同分布样本上以至少 1 - δ 的概率对所有 γ > 0 与 ‖w‖_2 = 1 成立该鲁棒泛化界。印刷版遗漏了 n ≥ 2 的条件：当 n = 1 时 ln n = ln 1 = 0 使复杂度项退化为 √(C ln(1/δ))（与 b, γ 无关），对任意 C ∈ ℝ 取 d = 1, n = 1, b = 1, ε = 1/4, γ = 1/4、分布 X = e_0 且 Y 均匀取 ±1，并取 δ = exp(-1/(16C))（若 C > 0）或 δ = 1/2（若 C ≤ 0），则每个样本下均存在 w 使真实鲁棒风险为 1/2 而右端 ≤ 1/4，事件概率为 0 < 1 - δ，已由 refute_claim_9 严格证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3471,
+     "verdict": "ok",
+     "note": "Paper: \"Then with probability at least $1-\\delta$ over $n$ random samples $(\\x_i,y_i)\\sim\\cD$, for all margin width $\\gamma>0$ and $\\w\\in\\Gamma$, we have $\\cR_\\adv(\\w)\\le \\frac{1}{n}\\sum_{i=1}^n\\1(\\exists\\x_i^\\adv\\in\\bbB(\\x_i,\\epsilon)\\text{ s.t. }y_i\\w^T\\x_i^\\adv\\le2\\gamma)+\\sqrt{\\frac{C}{n}(\\frac{b^2}{\\gamma^2}\\ln n+\\ln\\frac{1}{\\delta})}$\". The Lean keeps ∃C outermost (C absolute), puts 'for all γ>0 and all unit w' inside the high-probability event over the i.i.d. product sample, uses the non-strict 2γ margin and ≤ 0 robust risk, and the ℓ2 unit sphere ‖w‖ = 1 for Γ. n > 0 and 0 < δ < 1 avoid division by 0 and log of a nonpositive number; a negative witness C would only make the claim stronger (Real.sqrt of a negative is 0), so no vacuity is introduced.",
+     "readback": "There is a real constant C such that for every d ≥ 1, n ≥ 1, b > 0, ε ≥ 0 and 0 < δ < 1, and every probability measure μ on ℝ^d × ℝ concentrated on {‖x‖ ≤ b and y ∈ {+1,−1}}, the n-fold product measure of the set of samples S for which the inequality holds simultaneously for all γ > 0 and all w with ‖w‖ = 1 is at least 1 − δ, where the inequality reads: μ-probability of {(x,y) : ∃ x', dist x' x ≤ ε, y⟨w,x'⟩ ≤ 0} is at most (1/n)∑_i 1{∃ x', dist x' (S i).1 ≤ ε, (S i).2⟨w,x'⟩ ≤ 2γ} + sqrt((C/n)((b²/γ²)ln n + ln(1/δ))).",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3471",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -416357,7 +417230,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z",
+   "severity": "实质性"
   },
   "A3471.claim_10": {
    "id": "A3471.claim_10",
@@ -416367,11 +417242,35 @@
    "label": "Lemma C.6",
    "original": "For any classifier $f$, we have $\\mathcal{R}_{\\mathrm{rob}}(f)-\\mathcal{R}_{\\mathrm{nat}}^*=\\mathbb{E}[\\mathbf{1}\\{\\operatorname{sign}(f(\\mathbf{X}))\\not=\\operatorname{sign}(f^*(\\mathbf{X})),\\mathbf{X}\\in\\mathbb{B}(\\mathrm{DB}(f),\\epsilon)^\\perp\\}|2\\eta(\\mathbf{X})-1|]+\\Pr[\\mathbf{X}\\in \\mathbb{B}(\\mathrm{DB}(f),\\epsilon),\\operatorname{sign}(f^*(\\mathbf{X}))=Y]$.",
    "plain": "对任意维度 d > 0、实例空间 X ⊆ ℝ^d、扰动半径 ε ≥ 0、X × {-1, 1} 上的概率分布 μ（记 η(x) = Pr(Y=1|X=x) 为 Radon-Nikodym 条件概率，f*(x) = 2η(x)-1 为贝叶斯最优决策函数）以及任意可测分类器 f（边界邻域可测），精确成立鲁棒超额风险分解等式：R_rob(f) - R_nat* = E[1{sign(f(X)) ≠ sign(f*(X)), X ∉ B(DB(f),ε)} |2η(X)-1|] + Pr[X ∈ B(DB(f),ε), sign(f*(X))=Y]（已由 prove_claim_10 证明）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3471,
+     "verdict": "ok",
+     "note": "Printed: \"\\cR_\\adv(f)-\\cR_\\nat^*=\\bbE[\\1\\{\\sign(f(\\X))\\not=\\sign(f^*(\\X)),\\X\\in\\bbB(\\boundary(f),\\epsilon)^\\perp\\}|2\\eta(\\X)-1|]+\\Pr[\\X\\in \\bbB(\\boundary(f),\\epsilon),\\sign(f^*(\\X))=Y]\" with \"$f^*(\\cdot):=2\\eta(\\cdot)-1$\". The Lean keeps f* = 2η−1 inside sign0 (not η−1/2 as in some proof lines), uses the complement of the boundary neighbourhood for the first term and sign0(f*(x)) = y for the second, and sign0(0)=+1 matches the paper's convention. η is a genuine conditional probability (the restricted measure is dominated by the marginal, so rnDeriv is not a junk value), and μ is finite so μ.real is safe; the product-form robust error is the paper's own §2.2 definition.",
+     "readback": "For every dimension d ≥ 1, instance set X ⊆ ℝ^d, radius ε ≥ 0, probability measure μ on ℝ^d × ℝ concentrated on X × {−1,+1}, and measurable score f whose ε-boundary neighbourhood is measurable, the robust error (defined with the product test f(x')·y ≤ 0) minus the optimal natural error equals the μ-integral of |2η(x)−1| over the points where sign0(f(x)) ≠ sign0(2η(x)−1) and x is outside the ε-neighbourhood of the decision boundary, plus the μ-measure of the points inside that neighbourhood where sign0(2η(x)−1) equals the label, with η(x) = Pr(Y=1|X=x) realised as a Radon–Nikodym derivative.",
+     "at": "2026-12-14T02:44:35Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:44:35Z",
+    "module": "Audit.A3471",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -416387,7 +417286,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T02:44:35Z"
   },
   "A3443s1.claim_1": {
    "id": "A3443s1.claim_1",
