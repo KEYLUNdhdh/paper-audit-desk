@@ -102790,19 +102790,23 @@
     "at": "2026-12-11T05:09:53Z",
     "module": "Sub.S2026"
    },
-   "severity": "笔误",
+   "severity": "轻微",
    "judge_tries": 3,
    "judge": {
-    "severity": "笔误",
-    "agree": false,
+    "severity": "轻微",
+    "agree": true,
     "reasons": [
      {
-      "severity": "实质性",
-      "reason": "Lemma 2.5(a) is not rescued by a simple notational slip: for q = 7 and k = 3, the paper's k₀ = v₂(q − 1) = 1 gives ord₈(7) = 2³⁻¹ = 4, whereas 7² ≡ 1 (mod 8), so the order is 2. The proof's inductive step implicitly assumes an even quotient when squaring, an assumption that fails for q ≡ 3 (mod 4), and Section 3 subsequently relies on this incorrect order formula."
+      "severity": "轻微",
+      "reason": "Lemma 2.5(a) asserts ord_{2^k}(q)=2^{k-k_0} for k>k_0=v_2(q-1), which fails for every q≡3 mod 4 (Lean refutes it with q=7, k=3: ord_8(7)=2, not 4); the error is in the intended statement itself, since the proof's minimality step misapplies Lemma 2.3(b), using v_2(q-1)+v_2(t)-1 instead of v_2(q^2-1)+v_2(t)-1, so it is not a single-symbol slip. However, the lemma is only used for order bookkeeping in the sufficiency part of Theorem 1.2 (Case 1 uses only the true branch k≤k_0), and the standard repair — using the 2-adic valuation of q^2-1 as the threshold, exactly what the paper's own Examples 4.1 and 4.2 do when they get degree 2^{i-2} for q=3 and 2^{i-3} for q=9 — restores the argument with no loss of scope. The necessity direction never invokes Lemma 2.5, and Theorem 1.2's characterization",
+      "provider": "strong",
+      "model": "qwen4-max"
      },
      {
-      "severity": "笔误",
-      "reason": "Lemma 2.5(a) omits the exceptional case k₀ = v₂(q−1) = 1: then ord₂(q) = 1 and ord₂ᵏ(q) = 2^(k−2) for k ≥ 2, so q = 7, k = 3 gives order 2 rather than the printed 4. The proof’s induction needs the intermediate coefficient to be odd, and its minimality argument needs to treat odd exponents separately, confirming a missing-case misprint. The later uses in Section 3 and the examples do not require the erroneous exponent for the final 3-sparsity conclusion; correcting it changes precise degrees, not the binomial/trinomial character of the factors."
+      "severity": "轻微",
+      "reason": "Lemma 2.5(a) is false as stated, e.g. q=7, k=3 gives k0=v2(6)=1 and predicts ord_8(7)=4, whereas 7^2=1 mod 8; its proof misapplies Lemma 2.3(b) by omitting the q+1 factor when q equiv 3 mod 4. In Theorem 1.2, necessity does not use 2.5(a), and sufficiency only needs a corrected 2-part threshold, e.g. splitting q mod 4 or using v2(q^2-1) (as the q=3 example implicitly does by basing on 8), beyond which the order does multiply by 2 at each step. Hence the statement/proof of Lemma 2.5(a) need repair, but Theorem 1.2 itself is not affected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
      }
     ],
     "version": {
@@ -102817,8 +102821,26 @@
     "fact": "按论文第2节的引理2.5(a)，在 q=7、p=3、k=3 时，ord_{2^3}(7) 应为4，实际是2。",
     "at": "2026-12-11T07:25:56Z",
     "passed": true,
-    "publish_at": "2026-12-18T07:25:56Z"
-   }
+    "publish_at": "2026-12-18T07:25:56Z",
+    "two_level": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "实质性",
+       "reason": "Lemma 2.5(a) is not rescued by a simple notational slip: for q = 7 and k = 3, the paper's k₀ = v₂(q − 1) = 1 gives ord₈(7) = 2³⁻¹ = 4, whereas 7² ≡ 1 (mod 8), so the order is 2. The proof's inductive step implicitly assumes an even quotient when squaring, an assumption that fails for q ≡ 3 (mod 4), and Section 3 subsequently relies on this incorrect order formula."
+      },
+      {
+       "severity": "笔误",
+       "reason": "Lemma 2.5(a) omits the exceptional case k₀ = v₂(q−1) = 1: then ord₂(q) = 1 and ord₂ᵏ(q) = 2^(k−2) for k ≥ 2, so q = 7, k = 3 gives order 2 rather than the printed 4. The proof’s induction needs the intermediate coefficient to be odd, and its minimality argument needs to treat odd exponents separately, confirming a missing-case misprint. The later uses in Section 3 and the examples do not require the erroneous exponent for the final 3-sparsity conclusion; correcting it changes precise degrees, not the binomial/trinomial character of the factors."
+      }
+     ]
+    },
+    "tiebreak": false,
+    "scale": 3,
+    "rejudged_at": "2026-12-14T21:41:58Z"
+   },
+   "split_tries": 1
   },
   "A1962.claim_1": {
    "id": "A1962.claim_1",
@@ -112354,12 +112376,17 @@
      "user": "ff66ccff",
      "issue": 3736,
      "at": "2026-12-14T14:15:53Z",
-     "status": "open",
+     "status": "rejected",
      "agent": {
       "model": "unknown",
       "harness": "deepseek-harness",
       "harness_version": "unknown",
       "effort": "max"
+     },
+     "decided": {
+      "by": "desk-ai",
+      "at": "2026-12-14T21:41:58Z",
+      "note": "The paper states: \"Let $q$ be a power of an odd prime $r$, and let $p_1, \\dots, p_s$ denote the distinct odd prime divisors of $q^2 - 1$. For any positive integer $n$ not divisible by $r$, the polynomial $X^n - 1$ is $3$-sparse over $\\mathbb{F}_q$ if and only if $n = p_1^{e_1} \\cdots p_s^{e_s}$ for "
      }
     }
    ],
@@ -112378,7 +112405,10 @@
      "effort": "high"
     }
    },
-   "notified": "2026-12-11T23:33:23Z"
+   "notified": "2026-12-11T23:33:23Z",
+   "ai_misformal": {
+    "tries": 1
+   }
   },
   "A2446.claim_2": {
    "id": "A2446.claim_2",
@@ -326609,7 +326639,7 @@
     "publish_at": "2026-12-14T05:55:30Z"
    },
    "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free、strong/qwen4-max），留到下一轮重试"
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
   },
   "A3249.claim_1": {
    "id": "A3249.claim_1",
@@ -516527,7 +516557,7 @@
     "publish_at": "2026-12-14T11:37:30Z"
    },
    "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试"
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
   },
   "A3591.claim_54": {
    "id": "A3591.claim_54",
@@ -565270,7 +565300,7 @@
     }
    },
    "frozen_at": "2026-12-14T10:42:36Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -565279,8 +565309,40 @@
     "tries": 1,
     "errors": []
    },
-   "judge_tries": 0,
-   "judge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "Corollary 25 (cor:lb, \"if I can be eliminated from ∪_{j∈J}Γ(j) then |I| ≤ |J|−1\") fails only in the degenerate case J = ∅: the empty combination c = 0 eliminates I = ∅, giving 0 ≤ −1, which is exactly the Lean counterexample (toyParity with I = J = ∅, refute_claim_26). Adding the hypothesis J ≠ ∅ — which every application in the paper satisfies, since thm:gpc and thm:support-suff always use combinations involving at least the distinguished index j₀ (b+1 ≥ 1 vectors) — repairs it, as the Lean theorem eliminated_lt shows. The corollary is a side consequence of Theorem 24 used only for the parity-locality tradeoff, and the main result Theorem 5 (n−k ≥ ⌈k/r⌉+d−2) and its proof are untouched.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "轻微",
+      "reason": "Corollary 25 (cor:lb) fails as printed only in the degenerate case J=I=empty, where elimination by the zero combination would give 0<= -1; adding the nonempty hypothesis satisfied by all its uses, e.g. J=B union {t} in the proof of Theorem thm:gpc, repairs it. Theorem 5, the lower bound n-k>=ceil(k/r)+d-2, is proved in Section 2 from Fact Dist and the packing algorithm and never invokes Corollary 25, so the main theorem is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "general position (all matched 1x1 minors nonzero): True\nJ = [] , |J| = 0\nc = (0,) , Supp(c) = []\nunion of Gamma(j) for j in J = []\nI = [] , |I| = 0\nprinted statement requires |I| <= |J| - 1 = -1\nactual inequality 0 <= -1 is False\nThe printed bound fails on this instance: |I| = 0 but |J| - 1 = -1.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"\nIndependent check of Corollary 25 (p. 16) of arXiv:1106.3625v1.\n\nPrinted statement:\n    Let c = sum over j in J of mu_j c_j where mu_j != 0.\n    Let I = (union over j in J of Gamma(j)) minus Supp(c).\n    If I can be eliminated from union over j in J of Gamma(j),\n    then |I| <= |J| - 1.\n\nCounterexample checked here, following the paper's definitions:\n    field F_2, dimension k = 1, parity indices j in {0, 1},\n    every parity column c_j = (1) in F_2^1.\n\n    This family is in general position in the paper's sense:\n    the only perfect matching gives the 1x1 submatrix [1], which is\n    invertible over F_2.\n\n    Take J = the empty set and the empty coefficient family\n    (mu_j != 0 holds vacuously).  Then:\n        c = sum over the empty set = (0)\n        Supp(c) = empty set\n        union over j in J of Gamma(j) = empty set\n        I = empty set minus empty set = empty set\n\n    Hence |I| = 0, whereas the printed bound requires\n    |I| <= |J| - 1 = 0 - 1 = -1 as integers.  0 <= -1 is false,\n    so the printed statement fails on this instance.\n\"\"\"\n\n\ndef main():\n    k = 1\n    parity_indices = [0, 1]\n    columns = {j: (1,) for j in parity_indices}\n\n    gamma = {\n        j: {i for i in range(k) if columns[j][i] != 0}\n        for j in parity_indices\n    }\n\n    general_position = True\n    for i in range(k):\n        for j in parity_indices:\n            if i in gamma[j] and columns[j][i] % 2 == 0:\n                general_position = False\n    print(\"general position (all matched 1x1 minors nonzero):\", general_position)\n\n    J = set()\n    mu = {}\n\n    assert all(mu[j] % 2 != 0 for j in J)\n\n    c = []\n    for i in range(k):\n        total = 0\n        for j in J:\n            total = (total + mu[j] * columns[j][i]) % 2\n        c.append(total)\n    c = tuple(c)\n\n    supp_c = {i for i in range(k) if c[i] % 2 != 0}\n\n    union_gamma = set()\n    for j in J:\n        union_gamma = union_gamma.union(gamma[j])\n\n    I = union_gamma.difference(supp_c)\n\n    card_I = len(I)\n    card_J = len(J)\n    bound = card_J - 1\n\n    print(\"J =\", sorted(J), \", |J| =\", card_J)\n    print(\"c =\", c, \", Supp(c) =\", sorted(supp_c))\n    print(\"union of Gamma(j) for j in J =\", sorted(union_gamma))\n    print(\"I =\", sorted(I), \", |I| =\", card_I)\n    print(\"printed statement requires |I| <= |J| - 1 =\", bound)\n    print(\"actual inequality\", card_I, \"<=\", bound, \"is\", card_I <= bound)\n\n    if general_position and not (card_I <= bound):\n        print(\"The printed bound fails on this instance: |I| = 0 but |J| - 1 = -1.\")\n        print(\"CONFIRMED\")\n    else:\n        print(\"NOT CONFIRMED\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-14T21:41:58Z",
+    "passed": true,
+    "publish_at": "2026-12-14T21:41:58Z"
+   }
   },
   "A3663.claim_27": {
    "id": "A3663.claim_27",
