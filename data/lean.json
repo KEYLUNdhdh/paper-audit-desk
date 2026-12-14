@@ -87872,7 +87872,26 @@
     "harness_version": "unknown",
     "effort": "unknown"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2",
+     "Lemma 3",
+     "Lemma 4",
+     "Corollary 6",
+     "Lemma 9",
+     "Proposition 10",
+     "Lemma 11",
+     "Theorem 12"
+    ],
+    "missing": [],
+    "main": "Theorem 1",
+    "at": "2026-12-14T22:36:54Z"
+   }
   },
   "A3791s1": {
    "id": "A3791s1",
@@ -658398,12 +658417,22 @@
    "label": "Theorem 1",
    "original": "\\begin{thm}\\label{mainthm} Suppose $G$ and $H=\\mathbf{Sparsify}(G,q)$ have\nLaplacians $L$ and $\\tilde{L}$ respectively, \nand $1/\\sqrt{n}<\\epsilon\\le 1$. If $q=9C^2n\\log n/\\epsilon^2$, where $C$ is the constant in Lemma \\ref{lemrud} and if $n$ is sufficiently large, \nthen with probability at least $1/2$\n\\begin{equation}\\label{xtlx} \\forall x\\in\\R^n\\quad (1-\\epsilon)x^TLx\\le x^T\\tilde{L}x\\le\n(1+\\epsilon)x^TLx.\\end{equation}\n\\end{thm}",
    "plain": "以任意连通加权图和正边权、实际 Laplacian 赝逆和 wₑRₑ 比例分布定义独立有放回重采样，保留充分大 n、1/√n<ε≤1、原印的 q 等式，及一次抽样对所有 x 同时成立、概率至少 1/2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "Paper: \"If $q=9C^2n\\log n/\\epsilon^2$, where $C$ is the constant in Lemma \\ref{lemrud} and if $n$ is sufficiently large, then with probability at least $1/2$ ... $(1-\\epsilon)x^TLx\\le x^T\\tilde Lx\\le(1+\\epsilon)x^TLx$.\" The Lean's ∃C>0, ∃N is an acceptable reading because Lemma 5's C is itself only an unspecified absolute constant; the strict/non-strict ε bounds, the exact value of q, the ≥1/2 probability and the ∀x sandwich all match. The edge-energy sums over unordered positive-weight edges equal xᵀLx and xᵀL̃x, and p_e=w_eR_e/Σ w_fR_f equals the paper's w_eR_e/(n−1). Since 1/√n<ε≤1 forces n≥2, Σ w_eR_e=n−1>0 and q>0, so no division-by-zero defaults are used.",
+     "readback": "There exist a constant C>0 and a threshold N such that for every n≥N, every connected weighted graph G on Fin n (symmetric, zero diagonal, nonnegative weights), every matrix P satisfying the four Moore–Penrose conditions for the Laplacian L of G, every ε with 1/√n<ε≤1 and every natural q>0 with q=9C²n·log n/ε², drawing q edges i.i.d. with replacement from p_e=w_eR_e/Σ_f w_fR_f (R_e=(χ_u−χ_v)ᵀP(χ_u−χ_v)) and giving each edge the weight (#times drawn)·w_e/(q·p_e) yields, with probability at least 1/2, a weight function w̃ such that for every x∈ℝ^n, (1−ε)Σ_e w_e(x_u−x_v)² ≤ Σ_e w̃_e(x_u−x_v)² ≤ (1+ε)Σ_e w_e(x_u−x_v)².",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "主定理量词保留。引述的矩阵集中界需用适用的大样本版本重新建立有效的谱概率, 尚未在核内得到正确的通用依赖。"
+   "open": "主定理量词保留。引述的矩阵集中界需用适用的大样本版本重新建立有效的谱概率, 尚未在核内得到正确的通用依赖。",
+   "frozen_at": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_2": {
    "id": "A3808.claim_2",
@@ -658413,12 +658442,22 @@
    "label": "Theorem 2",
    "original": "\\begin{thm}\\label{th2}  There is an $\\Otilde(m (\\log r)/\\epsilon^2)$\ntime algorithm which on input $\\epsilon>0$ and $G=(V,E,w)$ with\n  $r = w_{max} / w_{min}$  computes a \n$(24\\log n/\\epsilon^2)\\times n$ matrix $\\Ztilde $\nsuch that with probability at least $1-1/n$\n \\[ (1-\\epsilon)R_{uv}\\le \\|\\Ztilde (\\chi_u-\\chi_v)\\|^2\\le (1+\\epsilon)R_{uv}\\]\n for every pair of vertices $u,v\\in V$.\n\\end{thm}",
    "plain": "The algorithm returns an n-column sketch on every connected weighted input and has one simultaneous success event for all vertex pairs. The projection dimension is the least integer allowed by the printed Lemma 7 threshold. The soft-O estimate uses actual executed instructions and is stated in the joint large-n, large-r asymptotic range; the numerical sketch is still required when r=1. The unqualified zero-log runtime reading is retained as a supplementary declaration.",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "Paper: \"There is an $\\Otilde(m (\\log r)/\\epsilon^2)$ time algorithm which on input $\\epsilon>0$ and $G=(V,E,w)$ with $r = w_{max} / w_{min}$ computes a $(24\\log n/\\epsilon^2)\\times n$ matrix $\\Ztilde$ such that with probability at least $1-1/n$ \\[ (1-\\epsilon)R_{uv}\\le \\|\\Ztilde (\\chi_u-\\chi_v)\\|^2\\le (1+\\epsilon)R_{uv}\\] for every pair of vertices $u,v\\in V$.\" The program is quantified before the inputs (one algorithm for all inputs), gets n, ε and the nonzero Laplacian entries, the row count is the integer ceiling of 24 log n/ε², and the Õ bound is rendered as m log r/ε² times a fixed polylog(n) factor for large n and r, which is the standard reading of Õ. Resistance is the pseudoinverse quadratic form as in Section 2.3, connectivity and ε > 0 are assumed, wmin > 0 and r ≥ r₀ > 1 keep log r and the divisions non-degenerate, and grScaleLog uses max(n,1) so no Real.log 0 junk appears; the sup over bit-lengths of the halted-and-accepting fraction is the correct probability since the run",
+     "readback": "There exist a register-machine program, a constant C > 0, an exponent p, a threshold n₀ and r₀ > 1 such that for every n, every connected weighted graph G with pseudoinverse P of its Laplacian, its extreme conductances wmin, wmax and every ε > 0: the program halts with probability 1 on fair coin bits, and with probability at least 1 - 1/n its output, read as a ⌈24 log n/ε²⌉ × n matrix Z̃, satisfies (1-ε)R_uv ≤ ∑_j (Z̃(χ_u-χ_v))_j² ≤ (1+ε)R_uv for every pair u,v (R_uv = (χ_u-χ_v)^T P (χ_u-χ_v)); moreover, whenever n ≥ n₀ and r = wmax/wmin ≥ r₀, it halts within C·(m log r/ε²)·(1+log max(n,1))^p steps on every bit string, m being the number of edges.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "A formal construction of the randomized solver-based sketch with the single all-pairs event and the claimed soft-O bound remains open."
+   "open": "A formal construction of the randomized solver-based sketch with the single all-pairs event and the claimed soft-O bound remains open.",
+   "frozen_at": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_3": {
    "id": "A3808.claim_3",
@@ -658428,11 +658467,33 @@
    "label": "Lemma 3",
    "original": "\\begin{lem}[Projection Matrix]\\label{lempi} (i) $\\Pi$ is a projection matrix. (ii)\n$\\im(\\Pi)=\\im(W^{1/2}B)=W^{1/2}\\mathbb{B}$. \n(iii) The eigenvalues of\n$\\Pi$ are $1$ with multiplicity $n-1$ and $0$ with multiplicity $m-n+1$. \n(iv) $\\Pi(e,e)=\\|\\Pi(\\cdot,e)\\|^2$. \n\n\\end{lem}",
    "plain": "对任意连通加权图、任意定向的权重平方根乘关联矩阵 F，以及对应赝逆，核验证 Π 幂等，像空间等于 F 的像，0 与 1 两特征值的明确重数，以及每个对角元等于该列范数的平方。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "The paper states: \"(i) $\\Pi$ is a projection matrix. (ii) $\\im(\\Pi)=\\im(W^{1/2}B)=W^{1/2}\\mathbb{B}$. (iii) The eigenvalues of $\\Pi$ are $1$ with multiplicity $n-1$ and $0$ with multiplicity $m-n+1$. (iv) $\\Pi(e,e)=\\|\\Pi(\\cdot,e)\\|^2$.\" Connectedness makes the natural-subtraction multiplicity expression the intended nonnegative count.",
+     "readback": "For every connected weighted graph, every edge orientation, and every symmetric Moore-Penrose pseudoinverse of the weighted incidence Gram matrix, the weighted projection is idempotent, has the same range as the weighted incidence matrix, has eigenvalues only 0 and 1 with multiplicities n-1 and m-n+1, and has each diagonal entry equal to the squared norm of its column.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3808,
+    "at": "2026-12-14T22:36:54Z",
+    "module": "Audit.A3808",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -658446,7 +658507,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_4": {
    "id": "A3808.claim_4",
@@ -658456,11 +658518,33 @@
    "label": "Lemma 4",
    "original": "\\begin{lem}\\label{lemS} Suppose $S$ is a nonnegative diagonal matrix such that\n\\[\\|\\Pi S \\Pi - \\Pi \\Pi\\|_2\\le \\epsilon.\\] \nThen \n\\[ \\forall x\\in\\R^n\\quad(1-\\epsilon)x^TLx\\le x^T\\tilde{L}x\\le (1+\\epsilon)\nx^TLx,\\]\nwhere $L=B^TWB$ and $\\tilde{L}=B^TW^{1/2}SW^{1/2}B$.\n\\end{lem}",
    "plain": "对任意非负对角重采样矩阵 S 和原投影 Π，采用真实欧氏算子范数控制 ΠSΠ−ΠΠ，忠实保留 BᵀWB、BᵀW^½SW^½B 与对所有 x 的直接一加减 ε 界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "The paper states: \"Suppose $S$ is a nonnegative diagonal matrix such that $\\|\\Pi S \\Pi - \\Pi \\Pi\\|_2\\le \\epsilon.$ Then $\\forall x\\in\\R^n\\quad(1-\\epsilon)x^TLx\\le x^T\\tilde{L}x\\le (1+\\epsilon)x^TLx$.\" The Lean matrices, operator norm, hypotheses, and inequality order match this statement.",
+     "readback": "For every connected weighted graph, orientation, compatible pseudoinverse, nonnegative diagonal reweighting, and real epsilon, if the weighted projection conjugated by the reweighting differs from the projection itself by at most epsilon in spectral norm, then every vector's original and reweighted Laplacian quadratic forms satisfy the two-sided (1-epsilon) to (1+epsilon) comparison.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3808,
+    "at": "2026-12-14T22:36:54Z",
+    "module": "Audit.A3808",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -658474,7 +658558,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_5": {
    "id": "A3808.claim_5",
@@ -658484,11 +658569,33 @@
    "label": "Lemma 5",
    "original": "\\begin{lem}[Rudelson \\& Vershynin, \\cite{rudversh} Thm. 3.1] \n\\label{lemrud} Let $\\mathbf{p}$ be a probability distribution over\n$\\Omega\\subseteq\\R^d$ such\nthat $\\sup_{y\\in\\Omega}\\|y\\|_2\\le M$ and $\\|\\E_{\\mathbf{p}} yy^T\\|_2\\le 1$. Let\n$y_1\\ldots y_q$ be independent samples drawn from $\\mathbf{p}$. Then \n\\[\\E \\left\\|\\frac{1}{q}\\sum_{i=1}^q y_iy_i^T-\\E yy^T\\right\\|_2\\le\n\\min\\left(CM\\sqrt{\\frac{\\log q}{q}},1\\right)\\]\nwhere $C$ is an  absolute constant.\n\\end{lem}",
    "plain": "在任意有限欧氏空间的概率律，取 q 个独立同分布样本，保留对向量范数的上界及二阶矩算子范数不超过 1，再检验印版绝对常数与 min(CM√(ln q/q),1)。q=1 的二点分布给期望偏差 1/2、右侧为 0。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "The paper states: \"\\[\\E \\left\\|\\frac{1}{q}\\sum_{i=1}^q y_iy_i^T-\\E yy^T\\right\\|_2\\le \\min\\left(CM\\sqrt{\\frac{\\log q}{q}},1\\right)\\] where $C$ is an absolute constant.\" The Lean existential constant, independence and identical-distribution hypotheses, covariance bound, and printed bound reproduce this formula.",
+     "readback": "There is a positive constant C such that, for every dimension, number q>0 of draws, probability space, bounded random vector with covariance operator norm at most 1, and independent identically distributed draws, the expected operator norm of the empirical covariance error is at most min(CM sqrt(log q/q), 1).",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3808,
+    "at": "2026-12-14T22:36:54Z",
+    "module": "Audit.A3808",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -658502,7 +658609,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T22:36:54Z",
+   "severity": "实质性"
   },
   "A3808.claim_6": {
    "id": "A3808.claim_6",
@@ -658512,11 +658621,33 @@
    "label": "Corollary 6",
    "original": "\\begin{cor} \\label{approxok} Suppose $Z_e$ are numbers satisfying $Z_e\\ge\nR_e/\\alpha$ and $\\sum_e w_eZ_e\\le \\alpha \\sum_e w_eR_e$ for some $\\alpha\\ge 1$. \nIf we sample as in $\\mathbf{Sparsify}$ but take each edge with probability\n$p_e'=\\frac{w_eZ_e}{\\sum_e w_eZ_e}$ instead of $p_e=\\frac{w_eR_e}{\\sum_e\nw_eR_e}$, then $H$ satisfies:\n\\[ (1-\\epsilon\\alpha)x^T\\tilde{L}x\\le x^TLx\\le (1+\\epsilon\\alpha)x^T\\tilde{L}x\n\\quad\\forall x\\in\\R^n,\\]\nwith probability at least $1/2$.\n\\end{cor}",
    "plain": "保留印版不受上限限制的 α、所有边逐点下界和加权总和上界、充分大的 n、精确 q 关系及印版反向谱不等式与 1/2 概率。完整图使一个顶点 incident 边抽样质量极小，隔离事件导致反向上界失败。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "The paper assumes \"$Z_e\\ge R_e/\\alpha$ and $\\sum_e w_eZ_e\\le \\alpha \\sum_e w_eR_e$ for some $\\alpha\\ge 1$\" and concludes \"$(1-\\epsilon\\alpha)x^T\\tilde{L}x\\le x^TLx\\le (1+\\epsilon\\alpha)x^T\\tilde{L}x$\" with probability at least 1/2. The Lean inverse-spectral predicate preserves this reversed order and imports the main-theorem epsilon, q, and large-n setting used in its proof.",
+     "readback": "For some constant C and sufficiently large n, under the main-theorem ranges for epsilon and alpha at least 1, the prescribed number q of samples, and two-sided approximate-resistance hypotheses on Z, sampling from the density proportional to wZ gives the reversed spectral comparison between the sparsifier and original energies with epsilon alpha, with probability at least 1/2.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3808,
+    "at": "2026-12-14T22:36:54Z",
+    "module": "Audit.A3808",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -658530,7 +658661,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T22:36:54Z",
+   "severity": "实质性"
   },
   "A3808.claim_7": {
    "id": "A3808.claim_7",
@@ -658540,8 +658673,17 @@
    "label": "Lemma 7",
    "original": "\\begin{lem} Given fixed vectors $v_1\\ldots v_n\\in \\R^d$ and\n$\\epsilon>0$, let\n$Q_{k\\times d}$ be a random $\\pm 1/\\sqrt{k}$ matrix (i.e., independent Bernoulli entries)\nwith $k\\ge 24\\log n/\\epsilon^2$. Then with probability at least $1-1/n$\n\\[(1-\\epsilon)\\|v_i-v_j\\|_2^2\\le \\|Qv_i-Qv_j\\|_2^2\\le\n(1+\\epsilon)\\|v_i-v_j\\|_2^2\\] for all pairs $i,j\\le n$.\n\\end{lem}",
    "plain": "随机投影矩阵为独立均匀 ±1/√k，量化任意 n 个向量、任意正 ε 和满足 ln 维数界的 k，保证所有向量对同时保持平方范数。全正号的一行足以给原印无上限 ε 的违例。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "problem",
+     "note": "The paper states the lemma for a fixed Johnson-Lindenstrauss logarithm in \"$k\\ge 24\\log n/\\epsilon^2$\" and concludes success \"with probability at least $1-1/n$.\" The Lean instead quantifies over an arbitrary logarithm function that may be either natural or base 2, thereby strengthening and changing the printed quantifier structure and hypotheses.",
+     "readback": "For every choice of logarithm function equal either to natural logarithm or to base-2 logarithm, and for all n,d,k, vectors, and epsilon>0 with k at least 24 times that logarithm of n divided by epsilon squared, at least a fraction 1-1/n of all sign matrices preserve all squared pairwise distances within factors 1-epsilon and 1+epsilon.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -658558,7 +658700,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_9": {
    "id": "A3808.claim_9",
@@ -658568,12 +658711,22 @@
    "label": "Lemma 9",
    "original": "\\begin{lem}\\label{lem:error2} \n Suppose  \n\\[\n(1-\\epsilon) R_{uv} \\leq \n\\norm{Z (\\chi_{u} - \\chi_{v})}^{2}\n\\leq \n(1+\\epsilon) R_{uv},\n\\]\nfor every pair $u,v\\in V$.\nIf for all $i$,\n\\begin{equation}\\label{stapprox} \\|z_i-\\tilde{z}_i\\|_L\\le\\delta\n\\|z_{i}\\|_L,\\end{equation}\nwhere\n\\begin{equation}\\label{eqn:stprecision}\n  \\delta \\leq  \\frac{\\epsilon }{3}\n            \\sqrt{\\frac{2 (1-\\epsilon) \\wmin}{(1+\\epsilon) n^{3}\\wmx}}\n\\end{equation}\nthen \n\\[\n(1-\\epsilon)^{2} R_{uv} \n\\leq \n\\|\\Ztilde  (\\chi_{u} - \\chi_{v})\\|^{2}\n\\leq \n(1 + \\epsilon)^{2} R_{uv},\n\\]\n for every $uv$.\n\\end{lem}",
    "plain": "用每个近似求解向量的 Laplacian 误差范数、最大最小权重、两段范数参数及原公式 δ 同时控制任意顶点对电阻草图平方距离。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "The paper states: \"δ ≤ ε/3 √(2(1-ε)wmin/((1+ε)n³wmax))\" implies \"(1-ε)²R_uv ≤ ‖Z̃(χ_u-χ_v)‖² ≤ (1+ε)²R_uv\". The Lean quantifiers over all pairs and rows, the resistance and L-norm definitions, and both squared bounds match this printed lemma, with positivity/in-range conditions making the square root and denominators non-junk.",
+     "readback": "For all n,k, a connected graph with pseudoinverse P, matrices Z and Ztilde, attained positive minimum and maximum conductances wmin and wmax, and ε,δ in the expected ranges, if every pair satisfies (1-ε)R_uv≤‖Z(χ_u-χ_v)‖²≤(1+ε)R_uv, every row satisfies ‖z_i-z̃_i‖_L≤δ‖z_i‖_L, and δ≤(ε/3)√(2(1-ε)wmin/((1+ε)n³wmax)), then for every pair (1-ε)²R_uv≤‖Z̃(χ_u-χ_v)‖²≤(1+ε)²R_uv.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "已证两段范数的收尾估算，仍需把带权路径、Frobenius 控制与图拉普拉斯赝逆的相对误差界完整接通。"
+   "open": "已证两段范数的收尾估算，仍需把带权路径、Frobenius 控制与图拉普拉斯赝逆的相对误差界完整接通。",
+   "frozen_at": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_10": {
    "id": "A3808.claim_10",
@@ -658583,11 +658736,33 @@
    "label": "Proposition 10",
    "original": "\\begin{pro}\\label{pro:resistances}\nIf $G = (V,E,w)$ is a connected graph, then for all $u,v \\in V$,\n\\[\n   R_{uv} \\geq   \\frac{2}{n w_{max}}.\n\\]\n\\end{pro}",
    "plain": "对任意连通图、达到的最大正边权、Moore–Penrose 赝逆和所有顶点对，断言 R_uv≥2/(n w_max)。原文保留 u=v，单位边图的对角电阻为零，正文证明另外从互异顶点对求和。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "Paper: \"If $G = (V,E,w)$ is a connected graph, then for all $u,v \\in V$, $R_{uv} \\geq \\frac{2}{n w_{max}}$.\" The Lean keeps the printed \"for all u,v\" without a u≠v side condition, even though R_uu=0 makes the printed bound false on the diagonal; that misprint is preserved rather than silently repaired. w_max is encoded as an attained positive upper bound on weights (equivalently the maximum edge weight), connectivity gives n≥1, and wmax>0 so 2/(n·wmax) is a genuine value. Hypotheses are satisfiable for any connected graph with n≥2.",
+     "readback": "For every n, every connected weighted graph G on Fin n, every Moore–Penrose pseudoinverse P of its Laplacian, and every wmax that is positive, dominates all weights and is attained by some pair, the inequality 2/(n·wmax) ≤ (χ_u−χ_v)ᵀP(χ_u−χ_v) holds for all u,v : Fin n, including u=v.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3808,
+    "at": "2026-12-14T22:36:54Z",
+    "module": "Audit.A3808",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -658601,7 +658776,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T22:36:54Z",
+   "severity": "实质性"
   },
   "A3808.claim_11": {
    "id": "A3808.claim_11",
@@ -658611,11 +658788,33 @@
    "label": "Lemma 11",
    "original": "\\begin{lem} \\label{mindeg} Suppose we sample $q > 4 n \\log n / \\beta $ edges of $G$ as in\n$\\mathbf{Sparsify}$ with probabilities that satisfy\n\\[ p_{(u,v)} \\ge \\frac{\\beta}{n\\min(\\deg(u),\\deg(v))}\\] for some constant\n$0<\\beta<1$. Then with probability at least $1-1/n$,\n\\[ \\sum_{e\\ni v} \\frac{\\tilde{w}_e}{w_e} \\le 2\\deg(v)\\quad\\textrm{for all $v\\in\nV$.}\\]\n\\end{lem}",
    "plain": "对于全部满足 p_(u,v)≥β/(n min(deg u,deg v)) 的抽样分布，0<β<1 及 q>4 n ln n/β，所有顶点的相对边权总和一起不超过原度数两倍，成功概率至少 1−1/n。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "Paper: \"Suppose we sample $q > 4 n \\log n / \\beta$ edges ... $p_{(u,v)} \\ge \\frac{\\beta}{n\\min(\\deg(u),\\deg(v))}$ for some constant $0<\\beta<1$. Then with probability at least $1-1/n$, $\\sum_{e\\ni v} \\tilde w_e/w_e \\le 2\\deg(v)$ for all $v\\in V$.\" The strict bound on q, the open range for β, the non-strict probability and degree bounds, and the 'for all v' quantifier all match. deg is the unweighted incident-edge count, exactly as the paper's proof uses it (E X_i = Σ_{e∋v} p_e/p_e = deg v). Connectedness gives deg≥1 and q≥1, and p_e>0 is assumed, so no zero denominators arise.",
+     "readback": "For every n, connected G, natural q, edge-probability vector p that is strictly positive on edges and sums to 1, and β with 0<β<1, if q>4n·log n/β and p_{(u,v)} ≥ β/(n·min(deg u, deg v)) for every edge (deg = number of incident positive-weight edges), then with probability at least 1−1/n the q-sample reweighting w̃_e=(#times e drawn)·w_e/(q·p_e) satisfies Σ_{e∋v} w̃_e/w_e ≤ 2·deg(v) simultaneously for every vertex v.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3808,
+    "at": "2026-12-14T22:36:54Z",
+    "module": "Audit.A3808",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -658629,7 +658828,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T22:36:54Z",
+   "severity": "实质性"
   },
   "A3808.claim_12": {
    "id": "A3808.claim_12",
@@ -658639,12 +658840,22 @@
    "label": "Theorem 12",
    "original": "\\begin{thm} There is an $\\Otilde(m/\\epsilon^2)$ time algorithm which on input\n$G=(V,E,w),\\epsilon>0$ produces a weighted subgraph $H=(V,\\tilde{E},\\tilde{w})$\nof $G$ with $O(n\\log n/\\epsilon^2)$ edges which, with probability at least\n$1/2$, satisfies both (\\ref{xtlx}) and\n(\\ref{ultraprop}).\\end{thm}",
    "plain": "The algorithm reads the weighted graph and ε>0, outputs a weighted subgraph and respects the edge bound with the original n, m and ε. The single success event requires the Laplacian comparison and rescaled weighted-degree comparison together. The actual fair-bit machine must terminate within the soft-O bound on its step count, independently of any values it outputs.",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "Paper: \"There is an $\\Otilde(m/\\epsilon^2)$ time algorithm which on input $G=(V,E,w),\\epsilon>0$ produces a weighted subgraph $H$ ... with $O(n\\log n/\\epsilon^2)$ edges which, with probability at least $1/2$, satisfies both (\\ref{xtlx}) and (\\ref{ultraprop}).\" The Lean encodes Õ by existentially fixed polylog exponents and reads the printed unqualified \"time\" as a worst-case instruction budget (gsHaltsBy), which is the literal printed claim; the O(n log n/ε²) edge bound and the ≥1/2 joint success event are stated for all n≥N and all inputs as printed. grScaleLog uses max x 1 so no log 0 occurs, and N can be taken ≥2 so m≥1 and the budget is positive; the two required properties are exactly the edge-energy sandwich and the rescaled-degree bound.",
+     "readback": "There is a program in the file's register machine (real-valued memory, random access to the nonzero entries of the Laplacian, to n and to ε, one fair coin bit per step), constants Ctime,Csize>0, a threshold N and fixed exponents a,b,c, such that for every connected G on Fin n and every ε>0 the program halts with probability 1 over its coin bits, every halted run outputs a nonnegative weight function supported on edges of G, for n≥N that support has at most Csize·n·log n/ε² edges and the program halts within Ctime·m/ε²·(1+log max(n,1))^a(1+log max(m,1))^b(1+log max(1/ε,1))^c steps for every bit string, and with probability at least 1/2 the output satisfies both the (1±ε) Laplacian-form sandwich and Σ_{e∋v} w̃_e/w_e ≤ 2 deg(v) for all v.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "The near-linear sparse randomized algorithm including resistance estimation, sampling, spectral approximation and the degree comparison has not been verified in Lean."
+   "open": "The near-linear sparse randomized algorithm including resistance estimation, sampling, spectral approximation and the degree comparison has not been verified in Lean.",
+   "frozen_at": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_13": {
    "id": "A3808.claim_13",
@@ -658654,8 +658865,17 @@
    "label": "Section 5 final paragraph",
    "original": "Sampling with probabilities\n\\[p'_e=p'_{(u,v)}=\\frac{1}{2}\\left(\\frac{\\|Zb_e^T\\|^2w_e}{\\sum_e\n\\|Zb_e^T\\|^2w_e} + \\frac{1}{n\\min(\\deg(u),\\deg(v))}\\right)\\] satisfies the\nrequirements of both Corollary \\ref{approxok} (with $\\alpha=2$) and Lemma \\ref{mindeg} (with\n$\\beta=1/2$) and yields a sparsifier with the desired property.",
    "plain": "保留正文印版 p′ 的两个项、各自的 1/2 权重以及其宣称同时可作为 Corollary 6 和 Lemma 11 的输入分布。单位边图唯一边的质量为 3/4。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "problem",
+     "note": "Paper: \"Sampling with probabilities $p'_e=p'_{(u,v)}=\\frac{1}{2}(\\frac{\\|Zb_e^T\\|^2w_e}{\\sum_e \\|Zb_e^T\\|^2w_e} + \\frac{1}{n\\min(\\deg(u),\\deg(v))})$ satisfies the requirements of both Corollary \\ref{approxok} (with $\\alpha=2$) and Lemma \\ref{mindeg} (with $\\beta=1/2$)\". The printed requirements are only the β=1/2 lower bound and the Corollary-6 density form with α=2, which the second and third conjuncts capture; the Lean adds the extra conjunct grSamplingDistribution, i.e. Σ_e p'_e = 1. That normalization is not printed and is false: orienting each edge to its smaller-degree endpoint gives Σ_e 1/(n·min(deg u,deg v)) < 1 strictly (e.g. 1/2 for K_n, so Σ p'_e = 3/4), so the Lean turns the paragraph into a strictly stronger, false statement.",
+     "readback": "For every connected G with pseudoinverse P and every Z that is a factor-2 resistance approximation (Z_e ≥ R_e/2 on edges and Σ w_eZ_e ≤ 2Σ w_eR_e), the mixture p'_e = ½( w_eZ_e/Σ_f w_fZ_f + 1/(n·min(deg u, deg v)) ) is asserted to be a genuine sampling distribution (strictly positive on edges and summing exactly to 1), to dominate (1/2)/(n·min(deg u,deg v)) on every edge, and to coincide with the density w_eW_e/Σ w_fW_f of some W that is also a factor-2 resistance approximation.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -658672,7 +658892,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_14": {
    "id": "A3808.claim_14",
@@ -658682,8 +658903,17 @@
    "label": "Walk and normalized-Laplacian eigenvalue comparison",
    "original": "As the eigenvalues of the normalized Laplacian are given by\n\\[\n \\lambda_i=\\max_{S:\\dim(S)=k}\\min_{x\\in S} \\frac{x^T D^{-1/2} L D^{-1/2} x}{x^Tx},\n\\]\nand are the same as the eigenvalues of the walk matrix $D^{-1} L$,\n  we obtain the same relationship between the eigenvalues of the walk matrix of the original\n  graph and its sparsifier.",
    "plain": "The normalized Laplacian D⁻¹/²LD⁻¹/² and the operator D⁻¹L have the same characteristic polynomial. The named Courant–Fischer theorem pairs the k-dimensional max–min with the k-th largest eigenvalue, so an ascending zero-based index i uses dimension n−i. The subsequent printed comparison says the same factors (1−ε) and (1+ε) apply under the original quadratic sandwich, using each graph's own weighted degrees. The corrected variational identity and equality of characteristic polynomials hold. The normalized comparison itself fails on a four-vertex pair with positive weighted degrees and ε=9/16.",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "problem",
+     "note": "Paper: \"The Courant-Fischer Theorem tells us that \\[\\lambda_i=\\max_{S:\\dim(S)=k}\\min_{x\\in S} \\frac{x^TLx}{x^Tx}.\\]\" and \"As the eigenvalues of the normalized Laplacian are given by \\[\\lambda_i=\\max_{S:\\dim(S)=k}\\min_{x\\in S}\\frac{x^TD^{-1/2}LD^{-1/2}x}{x^Tx},\\] and are the same as the eigenvalues of the walk matrix $D^{-1}L$ ...\". The printed formula has a free/mismatched index (λ_i versus dim(S)=k) and minimizes over all x∈S including x=0; the Lean silently repairs both by fixing k=n−i with 0-based ascending sorted roots and by excluding x=0, i.e. it states the corrected Courant–Fischer identity rather than the printed one (the definition name grRevisedNormalizedSpectrum admits this). In addition, part (a) ranges over connected G with n=1, where the degree is 0 and D^{-1/2}, D^{-1}L are undefined in the paper but the Lean uses 0⁻¹=0 and 0/0=0. Part (b) itself matches the printed (1±ε) eigenvalue relationship.",
+     "readback": "Two things are asserted: (a) for every connected G the normalized Laplacian D^{-1/2}LD^{-1/2} and the walk matrix D^{-1}L have the same characteristic polynomial, and for every index i : Fin n the i-th smallest root equals the maximum, over submodules S of dimension n−i.val, of the minimum Rayleigh quotient over nonzero x∈S; (b) whenever G is connected, 0<ε≤1, H has all degrees positive and is a subgraph of G, and the Laplacian forms satisfy the (1±ε) sandwich, then the ascending-sorted normalized-Laplacian eigenvalues satisfy (1−ε)λ_i(G) ≤ λ_i(H) ≤ (1+ε)λ_i(G) for every i.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -658700,7 +658930,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_15": {
    "id": "A3808.claim_15",
@@ -658710,11 +658941,33 @@
    "label": "Laplacian quadratic form and positive semidefiniteness",
    "original": "\\begin{align*}\nx^TLx=0 &\\iff \\|W^{1/2}Bx\\|_2^2=0\n\\\\&\\iff \\sum_{uv\\in E}w_{uv}(x(u)-x(v))^2=0\n\\\\&\\iff x(u)-x(v)=0\\quad\\textrm{for all edges $(u,v)$}",
    "plain": "全部有限加权无向图和顶点实向量，二次型等于全有序顶点对差的平方和乘边权再除以 2，等价于原无向边和，因权重非负而半正定。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "Paper: \"Notice that the quadratic form associated with $L$ is just $x^TLx=\\sum_{uv\\in E}(x(u)-x(v))^2w_{uv}$\" and \"It is immediate that $L$ is positive semidefinite since ... \\ge 0\\quad\\textrm{ for every $x\\in\\R^n$.}\". Since E consists of unordered edges, the ordered double sum divided by 2 is exactly the printed edge sum (grLaplacian's diagonal is ∑_v w_iv with w_ii = 0), so the identity and the non-strict bound ≥ 0 are as printed. The Lean drops the ambient assumptions 'connected, w_e > 0', but the printed identity/PSD assertion is unchanged and true in this wider class; nothing is corrected or weakened.",
+     "readback": "For every n, every symmetric zero-diagonal nonnegatively weighted graph G on Fin n and every real vector x, the quadratic form ∑_i∑_j x_i L_ij x_j of L = D - A equals one half of the ordered-pair sum ∑_i∑_j w_ij (x_i-x_j)^2, and this quadratic form is ≥ 0.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3808,
+    "at": "2026-12-14T22:36:54Z",
+    "module": "Audit.A3808",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -658728,7 +658981,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_16": {
    "id": "A3808.claim_16",
@@ -658738,11 +658992,33 @@
    "label": "Zero Laplacian form exactly for constant vectors",
    "original": "\\\\&\\iff \\textrm{ $x$ is constant, since $G$ is connected.}\\end{align*}\n\n\\subsection{The Pseudoinverse}\\label{secpseudo}\nSince $L$ is symmetric we can diagonalize it and write\n\\[ L=\\sum_{i=1}^{n-1}\\lambda_i u_iu_i^T\\]\nwhere $\\lambda_1,\\ldots,\\lambda_{n-1}$ are the nonzero eigenvalues of $L$ and\n$u_1,\\ldots,u_{n-1}$ are a corresponding set of orthonormal eigenvectors. The {\\em\nMoore-Penrose Pseudoinverse} of $L$ is then defined as",
    "plain": "任意连通加权图和任意顶点实向量，Laplacian 二次型为零当且仅当实向量在所有顶点上的值相同。用二次展开和每一项非负，从边上相等推广到整张连通图。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "Paper's chain ends with \"\\iff \\textrm{ $x$ is constant, since $G$ is connected.}\". The Lean keeps the connectivity hypothesis (0 < n plus ReflTransGen of the positive-weight relation, which is exactly graph connectivity here) and states the biconditional with 'all coordinates equal', i.e. x constant, matching the printed equivalence chain. Edges are the positive-weight pairs, consistent with the paper's w_e > 0 convention; no division or truncated subtraction is involved.",
+     "readback": "For every n and every connected graph G in the Lean sense (n > 0 and the positive-weight adjacency relation has full reflexive-transitive closure), a real vector x satisfies ∑_i∑_j x_i L_ij x_j = 0 if and only if all its coordinates are equal.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3808,
+    "at": "2026-12-14T22:36:54Z",
+    "module": "Audit.A3808",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -658756,7 +659032,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_17": {
    "id": "A3808.claim_17",
@@ -658766,11 +659043,33 @@
    "label": "Unbiased edge weights and Laplacian under resampling",
    "original": "\\[ \\tilde{L}=B^T\\tilde{W}B=B^TW^{1/2}SW^{1/2}B\\] since\n$\\tilde{W}=WS=W^{1/2}SW^{1/2}$.  The scaling of weights by $1/qp_e$ in $\\mathbf{Sparsify}$ implies that $\\E\n\\tilde{w_e}=w_e$ (since $q$ independent samples are taken, each with probability\n$p_e$), and thus $\\E S=I$ and $\\E \\tilde{L}=L$. \n",
    "plain": "每个正长度 q，任意全部边严格正的合法抽样律，独立有放回模型中对每个真边 p_e 用印版的 w_e/(q p_e) 累加，实际权重的期望等于 w_e。任意固定向量的重加权 Laplacian 能量期望因此等于原始能量。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "Paper: \"The scaling of weights by $1/qp_e$ in $\\mathbf{Sparsify}$ implies that $\\E \\tilde{w_e}=w_e$ (since $q$ independent samples are taken, each with probability $p_e$), and thus $\\E S=I$ and $\\E \\tilde{L}=L$.\" The finite sum over all draw functions with product weights is exactly the i.i.d. expectation, and grReweight is (#times sampled)·w_e/(q p_e) as in (defS). q > 0 and p_e > 0 on edges prevent the 1/(q p_e) division from hitting a junk value; the second conjunct is the quadratic-form (for all x) version of E L̃ = L, equivalent for symmetric matrices. Allowing an arbitrary distribution p rather than only p_e ∝ w_e R_e matches the printed justification, which uses only independence and p_e.",
+     "readback": "For every n, graph G, q > 0 and edge distribution p that is strictly positive on the edges and sums to 1, the expectation over all q-tuples of independently drawn edges (weight ∏_i p(draws i)) of the resampled weight ∑_i [draws i = e]·w_e/(q p_e) equals w_e for each edge e, and for every vector x the same expectation of the resampled edge energy ∑_e w̃_e (x_u-x_v)^2 equals the original energy ∑_e w_e (x_u-x_v)^2.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3808,
+    "at": "2026-12-14T22:36:54Z",
+    "module": "Audit.A3808",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -658784,7 +659083,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_18": {
    "id": "A3808.claim_18",
@@ -658794,12 +659094,22 @@
    "label": "Pseudoinverse quadratic form comparison",
    "original": "We remark that the condition (\\ref{xtlx}) also implies\n\\[ \\forall x\\in\\R^n\\quad \\frac{1}{1+\\epsilon}x^TL^{+}x\\le x^T\\tilde{L}^{+}x\\le\n\\frac{1}{1-\\epsilon}x^TL^{+}x,\\]\nwhere $L^{+}$ is the pseudoinverse of $L$.\nThus sparsifiers also approximately preserve the effective resistances between\nvertices, since for vertices $u$ and $v$, the effective resistance between them is given by the formula\n  $(\\chi_{u} - \\chi_{v})^{T} L^{+} (\\chi_{u} - \\chi_{v})$, where $\\chi_{u}$ is the elementary unit vector with a coordinate\n  1 in position $u$.",
    "plain": "在 0≤ε<1 的非奇异因子范围内，任意图 Laplacian 的 Moore–Penrose 赝逆在全部向量的二次型上满足倒数因子夹逼。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "Paper: \"the condition (\\ref{xtlx}) also implies \\[ \\forall x\\in\\R^n\\quad \\frac{1}{1+\\epsilon}x^TL^{+}x\\le x^T\\tilde{L}^{+}x\\le \\frac{1}{1-\\epsilon}x^TL^{+}x,\\] where $L^{+}$ is the pseudoinverse of $L$.\" The implication direction, the two-sided non-strict bounds and the constants 1/(1±ε) are exactly as printed; grMoorePenrose encodes the four Penrose conditions, so P, Q really are L^+, L̃^+. The added ε < 1 is needed for 1/(1-ε) not to become the Lean junk value 1/0 = 0 (the printed remark is only meaningful there), and requiring H connected is already forced by the hypothesis with G connected and ε < 1, so nothing is lost.",
+     "readback": "For every n, connected graphs G, H with Moore–Penrose pseudoinverses P, Q of their Laplacians, and every ε with 0 ≤ ε < 1, if (1-ε)x^T L x ≤ x^T L̃ x ≤ (1+ε)x^T L x for all x, then for all x, (1/(1+ε))x^T P x ≤ x^T Q x ≤ (1/(1-ε))x^T P x.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "仍需在公共核的正交补上证明逆算子 Loewner 反序，再传回全空间与电阻二次型。"
+   "open": "仍需在公共核的正交补上证明逆算子 Loewner 反序，再传回全空间与电阻二次型。",
+   "frozen_at": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_19": {
    "id": "A3808.claim_19",
@@ -658809,8 +659119,17 @@
    "label": "Laplacian eigenvalue comparison through Courant–Fischer",
    "original": "The Courant-Fischer Theorem tells us that\n\\[ \\lambda_i=\\max_{S:\\dim(S)=k}\\min_{x\\in S} \\frac{x^TLx}{x^Tx}.\\] \nThus, if $\\lambda_{1}, \\dots , \\lambda_{n}$\n  are the eigenvalues of $L$ and $\\tilde{\\lambda}_{1}, \\dots , \\tilde{\\lambda}_{n}$ are the eigenvalues\n  of $\\tilde{L}$, then we have\n\\[\n  (1-\\epsilon) \\lambda_{i} \\leq \\tilde{\\lambda}_{i} \\leq (1+\\epsilon) \\lambda_{i},\n\\]",
    "plain": "Each ascending Laplacian root of zero-based index i is the maximum, over subspaces of dimension n−i, of the minimum nonzero-vector Rayleigh quotient. Thus under (2) each corresponding pair of ascending eigenvalues satisfies the original two-sided factors. The named theorem fixes the relation between the displayed indices; the paper does not independently vary both. The vague statement about corresponding eigenspaces is listed separately with its missing mathematical relation.",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "problem",
+     "note": "The printed formula is \"\\lambda_i=\\max_{S:\\dim(S)=k}\\min_{x\\in S} \\frac{x^TLx}{x^Tx}\", i.e. the index on the left (i) and the subspace dimension on the right (k) do not match, and the minimum is written over all x ∈ S including 0. The Lean silently repairs this: it fixes ascending eigenvalue order and instantiates k := n - i.val (the correct Courant–Fischer relation max_{dim S=k} min = λ_{n-k+1}), and adds x ≠ 0; as printed the equation with dim(S)=k tied to λ_i is not what is formalised. Part (b), \"(1-\\epsilon) \\lambda_{i} \\leq \\tilde{\\lambda}_{i} \\leq (1+\\epsilon) \\lambda_{i}\", is rendered faithfully for all i with consistent ascending order, and the x ≠ 0 side condition does avoid the 0/0 = 0 trap, but the index repair in part (a) is an unannounced correction of the paper's misprint.",
+     "readback": "Two statements: (a) for every connected G and every index i : Fin n, the i-th smallest root of the characteristic polynomial of L equals the maximum, over subspaces S of dimension n - i.val, of the minimum Rayleigh quotient x^T L x / x^T x over nonzero x ∈ S; (b) for connected G, any H, and 0 ≤ ε ≤ 1, the two-sided quadratic-form comparison (1-ε)x^T L x ≤ x^T L̃ x ≤ (1+ε)x^T L x for all x implies (1-ε)λ_i ≤ λ̃_i ≤ (1+ε)λ_i for every i, with eigenvalues sorted ascending.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -658827,7 +659146,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T22:36:54Z"
   },
   "A3808.claim_20": {
    "id": "A3808.claim_20",
@@ -658837,11 +659157,33 @@
    "label": "Effective resistance and spanning-tree edge probability",
    "original": "Our main idea is to include each edge of $G$ in the sparsifier $H$ with probability\nproportional to its effective resistance. The effective resistance of an edge is known\nto be equal to the probability that the edge\nappears in a random spanning tree of $G$ (see, e.g., \\cite{doylesnell} or",
    "plain": "The displayed resistance-to-probability identity is tested for the random spanning tree law proportional to the product of its conductances. On two vertices with a single edge of conductance 2 that tree has probability 1 and the inner-kernel resistance is 1/2. The relation that uses conductance times resistance explains the distinction while the original expression remains in the claim.",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "ok",
+     "note": "The paper states: \"The effective resistance of an edge is known to be equal to the probability that the edge appears in a random spanning tree of $G$.\" The Lean use of the pseudoinverse quadratic form and product-of-conductance-normalized tree weights is the electrical-network meaning used in the paper.",
+     "readback": "For every connected weighted graph and every Moore-Penrose pseudoinverse of its Laplacian, every edge's resistance, defined by the pseudoinverse quadratic form on the difference of its endpoint unit vectors, equals the total conductance-weighted spanning-tree probability of containing that edge.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3808,
+    "at": "2026-12-14T22:36:54Z",
+    "module": "Audit.A3808",
+    "name": "refute_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -658855,7 +659197,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T22:36:54Z",
+   "severity": "实质性"
   },
   "A3808.claim_8": {
    "id": "A3808.claim_8",
@@ -658865,12 +659209,22 @@
    "label": "Theorem 8",
    "original": "\\begin{thm}[Spielman-Teng]\\label{st}\nThere is an algorithm $x = \\mathtt{STSolve}(L,y,\\delta)$ which\ntakes a Laplacian matrix $L$, \na column vector $y$, and an error\nparameter $\\delta > 0$, and returns a column vector $x$ satisfying\n\\[\n\\|x - L^{\\cross} y\\|_{L} \\leq \\epsilon \\|L^{\\cross} y\\|_{L},\n\\] \nwhere $\\norm{y}_{L} = \\sqrt{y^{T} L y}$.\nThe algorithm runs in expected time $\\Otilde \\left(m \\log(1/\\delta) \\right)$,\nwhere $m$ is the number of non-zero entries in $L$.\n\\end{thm}",
    "plain": "Theorem 8 has one requested positive solver tolerance, δ. The inequality uses the same tolerance as the solver call and expected cost. This binding follows the explicit call in Section 4 step 3, the δ error bound in equation (4), and the one-parameter accuracy statement in the cited solver. The printed ε remains visible in the source and the auxiliary parameterized error display. The formalized conclusion uses the Laplacian energy seminorm, its Moore–Penrose pseudoinverse, the number of nonzero entries and the printed small-δ logarithmic expected cost.",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3808,
+     "verdict": "problem",
+     "note": "The printed theorem says the algorithm \"returns a column vector x satisfying \\|x - L^{\\cross} y\\|_{L} \\leq \\epsilon \\|L^{\\cross} y\\|_{L}\", although no ε is introduced and δ is the error parameter. The Lean definition grRevisedTheorem8 silently replaces that printed ε by δ, requiring accuracy ≤δ‖L^+y‖_L. That is a correction of an evident misprint rather than the statement as printed, so bounds/definitions and as_printed fail.",
+     "readback": "The Lean proposition asserts that there is one finite program and constants C>0, 0<δ₀<1, a power and a threshold n₀ such that, for every n, every connected weighted graph, every Moore-Penrose pseudoinverse P of its Laplacian, every vector y and every δ>0, the program surely, whenever it halts on any coin-bit list, returns an output within δ, in the L-norm, of P y, has finite expected halting cost, and for n≥n₀ and δ≤δ₀ its expected cost is at most C·m·(1+log n)^power·log(1/δ), where m is the number of nonzero Laplacian entries.",
+     "at": "2026-12-14T22:36:54Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "The cited randomized preconditioning and solve procedure, its output guarantee, and its uniform expected operation count remain to be proved inside this Lean machine model."
+   "open": "The cited randomized preconditioning and solve procedure, its output guarantee, and its uniform expected operation count remain to be proved inside this Lean machine model.",
+   "notified": "2026-12-14T22:36:54Z"
   },
   "A3791s1.claim_1": {
    "id": "A3791s1.claim_1",
