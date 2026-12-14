@@ -141,6 +141,27 @@ class Status(unittest.TestCase):
                 self.assertEqual((code, r['text'], r['errors']), (1, '见 [说明][ref]', ['a[i][j] 和 [x] [y]']))
 
 
+class Login(unittest.TestCase):
+    def test_missing_gh_is_reported_without_shell_command(self):
+        with mock.patch.object(desk.shutil, 'which', return_value=None), \
+                mock.patch.object(desk.subprocess, 'run') as run:
+            with self.assertRaises(SystemExit) as error:
+                desk.login()
+        self.assertIn('没有找到 gh', str(error.exception))
+        run.assert_not_called()
+
+
+class Checker(unittest.TestCase):
+    def test_checker_uses_portable_lake_detection(self):
+        with tempfile.TemporaryDirectory() as root:
+            with mock.patch.dict(desk.os.environ, {'PAPER_DESK_ROOT': root}), \
+                    mock.patch.object(desk, 'fetch', return_value='VALUE = 1\n'), \
+                    mock.patch.object(desk.shutil, 'which', return_value=None) as which:
+                mod, can_compile, why = desk.checker()
+        self.assertEqual((mod.VALUE, can_compile, why), (1, False, '没有在本仓库的 clone 里运行'))
+        which.assert_called_once_with('lake')
+
+
 class Submit(unittest.TestCase):
     def run_main(self, *argv):
         calls = []
