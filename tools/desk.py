@@ -360,6 +360,30 @@ def bounty(t):
     return max(float(LANDMARK_FAME), base) if str(t.get('spotlight') or '').startswith('里程碑') else base
 
 
+def why_not_listed(pid, claims, lean, show_all=False):
+    """精确编号搜不到时说明原因：reason 是 claimed / owned_no_relay / audited / skipped / not_in_pool，附 message 和 next。"""
+    t = next((x for x in get('tasks.json') if x['id'].lower() == pid.lower()), None)
+    if t is None:
+        return dict(reason='not_in_pool', message=f'{pid} 不在审计池里。想让它进池，可以推荐这篇论文。', next='')
+    pid, c, who = t['id'], claims.get(t['id']) or {}, owner(lean, t['id'])
+    if c.get('status') == 'claimed':
+        return dict(reason='claimed', message=f'{pid} 正被 @{c.get("user")} 领着，到期前不能再领。', next='python3 desk.py tasks --json')
+    if who:
+        reviewed = any(x.get('paper') == pid and x.get('status') in ('frozen', 'proved', 'refuted')
+                       for x in (lean.get('claims') or {}).values())
+        if reviewed:
+            return dict(reason='audited', message=f'{pid} 已审（@{who} 的命题审核通过），没有未覆盖结论或 open 命题可接力。',
+                        next='python3 desk.py todo --json')
+        return dict(reason='owned_no_relay', message=f'{pid} 已有归属（@{who} 整篇交过，还没有命题过审），目前没有可接力的部分。',
+                    next='python3 desk.py todo --json')
+    if t.get('skip_reports') and not show_all:
+        return dict(reason='skipped', message=f'{pid} 有人标了「暂时没法形式化」，默认不列出；加 --all 可以看到。',
+                    next=f'python3 desk.py tasks --search {pid} --all --json')
+    if c.get('status') == 'check':
+        return dict(reason='audited', message=f'{pid} 在等交叉复核，你已经审过它。', next='python3 desk.py todo --json')
+    return dict(reason='audited', message=f'{pid} 在旧流程里已审完，没有待形式化的历史线索。', next='python3 desk.py todo --json')
+
+
 def tasks(argv):
     limit = int(argv[argv.index('--limit') + 1]) if '--limit' in argv else 20
     q = argv[argv.index('--search') + 1] if '--search' in argv else ''
@@ -396,7 +420,10 @@ def tasks(argv):
                 row['next'] = f'python3 desk.py claim {t["id"]} --wait --json'
             items.append(row)
         # 只有唯一一项时才给整个列表指定动作，避免替参与者选题或把接力当成领取。
-        return out(dict(status='ok', total=len(rows), next=items[0]['next'] if len(items) == 1 else '', tasks=items))
+        res = dict(status='ok', total=len(rows), next=items[0]['next'] if len(items) == 1 else '', tasks=items)
+        if pid and not rows and not tp:
+            res.update(why_not_listed(pid, claims, lean, '--all' in argv))
+        return out(res)
     print(f'可领取 / 可接力 {len(rows)} 篇（标「线索」的有历史线索、「接力」的有未覆盖结论或 open 命题可接力）：')
     for t in rows[:limit]:
         c = claims.get(t['id'])

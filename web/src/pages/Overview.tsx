@@ -72,7 +72,7 @@ export default function Dashboard() {
       outside: early.filter(id => !tasks.some(task => task.id === id)).length,
       pool,
       tasks,
-      matrix: matrixGroups(tasks, claims, sets.audited, dirs, sets.unreviewedOwners),
+      matrix: matrixGroups(tasks, claims, sets.audited, dirs, sets.ownedUnreviewed),
       statements: num(ov?.statements),
       stages: problemStages(ov, early),
       misprints: num(ov?.misprints),
@@ -88,7 +88,7 @@ export default function Dashboard() {
   const displayed = useMemo(() => {
     if (!focus) return view
     const tasks = view.tasks.filter(t => t.topic === focus.id)
-    return { tasks, matrix: matrixGroups(tasks, data.claims || {}, view.sets.audited, [focus], view.sets.unreviewedOwners) }
+    return { tasks, matrix: matrixGroups(tasks, data.claims || {}, view.sets.audited, [focus], view.sets.ownedUnreviewed) }
   }, [focus, view, data.claims])
   const [directionList, captureOrder] = useRowMotion(':scope > .direction-row', sort + metric)
   const visibleDirs = dirRows.filter(row => !focus || row.d.id === focus.id)
@@ -100,7 +100,7 @@ export default function Dashboard() {
   const branch = useMemo(() => {
     if (!selected) return null
     const tasks = view.tasks.filter(t => t.topic === selected.id)
-    return { tasks, matrix: matrixGroups(tasks, data.claims || {}, view.sets.audited, [selected], view.sets.unreviewedOwners) }
+    return { tasks, matrix: matrixGroups(tasks, data.claims || {}, view.sets.audited, [selected], view.sets.ownedUnreviewed) }
   }, [selected, view, data.claims])
   const state = params.get('state') === 'audited' ? 'audited' : 'open'
 

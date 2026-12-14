@@ -38,10 +38,10 @@ export function directionName(directions: Direction[], topic?: string): string {
  * 数据有 2000+ 条，调用方必须 useMemo 包住。
  */
 export function bountyEntries(tasks: Task[], claims: Record<string, Claim>, audited: Set<string> = new Set(),
-                              unreviewedOwners?: ReadonlyMap<string, string>): BountyEntry[] {
+                              ownedUnreviewed?: ReadonlyMap<string, string>): BountyEntry[] {
   const out: BountyEntry[] = []
   for (const task of tasks) {
-    if (poolState(task, claims, audited, unreviewedOwners) !== 'open') continue
+    if (poolState(task, claims, audited, ownedUnreviewed) !== 'open') continue
     const citations = num(task.citations)
     out.push({
       task,

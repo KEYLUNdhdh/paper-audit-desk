@@ -25,7 +25,7 @@ export function validDataset(path: string, v: unknown) {
   switch (path) {
     case 'data/overview.json':
       return object(v) && typeof v.updated === 'string' && /^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(v.updated)
-        && (v.unreviewed_owners === undefined || (object(v.unreviewed_owners) && Object.values(v.unreviewed_owners).every(text)))
+        && (v.owned_unreviewed === undefined || (object(v.owned_unreviewed) && Object.values(v.owned_unreviewed).every(text)))
         && Array.isArray(v.audited) && Array.isArray(v.found) && Array.isArray(v.confirmed)
     case 'data/lean.json':
       return object(v) && object(v.forms) && object(v.claims)

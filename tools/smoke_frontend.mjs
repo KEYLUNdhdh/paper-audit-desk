@@ -3031,7 +3031,8 @@ function buildExpected() {
   const isOpenTask = id => { const c = claims[id]; return !c || c.status === 'check' || (c.status === 'done' && (c.leads || []).length > 0); };
   const poolStateOf = t => {
     if (auditedSet.has(t.id)) return 'audited';
-    if (overview.unreviewed_owners?.[t.id] || claims[t.id]?.status === 'claimed') return 'doing';
+    if (claims[t.id]?.status === 'claimed') return 'doing';
+    if (overview.owned_unreviewed?.[t.id]) return 'other';   // 已有归属：不可领，也不算在做
     const skipped = Array.isArray(t.skip_reports) ? t.skip_reports.length > 0 : isTrue(t.skip_reports);
     if (isOpenTask(t.id) && !skipped) return 'open';
     return 'other';

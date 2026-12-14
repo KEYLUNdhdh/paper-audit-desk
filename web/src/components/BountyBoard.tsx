@@ -19,7 +19,7 @@ export default function BountyBoard({
   tasks,
   claims,
   audited,
-  unreviewedOwners,
+  ownedUnreviewed,
   directions,
   hint,
   title = '赏金榜',
@@ -30,15 +30,15 @@ export default function BountyBoard({
   claims: Record<string, Claim>
   /** 已审论文（stats 口径），不再列进赏金榜。 */
   audited?: Set<string>
-  unreviewedOwners?: ReadonlyMap<string, string>
+  ownedUnreviewed?: ReadonlyMap<string, string>
   directions: Direction[]
   hint: React.ReactNode
   title?: string
   loading?: boolean
   limit?: number
 }) {
-  const rows = useMemo(() => bountyEntries(tasks, claims, audited, unreviewedOwners),
-    [tasks, claims, audited, unreviewedOwners])
+  const rows = useMemo(() => bountyEntries(tasks, claims, audited, ownedUnreviewed),
+    [tasks, claims, audited, ownedUnreviewed])
   // 默认几行常被「历史线索」占满；知名作者与里程碑论文另起一小块，保证首屏看得到。
   const spot = useMemo(() => rows.slice(limit).filter((r) => r.spotlight).slice(0, limit), [rows, limit])
   const [listOpen, setListOpen] = useState(false)

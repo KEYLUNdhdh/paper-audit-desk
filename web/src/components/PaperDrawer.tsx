@@ -10,15 +10,18 @@ import PaperLink from './PaperLink'
 import PubMark from './PubMark'
 import { renderMarkdown } from '../lib/markdown'
 import { num, str } from '../lib/format'
-import { statusTag } from '../lib/desk'
+import { paperTag } from '../lib/desk'
+import { overviewSets } from '../lib/stats'
 import { arxivUrl, issueUrl as issuePage } from '../lib/site'
-import type { Claim, Paper, Submission, Task } from '../lib/types'
+import type { Claim, Overview, Paper, Submission, Task } from '../lib/types'
 
 export interface PaperDrawerData {
   papers: Paper[]
   tasks: Task[]
   claims: Record<string, Claim>
   submissions: Submission[]
+  /** overview.json：判断已审、已有归属，和赏金榜同一口径（stats.poolState）。 */
+  overview?: Overview | null
 }
 
 const SUB_STATUS: Record<string, string> = {
@@ -64,7 +67,8 @@ export default function PaperDrawer({
   }, [id, known, reportVersion])
 
   const title = paper?.title || task?.title || ''
-  const tag = id ? statusTag(data.claims, id) : null
+  const sets = useMemo(() => overviewSets(data.overview), [data.overview])
+  const tag = id ? paperTag(task, data.claims, sets.audited, sets.ownedUnreviewed, id) : null
 
   return (
     <Drawer

@@ -1,4 +1,5 @@
-import type { Claim, LeanClaim, LeanData } from './types'
+import type { Claim, LeanClaim, LeanData, Task } from './types'
+import { poolState } from './stats'
 import { bool, str } from './format'
 
 export const isDoing = (claims: Record<string, Claim>, id: string): boolean => {
@@ -28,6 +29,20 @@ export function statusTag(claims: Record<string, Claim>, id: string): Tag {
     return { label: (c.leads || []).length + ' 条历史线索待形式化', tone: 'amber' }
   }
   return { label: '已审完', tone: 'neutral' }
+}
+
+/**
+ * 论文详情的状态标签：先按 stats.poolState（和首页、赏金榜同一口径）判断，再用领取记录补细节。
+ * 已有归属 = 整篇交过、但还没有命题过审（含等审和审核没通过被搁着的），不说「在做」。
+ */
+export function paperTag(task: Task | undefined, claims: Record<string, Claim>, audited: Set<string>,
+                         ownedUnreviewed: ReadonlyMap<string, string>, id: string): Tag {
+  const owner = ownedUnreviewed.get(id)
+  if (audited.has(id)) return { label: '已审', tone: 'mineral' }
+  if (claims[id]?.status === 'claimed') return statusTag(claims, id)
+  if (owner) return { label: '已有归属 · @' + str(owner) + '，还没有命题过审', tone: 'neutral' }
+  if (task && poolState(task, claims, audited, ownedUnreviewed) === 'open') return { label: '可领取', tone: 'spot' }
+  return statusTag(claims, id)
 }
 
 export const own = (a?: { user?: string }, b?: { user?: string }): boolean =>

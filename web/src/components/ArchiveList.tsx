@@ -27,7 +27,7 @@ type FilterKey = (typeof FILTERS)[number][0]
  */
 export default function ArchiveList({ showList = true }: { showList?: boolean }) {
   const { data, loading, error, retry } = useData(
-    ['papers', 'submissions', 'tasks', 'claims'],
+    ['papers', 'submissions', 'tasks', 'claims', 'overview'],
     ['papers', 'submissions', 'tasks', 'claims'],
   )
   const [params, setParams] = useSearchParams()
@@ -175,7 +175,7 @@ export default function ArchiveList({ showList = true }: { showList?: boolean })
 
       <PaperDrawer
         id={paperId}
-        data={{ papers: data.papers || [], tasks: data.tasks || [], claims: data.claims || {}, submissions: data.submissions || [] }}
+        data={{ papers: data.papers || [], tasks: data.tasks || [], claims: data.claims || {}, submissions: data.submissions || [], overview: data.overview }}
         onClose={close}
       />
     </div>

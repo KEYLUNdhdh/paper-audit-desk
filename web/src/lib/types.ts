@@ -7,7 +7,7 @@ export interface Overview {
   /** 已审论文：至少一条人写的 Lean 命题审核通过。 */
   audited?: string[]
   /** 已有正式归属，但还没有命题通过审核。旧版概览无此字段。 */
-  unreviewed_owners?: Record<string, string>
+  owned_unreviewed?: Record<string, string>
   /** 审核通过的人写命题条数。 */
   statements?: Num
   /** Lean 确认有问题、能进展示厅的论文。 */

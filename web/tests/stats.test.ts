@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { statusTag } from '../src/lib/desk'
+import { paperTag, statusTag } from '../src/lib/desk'
 import { matrixGroups } from '../src/lib/matrix'
 import { bountyEntries } from '../src/lib/bounty'
 import { auditedPapers, confirmedPapers, earlyPapers, overviewSets, participants, poolStats, problemStages, reviewedClaims } from '../src/lib/stats'
@@ -42,12 +42,18 @@ const sets = overviewSets(ov, early)
 describe('stats 口径', () => {
   it('交完形式化释放领取后仍有归属，不进入可领取分组和赏金榜', () => {
     const rows = [task('pending'), task('fresh'), task('p1')]
-    const active = overviewSets({ ...ov, unreviewed_owners: { pending: 'alice' } })
+    const active = overviewSets({ ...ov, owned_unreviewed: { pending: 'alice' } })
     const counts = poolStats(rows, {}, active)
-    expect(counts).toMatchObject({ audited: 1, doing: 1, open: 1, other: 0 })
-    expect(counts.doingUsers.nt).toEqual(['alice'])
-    expect(matrixGroups(rows, {}, active.audited, [], active.unreviewedOwners).status[2].indices).toEqual([1])
-    expect(bountyEntries(rows, {}, active.audited, active.unreviewedOwners).map(r => r.id)).toEqual(['fresh'])
+    // 已有归属不是「在做」：归入其他，也不进在做的人（参与者口径不变）
+    expect(counts).toMatchObject({ audited: 1, doing: 0, open: 1, other: 1 })
+    expect(counts.doingUsers.nt).toBeUndefined()
+    expect(matrixGroups(rows, {}, active.audited, [], active.ownedUnreviewed).status[2].indices).toEqual([1])
+    const tag = (id: string) => paperTag(rows.find(r => r.id === id), {}, active.audited, active.ownedUnreviewed, id).label
+    expect(tag('fresh')).toBe('可领取')
+    expect(tag('pending')).toContain('已有归属')
+    expect(tag('pending')).not.toContain('在做')
+    expect(tag('p1')).toBe('已审')
+    expect(bountyEntries(rows, {}, active.audited, active.ownedUnreviewed).map(r => r.id)).toEqual(['fresh'])
   })
 
   it('档案里的空记录、线索和交叉复核不能单独证明整篇可领', () => {

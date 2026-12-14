@@ -1515,13 +1515,15 @@ def overview(s, old):
     # 笔误和轻微问题只看能公示的，和 findings() 同一口径；有实质性问题在等关卡的论文不算「只有笔误或轻微问题」
     misprint = {c['paper'] for c in human
                 if c.get('severity', '实质性') != '实质性' and ci.published(c, s['claims'])}
-    # 正式提交后领取记录已释放。只传尚未计入已审的归属，首页无需下载 lean.json。
+    # owned_unreviewed：有正式归属（整篇提交过）、但还没有一条命题过审的论文 -> 归属人。
+    # 既包括还在 pending 等审的，也包括审核没通过（disputed/retired 等）被搁着的，不等于「已提交、等审」。
+    # 正式提交后领取记录已释放，前端靠它把这些论文排出「可领取」和赏金榜，首页无需下载 lean.json。
     audited = {c['paper'] for c in reviewed}
     owners = {}
     for f in sorted((s.get('forms') or {}).values(), key=lambda f: f.get('issue') or 0):
         if f.get('paper') and f['paper'] not in audited and ci.ownership_form(f):
             owners.setdefault(f['paper'], f['user'])
-    new = dict(audited=sorted(audited), unreviewed_owners=owners, statements=len(reviewed),
+    new = dict(audited=sorted(audited), owned_unreviewed=owners, statements=len(reviewed),
                confirmed=sorted({c['paper'] for c in confirmed}), confirmed_claims=len(confirmed),
                found=[dict(paper=p, stage=stage[p]) for p in sorted(stage)], misprints=len(misprint - set(stage)))
     if 'open_tasks' in old:

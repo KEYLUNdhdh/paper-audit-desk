@@ -496,6 +496,23 @@ class Discovery(unittest.TestCase):
         self.assertEqual(self.command('tasks', '--search', '2501.00001')['total'], 0)
         self.gh.assert_not_called()
 
+    def test_exact_search_explains_why_not_listed(self):
+        self.tasks.extend([dict(id='2501.00007', topic='ai'), dict(id='2501.00008', topic='ai', skip_reports=[{}]),
+                           dict(id='2501.00009', topic='ai')])
+        self.data['claims.json']['2501.00007'] = dict(status='claimed', user='bob')
+        self.data['claims.json']['2501.00009'] = dict(status='done')
+        self.data['lean.json']['claims'].clear()   # 2501.00001 有归属、没有命题过审、没有 open 命题
+        reason = lambda pid: self.command('tasks', '--search', pid)
+        self.assertEqual(reason('2501.00007')['reason'], 'claimed')
+        r = reason('2501.00001')
+        self.assertEqual((r['total'], r['reason']), (0, 'owned_no_relay'))
+        self.assertIn('已有归属', r['message'])
+        r = reason('2501.00008')
+        self.assertEqual((r['reason'], r['next']), ('skipped', 'python3 desk.py tasks --search 2501.00008 --all --json'))
+        self.assertEqual(reason('2501.00009')['reason'], 'audited')
+        self.assertNotIn('reason', self.command('tasks', '--search', '2501.00008', '--all'))
+        self.gh.assert_not_called()
+
 
 class Mine(unittest.TestCase):
     def test_says_what_to_do_next(self):
