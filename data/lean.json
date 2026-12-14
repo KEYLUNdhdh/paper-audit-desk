@@ -58468,6 +58468,75 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A3408": {
+   "id": "A3408",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "issue": 3408,
+   "at": "2026-12-14T00:44:45Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 1.2",
+     "why": "Printed Theorem 1.2 (L152-160) has statement-level domain and quantifier ambiguities: it writes $\\lambda(n)\\lambda(n+h)$ over all integers $|h| \\le H$ including negative $h$ where $n+h \\le 0$ lies outside the domain $\\mathbb{N} = \\mathbb{Z}_{>0}$ of the Liouville function $\\lambda$, and states 'a large but fixed $H = H(\\delta)$' and 'for all large enough $X$' without fixing the quantifier dependence of the $X$ threshold on $H$ and $\\delta$."
+    },
+    {
+     "label": "Conjecture 1.5",
+     "why": "该条目是论文明确标注为 Conjecture 的外部开放猜想（Elliott 猜想），并非本文主张成立的定理，且本文附录 B 的 Theorem B.1 专门构造了其复值形式的反例。"
+    },
+    {
+     "label": "Theorem 1.6",
+     "why": "Printed Theorem 1.6 (L244-259) uses 'natural numbers' inconsistently for $a_j, b_j$: allowing $a_{j_0} = 0$ immediately falsifies both (1.9) and (1.10) (e.g. $g_{j_0} = \\lambda$ makes the inner sum over $n$ independent of $n$, giving magnitude $X$), whereas $b_j = 0$ is explicitly used by the paper (L140, L656) to deduce Theorem 1.1; moreover $k$ is not explicitly bound to $k \\ge 1$."
+    },
+    {
+     "label": "Lemma 2.2",
+     "why": "Printed Lemma 2.2 (L339-341) states 'for every large enough $X$' without specifying whether the threshold $X_0$ is an absolute constant or depends on the parameters $P_1, Q_1, X_0$ appearing in the same sentence (and needed for the sieve application in L344), leaving the quantifier order underspecified."
+    },
+    {
+     "label": "Theorem 2.3",
+     "why": "Printed Theorem 2.3 (L352-366) contains an unbound free variable $Q$ in hypothesis (2.1) ($W \\le \\exp(M(g; X, Q)/3)$, L356): $Q$ is never declared or defined inside Theorem 2.3 (unlike Proposition 2.4 L402 which uses $W$), and its hypothesis $W \\le \\min\\{H^{1/250}, (\\log X)^{1/125}\\}$ does not bound $H$ in terms of $X$, allowing $Q_1 = H/W^3 > \\exp(\\sqrt{\\log\\sqrt{X}})$ outside the domain of Definition 2.1."
+    },
+    {
+     "label": "Proposition 2.4",
+     "why": "Printed Proposition 2.4 (L397-412) has two statement-level domain defects: (1) it lets $d$ be 'a natural number with $d < W$' without excluding $d = 0$, causing division by zero in $X/d$, $x/d$, $H/d$, and $1/d^{3/4}$; (2) its hypotheses $X, H, W \\ge 10$ and $W \\le \\min\\{H^{1/250}, (\\log X)^{1/125}\\}$ impose no upper bound on $H$ in terms of $X$, allowing $Q_1 = H/W^3 > \\min(X/d, \\exp(\\sqrt{\\log\\sqrt{X}}))$ outside the domain of Definition 2.1."
+    },
+    {
+     "label": "Proposition 5.1",
+     "why": "Printed Proposition 5.1 (L636-653) contains an unbound free variable $Q$ in its hypothesis $W \\le \\exp(M(g_{j_0}; 10AX, Q)/3)$ (L643) that is never declared or defined in the proposition, and imposes no upper bound on $H$ ensuring $Q_1 = H^{1/2}/W^3 \\le \\exp(\\sqrt{\\log\\sqrt{10AX}})$ as required by Definition 2.1."
+    },
+    {
+     "label": "Proposition 5.3",
+     "why": "Printed Proposition 5.3 (L694-710) sets $\\mathcal{S} = \\mathcal{S}_{P_1, Q_1, \\sqrt{X}, X}$ with $Q_1 = H/W^3$ under only $X, H, W \\ge 10$ and $\\log^{20} H \\le W \\le \\min\\{H^{1/250}, (\\log X)^{1/125}\\}$, imposing no upper bound on $H$ ensuring $Q_1 \\le X$ and $Q_1 \\le \\exp(\\sqrt{\\log\\sqrt{X}})$ (e.g. $H = X$ violates Definition 2.1's domain requirement $Q_1 \\le \\exp(\\sqrt{\\log X_0})$)."
+    },
+    {
+     "label": "Lemma A.4",
+     "why": "Printed Lemma A.4 (L904-919) is embedded inside the proof of Proposition A.3 and depends on proof-local undefined/flawed context: $g_{\\mathcal{J}}$ is never explicitly defined anywhere in the paper (only inherited from [MR]), $t_1$ is introduced inside Proposition A.3's proof under the invalid reduction $M(f;X) \\ge 1$ (L892), and part (ii) omits the required threshold $X \\ge X_0(\\varepsilon)$."
+    },
+    {
+     "label": "Lemma A.5",
+     "why": "Printed Lemma A.5 (L976-985) depends on proof-local undefined/flawed context from Proposition A.3's proof ($t_1$, $\\mathcal{T}_1$, undefined $g_{\\mathcal{J}}$, and the invalid $M(f;X) \\ge 1$ reduction at L892) and writes an absolute Vinogradov symbol $\\ll$ (Sec. 1.2 defines $\\ll$ as an absolute constant) for an inequality containing a free parameter $\\varepsilon > 0$ whose implied constant must depend on $\\varepsilon$."
+    },
+    {
+     "label": "Lemma A.6",
+     "why": "Printed Lemma A.6 (L1002-1008) is embedded inside the proof of Proposition A.3 and relies on proof-local undefined/flawed context ($t_1$, $\\mathcal{T}_0$, undefined $g_{\\mathcal{J}}$, and the invalid reduction $M(f;X) \\ge 1$ at L892), as well as the misprinted Lemma A.7 refuted in claim_2."
+    },
+    {
+     "label": "Theorem B.1",
+     "why": "Printed Theorem B.1 (L1196-1205) uses the absolute notation $\\gg$ (Sec. 1.2) together with an existential function $g$ and sequence $t_m \\to \\infty$ ('for all sufficiently large $m$, and some sequence $t_m$ going to infinity'), leaving the quantifier order between the implied constant and $(g, t_m)$ underspecified, and omits the modulus restriction $q \\ge 1$ for Dirichlet characters $\\chi$ in (B.1)."
+    },
+    {
+     "label": "Lemma C.1",
+     "why": "Printed Lemma C.1 (L1342-1356) uses subscripted asymptotic notation $O_\\chi(1)$ in (C.1) that is never defined in Sec. 1.2 (which only defines absolute $O(\\cdot)$), and leaves unspecified whether $\\chi$ is required to be a primitive character or an arbitrary Dirichlet character of modulus $q$ (which changes the meaning of '$\\chi^2$ is principal' on primes dividing the modulus)."
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -364982,6 +365051,219 @@
      "harness_confidence": "high"
     }
    }
+  },
+  "A3408.claim_1": {
+   "id": "A3408.claim_1",
+   "form": "A3408",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "label": "Lemma 1.4",
+   "original": "If $f: \\Z \\to \\C$ is a function supported on a finite set, and $H > 0$, then $$ \\int_{{\\mathbb T}} \\left(\\int_\\R \\left|\\sum_{x \\leq n \\leq x+H} f(n) e(\\alpha n)\\right|^2\\ dx\\right)^2\\ d\\alpha = \\sum_{|h| \\leq H} (H-|h|)^2 \\left|\\sum_n f(n) \\overline{f}(n+h)\\right|^2.$$",
+   "plain": "若函数 f : ℤ → ℂ 仅在有限集上非零且实数 H > 0，则对 α ∈ [0,1]（即标准单位圆 𝕋 = ℝ/ℤ，配备归一化的勒贝格测度）积分 (∫_ℝ |∑_{x ≤ n ≤ x+H} f(n) e^{2πiαn}|^2 dx)^2 等于 ∑_{|h| ≤ H} (H - |h|)^2 |∑_n f(n) conj(f(n+h))|^2。按原文第 1.2 节约定，求和均在整数上，e(x) = e^{2πix}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3408,
+    "at": "2026-12-14T00:44:45Z",
+    "module": "Audit.A3408",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3408.claim_2": {
+   "id": "A3408.claim_2",
+   "form": "A3408",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "label": "Lemma A.7",
+   "original": "Let $t \\in \\mathcal{T}_0$ and $\\mathcal{I} \\subseteq \\{1, \\dotsc, J\\}$. Then \\sum_{n \\leq X} g_{\\mathcal{J}}(n) f(n) n^{-it} = \\frac{X^{i(t-t_1)}}{1+ i(t-t_1)} \\sum_{n \\leq X} g_{\\mathcal{J}}(n) f(n) n^{-it_1} + O\\left(\\frac{X}{(\\log X)^{1/10}}\\right).",
+   "plain": "在附录 A 命题 A.3 证明的设定下（η ∈ (0, 1/6)，X > 1，√X ≤ X_0 ≤ X，满足 (A.1)–(A.2) 与 Q_1 ≤ exp(√(log X_0)) 的递增区间 [P_j, Q_j] 及最大指标 J，1-有界乘性函数 f，1 ≤ T ≤ X/2，1 ≤ M(f;X) < (1/8) log log X，t_1 ∈ [-X,X] 取到 M(f;X) 的最小值，t ∈ 𝒯_0 即 |t| ≤ T 且 |t - t_1| ≤ (log X)^{1/16}），记 g_𝒥(n) 为不含有 ⋃_{j ∈ 𝒥} (P_j, Q_j] 中素因子的指示函数（与第 1032、1085 行一致）。严格照印刷版保留原变量绑定：对任意 ℐ ⊆ {1,...,J}（印刷版假设中的变量）与任意 𝒥 ⊆ {1,...,J}（附录 A 中 g_𝒥 的下标域，不擅自将 ℐ 改写为 𝒥），式 (A.6) 断言 ∑_{1 ≤ n ≤ X} g_𝒥(n) f(n) n^{-it} = (X^{i(t-t_1)} / (1 + i(t-t_1))) ∑_{1 ≤ n ≤ X} g_𝒥(n) f(n) n^{-it_1} + O(X / (log X)^{1/10})，其中 O(·) 为绝对常数（第 1.2 节约定）。注：印刷版存在两处笔误，一是假设将 𝒥 误印为 ℐ，二是式 (A.6) 系数将 t_1 - t 误印为 t - t_1（证明第 1025 行实为 X^{i(t_1-t)} / (1 + i(t_1-t))）。本条两处均按印刷版原样保留，并在 ℐ = 𝒥 = ∅、f(n) = 1_{gcd(n,30)=1}、t_1 = 0、t = 1、X = exp(2πk + 3π/4) 处证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3408,
+    "at": "2026-12-14T00:44:45Z",
+    "module": "Audit.A3408",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3408.claim_3": {
+   "id": "A3408.claim_3",
+   "form": "A3408",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "label": "Lemma A.8",
+   "original": "Let $\\alpha, \\theta \\in \\mathbb{R}$. Then $e^\\alpha + e^{-\\alpha} - 2 \\cos \\theta \\leq e^{\\sqrt{\\alpha^2 + \\theta^2}}$.",
+   "plain": "对任意实数 α 和 θ，均有 e^α + e^{-α} - 2 cos θ ≤ e^{√(α^2 + θ^2)}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3408,
+    "at": "2026-12-14T00:44:45Z",
+    "module": "Audit.A3408",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3408.claim_4": {
+   "id": "A3408.claim_4",
+   "form": "A3408",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "label": "Theorem A.1",
+   "original": "\\begin{theorem}\\label{th:MRinCnotInS}\nLet $f$ be a $1$-bounded multiplicative function and let $M(f; X)$ be as in~\\eqref{eq:MgXdef}. Then, for $X \\geq h \\geq 10$,\n$$\n\\frac{1}{X}\\int_X^{2X} \\left|\\frac{1}{h} \\sum_{\\substack{x \\leq n \\leq x + h}} f(n)\\right|^2 dx \\ll \\exp(- M(f;X)) M(f;X) + \\frac{(\\log \\log h)^2}{(\\log h)^2} + \\frac{1}{(\\log X)^{1/50}}.\n$$\n\\end{theorem}",
+   "plain": "对任意 1-有界乘性函数 f 及任意满足 X ≥ h ≥ 10 的实数，印刷版 Theorem A.1 断言 (1/X) ∫_X^{2X} |(1/h) ∑_{x ≤ n ≤ x+h} f(n)|^2 dx ≪ exp(-M(f;X)) M(f;X) + (log log h / log h)^2 + 1 / (log X)^{1/50}。该印刷版陈述在常值 1-有界乘性函数 f ≡ 1（此时 M(1;X) = 0，故 exp(-M)M = 0 而非 exp(-M) = 1）且取 h = X → ∞ 时不成立：左边至少为 1/4，而右边趋于 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3408,
+    "at": "2026-12-14T00:44:45Z",
+    "module": "Audit.A3408",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3408.claim_5": {
+   "id": "A3408.claim_5",
+   "form": "A3408",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "label": "Theorem A.2",
+   "original": "\\begin{theorem}\\label{th:MRinC}\nLet $f$ be a $1$-bounded multiplicative function.\nLet $\\mathcal{S}$ be as above with $\\eta \\in (0, 1/6)$. If $[P_1, Q_1] \\subset [1, h]$, then for all $X > X(\\eta)$ large enough and $h \\geq 3$,\n$$\n\\frac{1}{X}\\int_X^{2X} \\left|\\frac{1}{h} \\sum_{\\substack{x \\leq n \\leq x + h \\\\ n \\in \\mathcal{S}}} f(n)\\right|^2 dx \\ll \\exp(- M(f;X)) M(f;X) + \\frac{(\\log h)^{1/3}}{P_1^{1/6-\\eta}} + \\frac{1}{(\\log X)^{1/50}}.\n$$\n\\end{theorem}",
+   "plain": "对任意 1-有界乘性函数 f、满足附录 A 区间条件 (A.1)–(A.2) 与 η ∈ (0, 1/6) 的典型素分解集合 𝒮 ⊆ [X, 2X] 及满足 [P_1, Q_1] ⊆ [1, h]、h ≥ 3 且 X > X(η) 的参数，印刷版 Theorem A.2 断言 (1/X) ∫_X^{2X} |(1/h) ∑_{x ≤ n ≤ x+h, n ∈ 𝒮} f(n)|^2 dx ≪ exp(-M(f;X)) M(f;X) + (log h)^{1/3} / P_1^{1/6 - η} + 1 / (log X)^{1/50}。取 f ≡ 1（M(1;X) = 0 使 exp(-M)M = 0）、η = 1/12、P_1 = 2^m、Q_1 = 2^{2m}、X = X_0 = exp((2m log 2)^2)（使 J = 1）与 h = X，利用素数定理与 Paley-Zygmund 不等式可证 |𝒮 ∩ [3X/2, 2X]| ≥ X / 100000，从而左边至少为 1 / 20000000000，而右边当 m → ∞ 时趋于 0，故印刷版陈述不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3408,
+    "at": "2026-12-14T00:44:45Z",
+    "module": "Audit.A3408",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3408.claim_6": {
+   "id": "A3408.claim_6",
+   "form": "A3408",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "label": "Proposition A.3",
+   "original": "\\begin{proposition}\\label{prop:MeanSquare}\nLet $f$ be a $1$-bounded multiplicative\nfunction. Let $\\mathcal{S}$ be as above with $\\eta \\in (0, 1/6)$ and let\n\\[\nF(s) = \\sum_{\\substack{X \\leq n \\leq 2X \\\\ n \\in \\mathcal{S}}} \\frac{f(n)}{n^s}.\n\\]\nThen, for any $T \\geq 1$,\n\\[\n\\int_{-T}^T \\left|F(1+it)\\right|^2 dt \\ll \\left(\\frac{T}{X/Q_1} + 1\\right) \\left(\\frac{(\\log Q_1)^{1/3}}{P_1^{1/6-\\eta}} +  \\frac{M(f;X)}{\\exp(M(f;X))}  + \\frac{1}{(\\log X)^{1/50}}\\right).\n\\]\n\\end{proposition}",
+   "plain": "在附录 A 设定下，记 F(s) = ∑_{X ≤ n ≤ 2X, n ∈ 𝒮} f(n) n^{-s}，印刷版 Proposition A.3 断言对任意 T ≥ 1，∫_{-T}^T |F(1+it)|^2 dt ≪ (T/(X/Q_1) + 1) ((log Q_1)^{1/3} / P_1^{1/6 - η} + M(f;X)/exp(M(f;X)) + 1/(log X)^{1/50})。作者在命题后注记中误以为 exp(-M)M 比 exp(-M) 更弱，并在证明首句据此无理约化到 M(f;X) ≥ 1；事实上当 f ≡ 1 时 M(1;X) = 0 导致 M/exp(M) = 0。取 η = 1/12、P_1 = 2^m、Q_1 = 2^{2m}、X = X_0 = exp((2m log 2)^2)（J = 1）与 T = 1，由素数定理与 Paley-Zygmund 不等式得 |𝒮| ≥ X / 100000，在 t ∈ [-1,1] 上 Re(X^{it} F(1+it)) ≥ |𝒮|/(4X) ≥ 1/400000，故左边至少为 1 / 80000000000 而右边当 m → ∞ 时趋于 0，证伪印刷版陈述。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3408,
+    "at": "2026-12-14T00:44:45Z",
+    "module": "Audit.A3408",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3408.claim_7": {
+   "id": "A3408.claim_7",
+   "form": "A3408",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "label": "Theorem 1.1",
+   "original": "\\begin{theorem}[Chowla's conjecture on average]\\label{main}  For any natural number $k$, and any $10 \\leq H \\leq X$, we have\n\\begin{equation}\\label{k-cor}\n \\sum_{1 \\leq h_1,\\dots,h_k \\leq H} \\left|\\sum_{1 \\leq n \\leq X} \\lambda(n+h_1) \\dotsm \\lambda(n+h_k)\\right| \\ll k \\left( \\frac{\\log\\log H}{\\log H} + \\frac{1}{\\log^{1/3000} X} \\right) H^k X.\n\\end{equation}\nIn fact, we have the slightly stronger bound\n\\begin{equation}\\label{k-cor-2}\n \\sum_{1 \\leq h_2,\\dots,h_k \\leq H} \\left|\\sum_{1 \\leq n \\leq X} \\lambda(n) \\lambda(n+h_2) \\dotsm \\lambda(n+h_k)\\right| \\ll k \\left( \\frac{\\log\\log H}{\\log H} + \\frac{1}{\\log^{1/3000} X} \\right) H^{k-1} X.\n\\end{equation}\n\\end{theorem}",
+   "plain": "平均形式的 Chowla 猜想（本文主定理）：存在绝对常数 C，使得对任意正整数 k ≥ 1 与实数 10 ≤ H ≤ X，同时成立 ∑_{1 ≤ h_1,...,h_k ≤ H} |∑_{1 ≤ n ≤ X} λ(n+h_1)⋯λ(n+h_k)| ≤ C k (log log H / log H + 1 / (log X)^{1/3000}) H^k X 以及更强估计 ∑_{1 ≤ h_2,...,h_k ≤ H} |∑_{1 ≤ n ≤ X} λ(n) λ(n+h_2)⋯λ(n+h_k)| ≤ C k (log log H / log H + 1 / (log X)^{1/3000}) H^{k-1} X。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "平均形式的 Chowla 猜想（主定理）依赖平均 Elliott 定理（Theorem 1.6）、Dirichlet L-函数的 Vinogradov-Korobov 零点无区下界 (1.8)、Matomäki-Radziwiłł 复值短区间均值理论以及筛法基本引理与上界筛法，这些解析数论核心工具在 Mathlib v4.36.0 中均尚未形式化。"
+  },
+  "A3408.claim_8": {
+   "id": "A3408.claim_8",
+   "form": "A3408",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "label": "Theorem 1.3",
+   "original": "\\begin{theorem}[Exponential sum estimate]\\label{main-2}  For any $10 \\leq H \\leq X$, one has\n$$ \\sup_{\\alpha \\in \\R} \\int_0^{X} \\left| \\sum_{x \\leq n \\leq x+H} \\lambda(n) e(\\alpha n) \\right|\\ dx \\ll \\left( \\frac{\\log\\log H}{\\log H} + \\frac{1}{\\log^{1/700} X} \\right) HX.$$\n\\end{theorem}",
+   "plain": "Liouville 函数的短区间指数和平均估计：存在绝对常数 C，使得对任意实数 10 ≤ H ≤ X 与任意实数 α，有 ∫_0^X |∑_{x ≤ n ≤ x+H} λ(n) e(α n)| dx ≤ C (log log H / log H + 1 / (log X)^{1/700}) H X。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该短区间指数和估计由一般乘性函数指数和估计（Theorem 1.7）结合 Dirichlet L-函数的 Vinogradov-Korobov 零点无区下界 (1.8) 推出，后者及 Matomäki-Radziwiłł 短区间均值理论与圆法劣弧筛法均尚未在 Mathlib v4.36.0 中形式化。"
+  },
+  "A3408.claim_9": {
+   "id": "A3408.claim_9",
+   "form": "A3408",
+   "paper": "1503.05121",
+   "user": "lizaixi01",
+   "label": "Theorem 1.7",
+   "original": "\\begin{theorem}[Exponential sum estimate]\\label{exp-est}  Let $X \\geq H \\geq 10$ and let $g$ be a $1$-bounded multiplicative function.\nThen \n\\begin{align*}\n\\sup_{\\alpha \\in {\\mathbb T}} \\int_0^{X} \\Big |\\sum_{x \\leq n \\leq x+H} g(n) & e(\\alpha n) \\Big |\\ dx    \\\\ & \\ll \n\\left( \\exp( -M(g; X, Q) / 20 ) + \\frac{\\log \\log H}{\\log H} + \\frac{1}{\\log^{1/700} X} \\right) HX\n\\end{align*}\nwhere\n$$ Q := \\min( \\log^{1/125} X, \\log^{5} H ).$$\n\\end{theorem}",
+   "plain": "一般 1-有界乘性函数的短区间指数和平均估计：存在绝对常数 C，使得对任意实数 X ≥ H ≥ 10、任意 1-有界乘性函数 g 及任意 α ∈ ℝ，令 Q = min((log X)^{1/125}, (log H)^5)，有 ∫_0^X |∑_{x ≤ n ≤ x+H} g(n) e(α n)| dx ≤ C (exp(-M(g; X, Q)/20) + log log H / log H + 1 / (log X)^{1/700}) H X。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该一般乘性函数短区间指数和估计依赖典型分解集上的圆法优弧（Matomäki-Radziwiłł 复值短区间均值定理的修正版）与劣弧（Kátai-Bourgain-Sarnak-Ziegler / Ramaré 恒等式及素数上界筛法）、筛法基本引理与 Mertens 定理，这些工具在 Mathlib v4.36.0 中尚未形式化。"
   }
  }
 }
