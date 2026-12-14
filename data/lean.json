@@ -71395,6 +71395,31 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3524": {
+   "id": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "issue": 3524,
+   "at": "2026-12-14T04:16:49Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Problem 1.1 (main question)",
+     "why": "该条是疑问形式的问题陈述（For what p>0 is α(K_p(n,r)) = C(n-1,r-1) with high probability?），不是可判真假的结论；其完整答案（双侧尖锐阈值与星族唯一性）即 Theorem 1.2，已在 claim_1 中编码并记 open，阈值函数 p_c 的定义亦包含在 claim_1 的 original/plain 中，故不单独立条。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "印刷陈述不自足，无法逐字编码为独立命题：D=D_A 的定义、α_x≥(log n)^{-2} (x∈D)、|D|≤(log n)^3、r≤log n、p=(1+ε)p_c 的取法、以及结论 (r/n)^{(3/10+o(1))N} 中 o(1) 的速率，全部在引理外的 Case 3 设定段（Lemma 3.1 之前的两段）给出；结论本身是随机子图 K_p(n,r) 上期望数目的渐近上界。在不补上下文、且不把 o(1) 定量化为具体趋零函数的情况下，任何 Lean 命题都将改变其量化结构。其证明的有限核心步已单独立条并证明：claim_15（补集 α 平方和估计）、claim_16（Σ_x|A_x|=r|A| 双计数）；f(α) 凸性端点检查等渐近步未立条，理由记在 claim_1（Theorem 1.2）的 open 中。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -444353,6 +444378,441 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A3524.claim_1": {
+   "id": "A3524.claim_1",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Theorem 1.2",
+   "original": "Fix a real number $\\eps>0$ and let $r=r(n)$ be a natural number such that $2 \\le r(n) = o(n^{1/3})$. Then as $n \\to \\infty$, $\\P \\left(\\alpha (K_p(n,r)) = \\binom{n-1}{r-1} \\right) \\to 1$ if $p \\ge (1+\\eps)p_c(n,r)$; $\\to 0$ if $p \\le (1-\\eps)p_c(n,r)$; where $p_c(n,r) = \\frac{(r+1) \\log{n} - r\\log{r}}{\\binom{n-1}{r-1}}$. Furthermore, when $p \\ge (1+\\eps)p_c$, with high probability, the only independent sets of size $\\binom{n-1}{r-1}$ in $K_p(n,r)$ are the trivial ones, namely, stars.（Theorem 1.2 照印刷版）",
+   "plain": "编码：顶点为 Finset.univ.powersetCard r（kneserVerts），边为不交二元子族集（kneserEdges），随机子图按保留边子集 S 加权 p^|S|(1-p)^(|E|-|S|) 求概率和（probAlphaEq/probAllStars，归一化见 claim_8）；独立数 kneserAlpha 为独立族最大基数（sup over powerset）；星族 isStarFam 为含固定中心元的全部 r 元集（过滤等式）。量词照印刷的渐近读法：ε>0 固定、rseq 满足最终 2≤rseq 与 (rseq:ℝ)=o(n^{1/3})（IsLittleO atTop，rpow 1/3）、pseq 为逐 n 的概率序列（0≤p≤1）；两个侧条件 ((1+ε)p_c≤p 最终成立 / p≤(1-ε)p_c 最终成立) 分别蕴含概率→1（ resp. →0），且上侧条件还蕴含全部最大独立集皆星族的概率→1。p_c 照式 (ekr14-1-thresh) 编码（pcFun，log 为实对数，n、r 先转实数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：上界证明分三情形（Case 1 的 maximal independent sets X_{i,j} 估计、Case 2 大最大度、Case 3 小最大度，其中含 Lemma 3.1 的条件期望界——该引理单列 skipped）与下界的二阶矩/Chebyshev 计算均未形式化；主定理的期望界 (1-p)^{e(A)} 逐情形指数估计还需 (log n) 量级控制与 f(α) 凸性端点检查（原文只说两端条件对充分大 n 成立）。已试方向：有限概率编码（probAlphaEq/probAllStars）、总概率归一化（claim_8）、计数 Markov 步（claim_9）、星集不交计数 M=C(n-r-1,r-1)（claim_10）、Proposition 2.5 的渐近差估计（claim_7，已证）均已单独完成；未发现反例方向，但三情形拼装未闭环，故记 open。"
+  },
+  "A3524.claim_2": {
+   "id": "A3524.claim_2",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proposition 2.1",
+   "original": "For any $\\C{A} \\subset \\nr$, $e(\\C{A}) \\ge \\binom{|\\C{A}|}{2} - \\sum_{x \\in [n]} \\binom{|\\C{A}_x|}{2}$.（Proposition 2.1 照印刷版；e(A) 为 A 在 K(n,r) 中诱导的边数，A_x 为 A 中含 x 的子族）",
+   "plain": "编码：A 为 Finset (Finset (Fin n)) 且 A⊆kneserVerts n r；e(A) 编码为 A.powersetCard 2 中两元子族 {s,t}（s≠t）不交的个数（过滤计数）。印刷不等式在自然数下直接写会遇截断减法，故等价重排为 C(|A|,2) ≤ e(A) + Σ_x C(|A_x|,2)（整数上等价、不改变内容），已 prove：不交二元子族与非不交子族划分全部二元子族，非不交子族每个都含于某个 A_x 的二元子族，并集得界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_3": {
+   "id": "A3524.claim_3",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proposition 2.2",
+   "original": "For all $n \\in \\nat$, $\\sqrt{2\\pi n} \\left( \\frac{n}{e} \\right)^n \\le n! \\le e^{1/12n} \\sqrt{2\\pi n} \\left( \\frac{n}{e} \\right)^n$.（Proposition 2.2 照印刷版）",
+   "plain": "编码：∀ n:ℕ, 0<n → 双侧界（左 √(2πn)·(n/e)^n ≤ n!，右 n! ≤ exp(1/(12n))·√(2πn)·(n/e)^n）。读法：本文自然数按正整数读——1/(12n) 在 n=0 无意义，且 Proposition 2.3 的 (n/r)^r 亦以正整数为语境。已 prove：下界用 Mathlib 的 Stirling.le_factorial_stirling；上界由 Robbins 步进界 log_stirlingSeq_sdiff_le 沿 n→n+m 望远镜、取极限 log stirlingSeq n ≤ log√π + 1/(12n) 后指数化得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_4": {
+   "id": "A3524.claim_4",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proposition 2.3 (printed)",
+   "original": "For all $n, r \\in \\nat$, $\\left(\\frac{n}{r} \\right) ^{r} \\le \\binom{n}{r} \\le \\frac{n^r}{r!} \\le \\left(\\frac{en}{r} \\right) ^{r}$.（Proposition 2.3 照印刷版：对全部正整数 n、r，无 r≤n 限定）",
+   "plain": "照印刷版编码：∀ n r:ℕ, 0<n → 0<r → 三段链（实数不等号，C(n,r) 为 Nat.choose 的实数像）。该印刷版为假：refute_claim_4 取 n=1、r=2，左端 (1/2)^2=1/4 而 C(1,2)=0，链条首段不成立。疑为印刷省略了 r≤n 的通常组合约定（§2 中 [n]^(r) 语境均默认 r≤n），本意版单独立为 claim_5 并已证明；此处照印刷版证伪、不顺手补假设。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_5": {
+   "id": "A3524.claim_5",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proposition 2.3 (intended)",
+   "original": "For all $n, r \\in \\nat$, $\\left(\\frac{n}{r} \\right) ^{r} \\le \\binom{n}{r} \\le \\frac{n^r}{r!} \\le \\left(\\frac{en}{r} \\right) ^{r}$.（Proposition 2.3 本意：参数在通常组合区间 0<r≤n 内）",
+   "plain": "本意版编码：∀ n r:ℕ, 0<r → r≤n → 同一三段链。已 prove：首段由下降阶乘乘积 ∏_{i<r}(n-i) ≥ ∏ n(r-i)/r = (n/r)^r·r! 得（逐项 (n-i) ≥ n(r-i)/r 当 i(n-r)≥0）；中段为 Nat.choose_le_pow_div；末段由 (r/e)^r≤r!（claim_14）乘除整理得。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_6": {
+   "id": "A3524.claim_6",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proposition 2.4",
+   "original": "For every $x\\in \\R$ such that $|x| \\le 1/2$, $e^{x - x^2} \\le 1 + x \\le e^x$.（Proposition 2.4 照印刷版）",
+   "plain": "编码：∀ x:ℝ, |x|≤1/2 → exp(x−x^2) ≤ 1+x ∧ 1+x ≤ exp(x)。已 prove：右段为 Real.add_one_le_exp；左段等价于 log(1+x) ≥ x−x^2，对 φ(x)=log(1+x)−x+x^2 在 [−1/2,0] 上抗单调、[0,1/2] 上单调（φ'(x)=x(1+2x)/(1+x)，antitoneOn/monotoneOn_of_deriv），φ(0)=0 得证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_7": {
+   "id": "A3524.claim_7",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proposition 2.5",
+   "original": "If $r = r(n) = o(n^{1/2})$, then $\\NN - \\MM = o(\\NN)$. Furthermore, if $r = o(n^{1/3})$, then $\\NN - \\MM = o(\\NN/r)$.（Proposition 2.5 照印刷版；N=C(n−1,r−1)，M=C(n−r−1,r−1)）",
+   "plain": "编码：N、M 按印刷的自然数表达式 ((n-1).choose (rseq n -1)、(n-rseq n -1).choose (rseq n -1)) 转实数，差为实数差；渐近结论用 Asymptotics.IsLittleO atTop（第一段分母函数为 N 本身，第二段为 N/(rseq n:ℝ)，前件分别为 rseq=o(n^{1/2})、rseq=o(n^{1/3})，以 rpow 1/2、1/3 编码）。已 prove：有限界 (N−M) ≤ r(r−1)/(n−1)·N 由 claim_11（望远镜恒等式）、claim_12（逐项界）、claim_13（吸收恒等式）拼装（r≤1 时差为 0 单独核对）；再由 r^2/(n−1)→0（resp. r^3/(n−1)→0）挤压得 IsLittleO 两段。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_8": {
+   "id": "A3524.claim_8",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: total probability equals one",
+   "original": "Proof step：对任意有限边集 E 与概率 p，$\\sum_{S\\subseteq E} p^{|S|}(1-p)^{|E|-|S|} = 1$（Theorem 1.2 有限概率编码的归一化）",
+   "plain": "编码：对任意类型 α（DecidableEq）、Finset E、实数 p，∑ S∈E.powerset, p^S.card * (1-p)^(E.card - S.card) = 1。已 prove：对 E 作 Finset.induction，插入元时 powerset 分裂为不取/取两部分，分别提出 (1-p)、p 因子后归纳。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_9": {
+   "id": "A3524.claim_9",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: Markov counting bound",
+   "original": "Proof step：$\\P(Y>0) \\le \\E[Y]$（Markov 不等式，Theorem 1.2 上界证明中用于 Y=0 的论证）",
+   "plain": "编码为有限计数版：任意非负权 w:S→ℝ 与计数 Y:S→ℕ、有限集 U，∑_{S∈U, Y S>0} w S ≤ ∑_{S∈U} w S * (Y S:ℝ)。已 prove：过滤项上 Y≥1 故 w≤wY，再用子集和（项非负）放大到 U。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_10": {
+   "id": "A3524.claim_10",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: star sets disjoint from a given set",
+   "original": "Proof step：含 x 且与 A 不交的 r 元集个数为 $\\binom{n-r-1}{r-1}$（§2 记号 M=C(n−r−1,r−1)；上界证明中「any set not in a star is adjacent to precisely M sets in the star」）",
+   "plain": "编码：∀ n r x A, 0<r → A.card=r → x∉A → ((kneserVerts n r).filter (fun B => x∈B ∧ Disjoint A B)).card = (n-r-1).choose (r-1)。补 0<r 为本文语境（主定理设 2≤r；r=0 时右端选择记号约定与左端不一致）。已 prove：B↦B.erase x 与 (univ ∖ insert x A) 的 (r-1) 元子集双射，基数=C(n-(r+1), r-1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_11": {
+   "id": "A3524.claim_11",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: telescoping identity in proof of Proposition 2.5",
+   "original": "Proof step：$\\NN - \\MM = \\sum_{i=1}^r \\binom{n-i-1}{r-2}$（Proposition 2.5 证明展开第一行，N=C(n−1,r−1)，M=C(n−r−1,r−1)）",
+   "plain": "编码：∀ n r, 2≤r → r+1≤n → (∑ j∈range r, ((n-j-2).choose (r-2):ℤ)) = ((n-1).choose (r-1):ℤ) − ((n-r-1).choose (r-1):ℤ)。和的指标以 j=i−1 平移（项 C(n-j-2,r-2)），整数等式避免自然数减法。已 prove：Pascal 恒等式 C(m+1,k+1)=C(m,k)+C(m,k+1) 给出逐项差，Finset.sum_range_sub' 望远镜。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_12": {
+   "id": "A3524.claim_12",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: finite bound for N-M in proof of Proposition 2.5",
+   "original": "Proof step：$\\NN - \\MM \\le r\\binom{n-2}{r-2}$（Proposition 2.5 证明中望远镜和逐项 ≤ C(n-2,r-2) 的估计行）",
+   "plain": "编码：承 claim_11 的整数恒等式，∀ n r, 2≤r → r+1≤n → (N:ℤ) − (M:ℤ) ≤ (r:ℤ)·((n-2).choose (r-2):ℤ)。已 prove：每项 C(n-j-2,r-2) ≤ C(n-2,r-2)（choose 对顶参数单调）后求和为 r 倍常数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_13": {
+   "id": "A3524.claim_13",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: binomial absorption identity",
+   "original": "Proof step：$(n-1)\\binom{n-2}{r-2} = (r-1)\\binom{n-1}{r-1}$（Proposition 2.5 证明尾行 r·C(n−2,r−2) = r(r−1)/(n−1)·N 的交叉乘积形）",
+   "plain": "编码：∀ n r, 2≤r → r≤n → (n-1)*((n-2).choose (r-2)) = (r-1)*((n-1).choose (r-1))（自然数等式）。已 prove：以 n=m+2、r=k+2 代入后即 Nat.add_one_mul_choose_eq。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_14": {
+   "id": "A3524.claim_14",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: factorial lower bound (r/e)^r <= r!",
+   "original": "Proof step：$(r/e)^r \\le r!$（Proposition 2.3 末段所需，由 Proposition 2.2 的 Stirling 下界得到）",
+   "plain": "编码：∀ r:ℕ, 1≤r → ((r:ℝ)/exp 1)^r ≤ ((r!:ℕ):ℝ)。已 prove：√(2πr)≥1 时 (r/e)^r ≤ √(2πr)(r/e)^r ≤ r!（Stirling.le_factorial_stirling）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_15": {
+   "id": "A3524.claim_15",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: sum of squares outside D (Lemma 3.1 core)",
+   "original": "Proof step：$\\sum_{x\\in[n]\\setminus D} \\alpha_x^2 \\le r(\\log n)^{-2}$（Lemma 3.1 证明中一行：补集上 α_x < (log n)^{-2} 且 Σ_{x∉D} α_x ≤ Σ_x α_x = r；α_x=|A_x|/N）",
+   "plain": "编码为抽象有限估计：∀ n (α:Fin n→ℝ) 非负，∀ D、β，(∀ x∉D, α x≤β) → ∑_{x∈univ∖D} (α x)^2 ≤ β * ∑_{x∈univ∖D} α x。已 prove：逐项 α_x^2 = α_x·α_x ≤ β·α_x 后求和提因子 β（用于 Lemma 3.1 情形时 β=(log n)^{-2}、外层和 ≤ r 由 claim_16）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3524.claim_16": {
+   "id": "A3524.claim_16",
+   "form": "A3524",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: double counting sum_x |A_x| = r|A| (Lemma 3.1 core)",
+   "original": "Proof step：$\\sum_{x=1}^n \\alpha_x = r$（Lemma 3.1 设定与证明中反复使用；α_x=|A_x|/N，诸 A_x 之和按每个 r 元集贡献 r 次计）",
+   "plain": "编码：∀ n r A, (∀ s∈A, s.card=r) → ∑ x:Fin n, (A.filter (fun s => x∈s)).card = r * A.card。已 prove：card_filter 写成指示和、Finset.sum_comm 交换求和、内层对固定 s 求和为 s.card=r。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3524,
+    "at": "2026-12-14T04:16:49Z",
+    "module": "Audit.A3524",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
