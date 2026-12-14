@@ -83486,7 +83486,32 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Fact 1",
+     "Theorem 5",
+     "Theorem 7",
+     "Theorem 9",
+     "Corollary 10",
+     "Theorem 11",
+     "Lemma 14",
+     "Theorem 15",
+     "Theorem 16",
+     "Theorem 17",
+     "Theorem 24",
+     "Corollary 25",
+     "Theorem 26",
+     "Lemma 27",
+     "Theorem 28"
+    ],
+    "missing": [],
+    "main": "Theorem 5",
+    "at": "2026-12-14T13:27:11Z"
+   }
   },
   "A3358s27": {
    "id": "A3358s27",
@@ -83949,7 +83974,11 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 0,
+    "error": "已到本轮时长上限"
+   }
   },
   "A3562s8": {
    "id": "A3562s8",
@@ -571116,11 +571145,33 @@
    "label": "Fact 1, equation (4), p. 4",
    "original": "The code $\\mathcal{C}$ has distance $d$ if and only if for every $S \\subseteq C$ such that $\\operatorname{Rank}(S) \\leq k-1,$ $$ |S| \\leq n-d. $$",
    "plain": "逐字将 has distance d 读作最小距离恰为 d。对二元三重重复码取 d=2，右侧秩条件成立，所有非零码字的重量却都是 3。若把距离理解为下界，distance_iff 和 prove_threshold_characterization 已给出任意有限域、任意长度和维数的双向证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The paper states: \"The code C has distance d if and only if for every S subset C such that Rk(S) <= k-1, |S| <= n-d.\" The Lean statement matches this with full rank, positive k, and 0<d<=n preventing truncated subtraction from changing the bound.",
+     "readback": "For every finite field, finite index type, positive k and point family C of full rank k, and every d with 0<d at most the number of indices, C has exact minimum distance d, meaning every nonzero message has codeword weight at least d and some nonzero message has weight exactly d, iff every finset S of indices whose span rank is at most k-1 has cardinality at most the total number of indices minus d.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -571134,7 +571185,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z",
+   "severity": "实质性"
   },
   "A3713.claim_2": {
    "id": "A3713.claim_2",
@@ -571144,11 +571197,33 @@
    "label": "Single erasure after Definition 2, p. 4",
    "original": "Note that $\\operatorname{Loc}(\\mathbf{c}_i) \\leq k$, provided $d \\geq 2$, since this guarantees that $C \\setminus \\{\\mathbf{c}_i\\}$ has full dimension. We will be interested in (systematic) codes which guarantee locality for the information symbols.",
    "plain": "d≥2 时删去任何一列仍满秩，故每个符号均能用至多 k 个其他符号恢复。按引言 other packets 和本节的单擦除条件，recover 排除目标本身，允许任意域系数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The paper notes: 'loc(ci)≤k, provided d≥2, since this guarantees that C∖{ci} has full dimension.' The Lean states precisely rank k after deletion and recoverability using at most k other coordinates under the corresponding code hypotheses.",
+     "readback": "For every finite field, every finite index set, every positive dimension k, every encoding family, and every d at least 2, if the code has rank k and minimum distance at least d, then deleting any one coordinate leaves rank k and that coordinate is recoverable from at most k other coordinates.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571162,7 +571237,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_3": {
    "id": "A3713.claim_3",
@@ -571172,11 +571248,33 @@
    "label": "Information basis after Definition 3, p. 4",
    "original": "We say that a code $\\mathcal{C}$ has information locality $r$ if there exists $I \\subseteq C$ of full rank such that $\\operatorname{Loc}(\\mathbf{c}) \\leq r$ for all $\\mathbf{c} \\in I.$ For such a code we can choose $I$ as our basis for $\\mathbb{F}_q^k$ and partition $C$ into $I = \\{\\mathbf{e}_1,\\ldots,\\mathbf{e}_k\\}$ corresponding to information symbols and $C\\setminus I = \\{\\mathbf{c}_{k+1},\\ldots,\\mathbf{c}_n\\}$ corresponding to parity check symbols. Thus the code $\\mathcal{C}$ can be made systematic.",
    "plain": "信息局部性定义中的满秩集合可以缩成 k 个仍满足恢复上界的基向量。info 用所有恢复成本至多 r 的坐标集合满秩来表达，系统化另证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Printed: \"For such a code we can choose $I$ as our basis for $\\F_q^k$ and partition $C$ into $I = \\{{\\bf e}_1,\\ldots,{\\bf e}_k\\}$ corresponding to information symbols and $C\\setminus I$ ... corresponding to parity check symbols.\" `info C r` (rank of the whole set of locality-≤r points equals k) is equivalent to Definition 3's \"there exists $I \\subseteq C$ of full rank such that $\\loc({\\bf c}) \\leq r$ for all ${\\bf c} \\in I$\", and the conclusion |I| = k with rk I = k is precisely the choice of an information basis of low-locality points. The further relabelling to systematic form is a separate item in the file, not part of this claim; recover's exclusion of i itself matches \"some other r coordinates\".",
+     "readback": "For every finite field K, finite index type ι, natural number k, point family C : ι → Fin k → K and every r: if the set of all coordinates that can be recovered from at most r other coordinates has rank k (information locality r), then there exists a set I of exactly k coordinates with rank k such that every coordinate in I is recoverable from at most r other coordinates.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571190,7 +571288,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_4": {
    "id": "A3713.claim_4",
@@ -571200,11 +571299,33 @@
    "label": "Hypergraph characterizations, p. 4",
    "original": "For any code $\\mathcal{C}$, the set of all linear dependencies of length at most $r+1$ on points in $C$ defines a natural hypergraph $H_r(V,E)$ whose vertex set $V = [n]$ is in one-to-one correspondence to points in $C$. There is an edge corresponding to set $S \\subseteq V$ if $|S| \\leq r +1$ $$\\sum_{i \\in S}\\lambda_i\\mathbf{c}_i = 0, \\ \\ \\lambda_i \\neq 0.$$ Equivalently $S \\subseteq [n]$ is an edge in $H$ if it supports a codeword in $\\mathcal{C}^\\perp$ of weight at most $r+1$. Since $r$ will usually be clear from the context, we will just say $H(V,E)$. A code $\\mathcal{C}$ has locality $r$ if there are no isolated vertices in $H$. A code $\\mathcal{C}$ has information locality $r$ if the set points corresponding to vertices that are incident to some edge in $H$ has full rank.",
    "plain": "对任意生成列及 r，每个符号都能从至多 r 个其他位置恢复等价于没有孤立点，信息局部性等价于非孤立点满秩。边指支集非空的依赖，长度至多 r+1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"A code $\\mc{C}$ has locality $r$ if there are no isolated vertices in $H$. A code $\\mc{C}$ has information locality $r$ if the set points corresponding to vertices that are incident to some edge in $H$ has full rank.\" The Lean reads these as the intended characterizations (both directions are immediate from the printed edge definition |S| ≤ r+1 with all λ_i ≠ 0), and 'full rank' is rank k. The extra T.Nonempty in dep only excludes the degenerate empty edge, which contains no vertex and so affects neither characterization; the bound r+1 and the nonzero-coefficient requirement are exactly as printed.",
+     "readback": "For every finite field K, finite index type ι, k, point family C and every r: (a) all coordinates have locality ≤ r iff every vertex lies in some hyperedge T with |T| ≤ r+1 carrying a linear dependency all of whose coefficients are nonzero; and (b) the code has information locality r (the full-rank set of coordinates of locality ≤ r) iff the set of vertices lying in at least one such hyperedge has rank k.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571218,7 +571339,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_5": {
    "id": "A3713.claim_5",
@@ -571228,11 +571350,33 @@
    "label": "Dual code description of an edge, p. 4",
    "original": "For any code $\\mathcal{C}$, the set of all linear dependencies of length at most $r+1$ on points in $C$ defines a natural hypergraph $H_r(V,E)$ whose vertex set $V = [n]$ is in one-to-one correspondence to points in $C$. There is an edge corresponding to set $S \\subseteq V$ if $|S| \\leq r +1$ $$\\sum_{i \\in S}\\lambda_i\\mathbf{c}_i = 0, \\ \\ \\lambda_i \\neq 0.$$ Equivalently $S \\subseteq [n]$ is an edge in $H$ if it supports a codeword in $\\mathcal{C}^\\perp$ of weight at most $r+1$.",
    "plain": "非空短依赖的支集恰为重量至多 r+1 的非零对偶码字的支集。inDual 直接对每个编码输出作点积检查。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"Equivalently $S \\subseteq [n]$ is an edge in $H$ if it supports a codeword in $\\mc{C}^\\perp$ of weight at most $r+1$.\" inDual unfolds to (Σ_i a_i c_i)·x = 0 for all x, i.e. Σ a_i c_i = 0, so it really is membership in C^⊥, and nz a = T says T is exactly the support. Both sides require nonemptiness (dep's T.Nonempty, and a ≠ 0 with nz a = T), and both use the non-strict weight bound r+1; restricting the dependency coefficients to T gives the left-to-right direction, so the equivalence is the printed one.",
+     "readback": "For every finite field K, finite ι, k, C, every r and every finite T ⊆ ι: T is an edge (|T| ≤ r+1 and T is nonempty and carries a linear dependency all of whose coefficients are nonzero) if and only if there is a nonzero function a : ι → K orthogonal to all codewords (a ⬝ᵥ enc C x = 0 for every x) whose support is exactly T and has size at most r+1.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571246,7 +571390,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_6": {
    "id": "A3713.claim_6",
@@ -571256,11 +571401,33 @@
    "label": "Theorem 5, equations (2) and (5), pp. 2, 5",
    "original": "For any $[n,k,d]_q$ linear code with information locality $r$, $$ n-k \\geq \\left\\lceil \\frac{k}{r} \\right\\rceil + d-2. $$",
    "plain": "所有具有信息局部性 r 的有限域线性码均满足冗余下界。r 为正整数，向上取整为 Nat.ceilDiv。把等式右侧的 2 移至另一侧以免自然数截断。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Printed: \"For any $[n,k,d]_q$ linear code with information locality $r$, n-k \\geq \\lceil k/r\\rceil + d-2.\" The Lean uses distance at least d (isCode/distAtLeast) rather than exactly d, which only strengthens the hypothesis-free direction and still yields the printed bound; information locality is faithfully rendered as full rank of the set of coordinates recoverable from ≤ r others. The extra conjunct k ≤ n makes the natural subtraction |ι|-k non-truncating, and r>0 makes ⌈k/r⌉ meaningful; pyramid codes satisfy the hypotheses, so it is not vacuous.",
+     "readback": "For every finite field K, every finite coordinate index type ι, every k and every point family C : ι → Fin k → K, if 0<k, 0<d, the points span all of K^k and every nonzero message gives a codeword of weight at least d, and if r>0 and the coordinates recoverable from at most r other coordinates have rank k, then k ≤ |ι| and ⌈k/r⌉ + d ≤ (|ι| - k) + 2, i.e. the redundancy n-k is at least ⌈k/r⌉+d-2.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571274,7 +571441,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_7": {
    "id": "A3713.claim_7",
@@ -571284,11 +571452,33 @@
    "label": "Theorem 7, equation (8), p. 6",
    "original": "Let $\\mathcal{C}$ be an $[n,k,d]_q$ code with information locality $r.$ Suppose $r\\mid k,$ $r<k,$ and $$ n = k + \\frac{k}{r} + d-2; $$ then hyperedges in the hypergraph $H(V,E)$ are disjoint and each has size exactly $r+1.$",
    "plain": "在 r 正、r 整除 k、r<k 和长度取等的全部信息局部码中，每条超边恰有 r+1 个点，不同边两两不交。structural 明列这四个参数条件。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Printed: \"Suppose $r\\mid k,$ $r<k,$ and n = k + k/r + d-2; then hyperedges in the hypergraph $H(V,E)$ are disjoint and each has size exactly $r+1$.\" The Lean's structural condition n+2 = k+k/r+d is the same equation over ℕ, k/r is exact because r∣k, and 'edge' reproduces the paper's definition (size ≤ r+1, dependency with all λ_i≠0, nonempty as required by 'supports a codeword in C^⊥'). Pairwise disjointness of distinct edges and the exact size r+1 are both asserted, and optimal pyramid codes with r∣k, r<k make the hypotheses satisfiable.",
+     "readback": "For every finite field, finite index type, k and point family C that is a code of dimension k with distance at least d and information locality r, if 0<r, r divides k, r<k and n+2 = k + k/r + d (n = |ι|), then every set T of at most r+1 coordinates supporting a linear dependency with all coefficients nonzero has cardinality exactly r+1, and any two distinct such sets are disjoint.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571302,7 +571492,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_8": {
    "id": "A3713.claim_8",
@@ -571312,11 +571503,33 @@
    "label": "Edge and isolated vertex counts, pp. 7–8",
    "original": "Let $\\mathcal{C}$ be a systematic $[n,k,d]$ code with information locality $r$. We start by showing that the hypergraph $H(V,E)$ has $\\frac{k}{r}$ edges. The following corollary follows from the observation that the hypergraph $H(V,E)$ must contain $n - \\frac{k}{r}(r+1) = d-2$ isolated vertices, which do not participate in any linear relations of size $r+1$.",
    "plain": "定理 9 的参数条件下，恰有 k/r 条边，恰有 d−2 个不在短边中的位置。数目不依赖用于系统化的信息基。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Printed: \"We start by showing that the hypergraph $H(V,E)$ has $\\frac{k}{r}$ edges\" and \"the hypergraph $H(V,E)$ must contain $n - \\frac{k}{r}(r+1) = d-2$ isolated vertices\". A coordinate is isolated in H exactly when it is not recoverable from ≤ r others, so the complement of shortSet is the isolated-vertex set. The truncating term d-2 is harmless: d=1 would force n = k+k/r-1 while disjoint (r+1)-edges covering a rank-k information set force n ≥ k+k/r, so that case is unsatisfiable; for d≥2 canonical/pyramid codes realise the hypotheses.",
+     "readback": "For every finite field, finite index type, k and point family C of dimension k with distance at least d and information locality r, if 0<r, r∣k, r<k, n+2 = k+k/r+d and d<r+3, then the number of hyperedges (dependency-supporting sets of size ≤ r+1) is exactly k/r, and the number of coordinates that cannot be recovered from at most r other coordinates is exactly d-2.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571330,7 +571543,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_9": {
    "id": "A3713.claim_9",
@@ -571340,8 +571554,17 @@
    "label": "Corollary 10 following Theorem 9 (isolated vertices), p. 8",
    "original": "Assume that $d < r+3,$ $r<k,$ and $r\\mid k.$ Let $n = k + \\frac{k}{r} + d-2$. Every systematic $[n,k,d]_q$ code with information locality $r$ is a canonical code. The following corollary follows from the observation that the hypergraph $H(V,E)$ must contain $n - \\frac{k}{r}(r+1) = d-2$ isolated vertices, which do not participate in any linear relations of size $r+1$. Assume that $2< d < r+3$ and $r\\mid k.$ Let $n = k + \\frac{k}{r} + d-2$. There are no $[n,k,d]_q$ linear codes with locality $r$.",
    "plain": "按紧接定理 9 的推论语境继承 r<k。前文用结构定理推得正好有 d−2 个孤立顶点，故 d>2 时不能每列都有局部性 r。推论单句没有重复写出 r<k，去掉该条件的独立读法由 refute_isolated_without_dimension_gap 检验，二元 [3,1,3] 重复码在 r=k=1 时即为反例。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "problem",
+     "note": "Printed corollary: \"Assume that $2< d < r+3$ and $r\\mid k.$ Let $n = k + \\frac{k}{r} + d-2$. There are no $[n,k,d]_q$ linear codes with locality $r$.\" The printed statement has no hypothesis r<k, but the Lean adds `r < k`, silently importing the assumption of Theorem 9. This is material: with r=k one gets n=k+d-1 and an MDS [k+d-1,k,d]_q code, in which every symbol is recoverable from k=r others, so the printed corollary is false in that case. The Lean therefore repairs an evident omission in the printed text instead of following it.",
+     "readback": "For every finite field, finite index type, k and point family C of dimension k whose minimum distance is exactly d, if 0<r, r<k, 2<d, d<r+3, r∣k and n+2 = k+k/r+d, then it is not the case that every coordinate can be recovered from at most r other coordinates.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -571358,7 +571581,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_10": {
    "id": "A3713.claim_10",
@@ -571368,8 +571592,17 @@
    "label": "Theorem 9 with Definition 8, p. 7",
    "original": "Assume that $d < r+3,$ $r<k,$ and $r\\mid k.$ Let $n = k + \\frac{k}{r} + d-2$. Every systematic $[n,k,d]_q$ code with information locality $r$ is a canonical code. Let $\\mathcal{C}$ be a systematic $[n,k,d]_q$ code with information locality $r$ where $r\\mid k,$ $r<k,$ and $n = k+ \\frac{k}{r} + d-2$. We say that $\\mathcal{C}$ is canonical if the set $C$ can partitioned into three groups $C=I\\cup C^\\prime\\cup C^{\\prime\\prime}$ such that: Points $I = \\{\\mathbf{e}_1,\\ldots,\\mathbf{e}_k\\}.$ Points $C^\\prime = \\{\\mathbf{c}^\\prime_1,\\ldots,\\mathbf{c}^\\prime_{k/r}\\}$ where $\\operatorname{wt}(\\mathbf{c}^\\prime_i) = r$. The supports of these vectors are disjoint sets which partition $[k].$ Points $C^{\\prime\\prime}= \\{\\mathbf{c}^{\\prime\\prime}_1,\\ldots,\\mathbf{c}^{\\prime\\prime}_{d-2}\\}$ where $\\operatorname{wt}(\\mathbf{c}^{\\prime\\prime}_i) = k.$",
    "plain": "每个满足 smallParams 的系统最优信息局部码都是规范码。系统信息位按第 2 节选择有恢复性质的标准基。余下恰 k/r 个重量 r 的列的支集不交且分割信息下标，另 d−2 个列重量为 k。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "problem",
+     "note": "The paper says: \"Every systematic [n,k,d]_q code with information locality r is a canonical code.\" A [n,k,d] code has exact distance d, whereas Lean's isCode uses distAtLeast and therefore admits larger distance; moreover H.card=d-2 is natural truncated subtraction for d<2, unlike the printed partition into d-2 points.",
+     "readback": "For every finite field, index type, positive parameters encoded by isCode, smallParams and a systematic embedding B whose unit points are recoverable within r, the points are canonical relative to B, with k/r light parity points of weight r partitioning the coordinates and d-2 heavy parity points of weight k; isCode assumes only minimum distance at least d, not exactly d.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -571386,7 +571619,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_11": {
    "id": "A3713.claim_11",
@@ -571396,8 +571630,17 @@
    "label": "Theorem 11, equation (9), p. 8",
    "original": "Let $\\mathcal C$ be a systematic optimal $(r,d)$-code with parameters $[n,k,d]_q.$ Suppose $d<r+3,$ $r<k,$ and $r\\mid k.$ Then some $\\frac{k}{r}$ parity symbols of $\\mathcal{C}$ have locality exactly $r,$ and $d-2$ other parity symbols of $\\mathcal{C}$ have locality no less than $$ k-\\left(\\frac{k}{r}-1\\right)(d-3). $$",
    "plain": "对每个系统最优码，在 d<r+3、r<k、r 整除 k 时，校验位置可分成成本恰 r 的 k/r 个和成本至少 k−(k/r−1)(d−3) 的 d−2 个。d=2 时后一组为空，d≥3 时 parityFloor_cast 已证自然数计算与整数式相等，atCost 同时断言可达及最小性。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "problem",
+     "note": "The paper states: \"some k/r parity symbols of C have locality exactly r, and d-2 other parity symbols of C have locality no less than k-(k/r-1)(d-3).\" Lean replaces exact distance d in \"[n,k,d]_q\" by distAtLeast, so it covers codes not printed in the theorem, and its natural-subtraction parityFloor does not reproduce the printed integer expression for all allowed d.",
+     "readback": "Under at-least-distance d, the optimal-length equation, d<r+3, and systematic information locality r, Lean asserts a partition into the information points, k/r light parity points of exact recovery cost r, and d-2 heavy parity points each having some exact recovery cost at least k-(k/r-1)(d-3) computed with natural subtraction.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -571414,7 +571657,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_12": {
    "id": "A3713.claim_12",
@@ -571424,8 +571668,17 @@
    "label": "Equation (11), p. 9",
    "original": "We start with symbols $\\mathbf{c}^{\\prime\\prime}\\in C^{\\prime\\prime}.$ For every $j\\in [k/r]$ we define a subset $R_j\\subseteq C$ that we call a row. Let $S_j=\\operatorname{Supp}\\left(\\mathbf{c}^{\\prime}_j\\right).$ The $j$-th row contains the vector $\\mathbf{c}^\\prime_j,$ all $r$ unit vectors in the support of $\\mathbf{c}^\\prime_j$ and the set $C^{\\prime\\prime}.$ $$ R_j = \\{\\mathbf{c}^\\prime_j \\}\\cup \\left(\\bigcup_{i\\in S_j} \\mathbf{e}_i\\right) \\cup C^{\\prime\\prime}. $$ where $|L|=\\ell.$ In what follows we show that for each row $R_j,$ $$ |R_j \\cap L|\\geq r $$",
    "plain": "对任一全局校验的最小恢复集合 L 和任一行 R，交集至少有 r 个位置。行由一条局部边及全部全局列组成。证明允许带系数的最小恢复，式 (10) 的无系数等式单独核验。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "problem",
+     "note": "In context the paper defines a specific row R_j from the canonical partition and then says \"|R_j cap L| >= r needs to hold\" for a symbol in C''. Lean instead quantifies over every edge T and defines rowSet as T union the complement of shortSet, without stating that T is one of those canonical rows or that the distinguished index lies in the printed C'' group; it also again uses at-least rather than exact distance.",
+     "readback": "Under the same at-least-distance and optimality hypotheses, for every index not recoverable within r and every minimum-size recovery set L for that index, and for every dependency edge T of size at most r+1, Lean asserts that T together with all indices not recoverable within r meets L in at least r indices.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -571442,7 +571695,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_13": {
    "id": "A3713.claim_13",
@@ -571452,11 +571706,33 @@
    "label": "Lemma 14, p. 10",
    "original": "Let $L\\subseteq \\mathbb{F}_q^n$ be a linear space and $k$ be a positive integer. Suppose $q > kn^k;$ then there exists a family of vectors $\\{\\mathbf{c}_i\\}_{i\\in [n]}$ in $\\mathbb{F}_q^k$ that are in general position subject to $L.$",
    "plain": "对任意线性子空间 L 和正整数 k，当 q>kn^k 时存在受 L 约束的一般位置列族。general 用第 9 页定义 12 后明确给出的独立列刻画，即没有非零关系完全支撑在该集合中。core_columns 证明刻画，printed_gp 还证明按包含零向量的定义字面读法该存在命题也成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The paper states: \"Suppose q > k n^k; then there exists a family of vectors {c_i}_{i in [n]} in F_q^k that are in general position subject to L.\" The Lean core and general-position conditions reproduce the printed definitions, including the strict field-size bound.",
+     "readback": "For every finite field K, finite index type, linear subspace L of K-valued functions on the indices, and positive k with k times the cardinality of the index type raised to k less than the cardinality of K, there exists a family of k-dimensional vectors indexed by the type which annihilates every vector in L under the weighted sum and whose k indexed vectors have rank k for every k-element core of L.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571470,7 +571746,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_14": {
    "id": "A3713.claim_14",
@@ -571480,11 +571757,33 @@
    "label": "Bounds on b in the proof of Theorem 17, p. 13",
    "original": "Our proof relies on Fact 1. Let $S\\subseteq [n]$ be an arbitrary subset such that $\\operatorname{Rank}\\{\\mathbf{c}_i\\}_{i\\in S}<k.$ Clearly, no $k$-core of $L$ is in $S.$ Let $$b=\\#\\{i\\in [t]\\mid P_i\\subseteq S\\}.$$ We have $|S|-b\\leq k-1$ since dropping $b$ elements from $S$ (one from each $P_i\\subseteq S$) turns $|S|$ into an $(|S|-b)$-core. We also have $br\\leq k-1$ since dropping one element from each $P_i\\subseteq S$ gives us a $br$-core in $S.$ Combining the last two inequalities we conclude that $$|S|\\leq k+\\left\\lfloor \\frac{k-1}{r} \\right\\rfloor-1.$$ Combining this inequality with the identity $\\left\\lfloor \\frac{k-1}{r} \\right\\rfloor = \\left\\lceil \\frac{k}{r} \\right\\rceil-1$ and Fact 1 we obtain (20).",
    "plain": "在分块全一校验关系下，任意不满秩的列集 S 含 b 个完整块，则 |S|−b 和 br 均至多 k−1。合并得到所列大小上界和整除恒等式。以网格给块和块内位置编号。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The proof says: \"We have |S|-b <= k-1\" and \"br <= k-1\", then combines them using \"the identity floor((k-1)/r) = ceil(k/r)-1\". Over integers these are exactly the strict and rearranged Lean inequalities, with positivity of k and r supplied.",
+     "readback": "For a general-position family on t blocks of size r+1 over a finite field, every finset S of rank less than k, with b equal to the number of whole blocks contained in S, satisfies |S|<k+b, b*r<k, |S|+1<=k+(k-1)/r using integer division, and (k-1)/r+1 equals the ceiling of k/r.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571498,7 +571797,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_15": {
    "id": "A3713.claim_15",
@@ -571508,11 +571808,33 @@
    "label": "Theorem 17, equation (20), p. 13",
    "original": "Let $n,k,r,$ and $d\\geq 2$ be positive integers. Let $q>kn^k$ be a prime power. Suppose $(r+1)\\mid n$ and $$n-k = \\left\\lceil \\frac{k}{r} \\right\\rceil + d-2;$$ then there exists an $[n,k,d]_q$ code where all symbols have locality $r.$ $$ d=n-k- \\left\\lceil \\frac{k}{r} \\right\\rceil +2. $$",
    "plain": "对所有正 n,k,r 和 d≥2，若 q>kn^k、r+1 整除 n 且长度最优，则存在长度 n、维数 k、最小距离恰 d 的码，每个符号都能从至多 r 个其他位置恢复。Grid 只是对 n 个坐标按等长分组编号。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The paper states: 'Suppose (r+1)∣n and n-k=⌈k/r⌉+d-2; then there exists an [n,k,d]_q code where all symbols have locality r.' The Lean rearranges the length equation over naturals, supplies the printed positivity, divisibility, and field-size hypotheses, and uses locality at most r for every symbol.",
+     "readback": "For all finite fields K and positive n,k,r with d at least 2, if |K| exceeds k n^k, r+1 divides n, and n+2 equals k plus the ceiling of k/r plus d, then on a grid index set of cardinality n there is a code over K with full rank, minimum distance at least and exactly d, and every coordinate recoverable from at most r other coordinates.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571526,7 +571848,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_16": {
    "id": "A3713.claim_16",
@@ -571536,11 +571859,33 @@
    "label": "Theorem 15, equation (16), pp. 10–11",
    "original": "Let $2 < d < r+3,$ $r<k,$ $r\\mid k.$ Let $q>kn^k$ be a prime power. Let $n=k+\\frac{k}{r}+d-2.$ There exists a systematic $[n,k,d]_q$ code $\\mathcal{C}$ of information locality $r,$ where $\\frac{k}{r}$ parity symbols have locality $r,$ and $d-2$ other parity symbols have locality $k-\\left(\\frac{k}{r}-1\\right)(d-3).$ In it not hard to see that $\\mathcal{C}$ is a systematic code of information locality $r.$ All $t$ parity symbols in the set $\\left(\\bigsqcup_{i\\in [t]}P_i\\right)\\setminus I$ also have locality $r.$ Furthermore all $d-2$ parity symbols in the set $M$ have locality $k-(t-1)(d-3).$ It remains to prove that the code $\\mathcal{C}$ has distance $$ d=n-k-t+2. $$",
    "plain": "在所有给定参数和有限域上构造系统最优码，精确距离 d、信息局部性 r、恰 k/r 个局部校验成本 r，另外 d−2 个的最小成本恰为式 (9)。realizes 要求位数、分割与各项精确成本同时成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The paper states: 'There exists a systematic [n,k,d]_q code C of information locality r, where k/r parity symbols have locality r, and d-2 other parity symbols have locality k-(k/r-1)(d-3).' The Lean encodes exact locality by recoverability at the stated cost together with minimality, and the natural subtraction agrees with the printed value under 2<d<r+3 and r∣k.",
+     "readback": "For all finite fields K and positive r<k with r dividing k, 2<d<r+3, n+2=k+k/r+d, and |K|>k n^k, there is an index set of size n, a systematic exact-distance-d code, information coordinates recoverable within r, and a partition of coordinates into the k information units, k/r parity coordinates of exact locality r, and d-2 parity coordinates of exact locality k-(k/r-1)(d-3).",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571554,7 +571899,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_17": {
    "id": "A3713.claim_17",
@@ -571564,11 +571910,33 @@
    "label": "Equation (13), p. 10",
    "original": "For every set $P_i,$ $0\\leq i\\leq t$ we fix a vector $\\mathbf{v}_i\\in\\mathbb{F}_q^n,$ such that $\\operatorname{Supp}(\\mathbf{v}_i)=P_i.$ We ensure that non-zero coordinates of $\\mathbf{v}_0$ contain the same value. We also ensure that for all $i\\in [t]$ non-zero coordinates of $\\mathbf{v}_i$ contain distinct values. The lower bound on $q$ implies that these conditions can be met. For a finite set $A$ let $A^\\circ$ denote a set that is obtained from $A$ by dropping at most one element. Note that for all $i\\in [t]$ and all non-zero $\\alpha,\\beta$ in $\\mathbb{F}_q$ we have $$ \\operatorname{Supp}(\\alpha\\mathbf{v}_0+\\beta\\mathbf{v}_i)= (P_0\\setminus P_i) \\sqcup (P_0\\cap P_i)^\\circ \\sqcup (P_i\\setminus P_0). $$",
    "plain": "任一非零处常值的向量和非零处取值各异的向量作非零系数线性组合，交集最多损失一点，差集全部保留，三个部分互不相交。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The paper prints: 'Supp(αv0+βvi)=(P0∖Pi)⊔(P0∩Pi)∘⊔(Pi∖P0)' and defines the circle operation as dropping at most one element. The Lean's existential subset E with at most one omitted common-support coordinate faithfully represents that printed equality.",
+     "readback": "For finite-indexed vectors u and v over a finite field, if all nonzero entries of u are equal and all nonzero entries of v are distinct, then for every pair of nonzero scalars c and b the support of c u plus b v consists of the two asymmetric support differences together with a subset of the common support obtained by deleting at most one coordinate where cancellation occurs.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571582,7 +571950,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_18": {
    "id": "A3713.claim_18",
@@ -571592,8 +571961,17 @@
    "label": "Equation (15), p. 11",
    "original": "Consider the space $L=\\operatorname{Span}\\left(\\{\\mathbf{v}_i\\}_{0\\leq i\\leq t}\\right).$ Let $M=P_0\\setminus \\bigsqcup_{i=1}^{t}P_i.$ Observe that $$|M|=k-(t-1)(d-3)+1-t(r-d+3)=d-2.$$ Observe that a set $K\\subseteq [n],$ $|K|=k$ is a $k$-core for $L$ if and only if for all $i\\in [t],\\ P_i\\not\\subseteq K$ and $$ \\left[ \\begin{array}{l} M \\not\\subseteq K; \\mbox{ OR } \\\\ M \\subseteq K\\mbox{ and $\\exists i\\in [t]$ such that} \\left[ \\begin{array}{l} |P_i\\cap P_0\\cap K|<r-d+2; \\mbox{ OR }\\\\ |P_i\\cap P_0\\cap K|=r-d+2\\mbox{ and } P_i\\setminus P_0 \\not\\subseteq K. \\\\ \\end{array} \\right. \\\\ \\end{array} \\right. $$",
    "plain": "对任意满足文中整块大小、交数、M 大小及系数条件的校验族，验证 k 核判据的两个方向。u 对应第零向量，v 对应其余 t 个。blockCore 按定义 12 后的列独立刻画，排除所有支撑在 K 内的非零线性组合。gap 保留两个分支及严格号。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "problem",
+     "note": "The paper defines: 'S is a k-core for L if for all vectors v∈L, Supp(v)⊈S,' and Equation (15) uses that notion. Literally the zero vector has empty support contained in every S, so no S is a core; the Lean's blockCore instead permits the zero combination, silently correcting the printed definition rather than following it as printed.",
+     "readback": "For vectors u and v_i whose supports are disjoint (r+1)-sets meeting the support of u in r+3-d points, with u flat, each v_i having distinct nonzero entries, and the remainder M of the support of u having d-2 points, a set S of t r coordinates is a block core exactly when no v_i support lies in S and either M is not contained in S or M is contained in S with the stated gap condition for some i.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -571610,7 +571988,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_19": {
    "id": "A3713.claim_19",
@@ -571620,11 +571999,33 @@
    "label": "Equation (17), p. 11",
    "original": "Case 3: $M\\subseteq S$ and $b=t-1.$ Let $i\\in [t]$ be such that $P_i\\not\\subseteq S.$ Such $i$ is unique. Observe that $$|P_i\\cap S| = k+t-1 - (d-2) - (t-1)(r+1)=r-d+2.$$ Also observe that $|P_i\\setminus P_0|=r+1-(r-d+3)=d-2\\geq 1.$ Combining the last two observations we conclude that either $$ \\left[ \\begin{array}{l} |P_i\\cap P_0\\cap S|<r-d+2; \\mbox{ OR }\\\\ |P_i\\cap P_0\\cap S|=r-d+2\\mbox{ and } P_i\\setminus P_0 \\not\\subseteq S. \\\\ \\end{array} \\right. \\\\ $$",
    "plain": "在第三种情形已算出的交集大小下，证明 |Pᵢ∖P₀|=d−2 和式 (17) 的完整析取，包含 r−d+2=0 的端点。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The paper prints: '|Pi∩P0∩S|<r-d+2; OR |Pi∩P0∩S|=r-d+2 and Pi∖P0⊈S,' immediately after deriving |P_i∖P_0|=d-2 and |P_i∩S|=r-d+2. The Lean retains those printed contextual equalities and the strict/equality alternatives exactly.",
+     "readback": "For all finite sets P,Q,S and integers r,d with 2<d<r+3, if P has r+1 elements, P∩Q has r+3-d elements, and P∩S has r+2-d elements, then P∖Q has d-2 elements and either P∩Q∩S has fewer than r+2-d elements or it has exactly r+2-d elements while P∖Q is not contained in S.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571638,7 +572039,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_20": {
    "id": "A3713.claim_20",
@@ -571648,11 +572050,33 @@
    "label": "Equation (18), p. 12",
    "original": "Fix an arbitrary systematic $[r+3,r,4]_q$ code $\\mathcal{E}.$ For instance, one can choose $\\mathcal{E}$ to be a Reed Solomon code. Let $$ \\mathcal{E}(\\mathbf{y}) = (\\mathbf{y},\\mathbf{p}_0\\cdot\\mathbf{y},\\mathbf{p}_1\\cdot\\mathbf{y},\\mathbf{p}_2\\cdot\\mathbf{y}). $$ Since $\\mathcal{E}$ is a MDS code all vectors $\\{\\mathbf{p}_i\\}$ have weight $r.$ Thus for some non-zero $\\{\\alpha_j\\}_{j\\in [r]}$ we have $$ \\mathbf{p}_1 = \\sum\\limits_{j=1}^{r-1}\\alpha_j \\mathbf{e}_j + \\alpha_r\\mathbf{p}_2, $$ where $\\{\\mathbf{e}_j\\}_{j\\in [r]}$ are the $r$-dimensional unit vectors.",
    "plain": "式 (18) 中删去的是末坐标。r 为正，Fin r 的末下标是 r−1。系数统一为 α，末项 α(last) 乘第二个全局校验，其余单位列分别乘 α(i)，所有系数均非零。mds_expansion 是允许省去任意坐标的辅助引理。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"Since $\\mc{E}$ is a MDS code all vectors $\\{{\\bf p}_i\\}$ have weight $r$. Thus for some non-zero $\\{\\alpha_j\\}_{j\\in [r]}$ we have ${\\bf p}_1 = \\sum_{j=1}^{r-1}\\alpha_j {\\bf e}_j + \\alpha_r{\\bf p}_2$.\" The Lean's 0-based 'last = r−1' is exactly the printed index r, so the sum omits e_r and pairs α_r with p_2 (= b), and all r coefficients are required nonzero, as printed. mds3 (weight ≥ 4 for the systematic [r+3,r] encoding) is equivalent to E being MDS of distance 4, and r > 0 keeps r−1 out of truncation trouble; instances exist (e.g. RS over q ≥ r+2), so the claim is not vacuous.",
+     "readback": "For every finite field K, every r > 0 and every triple p, a, b of vectors in K^r such that the systematic encoding x ↦ (x, p·x, a·x, b·x) has weight at least 4 on every nonzero x (i.e. E is a systematic [r+3,r,4] MDS code), the Lean says that p, a, b all have full Hamming weight r, and that there is a coefficient vector α ∈ K^r with every entry nonzero such that a = Σ_{i ≠ last} α_i e_i + α_last · b, where 'last' is the index r−1 of Fin r, i.e. the r-th unit vector in 1-based notation.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571666,7 +572090,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_21": {
    "id": "A3713.claim_21",
@@ -571676,11 +572101,33 @@
    "label": "Equation (19) and correction of three erasures, pp. 12–13",
    "original": "$$ \\mathcal{C}(\\mathbf{x}) = \\left(\\mathbf{y}_1,\\ldots,\\mathbf{y}_t,\\mathbf{p}_0\\cdot \\mathbf{y}_1,\\ldots,\\mathbf{p}_0\\cdot \\mathbf{y}_t,\\left(\\mathbf{p}_1\\cdot\\sum\\mathbf{y}_i\\right),\\left(\\mathbf{p}_2\\cdot\\sum\\mathbf{y}_i\\right)\\right), $$ where the summation is over all $i\\in [t].$ To prove that the code $\\mathcal{C}$ has distance $4$ we give an algorithm to correct $3$ erasures in $\\mathcal{C}$. The algorithm has two steps.",
    "plain": "对任意满足系统 MDS 条件的三个向量，逐坐标验证拼接式和系统性，证明任意非零消息的码重至少 4，故能纠正 3 个擦除。使用 t 个长 r 的输入块，即 k=tr。式前一句写成 n 维的分割另在 skipped 说明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"$\\mc{C}({\\bf x}) = ({\\bf y}_1,\\ldots,{\\bf y}_t,{\\bf p}_0\\cdot {\\bf y}_1,\\ldots,{\\bf p}_0\\cdot {\\bf y}_t,({\\bf p}_1\\cdot\\sum{\\bf y}_i),({\\bf p}_2\\cdot\\sum{\\bf y}_i))$\" and \"To prove that the code $\\mc{C}$ has distance $4$ we give an algorithm to correct $3$ erasures in $\\mc{C}$.\" The four Lean equalities reproduce (19) coordinate-for-coordinate (spread = p_1/p_2 on the sum of blocks, localCol = p_0 per block), and distAtLeast 4 is precisely 3-erasure correction; exact distance 4 is asserted separately in claim_22 (Theorem 16). The message length is t·r = k, i.e. the printed \"input vector ${\\bf x}\\in\\mathbb{F}_q^n$\" slip is not silently patched here but explicitly declared in the skip list.",
+     "readback": "For every finite field K, all t, r and all p, a, b in K^r making (x, p·x, a·x, b·x) a [r+3,r,4] MDS encoding, the glued code on the coordinate type (Fin t × Fin r) ⊕ (Fin t ⊕ Bool) is systematic on the t·r information coordinates, its encoding is exactly (y_1,…,y_t, p·y_1,…,p·y_t, a·Σ_i y_i, b·Σ_i y_i), and every nonzero message produces a codeword of weight at least 4, i.e. any three erasures can be corrected.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571694,7 +572141,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_22": {
    "id": "A3713.claim_22",
@@ -571704,11 +572152,33 @@
    "label": "Theorem 16, p. 12",
    "original": "Let $r<k,$ $r\\mid k$ be positive integers. Let $q\\geq r+2$ be a prime power. Let $n=k+\\frac{k}{r}+2.$ There exists a systematic $[n,k,4]_q$ code $\\mathcal{C}$ of information locality $r,$ where $\\frac{k}{r}$ parity symbols have locality $r,$ and $2$ other parity symbols have locality $k-\\frac{k}{r}+1.$",
    "plain": "对所有 r<k、r 整除 k 和 q≥r+2，包括 r=1，给出精确距离 4 的系统码，校验成本分别恰为 r 与 k−k/r+1。构造从域中选 r 个不同的非零非一元素 a，使用 1、a、a/(a−1) 三列。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"Let $r<k,$ $r\\mid k$ be positive integers. Let $q\\geq r+2$ be a prime power. Let $n=k+\\frac{k}{r}+2.$ There exists a systematic $[n,k,4]_q$ code $\\mc{C}$ of information locality $r,$ where $\\frac{k}{r}$ parity symbols have locality $r,$ and $2$ other parity symbols have locality $k-\\frac{k}{r}+1.$\" Every hypothesis is present (prime-power is automatic for a finite field), d−2 = 2 is instantiated correctly, and 'locality' is read as the exact minimum cost (atCost), matching Definition 2. Since r ∣ k the nat-division k/r is exact and k − k/r cannot truncate; the hypotheses are satisfiable (r ≥ 1, k ≥ 2, q ≥ r+2).",
+     "readback": "For every finite field K and naturals k, r, n with 0 < r, r < k, r ∣ k, |K| ≥ r+2 and n = k + k/r + 2, there is a coordinate type of size n carrying a code F of dimension k and distance exactly 4, a systematic information embedding B with every information symbol recoverable from at most r others, and a partition of all coordinates into the k information symbols, a set L of k/r parity symbols each of locality exactly r, and a set H of 2 parity symbols each of locality exactly k − k/r + 1.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571722,7 +572192,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_23": {
    "id": "A3713.claim_23",
@@ -571732,11 +572203,33 @@
    "label": "Necessary erasure condition and Hall equivalence, p. 14",
    "original": "Consider a systematic code $\\mathcal{C}$ with support graph $G([k],[h],E)$. Given $I \\subseteq [k]$ and $J \\subseteq [h]$, let $\\Gamma_J(I)$ denote $\\Gamma(I)\\cap J$ (define $\\Gamma_I(J)$ similarly). Consider a set of erasures $S \\cup T$ where $S \\subseteq [k]$ and $T\\subseteq [h]$ are the sets of information and parity check symbols respectively that are erased. To correct these erasures, we need to recover the symbols corresponding to $\\{\\mathbf{e}_i:i \\in S\\}$ from the parity checks corresponding to $\\{\\mathbf{c}_j: j \\in \\bar{T} = [h] \\setminus T\\}$. For this to be possible, a necessary condition is that for every $S^\\prime \\subseteq S, |\\Gamma_{\\bar{T}}(S^\\prime)| \\geq |S^\\prime|$. By Hall's theorem, this is equivalent to the existance of a matching in $G$ from $S$ to $\\bar{T}$. We say that such a set of erasures satisfies Hall's condition.",
    "plain": "对任意系统矩阵，I 为擦掉的信息集，J 为未擦掉的校验集。能唯一恢复必满足 Hall 条件，后者等价于从 I 到 J 的保边单射。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"For this to be possible, a necessary condition is that for every $S^\\prime \\subseteq S, |\\Gamma_{\\bar{T}}(S^\\prime)| \\geq |S^\\prime|$. By Hall's theorem, this is equivalent to the existance of a matching in $G$ from $S$ to $\\bar{T}$.\" The Lean plays J = T̄ (surviving checks) and I = S (erased information), uses the non-strict ≥ in the Hall inequality, and keeps the implication in the printed direction (correctable ⇒ Hall), with the matching equivalence stated as ↔. Systematicity is built into 'corrects' (information coordinates outside I are observed directly), and Γ is read off the supports of the C j, exactly the support-graph convention.",
+     "readback": "For any finite field K, any finite index type ι of parity checks, any k and any family C : ι → K^k of parity vectors, and for all subsets I of the k information coordinates and J of the parity indices: (a) if any two messages agreeing outside I and having equal checks on J must be equal (the erasure pattern is correctable), then every S ⊆ I satisfies |S| ≤ |Γ_J(S)|, and (b) that Hall condition holds if and only if there is an injective map from I into J along nonzero entries of C (a matching in the support graph).",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571750,7 +572243,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_24": {
    "id": "A3713.claim_24",
@@ -571760,11 +572254,33 @@
    "label": "Theorem 22, p. 15",
    "original": "[5] Let $\\mathcal{C}$ be a systematic code with support graph $G$. $\\mathcal{C}$ is a generalized pyramid code iff $\\mathbf{c}_1,\\ldots,\\mathbf{c}_h$ are in general position with supports matching $G$.",
    "plain": "广义金字塔码当且仅当校验列处于一般位置。按第 14 页 k×h 矩阵的原记号，I 为信息行、J 为校验列，含完美匹配的每个方阵均可逆。定义 19 把两个下标的范围写反，使用其前一句及后文的一致类型，另记入 skipped。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"Let $\\mc{C}$ be a systematic code with support graph $G$. $\\mc{C}$ is a generalized pyramid code iff $\\mb{c}_1,\\ldots,\\mb{c}_h$ are in general position with supports matching $G$.\" 'pyramid' matches Definition 21 (all Hall-satisfying erasure patterns correctable) and 'graphGP' matches general position via perfect matchings and invertible square submatrices; systematicity is implicit in the model where information coordinates are read directly. Definition 19 prints the index ranges swapped (\"for every $I \\subseteq [h]$ and $J \\subseteq [k]$\"), which is ill-typed for the k×h matrix; the Lean follows the page's own convention \"For $I \\subseteq [k]$ and $J \\subseteq [h]$, let $C_{I,J}$ denote the sub-matrix of $C$ with rows indexed by $I$ and columns indexed by $J$\", and this choice is openly declared in the skip list rather than made silently.",
+     "readback": "For any finite field K, any finite parity index type ι, any k and any family C : ι → K^k, the following are equivalent: every pair (I, J) of erased information coordinates and surviving checks satisfying Hall's condition is correctable (generalized pyramid code), and for every I ⊆ [k], J ⊆ ι admitting a perfect matching in the support graph the square submatrix C_{I,J} (rows I, columns J) is invertible, expressed as bijectivity of its mulVec map.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571778,7 +572294,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_25": {
    "id": "A3713.claim_25",
@@ -571788,11 +572305,33 @@
    "label": "Theorem 24, p. 15",
    "original": "Let $\\mathbf{c} = \\sum_{j \\in J}\\mu_j\\mathbf{c}_j$ where $\\mu_j \\neq 0$. Let $I = \\cup_{j \\in J}\\Gamma(j) \\setminus \\operatorname{Supp}(\\mathbf{c})$. We say that the set $I$ has been eliminated from $\\cup_{j \\in J} \\Gamma(j).$ Let $\\{\\mathbf{c}_1,\\ldots,\\mathbf{c}_h\\}$ be vectors with supports matching $G$ in general position. The set $I$ can be eliminated from $\\cup_{j \\in J}\\Gamma(j)$ only if $|\\Gamma_J(I^\\prime)| > |I^\\prime|$ for every $I^\\prime \\subseteq I.$",
    "plain": "按印刷版 every I′ ⊆ I 原样量化。没有统一约定排除空集。反例 toy_elim 取非空 I 和非空 J，在二元域用两列全一列向量相加消去唯一坐标，toyGP 验证一般位置。只在检验子集 I′ 时取空集，严格不等式成 0>0。证明中的匹配论证实际需要 I′ 非空，eliminations_strict 已证明该版本。这里只报告印刷版的边界问题。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"The set $I$ can be eliminated from $\\cup_{j \\in J}\\Gamma(j)$ only if $|\\Gamma_J(I^\\prime)| > |I^prime|$ for every $I^\\prime \\subseteq I.$\" The Lean reproduces this verbatim: 'eliminated' encodes Definition 23 (μ_j ≠ 0 exactly on J, I = union of neighbourhoods minus the support of the combination), Γ_J is the neighbourhood filter, and the inequality is strict for every subset. Note that the printed quantifier includes I' = ∅, where 0 > 0 fails (the proof only uses non-empty subsets); the Lean deliberately keeps the printed range instead of restricting to non-empty I', so it is faithful as printed even though the statement is literally false at I' = ∅. Hypotheses are satisfiable (e.g. I = J = ∅), so nothing is vacuous.",
+     "readback": "For any finite field K, finite parity index type ι, k and family C in general position (every perfectly matchable square submatrix invertible), and for all I, J such that I is eliminated from ∪_{j∈J}Γ(j) — i.e. some μ with support exactly J gives I = (∪_{j∈J}Supp(c_j)) ∖ Supp(Σ_j μ_j c_j) — every subset I' ⊆ I, including the empty one, satisfies |Γ_J(I')| > |I'| strictly.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "refute_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -571806,7 +572345,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z",
+   "severity": "实质性"
   },
   "A3713.claim_26": {
    "id": "A3713.claim_26",
@@ -571816,11 +572357,33 @@
    "label": "Corollary 25 for a combination of columns, p. 16",
    "original": "Let $\\mathbf{c} = \\sum_{j \\in J}\\mu_j\\mathbf{c}_j$ where $\\mu_j \\neq 0$. Let $I = \\cup_{j \\in J}\\Gamma(j) \\setminus \\operatorname{Supp}(\\mathbf{c})$. We say that the set $I$ has been eliminated from $\\cup_{j \\in J} \\Gamma(j).$ If the set $I$ can be eliminated from $\\cup_{j \\in J} \\Gamma(j),$ then $|I| \\leq |J| -1.$",
    "plain": "在定义 23 所说以非零系数作线性组合的语境中，参加组合的列集 J 非空。消去数至多为 |J|−1。用 |I|+1≤|J| 表示以免自然数减法截断。若把零个加数也视作这样的组合，refute_elimination_empty_combination 核验了空集边界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Printed: \"If the set $I$ can be eliminated from $\\cup_{j \\in J} \\Gamma(j),$ then $|I| \\leq |J| -1.$\" The Lean writes the bound as |I|+1 ≤ |J|, which is the integer-faithful form and avoids truncated natural subtraction, and it imports the standing hypothesis of the section (\"which are in general position with supports matching G\") as graphGP; the support graph is read off C, so Def. 18/20 are automatic. `eliminated` matches Def. 23 exactly (μ nonzero precisely on J, I = union of neighbourhoods minus Supp of the combination). The extra J.Nonempty only excludes the empty combination, where the printed right-hand side |J|−1 = −1 is not a cardinality at all; it is the implicit nondegeneracy of the printed bound.",
+     "readback": "For every finite field K, finite index type ι, dimension k and family of parity vectors C : ι → Fin k → K that are in general position (every square submatrix C_{I,J} whose row set I ⊆ Fin k and column set J ⊆ ι admit a perfect matching in the support graph is invertible), and for every nonempty column set J and coordinate set I that is eliminated by a combination c = Σ_{j∈J} μ_j c_j with μ supported exactly on J (I = ∪_{j∈J} Supp(c_j) \\ Supp(c)), one has |I| + 1 ≤ |J|.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571834,7 +572397,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_27": {
    "id": "A3713.claim_27",
@@ -571844,11 +572408,33 @@
    "label": "Parity degree upper bound, p. 15",
    "original": "For any parity check symbol $\\mathbf{c}_j$, it is clear that $\\operatorname{Loc}(\\mathbf{c}_j) \\leq \\operatorname{wt}(\\mathbf{c}_j) = \\deg(j)$.",
    "plain": "任意系统码的校验符号均可由支集内的信息位直接恢复，成本至多该校验列的重量，即支集图上的度。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Printed: \"For any parity check symbol $\\cc_j$, it is clear that $\\loc(\\cc_j) \\leq \\wt(\\cc_j) = \\deg(j)$.\" The Lean asserts recoverability at cost (nz (C j)).card = wt(c_j); the identification wt(c_j) = deg(j) is definitional via the support graph of Def. 20, so nothing is lost. `recover` excludes the coordinate itself and uses R.card ≤ r, which is the correct reading of \"recovered from accessing some other r coordinates\" and of loc ≤ r; the systematic setting of Section 7 is respected by sysGen.",
+     "readback": "For every finite field K, finite ι, k and every family C : ι → Fin k → K, each parity coordinate .inr j of the systematic generator matrix (unit vectors on the information side, C on the parity side) lies in the span of at most |Supp(c_j)| other coordinates, none of them being that coordinate itself; i.e. loc(c_j) ≤ wt(c_j).",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571862,7 +572448,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_28": {
    "id": "A3713.claim_28",
@@ -571872,11 +572459,33 @@
    "label": "Theorem 26, p. 16",
    "original": "In a generalized pyramid code, $\\operatorname{Loc}(\\mathbf{c}_j) = \\deg(j)$ for all $j \\in [h]$.",
    "plain": "任意广义金字塔码的每一个校验位置，最小恢复成本恰等于其支集度。pyramid 用全部满足 Hall 条件的擦除均可纠正来定义。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Printed: \"In a generalized pyramid code, $\\loc(\\cc_j) = \\deg(j)$ for all $j \\in [h]$.\" In `pyramid`, J plays the role of the surviving checks T̄ = [h]∖T of the paper's Hall condition, and since J ranges over all subsets this is equivalent to quantifying over all erasure patterns S ∪ T; `corrects` (x = y from agreement off I and on J) is exactly correctability, the erased parities being determined by the message. `atCost` asserts both recoverability and minimality, so it gives the printed equality rather than only the ≤ of the preceding remark.",
+     "readback": "For every finite field K, finite ι, k and family C : ι → Fin k → K, if C is a generalized pyramid code — meaning that for every set I of information coordinates and every set J of parity checks with |S| ≤ |Γ_J(S)| for all S ⊆ I, any two messages agreeing outside I and on all checks in J are equal — then for every j the parity coordinate c_j of the systematic code has locality exactly |Supp(c_j)| = deg(j): it is recoverable at that cost and at no smaller cost.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571890,7 +572499,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_29": {
    "id": "A3713.claim_29",
@@ -571900,11 +572510,33 @@
    "label": "Lemma 27, p. 17",
    "original": "Let $q \\geq n$ be a prime power. The set of supports of vectors in any linear space $\\mathcal{V}\\subseteq \\mathbb{F}_q^n$ is closed under union.",
    "plain": "在任意 q≥n 的有限域和任意 n 维坐标空间的线性子空间中，任意两个向量的支集之并仍是该子空间中某向量的支集。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Printed: \"Let $q \\geq n$ be a prime power. The set of supports of vectors in any linear space $\\mc{V}\\subseteq \\mathbb{F}_q^n$ is closed under union.\" The hypothesis card ι ≤ card K is exactly q ≥ n (non-strict, as printed), and K being a finite field makes |K| a prime power automatically. Pairwise closure as stated is equivalent to closure of the whole set of supports under finite unions, and the empty union (support 0) is in V, so nothing is missing; no division or truncation is involved.",
+     "readback": "For every finite field K and finite coordinate type ι with |ι| ≤ |K|, and for every K-linear subspace V of ι → K and any two vectors x, y in V, there is a vector z in V whose support equals Supp(x) ∪ Supp(y).",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571918,7 +572550,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_30": {
    "id": "A3713.claim_30",
@@ -571928,11 +572561,33 @@
    "label": "Sharpness example after Lemma 27, p. 17",
    "original": "It is easy to see that the condition $q \\geq n$ is tight by considering the length $3$ parity check code over $\\mathbb{F}_2$, where the set of supports is not closed under union.",
    "plain": "具体核验原文指定的长度 3 二元偶校验码。两个支集的并可以是全体三点，但没有偶校验码字以三点为支集。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Printed: \"It is easy to see that the condition $q \\geq n$ is tight by considering the length $3$ parity check code over $\\F_2$, where the set of supports is not closed under union.\" The Lean fixes exactly n = 3, q = 2 (so q < n) and the even-weight code {z : ∑ z_i = 0}, and asserts failure of union-closure; it is satisfiable, e.g. x = 110, y = 101, whose union {1,2,3} is not the support of any codeword. This is an explicit sharpness example, not a claim for all n, so a single concrete instance is the right shape.",
+     "readback": "There exist two vectors x, y in the length-3 parity-check code over F_2 (i.e. ∑_i x_i = 0 and ∑_i y_i = 0 in ZMod 2) such that no vector z of that same code has support equal to Supp(x) ∪ Supp(y).",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -571946,7 +572601,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_31": {
    "id": "A3713.claim_31",
@@ -571956,8 +572612,17 @@
    "label": "Theorem 28, strict inequality for every subset as in Theorem 24, p. 17",
    "original": "Let $q \\geq n$. Let $\\{\\mathbf{c}_1,\\ldots,\\mathbf{c}_h\\}$ be vectors with supports matching $G$ in general position which span a space $\\mathcal{V}$. $\\operatorname{Supp}(\\mathcal{V})$ consists of all sets of the form $\\cup_{j \\in J}\\Gamma(j) \\setminus I$ where $I$ satisfies the condition $|\\Gamma_J(I^\\prime)| > |I^\\prime|$ for every $I^\\prime \\subseteq I.$",
    "plain": "与第 25 条的定理 24 完全相同，原文写 every I′ ⊆ I。这里把量词和严格不等式直接展开，I′ 取空集产生 0>0。反例用五元域、两个相同的非零列及其中一列的非空支集，满足 q≥n 和一般位置。若依照匹配证明把严格不等式限于非空 I′，support_description 已证明一般双向刻画。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "problem",
+     "note": "Paper: \"$\\Supp(\\mc{V})$ consists of all sets of the form $\\cup_{j \\in J}\\Gamma(j) \\setminus I$ where $I$ satisfies the condition $|\\Gamma_J(I^\\prime)| > |I^\\prime|$ for every $I^\\prime \\subseteq I$.\" The Lean keeps the literal \"every I₁ ⊆ I\", but nbr C J ∅ = ∅, so the case I₁ = ∅ demands 0 > 0 and the right-hand side is unsatisfiable, while the left-hand side is true for S = ∅ (take z = 0); the stated equivalence is therefore false rather than the paper's theorem (the printed condition is an evident misprint for nonempty I′, and the sibling definition strictHall does insert S.Nonempty). In addition the printed hypothesis \"Let $q \\geq n$\" refers to the ambient length of the vectors (V ⊆ F_q^k, i.e. q ≥ k), whereas the Lean demands q ≥ k + |ι|, and graphGP silently repairs Definition 19's printed swap \"I ⊆ [h] and J ⊆ [k]\".",
+     "readback": "For every finite field K, finite index type ι, natural number k and family C : ι → K^k with |K| ≥ k + |ι| and such that every square submatrix coming from a perfect matching (rows in Fin k, columns in ι) is invertible, a set S ⊆ [k] is the support of some vector of span{C j : j ∈ ι} if and only if there exist J ⊆ ι and I ⊆ [k] such that |Γ_J(I₁)| > |I₁| holds for literally every subset I₁ ⊆ I (the empty subset included) and S = (∪_{j∈J} Supp(C j)) \\ I.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -571974,7 +572639,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_32": {
    "id": "A3713.claim_32",
@@ -571984,8 +572650,17 @@
    "label": "Equation (21), pp. 17–18",
    "original": "case when $J \\subseteq \\Gamma(I)$. Fix $j_0 \\in J$ and let $J^\\prime = J\\setminus\\{j_0\\}$. Since $|\\Gamma_J(I^\\prime)| > |I^\\prime|$ we have $|\\Gamma_{J^\\prime}(I^\\prime)| \\geq |I^\\prime|$ for every $I^\\prime \\subseteq I$. So there is a matching from $I$ to some subset $J^{\\prime\\prime} \\subseteq J^\\prime$ where $|J^{\\prime\\prime}| = |I|$, and the matrix $C_{I,J^{\\prime\\prime}}$ is of full rank since the $\\mathbf{c}_j$s are in general position. Let $\\pi(\\mathbf{c})$ denote the restriction of a vector $\\mathbf{c}$ onto coordinates in $I$. Since $C_{I,J^{\\prime\\prime}}$ is invertible, the row vectors $\\{\\pi(\\mathbf{c}_j)\\}_{j \\in J^{\\prime\\prime}}$ have full rank. Note that $\\pi(\\mathbf{c}_{j_0})$ is not a zero vector since $j_0 \\in \\Gamma(I).$ So there exist $\\{\\mu_j\\}$ for $j \\in J$ which are not all $0$ and $$\\pi(\\mathbf{c}_{j_0}) = \\sum_{j \\in J^{\\prime\\prime}}\\mu_j\\pi(\\mathbf{c}_j).$$ Now consider the vector $\\mathbf{c}^\\prime_{j_0} = \\mathbf{c}_{j_0} - \\sum_{j \\in J^{\\prime\\prime}}\\mu_j\\mathbf{c}_j$. Note that $\\pi(\\mathbf{c}^\\prime_{j_0})$ is a zero vector, which shows that $\\operatorname{Supp}(\\mathbf{c}^\\prime_{j_0}) \\subseteq \\cup_{j \\in J^{\\prime\\prime} \\cup \\{j_0\\}}\\Gamma(j) \\setminus I$. We will show that equality holds by using corollary 25. Since we have eliminated $|I|$ vectors, the linear combination must involve at least $|I| +1$ vectors, which means that $\\mu_j \\neq 0$ for all $j$. Further the set of eliminated co-ordinates cannot be larger than $I$, since this would violate corollary 25. Hence we have $$ \\operatorname{Supp}(\\mathbf{c}^\\prime_{j_0}) = \\cup_{j \\in J^{\\prime\\prime} \\cup \\{j_0\\}}\\Gamma(j) \\setminus I. $$",
    "plain": "核验式 (21) 在局部匹配和投影方程下的支集等号。前置严格 Hall 条件按非空子集解释，否则空集已使前提不可能。七元域的四列为 e₁,e₁,e₂+e₃,e₂+2e₃。取 I={1,2}、J 全集、j₀=1、匹配列为 2,3，系数 1,0。原式左侧为空，右侧含 3。此例针对证明中这一步，不否定非空子集版的最后刻画。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "problem",
+     "note": "The paper derives the equality only after proving all coefficients are nonzero: \"Since we have eliminated $|I|$ vectors, the linear combination must involve at least $|I| +1$ vectors, which means that $\\mu_j \\neq 0$ for all $j$.\" The Lean assumes only ∃ l ∈ T, μ l ≠ 0, which is strictly weaker and makes the statement false: over F_7 take k=3, ι={j,l1,l2,l3}, C j = C l1 = (1,0,0), C l2 = (0,1,1), C l3 = (0,1,0), I={0,1}, J=all, T={l1,l2}, μ_{l1}=1, μ_{l2}=0; all hypotheses hold, z = 0, but the right-hand side is {2}. Also strictHall silently adds S.Nonempty (the paper prints \"every I′ ⊆ I\") and \"q ≥ n\" is again read as q ≥ k+h although V ⊆ F_q^k.",
+     "readback": "Under the same size and general-position assumptions, for all I ⊆ [k] and J ⊆ ι with |Γ_J(S)| > |S| for every nonempty S ⊆ I and J ⊆ Γ_J(I), for every j ∈ J, every T ⊆ J\\{j} perfectly matched to I, and every coefficient family μ that is nonzero at at least one l ∈ T, if z = C j − Σ_{l∈T} μ_l • C l vanishes on all of I, then Supp(z) = (∪_{l ∈ T∪{j}} Γ(l)) \\ I.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -572002,7 +572677,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_33": {
    "id": "A3713.claim_33",
@@ -572012,11 +572688,33 @@
    "label": "Equation (3) and full rank, p. 4",
    "original": "Let $\\mathcal{C}$ be an $[n,k,d]_q$ linear code. Assume that the encoding of $\\mathbf{x}\\in \\mathbb{F}_q^k$ is by the vector $$ \\mathcal{C}(\\mathbf{x}) = (\\mathbf{c}_1\\cdot \\mathbf{x}, \\mathbf{c}_2\\cdot \\mathbf{x},\\ldots, \\mathbf{c}_n\\cdot \\mathbf{x}) \\in \\mathbb{F}_q^n. $$ Thus the code $\\mathcal{C}$ is specified by the set of $n$ points $C = \\{\\mathbf{c}_1,\\ldots,\\mathbf{c}_n\\} \\in \\mathbb{F}_q^k$. The set of points must have full rank for $\\mathcal{C}$ to have $k$ information symbols.",
    "plain": "编码按各列对消息作点积定义。能区分任意两条消息当且仅当生成列满秩。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"The set of points must have full rank for $\\mc{C}$ to have $k$ information symbols.\" Having k information symbols is exactly injectivity of the encoding map of equation (3), and rk C univ = finrank K (span of all points) = k is full rank; the two are equivalent (a nonzero x killed by all points is a nonzero functional vanishing on their span). Degenerate cases k = 0 or ι empty are consistent on both sides, and no division or truncated subtraction occurs.",
+     "readback": "For every finite field K, finite coordinate type ι, natural k and point family C : ι → K^k, the encoding map x ↦ (C i · x)_{i∈ι} is injective if and only if the K-span of all the points C i has dimension exactly k.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572030,7 +572728,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_34": {
    "id": "A3713.claim_34",
@@ -572040,11 +572739,33 @@
    "label": "Systematic form, p. 4",
    "original": "For such a code we can choose $I$ as our basis for $\\mathbb{F}_q^k$ and partition $C$ into $I = \\{\\mathbf{e}_1,\\ldots,\\mathbf{e}_k\\}$ corresponding to information symbols and $C\\setminus I = \\{\\mathbf{c}_{k+1},\\ldots,\\mathbf{c}_n\\}$ corresponding to parity check symbols. Thus the code $\\mathcal{C}$ can be made systematic.",
    "plain": "若有信息局部性 r，可改选消息基使某 k 个有局部性的列恰为标准基，且全部编码输出的集合不变。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"For such a code we can choose $I$ as our basis for $\\F_q^k$ ... Thus the code $\\mc{C}$ can be made systematic.\" Equality of Set.range (enc D) and Set.range (enc C) is exactly \"the same code after a change of message basis\", the unit-vector condition on B encodes I = {e_1,…,e_k}, and locality ≤ r is transported by the invertible change of basis; recover uses i ∉ R and R.card ≤ r, matching \"some other r coordinates\" from the abstract. Hypotheses are satisfiable (any systematic code with local information symbols) and no junk values are involved.",
+     "readback": "For every point family C and every r, if the set of coordinates that can be written inside the span of at most r other coordinates has rank k, then there is a point family D on the same coordinate index set whose set of codewords equals that of C, together with an injection B : Fin k ↪ ι such that D(B j) = e_j for all j and each D(B j) lies in the span of at most r coordinates other than itself.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572058,7 +572779,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_35": {
    "id": "A3713.claim_35",
@@ -572068,11 +572790,33 @@
    "label": "Canonical codes after Definition 8, p. 7",
    "original": "Clearly any canonical code is systematic and has information locality $r$.",
    "plain": "规范分割的局部校验覆盖所有单位列，每个单位列可由至多 r 个其他位置恢复，因而具有系统信息局部性。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"Clearly any canonical code is systematic and has information locality $r$.\" The Lean's canonical predicate reproduces Definition 8's three groups (unit vectors, k/r weight-r points with disjoint supports partitioning [k], d−2 weight-k points); each e_j then lies in the span of its block parity plus the other r−1 unit vectors of that block, giving recover with r coordinates and full rank of the recoverable set. The numerical side conditions r∣k, r<k, n = k+k/r+d−2 of Definition 8 only restrict when canonical applies and are not needed for this implication; the nat-subtraction d−2 and division k/r only make the predicate harder to satisfy (e.g. r=0 forces k=0), never falsely true.",
+     "readback": "For every C, embedding B : Fin k ↪ ι and naturals r, d, if C is canonical — systematic with respect to B, and the coordinate set splits into units(B), a set L of k/r points of weight r with pairwise disjoint supports whose union is all of [k], and a set H of d−2 points of weight k — then C is systematic with each information coordinate recoverable from at most r others, and the set of all r-recoverable coordinates has rank k.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572086,7 +572830,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_36": {
    "id": "A3713.claim_36",
@@ -572096,11 +572841,33 @@
    "label": "Pyramid construction and equation (1), pp. 2, 5",
    "original": "Pyramid codes can be obtained from any systematic Maxmimum Distance Seperable (MDS) codes of distance $d,$ such as Reed Solomon codes. Assume for simplicity that the first parity check symbol is the sum $\\sum_{i=1}^kx_i$ of the information symbols. Replace this with $\\left\\lceil\\frac{k}{r}\\right\\rceil$ parity checks each of size at most $r$ on disjoint information symbols. It is not hard to see that the resulting code $\\mathcal{C}$ has information locality $r$ and distance $d$, while the redundancy of the code $\\mathcal{C}$ is given by $$ n-k = \\left\\lceil \\frac{k}{r} \\right\\rceil + d-2. $$ Pyramid codes. In what follows the dot product of vectors $\\mathbf{p}$ and $\\mathbf{x}$ is denoted by $\\mathbf{p}\\cdot \\mathbf{x}.$ To define an $(r,d)$ pyramid code $\\mathcal{C}$ encoding messages of dimension $k$ we fix an arbitrary linear systematic $[k+d-1,k,d]_q$ code $\\mathcal{E}.$ Clearly, $\\mathcal{E}$ is MDS. Let $$\\mathcal{E}(\\mathbf{x}) = (\\mathbf{x},\\mathbf{p}_0\\cdot \\mathbf{x},\\mathbf{p}_1\\cdot \\mathbf{x},\\ldots,\\mathbf{p}_{d-2}\\cdot \\mathbf{x}).$$ We partition the set $[k]$ into $t=\\left\\lceil\\frac{k}{r}\\right\\rceil$ subsets of size up to $r,$ $[k]=\\bigsqcup_{i\\in [t]} S_i.$ For a $k$-dimensional vector $\\mathbf{x}$ and a set $S\\subseteq [k]$ let $\\mathbf{x}|_{S}$ denote the $|S|$-dimensional restriction of $\\mathbf{x}$ to coordinates in the set $S.$ We define the systematic code $\\mathcal{C}$ by $$ \\mathcal{C}(\\mathbf{x}) = \\left(\\mathbf{x},\\left(\\mathbf{p}_0|_{S_1}\\cdot \\mathbf{x}|_{S_1}\\right),\\ldots,\\left(\\mathbf{p}_0|_{S_t}\\cdot \\mathbf{x}|_{S_t}\\right),\\mathbf{p}_1\\cdot \\mathbf{x},\\ldots,\\mathbf{p}_{d-2}\\cdot \\mathbf{x}\\right). $$ It is not hard to see that the code $\\mathcal{C}$ has distance $d.$ To see that all information symbols and the first $\\left\\lceil\\frac{k}{r}\\right\\rceil$ parity symbols of $\\mathcal{C}$ have locality $r$ one needs to observe that (since $\\mathcal{E}$ is an MDS code) the vector $\\mathbf{p}_0$ has full Hamming weight. The last $d-2$ parity symbols of $\\mathcal{C}$ may have locality as large as $k.$",
    "plain": "任意系统 MDS 码取 g=d−2，按任意满足大小上界的分块拆开首个校验。证明首列满重、冗余公式、精确距离、信息位与局部校验的恢复上界，以及全局校验成本不超过 k。全局成本能取 k 另证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"It is not hard to see that the code $\\mc{C}$ has distance $d$. To see that all information symbols and the first $\\lceil k/r \\rceil$ parity symbols of $\\mc{C}$ have locality $r$ one needs to observe that (since $\\mc{E}$ is an MDS code) the vector ${\\bf p}_0$ has full Hamming weight\", with (1) \"n-k = \\lceil k/r \\rceil + d-2\". Here g = d−2, so the base code has k+(g+1) = k+d−1 coordinates and distance ≥ g+2 forces MDS, whence full weight of p (and of each H_i), and x = e_j gives a codeword of weight exactly g+2, so exactDist is legitimate; t = ⌈k/r⌉ with blocks ≤ r forces the blocks to be a genuine partition. The last d−2 parities are only claimed to have locality ≤ k, matching \"may have locality as large as k\", and the natural subtractions (k+t+g)−k and ⌈k/r⌉+(g+2)−2 cannot truncate.",
+     "readback": "For k, r > 0, t = ⌈k/r⌉, any g, any p : K^k, H : Fin g → K^k and any block assignment β : Fin k → Fin t with all blocks of size ≤ r, if the base systematic code E = (x, p·x, H_0·x, …, H_{g−1}·x) on k+g+1 coordinates has rank k and distance at least g+2, then the pyramid code F = (x, p|_{S_1}·x|_{S_1}, …, p|_{S_t}·x|_{S_t}, H_0·x, …, H_{g−1}·x) satisfies n − k = ⌈k/r⌉ + (g+2) − 2, p has full Hamming weight k, F has distance exactly g+2, all information coordinates and all t block parities are recoverable from at most r other coordinates, and each of the g global parities from at most k coordinates.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572114,7 +572881,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_37": {
    "id": "A3713.claim_37",
@@ -572124,11 +572892,33 @@
    "label": "Existence and maximal erasure correction for given supports, p. 14",
    "original": "Standard arguments show that over sufficiently large fields $\\mathbb{F}_q$, choosing $\\mathbf{c}_1,\\ldots,\\mathbf{c}_h$ randomly from the set of vectors with support matching $G$ gives points in general position. In general one could ask: among all codes with a support graph $G,$ which codes can correct the most erasure patterns? A Priori, it is unclear that there should be a single code that is optimal in the sense that it corrects the maximal possible set of patterns. As shown by [5] such codes do exist over sufficiently large fields.",
    "plain": "对每个给定二分图，存在阈值使每个更大有限域上有支集逐列相符的一般位置矩阵，同时纠正所有且仅有满足 Hall 条件的模式。按此处的存在性结论理解随机选取，证明给出显式充分界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"Standard arguments show that over sufficiently large fields $\\F_q$, choosing $\\mb{c}_1,\\ldots,\\mb{c}_h$ randomly from the set of vectors with support matching $G$ gives points in general position\" and \"As shown by~\\cite{HCL} such codes do exist over sufficiently large fields.\" The Lean's ∃N ∀|K|>N matches 'sufficiently large', supports are equalities nz (C j) = G j, Hall uses the printed non-strict ≥, and corrects uses J = \\bar T exactly as the printed recovery condition. Definition 19's printed index swap (I ⊆ [h], J ⊆ [k] against a k×h matrix) is not silently patched: the translator flagged it in its skip of Definitions 19–20, and the row/column orientation used here is transpose-equivalent for invertibility, so no mathematical content is altered.",
+     "readback": "For every finite index type ι (the h parity columns), every k and every prescribed support map G : ι → Finset (Fin k), there is a threshold N such that over every finite field K with |K| > N one can find vectors C j whose support is exactly G j, which are in general position (for every pair I ⊆ [k], J ⊆ [h] admitting a perfect matching in the support graph, the square submatrix with rows I and columns J has bijective mulVec, i.e. is invertible), and such that for all I, J the erasure pattern 'information set I erased, checks J surviving' is correctable (any two messages agreeing off I and with equal checks on J are equal) if and only if Hall's condition |S| ≤ |Γ_J(S)| holds for every S ⊆ I.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572142,7 +572932,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_38": {
    "id": "A3713.claim_38",
@@ -572152,11 +572943,33 @@
    "label": "Optimal pyramids after Definition 6, p. 6",
    "original": "Pyramid codes [5] yield optimal $(r,d)$-codes for all values of $r,d,$ and $k$ when the alphabet $q$ is sufficiently large.",
    "plain": "对任意正 k,r 及 d≥2，在所有充分大的域上都可选到系统 MDS 母码和分块，使金字塔码精确达到距离和冗余界。d≥2 对应有首个校验可拆；info_redundant 和 recover_dist_two 也说明信息可恢复时精确距离不可能为 1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"Pyramid codes~\\cite{HCL} yield optimal $(r,d)$-codes for all values of $r,d,$ and $k$ when the alphabet $q$ is sufficiently large.\" The Lean reproduces exactly optimality (equality in (2), written as n+2 = k+⌈k/r⌉+d so no ℕ-subtraction truncation), distance d, systematic information locality r, and the block sizes 'up to r' of the printed construction. The hypotheses 0<k, 0<r, 2≤d are the paper's implicit standing assumptions for the [k+d−1,k,d] MDS building block; d−2 is guarded by 2≤d, and the base code's MDS property is forced by isCode at length k+d−1.",
+     "readback": "For all positive k, r and d ≥ 2 there is a threshold N such that over every finite field of size > N one can pick a vector p, a family H of d−2 vectors and a map β : Fin k → Fin ⌈k/r⌉ whose fibres all have size ≤ r, so that the base code (x, p·x, H_1·x, …, H_{d−2}·x) of length k+d−1 has full rank k and minimum weight ≥ d (hence is MDS), and the pyramid code F = (x, p|_{S_1}·x|_{S_1}, …, p|_{S_t}·x|_{S_t}, H_1·x, …, H_{d−2}·x) is systematic on the first k coordinates, has information locality r, has distance exactly d, and its length n = k + ⌈k/r⌉ + (d−2) satisfies n + 2 = k + ⌈k/r⌉ + d.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572170,7 +572983,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_39": {
    "id": "A3713.claim_39",
@@ -572180,11 +572994,33 @@
    "label": "Equation (10), p. 9",
    "original": "Observe that restricted to $I\\cup C^\\prime$ rows $\\{R_j\\}_{j\\in [k/r]}$ form a partition. Consider an arbitrary symbol $\\mathbf{c}^{\\prime\\prime}\\in C^{\\prime\\prime}.$ Let $\\ell=\\operatorname{Loc}(\\mathbf{c}^{\\prime\\prime}).$ We have $$ \\mathbf{c}^{\\prime\\prime} = \\sum_{i\\in L} \\mathbf{c}_i, $$ where $|L|=\\ell.$",
    "plain": "按印刷版不带系数的直接求和核验。七元域的列为 e₁,e₂,e₁,e₂,(2,2)，最末列的最小恢复成本为 2，但任何两列直接相加都得不到该列。带系数的线性恢复不受影响。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"Consider an arbitrary symbol ${\\bf c}^{\\prime\\prime}\\in C^{\\prime\\prime}.$ Let $\\ell=\\loc({\\bf c}^{\\prime\\prime}).$ We have ${\\bf c}^{\\prime\\prime} = \\sum_{i\\in L} {\\bf c}_i$, where $|L|=\\ell.$\" The printed equation (10) has no coefficients λ_i, and the Lean deliberately keeps the coefficient-free sum rather than repairing it, so it is as printed (even though the repaired version is the mathematically true one). Under the canonical hypotheses (shortSet r)ᶜ is exactly C'', l = loc via atCost, and i ∉ L reflects the paper's 'some other r coordinates' reading of locality.",
+     "readback": "For any finite field, any code C of full rank k with minimum distance ≥ d whose parameters satisfy 0<r, r∣k, r<k, n+2 = k + k/r + d and d < r+3, and any systematic basis B with information locality r, every coordinate i whose locality exceeds r (i ∉ shortSet r) and whose exact locality is l admits a set L of exactly l coordinates, not containing i, with C i equal to the plain (coefficient-free) sum ∑_{j∈L} C j.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "refute_claim_39",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -572198,7 +573034,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z",
+   "severity": "实质性"
   },
   "A3713.claim_40": {
    "id": "A3713.claim_40",
@@ -572208,11 +573046,33 @@
    "label": "Equation (12) and row MDS property, p. 9",
    "original": "$$ \\mathcal{C}_j=\\{\\mathcal{C}(\\mathbf{x})\\mid \\mathbf{x}\\in \\mathbb{F}_q^k\\mathrm{\\ such\\ that\\ }\\operatorname{Supp}(\\mathbf{x})\\subseteq S_j\\}. $$ It is not hard to see that $\\operatorname{Supp}(\\mathcal{C}_j)=R_j$ and $\\dim\\mathcal{C}_j=r.$ Observing that the distance of the code $\\mathcal{C}_j$ is at least $d$ and $|R_j|=r+d-1$ we conclude that (restricted to its support) $\\mathcal{C}_j$ is an MDS code. Thus any $r$ symbols of $\\mathcal{C}_j$ are independent. It remains to note that (10) restricted to coordinates in $S_j$ yields a non-trivial dependency of length at most $|R_j\\cap L|+1$ between the symbols of $\\mathcal{C}_j.$",
    "plain": "把消息限制在局部校验的支集，逐点证明行码的支集恰为相应行、长度 r+d−1、维数 r、距离至少 d；行内任意 r 列组成的方阵均可逆。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"It is not hard to see that $\\Supp(\\mc{C}_j)=R_j$ and $\\dim\\mc{C}_j=r.$ Observing that the distance of the code $\\mc{C}_j$ is at least $d$ and $|R_j|=r+d-1$ we conclude that (restricted to its support) $\\mc{C}_j$ is an MDS code. Thus any $r$ symbols of $\\mc{C}_j$ are independent.\" The Lean's row R = {c'_j} ∪ unit vectors in S_j ∪ C'' matches the printed R_j (light = C', (shortSet)ᶜ = C'' under these hypotheses), |R| is written as R.card+1 = r+d to avoid ℕ truncation, and 'any r symbols independent' is the invertibility of every r-column submatrix, which also forces |S| = r as the canonical structure requires.",
+     "readback": "Under the same optimal/canonical parameter hypotheses (0<r, r∣k, r<k, n+2 = k+k/r+d, d<r+3, distance ≥ d, systematic with information locality r), for every non-information coordinate p of locality ≤ r, with S = Supp(C p) and R = {p} ∪ B(S) ∪ (coordinates of locality > r), one has |R| + 1 = r + d, R is exactly the set of positions where some codeword C(x) with Supp(x) ⊆ S is nonzero, the submatrix with rows S and columns R has rank r, every nonzero x supported in S gives weight ≥ d, and every r-subset T of R yields an invertible (bijective mulVec) S×T submatrix.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572226,7 +573086,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_41": {
    "id": "A3713.claim_41",
@@ -572236,11 +573097,33 @@
    "label": "Equivalences following Definition 12, p. 9",
    "original": "Let $L\\subseteq \\mathbb{F}_q^n$ be a linear space and $S\\subseteq [n]$ be a set, $|S|=k.$ We say that $S$ is a $k$-core for $L$ if for all vectors $\\mathbf{v}\\in L,$ $\\operatorname{Supp}(\\mathbf{v})\\not\\subseteq S.$ It is not hard to verify that $S$ is a $k$-core for $L,$ if and only if $S$ is a subset of some set of information coordinates in the space $L^{\\perp}.$ In other words $S$ is a $k$-core for $L,$ if and only $k$ columns in the $(n-\\dim L)$-by-$n$ generator matrix of $L^\\perp$ that correspond to elements of $S$ are linearly independent.",
    "plain": "固定 k 和基数恰为 k 的 S。按定义 12 的 for all vectors v in L 包含零向量，printCore 的条件因零向量的支集为空而不可能成立。反例取二元域、L=0、k=1、S 为完整单点集，列独立且构成信息集。若约定只量化非零向量，core_columns 与 information_extension 已核证两项等价。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"It is not hard to verify that $S$ is a $k$-core for $L,$ if and only if $S$ is a subset of some set of information coordinates in the space $L^{\\perp}.$ In other words $S$ is a $k$-core for $L,$ if and only $k$ columns in the $(n-\\dim L)$-by-$n$ generator matrix of $L^\\perp$ that correspond to elements of $S$ are linearly independent.\" printCore copies Definition 12 verbatim, including the quantifier over all v ∈ L (so also v = 0, whose empty support sits inside every S); the Lean does not silently insert v ≠ 0, which is the required as-printed behaviour even though it makes the printed notion degenerate. The generator-matrix hypotheses (range enc = L^⊥, rank m) correctly force m = n − dim L, and both equivalences and the |S| = k side condition match.",
+     "readback": "For any linear space L ⊆ K^ι, any m and any family C : ι → Fin m → K whose encoding image is exactly L^⊥ and whose columns span a rank-m space (so C is a full-rank m×n generator matrix of L^⊥, m = n − dim L), and for any k and any S with |S| = k: S is a k-core in the printed sense (no vector a ∈ L has Supp(a) ⊆ S) iff the columns {C i}_{i∈S} are linearly independent, and iff S is contained in some m-element set U of coordinates of rank m (an information set of L^⊥).",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "refute_claim_41",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -572254,7 +573137,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z",
+   "severity": "实质性"
   },
   "A3713.claim_42": {
    "id": "A3713.claim_42",
@@ -572264,11 +573149,33 @@
    "label": "Equation (6), pp. 5–6",
    "original": "\\begin{align*} s_i = |S_i| - |S_{i-1}|, & \\ \\ |S_\\ell| = \\sum_{i=1}^\\ell s_i, \\\\ t_i = \\operatorname{Rank}(S_i) - \\operatorname{Rank}(S_{i-1}), & \\ \\ \\operatorname{Rank}(S_\\ell) = \\sum_{i=1}^\\ell t_i = k-1. \\end{align*} We analyze two cases, depending on whether the condition $\\operatorname{Rank}(S_{i-1}\\cup T_i) = k$ is ever reached. Observe that this condition can only be reached when $i = \\ell.$ Case 1: Assume $\\operatorname{Rank}(S_{i-1} \\cup T_i) \\leq k-1$ throughout. In each step we add $s_i \\leq r+1$ vectors. Note that these vectors are always such that some nontrivial linear combination of them yields a (possibly zero) vector in $\\operatorname{Span}(S_{i-1}).$ Therefore we have $t_i \\leq s_i-1 \\leq r.$ So there are $\\ell \\geq \\left\\lceil\\frac{k-1}{r}\\right\\rceil$ steps in all. Thus $$ |S| =\\sum_{i=1}^\\ell s_i \\geq \\sum_{i=1}^\\ell (t_i +1) \\geq k-1 + \\left\\lceil \\frac{k-1}{r} \\right\\rceil $$ Note that $k-1 + \\left\\lceil \\frac{k-1}{r} \\right\\rceil \\geq k + \\left\\lceil \\frac{k}{r} \\right\\rceil -2$ with equality holding whenever $r=1$ or $k \\equiv 1 \\bmod r.$",
    "plain": "给定算法的任意第一类完整运行，核验大小和秩的望远镜和、每步的增量界、所需步数及式 (6) 全链，含随后比较和两个取等条件。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The paper prints '|S| =\\sum_{i=1}^\\ell s_i \\geq \\sum_{i=1}^\\ell (t_i +1) \\geq k-1 + \\lceil (k-1)/r\\rceil' and then 'Note that k-1 + \\lceil (k-1)/r \\rceil \\geq k + \\lceil k/r \\rceil -2 with equality holding whenever r=1 or k \\equiv 1 \\bmod r.' Every link of that chain, the step count ℓ ≥ ⌈(k−1)/r⌉ and the equality condition appear, with the harmless index shift i ∈ {0,…,l−1} for the paper's i ∈ {1,…,ℓ}. Nat subtraction is safe because isCode forces 0 < k and the sets/ranks are monotone; the '−2' is moved to the other side as '+2', which is the same integer inequality. Hypotheses are realisable (e.g. k=2, r=1, points e1,e1,e2,e2, l=1).",
+     "readback": "For every finite field K, finite coordinate type ι, dimension k, point family C : ι → K^k and parameters d, r, l together with sequences S, T of finite subsets, assuming C has full rank k and distance at least d, r > 0, the locality-≤r points span K^k, the first l algorithm steps are all 'Case 1' steps (S 0 = ∅; at each i < l the rank of S i is ≤ k−2, T i is a hyperedge of size ≤ r+1 containing a point outside S i, S(i+1) = S i ∪ T i has rank < k), and the final rank is k−1, the claim asserts |S_l| = Σ_{i<l} s_i, Σ_{i<l} t_i = k−1, t_i+1 ≤ s_i ≤ r+1 for every step, l ≥ ⌈(k−1)/r⌉, Σ(t_i+1) ≤ |S_l|, k−1+⌈(k−1)/r⌉ ≤ Σ(t_i+1), and finally k+⌈k/r⌉ ≤ (k−1)+⌈(k−1)/r⌉+2 with equality whenever r = 1 or k mod r = 1.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572282,7 +573189,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_43": {
    "id": "A3713.claim_43",
@@ -572292,11 +573200,33 @@
    "label": "Case 2, equation (7) including the last printed equality, p. 6",
    "original": "Case 2: In the last step, we hit the condition $\\operatorname{Rank}(S_{\\ell -1} \\cup T_\\ell) = k$. Since the rank only increases by $r$ per step, $\\ell \\geq \\left\\lceil \\frac{k}{r} \\right\\rceil$. For $i \\leq \\ell -1$, we add a set $T_i$ of $s_i \\leq r+1$ vectors. Again note that these vectors are always such that some nontrivial linear combination of them yields a (possibly zero) vector in $\\operatorname{Span}(S_{i-1}).$ Therefore $\\operatorname{Rank}(S_i)$ grows by $t_i$ where $t_i \\leq s_i -1.$ In Step $\\ell$, we add $T^\\prime \\subset T_\\ell$ to $S.$ This increases $\\operatorname{Rank}(S)$ by $t_\\ell \\geq 1$ (since $\\operatorname{Rank}(S) \\leq k-2$ at the start) and $|S|$ by $s_\\ell \\geq t_\\ell$. Thus $$ |S| = \\sum_{i=1}^\\ell s_i \\geq \\sum_{i=1}^{\\ell-1} (t_i +1) + t_\\ell = k + \\left\\lceil \\frac{k}{r} \\right\\rceil -2. $$",
    "plain": "保留式 (7) 原来的 =、≥、= 三个关系。l 是最后一步之前的步数。第二个和加末步增秩恒等于 k−1+l，末个等号需要 l+1=⌈k/r⌉。取七元 [7,4,2] 码，r=2。前两次各取两列相同的列，末次裁剪三列关系，共三步，等号两侧为 5 和 4。cut_bounds 已经验证原证明需要的 ≥ 下界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Equation (7) is printed as '|S| = \\sum_{i=1}^\\ell s_i \\geq \\sum_{i=1}^{\\ell-1} (t_i +1) + t_\\ell = k + \\lceil k/r \\rceil -2.' The middle sum actually equals k+ℓ−2 and ℓ may exceed ⌈k/r⌉ (e.g. k=4, r=2 with a duplicated local parity, where a wasteful step gives ℓ=3), so the last '=' is an evident misprint for '≥'; the Lean reproduces it verbatim instead of silently repairing it, which is what as_printed requires. All hypotheses (Case-2 trigger rank(S l ∪ T l)=k, proper subset T′, final rank k−1, ℓ ≥ ⌈k/r⌉) are present and satisfiable, and k+⌈k/r⌉ ≥ 2 so the truncated subtraction is harmless.",
+     "readback": "For all K, ι, k, C, d, r, l, S, T with C a full-rank code of distance exactly d, r > 0, information locality r, and a 'Case 2' execution (the first l steps are Case-1 steps, rank(S l) ≤ k−2, T l is an edge of size ≤ r+1 with a new point, rank(S l ∪ T l) = k, and S(l+1) = S l ∪ U for a proper subset U ⊂ T l with rank exactly k−1), the claim asserts l+1 ≥ ⌈k/r⌉, |S_{l+1}| = Σ_{i≤l} s_i, Σ_{i<l}(t_i+1) + t_{l} ≤ |S_{l+1}|, and the final printed equality Σ_{i<l}(t_i+1) + t_l = k + ⌈k/r⌉ − 2.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "refute_claim_43",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -572310,7 +573240,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z",
+   "severity": "实质性"
   },
   "A3713.claim_44": {
    "id": "A3713.claim_44",
@@ -572320,11 +573252,33 @@
    "label": "Case r=1 in the proof of Theorem 7, pp. 6–7",
    "original": "We execute the algorithm presented in the proof of theorem 5 to obtain a set $S$ and sequences $\\{s_i\\}$ and $\\{t_i\\}.$ We consider the case of $r=1$ separately. Since all $t_i\\leq 1$ we fall into Case 1. Combining formulas (6), (4) and (8) we get $$|S| =\\sum_{i=1}^\\ell s_i = \\sum_{i=1}^\\ell t_i + \\ell = 2k-2.$$ Combining this with $\\sum_{i=1}^\\ell t_i=k-1$ we conclude that $\\ell=k-1,$ all $s_i$ equal $2,$ and all $t_i$ equal $1.$ The latter two conditions preclude the existence of hyperedges of size $1$ or intersecting edges in $H.$",
    "plain": "显式假设 r=1、整除且达到最优长度。fullExecution 包括算法可能的两种结束方式。推出未裁剪，终集大小为 2k−2、步数为 k−1，所有步都增加两列、秩增加一。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The paper says 'Since all t_i \\leq 1 we fall into Case~1 … |S| = \\sum s_i = \\sum t_i + \\ell = 2k-2 … we conclude that \\ell=k-1, all s_i equal 2, and all t_i equal 1.' The Lean states exactly this, including the forcing of Case 1 (the Case-2 branch is impossible for r=1 since an edge of size ≤ 2 raises rank by at most 1). Theorem 7's hypotheses r ∣ k, r < k and n = k+k/r+d−2 are carried by 'structural' with n = Fintype.card ι, and |S| ≤ n−d follows from distAtLeast, so nothing is missing; k=2, r=1, d=2, points e1,e1,e2,e2 realise the hypotheses.",
+     "readback": "For every finite field K, finite ι, k, C, d, r, l, S, T, if C is a full-rank code of distance at least d with information locality r, the structural hypotheses r ∣ k, r < k, 0 < r and |ι| + 2 = k + k/r + d hold, r = 1, and the execution is either a Case-1 run ending at rank k−1 or a Case-2 run, then necessarily the Case-1 branch holds, |S_l| + 2 = 2k, l = k−1, and every step has s_i = 2 and t_i = 1.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572338,7 +573292,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_45": {
    "id": "A3713.claim_45",
@@ -572348,11 +573303,33 @@
    "label": "Case r>1 in the proof of Theorem 7, p. 7",
    "original": "We now proceed to the case of $r>1.$ When $r\\mid k,$ the bound in equation (6) is larger than that in equation (7). Thus, we must be in Case 2. Combining formulas (7), (4) and (8) we get $$|S| = \\sum_{i=1}^\\ell s_i = \\sum_{i=1}^{\\ell} t_i + \\ell - 1 = k + \\frac{k}{r} -2.$$ Observe that $\\sum_{i=1}^\\ell t_i=k-1$ and thus $\\ell=\\frac{k}{r}.$ Together with the constraint $t_i \\leq r,$ this implies that $t_j =r-1$ for some $j \\in [\\ell]$ and $t_i =r$ for $i \\neq j.$ We claim that in fact $j = \\ell.$ Indeed, if $j < \\ell,$ we would have $\\sum_{i \\leq \\ell-1}t_i = k -r -1$ and $t_\\ell =r,$ hence we would be in Case 1.",
    "plain": "显式假设 r>1、整除且达到最优长度。对算法任意完整执行，证明必在最后一步裁剪，ℓ=k/r 且终集大小为 k+k/r−2。cutSteps 包含最后一步未裁剪前秩会达到 k 的条件，结合每步增秩至多 r，强制此前各步都增秩 r，只有最后一步增秩 r−1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Printed: 'When r\\mid k, the bound in equation~(6) is larger than that in equation~(7). Thus, we must be in Case~2 … |S| = … = k + \\frac{k}{r} -2 … thus \\ell=\\frac{k}{r} … t_j = r-1 for some j and t_i = r for i \\neq j. We claim that in fact j = \\ell.' The Lean asserts precisely the Case-2 branch, the size 2-shifted identity, ℓ = k/r, and the deficient step at the last index (Lean's j = l−1), with r−1 ≥ 1 so no truncation. The hypotheses are satisfiable, e.g. k=4, r=2, d=2, n=6 with points e1..e4, e1+e2, e3+e4 and T′ = {e3}.",
+     "readback": "Under the same code and structural hypotheses (r ∣ k, r < k, n = k+k/r+d−2) but with 1 < r, any complete execution must be a Case-2 execution: there is j with l = j+1, cutSteps at j, |S_l| + 2 = k + k/r, l = k/r, t_i = r for every i < j and t_j = r−1 at the last step.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_45",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572366,7 +573343,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_46": {
    "id": "A3713.claim_46",
@@ -572376,11 +573354,33 @@
    "label": "Probability chain in the proof of Lemma 14, p. 10",
    "original": "Let $L\\subseteq \\mathbb{F}_q^n$ be a linear space and $S\\subseteq [n]$ be a set, $|S|=k.$ We say that $S$ is a $k$-core for $L$ if for all vectors $\\mathbf{v}\\in L,$ $\\operatorname{Supp}(\\mathbf{v})\\not\\subseteq S.$ We obtain a matrix $M\\in \\mathbb{F}_q^{k\\times n}$ picking the rows of $M$ at random (uniformly and independently) from the linear space $L^\\perp.$ We choose vectors $\\{\\mathbf{c}_i\\}$ to be the columns of $M.$ Observe that the first condition in definition 13 is always satisfied. Further observe that our choice of $M$ induces a uniform distribution on every set of $k$ columns of $M$ that form a $k$-core. The second condition in definition 13 is satisfied as long as all $k$-by-$k$ minors of $M$ that correspond to $k$-cores are invertible. This happens with probability at least $$ 1-\\left(n\\atop k\\right)\\cdot \\left(1- \\prod_{i=1}^k\\left(1-\\frac{1}{q^i}\\right)\\right)\\geq 1-\\left(n\\atop k\\right)\\cdot \\left(1- \\left(1-\\frac{1}{q}\\right)^k\\right)\\geq 1-n^k\\cdot \\frac{k}{q}>0. $$",
    "plain": "按定义 12 的全称量词，包括零向量。写出定义 13 的两个条件及完整的概率不等式链。由于零向量的支集为空，字面定义下没有 k 核。证明先用非零向量的实质判据做满秩概率及并集界，再用事件包含关系推出所列下界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The proof prints '1-\\left(n\\atop k\\right)\\cdot(1-\\prod_{i=1}^k(1-\\frac{1}{q^i}))\\geq 1-\\left(n\\atop k\\right)\\cdot(1-(1-\\frac{1}{q})^k)\\geq 1-n^k\\cdot\\frac{k}{q}>0', and the Lean reproduces all three links plus the union-bound lower bound on the success probability, with rows sampled uniformly and independently from orth L = L^⊥. 'nonsing q k' is exactly ∏_{i=1}^k(1−q^{−i}), q ≥ 2 and the sample space is nonempty, so no division by zero occurs. generalPrinted/printCore follow Definition 12 verbatim ('for all vectors v ∈ L, Supp(v) ⊄ S'), including v = 0, rather than silently inserting v ≠ 0; the numeric chain has content regardless.",
+     "readback": "For every finite field K of size q, finite ι of size n, subspace L ⊆ K^ι and k > 0 with q > k·n^k, the uniform probability over k-tuples of rows drawn from L^⊥ that the resulting columns are in general position subject to L (as printed) is at least 1 − C(n,k)(1 − ∏_{i=1}^k(1−q^{−i})), which in turn is ≥ 1 − C(n,k)(1 − (1−1/q)^k), which is ≥ 1 − n^k·k/q, and this last quantity is > 0.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572394,7 +573394,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_47": {
    "id": "A3713.claim_47",
@@ -572404,11 +573405,33 @@
    "label": "Uniform restriction in Lemma 14, p. 10",
    "original": "Let $L\\subseteq \\mathbb{F}_q^n$ be a linear space and $S\\subseteq [n]$ be a set, $|S|=k.$ We say that $S$ is a $k$-core for $L$ if for all vectors $\\mathbf{v}\\in L,$ $\\operatorname{Supp}(\\mathbf{v})\\not\\subseteq S.$ We obtain a matrix $M\\in \\mathbb{F}_q^{k\\times n}$ picking the rows of $M$ at random (uniformly and independently) from the linear space $L^\\perp.$ We choose vectors $\\{\\mathbf{c}_i\\}$ to be the columns of $M.$ Observe that the first condition in definition 13 is always satisfied. Further observe that our choice of $M$ induces a uniform distribution on every set of $k$ columns of $M$ that form a $k$-core.",
    "plain": "按定义 12 所有向量的印刷条件，证明正交约束和每个 k 核上指定矩阵的概率。辅助定理 prove_uniform_restriction 对更一般的列独立判据用投影满射及纤维等势给出了非空情形的证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The proof states 'Observe that the first condition in definition~13 is always satisfied. Further observe that our choice of M induces a uniform distribution on every set of k columns of M that form a k-core.' Both assertions are formalised, with the sample space Fin k → orth L (uniform independent rows from L^⊥) and the target counted as q^{k|S|}, so the denominator is nonzero. Note that printCore keeps Definition 12's literal 'for all vectors v ∈ L, Supp(v) ⊄ S' (which the zero vector violates), so the core-conditioned part inherits the paper's own slip instead of being silently repaired; the claim's own hypotheses (0 < k, q > k n^k) are satisfiable and conjunct (i) is substantive.",
+     "readback": "For every finite field K, finite ι, subspace L and k > 0 with k·|ι|^k < |K|, two things hold: (i) for every sample x of k rows from L^⊥ and every a ∈ L, Σ_i a_i·(column i of the sampled matrix) = 0, i.e. condition 1 of general position always holds; and (ii) for every k-element set S that is a k-core of L in the printed sense, the restriction of the sampled matrix to the columns in S is uniformly distributed: each value v : Fin k → S → K has probability exactly 1/|Fin k → S → K|.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572422,7 +573445,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_48": {
    "id": "A3713.claim_48",
@@ -572432,11 +573456,33 @@
    "label": "Individual redundancy bounds, p. 5",
    "original": "We are interested in systematic codes with information locality $r$. Given $k,r,d$ our goal is to minimize the codeword length $n$. Since the code is systematic, this amounts to minimizing the redundancy $h = n -k$. Pyramid codes have $h = \\left\\lceil\\frac{k}{r}\\right\\rceil + d -2.$ Our goal is to prove a matching lower bound. Lower bounds of $k/r$ and $d-1$ are easy to show, just from the locality and distance constraints respectively. The hard part is to sum them up.",
    "plain": "一切满足恢复与距离约束的码，冗余分别至少 k/r 和 d−1。第一项以不截断的交叉乘法表达。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"Lower bounds of $k/r$ and $d-1$ are easy to show, just from the locality and distance constraints respectively.\" With 0<r, k ≤ (n−k)·r is exactly n−k ≥ k/r (no ceiling, as printed), and d−1 ≤ n−k is the distance bound. The natural subtraction |ι|−k is safe because rk C univ = k forces k ≤ |ι|, and d>0 makes d−1 faithful; both hypotheses (information locality, distance ≥ d) are the ones the sentence appeals to.",
+     "readback": "For every finite field K, every finite index type ι, every dimension k and every point family C : ι → Fin k → K, and all d, r: if C is a code (k>0, d>0, the whole point set has rank k, and every nonzero message encodes to weight ≥ d), if r>0 and the points recoverable from at most r other points have rank k (information locality r), then k ≤ (|ι| − k)·r and d−1 ≤ |ι| − k.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_48",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572450,7 +573496,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_49": {
    "id": "A3713.claim_49",
@@ -572460,11 +573507,33 @@
    "label": "Up to d−1 simultaneous erasures, p. 2",
    "original": "Storage system based on $(r,d)$-codes provide fast recovery of information packets from a single node failure (typical scenario), and ensure that no data is lost even if up to $d-1$ nodes fail simultaneously.",
    "plain": "对于任意少于 d 个位置的擦除，若两个消息的编码在全部未擦位置一致，则消息相同。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"ensure that no data is lost even if up to $d-1$ nodes fail simultaneously.\" Since isCode gives 0<d, |E| < d is exactly |E| ≤ d−1, and the implication direction (agreement off E ⇒ equal messages) is the correct erasure-correction statement. Using distance ≥ d rather than exactly d, and dropping the unused locality hypothesis, only generalises the printed assertion; no division or truncated subtraction occurs.",
+     "readback": "For every finite field, index type, dimension and point family C, and every d such that C is a code of distance at least d with full rank k, every erasure set E of coordinates with |E| < d is correctable: any two messages whose codewords agree at all coordinates outside E are equal.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_49",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572478,7 +573547,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_50": {
    "id": "A3713.claim_50",
@@ -572488,11 +573558,33 @@
    "label": "Increasing dimension when r does not divide k, p. 2",
    "original": "The bound (2) is of particular interest in the case when $r\\mid k,$ since otherwise one can improve the code by increasing the dimension while maintaining the $(r,d)$-property and redundancy intact.",
    "plain": "按保持原码字母表的读法，在同一有限域上提高维数并保持 r、精确距离和冗余。二元 [7,3,4] 单纯形码取 r=2，3 不被 2 整除。下界迫使改进码只能是二元 [8,4,4] 码，simplex_cannot_grow 证明其不可能满足信息局部性 2。另一个读法允许改变域，largerAlphabet_proof 给出总能提高一维的构造。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"since otherwise one can improve the code by increasing the dimension while maintaining the $(r,d)$-property and redundancy intact.\" The equation |J| + k = |ι| + m is exactly n′ − m = n − k written without truncated subtraction, m > k is the dimension increase, and isCode/exactDist/info reproduce distance d and information locality r. The hypothesis ¬ r ∣ k matches \"in the case when $r\\mid k,$ since otherwise\", and the premise is satisfiable (e.g. r=2, k=3).",
+     "readback": "For every finite field, ι, k, C and all d, r: if C is a code of distance exactly d with information locality r, r>0 and r does not divide k, then there exist a dimension m > k, a finite index type J and a family D : J → Fin m → K with |J| + k = |ι| + m (same redundancy), which is a code of distance exactly d and information locality r.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "refute_claim_50",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -572506,7 +573598,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z",
+   "severity": "实质性"
   },
   "A3713.claim_51": {
    "id": "A3713.claim_51",
@@ -572516,11 +573610,33 @@
    "label": "Opening partition statement of section 5, p. 8",
    "original": "Theorem 9 gives a very good understanding optimal $(r,d)$-codes in the case $r<d+3$ and $r\\mid k.$ For any such code the coordinate set $C=\\{\\mathbf{c}_i\\}_{i\\in [n]}$ can be partitioned into sets $I,C^\\prime,C^{\\prime\\prime}$ where for all $\\mathbf{c}\\in I\\cup C^\\prime,$ $\\operatorname{Loc}(\\mathbf{c})=r,$ and for all ${\\bf c^{\\prime\\prime}}\\in C^{\\prime\\prime},$ $\\operatorname{Loc}(\\mathbf{c}^{\\prime\\prime})>r.$",
    "plain": "按本段印出的 r<d+3、r 整除 k 和规范分割的各组大小核验，保留规范码中的 r<k。取 k=4,r=2,d=5,n=9，定理 17 给出所有位置成本至多 2 的最优码，无法有 d−2 个成本更大的位置。定理 9 和定理 11 中条件为 d<r+3，均已另证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"Theorem~\\ref{Theorem:Canonical} gives a very good understanding optimal $(r,d)$-codes in the case $r<d+3$ and $r\\mid k.$ ... for all ${\\bf c}\\in I\\cup C^\\prime,$ $\\loc({\\bf c})=r,$ and for all ${\\bf c^{\\prime\\prime}}\\in C^{\\prime\\prime},$ $\\loc({\\bf c^{\\prime\\prime}})>r.\" The Lean keeps the printed \"r<d+3\" (the swap of Theorem 9's d<r+3) instead of silently repairing it, which is what the as-printed rule demands, even though Theorem 17's uniform-locality codes make the printed version false. The sizes k, k/r, d−2 are those of Definition 8's I, C′, C″; atCost gives loc = r and ¬recover gives loc > r strictly. The d−2 truncation at d=1 is unreachable, since information locality forces n−k ≥ ⌈k/r⌉ while structural with d=1 would demand n−k = k/r − 1.",
+     "readback": "For every finite field, ι, k, C and all d, r: if C is a code of distance at least d with information locality r, if 0<r, r∣k, r<k and |ι|+2 = k + k/r + d (optimal length), and if r < d+3, then ι splits into three pairwise disjoint sets I, L, H with |I| = k, |L| = k/r, |H| = d−2, such that every coordinate in I ∪ L has locality exactly r and no coordinate of H is recoverable from r others (locality > r).",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "refute_claim_51",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -572534,7 +573650,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z",
+   "severity": "实质性"
   },
   "A3713.claim_52": {
    "id": "A3713.claim_52",
@@ -572544,11 +573662,33 @@
    "label": "Existence of a core in Theorem 17, p. 13",
    "original": "Let $t=\\frac{n}{r+1}.$ We partition the set $[n]$ into $t$ subsets $P_1,\\ldots,P_t$ each of size $r+1.$ For every $i\\in [t]$ we fix a vector $\\mathbf{v}_i\\in\\mathbb{F}_q^n,$ such that $\\operatorname{Supp}(\\mathbf{v}_i)=P_i.$ We set all non-zero coordinates in vectors $\\{\\mathbf{v}_i\\}_{i\\in [t]}$ to be equal to $1.$ We consider the linear space $L=\\operatorname{Span}\\left(\\{\\mathbf{v}_i\\}_{i\\in [t]}\\right).$ For every any $\\mathbf{v}\\in L$ we have $$\\operatorname{Supp}(\\mathbf{v})=\\bigsqcup_{i\\in T} P_i\\quad \\mbox{for some for some $T\\subseteq [t].$}$$ Observe that a set $K\\subseteq [n],$ $|K|=k$ is a $k$-core for $L$ if and only if for all $i\\in [t],\\ P_i\\not\\subseteq K.$ Also observe that conditions of the theorem imply $k\\leq n-t.$ Therefore $k$-cores for $L$ exist.",
    "plain": "由整除与最优长度推出 k≤n−t，在每块删去一个位置后选出 k 个，按文中列独立刻画构成一个 k 核。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Paper: \"Also observe that conditions of the theorem imply $k\\leq n-t.$ Therefore $k$-cores for $L$ exist.\" k+t ≤ n is that inequality without truncated subtraction, t = n/(r+1) is exact under (r+1)∣n, and repSpace (functions constant on each block) is precisely Span of the all-ones block vectors used in the proof, so core means no P_i is contained in S, matching the paper's stated criterion. All of Theorem 17's hypotheses (positivity, d ≥ 2, q > k n^k, (r+1)∣n, optimal length) are present; core excludes the zero vector, which is forced by the paper's own equivalent characterisation via independent columns of the generator matrix of L^⊥ rather than a silent repair of a misprint.",
+     "readback": "For all natural n, k, r, d with n, k, r positive, d ≥ 2, |K| > k·n^k, (r+1) ∣ n and n+2 = k + ⌈k/r⌉ + d, putting t = n/(r+1): k + t ≤ n, and there is a set S of exactly k cells of the grid Fin t × Fin (r+1) such that no nonzero vector of the space of block-constant functions has its support inside S (the outer quantification over an unused code C is harmless).",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_52",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572562,7 +573702,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_53": {
    "id": "A3713.claim_53",
@@ -572572,11 +573713,33 @@
    "label": "Non-Canonical Codes, proof of Theorem 17, all-ones checks on the disjoint partition, p. 13",
    "original": "One such family that yields uniform locality for all symbols is given below. Let $t=\\frac{n}{r+1}.$ We partition the set $[n]$ into $t$ subsets $P_1,\\ldots,P_t$ each of size $r+1.$ For every $i\\in [t]$ we fix a vector $\\mathbf{v}_i\\in\\mathbb{F}_q^n,$ such that $\\operatorname{Supp}(\\mathbf{v}_i)=P_i.$ We set all non-zero coordinates in vectors $\\{\\mathbf{v}_i\\}_{i\\in [t]}$ to be equal to $1.$ We consider the linear space $L=\\operatorname{Span}\\left(\\{\\mathbf{v}_i\\}_{i\\in [t]}\\right).$ For every any $\\mathbf{v}\\in L$ we have $$\\operatorname{Supp}(\\mathbf{v})=\\bigsqcup_{i\\in T} P_i\\quad \\mbox{for some for some $T\\subseteq [t].$}$$ Observe that a set $K\\subseteq [n],$ $|K|=k$ is a $k$-core for $L$ if and only if for all $i\\in [t],\\ P_i\\not\\subseteq K.$",
    "plain": "这里只取非规范码一节定理 17 的分块构造。每个 vᵢ 是 Pᵢ 的全一指示向量。用 Grid 重标号，证明其张成空间恰为逐块常值的向量空间，每个支集都是若干整块的不交并。按定义 12 后的列独立刻画，大小为 k 的集合是核当且仅当不包含一整块。含 P₀ 和 M 的另一构造出现在定理 15，见第 16 至 19 条。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The paper says \"We set all non-zero coordinates in vectors ${\\bf v}_i{}_{i\\in [t]}$ to be equal to $1$\", \"For every any ${\\bf v}\\in L$ we have $\\Supp({\\bf v})=\\bigsqcup_{i\\in T} P_i$ ... for some $T\\subseteq [t]$\" and \"a set $K\\subseteq [n],$ $|K|=k$ is a $k$-core for $L$ if and only if for all $i\\in [t],\\ P_i\\not\\subseteq K.$\" The Grid Fin t × Fin (r+1) with slabs faithfully models the disjoint partition of [n] into t sets of size r+1, and the three conjuncts are exactly the three printed assertions. Lean's `core` quantifies over nonzero vectors only, which is the reading forced by the paper's own equivalent rank/information-set characterisation of a k-core; the |S|=k side condition is present as a hypothesis. Nothing is truncated or vacuous (blocks always have r+1 ≥ 1 elements).",
+     "readback": "For every finite field K and every t, r, the space of vectors on Fin t × Fin (r+1) that are constant on each block {i}×univ equals the span of the all-ones block indicators; every vector of that space has support equal to the union of the blocks indexed by some T ⊆ Fin t; and for every k and every S of cardinality k, S is a core (no nonzero vector of the space is supported inside S) if and only if no block is contained in S.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_53",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572590,7 +573753,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_54": {
    "id": "A3713.claim_54",
@@ -572600,11 +573764,33 @@
    "label": "Canonical code distance and uncorrectable pattern, p. 14",
    "original": "For instance in any canonical $(r,d)$-code, the support graph is specified up to relabeling. There are $\\frac{k}{r}$ vertices in $V$ of degree $r$ corresponding to $C' \\subseteq C$, whose neighborhood partitions the set $U$ and $d-2$ vertices of degree $k$ corresponding to $C'' \\subseteq C$. The minimum distance of such a code is exactly $d$, and hence there are some patterns of $d$ erasures that the code cannot correct.",
    "plain": "显式取 d≥2，使 d−2 个全局校验符号的计数与印刷版相同。在结构参数及规范码定义下，最小距离恰为 d。取达到最小重量的码字的支集作为 d 个擦除位置，该码字与零码字在剩余位置不能区分。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The printed sentence is \"The minimum distance of such a code is exactly $d$, and hence there are some patterns of $d$ erasures that the code cannot correct.\" `isCode` only assumes distance ≥ d, so concluding `exactDist` is the genuine content, and the pair x ≠ y agreeing off a d-set E is precisely an uncorrectable d-erasure pattern. The canonical/structural hypotheses reproduce Definition 8's ambient conditions (r ∣ k, r < k, n = k + k/r + d − 2), written as n+2 = k+k/r+d to avoid ℕ-subtraction, and 2 ≤ d keeps d−2 from truncating. Pyramid codes witness satisfiability.",
+     "readback": "For any finite field, finite index type ι, k, point family C, embedding B and parameters d, r: if C has full rank k and all nonzero codewords weigh at least d, d ≥ 2, 0 < r < k with r ∣ k and |ι| + 2 = k + k/r + d, and C is canonical relative to B (k/r points of weight r with pairwise disjoint supports partitioning [k], plus d−2 points of weight k), then the minimum distance is exactly d (some nonzero codeword has weight d) and there exist a d-element coordinate set E and two distinct messages whose encodings agree at every coordinate outside E.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_54",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572618,7 +573804,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_55": {
    "id": "A3713.claim_55",
@@ -572628,11 +573815,33 @@
    "label": "Locality of a final parity in the pyramid construction, p. 5",
    "original": "The last $d-2$ parity symbols of $\\mathcal{C}$ may have locality as large as $k.$",
    "plain": "最后 d−2 个校验符号中每一个都可访问至多 k 个符号恢复，且这一上界可达。存在性只要求其中一个符号的最小代价等于 k。辅助定理 prove_simultaneous_cost 给出所有这些符号同时达到的例子。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The paper states \"The last $d-2$ parity symbols of $\\mc{C}$ may have locality as large as $k.$\" The Lean captures both halves: the universal upper bound k and an instance attaining k, with g = d−2 global parities and base distance g+2 = d, i.e. the systematic MDS [k+d−1,k,d] code E of the construction. Indexing is right: `.inr (.inr j)` is a final global parity, `portion` is p_0 restricted to a chunk, and `recover` excludes the coordinate itself. The existential is satisfiable (e.g. k=2, r=1, g=1 over F_5 with p=(1,1), H_0=(1,2), where the last parity is proportional to no single coordinate).",
+     "readback": "First, for all positive k, r, g, any finite field, any p, any g global checks H and any splitting β of [k] into ⌈k/r⌉ chunks of size at most r, if the systematic base code (x, p·x, H_1·x, …, H_g·x) has full rank k and distance at least g+2, then each of the g final (global) parity symbols of the resulting pyramid code can be recovered from at most k other coordinates. Second, there exist such k, r, g, field, p, H, β for which some final parity symbol has locality exactly k (recoverable from k others and from no smaller number).",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_55",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572646,7 +573855,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_56": {
    "id": "A3713.claim_56",
@@ -572656,11 +573866,33 @@
    "label": "Pyramids as canonical examples, p. 7",
    "original": "Clearly any canonical code is systematic and has information locality $r$. The distance property requires a suitable choice of vectors $\\{\\mathbf{c}^\\prime\\}$ and $\\{\\mathbf{c}^{\\prime\\prime}\\}.$ Pyramid codes [5] are an example of canonical codes. We note that since $r<k,$ there is always a distinction between symbols $\\{\\mathbf{c}^\\prime\\}$ and $\\{\\mathbf{c}^{\\prime\\prime}\\}.$",
    "plain": "在定义 8 的 r<k、r 整除 k 条件下，每种合法金字塔拆分均有规范分割。由各块大小上界与总数得每块恰 r 个，满重性来自母码的距离。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "Printed: \"Pyramid codes~\\cite{HCL} are an example of canonical codes.\" The `canonical` predicate reproduces Definition 8's three groups: k/r weight-r points with disjoint supports partitioning [k] and d−2 = g weight-k points, on top of systematicity. The MDS hypothesis on the base forces p and every H_j to have full weight, and r ∣ k with t = k/r and chunks ≤ r forces every chunk to have size exactly r, so the weight-r requirement is the printed one, not a weakened one. d = g+2 ≥ 2 avoids truncated subtraction in H.card = d−2, and the hypotheses are satisfiable by Reed–Solomon bases over large fields.",
+     "readback": "For any finite field, k, r, t, g, base parity p, global checks H and chunk map β : Fin k → Fin t, assuming 0 < r < k, r ∣ k, t = ⌈k/r⌉, every chunk has size at most r, and the systematic base code (x, p·x, H·x) has full rank k and distance at least g+2, the pyramid code (x, chunk-restricted p checks, global H checks) is canonical with respect to the information embedding inl, with locality parameter r and distance parameter g+2.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_56",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572674,7 +573906,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_57": {
    "id": "A3713.claim_57",
@@ -572684,11 +573917,33 @@
    "label": "Introduction, printed necessity “r < d+3” immediately after “d < r+3”, p. 2",
    "original": "A closer examination of our lower bound gives a structure theorem for optimal codes when $r\\mid k$. This theorem is especially strong when $d < r+3$, it fixes the support of the parity check matrix, the only freedom is in the choice of coefficients. We also show that the condition $r < d+3$ is in fact necessary for such a strong statement to hold.",
    "plain": "引言前句写 d<r+3，后句却写 r<d+3。把后句的必要性直接写成蕴含。若给定整除参数下存在最优系统码，且所有这些码都规范，则 r<d+3。取 (n,k,r,d)=(15,12,6,3)，定理 15 保证有精确距离为 3 的码，定理 9 保证全部规范，但 6<3+3 不成立。这个反例只针对引言后句，不反驳定理 9。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The introduction prints \"We also show that the condition $r < d+3$ is in fact necessary for such a strong statement to hold.\" immediately after \"This theorem is especially strong when $d < r+3$\". The Lean keeps the printed inequality r < d+3 (not the presumably intended d < r+3) and puts it as the conclusion of the implication \"all optimal systematic (r,d)-codes are canonical ⇒ r < d+3\", which is the printed necessity direction. The added existence premise blocks a vacuous implication, and 2 ≤ d is the paper's standing background condition; parameters such as r=3, k=6, d=4 satisfy all premises.",
+     "readback": "For all natural n, k, r, d with 0 < r < k, r ∣ k, n + 2 = k + k/r + d and d ≥ 2: if there exists at least one finite field and one systematic length-n code of full rank k, exact distance d and information locality r, and if every such code over every finite field with every systematic basis is canonical, then r < d + 3.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "refute_claim_57",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -572702,7 +573957,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z",
+   "severity": "实质性"
   },
   "A3713.claim_58": {
    "id": "A3713.claim_58",
@@ -572712,11 +573969,33 @@
    "label": "Availability of an edge and large deficient set in the proof of Theorem 5, pp. 5–6",
    "original": "Our lower bound proceeds by constructing a large set $S \\subseteq C$ where $\\operatorname{Rank}(S) \\leq k-1$ and then applying Fact 1. In Line 3, since $\\operatorname{Rank}(S_{i-1}) \\leq k-2$ and $\\operatorname{Rank}(I) = k,$ there exists $\\mathbf{c}_i$ as desired. Let $\\ell$ denote the number of times the set $S_i$ is grown. Observe that the final set $S_\\ell$ has $\\operatorname{Rank}(S_\\ell) = k-1$. We now lower bound $|S|$. The conclusion now follows from Fact 1 which implies that $|S| \\leq n-d$.",
    "plain": "当秩至多 k−2 时可以选到含新位置的超边。总存在一个秩为 k−1 的集合，其大小至少 k+⌈k/r⌉−2 且至多 n−d。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The proof says \"In Line 3, since $\\Rk(S_{i-1}) \\leq k-2$ and $\\Rk(I) = k,$ there exists ${\\bf c}_i$ as desired\" and \"Observe that the final set $S_\\ell$ has $\\Rk(S_\\ell) = k-1$\", with |S| ≥ k + ⌈k/r⌉ − 2 from (6)/(7) and |S| ≤ n−d from Fact 1. The Lean writes these as rk S + 2 ≤ k, k + ⌈k/r⌉ ≤ |S| + 2 and |S| + d ≤ n, so no ℕ-subtraction truncation occurs, and k−1 is safe since isCode gives 0 < k. `edge` matches the paper's hypergraph (size ≤ r+1, dependency with all λ_i ≠ 0), and the witness vertex is required outside S, exactly as in Line 3.",
+     "readback": "For any finite field, finite index type, k, point family C, d and r with full rank k, distance at least d, information locality r and r > 0: (i) every set S whose rank is at most k−2 admits a hyperedge T (|T| ≤ r+1 supporting a dependency with all coefficients nonzero) containing some index outside S; and (ii) there exists a set S of rank exactly k−1 with |S| + 2 ≥ k + ⌈k/r⌉ and |S| + d ≤ n.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_58",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572730,7 +574009,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3713.claim_59": {
    "id": "A3713.claim_59",
@@ -572740,11 +574020,33 @@
    "label": "Recovery formulas following (19), p. 12",
    "original": "where the summation is over all $i\\in [t].$ It is not hard to see that the first $k+t$ coordinates of $\\mathcal{C}$ have locality $r.$ We argue that the last two coordinates have locality $k-t+1.$ From (18) we have $$ \\left(\\mathbf{p}_1\\cdot\\sum\\mathbf{y}_i\\right) = \\sum\\limits_{j=1}^{r-1}\\alpha_j \\left(\\mathbf{e}_j\\cdot\\sum\\mathbf{y}_i\\right) + \\alpha_r\\left(\\mathbf{p}_2\\cdot\\sum\\mathbf{y}_i\\right), $$ where the summation is over all $i\\in [t].$ Equivalently, $$ \\left(\\mathbf{p}_1\\cdot\\sum\\mathbf{y}_i\\right) = \\sum\\limits_{j=1}^{r-1}\\sum_{i\\in [t]}\\alpha_j \\mathbf{y}_i(j) + \\alpha_r\\left(\\mathbf{p}_2\\cdot\\sum\\mathbf{y}_i\\right). $$ Thus the next-to-last coordinate of $\\mathcal{C}$ can be recovered from accessing $(r-1)t$ information coordinates and the last coordinate. Similarly, the last coordinate can be recovered from $k-t$ information coordinates and the next-to-last coordinate.",
    "plain": "对任意输入块和任意系统 [r+3,r,4] 母码证明双重求和恒等式，允许省去任意一个块内下标。各信息位和局部校验成本至多 r，两个全局校验成本至多 k−t+1。定理 16 的取等结论已另证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3713,
+     "verdict": "ok",
+     "note": "The paper says \"Thus the next-to-last coordinate of $\\mc{C}$ can be recovered from accessing $(r-1)t$ information coordinates and the last coordinate. Similarly, the last coordinate can be recovered from $k-t$ information coordinates and the next-to-last coordinate.\" With k=t*r the Lean bound t*r-t+1 is exactly k-t+1 and no truncation occurs since r>0; mds3 is precisely the MDS [r+3,r,4] hypothesis on E, and a,b are placed as the next-to-last and last coordinates as in (19). The identity is stated for an arbitrary excluded index j rather than only j=r as printed in (18); this is a true MDS consequence and covers the printed case, not a correction of a misprint.",
+     "readback": "For every finite field K, every t and every r>0, and any three length-r rows p,a,b such that the systematic length-(r+3), dimension-r code with these three parities has every nonzero codeword of weight at least 4, the glued point family F (t*r unit-vector information columns indexed by (i,j), t block parities equal to p restricted to block i, and two global parity columns a·Σ_i y_i and b·Σ_i y_i) satisfies: every information column and every block-parity column lies in the span of at most r other columns, each of the two global parity columns lies in the span of at most t*r-t+1 other columns, and for every index j there exist coefficients α_l≠0 for l≠j and c≠0 with a·Σ_i y_i = Σ_{l≠j}Σ_i α_l y_i(l) + c·(b·Σ_i y_i) for all inputs y.",
+     "at": "2026-12-14T13:27:11Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3713,
+    "at": "2026-12-14T13:27:11Z",
+    "module": "Audit.A3713",
+    "name": "prove_claim_59",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -572758,7 +574060,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T13:27:11Z"
   },
   "A3358s27.claim_1": {
    "id": "A3358s27.claim_1",
