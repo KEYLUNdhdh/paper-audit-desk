@@ -74007,6 +74007,33 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3567": {
+   "id": "A3567",
+   "paper": "1512.02673",
+   "user": "shittass",
+   "issue": 3567,
+   "at": "2026-12-14T06:18:37Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 1（Coded computation，原文自标 informal）",
+     "original": "If the number of workers is n, and the runtime of each subtask has an exponential tail, the optimal coded matrix multiplication is Θ(log n) times faster than the uncoded matrix multiplication.",
+     "why": "原文明确标为 (informal)，且“For the formal version of the theorem and its proof, see Sec. IV”。这句话里没有可照抄的精确命题：(a) “runtime of each subtask has an exponential tail”是分布族的一般性描述，论文只在 Sec. IV 的 shifted-exponential 母分布 F(t)=1−e^{−μ(t−1)} 下给出正式刻画，其他指数尾分布下没有任何定义或定理；(b) “Θ(log n)”没给常数、没给渐近的定义域（例如 μ 固定还是随 n 变），无法判断取哪个读法；(c) 要逐字写出来，Lean 里得先有“任意指数尾分布下的 coded distributed algorithm 运行时”模型，以及任意分布下次序统计量期望的定理，Mathlib 没有这些定义（分布式算法的测度论模型、一般分布的 order-statistic 期望都不存在）。它的正式内容就是 Sec. IV 的 Lemma 4 与 Lemma 5，已分别形式化为 claim_2 与 claim_3。"
+    },
+    {
+     "label": "Theorem 2（Coded shuffling，原文自标 informal）",
+     "original": "Let α be the fraction of the data matrix that can be cached at each worker. Then coded shuffling reduces the communication cost by a factor of (α + 1/n)γ(n) compared to uncoded shuffling.",
+     "why": "原文同样标为 (informal)，正文没有给出 α、γ 的确切取值范围，也没有给出误差项或渐近方式。“缩减因子恰好等于 (α+1/n)γ(n)”只是首阶关系：有限 n、q 下并不成立（例如 n=3、q=6、s=3 即 α=1/2，由本任务 claim_4 的 (7) 式算得 R_u/R_c = 2.18，而 (α+1/n)γ(n) = (1/2+1/3)·3 = 2.5），它只在 n,s,q → ∞、s/q → c、n/q → 0 的 regime 下成立。逐字照写要么得到一个假命题、要么得自己补上原文没写的渐近含义（哪一阶、误差多大），两者都不是忠实形式化。它的正式版本是 Theorem 6 与 Corollary 8（已形式化为 claim_4 与 claim_6）。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-v4.1-flash",
+    "harness": "pi",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -470572,6 +470599,161 @@
      "effort": "max"
     }
    }
+  },
+  "A3567.claim_1": {
+   "id": "A3567.claim_1",
+   "form": "A3567",
+   "paper": "1512.02673",
+   "user": "shittass",
+   "label": "Proposition 3（任意分布式算法平均运行时间的下界 1/n）",
+   "original": "The average runtime of any distributed algorithm, in a distributed computing cluster with n workers, is lower bounded by 1/n.",
+   "plain": "原文证明：把母分布换成确定性常数 1，则最优平均运行时间是 1/n，故 1/n 是严格下界。Lean 里没有“分布式算法”的测度论模型，所以写成论文证明所用的更强（逐点）形式：n 个工作节点的集群里，算法把任务拆成 l 个子任务（1 ≤ l ≤ n），每个子任务的耗时 T_i 都 ≥ 1/l（shifted-exponential 母分布 F(lt) 的支撑集为 lt ≥ 1），于是任何非空可解码集合 s 的完成时间 m（满足 max_{i∈s} T_i ≤ m）都有 m ≥ 1/l ≥ 1/n。对随机运行时取期望即得原文的“平均运行时间 ≥ 1/n”。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3567,
+    "at": "2026-12-14T06:18:37Z",
+    "module": "Audit.A3567",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3567.claim_2": {
+   "id": "A3567.claim_2",
+   "form": "A3567",
+   "paper": "1512.02673",
+   "user": "shittass",
+   "label": "Lemma 4（repetition code 的最优 k）",
+   "original": "If μ ≥ 1, the average runtime of an n/k-Repetition-coded distributed algorithm, in a distributed computing cluster with n workers, is minimized by setting k = n, i.e., not replicating tasks. If μ = 1/v for some integer v > 1, the average runtime is minimized by setting k = μn, and the corresponding minimum average runtime is 1/(nμ)(1 + log(nμ)) = 1/(nμ)(1 + log n − log v).",
+   "plain": "按论文印出的闭式 E[T_rep] = (1/k)(1 + (k/(nμ))H_k) 并用论文自己的近似 H_k ≃ log k、H_{n/k} ≃ log(n/k)，得到 repAvg n μ k = (1/k)(1 + k/(nμ)·log k)。原文对 k 是连续求导的（k 视为 (0,n] 上的实数），Lean 同样对实数 k 陈述：μ ≥ 1 时 k=n 最小；μ = 1/v（整数 v>1）时 k=μn 最小且最小值 = 1/(nμ)(1+log(nμ))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3567,
+    "at": "2026-12-14T06:18:37Z",
+    "module": "Audit.A3567",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3567.claim_3": {
+   "id": "A3567.claim_3",
+   "form": "A3567",
+   "paper": "1512.02673",
+   "user": "shittass",
+   "label": "Lemma 5（MDS code 的最优 k 与最优运行时间，Lambert W）",
+   "original": "The average runtime of an (n,k)-MDS-coded distributed algorithm, in a distributed computing cluster with n workers, can be minimized by setting k = k* where k* = [1 + 1/W_{−1}(−e^{−μ−1})]n ... Thus, T* := min_k E[T^MDS] = −W_{−1}(−e^{−μ−1})/(μn) := γ*(μ)/n.",
+   "plain": "脚注定义 W_{−1}(x) 是 t·e^t = x 且 t ≤ −1 的唯一解。Mathlib 没有 Lambert W，所以不新造特殊函数，而把 w = W_{−1}(−e^{−μ−1}) 作为满足 w ≤ −1 ∧ w·e^w = −e^{−(μ+1)}（即脚注的定义式）的参数，断言：在 k* = (1 + 1/w)·n 处取到最小，且 T* = −w/(μn)。这与原文的断言逐字对应，且对每个满足定义式的 w 都成立（不需要唯一性）。mdsAvg n μ k = (1/k)(1 + (1/μ)log(n/(n−k))) 即论文的 E[T^MDS] 闭式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3567,
+    "at": "2026-12-14T06:18:37Z",
+    "module": "Audit.A3567",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3567.claim_4": {
+   "id": "A3567.claim_4",
+   "form": "A3567",
+   "paper": "1512.02673",
+   "user": "shittass",
+   "label": "Theorem 6（Coded Shuffling Rate 的闭式）",
+   "original": "Coded shuffling achieves communication rate R_c = q/(np)^2 ((1−p)^{n+1} + (n−1)p(1−p) − (1−p)^2) (in number of data rows transmitted per iteration from the master node), which is significantly smaller than R_u in (1).  [where p = (s − q/n)/(q − q/n)]",
+   "plain": "p 用原文的定义 p = (s−q/n)/(q−q/n)（pOf n s q）。方案给出的率是证明里的 (7)：R_c = Σ_{i=2}^n C(n,i)(q/n)((i−1)/n)p^{i−2}(1−p)^{n−(i−1)}（Lean 定义 codedRate），定理断言它等于 (8) 的闭式（Lean 定义 codedRateClosed）。故写：∀ n s q, 2 ≤ n → p ≠ 0 → codedRate = codedRateClosed。p = 0 时两边都是 0/0，原文本身也是取极限处理（见 Corollary 7），所以这条按 p ≠ 0 陈述。句末“significantly smaller than R_u”是定性描述，没有可写出的精确命题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3567,
+    "at": "2026-12-14T06:18:37Z",
+    "module": "Audit.A3567",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3567.claim_5": {
+   "id": "A3567.claim_5",
+   "form": "A3567",
+   "paper": "1512.02673",
+   "user": "shittass",
+   "label": "Corollary 7（s = q/n 时 R_c = R_u/2）",
+   "original": "Consider the case that the cache sizes are just enough to store the data required for processing; that is s = q/n. Then, R_c = ½ R_u. Thus, one gets a factor 2 reduction gain in communication rate by exploiting coded caching.",
+   "plain": "s = q/n 时 p = 0，(8) 式成为 0/0，原文正文正是用 lim_{p→0} R_c 算出 q(1−s/q)/(1+ns/q) = R_u/2。Lean 用方案本身的率 (7)（codedRate，在 p = 0 处仍有定义：只有 i = 2 这一项 p^0 = 1 存活，其余 i ≥ 3 的 p^{i−2} = 0）直接计算，得到 q(n−1)/(2n)，与 R_u/2 = q(1−s/q)/2 相同。因为 (7) 与 (8) 对 p ≠ 0 恒等（claim_4），这条正是原文取极限得到的同一个数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3567,
+    "at": "2026-12-14T06:18:37Z",
+    "module": "Audit.A3567",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3567.claim_6": {
+   "id": "A3567.claim_6",
+   "form": "A3567",
+   "paper": "1512.02673",
+   "user": "shittass",
+   "label": "Corollary 8（大规模 regime 下 R_c = R_u/(ns/q)，通信率按 Θ(n) 缩减）",
+   "original": "Consider the regime of interest where n, s, and q get large, and s/q → c > 0 and n/q → 0. Then, R_c → q(1 − s/q)·1/(ns/q) = R_u/(ns/q). Thus, using coding, the communication rate is reduced by Θ(n).",
+   "plain": "多参数渐近，Lean 里写成序列形式：n_j → ∞（ℕ 值）、q_j > 0、n_j/q_j → 0、s_j/q_j → c > 0、且每项满足 1/n_j ≤ s_j/q_j ≤ 1（原文正文的取值范围），断言 R_c(p_j)·(n_j s_j/q_j) / R_u(s_j,q_j) → 1，即把“R_c → R_u/(ns/q)”写成相对误差趋于 1（等价于 R_c = (R_u/(ns/q))(1+o(1))，也直接给出 Θ(n) 的缩减率）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已把陈述写进 Lean（claim_6，用 Filter.Tendsto 序列形式），但没证完。卡点：(1) 需要先证 p_j = (s_j/q_j − 1/n_j)/(1 − 1/n_j) → c（分母 1 − 1/n_j → 1，代数化简已想清楚但没写成 Tendsto 组合）；(2) 需要 (1−p_j)^{n_j+1} → 0，靠 p_j → c ∈ (0,1) 得到 eventually p_j ≥ c/2，再 squeeze 到 (1−c/2)^{n_j+1} → 0，这里要用 Filter.Eventually 与 tendsto_pow_atTop_nhds_zero_of_lt_one 拼装；(3) 最后把 R_c 拆成 (1−p)^{n+1}/(n p²) + ((n−1)/n)(1−p)/p − (1−p)²/(n p²) 三项分别求极限再相加，还要处理 R_u = q(1−s/q) 与 n s/q 的相对化。我试过直接 field_simp / nlinarith 与若干 squeeze 写法，多参数 eventually 估计没在时间内整理干净，故留 open。"
   }
  }
 }
