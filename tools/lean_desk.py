@@ -694,13 +694,16 @@ def apply_ai(s, v, write=False):
         sid = second_id(c['id'])
         if v.get('existing') or (v.get('error') and sid in s['forms']):   # 只重试了等价（出错时巡检没标 existing）
             info = c.setdefault('ai_equiv', dict(tries=0))
-            eq_errs = [str(x)[:300] for x in ([v['error']] if v.get('error') else (v.get('equiv') or {}).get('errors') or [])[:3]]
-            eq_n = 0 if (transient(v.get('error')) or (not (v.get('equiv') or {}).get('ok') and transient_errors(eq_errs))) else 1
+            eq_obj = v.get('equiv') or {}
+            eq_errs = [str(x)[:300] for x in ([v['error']] if v.get('error') else eq_obj.get('errors') or [])[:3]]
+            eq_n = 0 if (transient(v.get('error')) or (not eq_obj.get('ok') and transient_errors(eq_errs))) else 1
             info['tries'] += eq_n
+            if eq_n > 0 and not eq_obj.get('ok') and eq_obj.get('early_differ'):
+                info['tries'] = max(info['tries'], 3)   # 强模型轮次失败且结构明显不等价：提前进双模型 differ，省掉第 3 轮空转
             info['errors'] = eq_errs   # 留着给人看卡在哪
             if v.get('error') or not needs_second(c, s) or sid not in s['forms'] or c.get('equiv'):
                 return notes
-            notes += add_ai_equiv(s, c, sid, v.get('equiv') or {}, write, last=info['tries'] >= 3)
+            notes += add_ai_equiv(s, c, sid, eq_obj, write, last=info['tries'] >= 3)
             return notes
         info = c.setdefault('ai_second', dict(tries=0))
         sec_n = 0 if (transient(v.get('error')) or (not v.get('ok') and transient_errors(v.get('errors')))) else 1

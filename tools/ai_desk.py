@@ -1582,7 +1582,45 @@ def _run_equiv_batch(s, items, asks, check_sol_batch=None, check_sol=None, auto_
     return solved or None
 
 
-def _run_equiv(s, cid, sid, asks, second_src, check_sol, attempts=ATTEMPTS, auto_equiv=False):
+EQUIV_EARLY_STOP_PROMPT = """Two Lean 4 statements claim to formalise the same theorem, but multiple proof attempts (including strong models) failed to prove `{ma}.{cname} ↔ {mb}.claim_1`.
+Decide whether they have a CLEAR, PROVABLE structural mismatch (missing/extra hypothesis, different constant/bound/sign, wrong quantifier order, or genuinely stronger vs weaker conclusion) that makes them NOT logically equivalent.
+Answer `clearly_unequal: true` ONLY when you can quote the exact mismatch in both statements; if unsure or if they merely use different definitions/encodings that might still be equivalent, answer `false`.
+Reply with one JSON block only:
+```json
+{{"clearly_unequal": true or false, "mismatch": "<one concise sentence quoting both sides if true, else empty>"}}
+```
+
+===== {ma} =====
+{a}
+
+===== {mb} =====
+{b}
+"""
+
+
+def _check_clearly_unequal(ma, cname, mb, a, b, ask=None):
+    """等价在强模型轮次仍证不出时，做一次低开销结构差异早判（~3–5s）：
+    明确发现缺假设/量词相反/强弱不对等时返回原因字符串，提前送进双模型 differ，省掉第 3 轮无效强模型试错。"""
+    if _past_deadline():
+        return ''
+    who = ask
+    if who is None:
+        order = _paid_trial_rotation() + _free_rotation()
+        if not order:
+            return ''
+        who = lambda p: _call_order(order, p, profile='repair')
+    try:
+        r = ask_json(who, EQUIV_EARLY_STOP_PROMPT.format(ma=ma, cname=cname, mb=mb, a=a, b=b))
+    except Exception:  # noqa: BLE001
+        return ''
+    if r.get('clearly_unequal') is True:
+        msg = ' '.join(str(r.get('mismatch') or '').split()).strip()
+        if len(msg) >= 15:
+            return msg[:220]
+    return ''
+
+
+def _run_equiv(s, cid, sid, asks, second_src, check_sol, attempts=ATTEMPTS, auto_equiv=False, early_stop=False):
     if auto_equiv:
         auto = _try_auto_equiv(s, cid, sid, second_src, check_sol)
         if auto and auto.get('ok'):
@@ -1604,6 +1642,11 @@ def _run_equiv(s, cid, sid, asks, second_src, check_sol, attempts=ATTEMPTS, auto
     out = dict(ok=bool(e.get('ok')), attempts=e.get('attempts'), errors=e.get('errors') or [])
     if e.get('ok'):
         out['source'] = srcs['src']
+    elif early_stop and not lean_desk.transient_errors(out['errors']):
+        why = _check_clearly_unequal(ma, cname, mb, a, b)
+        if why:
+            out['early_differ'] = True
+            out['errors'] = [f'结构不等价早停转 differ：{why}'] + out['errors'][:2]
     return out
 
 
@@ -1690,7 +1733,8 @@ def second(s, cid, fetch=None, ask=None, check=None, check_sol=None, attempts=AT
         if not v.get('ok'):
             return res
         res.update(source=got['src'], original=got.get('original', '')[:4000])
-    res['equiv'] = _run_equiv(s, cid, sid, eq_asks, got['src'], check_sol, attempts=attempts, auto_equiv=(ask is None))
+    early = bool(ask is None and sid in s['forms'] and (c.get('ai_equiv') or {}).get('tries', 0) >= 1)
+    res['equiv'] = _run_equiv(s, cid, sid, eq_asks, got['src'], check_sol, attempts=attempts, auto_equiv=(ask is None), early_stop=early)
     return res
 
 
@@ -1942,7 +1986,8 @@ def equiv_batch(s, cids, ask=None, check_sol=None, check_sol_batch=None):
             unsolved,
             lambda cid: dict(
                 kind='second', claim=cid, ok=True, existing=True, attempts=0, errors=[],
-                equiv=_run_equiv(s, cid, lean_desk.second_id(cid), fb_asks, '', check_sol, attempts=fb_att, auto_equiv=False),
+                equiv=_run_equiv(s, cid, lean_desk.second_id(cid), fb_asks, '', check_sol, attempts=fb_att,
+                                 auto_equiv=False, early_stop=bool(ask is None and ((s['claims'][cid].get('ai_equiv') or {}).get('tries', 0) >= 1))),
             ),
         )
         fb_map = {r['claim']: r for r in fb_rs}

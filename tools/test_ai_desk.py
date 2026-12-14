@@ -2044,6 +2044,35 @@ class ReliabilityAndFastSharding(base.FlowBase):
         s['claims']['A1.claim_3']['ai_hunt']['tries'] = 3
         self.assertEqual(lean_desk.revive_stale(s), {})
 
+    def test_equiv_early_stop_advances_clearly_unequal_to_differ(self):
+        # 1) _check_clearly_unequal：明确给出结构差异才早停，不确定或理由过短不早停
+        yes = ai_desk._check_clearly_unequal(
+            'Audit.A1', 'claim_1', 'Audit.A1s1', 'def claim_1 : Prop := ∀ n > 0, n ≥ 1', 'def claim_1 : Prop := ∀ n, n ≥ 1',
+            ask=lambda p: '```json\n{"clearly_unequal": true, "mismatch": "Audit.A1 requires n > 0 while Audit.A1s1 quantifies over all n including 0."}\n```',
+        )
+        self.assertIn('n > 0', yes)
+        no = ai_desk._check_clearly_unequal(
+            'Audit.A1', 'claim_1', 'Audit.A1s1', 'a', 'b',
+            ask=lambda p: '```json\n{"clearly_unequal": false, "mismatch": ""}\n```',
+        )
+        self.assertEqual(no, '')
+
+        # 2) apply_ai 收到 early_differ=True（且非临时故障）时直接推进 ai_equiv.tries=3 进入 differ
+        s = dict(
+            forms={'A1': dict(id='A1', paper='2501.00001', version='v1', user='alice', issue=1),
+                   'A1s1': dict(id='A1s1', paper='2501.00001', version='v1', user=lean_desk.AI_USER, issue=1, second_of='A1.claim_1')},
+            claims={
+                'A1.claim_1': dict(id='A1.claim_1', form='A1', paper='2501.00001', label='Thm 1', user='alice',
+                                   status='refuted', reviews=[], equiv=[], ai_equiv=dict(tries=1),
+                                   result=dict(kind='refute', issue=1, at='2026-12-13')),
+                'A1s1.claim_1': dict(id='A1s1.claim_1', form='A1s1', paper='2501.00001', label='Thm 1', user=lean_desk.AI_USER,
+                                     status='second', reviews=[], equiv=[]),
+            },
+        )
+        lean_desk.apply_ai(s, dict(kind='second', claim='A1.claim_1', ok=True, existing=True,
+                                   equiv=dict(ok=False, attempts=2, early_differ=True, errors=['结构不等价早停转 differ：missing hypothesis n > 0'])))
+        self.assertEqual(s['claims']['A1.claim_1']['ai_equiv']['tries'], 3)
+
 
 
 

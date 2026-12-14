@@ -244,9 +244,32 @@ def strip_unused_proofs(text, extra_refs='', target_claims=None, prune_defs=Fals
     return '\n'.join(blocks[i] for i, ok in enumerate(kept) if ok)
 
 
-def _unwrap_audit_for_inline(module, extra_refs='', target_claims=None):
+_PRIV_INST = re.compile(r'(?m)^([ \t]*)private\s+((?:noncomputable\s+)?instance\b)')
+_PRIV_DECL = re.compile(
+    r'(?m)^([ \t]*)private\s+((?:noncomputable\s+)?(?:def|abbrev|structure|inductive|class|lemma|theorem)\s+([A-Za-z_][A-Za-z0-9_\']*)\b)'
+)
+
+
+def _sanitize_private_for_inline(pruned, proof_body=''):
+    """若裁剪后的 Audit 模块仍含 private 声明：
+    - private instance → local instance（严格限定在 namespace Audit.A<n> 内）；
+    - private def/structure/lemma/... 仅当证明体 proof_body 完全未引用任何这些 private 标识符时才脱去 private；
+    - 脱去后若仍残留任何 private 关键字则返回 None，安全回退到多文件 lake build。"""
+    if not re.search(r'\bprivate\b', pruned):
+        return pruned
+    priv_names = {m.group(3) for m in _PRIV_DECL.finditer(pruned)}
+    if proof_body and any(re.search(rf'(?<![\w]){re.escape(name)}(?![\w\'])', proof_body) for name in priv_names):
+        return None
+    out = _PRIV_INST.sub(r'\1local \2', pruned)
+    out = _PRIV_DECL.sub(r'\1\2', out)
+    if re.search(r'\bprivate\b', out):
+        return None
+    return out
+
+
+def _unwrap_audit_for_inline(module, extra_refs='', target_claims=None, proof_body=''):
     """读取已落盘的 Audit.* 模块正文用于 LSP 内联校验；按目标命题依赖锥裁剪无关定义与证明体以加速核验。
-    若含 private 或非 Mathlib import 则返回 None 触发子进程回退。"""
+    安全脱去未被证明体引用的 private 声明后即可走 0.28s LSP；无法安全内联则返回 None 触发子进程回退。"""
     p = module_path(module)
     if not p.exists():
         return None
@@ -257,17 +280,14 @@ def _unwrap_audit_for_inline(module, extra_refs='', target_claims=None):
     lines = [l for l in rest.split('\n') if l.strip() not in HEADER_LINES]
     pruned = strip_unused_proofs('\n'.join(lines).strip(), extra_refs=extra_refs,
                                  target_claims=target_claims, prune_defs=bool(target_claims))
-    # 先裁剪无关证明体再检查 private：80%+ 的 Audit 模块里 private 只出现在证明体中，裁剪后即可安全内联走 0.28s LSP
-    if re.search(r'\bprivate\b', pruned):
-        return None
-    return pruned
+    return _sanitize_private_for_inline(pruned, proof_body=proof_body)
 
 
-def _inline_audit_blocks(audit_modules, extra_refs='', target_by_mod=None):
+def _inline_audit_blocks(audit_modules, extra_refs='', target_by_mod=None, proof_body=''):
     blocks = []
     target_by_mod = target_by_mod or {}
     for m in dict.fromkeys(audit_modules):
-        b = _unwrap_audit_for_inline(m, extra_refs=extra_refs, target_claims=target_by_mod.get(m))
+        b = _unwrap_audit_for_inline(m, extra_refs=extra_refs, target_claims=target_by_mod.get(m), proof_body=proof_body)
         if b is None:
             return None
         blocks.append(b)
@@ -719,7 +739,7 @@ def check_solution(n, goal, src, audit_modules, lsp_only=False, lsp_timeout=None
     if _lsp_enabled() and all(m == 'Mathlib' or m in audit_modules for m in imports):
         ref_txt = body + '\n' + goal
         inlined = _inline_audit_blocks(audit_modules, extra_refs=ref_txt,
-                                       target_by_mod=_target_claims_by_module(audit_modules, goal))
+                                       target_by_mod=_target_claims_by_module(audit_modules, goal), proof_body=body)
         if inlined is not None:
             lsp_body = f'{inlined}\n\nnamespace {module}\n\n{body.strip()}\n\nend {module}\n\n' + '\n'.join(queries) + '\n'
             min_line = LSP_HEADER.count('\n') + inlined.count('\n') + 2
@@ -779,7 +799,8 @@ def check_solutions_batch(items):
     if _lsp_enabled() and all(m == 'Mathlib' or m.startswith('Audit.') for m in all_imports):
         ref_txt = '\n'.join(blocks) + '\n' + '\n'.join(queries)
         inlined = _inline_audit_blocks(audit_all, extra_refs=ref_txt,
-                                       target_by_mod=_target_claims_by_module(audit_all, '\n'.join(queries)))
+                                       target_by_mod=_target_claims_by_module(audit_all, '\n'.join(queries)),
+                                       proof_body='\n'.join(blocks))
         if inlined is not None:
             lsp_body = f'{inlined}\n\n' + '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
             min_line = LSP_HEADER.count('\n') + inlined.count('\n') + 2

@@ -573,19 +573,28 @@ class Guard(unittest.TestCase):
                 self.assertTrue(r_pruned['ok'])
                 self.assertEqual(cmds, [])
 
-                # 4) Audit 目标命题确实依赖 private def 时：lsp_only=True 直接跳过不跑 lake build；正常模式自动回退 lake build + lake env lean
+                # 4) Audit 目标命题依赖 private def / private instance：
+                #    - 证明体未引用任何 private 标识符时：安全脱去 private（instance → local instance）直接走 0.28s LSP，0 次 lake build
+                #    - 证明体直接引用 private 标识符 h 时：lsp_only=True 跳过，正常模式回退多文件 lake build 严格检查可见性
                 (lean_dir / 'Audit/A70.lean').write_text(
-                    'import Mathlib\nset_option autoImplicit false\nnamespace Audit.A70\nprivate def h : Nat := 1\ndef claim_1 : Prop := h = 1\nend Audit.A70\n',
+                    'import Mathlib\nset_option autoImplicit false\nnamespace Audit.A70\nprivate def h : Nat := 1\nprivate instance : Inhabited Unit := ⟨()⟩\ndef claim_1 : Prop := h = 1\nend Audit.A70\n',
                     encoding='utf-8',
                 )
+                r_safe_priv = lean_check.check_solution('70s1', 'Audit.A70.claim_1 ↔ Audit.A70s1.claim_1',
+                                                        'import Mathlib\ntheorem solution : Audit.A70.claim_1 ↔ Audit.A70s1.claim_1 := Iff.rfl\n',
+                                                        ['Audit.A70', 'Audit.A70s1'])
+                self.assertTrue(r_safe_priv['ok'])
+                self.assertEqual(cmds, [])
+                self.assertIn('local instance', lsp_calls[-1][0])
+                self.assertNotIn('private', lsp_calls[-1][0])
+
+                cheat_sol = 'import Mathlib\ntheorem solution : Audit.A70.claim_1 ↔ Audit.A70s1.claim_1 := by simp [Audit.A70.h]\n'
                 r_skip = lean_check.check_solution('70s1', 'Audit.A70.claim_1 ↔ Audit.A70s1.claim_1',
-                                                   'import Mathlib\ntheorem solution : Audit.A70.claim_1 ↔ Audit.A70s1.claim_1 := Iff.rfl\n',
-                                                   ['Audit.A70', 'Audit.A70s1'], lsp_only=True)
+                                                   cheat_sol, ['Audit.A70', 'Audit.A70s1'], lsp_only=True)
                 self.assertFalse(r_skip['ok'])
                 self.assertEqual(cmds, [])
                 r_priv = lean_check.check_solution('70s1', 'Audit.A70.claim_1 ↔ Audit.A70s1.claim_1',
-                                                   'import Mathlib\ntheorem solution : Audit.A70.claim_1 ↔ Audit.A70s1.claim_1 := Iff.rfl\n',
-                                                   ['Audit.A70', 'Audit.A70s1'])
+                                                   cheat_sol, ['Audit.A70', 'Audit.A70s1'])
                 self.assertTrue(r_priv['ok'])
                 self.assertEqual(cmds[0][0:2], ['lake', 'build'])
                 self.assertEqual(cmds[1][0:3], ['lake', 'env', 'lean'])

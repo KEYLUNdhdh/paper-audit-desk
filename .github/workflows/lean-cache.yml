@@ -9,6 +9,9 @@ on:
   schedule:
     - cron: '0 */6 * * *'
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['lean/lean-toolchain', 'lean/lake-manifest.json']
   pull_request:   # 改缓存流程时在 PR 里先试一遍（PR 的缓存只给这个 PR 用，不影响 main）
     paths: ['.github/workflows/lean-cache.yml', '.github/actions/lean-sandbox/**']
 
@@ -17,7 +20,21 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # 第一阶段（~2 分钟）：先把 /opt/elan 工具链与 Mathlib 包缓存落盘，慢车道 LSP 模式只需要这两份；
+  # 即使后面全量编译 1500+ 份 Audit 模块耗时久或超时，也绝不连累工具链缓存断档。
+  toolchain:
+    runs-on: ubuntu-latest
+    permissions: { contents: read, actions: write }
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: ./.github/actions/lean-sandbox
+        with: { cache-only: 'true', build_audit: 'false', restore_audit: 'false' }
+
+  # 第二阶段：全量编译 lean/Audit/* 并保存 lean-audit 缓存（给用户提交 lean.yml 加速用）。
   save:
+    needs: toolchain
     runs-on: ubuntu-latest
     permissions: { contents: read, actions: write }
     timeout-minutes: 60
