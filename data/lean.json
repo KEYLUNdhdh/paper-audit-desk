@@ -87103,6 +87103,22 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3775": {
+   "id": "A3775",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "issue": 3775,
+   "at": "2026-12-14T18:05:08Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "claude-opus-5-5",
+    "harness": "claude-code",
+    "harness_version": "2.1.345",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -611042,6 +611058,188 @@
     "at": "2026-12-14T18:04:27Z",
     "module": "Audit.A3774",
     "name": "refute_claim_12",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3775.claim_1": {
+   "id": "A3775.claim_1",
+   "form": "A3775",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "label": "Lemma 1",
+   "original": "Lemma (\\cite{1999-GDJ}) Let $\\mathbf{x}=(x_1,\\dots,x_m)\\in\\Z_2^m$ and $f=\\frac{q}{2}\\sum_{l=1}^{m-1}x_{\\pi(l)}x_{\\pi(l+1)}+\\sum_{l=1}^{m}v_lx_l+v_0$, where $\\pi$ is a permutation of $\\{1,2,\\cdots,m\\}$, and $v_l\\in\\Z_q$, $0\\le l\\le m$. Then the sequence pair $(\\mathbf{a},\\mathbf{b})$ given by $\\mathbf{a}=\\mathbf{f}$, $\\mathbf{b}=\\mathbf{f}+\\frac{q}{2}\\mathbf{x}_{\\pi(1)}$ is a GCP over $\\Z_q$ of length $2^m$. What's more, the sequence pair $(\\mathbf{f},\\mathbf{f}+\\frac{q}{2}\\mathbf{x}_{\\pi(m)})$ is a GCP of length $2^m$ over $\\Z_q$.",
+   "plain": "对所有正偶数 q（式中有 q/2，按论文隐含约定取 q 偶）、m≥1（π(1) 要存在）、{1..m} 的置换 π、系数 v_0..v_m∈Z_q：f 的关联序列 f_i=f(i 的二进制位，i_1 为最高位)，(ξ^f, ξ^{f+q/2·x_{π(1)}}) 和 (ξ^f, ξ^{f+q/2·x_{π(m)}}) 都是长 2^m 的 GCP（即 (2^m,2^m)-ZCP）。ξ=e^{2πi/q}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3775.claim_2": {
+   "id": "A3775.claim_2",
+   "form": "A3775",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "label": "Lemma 2",
+   "original": "Lemma (\\cite{2002-Craigena}) Let $(\\mathbf{C},\\mathbf{D})$ be a GCP. Then $\\rho(\\overleftarrow{\\mathbf{D}}^{*};u)+\\rho(\\overleftarrow{\\mathbf{C}}^{*};u)=0$ and $\\rho(\\overleftarrow{\\mathbf{D}};u)+\\rho(\\overleftarrow{\\mathbf{C}};u)=0$ for all $0<u<L$.",
+   "plain": "按论文全局记号，复序列 C=ξ^c、D=ξ^d（c,d 取值 Z_q，q 为任意正整数）。若 (C,D) 是长 L 的 GCP，则对 0<u<L，倒序取共轭后两条的非周期自相关之和为 0，只倒序不取共轭的也为 0。ρ 按定义 1 逐字写（u≥0 与 u<0 两种求和范围，|u|≥L 时为 0）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3775.claim_3": {
+   "id": "A3775.claim_3",
+   "form": "A3775",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "label": "Lemma 3",
+   "original": "Let $(\\mathbf{C},\\mathbf{D})$ be a ZCP of length $L$ and ZCZ width $Z$. Then, $(\\overleftarrow{\\mathbf{D}}^{*},-\\overleftarrow{\\mathbf{C}}^{*})$ is also a ZCP of the same length $L$ and the same ZCZ width, and $\\rho(\\mathbf{C},\\overleftarrow{\\mathbf{D}}^{*};u)+\\rho(\\mathbf{D},-\\overleftarrow{\\mathbf{C}}^{*};u)=0$, where $0\\le |u|<Z$.",
+   "plain": "C=ξ^c、D=ξ^d（q 任意正整数）。若 (C,D) 是 (L,Z)-ZCP，则 (←D*, −←C*) 也是 (L,Z)-ZCP，并且对所有 |u|<Z，ρ(C,←D*;u)+ρ(D,−←C*;u)=0。←X 是倒序，* 是复共轭。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3775.claim_4": {
+   "id": "A3775.claim_4",
+   "form": "A3775",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "label": "Lemma 4",
+   "original": "Lemma (\\cite{2021-YU}) Let $(\\mathbf{A},\\mathbf{B})$ be a GCP of length $L$, and $(\\mathbf{C},\\mathbf{D}) =(\\overleftarrow{\\mathbf{B}}^{*},-\\overleftarrow{\\mathbf{A}}^{*})$ be one of its mate. Then $\\mathbf{S}=(\\mathbf{A}||\\mathbf{C}||\\mathbf{A}||\\mathbf{A}||-\\mathbf{A}||\\mathbf{A}||-\\mathbf{C}||\\mathbf{A}||-\\mathbf{C}||-\\mathbf{C}||\\mathbf{C}||\\mathbf{C}||-\\mathbf{A}||-\\mathbf{C})$, $\\mathbf{T}=(\\mathbf{B}||\\mathbf{D}||\\mathbf{B}||\\mathbf{B}||-\\mathbf{B}||\\mathbf{B}||-\\mathbf{D}||\\mathbf{B}||-\\mathbf{D}||-\\mathbf{D}||\\mathbf{D}||\\mathbf{D}||-\\mathbf{B}||-\\mathbf{D})$ is a $(14L,12L)$-ZCP.",
+   "plain": "A=ξ^a、B=ξ^b（q 任意正整数）是长 L 的 GCP，C=←B*，D=−←A*。S、T 是 14 段长 L 的拼接（|| 为拼接），第 k 段的符号和取 A/C（或 B/D）按原文顺序，用 yuSign / yuIsA 两张表逐项抄录；S_j 取第 ⌊j/L⌋ 段的第 j mod L 项。结论：(S,T) 是 (14L,12L)-ZCP。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3775.claim_5": {
+   "id": "A3775.claim_5",
+   "form": "A3775",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "label": "Theorem 1",
+   "original": "Suppose $(\\mathbf{A},\\mathbf{B})$ is a binary $(L_1,Z_1)$-ZCP and $(\\mathbf{C},\\mathbf{D})$ is an $(L_2,Z_2)$-ZCP, $N=L_1L_2$. Let $S_{i,g}=\\frac{A_i+B_i}{2}C_g+\\frac{A_i-B_i}{2}\\overleftarrow{D}^{*}_g$, $T_{i,g}=\\frac{A_i+B_i}{2}D_g-\\frac{A_i-B_i}{2}\\overleftarrow{C}^{*}_g$. (1) Then, $(\\mathcal{S},\\mathcal{T})$ is an $((L_1,L_2),(Z_1,Z_2))$-ZCAP. In particular, If $L_1=Z_1$, $L_2=Z_2$, $(\\mathcal{S},\\mathcal{T})$ is an $(L_1,L_2)$-GCAP.",
+   "plain": "A=ξ_2^a、B=ξ_2^b（二元，即 ±1），C=ξ^c、D=ξ^d（q 任意正整数）。(A,B) 是 (L1,Z1)-ZCP，(C,D) 是 (L2,Z2)-ZCP，按式 (1) 定义 L1×L2 阵列 S、T（←D*_g = conj(D_{L2-1-g})），则 (S,T) 是 ((L1,L2),(Z1,Z2))-ZCAP；L1=Z1、L2=Z2 时是 GCAP（Z 取 L 的 ZCAP）。二维相关只用到自相关 ρ(C;u1,u2)=ρ(C,C;u1,u2)；定义 4 印刷版两个因子都写成 D（像笔误），对自相关没有影响，所以只定义自相关 aacf2。定义 5 没有写 Z≤L，命题里也不加。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3775.claim_6": {
+   "id": "A3775.claim_6",
+   "form": "A3775",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "label": "Corollary 1",
+   "original": "Suppose $({\\mathbf{a}},{\\mathbf{b}})$ is a binary $(L_1,Z_1)$-ZCP and $({\\mathbf{c}},{\\mathbf{d}})$ is a $q$-ary $(L_2,Z_2)$-ZCP, $N=L_1L_2$. Define $s_{i,g}=c_g-(\\overleftarrow{d}_g{+}c_g)(a_i\\oplus b_i)+\\frac{q}{2}a_i$, $t_{i,g}=d_g-({\\overleftarrow{d}_g{+}c_g})(a_i\\oplus b_i)+\\frac{q}{2}a_i$, (2) where $\\overleftarrow{\\mathbf{d}}=(d_{L_{2}-1},d_{L_{2}-2},\\cdots,d_{0})$, and $\\oplus$ is addition modulo $2$. Then, $(\\mathcal{s},\\mathcal{t})$ is a $q$-ary $((L_1,L_2),(Z_1,Z_2))$-ZCAP. In particular, If $L_1=Z_1$, $L_2=Z_2$, $(\\mathcal{s},\\mathcal{t})$ is a $q$-ary $(L_1,L_2)$-GCAP.",
+   "plain": "对所有正偶数 q（式中有 q/2）：二元 a,b（ξ_2^a, ξ_2^b 是 (L1,Z1)-ZCP），q 元 c,d（ξ^c, ξ^d 是 (L2,Z2)-ZCP），s、t 按式 (2) 在 Z_q 中照印刷版计算（a_i⊕b_i 和 a_i 取 0/1 值再放进 Z_q），则 (ξ^s, ξ^t) 是 ((L1,L2),(Z1,Z2))-ZCAP，且 L1=Z1、L2=Z2 时是 GCAP。注意：印刷版 t 的式子是 d_g−(←d_g+c_g)(a⊕b)+q/2·a，看起来不是由式 (1) 正确换算来的（照 Theorem 1 换算应为 d_g+(q/2−←c_g−d_g)(a⊕b)+q/2·a），这里照印刷版写。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3775,
+    "at": "2026-12-14T18:05:08Z",
+    "module": "Audit.A3775",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3775.claim_7": {
+   "id": "A3775.claim_7",
+   "form": "A3775",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "label": "Lemma 5",
+   "original": "Suppose $(\\mathbf{c},\\mathbf{d})$ is a $q$-ary GDJ of length $2^n$ and $(\\mathbf{a},\\mathbf{b})$ is a binary $(2^{m-1}+\\sum_{\\alpha=t'+1}^{m-1}d_{\\alpha}2^{\\alpha-1}+2^v,2^{t'-1}+2^v)$-ZCP, $v<t'<m$, $d_{\\alpha}\\in\\Z_2$. Define $a_i=\\sum_{k=1}^{t'-1}i_{\\pi_1(k)}i_{\\pi_1(k+1)}+\\sum_{k=1}^{m}p_ki_k+p_0$, $b_i=a_i+i_{{\\pi_1}(1)}$, $c_g=\\frac{q}{2}\\sum_{l=1}^{n-1}g_{{\\pi_2(l)}}g_{{\\pi_2(l+1)}}+\\sum_{l=1}^{n}v_lg_l+v_0$, $d_g=c_g+\\frac{q}{2}g_{\\pi_2(1)}$. Then we have $s_{g,i}=\\frac{q}{2}\\sum_{l=1}^{n-1}g_{{\\pi_2(l)}}g_{{\\pi_2(l+1)}}+\\sum_{l=1}^{n}v'_lg_l+\\frac{q}{2}g_{\\pi_2(n)}i_{\\pi_1(1)}+\\frac{q}{2}\\sum_{k=1}^{t'-1}i_{\\pi_1(k)}i_{\\pi_1(k+1)}+(\\frac{q}{2}n-2v_0-\\sum_{l=1}^{n}v_l)i_{\\pi_1(1)}+\\sum_{k=1}^{m}p'_ki_k+p'_0$, $t_{g,i}=s_{i,g}+\\frac{q}{2}g_{\\pi_2(1)}$, where $v'_l=(1-2i_{\\pi_1(1)})v_l$, $p'_k=\\frac{q}{2}p_k$, $p'_0=\\frac{q}{2}p_0$, $p_k\\in\\Z_2$, $v_l\\in\\Z_q$, $0\\le k<m$, $0\\le l<n$. Hence, $(\\mathcal{s},\\mathcal{t})$ is a $q$-ary $((2^n,2^{m-1}+\\sum_{\\alpha=t'+1}^{m-1}d_{\\alpha}2^{\\alpha-1}+2^v),(2^n,2^{t'-1}+2^v))$-ZCAP.",
+   "plain": "读法：s、t 就是引理里显式写出的 s_{g,i}、t_{g,i}（2^n 行 × L1 列，行标 g、列标 i），结论是 (ξ^s, ξ^t) 为 ((2^n,L1),(2^n,Z1))-ZCAP，L1=2^{m-1}+Σ_{α=t'+1}^{m-1} d_α 2^{α-1}+2^v，Z1=2^{t'-1}+2^v。q 取正偶数（有 q/2），n≥1（π_2(1) 要存在），π_1、π_2 分别是 {1..m}、{1..n} 的置换；i 的位 i_k 取 m 位二进制（i_1 最高位），g 取 n 位。a,b 在 Z_2 中按给定式子计算，(ξ_2^a, ξ_2^b) 是 (L1,Z1)-ZCP 作为假设；c,d 按 GDJ 式子给出。p_k∈Z_2 乘 q/2 时取 0/1 值。印刷版 t_{g,i}=s_{i,g}+…下标顺序和 s 的尺寸对不上（类型都写不出来），像笔误，这里写成 s_{g,i}。系数 v_l 和指数 v 同名，Lean 里系数记作 vv；d_α 和序列 d 同名，记作 dα。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3775,
+    "at": "2026-12-14T18:05:08Z",
+    "module": "Audit.A3775",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3775.claim_8": {
+   "id": "A3775.claim_8",
+   "form": "A3775",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "label": "Lemma 6",
+   "original": "Suppose $(\\mathbf{c},\\mathbf{d})$ is a $q$-ary GDJ of length $2^m$ and $(\\mathbf{a},\\mathbf{b})$ is a binary $(14,12)$-ZCP. Let $a_i=i_1+i_2+i_1i_2+i_1i_3+i_2i_4+i_1i_2i_4$, $b_i=i_2+i_4+i_1i_3+i_2i_3+i_3i_4+i_1i_4+i_1i_2i_3+i_1i_2i_4+i_1i_3i_4$, $c_g=\\frac{q}{2}\\sum_{l=1}^{m-1}g_{{\\pi(l)}}g_{{\\pi(l+1)}}+\\sum_{l=1}^{m}v_lg_l+v_0$, $d_g=c_g+\\frac{q}{2}g_{\\pi(1)}$, where $\\pi$ be a permutation of $\\{1,2,\\cdots,m\\}$, $v_l\\in\\Z_q$ and $0\\le l\\le m$. Then we have $s_{i,g}=\\frac{q}{2}\\sum_{l=1}^{m-1}g_{{\\pi(l)}}g_{{\\pi(l+1)}}+\\sum_{l=1}^{m}v_lg_l+v_0+\\frac{q}{2}(i_1+i_2+i_1i_2+i_1i_3+i_2i_4+i_1i_2i_4)+(\\frac{q}{2}g_{\\pi(m)}+\\frac{q}{2}m-2\\sum_{l=1}^{m}v_lg_l-\\sum_{l=1}^{m}v_l-2v_0)(i_1+i_4+i_1i_2+i_2i_3+i_2i_4+i_3i_4+i_1i_4+i_1i_2i_3+i_1i_3i_4)$, $t_{i,g}=s_{i,g}+\\frac{q}{2}g_{\\pi(1)}$, and the array pair $(\\mathcal{s},\\mathcal{t})$ is a q-ary $((14,2^m),(12,2^m))$-ZCAP.",
+   "plain": "q 取正偶数，m≥1（π(1) 要存在）。i∈{0..13} 用 4 位二进制 i=Σ i_j 2^{4-j}，g 用 m 位。a,b 在 Z_2 中按给定式子算，(ξ_2^a, ξ_2^b) 是 (14,12)-ZCP 作为假设；c,d 按 GDJ 式子给出。s_{i,g} 按显式式子在 Z_q 中计算（二元变量取 0/1 值放进 Z_q，按广义布尔函数的约定是 Z_q 上单项式的线性组合，整个式子包括最后一个括号都在 Z_q 中算；辅助定义 fThm2 就是这个式子），t=s+q/2·g_{π(1)}。结论：(ξ^s, ξ^t) 是 ((14,2^m),(12,2^m))-ZCAP。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3775,
+    "at": "2026-12-14T18:05:08Z",
+    "module": "Audit.A3775",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3775.claim_9": {
+   "id": "A3775.claim_9",
+   "form": "A3775",
+   "paper": "2107.11599",
+   "user": "lizaixi01",
+   "label": "Theorem 2",
+   "original": "Let $\\mathbf{x}=(x_1,x_2,x_3,x_4,y_{1},y_{2},\\cdots,y_{m})\\in\\Z_2^{4+m}$ and $\\pi$ be a permutation of $\\{1,2,\\cdots,m\\}$. The 2-D generalized Boolean function is given as $f=\\frac{q}{2}\\sum_{l=1}^{m-1}y_{{\\pi(l)}}y_{{\\pi(l+1)}}+\\sum_{l=1}^{m}v_ly_l+v_0+\\frac{q}{2}(x_1+x_2+x_1x_2+x_1x_3+x_2x_4+x_1x_2x_4)+(\\frac{q}{2}m+\\frac{q}{2}y_{\\pi(m)}-2\\sum_{l=1}^{m}v_ly_l-\\sum_{l=1}^{m}v_l-2v_0)(x_1+x_4+x_1x_2+x_2x_3+x_2x_4+x_3x_4+x_1x_4+x_1x_2x_3+x_1x_3x_4)$, where $v_l\\in\\Z_q$, $0\\le l\\le m$ and $1\\le k\\le 4$, the array pair $(\\mathcal{s},\\mathcal{t})=(\\mathcal{f},\\mathcal{f}+\\frac{q}{2}\\mathcal{y}_{\\pi(1)})$ is a q-ary $((L_1,L_2),(Z_1,Z_2))$-ZCAP, $N=L_1L_2=14\\cdot 2^{m}$, $Z_1Z_2=12\\cdot 2^{m}$, that is $\\mathrm{ZCZ}_{\\mathrm{ratio}}=\\frac{6}{7}$ and $L_2=Z_2$. Without loss of generality, set $L_1=14\\cdot 2^{n}$, $L_2=2^{m-n}$, $Z_1=12\\cdot 2^{n}$, $Z_2=2^{m-n}$, $0\\le n\\le m$. In particular, when $n=m$, the sequence pair $(\\mathbf{s},\\mathbf{t})$ is a q-ary $(14\\cdot 2^{m},12\\cdot 2^{m})$-ZCP.",
+   "plain": "q 取正偶数，m≥1，π 为 {1..m} 的置换，v_l∈Z_q。f 在 Z_q 中计算（同 Lemma 6 的 s，辅助定义 fThm2）。读法：按第 2.3 节二维广义布尔函数的约定，行标 i 由 x 的 4 位给出（i=Σ i_j 2^{4-j}，截取前 14 行），列标 g 由 y 的 m 位给出，得到 14×2^m 阵列，即 L1=14、L2=Z2=2^m、Z1=12（N=14·2^m，Z1Z2=12·2^m）；命题第一部分：(ξ^f, ξ^{f+q/2·y_{π(1)}}) 是 ((14,2^m),(12,2^m))-ZCAP。第二部分是 n=m 的情形：证明中写明 S^N=(S_0||S_1||…||S_13)，即长 14·2^m 的序列第 j 项取 x=j div 2^m、y=j mod 2^m，结论是 (14·2^m,12·2^m)-ZCP。0<n<m 时论文没有说 f 如何排成 14·2^n × 2^{m-n} 阵列，这部分没有写进命题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3775,
+    "at": "2026-12-14T18:05:08Z",
+    "module": "Audit.A3775",
+    "name": "refute_claim_9",
     "agent": {
      "model": "claude-opus-5-5",
      "harness": "claude-code",
