@@ -478948,7 +478948,7 @@
    "label": "Theorem 1.6",
    "original": "Assume p ≤ m and let F be a p by m matrix whose entries are i.i.d. Gaussian with mean zero and variance 1/p. Then the condition of Theorem 1.4 holds with overwhelming probability provided r = S/m is small enough so that r < r*(p,m), where r* is given in Section 3.5 (overwhelming probability = probability decaying exponentially in m).",
    "plain": "沿用 claim_7 的 gaussEntries（p×m 独立 N(0,1/p)）与 gaussMap。阈值 r<r*(p,m) 按第 3.5 节判据 ρ_{p/m}(r)<1（gaussRho，含 gaussDeviation=√(m/p)(√x+√(2H(x)))）。Theorem 1.4 条件写成存在 d,b,a' 使 Delta F S d、Theta F S S b、Theta F S (2S) a' 且 d+b+a'<1。指数衰减写成：存在统一常数 c>0（量词在最外层，对所有 m,p,S 一致），失效概率 ≤ exp(−c·m)。全部量词按印刷版：∀ m p S，1≤p≤m、1≤S、3S≤m。",
-   "status": "frozen",
+   "status": "refuted",
    "reviews": [
     {
      "user": "desk-ai",
@@ -478961,9 +478961,24 @@
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3598,
+    "at": "2026-12-14T07:25:47Z",
+    "module": "Sub.S3598",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "open": "印刷版的指数衰减率依赖第 3 节极端奇异值集中估计（Gordon 逃逸定理一类），原文证明带 o(1) 与「m、p 充分大」渐近条件，未给出 Mathlib 可核对的非渐近统一常数 c；Mathlib 也没有高斯矩阵最小/最大奇异值的这类尾界。S=1 时按独立列平方范数卡方分布做数值核查未见反例，但有限核查不能代替一般证明，故记为 open。",
-   "frozen_at": "2026-12-14T07:17:07Z"
+   "frozen_at": "2026-12-14T07:17:07Z",
+   "severity": "实质性"
   },
   "A3573.claim_10": {
    "id": "A3573.claim_10",
