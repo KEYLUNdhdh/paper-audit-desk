@@ -83094,6 +83094,65 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3703": {
+   "id": "A3703",
+   "paper": "2410.04216",
+   "user": "ff66ccff",
+   "issue": 3703,
+   "at": "2026-12-14T12:00:44Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Lemma 2.1",
+     "why": "需要有限域 F_q 上的加法特征 χ(c)=ζ_p^{Tr(c)}、二元 Weil 和 S_{2ℓ^m}(a,b)=∑_{x∈F_q^*}χ(ax^{(q-1)/N}+bx) 及其本原根指数；Mathlib 没有一般有限域的加法特征与 Weil 和求值框架。另外按印刷版 a 取 0 时左边 S(0,b)=-1，右边 χ(0)√q-((√q+1)/N)S(0)=-(√q+1)，即该命题在 a=0 处看起来不成立，但要形式化这个反例同样需要先建立整套指数和定义。"
+    },
+    {
+     "label": "Lemma 2.2",
+     "why": "需要把 a 写成 a=∑a_iξ^i 并展开 S_{2ℓ^m}(a) 为 ζ_p^{Δ_i}、δ_{i,t} 的和；Mathlib 没有本原根坐标展开与这类指数和恒等式。"
+    },
+    {
+     "label": "Corollary 2.3",
+     "why": "需要 S_{2ℓ^m}(a)（a∈F_p）在 ℂ 中的单位根表达式，以及 Lemma 2.2/2.4 的求值链；Mathlib 没有该指数和及其取值。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "命题本身可以写出（有限域的绝对迹、本原 2ℓ^m 次单位根），但其证明需要『p 为本原根 ⇒ Frobenius 轨道 = 模 2ℓ^m 的单位群』的轨道分解与 Ramanujan 和恒等式 ∑_{u∈(Z/n)^*}ζ^u=μ(n)；Mathlib 没有现成的 Ramanujan 和恒等式，本次审计窗口内无法从零建立并检查完整证明。"
+    },
+    {
+     "label": "Lemma 2.5",
+     "why": "需要乘法特征 ψ、d 阶分圆类 C_j 与 Weil 界；Mathlib 没有分圆类与乘法特征和的 Weil 界。"
+    },
+    {
+     "label": "Theorem 3.1.1",
+     "why": "是 S_{2ℓ^m}(1,b) 的分情况精确求值，依赖 Lemma 2.1/2.2/2.4 的完整链条；Mathlib 中没有这套指数和理论。"
+    },
+    {
+     "label": "Corollary 3.2",
+     "why": "由 Theorem 3.1.1 导出 w(α,β)=ζ^{-α}S(1,β)+ζ^{α}S(2,2β) 的分情况取值，依赖上述全部指数和结果；无法在 Mathlib 中建立。"
+    },
+    {
+     "label": "Proposition 4.1",
+     "why": "涉及三元线性码 C_{α,β} 的对偶码、最小距离与 A_2^⊥ 的精确计数；Mathlib 没有线性码的重量枚举器/对偶码理论，也没有 ζ 特征和计数。"
+    },
+    {
+     "label": "Theorem 4.2",
+     "why": "是整篇论文的重量分布主定理，依赖 Corollary 3.2、Proposition 4.1 与 Pless 力矩；需要从零形式化三元码的重量枚举器，工作量与所需背景都超出本次审计。"
+    },
+    {
+     "label": "Proposition 4.3",
+     "why": "需要对 x^{(q-1)/ℓ^m}、x^{(q-1)/(2ℓ^m)} 的迹与 F_1..F_6 分划；同样缺有限域迹幂与分划组合的库支持。"
+    },
+    {
+     "label": "Theorem 5.1",
+     "why": "需要对偶码参数 [n,n-ℓ^{m-1}(ℓ-1),2] 及例外情形的最小距离；Mathlib 没有线性码对偶与最小距离理论。"
+    },
+    {
+     "label": "Corollary 5.2",
+     "why": "需要『最优码』定义与 Hamming 界；Mathlib 没有最优码与 Hamming 界的现成理论，且依赖 Theorem 4.2/5.1。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
