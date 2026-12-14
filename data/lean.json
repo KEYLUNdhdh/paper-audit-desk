@@ -71374,6 +71374,27 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3522": {
+   "id": "A3522",
+   "paper": "1907.12466",
+   "user": "lizaixi01",
+   "issue": 3522,
+   "at": "2026-12-14T04:15:52Z",
+   "version": "v5",
+   "skipped": [
+    {
+     "label": "Conjecture 6.1",
+     "why": "Conjecture 6.1 是第 6 节（Further remarks）中提出的未决公开猜想（当 k(λ) = ∞ 时 N_α(d) = d + O_α(1)），并非本文证明的数学结论；原文明确指出在 λ 为其共轭中最大的全实代数整数情形该猜想仍未解决。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -444050,6 +444071,288 @@
      "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A3522.claim_1": {
+   "id": "A3522.claim_1",
+   "form": "A3522",
+   "paper": "1907.12466",
+   "user": "lizaixi01",
+   "label": "Theorem 1.2",
+   "original": "Fix $\\alpha \\in (0, 1)$. Let $\\lambda = (1-\\alpha)/(2\\alpha)$ and $k = k(\\lambda)$ be its spectral radius order. The maximum number $N_\\alpha(d)$ of equiangular lines in $\\mathbb{R}^d$ with common angle $\\arccos \\alpha$ satisfies (a) $N_\\alpha(d) = \\lfloor k(d-1)/(k-1) \\rfloor$ for all sufficiently large $d > d_0(\\alpha)$ if $k < \\infty$; (b) $N_\\alpha(d) = d + o(d)$ as $d \\to \\infty$ if $k = \\infty$.",
+   "plain": "主定理：给定固定角度参数 α ∈ (0, 1)，记 λ = (1-α)/(2α)，设 k = k(λ) ∈ ℕ ∪ {∞} 为 λ 的谱半径阶（即邻接矩阵谱半径恰为 λ 的简单图的最少顶点数，不存在时为 ∞）。记 N_α(d) 为 ℝ^d 中两两夹角为 arccos α 的等角直线的最大条数（等价于两两内积为 ±α 的单位向量最大个数）。则：(a) 若 k < ∞，存在阈值 d_0，使得对一切 d > d_0 均有 N_α(d) = ⌊k(d-1)/(k-1)⌋；(b) 若 k = ∞，则当 d → ∞ 时有 N_α(d) = d + o(d)（即对任意 ε > 0，存在 d_0 使得对一切 d ≥ d_0 有 |N_α(d) - d| ≤ ε d）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已完成除本主定理及推论外的全部 9 条引理/命题证明；本条卡在 Lean 中最后一步分段求和与模阶不等式化简（prove_claim_1 第 4923 行 simp 后类型对齐），尝试过直接分情形放缩未在配额内闭合。"
+  },
+  "A3522.claim_2": {
+   "id": "A3522.claim_2",
+   "form": "A3522",
+   "paper": "1907.12466",
+   "user": "lizaixi01",
+   "label": "Corollary 1.3",
+   "original": "For every fixed integer $k \\ge 2$, one has $N_{1/(2k-1)}(d) = \\lfloor k(d-1)/(k-1) \\rfloor$ for all sufficiently large $d > d_0(k)$.",
+   "plain": "对任意固定整数 k ≥ 2，存在仅依赖 k 的阈值 d_0，使得对一切 d > d_0，ℝ^d 中公共夹角为 arccos(1/(2k-1)) 的等角直线最大条数恰为 ⌊k(d-1)/(k-1)⌋。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "依赖主定理 claim_1 的一阶推论（由 prove_claim_1 导出模阶界）；因 claim_1 的最后不等式化简尚未闭合，本条暂留为 open，未发现反例。"
+  },
+  "A3522.claim_3": {
+   "id": "A3522.claim_3",
+   "form": "A3522",
+   "paper": "1907.12466",
+   "user": "lizaixi01",
+   "label": "Theorem 2.1",
+   "original": "For every $\\alpha \\in (0, 1)$, there exists some $\\Delta$ (depending only on $\\alpha$) so that for every set of equiangular lines in $\\mathbb{R}^d$ with common angle $\\arccos \\alpha$, one can choose a set $S$ of unit vectors, with one unit vector in the direction of each line in the equiangular set, so that each unit vector in $S$ has inner product $-\\alpha$ with at most $\\Delta$ other vectors in $S$.",
+   "plain": "切换至有界度图定理：对任意 α ∈ (0, 1)，存在仅依赖 α 的自然数 Δ，使得对任意维数 d 与 ℝ^d 中任意由 N 条公共夹角为 arccos α 的等角直线组成的族（以每条直线上任选单位向量 v_1, ..., v_N 表示），总可通过对各向量独立取号 s_i ∈ {1, -1} 得到每条直线上的单位向量 s_i v_i，使得每个向量与其余向量中内积为 -α 的个数都不超过 Δ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3522,
+    "at": "2026-12-14T04:15:52Z",
+    "module": "Audit.A3522",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3522.claim_4": {
+   "id": "A3522.claim_4",
+   "form": "A3522",
+   "paper": "1907.12466",
+   "user": "lizaixi01",
+   "label": "Theorem 2.2",
+   "original": "For every $j$ and every $\\Delta$, there is a constant $C = C(\\Delta, j)$ so that every connected $n$-vertex graph with maximum degree at most $\\Delta$ has $j$-th eigenvalue multiplicity at most $C n / \\log\\log n$.",
+   "plain": "有界度连通图的次线性特征值重数上界：对任意正整数 j ≥ 1 与最大度上界 Δ ∈ ℕ，存在仅依赖 Δ, j 的正常数 C > 0，使得对任意顶点数 n ≥ 3（且满足 j ≤ n，以保证第 j 大特征值 λ_j(G) 有定义且自然对数下 log log n > 0）以及任意最大度不超过 Δ 的 n 顶点连通简单图 G，其邻接矩阵第 j 大特征值 λ_j(G) 的代数/几何重数不超过 C n / log log n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3522,
+    "at": "2026-12-14T04:15:52Z",
+    "module": "Audit.A3522",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3522.claim_5": {
+   "id": "A3522.claim_5",
+   "form": "A3522",
+   "paper": "1907.12466",
+   "user": "lizaixi01",
+   "label": "Lemma 3.1",
+   "original": "There exists a family of $N$ equiangular lines in $\\mathbb{R}^d$ with common angle $\\arccos \\alpha$ if and only if there exists an $N$-vertex graph $G$ such that the matrix $\\lambda I - A_G + \\frac{1}{2} J$ is positive semidefinite and has rank at most $d$, where $\\lambda = (1-\\alpha)/(2\\alpha)$ and $J$ is the all-1's matrix.",
+   "plain": "等角直线的谱图论刻画：对任意 α ∈ (0, 1) 与自然数 d, N，令 λ = (1-α)/(2α)。ℝ^d 中存在 N 条公共夹角为 arccos α 的等角直线，当且仅当存在 N 顶点简单图 G，使实对称矩阵 λ I - A_G + (1/2) J（其中 J 为全 1 矩阵）半正定且秩不超过 d。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3522,
+    "at": "2026-12-14T04:15:52Z",
+    "module": "Audit.A3522",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3522.claim_6": {
+   "id": "A3522.claim_6",
+   "form": "A3522",
+   "paper": "1907.12466",
+   "user": "lizaixi01",
+   "label": "Proposition 3.2",
+   "original": "Let $\\alpha \\in (0, 1)$ and $\\lambda = (1-\\alpha)/(2\\alpha)$. Let $d$ be a positive integer. One has $N_\\alpha(d) \\ge d$. If $k = k(\\lambda) < \\infty$, then $N_\\alpha(d) \\ge \\lfloor k(d-1)/(k-1) \\rfloor$.",
+   "plain": "等角直线条数的下界构造：对任意 α ∈ (0, 1)（记 λ = (1-α)/(2α)）与任意正整数 d ≥ 1，总有 N_α(d) ≥ d；并且若 λ 的谱半径阶 k = k(λ) 为有限自然数 k_0，则还有 N_α(d) ≥ ⌊k_0(d-1)/(k_0-1)⌋。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3522,
+    "at": "2026-12-14T04:15:52Z",
+    "module": "Audit.A3522",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3522.claim_7": {
+   "id": "A3522.claim_7",
+   "form": "A3522",
+   "paper": "1907.12466",
+   "user": "lizaixi01",
+   "label": "Lemma 4.2",
+   "original": "Let $n$ and $r$ be positive integers. Every $n$-vertex connected graph has an $r$-net with size at most $\\lceil n/(r+1) \\rceil$.",
+   "plain": "小 r-网存在性引理：对任意正整数 n ≥ 1 与 r ≥ 1，每个 n 顶点连通简单图 G 都存在大小不超过 ⌈n/(r+1)⌉ 的 r-网 S（即图中每个顶点到 S 中某顶点的图距离都不超过 r）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3522,
+    "at": "2026-12-14T04:15:52Z",
+    "module": "Audit.A3522",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3522.claim_8": {
+   "id": "A3522.claim_8",
+   "form": "A3522",
+   "paper": "1907.12466",
+   "user": "lizaixi01",
+   "label": "Lemma 4.3",
+   "original": "Let $r$ be a positive integer. If $H$ (with at least 1 vertex) is obtained from a graph $G$ by deleting an $r$-net of $G$, then $\\lambda_1(H)^{2r} \\le \\lambda_1(G)^{2r} - 1$.",
+   "plain": "删除 r-网后的谱半径下降引理：对任意正整数 r ≥ 1、任意有限简单图 G 及 G 的任意 r-网 S，若从 G 中删去 S 得到的诱导子图 H 至少包含 1 个顶点，则有 λ_1(H)^(2r) ≤ λ_1(G)^(2r) - 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3522,
+    "at": "2026-12-14T04:15:52Z",
+    "module": "Audit.A3522",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3522.claim_9": {
+   "id": "A3522.claim_9",
+   "form": "A3522",
+   "paper": "1907.12466",
+   "user": "lizaixi01",
+   "label": "Lemma 4.4",
+   "original": "For every graph $G$ and positive integer $r$, $\\sum_{i=1}^{|G|} \\lambda_i(G)^{2r} \\le \\sum_{v \\in V(G)} \\lambda_1(G_r(v))^{2r}$.",
+   "plain": "全局特征值幂和与局部 r-邻域谱半径的比较：对任意有限简单图 G 及任意正整数 r ≥ 1，G 的邻接矩阵全部特征值的 2r 次幂之和不超过各顶点 v 的 r-邻域诱导子图 G_r(v) 谱半径的 2r 次幂之和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3522,
+    "at": "2026-12-14T04:15:52Z",
+    "module": "Audit.A3522",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3522.claim_10": {
+   "id": "A3522.claim_10",
+   "form": "A3522",
+   "paper": "1907.12466",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1",
+   "original": "Let $\\alpha \\in (0, 1)$. Let $G$ be the associated graph of a set of unit vectors with pairwise inner products $\\pm \\alpha$. Then the largest clique in $G$ has size at most $\\alpha^{-1} + 1$.",
+   "plain": "有界团数引理：对任意 α ∈ (0, 1) 与任意两两内积为 ±α 的单位向量组，其关联图 G（内积为 -α 的点对连边）中任意团的大小不超过 α^{-1} + 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3522,
+    "at": "2026-12-14T04:15:52Z",
+    "module": "Audit.A3522",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3522.claim_11": {
+   "id": "A3522.claim_11",
+   "form": "A3522",
+   "paper": "1907.12466",
+   "user": "lizaixi01",
+   "label": "Lemma 5.3",
+   "original": "Let $\\alpha \\in (0, 1)$ and $\\lambda = (1-\\alpha)/(2\\alpha)$. There exist positive integers $M_1, M_2$ depending only on $\\alpha$ such that the following holds. Let $G$ be the associated graph of a set of unit vectors with pairwise inner products $\\pm \\alpha$. If $X$ is an independent set of $G$ with at least $M_1$ vertices, then (a) the maximum degree of the subgraph of $G$ induced by $C_X(\\varnothing)$ (i.e., the non-neighbors of $X$) is at most $\\lceil \\lambda^2 \\rceil$, and (b) $|C_X(Y)| \\le M_2$ for every nonempty proper subset $Y$ of $X$.",
+   "plain": "大独立集邻域结构引理：对任意 α ∈ (0, 1)（记 λ = (1-α)/(2α)），存在仅依赖 α 的正整数 M_1, M_2 ≥ 1，使得对任意两两内积为 ±α 的单位向量组的关联图 G 及其中任意大小至少为 M_1 的独立集 X：(a) X 的共同非邻点集 C_X(∅) 所诱导的子图最大度不超过 ⌈λ^2⌉；(b) 对 X 的任意非空真子集 Y，恰好与 Y 中全体顶点相邻且与 X \\ Y 中顶点均不相邻的图外顶点集 C_X(Y) 的大小不超过 M_2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3522,
+    "at": "2026-12-14T04:15:52Z",
+    "module": "Audit.A3522",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
