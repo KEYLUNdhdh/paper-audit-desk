@@ -71185,6 +71185,27 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3521": {
+   "id": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "issue": 3521,
+   "at": "2026-12-14T04:14:02Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Remark 7",
+     "why": "Remark 7（第246-250行，编号 7）称 Theorem 3 与 Theorem 5 的证明可不修改地推广到 multicolored 版本，但论文未给出 multicolored sunflower 的定义，仅类比于 Blasiak et al. 2016 的 multicolored sum-free 集；Mathlib 无该定义，在不于论文之外发明概念的前提下无法写出一般命题。Remark 非定理型结论，不计入编号结论 1..8 的窄口径筛查计数，单列于此以免遗漏。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -442510,6 +442531,346 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A3521.claim_1": {
+   "id": "A3521.claim_1",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Conjecture 1",
+   "original": "Let k≥3, and suppose that ℱ is a k-sunflower free family of sets, each of size m. Then |ℱ|≤C_k^m for a constant C_k>0 depending only on k.",
+   "plain": "集合族取有限类型 α 上的 Finset (Finset α)（带 DecidableEq 的经典实例），k-sunflower 按论文定义：k 个集合任意两交相同（存在公共 P 使两两交都等于 P），并要求取出的 k 个成员互异（Function.Injective）。常数 C 只依赖 k：∃C 位于 ∀α,m,ℱ 之前。照印刷版。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "Erdős–Rado sunflower 猜想本身未解：论文将其列为 Conjecture 1，未给出证明；正文第97行仅给出弱于本命题的已知界 m!(k-1)^m，不能代替 C_k^m。无已知反例（猜想被普遍认为应为真），故无 prove 也无 refute；Mathlib 无 sunflower 定理可推出一般情形。"
+  },
+  "A3521.claim_2": {
+   "id": "A3521.claim_2",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Conjecture 2",
+   "original": "Let S be a k-sunflower free collection of subsets of {1,2,…,n}. Then |S|<c_k^n for some constant c_k<2 depending only on k.",
+   "plain": "子集以 Fin n→Bool 编码，k-sunflower-free 用与 claim_1 相同的两两交等定义（单射取 k 个不同成员）；界为严格小于，照印刷的 <。0<c 为补的正性：取 n=1 与空族 S 时印刷界 0<c^1 即得 c>0，故不改变实质。c_k 只依赖 k（∃c 在 ∀n,S 之前），c<2 照印刷。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "对一切 k≥3 的一般情形未解（Erdős–Szemerédi sunflower 问题）：正文仅将其述为 conjecture μ_k^S<2。k=3 特例由 Ellenberg–Gijswijt 经 ASU 工作得到（正文第128-131行），但印刷版对所有 k≥3 的断言无证明。无已知反例使一切 c_k<2 都失败，故不能 refute；Mathlib 无此定理。"
+  },
+  "A3521.claim_3": {
+   "id": "A3521.claim_3",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Theorem 3 (bound)",
+   "original": "Let ℱ be a sunflower-free collection of subsets of {1,2,…,n}. Then |ℱ|≤3(n+1)∑_{k≤n/3} C(n,k).",
+   "plain": "参数化拼装读法：输入即论文证明的步骤——(i) 每个重量层 S_l 上 T 非零当且仅当 x=y=z（第266-273行，Tbool 按第271行乘积定义）；(ii) T 在 S_l 上有切片分解且片数 ≤3∑_{k≤n/3}C(n,k)（第274-290行多项式展开；Mathlib 无 slice rank，以 HasSliceDecompOn 为输入）；(iii) Lemma 6 下界输入（claim_8，open）。其余为真证明：|S|=∑_l|S_l| 按重量分层求和得界。摘要作 3n∑、定理作 3(n+1)∑，照定理印刷版。sunflower-free 取 k=3（引言约定：k=3 时简称 sunflower-free）。已 prove（拼装步）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3521,
+    "at": "2026-12-14T04:14:02Z",
+    "module": "Audit.A3521",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3521.claim_4": {
+   "id": "A3521.claim_4",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Theorem 3 (capacity)",
+   "original": "μ_3^S≤3/2^{2/3}=1.889881574… where μ_k^S=limsup_{n→∞} F_k(n)^{1/n} and F_k(n) is the size of the largest k-sunflower-free collection of subsets of {1,2,…,n} (definition in text).",
+   "plain": "μ 按正文定义为 limsup F_3(n)^{1/n}，此处取 F3 与定理3有限维界为输入。已 prove：二项部分和 ∑_{k≤n/3}C(n,k)≤(3/2^{2/3})^n 由 λ=1/2 的几何权重估计得到（辅助引理，核心为部分和的三次幂 ≤(27/4)^n），(3(n+1))^{1/n}→1，于是 limsup≤3/2^{2/3}。印刷十进制近似未写入命题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3521,
+    "at": "2026-12-14T04:14:02Z",
+    "module": "Audit.A3521",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3521.claim_5": {
+   "id": "A3521.claim_5",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Conjecture 4",
+   "original": "Let k≤D, and let A⊂(Z/DZ)^n be a k-sunflower-free set. Then |A|≤b_k^n for a constant b_k depending only on k.",
+   "plain": "ZMod D 上的 k-sunflower 按论文引用的 ASU Definition 2.5：每坐标或全同或全异（任意两坐标值不同）；b_k 只依赖 k（∃b 在 ∀n,A 之前），照印刷 |A|≤b_k^n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "正文引用 ASU Theorem 2.6 称本猜想与 Conjecture 1（Erdős–Rado）等价，故与 claim_1 同为未解问题：无证明、无反例；常数只依赖 k 而不依赖 n,D 是猜想的实质部分，Mathlib 无对应定理。"
+  },
+  "A3521.claim_6": {
+   "id": "A3521.claim_6",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Theorem 5 (bound with factor 3)",
+   "original": "|A|≤3c_D^n, where c_D=3/2^{2/3}(D-1)^{2/3} (Theorem 5 proof, before removing the factor 3).",
+   "plain": "参数化拼装：T 以对角性为输入（sunflower-free 的 A 上 T 非零 iff x=y=z，正文第390-392行）；切片分解计数 ≤3∑_{k≤2n/3}C(n,k)(D-1)^k 为输入（第400-403行字符展开；Mathlib 无 slice rank）；下界为 Lemma 6 输入（claim_8）。字符部分和 ∑_{k≤2n/3}C(n,k)(D-1)^k≤c_D^n 已由辅助引理按第407-412行代数（s=(D-1)/2 权重比较加二项式定理）真证明。式(1) 印刷的 a,b,c 未定义，按上下文读作 x_j,y_j,z_j；本条不展开 T 公式而用论文断言的对角性与分解计数，该印刷歧义不影响本条输入。已 prove（拼装步）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3521,
+    "at": "2026-12-14T04:14:02Z",
+    "module": "Audit.A3521",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3521.claim_7": {
+   "id": "A3521.claim_7",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Theorem 5 (amplification)",
+   "original": "so |A|≤(3c_D^{nk})^{1/k}=3^{1/k}c_D^n. Taking k→∞, we obtain Theorem 5.",
+   "plain": "按第416行放大论证：输入 ∀k≥1, a^k≤3(c0^n)^k，取 a=|A|、c0=c_D 时即 |A^k|=|A|^k≤3c_D^{nk}（A^k 在 nk 维仍 sunflower-free，正文明言）。结论由真证明得到：若 a>c0^n，则比值^k≤3 对所有 k 成立，与比值>1 时幂趋于无穷矛盾。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3521,
+    "at": "2026-12-14T04:14:02Z",
+    "module": "Audit.A3521",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3521.claim_8": {
+   "id": "A3521.claim_8",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Lemma 6",
+   "original": "Let A be a finite set and 𝔽 a field. Let T(x,y,z) be a function A×A×A→𝔽 such that T(x,y,z)≠0 if and only if x=y=z. Then the slice rank of T is equal to |A|.",
+   "plain": "slice 按正文定义展开为 HasSliceDecomp：命题等值于“T 有 |A| 个切片的分解且任何分解至少 |A| 个切片”（最小片数即 slice rank）。T 在有限类型 α 上、𝔽 为任意域，照印刷：T(x,y,z)≠0 iff x=y=z。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点在下界：论文标注此 Lemma 引自 Tao 博客 Lemma 1，本文未给证明；下界（对角函数的任一切片分解至少 |A| 片）需要 Tao 的论证，Mathlib 无 slice rank 与该下界，已易得的上界（δ_a 切片分解）单独不足以得到等式。反例方向：该结论是已知定理，不存在反例，故不能 refute；缺的是下界证明的形式化。"
+  },
+  "A3521.claim_9": {
+   "id": "A3521.claim_9",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Proof step: sunflower-free triples in {0,1}^n",
+   "original": "for any three distinct vectors x,y,z∈S, there exists i such that {x_i,y_i,z_i}={0,1,1} (characterization of a sunflower-free set in {0,1}^n).",
+   "plain": "两两交以布尔函数逐点与表示（x∧y 等函数等式）。右端三条逐坐标不等式恰排除恰有两个 1 的坐标图案 {0,1,1} 及其排列，与原文 characterization 对应；等价本身不需要三向量互异（互异是论文使用该 characterization 时的条件）。已 prove（逐坐标 Bool 穷举）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3521,
+    "at": "2026-12-14T04:14:02Z",
+    "module": "Audit.A3521",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3521.claim_10": {
+   "id": "A3521.claim_10",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Proof step: T nonvanishing",
+   "original": "T(x,y,z)=∏_{i=1}^n (2-(x_i+y_i+z_i)) is nonvanishing precisely on triples such that there does not exist i where {x_i,y_i,z_i}={1,1,0}.",
+   "plain": "坐标以 Bool 的 0/1 值读入实数，T 按乘积公式定义。因子为零 iff 该坐标三值之和为 2（正是 {1,1,0} 图案），故乘积非零 iff 无此坐标。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3521,
+    "at": "2026-12-14T04:14:02Z",
+    "module": "Audit.A3521",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3521.claim_11": {
+   "id": "A3521.claim_11",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Proof step: monomial count",
+   "original": "The number of such monomials is exactly ∑_{k≤n/3} C(n,k) (monomials of degree at most 1 in each variable and total degree at most n/3).",
+   "plain": "单项式指数取 Fin n→Bool（每变量次数 0 或 1），wt 为总次数；按 wt=k 的纤维与 powersetCard k 双射（支撑集）得数目 C(n,k)，再按 k≤m 求和。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3521,
+    "at": "2026-12-14T04:14:02Z",
+    "module": "Audit.A3521",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3521.claim_12": {
+   "id": "A3521.claim_12",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Proof step: character orthogonality values",
+   "original": "(1/|D|)∑_χ (χ(a)χ̄(b)+χ(b)χ̄(c)+χ(a)χ̄(c)) is 0 if a,b,c are distinct, 1 if exactly two of a,b,c are equal, and 3 if a=b=c (orthogonality relations stated just before).",
+   "plain": "χ 遍历 AddChar (ZMod D) ℂ，χ̄ 以 starRingEnd ℂ 表示。正交关系 ∑_χχ(u)=D·δ_{u=0} 为正文明言的输入（(1/|D|)∑χχ(a-b)，D≥1 时 |D|=D）；ZMod 为回圈 D=0 除外，故命题带 [NeZero D] 实例。式(1) 中未定义的 a,b,c 按上下文读作坐标分量 x_j,y_j,z_j，本条以抽象 a,b,c:ZMod D 写三项式。值 0/1/3 照印刷。已 prove（共轭与取逆由 Mathlib AddChar 引理给出）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3521,
+    "at": "2026-12-14T04:14:02Z",
+    "module": "Audit.A3521",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3521.claim_13": {
+   "id": "A3521.claim_13",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Proof step: capset capacity sum",
+   "original": "|S|≤∑_x C^{n-w(x)}=∑_{j=0}^n C(n,j)C^{n-j}=(1+C)^n.",
+   "plain": "按重量分组求和（claim_11 的计数）得二项展开 ∑_j C(n,j)C^{n-j}=(1+C)^n。已 prove。其中 |S̃_x|≤C^{n-w(x)} 的几何输入在 claim_14 中使用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3521,
+    "at": "2026-12-14T04:14:02Z",
+    "module": "Audit.A3521",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3521.claim_14": {
+   "id": "A3521.claim_14",
+   "form": "A3521",
+   "paper": "1606.09575",
+   "user": "ff66ccff",
+   "label": "Theorem 8",
+   "original": "μ_3^S≤√(1+C) where C is the capset capacity and μ_3^S is the Erdős-Szemerédi-sunflower-free capacity.",
+   "plain": "参数化读法：F3 为最大 sunflower-free 族大小序列，单调性为输入（维度增大时最大族不减）；偶数维界 F3(2m)≤(1+C)^m 为证明结论（{0,1}^{2n} 中 sunflower-free 集大小 ≤(1+C)^n，其中求和步见 claim_13）；C≥1 为 capset capacity 的下界输入（最大 capset 至少含 1 元）。已 prove：(⌊n/2⌋+1)/n→1/2 给出 (1+C)^{该比}→√(1+C)，结合单调性得 limsup≤√(1+C)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3521,
+    "at": "2026-12-14T04:14:02Z",
+    "module": "Audit.A3521",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
