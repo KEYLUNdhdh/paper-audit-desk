@@ -26,6 +26,13 @@ OPENALEX = json.dumps({'results': [
 
 
 class VenueTest(unittest.TestCase):
+    def test_arxiv_id_accepts_versioned_links_with_suffixes(self):
+        self.assertEqual(venue.arxiv_id('https://arxiv.org/abs/2501.01234v2?download=1'), '2501.01234')
+        self.assertEqual(venue.arxiv_id('https://ARXIV.ORG/pdf/math/0207208v3.PDF#page=2'), 'math/0207208')
+        self.assertEqual(venue.arxiv_id('https://doi.org/10.48550/arXiv.2501.01234v2?ref=abc'), '2501.01234')
+        self.assertIsNone(venue.arxiv_id('https://example.org/?ref=https://arxiv.org/abs/2501.01234'))
+        self.assertEqual(venue.arxiv_id('https://arxiv.org/abs/math.NT/0207208v1'), 'math/0207208')
+
     def test_parse_arxiv(self):
         got = venue.parse_arxiv(ARXIV)
         self.assertEqual(got['1312.6260'], {'venue': 'Information and Computation 255(1) (2017):126-146', 'doi': '10.1016/j.ic.2017.06.001', 'accepted': False, 'short': None, 'year': 2017})
@@ -38,6 +45,8 @@ class VenueTest(unittest.TestCase):
 
     def test_parse_openalex_maps_back_to_arxiv_id(self):
         got = venue.parse_openalex(OPENALEX)
+        linked = OPENALEX.replace('abs/1101.5851', 'pdf/1101.5851v2.PDF?download=1#page=2')
+        self.assertEqual(venue.parse_openalex(linked), got)
         self.assertEqual(got, {'1101.5851': {'venue': 'Journal of the AMS', 'doi': '10.1090/x', 'accepted': False, 'short': None, 'year': None},
                                '1905.00001': {'venue': 'SIAM J. Discrete Math.', 'doi': '10.1137/y2', 'accepted': False, 'short': None, 'year': None},  # 发表处那一处的 DOI 优先
                                '2210.12249': None})
