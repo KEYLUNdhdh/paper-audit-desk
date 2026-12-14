@@ -545,12 +545,13 @@ ARXIV_ID = r'(?:\d{4}\.\d{4,5}|[a-z][a-z-]*(?:\.[A-Z]{2})?/\d{7})'
 
 def norm_id(pid):
     """去掉版本号和旧编号里的子类：math.CO/0207208v2 → math/0207208。"""
-    pid = re.sub(r'v\d+$', '', str(pid).strip())
-    return re.sub(r'^([a-z-]+)\.[A-Z]{2}/', r'\1/', pid)
+    pid = re.sub(r'v\d+$', '', str(pid).strip().lower())
+    return re.sub(r'^([a-z-]+)\.[a-z]{2}/', r'\1/', pid)
 
 
 def paper_id(text):
-    m = re.search(rf'\b({ARXIV_ID})\b', text)
+    # 版本号和编号之间没有单词边界；.pdf、查询参数和片段前则有。
+    m = re.search(rf'\b({ARXIV_ID})(?:v\d+)?\b', text, re.I)
     return norm_id(m.group(1)) if m else None
 
 
