@@ -1386,6 +1386,18 @@ async function suiteResults() {
     typed === firstId && searched.ids.includes(firstId) && searched.total >= 1 && searched.rows <= 20,
     { typed, total: searched.total, ids: searched.ids.slice(0, 3) });
 
+  // 只有参与者提交、未收录到 papers.json 的论文，其显示标题来自 tasks.json。
+  const sample = expected.peerTitles.find(t => !searched.ids.includes(t.id));
+  if (sample) {
+    await evaluate(searchFill('#archive input[type=search]', sample.title));
+    const byTitle = await waitFor('旧流程档案按参与者论文标题过滤', async () => {
+      const s = await evaluate(RESULTS_STATE);
+      return s.rows === 0 || s.ids.includes(sample.id) ? s : null;
+    }, 10000);
+    check('旧流程档案可按任务池提供的标题找到参与者论文', byTitle.ids.includes(sample.id),
+      { expected: sample.id, ids: byTitle.ids });
+  }
+
   await evaluate(searchFill('#archive input[type=search]', ''));
   const cleared = await waitFor('清空搜索', async () => {
     const s = await evaluate(RESULTS_STATE);
@@ -3225,6 +3237,7 @@ function buildExpected() {
     leanPages: Math.ceil(leanForms.length / 20),
     homeTotal: tasks.length,
     resultsTotal: papers.length + peerOnly.size,
+    peerTitles: tasks.filter(t => peerOnly.has(t.id) && t.title?.trim() && !/[\r\n]/.test(t.title)),
     leadGroups: leadPapers.size,
     findings: findings.length,
     directions: directions.length,

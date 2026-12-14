@@ -58,13 +58,14 @@ export default function ArchiveList({ showList = true }: { showList?: boolean })
     const citeOf: Record<string, number | null> = {}
     ;[...tasks, ...papers].forEach((t) => { if (t.citations != null) citeOf[t.id] = num(t.citations) })
 
+    const taskTitles = new Map(tasks.map((t) => [t.id, str(t.title)]))
     const known = new Set(papers.map((p) => p.id))
     const list = [
       ...papers.map((p) => ({ id: p.id, title: str(p.title), kind: 'ours' as const, paper: p })),
       ...Object.keys(subsOf)
         .filter((id) => !known.has(id) && subsOf[id].some((s) => s.status !== 'rejected'))
         .map((id) => ({ id, title: '', kind: 'peer' as const, paper: undefined })),
-    ].map((r) => ({ ...r, cites: citeOf[r.id] ?? null }))
+    ].map((r) => ({ ...r, title: r.title || taskTitles.get(r.id) || '', cites: citeOf[r.id] ?? null }))
       .sort((a, b) => (b.cites ?? -1) - (a.cites ?? -1))
 
     const isBad = (r: (typeof list)[number]) => (r.kind === 'ours' && r.paper?.substantive === true || r.paper?.substantive === 'True') || !!peerOf[r.id]
@@ -138,7 +139,7 @@ export default function ArchiveList({ showList = true }: { showList?: boolean })
           {loading && !data.papers ? <Skeleton rows={8} /> : pageRows.length ? (
             <div>
               {pageRows.map((r) => {
-                const title = r.title || str((data.tasks || []).find((t) => t.id === r.id)?.title)
+                const { title } = r
                 return (
                   <LedgerRow
                     key={r.id}
