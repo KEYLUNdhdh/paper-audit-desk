@@ -836,12 +836,26 @@
   "year": 2026,
   "field": "math.CO",
   "topic": "graph",
-  "abstract": "Given a numerical semigroup \\(S\\) of multiplicity \\(m\\), embedding dimension \\(e\\) and conductor \\(c\\), denote by \\(L\\) the number of elements of \\(S\\) smaller than \\(c\\). In this work we show that there exist only finitely many numerical semigroups for which \\(4\\le e&lt;m\\) and \\(eL\\le c\\), and give explicit bounds on their conductors and on the number of such semigroups. In particular, we reduce both Wilf's conjecture and the question of Moscariello and Sammartano regarding equality in this conjecture to a finite computation. We also prove Wilf's conjecture for \\(e=4\\), and more generally whenever at most four of the minimal generators of \\(S\\) are smaller than \\(c\\). In addition, we study a question of Zhai concerning the asymptotic behavior of \\(L/c\\) for a fixed embedding dimension, and show that for every \\(e\\ge3\\) the lower limit of \\(L/c\\) as \\(m\\) tends to infinity is strictly larger than \\(1/e\\). In the case \\(e=3\\) we determine all the possible limits of \\(L/c\\) and show that they form the interval \\([\\sqrt2-1,1/2]\\).",
   "note": "值得核对的结论：对嵌入维数 e=4 的数值半群 S，Wilf 不等式 e·L ≥ c 成立（其中 m 为重数、c 为导子、L 为 S 中小于 c 的元素个数）；数值半群、导子与这些计数都能用 Nat/Finset 自包含定义，是一条确定的有限不等式。",
   "user": "Zinczinc67",
   "issue": 3340,
   "at": "2026-12-13T14:30:00Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "数值半群、重数、导子、极小生成元个数与 L 都能用 AddSubmonoid ℕ、Set.ncard、Nat.find 在二三十行内自包含定义，主结论是一条确定且已严格证明的有限计数不等式，不依赖 Mathlib 缺失的大块理论。",
+  "claim": "对任意嵌入维数 e=4 的数值半群 S（ℕ 的余有限加法子幺半群），记导子为 c、L 为 S 中小于 c 的元素个数，则 Wilf 不等式 4·L ≥ c 成立。",
+  "mathlib": [
+   "AddSubmonoid",
+   "AddSubmonoid.closure",
+   "Set.Finite",
+   "Set.ncard",
+   "Finset.range",
+   "Finset.filter",
+   "Finset.card",
+   "Nat.find",
+   "Submonoid"
+  ],
+  "decided_at": "2026-12-14T02:16:55Z"
  },
  {
   "id": "2612.16099",
@@ -966,12 +980,29 @@
   "year": 2023,
   "field": "math.NT",
   "topic": "nt",
-  "abstract": "We investigate $k$-superirreducible polynomials, by which we mean irreducible polynomials that remain irreducible under any polynomial substitution of positive degree at most $k$. Let $\\mathbb F$ be a finite field of characteristic $p$. We show that no $2$-superirreducible polynomials exist in $\\mathbb F[t]$ when $p=2$ and that no such polynomials of odd degree exist when $p$ is odd. We address the remaining case in which $p$ is odd and the polynomials have even degree by giving an explicit formula for the number of monic 2-superirreducible polynomials having even degree $d$. This formula is analogous to that given by Gauss for the number of monic irreducible polynomials of given degree over a finite field. We discuss the associated asymptotic behaviour when either the degree of the polynomial or the size of the finite field tends to infinity.",
   "note": "有限域 2-超不可约多项式不存在性：k-超不可约指不可约且对任意正次数≤k 的多项式代入后仍不可约；特征 p=2 时 F[t] 中不存在 2-超不可约多项式，p 为奇素数时不存在奇次数的 2-超不可约多项式；有限域多项式上的存在性否定命题，Mathlib 多项式可表达",
   "user": "Zinczinc67",
   "issue": 3404,
   "at": "2026-12-14T00:27:34Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "这是带严格证明的不可能性定理，核心对象只有有限域上的多项式、不可约性、次数与复合，Mathlib 的 Polynomial.comp / Irreducible / natDegree / ringChar 已齐备，k-超不可约的定义 5 行内可自包含写出，无需缺失的大块前置理论。",
+  "claim": "设 F 为有限域：当 char F = 2 时不存在 2-超不可约多项式（即不存在不可约 f 使得对一切 0 < deg g ≤ 2 的多项式 g 都有 f∘g 不可约）；当 char F 为奇素数时不存在奇次数的 2-超不可约多项式。",
+  "mathlib": [
+   "Polynomial",
+   "Polynomial.comp",
+   "Polynomial.natDegree",
+   "Polynomial.degree",
+   "Polynomial.Monic",
+   "Irreducible",
+   "ringChar",
+   "Fintype.card",
+   "Field",
+   "Fintype",
+   "ZMod",
+   "Nat.Prime"
+  ],
+  "decided_at": "2026-12-14T02:16:55Z"
  },
  {
   "id": "2410.12058",
