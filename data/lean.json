@@ -80195,6 +80195,45 @@
    "version": "v3",
    "skipped": [],
    "second_of": "A3643.claim_1"
+  },
+  "A3669": {
+   "id": "A3669",
+   "paper": "0810.3286",
+   "user": "Zinczinc67",
+   "issue": 3669,
+   "at": "2026-12-14T10:15:29Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 2.1 (thm:prox, singular value shrinkage)",
+     "why": "结论是奇异值收缩算子 D_tau(Y)=argmin_X {1/2||X-Y||_F^2 + tau||X||_*}，其中 ||X||_* 是核范数（nuclear norm）。Mathlib 完全没有核范数/nuclear norm/Schatten 范数的定义，也没有奇异值收缩（soft-thresholding of singular values）算子；argmin 的求解依赖矩阵空间的凸分析与次微分。没有这些对象就无法在 Lean 中忠实写出该等式，写成 Frobenius 范数或逐项阈值都是换了意思。"
+    },
+    {
+     "label": "Theorem 3.1 (thm:largemu2, large tau limit)",
+     "why": "结论 lim_{tau->infinity} ||X_tau^* - X_infinity||_F = 0，涉及带约束凸优化的解 X_tau^*、核范数最小解集合上的最小 Frobenius 范数解 X_infinity，以及 tau 趋于无穷的极限。Mathlib 没有核范数、没有该带约束凸优化解的定义，也没有把这一特定解族与极限相连的定理；无法忠实陈述。"
+    },
+    {
+     "label": "Lemma 4.1 (lem:alpha, strong convexity of subgradient)",
+     "why": "结论 <Z-Z', X-X'> >= ||X-X'||_F^2，其中 Z 属于 f_tau 在 X 处的次微分 partial f_tau(X)。Mathlib 没有凸函数的次微分/次梯度（subdifferential/subgradient）定义，也没有 Matrix Frobenius 内积下这条强凸性不等式；缺少核心对象，无法忠实写出。"
+    },
+    {
+     "label": "Theorem 4.2 (thm:converge, SVT convergence)",
+     "why": "结论：步长 0<inf delta_k<=sup delta_k<2 时，迭代序列 {X^k} 收敛到 minnuc+fro 问题的唯一解。依赖奇异值收缩迭代的定义、带约束凸优化唯一解，以及序列在矩阵空间中的收敛。Mathlib 没有这些优化对象与该收敛定理，无法忠实写出。"
+    },
+    {
+     "label": "Lemma 4.3 (teo:proj, primal-dual projection)",
+     "why": "结论 y^* = [y^* + delta F(X^*)]_+，其中 (X^*,y^*) 是凸问题的原始-对偶最优对，[.]_+ 是到非负象限的投影，F 是对偶函数。Mathlib 没有该原始-对偶最优性框架、投影算子或 F 的定义，无法忠实写出。"
+    },
+    {
+     "label": "Theorem 4.4 (thm:converge3, general convergence)",
+     "why": "结论：步长上界含 Lipschitz 常数 L(F)，强对偶下迭代序列收敛到一般凸问题的唯一解。依赖一般凸优化的 Lipschitz 常数、强对偶与迭代收敛；Mathlib 没有这些定义与定理，无法忠实写出。"
+    },
+    {
+     "label": "Corollary 4.5 (thm:converge2, linear convergence)",
+     "why": "结论：步长 0<inf delta_k<=sup delta_k<2/||A||_2^2 时迭代序列收敛到线性问题的唯一解。依赖算子范数 ||A||_2、该迭代与线性凸优化唯一解；Mathlib 没有对应的完整优化框架，无法忠实写出。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
