@@ -20366,10 +20366,10 @@
   },
   "tianhao2316-beep": {
    "user": "tianhao2316-beep",
-   "points": 908,
-   "todo": 71,
-   "wait": 808,
-   "done": 1151,
+   "points": 745,
+   "todo": 83,
+   "wait": 795,
+   "done": 1152,
    "act_papers": 12,
    "claimed": 0,
    "papers": [
@@ -20442,11 +20442,6 @@
        "id": "A3672.claim_19",
        "k": "proved_wait",
        "label": "Bernoulli first moment and variance as printed, p. 3"
-      },
-      {
-       "id": "A3672.claim_20",
-       "k": "confirmed_wait",
-       "label": "Even moments as printed, p. 3"
       },
       {
        "id": "A3672.claim_21",
@@ -20864,6 +20859,11 @@
        "label": "Proof of Theorem 1, lower endpoint, p. 3"
       },
       {
+       "id": "A3672.claim_20",
+       "k": "published_minor",
+       "label": "Even moments as printed, p. 3"
+      },
+      {
        "id": "A3672.claim_23",
        "k": "proved",
        "label": "Semicircle integral evaluation, p. 3"
@@ -20883,12 +20883,12 @@
       0,
       0,
       0,
-      25,
-      75
+      24,
+      76
      ],
      "todo": 1,
-     "wait": 24,
-     "done": 75,
+     "wait": 23,
+     "done": 76,
      "act": true
     },
     {
@@ -23451,29 +23451,16 @@
        "why": "The paper states the conjectural bound as \"c_q(G) \\le \\prod_{uv \\in E(G)} c_q(K_{d_u, d_v})^{1/(d_ud_v)}\", in the degree-denominator setting where vertices of positive degree are intended. The Lean imposes no positive-degree or no-isolated-vertices condition, so e.g. a single isolated vertex gives q"
       },
       {
-       "id": "A3789.claim_50",
-       "k": "appealing",
-       "label": "Section 2, sentence beginning In other words, p. 5"
-      },
-      {
        "id": "A3789.claim_51",
-       "k": "appealing",
-       "label": "Section 4, “for each v in V₁” after (15), p. 10"
-      },
-      {
-       "id": "A3789.claim_65",
-       "k": "appealing",
-       "label": "Section 5.1, all three displayed branches of the recursion for the maximum, p. 11"
-      },
-      {
-       "id": "A3789.claim_66",
-       "k": "appealing",
-       "label": "Section 5.1, support of each displayed update and finite termination, p. 11"
+       "k": "disputed",
+       "label": "Section 4, “for each v in V₁” after (15), p. 10",
+       "why": "The paper says the exponents add up as \"for each v \\in V_1\" in the distribution following Equation (15), but Equation (15) has already separated the vertices in I_1, namely those with N(v)\\subseteq V_0, into the factor ((1+\\mu)^\\Delta+\\lambda)^{|I_1|/\\Delta}; the E_2-distribution is only for v\\notin"
       },
       {
        "id": "A3789.claim_75",
-       "k": "appealing",
-       "label": "Section 5.3, the proposed coloring product over edges following Conjecture 5.1, p. 12"
+       "k": "disputed",
+       "label": "Section 5.3, the proposed coloring product over edges following Conjecture 5.1, p. 12",
+       "why": "The paper states Conjecture 5.1 \"For $q\\ge 3$ and $n$-vertex $d$-regular graph $G$\" and then proposes the generalisation \"one needs to formulate a more general conjecture, e.g., $c_q(G) \\le \\prod_{uv \\in E(G)} c_q(K_{d_u, d_v})^{1/(d_ud_v)}$,\" in line with the explicitly stated analogue \"for a graph"
       },
       {
        "id": "A3701.claim_14",
@@ -23781,6 +23768,11 @@
        "label": "Appendix, proof of Lemma A.1, logarithmic difference, pp. 13–14"
       },
       {
+       "id": "A3789.claim_50",
+       "k": "refuted_wait",
+       "label": "Section 2, sentence beginning In other words, p. 5"
+      },
+      {
        "id": "A3789.claim_52",
        "k": "proved_wait",
        "label": "Section 2, cancellation and reduced inequality (2) in the proof of Theorem 1.2, pp. 4–5"
@@ -23849,6 +23841,16 @@
        "id": "A3789.claim_64",
        "k": "proved_wait",
        "label": "Section 5.1, minimum for a prescribed degree distribution, p. 11"
+      },
+      {
+       "id": "A3789.claim_65",
+       "k": "refuted_wait",
+       "label": "Section 5.1, all three displayed branches of the recursion for the maximum, p. 11"
+      },
+      {
+       "id": "A3789.claim_66",
+       "k": "refuted_wait",
+       "label": "Section 5.1, support of each displayed update and finite termination, p. 11"
       },
       {
        "id": "A3789.claim_67",
@@ -25493,13 +25495,13 @@
      ],
      "stages": [
       0,
-      24,
+      21,
       0,
-      97,
+      100,
       306
      ],
-     "todo": 19,
-     "wait": 102,
+     "todo": 21,
+     "wait": 100,
      "done": 306,
      "act": true
     },
@@ -26186,310 +26188,70 @@
        "why": "The relevant theorem condition is 'Assume that d < r+3,' and the introduction's strong structure statement is likewise tied to d<r+3; the variables appear swapped in the necessity sentence. The Lean instead assumes d+3≤r, the opposite range, and weakens [n,k,d] exact distance to isCode distance at l"
       },
       {
+       "id": "A3791.claim_18",
+       "k": "disputed",
+       "label": "Equation (15) using Definition 12 as printed, pp. 9–11",
+       "why": "Definition 12 as printed reads \"We say that $S$ is a $k$-core for $L$ if for all vectors ${\\bf v}\\in L,$ $\\Supp({\\bf v})\\not\\subseteq S.$\" — the zero vector is in L and nz 0 = ∅ ⊆ S, so printCore L S is identically False in the Lean. The equivalence of equation (15) then degenerates into 'the right-"
+      },
+      {
+       "id": "A3791.claim_26",
+       "k": "disputed",
+       "label": "Corollary 25 for a combination of columns, p. 16",
+       "why": "The paper prints: \"If the set $I$ can be eliminated from $\\cup_{j \\in J} \\Gamma(j),$ then $|I| \\leq |J| -1.$\" — with no nonemptiness assumption on J. The Lean inserts `J.Nonempty`, which is not in the printed statement: for J = ∅ the definition of elimination forces I = ∅ and the printed inequality "
+      },
+      {
+       "id": "A3791.claim_31",
+       "k": "disputed",
+       "label": "Theorem 28, every subset including the empty set, p. 17",
+       "why": "Printed: \"$\\Supp(\\mc{V})$ consists of all sets of the form $\\cup_{j \\in J}\\Gamma(j) \\setminus I$ where $I$ satisfies the condition $|\\Gamma_J(I^\\prime)| > |I^\\prime|$ for every $I^\\prime \\subseteq I.$\" The Lean keeps that quantifier literally, so I₁ = ∅ is allowed and demands 0 > 0 (nbr C J ∅ = ∅); "
+      },
+      {
+       "id": "A3791.claim_37",
+       "k": "disputed",
+       "label": "Existence and maximal erasure correction for given supports, p. 14",
+       "why": "The paper only says of the quoted maximal codes that \"such codes do exist over sufficiently large fields,\" and its printed Definition 20 takes \"I \\subseteq [h] and J \\subseteq [k]\" with a perfect matching from I to J. The Lean version silently swaps these index sets to match the earlier k-by-h matri"
+      },
+      {
+       "id": "A3791.claim_39",
+       "k": "disputed",
+       "label": "Equation (10), p. 9",
+       "why": "Equation (10) is printed as \"c'' = \\sum_{i\\in L} c_i,\" but the paper's locality definition requires \"c_i = \\sum_{j\\in R} \\lambda_j c_j\" with coefficients. The Lean atCost hypothesis permits arbitrary coefficients through span membership, while its conclusion requires the coefficient-free sum, so the"
+      },
+      {
+       "id": "A3791.claim_40",
+       "k": "disputed",
+       "label": "Equation (12) and row MDS property, p. 9",
+       "why": "Equation (12) defines C_j using the canonical row R_j containing c'_j, its supporting unit vectors and C'', with the proof stating \"Supp(C_j)=R_j\" and that C_j is MDS. The Lean code allows repeated columns, unlike the paper's point set C={c_1,...,c_n}; for example duplicating e_1,e_2 gives a light d"
+      },
+      {
+       "id": "A3791.claim_41",
+       "k": "disputed",
+       "label": "Equivalences following Definition 12, p. 9",
+       "why": "Definition 12 uses one parameter k with \"|S|=k,\" and the following text says a k-core is equivalent to \"k columns ... linearly independent,\" where those columns live in the same k-dimensional setting. The Lean statement separates the arbitrary cardinal k from the dimension m, and its printCore also "
+      },
+      {
+       "id": "A3791.claim_47",
+       "k": "disputed",
+       "label": "Uniform restriction in Lemma 14, p. 10",
+       "why": "The paper says \"Further observe that our choice of $M$ induces a uniform distribution on every set of $k$ columns of $M$ that form a $k$-core\", with Definition 12 reading \"for all vectors ${\\bf v}\\in L,$ $\\Supp({\\bf v})\\not\\subseteq S$\". Lean's printCore copies that literally, but 0 ∈ L and nz 0 = ∅"
+      },
+      {
+       "id": "A3791.claim_59",
+       "k": "disputed",
+       "label": "Recovery formulas following (19), p. 12",
+       "why": "The paper gives the specific formula ``p_1 = \\sum_{j=1}^{r-1}\\alpha_j e_j + \\alpha_r p_2`` and then recovers from the first r-1 coordinates in each block. Lean instead asserts the analogous representation for every omitted coordinate ``j``, which is a different quantifier statement and silently gene"
+      },
+      {
+       "id": "A3791.claim_60",
+       "k": "disputed",
+       "label": "Nonvanishing assertion in the matching argument before (21), p. 17",
+       "why": "The proof of Theorem 28 works in the context ``q ≥ n`` for vectors in F_q^n and assumes ``|Γ_J(I')| > |I'|`` for every I'⊆I before choosing a matching J''. Lean replaces that by Hall conditions after deleting arbitrary j0, imposes n=k+card ι ≤ |K| (the total systematic length rather than the ambient"
+      },
+      {
        "id": "A3759.claim_1",
        "k": "misformal_suspected",
        "label": "Fact 1, equation (4), p. 4",
        "why": "The quantifier over S and the distinctness of the n points. First: no injectivity hypothesis on C, and the rank/cardinality condition ranges over index sets, \"∀ S : Finset ι, rk C S ≤ k-1 → S.card ≤ Fintype.card ι - d\" with \"rk C S = finrank K (Submodule.span K (C '' (S : Set ι)))\" and n := \"Fintype"
-      },
-      {
-       "id": "A3791.claim_1",
-       "k": "pending",
-       "label": "Fact 1, equation (4), p. 4"
-      },
-      {
-       "id": "A3791.claim_10",
-       "k": "pending",
-       "label": "Theorem 9 with Definition 8, p. 7"
-      },
-      {
-       "id": "A3791.claim_11",
-       "k": "pending",
-       "label": "Theorem 11, equation (9), p. 8"
-      },
-      {
-       "id": "A3791.claim_12",
-       "k": "pending",
-       "label": "Equation (11), p. 9"
-      },
-      {
-       "id": "A3791.claim_13",
-       "k": "pending",
-       "label": "Lemma 14, p. 10"
-      },
-      {
-       "id": "A3791.claim_14",
-       "k": "pending",
-       "label": "Bounds on b in the proof of Theorem 17, p. 13"
-      },
-      {
-       "id": "A3791.claim_15",
-       "k": "pending",
-       "label": "Theorem 17, equation (20), p. 13"
-      },
-      {
-       "id": "A3791.claim_16",
-       "k": "pending",
-       "label": "Theorem 15, equation (16), pp. 10–11"
-      },
-      {
-       "id": "A3791.claim_17",
-       "k": "pending",
-       "label": "Equation (13), p. 10"
-      },
-      {
-       "id": "A3791.claim_18",
-       "k": "pending",
-       "label": "Equation (15) using Definition 12 as printed, pp. 9–11"
-      },
-      {
-       "id": "A3791.claim_19",
-       "k": "pending",
-       "label": "Equation (17), p. 11"
-      },
-      {
-       "id": "A3791.claim_2",
-       "k": "pending",
-       "label": "Single erasure after Definition 2, p. 4"
-      },
-      {
-       "id": "A3791.claim_20",
-       "k": "pending",
-       "label": "Equation (18), p. 12"
-      },
-      {
-       "id": "A3791.claim_21",
-       "k": "pending",
-       "label": "Equation (19) and correction of three erasures, pp. 12–13"
-      },
-      {
-       "id": "A3791.claim_22",
-       "k": "pending",
-       "label": "Theorem 16, p. 12"
-      },
-      {
-       "id": "A3791.claim_23",
-       "k": "pending",
-       "label": "Necessary erasure condition and Hall equivalence, p. 14"
-      },
-      {
-       "id": "A3791.claim_24",
-       "k": "pending",
-       "label": "Theorem 22, p. 15"
-      },
-      {
-       "id": "A3791.claim_25",
-       "k": "pending",
-       "label": "Theorem 24, p. 15"
-      },
-      {
-       "id": "A3791.claim_26",
-       "k": "pending",
-       "label": "Corollary 25 for a combination of columns, p. 16"
-      },
-      {
-       "id": "A3791.claim_27",
-       "k": "pending",
-       "label": "Parity degree upper bound, p. 15"
-      },
-      {
-       "id": "A3791.claim_28",
-       "k": "pending",
-       "label": "Theorem 26, p. 16"
-      },
-      {
-       "id": "A3791.claim_29",
-       "k": "pending",
-       "label": "Lemma 27, p. 17"
-      },
-      {
-       "id": "A3791.claim_3",
-       "k": "pending",
-       "label": "Information basis after Definition 3, p. 4"
-      },
-      {
-       "id": "A3791.claim_30",
-       "k": "pending",
-       "label": "Sharpness example after Lemma 27, p. 17"
-      },
-      {
-       "id": "A3791.claim_31",
-       "k": "pending",
-       "label": "Theorem 28, every subset including the empty set, p. 17"
-      },
-      {
-       "id": "A3791.claim_32",
-       "k": "pending",
-       "label": "Equation (21) after nonvanishing of every matching coefficient, pp. 17–18"
-      },
-      {
-       "id": "A3791.claim_33",
-       "k": "pending",
-       "label": "Equation (3) and full rank, p. 4"
-      },
-      {
-       "id": "A3791.claim_34",
-       "k": "pending",
-       "label": "Systematic form, p. 4"
-      },
-      {
-       "id": "A3791.claim_35",
-       "k": "pending",
-       "label": "Canonical codes after Definition 8, p. 7"
-      },
-      {
-       "id": "A3791.claim_36",
-       "k": "pending",
-       "label": "Pyramid construction and equation (1), pp. 2, 5"
-      },
-      {
-       "id": "A3791.claim_37",
-       "k": "pending",
-       "label": "Existence and maximal erasure correction for given supports, p. 14"
-      },
-      {
-       "id": "A3791.claim_38",
-       "k": "pending",
-       "label": "Optimal pyramids after Definition 6, p. 6"
-      },
-      {
-       "id": "A3791.claim_39",
-       "k": "pending",
-       "label": "Equation (10), p. 9"
-      },
-      {
-       "id": "A3791.claim_4",
-       "k": "pending",
-       "label": "Hypergraph characterizations, p. 4"
-      },
-      {
-       "id": "A3791.claim_40",
-       "k": "pending",
-       "label": "Equation (12) and row MDS property, p. 9"
-      },
-      {
-       "id": "A3791.claim_41",
-       "k": "pending",
-       "label": "Equivalences following Definition 12, p. 9"
-      },
-      {
-       "id": "A3791.claim_42",
-       "k": "pending",
-       "label": "Equation (6), pp. 5–6"
-      },
-      {
-       "id": "A3791.claim_43",
-       "k": "pending",
-       "label": "Case 2, equation (7) including the last printed equality, p. 6"
-      },
-      {
-       "id": "A3791.claim_44",
-       "k": "pending",
-       "label": "Case r=1 in the proof of Theorem 7, pp. 6–7"
-      },
-      {
-       "id": "A3791.claim_45",
-       "k": "pending",
-       "label": "Case r>1 in the proof of Theorem 7, p. 7"
-      },
-      {
-       "id": "A3791.claim_46",
-       "k": "pending",
-       "label": "Probability chain in the proof of Lemma 14, p. 10"
-      },
-      {
-       "id": "A3791.claim_47",
-       "k": "pending",
-       "label": "Uniform restriction in Lemma 14, p. 10"
-      },
-      {
-       "id": "A3791.claim_48",
-       "k": "pending",
-       "label": "Individual redundancy bounds, p. 5"
-      },
-      {
-       "id": "A3791.claim_49",
-       "k": "pending",
-       "label": "Up to d−1 simultaneous erasures, p. 2"
-      },
-      {
-       "id": "A3791.claim_5",
-       "k": "pending",
-       "label": "Dual code description of an edge, p. 4"
-      },
-      {
-       "id": "A3791.claim_50",
-       "k": "pending",
-       "label": "Increasing dimension when r does not divide k, p. 2"
-      },
-      {
-       "id": "A3791.claim_51",
-       "k": "pending",
-       "label": "Opening partition statement of section 5, p. 8"
-      },
-      {
-       "id": "A3791.claim_52",
-       "k": "pending",
-       "label": "Existence of a core in Theorem 17, p. 13"
-      },
-      {
-       "id": "A3791.claim_53",
-       "k": "pending",
-       "label": "Non-Canonical Codes, proof of Theorem 17, all-ones checks on the disjoint partition, p. 13"
-      },
-      {
-       "id": "A3791.claim_54",
-       "k": "pending",
-       "label": "Canonical code distance and uncorrectable pattern, p. 14"
-      },
-      {
-       "id": "A3791.claim_55",
-       "k": "pending",
-       "label": "Locality of a final parity in the pyramid construction, p. 5"
-      },
-      {
-       "id": "A3791.claim_56",
-       "k": "pending",
-       "label": "Pyramids as canonical examples, p. 7"
-      },
-      {
-       "id": "A3791.claim_57",
-       "k": "pending",
-       "label": "Introduction, printed necessity “r < d+3” immediately after “d < r+3”, p. 2"
-      },
-      {
-       "id": "A3791.claim_58",
-       "k": "pending",
-       "label": "Availability of an edge and large deficient set in the proof of Theorem 5, pp. 5–6"
-      },
-      {
-       "id": "A3791.claim_59",
-       "k": "pending",
-       "label": "Recovery formulas following (19), p. 12"
-      },
-      {
-       "id": "A3791.claim_6",
-       "k": "pending",
-       "label": "Theorem 5, equations (2) and (5), pp. 2, 5"
-      },
-      {
-       "id": "A3791.claim_60",
-       "k": "pending",
-       "label": "Nonvanishing assertion in the matching argument before (21), p. 17"
-      },
-      {
-       "id": "A3791.claim_7",
-       "k": "pending",
-       "label": "Theorem 7, equation (8), p. 6"
-      },
-      {
-       "id": "A3791.claim_8",
-       "k": "pending",
-       "label": "Edge and isolated vertex counts, pp. 7–8"
-      },
-      {
-       "id": "A3791.claim_9",
-       "k": "pending",
-       "label": "Corollary 10, hypotheses as printed, p. 8"
       },
       {
        "id": "A3663.claim_26",
@@ -26738,6 +26500,256 @@
       },
       {
        "id": "A3759.claim_9",
+       "k": "refuted_wait",
+       "label": "Corollary 10, hypotheses as printed, p. 8"
+      },
+      {
+       "id": "A3791.claim_1",
+       "k": "refuted_wait",
+       "label": "Fact 1, equation (4), p. 4"
+      },
+      {
+       "id": "A3791.claim_10",
+       "k": "proved_wait",
+       "label": "Theorem 9 with Definition 8, p. 7"
+      },
+      {
+       "id": "A3791.claim_11",
+       "k": "proved_wait",
+       "label": "Theorem 11, equation (9), p. 8"
+      },
+      {
+       "id": "A3791.claim_12",
+       "k": "proved_wait",
+       "label": "Equation (11), p. 9"
+      },
+      {
+       "id": "A3791.claim_13",
+       "k": "proved_wait",
+       "label": "Lemma 14, p. 10"
+      },
+      {
+       "id": "A3791.claim_14",
+       "k": "proved_wait",
+       "label": "Bounds on b in the proof of Theorem 17, p. 13"
+      },
+      {
+       "id": "A3791.claim_15",
+       "k": "proved_wait",
+       "label": "Theorem 17, equation (20), p. 13"
+      },
+      {
+       "id": "A3791.claim_16",
+       "k": "proved_wait",
+       "label": "Theorem 15, equation (16), pp. 10–11"
+      },
+      {
+       "id": "A3791.claim_17",
+       "k": "proved_wait",
+       "label": "Equation (13), p. 10"
+      },
+      {
+       "id": "A3791.claim_19",
+       "k": "proved_wait",
+       "label": "Equation (17), p. 11"
+      },
+      {
+       "id": "A3791.claim_2",
+       "k": "proved_wait",
+       "label": "Single erasure after Definition 2, p. 4"
+      },
+      {
+       "id": "A3791.claim_20",
+       "k": "proved_wait",
+       "label": "Equation (18), p. 12"
+      },
+      {
+       "id": "A3791.claim_21",
+       "k": "proved_wait",
+       "label": "Equation (19) and correction of three erasures, pp. 12–13"
+      },
+      {
+       "id": "A3791.claim_22",
+       "k": "proved_wait",
+       "label": "Theorem 16, p. 12"
+      },
+      {
+       "id": "A3791.claim_23",
+       "k": "proved_wait",
+       "label": "Necessary erasure condition and Hall equivalence, p. 14"
+      },
+      {
+       "id": "A3791.claim_24",
+       "k": "proved_wait",
+       "label": "Theorem 22, p. 15"
+      },
+      {
+       "id": "A3791.claim_25",
+       "k": "refuted_wait",
+       "label": "Theorem 24, p. 15"
+      },
+      {
+       "id": "A3791.claim_27",
+       "k": "proved_wait",
+       "label": "Parity degree upper bound, p. 15"
+      },
+      {
+       "id": "A3791.claim_28",
+       "k": "proved_wait",
+       "label": "Theorem 26, p. 16"
+      },
+      {
+       "id": "A3791.claim_29",
+       "k": "proved_wait",
+       "label": "Lemma 27, p. 17"
+      },
+      {
+       "id": "A3791.claim_3",
+       "k": "proved_wait",
+       "label": "Information basis after Definition 3, p. 4"
+      },
+      {
+       "id": "A3791.claim_30",
+       "k": "proved_wait",
+       "label": "Sharpness example after Lemma 27, p. 17"
+      },
+      {
+       "id": "A3791.claim_32",
+       "k": "proved_wait",
+       "label": "Equation (21) after nonvanishing of every matching coefficient, pp. 17–18"
+      },
+      {
+       "id": "A3791.claim_33",
+       "k": "proved_wait",
+       "label": "Equation (3) and full rank, p. 4"
+      },
+      {
+       "id": "A3791.claim_34",
+       "k": "proved_wait",
+       "label": "Systematic form, p. 4"
+      },
+      {
+       "id": "A3791.claim_35",
+       "k": "proved_wait",
+       "label": "Canonical codes after Definition 8, p. 7"
+      },
+      {
+       "id": "A3791.claim_36",
+       "k": "proved_wait",
+       "label": "Pyramid construction and equation (1), pp. 2, 5"
+      },
+      {
+       "id": "A3791.claim_38",
+       "k": "proved_wait",
+       "label": "Optimal pyramids after Definition 6, p. 6"
+      },
+      {
+       "id": "A3791.claim_4",
+       "k": "proved_wait",
+       "label": "Hypergraph characterizations, p. 4"
+      },
+      {
+       "id": "A3791.claim_42",
+       "k": "proved_wait",
+       "label": "Equation (6), pp. 5–6"
+      },
+      {
+       "id": "A3791.claim_43",
+       "k": "refuted_wait",
+       "label": "Case 2, equation (7) including the last printed equality, p. 6"
+      },
+      {
+       "id": "A3791.claim_44",
+       "k": "proved_wait",
+       "label": "Case r=1 in the proof of Theorem 7, pp. 6–7"
+      },
+      {
+       "id": "A3791.claim_45",
+       "k": "proved_wait",
+       "label": "Case r>1 in the proof of Theorem 7, p. 7"
+      },
+      {
+       "id": "A3791.claim_46",
+       "k": "proved_wait",
+       "label": "Probability chain in the proof of Lemma 14, p. 10"
+      },
+      {
+       "id": "A3791.claim_48",
+       "k": "proved_wait",
+       "label": "Individual redundancy bounds, p. 5"
+      },
+      {
+       "id": "A3791.claim_49",
+       "k": "proved_wait",
+       "label": "Up to d−1 simultaneous erasures, p. 2"
+      },
+      {
+       "id": "A3791.claim_5",
+       "k": "proved_wait",
+       "label": "Dual code description of an edge, p. 4"
+      },
+      {
+       "id": "A3791.claim_50",
+       "k": "refuted_wait",
+       "label": "Increasing dimension when r does not divide k, p. 2"
+      },
+      {
+       "id": "A3791.claim_51",
+       "k": "refuted_wait",
+       "label": "Opening partition statement of section 5, p. 8"
+      },
+      {
+       "id": "A3791.claim_52",
+       "k": "proved_wait",
+       "label": "Existence of a core in Theorem 17, p. 13"
+      },
+      {
+       "id": "A3791.claim_53",
+       "k": "proved_wait",
+       "label": "Non-Canonical Codes, proof of Theorem 17, all-ones checks on the disjoint partition, p. 13"
+      },
+      {
+       "id": "A3791.claim_54",
+       "k": "proved_wait",
+       "label": "Canonical code distance and uncorrectable pattern, p. 14"
+      },
+      {
+       "id": "A3791.claim_55",
+       "k": "proved_wait",
+       "label": "Locality of a final parity in the pyramid construction, p. 5"
+      },
+      {
+       "id": "A3791.claim_56",
+       "k": "proved_wait",
+       "label": "Pyramids as canonical examples, p. 7"
+      },
+      {
+       "id": "A3791.claim_57",
+       "k": "refuted_wait",
+       "label": "Introduction, printed necessity “r < d+3” immediately after “d < r+3”, p. 2"
+      },
+      {
+       "id": "A3791.claim_58",
+       "k": "proved_wait",
+       "label": "Availability of an edge and large deficient set in the proof of Theorem 5, pp. 5–6"
+      },
+      {
+       "id": "A3791.claim_6",
+       "k": "proved_wait",
+       "label": "Theorem 5, equations (2) and (5), pp. 2, 5"
+      },
+      {
+       "id": "A3791.claim_7",
+       "k": "proved_wait",
+       "label": "Theorem 7, equation (8), p. 6"
+      },
+      {
+       "id": "A3791.claim_8",
+       "k": "proved_wait",
+       "label": "Edge and isolated vertex counts, pp. 7–8"
+      },
+      {
+       "id": "A3791.claim_9",
        "k": "refuted_wait",
        "label": "Corollary 10, hypotheses as printed, p. 8"
       },
@@ -28124,13 +28136,13 @@
      ],
      "stages": [
       0,
-      64,
+      14,
       0,
-      51,
+      101,
       276
      ],
-     "todo": 5,
-     "wait": 110,
+     "todo": 15,
+     "wait": 100,
      "done": 276,
      "act": true
     },
@@ -30921,11 +30933,11 @@
   },
   "wanghaoyu-hue": {
    "user": "wanghaoyu-hue",
-   "points": 1378,
-   "todo": 413,
-   "wait": 1468,
-   "done": 1114,
-   "act_papers": 240,
+   "points": 1233,
+   "todo": 425,
+   "wait": 1455,
+   "done": 1115,
+   "act_papers": 242,
    "claimed": 3,
    "papers": [
     {
@@ -32660,6 +32672,442 @@
      "todo": 0,
      "wait": 0,
      "done": 0,
+     "act": true
+    },
+    {
+     "paper": "cs/0703061",
+     "title": "Coding for Errors and Erasures in Random Network Coding",
+     "rows": [
+      {
+       "id": "A3801.claim_15",
+       "k": "disputed",
+       "label": "Lemma 15",
+       "why": "The paper states: \"We can create a linear combination h(x,y)=f(x,y)+γg(x,y) which for a suitably chosen γ yields a polynomial h(x,y) with h(x,y)≺f(x,y) and h(x,y)≺g(x,y).\" The Lean instead permits the additional outcome h=0, which the printed lemma does not allow and for which the printed order/lead"
+      },
+      {
+       "id": "A3801.claim_30",
+       "k": "disputed",
+       "label": "Claim of exact smallest weighted degree tau-1",
+       "why": "Paper: \"we can claim that the Interpolate procedure solves the problem---as required in equation (defQ)---of finding the bivariate linearized polynomial Q(x,y) of minimal (1,k-1) weighted degree τ-1\", while (defQ) itself only requires \"Q_x(x) ... of degree at most q^{τ-1} and Q_y(y) ... of degree at"
+      },
+      {
+       "id": "A3801.claim_31",
+       "k": "disputed",
+       "label": "RDiv output and termination",
+       "why": "The paper writes \"t(x) := (a_d/b_e)^{[m-e]} x^{[d-e]}\" with the convention \"if a(x) has degree q^d, i.e., a(x) = a_d x^{[d]} + a_{d-1} x^{[d-1]} + \\cdots, then lc(a(x)) = a_d\", so d and e are the q-exponent indices, not the raw polynomial degrees. The Lean takes d := a.natDegree (= q^d) and e := b.n"
+      },
+      {
+       "id": "A3801.claim_32",
+       "k": "disputed",
+       "label": "LDiv output and termination",
+       "why": "Printed LDiv uses \"t(x) := (a_d/(b_e^{[d-e]})) x^{[d-e]}\" and terminates with \"a(x) = q(x) \\otimes b(x) + r(x)\"; the composition direction and the remainder condition are correctly rendered. But exactly as in RDiv, d and e are the exponents in x^{[d]} = x^{q^d} (the paper: \"if a(x) has degree q^d .."
+      },
+      {
+       "id": "A3801.claim_33",
+       "k": "disputed",
+       "label": "§4.1 complement symmetry of sphere cardinalities",
+       "why": "The paper says \"Note that $|S(V,\\ell,t)| = |S(V,N-\\ell,t)|$, as expected from (\\ref{eqn:complement})\", but the sphere definition requires the centre to lie in the Grassmannian named by the second argument: \"The sphere $S(V,\\ell,t)$ ... centered at a space $V$ in $\\mathcal{P}(W,\\ell)$\". The Lean keep"
+      },
+      {
+       "id": "A3801.claim_44",
+       "k": "disputed",
+       "label": "Unique-decoder correctness and output distance",
+       "why": "The paper's decoding step says to invoke RDiv to find f with \"-Q_x(x) \\equiv Q_y(x) \\otimes f(x)\", and the printed RDiv trial is \"t(x) := (a_d/b_e)^{[m-e]} x^{[d-e]}\", where a_d and b_e show that d and e are the q-degree exponents. The Lean trial instead uses differences and a modulo of ordinary nat"
+      },
+      {
+       "id": "A3801.claim_45",
+       "k": "disputed",
+       "label": "Quadratic finite-field operation count",
+       "why": "The paper only states: \"The time-complexity of this procedure is dominated by the Interpolate step, which requires O((ell + m)^2) operations in F_{q^m}.\" The Lean statement invents a detailed multiplication-by-multiplication cost model, a row-echelon verification count not described in the paper, an"
+      },
+      {
+       "id": "A3801.claim_6",
+       "k": "disputed",
+       "label": "Theorem 6",
+       "why": "Printed: \"Conversely, there exists a code $\\mathcal{C}'$ with distance $D(\\mathcal{C}')\\geq 2t$ such that $|\\mathcal{C}'|$ is lower bounded by $|\\mathcal{C}|\\geq \\frac{|\\mathcal{P}(W,\\ell)|}{|S(V,\\ell,t-1)|}=\\dots>\\frac{1}{16t} q^{(\\ell-t+1)(N-t-\\ell+1)}$\". The Lean commendably keeps the printed mis"
+      },
+      {
+       "id": "A3801.claim_7",
+       "k": "disputed",
+       "label": "Corollary 7",
+       "why": "Printed: \"Conversely, there exists a code $\\mathcal{C}'$ with normalized distance $\\delta$ such that the rate of $\\mathcal{C}'$ is lower bounded as: $R\\geq (1-\\delta)(1-\\lambda({\\delta}+1))+o(1)$\". The Lean (exactLowerDistance = false) only demands delta ≤ D'/(2ell), i.e. distance at least delta, no"
+      },
+      {
+       "id": "A3788.claim_16",
+       "k": "stuck",
+       "label": "Theorem 16"
+      },
+      {
+       "id": "A3788.claim_26",
+       "k": "stuck",
+       "label": "Existence and uniqueness of both divisions"
+      },
+      {
+       "id": "A3788.claim_38",
+       "k": "stuck",
+       "label": "Subspace annihilator polynomial (cited)"
+      },
+      {
+       "id": "A3788.claim_46",
+       "k": "stuck",
+       "label": "Section 3.4 Grassmann association scheme"
+      },
+      {
+       "id": "A3788.claim_5",
+       "k": "stuck",
+       "label": "Theorem 5"
+      },
+      {
+       "id": "A3801.claim_16",
+       "k": "stuck",
+       "label": "Theorem 16"
+      },
+      {
+       "id": "A3801.claim_26",
+       "k": "stuck",
+       "label": "Existence and uniqueness of both divisions"
+      },
+      {
+       "id": "A3801.claim_38",
+       "k": "stuck",
+       "label": "Subspace annihilator polynomial (cited)"
+      },
+      {
+       "id": "A3801.claim_46",
+       "k": "stuck",
+       "label": "Section 3.4 Grassmann association scheme"
+      },
+      {
+       "id": "A3801.claim_5",
+       "k": "stuck",
+       "label": "Theorem 5"
+      },
+      {
+       "id": "A3801.claim_1",
+       "k": "proved_wait",
+       "label": "Lemma 1"
+      },
+      {
+       "id": "A3801.claim_10",
+       "k": "proved_wait",
+       "label": "Corollary 10"
+      },
+      {
+       "id": "A3801.claim_11",
+       "k": "proved_wait",
+       "label": "Lemma 11"
+      },
+      {
+       "id": "A3801.claim_12",
+       "k": "proved_wait",
+       "label": "Lemma 12"
+      },
+      {
+       "id": "A3801.claim_13",
+       "k": "proved_wait",
+       "label": "Lemma 13"
+      },
+      {
+       "id": "A3801.claim_14",
+       "k": "proved_wait",
+       "label": "Theorem 14"
+      },
+      {
+       "id": "A3801.claim_17",
+       "k": "proved_wait",
+       "label": "Example 1"
+      },
+      {
+       "id": "A3801.claim_18",
+       "k": "proved_wait",
+       "label": "Example 2"
+      },
+      {
+       "id": "A3801.claim_19",
+       "k": "proved_wait",
+       "label": "Section 3.1 Hasse graph distance"
+      },
+      {
+       "id": "A3801.claim_2",
+       "k": "proved_wait",
+       "label": "Theorem 2"
+      },
+      {
+       "id": "A3801.claim_20",
+       "k": "proved_wait",
+       "label": "Section 3.1 orthogonal subspace identities and distance"
+      },
+      {
+       "id": "A3801.claim_21",
+       "k": "proved_wait",
+       "label": "Section 3.2 complementary code parameters"
+      },
+      {
+       "id": "A3801.claim_22",
+       "k": "proved_wait",
+       "label": "Section 3.4 Grassmann graph distance"
+      },
+      {
+       "id": "A3801.claim_23",
+       "k": "proved_wait",
+       "label": "Section 3.4 correction thresholds for collection protocols"
+      },
+      {
+       "id": "A3801.claim_24",
+       "k": "proved_wait",
+       "label": "Ordinary multiplication is not closed"
+      },
+      {
+       "id": "A3801.claim_25",
+       "k": "proved_wait",
+       "label": "Composition ring, identity and absence of zero divisors"
+      },
+      {
+       "id": "A3801.claim_27",
+       "k": "proved_wait",
+       "label": "Linearity of evaluation over the base field"
+      },
+      {
+       "id": "A3801.claim_28",
+       "k": "proved_wait",
+       "label": "Nonzero homogeneous interpolant under the count inequality"
+      },
+      {
+       "id": "A3801.claim_29",
+       "k": "proved_wait",
+       "label": "Exact decoding-condition equivalence and choice of tau"
+      },
+      {
+       "id": "A3801.claim_3",
+       "k": "proved_wait",
+       "label": "Corollary 3"
+      },
+      {
+       "id": "A3801.claim_34",
+       "k": "proved_wait",
+       "label": "§4.2 complement symmetry of packing and covering bounds"
+      },
+      {
+       "id": "A3801.claim_35",
+       "k": "proved_wait",
+       "label": "§4.1 Gaussian coefficient counts the Grassmannian"
+      },
+      {
+       "id": "A3801.claim_36",
+       "k": "proved_wait",
+       "label": "§4.2 normalized minimum distance upper limit"
+      },
+      {
+       "id": "A3801.claim_37",
+       "k": "proved_wait",
+       "label": "Root-space dimension bound and repeated roots"
+      },
+      {
+       "id": "A3801.claim_39",
+       "k": "proved_wait",
+       "label": "Linearized polynomial closure under scalar combinations"
+      },
+      {
+       "id": "A3801.claim_4",
+       "k": "proved_wait",
+       "label": "Lemma 4"
+      },
+      {
+       "id": "A3801.claim_40",
+       "k": "proved_wait",
+       "label": "Composition closure, coefficient convolution and degree"
+      },
+      {
+       "id": "A3801.claim_41",
+       "k": "proved_wait",
+       "label": "Header code when k=ell"
+      },
+      {
+       "id": "A3801.claim_42",
+       "k": "proved_wait",
+       "label": "Key polynomial identity and solving by right division"
+      },
+      {
+       "id": "A3801.claim_43",
+       "k": "proved_wait",
+       "label": "Gaussian Singleton gap and normalized rate"
+      },
+      {
+       "id": "A3801.claim_8",
+       "k": "proved_wait",
+       "label": "Theorem 8"
+      },
+      {
+       "id": "A3801.claim_9",
+       "k": "proved_wait",
+       "label": "Theorem 9"
+      },
+      {
+       "id": "A3788.claim_1",
+       "k": "proved",
+       "label": "Lemma 1"
+      },
+      {
+       "id": "A3788.claim_10",
+       "k": "proved",
+       "label": "Corollary 10"
+      },
+      {
+       "id": "A3788.claim_11",
+       "k": "proved",
+       "label": "Lemma 11"
+      },
+      {
+       "id": "A3788.claim_12",
+       "k": "proved",
+       "label": "Lemma 12"
+      },
+      {
+       "id": "A3788.claim_13",
+       "k": "proved",
+       "label": "Lemma 13"
+      },
+      {
+       "id": "A3788.claim_14",
+       "k": "proved",
+       "label": "Theorem 14"
+      },
+      {
+       "id": "A3788.claim_17",
+       "k": "proved",
+       "label": "Example 1"
+      },
+      {
+       "id": "A3788.claim_18",
+       "k": "proved",
+       "label": "Example 2"
+      },
+      {
+       "id": "A3788.claim_19",
+       "k": "proved",
+       "label": "Section 3.1 Hasse graph distance"
+      },
+      {
+       "id": "A3788.claim_2",
+       "k": "proved",
+       "label": "Theorem 2"
+      },
+      {
+       "id": "A3788.claim_20",
+       "k": "proved",
+       "label": "Section 3.1 orthogonal subspace identities and distance"
+      },
+      {
+       "id": "A3788.claim_21",
+       "k": "proved",
+       "label": "Section 3.2 complementary code parameters"
+      },
+      {
+       "id": "A3788.claim_22",
+       "k": "proved",
+       "label": "Section 3.4 Grassmann graph distance"
+      },
+      {
+       "id": "A3788.claim_24",
+       "k": "proved",
+       "label": "Ordinary multiplication is not closed"
+      },
+      {
+       "id": "A3788.claim_25",
+       "k": "proved",
+       "label": "Composition ring, identity and absence of zero divisors"
+      },
+      {
+       "id": "A3788.claim_27",
+       "k": "proved",
+       "label": "Linearity of evaluation over the base field"
+      },
+      {
+       "id": "A3788.claim_28",
+       "k": "proved",
+       "label": "Nonzero homogeneous interpolant under the count inequality"
+      },
+      {
+       "id": "A3788.claim_29",
+       "k": "proved",
+       "label": "Exact decoding-condition equivalence and choice of tau"
+      },
+      {
+       "id": "A3788.claim_3",
+       "k": "proved",
+       "label": "Corollary 3"
+      },
+      {
+       "id": "A3788.claim_34",
+       "k": "proved",
+       "label": "§4.2 complement symmetry of packing and covering bounds"
+      },
+      {
+       "id": "A3788.claim_35",
+       "k": "proved",
+       "label": "§4.1 Gaussian coefficient counts the Grassmannian"
+      },
+      {
+       "id": "A3788.claim_36",
+       "k": "proved",
+       "label": "§4.2 normalized minimum distance upper limit"
+      },
+      {
+       "id": "A3788.claim_37",
+       "k": "proved",
+       "label": "Root-space dimension bound and repeated roots"
+      },
+      {
+       "id": "A3788.claim_39",
+       "k": "proved",
+       "label": "Linearized polynomial closure under scalar combinations"
+      },
+      {
+       "id": "A3788.claim_4",
+       "k": "proved",
+       "label": "Lemma 4"
+      },
+      {
+       "id": "A3788.claim_40",
+       "k": "proved",
+       "label": "Composition closure, coefficient convolution and degree"
+      },
+      {
+       "id": "A3788.claim_41",
+       "k": "proved",
+       "label": "Header code when k=ell"
+      },
+      {
+       "id": "A3788.claim_42",
+       "k": "proved",
+       "label": "Key polynomial identity and solving by right division"
+      },
+      {
+       "id": "A3788.claim_43",
+       "k": "proved",
+       "label": "Gaussian Singleton gap and normalized rate"
+      },
+      {
+       "id": "A3788.claim_8",
+       "k": "proved",
+       "label": "Theorem 8"
+      },
+      {
+       "id": "A3788.claim_9",
+       "k": "proved",
+       "label": "Theorem 9"
+      }
+     ],
+     "stages": [
+      0,
+      9,
+      10,
+      32,
+      31
+     ],
+     "todo": 9,
+     "wait": 42,
+     "done": 31,
      "act": true
     },
     {
@@ -41895,11 +42343,6 @@
        "label": "Proposition 2.3 · p.4 · TeX 227-234 · 与 2.1、2.2 使用相同的有效编码和检错定义，逐个量化 0≤c≤n−1。"
       },
       {
-       "id": "A2741.claim_17",
-       "k": "confirmed_wait",
-       "label": "Proposition 4.10"
-      },
-      {
        "id": "A2889.claim_13",
        "k": "refuted_wait",
        "label": "Proposition 4.6 · p.10 · TeX 713-739 · 先存在对偶的生成数据，再量化每个合规 α。第二码末项 2k−n−1 与第10页证明末行相同。"
@@ -42043,6 +42486,11 @@
        "id": "A2741.claim_16",
        "k": "proved",
        "label": "Lemma 4.9"
+      },
+      {
+       "id": "A2741.claim_17",
+       "k": "published_minor",
+       "label": "Proposition 4.10"
       },
       {
        "id": "A2741.claim_21",
@@ -42274,12 +42722,12 @@
       0,
       10,
       38,
-      29,
-      46
+      28,
+      47
      ],
      "todo": 10,
-     "wait": 67,
-     "done": 46,
+     "wait": 66,
+     "done": 47,
      "act": true
     },
     {
@@ -49443,11 +49891,6 @@
        "why": "Printed (3.3): \"there exists $C>0$ such that $d(x,gf(x))\\leq C$ and $d(y,gf(y))\\leq C$, for all $x\\in X$ and $y\\in Y$\" — the second clause repeats gf on y ∈ Y, and the following prose likewise pairs \"f∘g and g∘f\" with \"the identity maps on ... $\\X$ and $\\Y$, respectively\". grInv silently normalises "
       },
       {
-       "id": "A3637.claim_86",
-       "k": "appealing",
-       "label": "Subgroups D, U, normalizing action and identification of T · p.24 · TeX 1993-2002 · includes printed"
-      },
-      {
        "id": "A3225.claim_1",
        "k": "stuck",
        "label": "Theorem (Introduction, groups) · p.3 · TeX 361-367"
@@ -50243,6 +50686,11 @@
        "label": "Valuation ring and principal maximal ideal · p.19 · TeX 1581-1604"
       },
       {
+       "id": "A3637.claim_86",
+       "k": "refuted_wait",
+       "label": "Subgroups D, U, normalizing action and identification of T · p.24 · TeX 1993-2002 · includes printed"
+      },
+      {
        "id": "A3637.claim_88",
        "k": "proved_wait",
        "label": "Rips dimension and local finiteness · p.29 · TeX 2403-2416"
@@ -51000,9 +51448,9 @@
      ],
      "stages": [
       0,
-      10,
+      9,
       95,
-      75,
+      76,
       140
      ],
      "todo": 9,
@@ -51287,6 +51735,281 @@
      "act": true
     },
     {
+     "paper": "0803.0929",
+     "title": "Graph Sparsification by Effective Resistances",
+     "rows": [
+      {
+       "id": "A3800.claim_14",
+       "k": "disputed",
+       "label": "Walk and normalized-Laplacian eigenvalue comparison",
+       "why": "Paper: \"As the eigenvalues of the normalized Laplacian are given by $\\lambda_i=\\max_{S:\\dim(S)=k}\\min_{x\\in S} \\frac{x^T D^{-1/2} L D^{-1/2} x}{x^Tx}$, and are the same as the eigenvalues of the walk matrix $D^{-1} L$, we obtain the same relationship between the eigenvalues of the walk matrix of the"
+      },
+      {
+       "id": "A3800.claim_19",
+       "k": "disputed",
+       "label": "Laplacian eigenvalue comparison through Courant–Fischer",
+       "why": "The paper prints: \"\\[ \\lambda_i=\\max_{S:\\dim(S)=k}\\min_{x\\in S} \\frac{x^TLx}{x^Tx}.\\]\" This has k where the eigenvalue index i evidently belongs. The Lean neither preserves that printed misprint literally nor corrects it to k=i; instead it quantifies over all i and all k independently, asserting eve"
+      },
+      {
+       "id": "A3800.claim_8",
+       "k": "disputed",
+       "label": "Theorem 8",
+       "why": "The printed theorem says the solver takes delta>0 and returns x satisfying '\\|x - L^{\\cross} y\\|_{L} \\leq \\epsilon \\|L^{\\cross} y\\|_{L}', with epsilon evidently the misprinted name for the input accuracy parameter. The Lean instead defines accuracy by the second argument and asserts accuracy for all"
+      },
+      {
+       "id": "A3776.claim_1",
+       "k": "stuck",
+       "label": "Theorem 1"
+      },
+      {
+       "id": "A3776.claim_18",
+       "k": "stuck",
+       "label": "Pseudoinverse quadratic form comparison"
+      },
+      {
+       "id": "A3776.claim_9",
+       "k": "stuck",
+       "label": "Lemma 9"
+      },
+      {
+       "id": "A3790.claim_1",
+       "k": "stuck",
+       "label": "Theorem 1"
+      },
+      {
+       "id": "A3790.claim_12",
+       "k": "stuck",
+       "label": "Theorem 12"
+      },
+      {
+       "id": "A3790.claim_18",
+       "k": "stuck",
+       "label": "Pseudoinverse quadratic form comparison"
+      },
+      {
+       "id": "A3790.claim_9",
+       "k": "stuck",
+       "label": "Lemma 9"
+      },
+      {
+       "id": "A3800.claim_1",
+       "k": "stuck",
+       "label": "Theorem 1"
+      },
+      {
+       "id": "A3800.claim_12",
+       "k": "stuck",
+       "label": "Theorem 12"
+      },
+      {
+       "id": "A3800.claim_18",
+       "k": "stuck",
+       "label": "Pseudoinverse quadratic form comparison"
+      },
+      {
+       "id": "A3800.claim_2",
+       "k": "stuck",
+       "label": "Theorem 2"
+      },
+      {
+       "id": "A3800.claim_9",
+       "k": "stuck",
+       "label": "Lemma 9"
+      },
+      {
+       "id": "A3776.claim_10",
+       "k": "refuted_wait",
+       "label": "Proposition 10"
+      },
+      {
+       "id": "A3776.claim_11",
+       "k": "refuted_wait",
+       "label": "Lemma 11"
+      },
+      {
+       "id": "A3776.claim_13",
+       "k": "refuted_wait",
+       "label": "Section 5 final paragraph"
+      },
+      {
+       "id": "A3776.claim_5",
+       "k": "refuted_wait",
+       "label": "Lemma 5"
+      },
+      {
+       "id": "A3776.claim_6",
+       "k": "refuted_wait",
+       "label": "Corollary 6"
+      },
+      {
+       "id": "A3776.claim_7",
+       "k": "refuted_wait",
+       "label": "Lemma 7"
+      },
+      {
+       "id": "A3790.claim_10",
+       "k": "refuted_wait",
+       "label": "Proposition 10"
+      },
+      {
+       "id": "A3790.claim_11",
+       "k": "refuted_wait",
+       "label": "Lemma 11"
+      },
+      {
+       "id": "A3790.claim_13",
+       "k": "refuted_wait",
+       "label": "Section 5 final paragraph"
+      },
+      {
+       "id": "A3790.claim_20",
+       "k": "refuted_wait",
+       "label": "Effective resistance and spanning-tree edge probability"
+      },
+      {
+       "id": "A3790.claim_5",
+       "k": "refuted_wait",
+       "label": "Lemma 5"
+      },
+      {
+       "id": "A3790.claim_6",
+       "k": "refuted_wait",
+       "label": "Corollary 6"
+      },
+      {
+       "id": "A3790.claim_7",
+       "k": "refuted_wait",
+       "label": "Lemma 7"
+      },
+      {
+       "id": "A3800.claim_10",
+       "k": "refuted_wait",
+       "label": "Proposition 10"
+      },
+      {
+       "id": "A3800.claim_11",
+       "k": "refuted_wait",
+       "label": "Lemma 11"
+      },
+      {
+       "id": "A3800.claim_13",
+       "k": "refuted_wait",
+       "label": "Section 5 final paragraph"
+      },
+      {
+       "id": "A3800.claim_15",
+       "k": "proved_wait",
+       "label": "Laplacian quadratic form and positive semidefiniteness"
+      },
+      {
+       "id": "A3800.claim_16",
+       "k": "proved_wait",
+       "label": "Zero Laplacian form exactly for constant vectors"
+      },
+      {
+       "id": "A3800.claim_17",
+       "k": "proved_wait",
+       "label": "Unbiased edge weights and Laplacian under resampling"
+      },
+      {
+       "id": "A3800.claim_20",
+       "k": "refuted_wait",
+       "label": "Effective resistance and spanning-tree edge probability"
+      },
+      {
+       "id": "A3800.claim_3",
+       "k": "proved_wait",
+       "label": "Lemma 3"
+      },
+      {
+       "id": "A3800.claim_4",
+       "k": "proved_wait",
+       "label": "Lemma 4"
+      },
+      {
+       "id": "A3800.claim_5",
+       "k": "refuted_wait",
+       "label": "Lemma 5"
+      },
+      {
+       "id": "A3800.claim_6",
+       "k": "refuted_wait",
+       "label": "Corollary 6"
+      },
+      {
+       "id": "A3800.claim_7",
+       "k": "refuted_wait",
+       "label": "Lemma 7"
+      },
+      {
+       "id": "A3776.claim_15",
+       "k": "proved",
+       "label": "Laplacian quadratic form and positive semidefiniteness"
+      },
+      {
+       "id": "A3776.claim_16",
+       "k": "proved",
+       "label": "Zero Laplacian form exactly for constant vectors"
+      },
+      {
+       "id": "A3776.claim_17",
+       "k": "proved",
+       "label": "Unbiased edge weights and Laplacian under resampling"
+      },
+      {
+       "id": "A3776.claim_19",
+       "k": "proved",
+       "label": "Laplacian eigenvalue comparison through Courant–Fischer"
+      },
+      {
+       "id": "A3776.claim_3",
+       "k": "proved",
+       "label": "Lemma 3"
+      },
+      {
+       "id": "A3776.claim_4",
+       "k": "proved",
+       "label": "Lemma 4"
+      },
+      {
+       "id": "A3790.claim_15",
+       "k": "proved",
+       "label": "Laplacian quadratic form and positive semidefiniteness"
+      },
+      {
+       "id": "A3790.claim_16",
+       "k": "proved",
+       "label": "Zero Laplacian form exactly for constant vectors"
+      },
+      {
+       "id": "A3790.claim_17",
+       "k": "proved",
+       "label": "Unbiased edge weights and Laplacian under resampling"
+      },
+      {
+       "id": "A3790.claim_3",
+       "k": "proved",
+       "label": "Lemma 3"
+      },
+      {
+       "id": "A3790.claim_4",
+       "k": "proved",
+       "label": "Lemma 4"
+      }
+     ],
+     "stages": [
+      0,
+      3,
+      12,
+      25,
+      11
+     ],
+     "todo": 3,
+     "wait": 37,
+     "done": 11,
+     "act": true
+    },
+    {
      "paper": "0803.0924",
      "title": "What Can We Learn Privately?",
      "rows": [
@@ -51538,433 +52261,6 @@
      "todo": 0,
      "wait": 6,
      "done": 6,
-     "act": false
-    },
-    {
-     "paper": "cs/0703061",
-     "title": "Coding for Errors and Erasures in Random Network Coding",
-     "rows": [
-      {
-       "id": "A3801.claim_1",
-       "k": "pending",
-       "label": "Lemma 1"
-      },
-      {
-       "id": "A3801.claim_10",
-       "k": "pending",
-       "label": "Corollary 10"
-      },
-      {
-       "id": "A3801.claim_11",
-       "k": "pending",
-       "label": "Lemma 11"
-      },
-      {
-       "id": "A3801.claim_12",
-       "k": "pending",
-       "label": "Lemma 12"
-      },
-      {
-       "id": "A3801.claim_13",
-       "k": "pending",
-       "label": "Lemma 13"
-      },
-      {
-       "id": "A3801.claim_14",
-       "k": "pending",
-       "label": "Theorem 14"
-      },
-      {
-       "id": "A3801.claim_15",
-       "k": "pending",
-       "label": "Lemma 15"
-      },
-      {
-       "id": "A3801.claim_16",
-       "k": "pending",
-       "label": "Theorem 16"
-      },
-      {
-       "id": "A3801.claim_17",
-       "k": "pending",
-       "label": "Example 1"
-      },
-      {
-       "id": "A3801.claim_18",
-       "k": "pending",
-       "label": "Example 2"
-      },
-      {
-       "id": "A3801.claim_19",
-       "k": "pending",
-       "label": "Section 3.1 Hasse graph distance"
-      },
-      {
-       "id": "A3801.claim_2",
-       "k": "pending",
-       "label": "Theorem 2"
-      },
-      {
-       "id": "A3801.claim_20",
-       "k": "pending",
-       "label": "Section 3.1 orthogonal subspace identities and distance"
-      },
-      {
-       "id": "A3801.claim_21",
-       "k": "pending",
-       "label": "Section 3.2 complementary code parameters"
-      },
-      {
-       "id": "A3801.claim_22",
-       "k": "pending",
-       "label": "Section 3.4 Grassmann graph distance"
-      },
-      {
-       "id": "A3801.claim_23",
-       "k": "pending",
-       "label": "Section 3.4 correction thresholds for collection protocols"
-      },
-      {
-       "id": "A3801.claim_24",
-       "k": "pending",
-       "label": "Ordinary multiplication is not closed"
-      },
-      {
-       "id": "A3801.claim_25",
-       "k": "pending",
-       "label": "Composition ring, identity and absence of zero divisors"
-      },
-      {
-       "id": "A3801.claim_26",
-       "k": "pending",
-       "label": "Existence and uniqueness of both divisions"
-      },
-      {
-       "id": "A3801.claim_27",
-       "k": "pending",
-       "label": "Linearity of evaluation over the base field"
-      },
-      {
-       "id": "A3801.claim_28",
-       "k": "pending",
-       "label": "Nonzero homogeneous interpolant under the count inequality"
-      },
-      {
-       "id": "A3801.claim_29",
-       "k": "pending",
-       "label": "Exact decoding-condition equivalence and choice of tau"
-      },
-      {
-       "id": "A3801.claim_3",
-       "k": "pending",
-       "label": "Corollary 3"
-      },
-      {
-       "id": "A3801.claim_30",
-       "k": "pending",
-       "label": "Claim of exact smallest weighted degree tau-1"
-      },
-      {
-       "id": "A3801.claim_31",
-       "k": "pending",
-       "label": "RDiv output and termination"
-      },
-      {
-       "id": "A3801.claim_32",
-       "k": "pending",
-       "label": "LDiv output and termination"
-      },
-      {
-       "id": "A3801.claim_33",
-       "k": "pending",
-       "label": "§4.1 complement symmetry of sphere cardinalities"
-      },
-      {
-       "id": "A3801.claim_34",
-       "k": "pending",
-       "label": "§4.2 complement symmetry of packing and covering bounds"
-      },
-      {
-       "id": "A3801.claim_35",
-       "k": "pending",
-       "label": "§4.1 Gaussian coefficient counts the Grassmannian"
-      },
-      {
-       "id": "A3801.claim_36",
-       "k": "pending",
-       "label": "§4.2 normalized minimum distance upper limit"
-      },
-      {
-       "id": "A3801.claim_37",
-       "k": "pending",
-       "label": "Root-space dimension bound and repeated roots"
-      },
-      {
-       "id": "A3801.claim_38",
-       "k": "pending",
-       "label": "Subspace annihilator polynomial (cited)"
-      },
-      {
-       "id": "A3801.claim_39",
-       "k": "pending",
-       "label": "Linearized polynomial closure under scalar combinations"
-      },
-      {
-       "id": "A3801.claim_4",
-       "k": "pending",
-       "label": "Lemma 4"
-      },
-      {
-       "id": "A3801.claim_40",
-       "k": "pending",
-       "label": "Composition closure, coefficient convolution and degree"
-      },
-      {
-       "id": "A3801.claim_41",
-       "k": "pending",
-       "label": "Header code when k=ell"
-      },
-      {
-       "id": "A3801.claim_42",
-       "k": "pending",
-       "label": "Key polynomial identity and solving by right division"
-      },
-      {
-       "id": "A3801.claim_43",
-       "k": "pending",
-       "label": "Gaussian Singleton gap and normalized rate"
-      },
-      {
-       "id": "A3801.claim_44",
-       "k": "pending",
-       "label": "Unique-decoder correctness and output distance"
-      },
-      {
-       "id": "A3801.claim_45",
-       "k": "pending",
-       "label": "Quadratic finite-field operation count"
-      },
-      {
-       "id": "A3801.claim_46",
-       "k": "pending",
-       "label": "Section 3.4 Grassmann association scheme"
-      },
-      {
-       "id": "A3801.claim_5",
-       "k": "pending",
-       "label": "Theorem 5"
-      },
-      {
-       "id": "A3801.claim_6",
-       "k": "pending",
-       "label": "Theorem 6"
-      },
-      {
-       "id": "A3801.claim_7",
-       "k": "pending",
-       "label": "Corollary 7"
-      },
-      {
-       "id": "A3801.claim_8",
-       "k": "pending",
-       "label": "Theorem 8"
-      },
-      {
-       "id": "A3801.claim_9",
-       "k": "pending",
-       "label": "Theorem 9"
-      },
-      {
-       "id": "A3788.claim_16",
-       "k": "stuck",
-       "label": "Theorem 16"
-      },
-      {
-       "id": "A3788.claim_26",
-       "k": "stuck",
-       "label": "Existence and uniqueness of both divisions"
-      },
-      {
-       "id": "A3788.claim_38",
-       "k": "stuck",
-       "label": "Subspace annihilator polynomial (cited)"
-      },
-      {
-       "id": "A3788.claim_46",
-       "k": "stuck",
-       "label": "Section 3.4 Grassmann association scheme"
-      },
-      {
-       "id": "A3788.claim_5",
-       "k": "stuck",
-       "label": "Theorem 5"
-      },
-      {
-       "id": "A3788.claim_1",
-       "k": "proved",
-       "label": "Lemma 1"
-      },
-      {
-       "id": "A3788.claim_10",
-       "k": "proved",
-       "label": "Corollary 10"
-      },
-      {
-       "id": "A3788.claim_11",
-       "k": "proved",
-       "label": "Lemma 11"
-      },
-      {
-       "id": "A3788.claim_12",
-       "k": "proved",
-       "label": "Lemma 12"
-      },
-      {
-       "id": "A3788.claim_13",
-       "k": "proved",
-       "label": "Lemma 13"
-      },
-      {
-       "id": "A3788.claim_14",
-       "k": "proved",
-       "label": "Theorem 14"
-      },
-      {
-       "id": "A3788.claim_17",
-       "k": "proved",
-       "label": "Example 1"
-      },
-      {
-       "id": "A3788.claim_18",
-       "k": "proved",
-       "label": "Example 2"
-      },
-      {
-       "id": "A3788.claim_19",
-       "k": "proved",
-       "label": "Section 3.1 Hasse graph distance"
-      },
-      {
-       "id": "A3788.claim_2",
-       "k": "proved",
-       "label": "Theorem 2"
-      },
-      {
-       "id": "A3788.claim_20",
-       "k": "proved",
-       "label": "Section 3.1 orthogonal subspace identities and distance"
-      },
-      {
-       "id": "A3788.claim_21",
-       "k": "proved",
-       "label": "Section 3.2 complementary code parameters"
-      },
-      {
-       "id": "A3788.claim_22",
-       "k": "proved",
-       "label": "Section 3.4 Grassmann graph distance"
-      },
-      {
-       "id": "A3788.claim_24",
-       "k": "proved",
-       "label": "Ordinary multiplication is not closed"
-      },
-      {
-       "id": "A3788.claim_25",
-       "k": "proved",
-       "label": "Composition ring, identity and absence of zero divisors"
-      },
-      {
-       "id": "A3788.claim_27",
-       "k": "proved",
-       "label": "Linearity of evaluation over the base field"
-      },
-      {
-       "id": "A3788.claim_28",
-       "k": "proved",
-       "label": "Nonzero homogeneous interpolant under the count inequality"
-      },
-      {
-       "id": "A3788.claim_29",
-       "k": "proved",
-       "label": "Exact decoding-condition equivalence and choice of tau"
-      },
-      {
-       "id": "A3788.claim_3",
-       "k": "proved",
-       "label": "Corollary 3"
-      },
-      {
-       "id": "A3788.claim_34",
-       "k": "proved",
-       "label": "§4.2 complement symmetry of packing and covering bounds"
-      },
-      {
-       "id": "A3788.claim_35",
-       "k": "proved",
-       "label": "§4.1 Gaussian coefficient counts the Grassmannian"
-      },
-      {
-       "id": "A3788.claim_36",
-       "k": "proved",
-       "label": "§4.2 normalized minimum distance upper limit"
-      },
-      {
-       "id": "A3788.claim_37",
-       "k": "proved",
-       "label": "Root-space dimension bound and repeated roots"
-      },
-      {
-       "id": "A3788.claim_39",
-       "k": "proved",
-       "label": "Linearized polynomial closure under scalar combinations"
-      },
-      {
-       "id": "A3788.claim_4",
-       "k": "proved",
-       "label": "Lemma 4"
-      },
-      {
-       "id": "A3788.claim_40",
-       "k": "proved",
-       "label": "Composition closure, coefficient convolution and degree"
-      },
-      {
-       "id": "A3788.claim_41",
-       "k": "proved",
-       "label": "Header code when k=ell"
-      },
-      {
-       "id": "A3788.claim_42",
-       "k": "proved",
-       "label": "Key polynomial identity and solving by right division"
-      },
-      {
-       "id": "A3788.claim_43",
-       "k": "proved",
-       "label": "Gaussian Singleton gap and normalized rate"
-      },
-      {
-       "id": "A3788.claim_8",
-       "k": "proved",
-       "label": "Theorem 8"
-      },
-      {
-       "id": "A3788.claim_9",
-       "k": "proved",
-       "label": "Theorem 9"
-      }
-     ],
-     "stages": [
-      0,
-      46,
-      5,
-      0,
-      31
-     ],
-     "todo": 0,
-     "wait": 51,
-     "done": 31,
      "act": false
     },
     {
@@ -52349,278 +52645,6 @@
      "todo": 0,
      "wait": 2,
      "done": 13,
-     "act": false
-    },
-    {
-     "paper": "0803.0929",
-     "title": "Graph Sparsification by Effective Resistances",
-     "rows": [
-      {
-       "id": "A3800.claim_1",
-       "k": "pending",
-       "label": "Theorem 1"
-      },
-      {
-       "id": "A3800.claim_10",
-       "k": "pending",
-       "label": "Proposition 10"
-      },
-      {
-       "id": "A3800.claim_11",
-       "k": "pending",
-       "label": "Lemma 11"
-      },
-      {
-       "id": "A3800.claim_12",
-       "k": "pending",
-       "label": "Theorem 12"
-      },
-      {
-       "id": "A3800.claim_13",
-       "k": "pending",
-       "label": "Section 5 final paragraph"
-      },
-      {
-       "id": "A3800.claim_14",
-       "k": "pending",
-       "label": "Walk and normalized-Laplacian eigenvalue comparison"
-      },
-      {
-       "id": "A3800.claim_15",
-       "k": "pending",
-       "label": "Laplacian quadratic form and positive semidefiniteness"
-      },
-      {
-       "id": "A3800.claim_16",
-       "k": "pending",
-       "label": "Zero Laplacian form exactly for constant vectors"
-      },
-      {
-       "id": "A3800.claim_17",
-       "k": "pending",
-       "label": "Unbiased edge weights and Laplacian under resampling"
-      },
-      {
-       "id": "A3800.claim_18",
-       "k": "pending",
-       "label": "Pseudoinverse quadratic form comparison"
-      },
-      {
-       "id": "A3800.claim_19",
-       "k": "pending",
-       "label": "Laplacian eigenvalue comparison through Courant–Fischer"
-      },
-      {
-       "id": "A3800.claim_2",
-       "k": "pending",
-       "label": "Theorem 2"
-      },
-      {
-       "id": "A3800.claim_20",
-       "k": "pending",
-       "label": "Effective resistance and spanning-tree edge probability"
-      },
-      {
-       "id": "A3800.claim_3",
-       "k": "pending",
-       "label": "Lemma 3"
-      },
-      {
-       "id": "A3800.claim_4",
-       "k": "pending",
-       "label": "Lemma 4"
-      },
-      {
-       "id": "A3800.claim_5",
-       "k": "pending",
-       "label": "Lemma 5"
-      },
-      {
-       "id": "A3800.claim_6",
-       "k": "pending",
-       "label": "Corollary 6"
-      },
-      {
-       "id": "A3800.claim_7",
-       "k": "pending",
-       "label": "Lemma 7"
-      },
-      {
-       "id": "A3800.claim_8",
-       "k": "pending",
-       "label": "Theorem 8"
-      },
-      {
-       "id": "A3800.claim_9",
-       "k": "pending",
-       "label": "Lemma 9"
-      },
-      {
-       "id": "A3776.claim_1",
-       "k": "stuck",
-       "label": "Theorem 1"
-      },
-      {
-       "id": "A3776.claim_18",
-       "k": "stuck",
-       "label": "Pseudoinverse quadratic form comparison"
-      },
-      {
-       "id": "A3776.claim_9",
-       "k": "stuck",
-       "label": "Lemma 9"
-      },
-      {
-       "id": "A3790.claim_1",
-       "k": "stuck",
-       "label": "Theorem 1"
-      },
-      {
-       "id": "A3790.claim_12",
-       "k": "stuck",
-       "label": "Theorem 12"
-      },
-      {
-       "id": "A3790.claim_18",
-       "k": "stuck",
-       "label": "Pseudoinverse quadratic form comparison"
-      },
-      {
-       "id": "A3790.claim_9",
-       "k": "stuck",
-       "label": "Lemma 9"
-      },
-      {
-       "id": "A3776.claim_10",
-       "k": "refuted_wait",
-       "label": "Proposition 10"
-      },
-      {
-       "id": "A3776.claim_11",
-       "k": "refuted_wait",
-       "label": "Lemma 11"
-      },
-      {
-       "id": "A3776.claim_13",
-       "k": "refuted_wait",
-       "label": "Section 5 final paragraph"
-      },
-      {
-       "id": "A3776.claim_5",
-       "k": "refuted_wait",
-       "label": "Lemma 5"
-      },
-      {
-       "id": "A3776.claim_6",
-       "k": "refuted_wait",
-       "label": "Corollary 6"
-      },
-      {
-       "id": "A3776.claim_7",
-       "k": "refuted_wait",
-       "label": "Lemma 7"
-      },
-      {
-       "id": "A3790.claim_10",
-       "k": "refuted_wait",
-       "label": "Proposition 10"
-      },
-      {
-       "id": "A3790.claim_11",
-       "k": "refuted_wait",
-       "label": "Lemma 11"
-      },
-      {
-       "id": "A3790.claim_13",
-       "k": "refuted_wait",
-       "label": "Section 5 final paragraph"
-      },
-      {
-       "id": "A3790.claim_20",
-       "k": "refuted_wait",
-       "label": "Effective resistance and spanning-tree edge probability"
-      },
-      {
-       "id": "A3790.claim_5",
-       "k": "refuted_wait",
-       "label": "Lemma 5"
-      },
-      {
-       "id": "A3790.claim_6",
-       "k": "refuted_wait",
-       "label": "Corollary 6"
-      },
-      {
-       "id": "A3790.claim_7",
-       "k": "refuted_wait",
-       "label": "Lemma 7"
-      },
-      {
-       "id": "A3776.claim_15",
-       "k": "proved",
-       "label": "Laplacian quadratic form and positive semidefiniteness"
-      },
-      {
-       "id": "A3776.claim_16",
-       "k": "proved",
-       "label": "Zero Laplacian form exactly for constant vectors"
-      },
-      {
-       "id": "A3776.claim_17",
-       "k": "proved",
-       "label": "Unbiased edge weights and Laplacian under resampling"
-      },
-      {
-       "id": "A3776.claim_19",
-       "k": "proved",
-       "label": "Laplacian eigenvalue comparison through Courant–Fischer"
-      },
-      {
-       "id": "A3776.claim_3",
-       "k": "proved",
-       "label": "Lemma 3"
-      },
-      {
-       "id": "A3776.claim_4",
-       "k": "proved",
-       "label": "Lemma 4"
-      },
-      {
-       "id": "A3790.claim_15",
-       "k": "proved",
-       "label": "Laplacian quadratic form and positive semidefiniteness"
-      },
-      {
-       "id": "A3790.claim_16",
-       "k": "proved",
-       "label": "Zero Laplacian form exactly for constant vectors"
-      },
-      {
-       "id": "A3790.claim_17",
-       "k": "proved",
-       "label": "Unbiased edge weights and Laplacian under resampling"
-      },
-      {
-       "id": "A3790.claim_3",
-       "k": "proved",
-       "label": "Lemma 3"
-      },
-      {
-       "id": "A3790.claim_4",
-       "k": "proved",
-       "label": "Lemma 4"
-      }
-     ],
-     "stages": [
-      0,
-      20,
-      7,
-      13,
-      11
-     ],
-     "todo": 0,
-     "wait": 40,
-     "done": 11,
      "act": false
     },
     {
