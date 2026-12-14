@@ -723,7 +723,7 @@ ATTACHED = re.compile(r'(?m)^\s*theorem\s+(refute|prove)_(claim_\d+)\b')
 # 只判定直接写出的目标；更复杂的等价形式交给 Lean 内核。
 _DIRECT_ATTACHED = re.compile(
     r'(?m)^\s*theorem\s+(?P<kind>refute|prove)_(?P<claim>claim_\d+)\s*:\s*'
-    r'(?P<negation>¬|Not\b)?\s*(?:(?P=claim)|\(\s*(?P=claim)\s*\))\s*:='
+    r'(?P<negation>¬|Not\b)?\s*(?:(?:Audit\.A\d+\.)?(?P=claim)|\(\s*(?:Audit\.A\d+\.)?(?P=claim)\s*\))\s*:='
 )
 
 
@@ -737,22 +737,38 @@ OPEN_MIN = 15        # open 要写清楚卡在哪一步，至少这么多字
 
 
 def package_problems(meta, src):
-    """提交前本地检查：每条命题要么在 Lean 里附 prove_claim_k / refute_claim_k，要么在 JSON 里写 open（证不出也找不到反例时卡在哪一步）；
-    整份提交至少要附带 1 条证明或反例（防止全空壳占位；允许难论文保留较多 open 供接力）。全部跳过（claims 为空）的不查。
+    """提交前本地检查：支持「先交纯陈述过审、冻结后再用 solve A<n> 批量补证明/反例」，也支持直接在 formalise 里附 prove_/refute_。
+    - 如果给某条显式写了 open，须至少 OPEN_MIN 字写清卡点；不写 open 也没附证明/反例则允许（先审陈述再证）。
+    - 附带的 prove_claim_k / refute_claim_k 目标极性写反时直接报错。
     CI 和 desk.py lean-check 都用这一份。"""
     claims = [c for c in meta.get('claims') or [] if isinstance(c, dict)]
     if not claims:
         return []
     done = {c for _, c in attached(src)}
-    left = [c for c in claims if c.get('name') not in done]
     p = []
-    bare = [str(c.get('name')) for c in left if len(str(c.get('open') or '').strip()) < OPEN_MIN]
-    if bare:
-        p.append(f'这些命题既没附 prove_/refute_，也没在 JSON 里写 open（至少 {OPEN_MIN} 字，写清楚证明卡在哪一步、'
-                 f'反例试过哪些）：{"、".join(bare[:20])}。每条都要给出证明、反例，或者写明 open')
-    if not done:
-        p.append(f'这份提交没有附带任何证明或反例（全部 {len(claims)} 条都是 open）：至少证明或证伪 1 条再交；'
-                 f'如果整篇都写不出忠实的 Lean 命题，请把 claims 写成 []、逐条写进 skipped')
+    short_open = [str(c.get('name')) for c in claims
+                  if c.get('name') not in done and c.get('open') is not None
+                  and 0 < len(str(c.get('open') or '').strip()) < OPEN_MIN]
+    if short_open:
+        p.append(f'这些命题写了 open 但太简略（至少 {OPEN_MIN} 字，写清楚证明卡在哪一步、反例试过哪些；'
+                 f'如果打算先审陈述再写证明，删掉 open 字段即可）：{"、".join(short_open[:20])}')
+    for m in _DIRECT_ATTACHED.finditer(_without_comments(src)):
+        kind, claim, negation = m.group('kind', 'claim', 'negation')
+        if kind == 'prove' and negation:
+            p.append(f'prove_{claim} 写成了否定类型 ¬ {claim}，若为反例请改名为 refute_{claim}')
+        elif kind == 'refute' and not negation:
+            p.append(f'refute_{claim} 写成了正向类型 {claim}，若为证明请改名为 prove_{claim}，若为反例请写 ¬ {claim}')
+    return p
+
+
+def batch_solution_problems(src):
+    """批量补交证明/反例（solve A<n>）的文本级预检：至少有一条 prove_claim_k / refute_claim_k，无重名，极性未写反。"""
+    extra = attached(src)
+    p = []
+    if not extra:
+        p.append('文件里没有找到 theorem prove_claim_k 或 theorem refute_claim_k（例如 theorem prove_claim_1 : Audit.A10.claim_1 := …）')
+    if len({c for _, c in extra}) != len(extra):
+        p.append('每条命题在同一个文件里最多附一个 prove_claim_k 或 refute_claim_k')
     for m in _DIRECT_ATTACHED.finditer(_without_comments(src)):
         kind, claim, negation = m.group('kind', 'claim', 'negation')
         if kind == 'prove' and negation:
@@ -873,6 +889,53 @@ def check_solution(n, goal, src, audit_modules, lsp_only=False, lsp_timeout=None
     if bad:
         return dict(ok=False, fault=False, module=module, errors=[f'用到了不允许的公理：{", ".join(bad)}'])
     return dict(ok=True, fault=False, module=module, errors=[], axioms=used, source=wrap(module, imports, body))
+
+
+def check_batch_solution(n, fid, src):
+    """批量证明/证伪（solve A<n>）：一个 Lean 文件里放多条 theorem prove_claim_k / theorem refute_claim_k，
+    一次编译核对全部目标类型（Audit.A<n>.claim_k 或 ¬ Audit.A<n>.claim_k）与标准公理。"""
+    module = f'Sub.S{n}'
+    audit_mod = f'Audit.{fid}'
+    problems = guard(src, allowed_audit={audit_mod}) + batch_solution_problems(src)
+    if problems:
+        return dict(ok=False, fault=False, module=module, errors=problems)
+    extra = attached(src)
+    imports, body = split_imports(src)
+    imports = list(dict.fromkeys(imports + [audit_mod]))
+    queries, goals = [], []
+    for kind, c in extra:
+        goal = f'¬ {audit_mod}.{c}' if kind == 'refute' else f'{audit_mod}.{c}'
+        goals.append(goal)
+        queries += [f'example : {goal} := {module}.{kind}_{c}', f'#print axioms {module}.{kind}_{c}']
+    wrapped = wrap(module, imports, body)
+    names = [f'{k}_{c}' for k, c in extra]
+
+    def verify_axioms(out):
+        axioms = _axioms(out)
+        bad = {nm: sorted(set(axioms.get(f'{module}.{nm}', ['?'])) - ALLOWED_AXIOMS) for nm in names}
+        bad = {nm: a for nm, a in bad.items() if a}
+        if bad:
+            return dict(ok=False, fault=False, module=module,
+                        errors=[f'{nm} 用到了不允许的公理：{", ".join(a)}' for nm, a in bad.items()])
+        return dict(ok=True, fault=False, module=module, errors=[], solved=[[k, c] for k, c in extra], source=wrapped)
+
+    if _lsp_enabled() and all(m == 'Mathlib' or m == audit_mod for m in imports):
+        ref_txt = body + '\n' + '\n'.join(goals)
+        inlined = _inline_audit_blocks([audit_mod], extra_refs=ref_txt,
+                                       target_by_mod={audit_mod: {c for _, c in extra}}, proof_body=body)
+        if inlined is not None:
+            lsp_body = f'{inlined}\n\nnamespace {module}\n\n{body.strip()}\n\nend {module}\n\n' + '\n'.join(queries) + '\n'
+            min_line = LSP_HEADER.count('\n') + inlined.count('\n') + 2
+            lsp_res = _lsp_check_body(lsp_body, min_err_line=min_line)
+            if lsp_res is not None:
+                ok, errors, out, slow = lsp_res
+                return verify_axioms(out) if ok else dict(ok=False, fault=slow, module=module, errors=errors)
+    if _lsp_enabled():
+        _ensure_oleans([audit_mod])
+    ok, errors, out, slow = compile_and_query(module, wrapped, queries, build=False)
+    if not ok:
+        return dict(ok=False, fault=slow, module=module, errors=errors)
+    return verify_axioms(out)
 
 
 def check_solutions_batch(items):

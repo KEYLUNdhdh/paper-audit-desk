@@ -266,15 +266,20 @@ class LeanCheckWithoutLean(unittest.TestCase):
 
 
     def test_package_checked_before_submitting(self):
-        """审计包规则在本地就查：没附证明、反例或 open 的命题直接报出来，不用交到 CI 才知道。"""
+        """陈述先行与 solve 本地检查：不附证明可过；写了过短 open 会报错；solve 缺 prove_/refute_ 会报错。"""
         with tempfile.TemporaryDirectory() as t:
             src = Path(t, 'c.lean')
             src.write_text('import Mathlib\n\ndef claim_1 : Prop := True\n\ndef claim_2 : Prop := True\n\n'
-                           'def claim_3 : Prop := True\n\ntheorem prove_claim_1 : claim_1 := trivial\n'
-                           'theorem prove_claim_2 : claim_2 := trivial\n', encoding='utf-8')
+                           'def claim_3 : Prop := True\n', encoding='utf-8')
             claims = [dict(name=f'claim_{i}', label=f'T{i}', original='x') for i in (1, 2, 3)]
             meta = Path(t, 'm.json')
+            # 纯陈述（0 证明、不写 open）本地通过，支持先审陈述再证
             meta.write_text(json.dumps(dict(claims=claims)), encoding='utf-8')
+            code, r = self.run_check('formalise', str(meta), str(src))
+            self.assertEqual((code, r['ok']), (0, True))
+            # 显式写了过短的 open 仍会报出来
+            claims[2]['open'] = '做不出'
+            meta.write_text(json.dumps(dict(claims=claims), ensure_ascii=False), encoding='utf-8')
             code, r = self.run_check('formalise', str(meta), str(src))
             self.assertEqual(code, 1)
             self.assertTrue(any('claim_3' in e and 'open' in e for e in r['errors']))
@@ -282,7 +287,17 @@ class LeanCheckWithoutLean(unittest.TestCase):
             meta.write_text(json.dumps(dict(claims=claims), ensure_ascii=False), encoding='utf-8')
             code, r = self.run_check('formalise', str(meta), str(src))
             self.assertEqual((code, r['ok']), (0, True))
-            src.write_text(src.read_text(encoding='utf-8').replace('prove_claim_1 : claim_1', 'prove_claim_1 : ¬ claim_1'),
+            # lean-check solve：缺 prove_/refute_ 报错，写对通过
+            bad_solve = Path(t, 'bad_solve.lean')
+            bad_solve.write_text('import Mathlib\ntheorem helper : True := trivial\n', encoding='utf-8')
+            code, r = self.run_check('solve', 'A10', str(bad_solve))
+            self.assertEqual(code, 1)
+            self.assertTrue(any('prove_claim_k' in e for e in r['errors']))
+            good_solve = Path(t, 'good_solve.lean')
+            good_solve.write_text('import Mathlib\nimport Audit.A10\ntheorem prove_claim_1 : Audit.A10.claim_1 := trivial\n', encoding='utf-8')
+            code, r = self.run_check('solve', 'A10', str(good_solve))
+            self.assertEqual((code, r['ok']), (0, True))
+            src.write_text(src.read_text(encoding='utf-8') + '\ntheorem prove_claim_1 : ¬ claim_1 := trivial\n',
                            encoding='utf-8')
             code, r = self.run_check('formalise', str(meta), str(src))
             self.assertEqual((code, r['ok'], r['compiled']), (1, False, False))

@@ -50,8 +50,11 @@ class FlowBase(unittest.TestCase):
                                            lambda n, src, claims: dict(ok=True, fault=False, errors=[]))
         self.fake_sol = mock.patch.object(lean_check, 'check_solution',
                                           lambda n, goal, src, mods: dict(ok=self.ok, fault=False, errors=[] if self.ok else ['Type mismatch']))
+        self.fake_batch = mock.patch.object(lean_check, 'check_batch_solution',
+                                            lambda n, fid, src: dict(ok=self.ok, fault=False, errors=[] if self.ok else ['Type mismatch']))
         self.fake_form.start()
         self.fake_sol.start()
+        self.fake_batch.start()
 
     def tearDown(self):
         mock.patch.stopall()
@@ -70,7 +73,7 @@ class FlowBase(unittest.TestCase):
                 return '\n'.join(lines)
             if cmd:
                 getattr(lean_desk, cmd)()
-            elif kind in ('formalise', 'prove', 'refute', 'equiv'):
+            elif kind in ('formalise', 'prove', 'refute', 'solve', 'equiv'):
                 lean_desk.check(self.out)
                 lean_desk.record(self.out)
             else:

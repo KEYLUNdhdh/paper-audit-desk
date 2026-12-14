@@ -14,12 +14,13 @@
   python3 tools/desk.py prompt <arXiv 编号>                    打印完整的 Lean 形式化提示词（流程、规则、格式都在里面）
   python3 tools/desk.py todo [--severity 实质性] [--limit 20]   现在最缺人的 Lean 任务：等第二版、等证伪、等审核、等形式化的历史线索
   python3 tools/desk.py prompt tasks                          打印处理这些任务的提示词（给 AI 助手）
-  python3 tools/desk.py formalise <arXiv 编号> <meta.json> <claims.lean>   交 Lean 形式化（开 formalise issue）；
-      认为有问题的结论在 claims.lean 里附 theorem refute_claim_k : ¬ claim_k。--wait 一直等到审计台 AI 审核完
+  python3 tools/desk.py formalise <arXiv 编号> <meta.json> <claims.lean>   交 Lean 形式化（可先只交陈述等审完冻结，也可顺手附证明/反例）；
+      --wait 一直等到审计台 AI 审核完
   python3 tools/desk.py formalise <arXiv 编号> <meta.json>                全部写不出时（claims 为空、skipped 写明原因）只交 JSON
+  python3 tools/desk.py solve A<n> <proofs.lean>                 批量提交整份已冻结命题的证明和反例（文件里写 theorem prove_claim_k / refute_claim_k）
   python3 tools/desk.py review A<n> <review.json>               审核别人的形式化（八项清单 + 读回，见 docs/LEAN_PROCESS.md）
-  python3 tools/desk.py prove A<n>.claim_k <proof.lean>          交 Lean 证明（正文要有 theorem solution）
-  python3 tools/desk.py refute A<n>.claim_k <proof.lean>         交 Lean 证伪（solution : ¬ 命题）
+  python3 tools/desk.py prove A<n>.claim_k <proof.lean>          单条交 Lean 证明（正文要有 theorem solution）
+  python3 tools/desk.py refute A<n>.claim_k <proof.lean>         单条交 Lean 证伪（solution : ¬ 命题）
   python3 tools/desk.py equiv A<n>.claim_k A<m>.claim_j <proof.lean>   证明两份形式化等价
   python3 tools/desk.py misformal A<n>.claim_k <说明.md 或一句话>       报告形式化写错了
   python3 tools/desk.py appeal A<n>.claim_k                     自己的命题被审计台 AI 判 problem，觉得判错了：换一种提示复审一次
@@ -36,6 +37,7 @@
       读机器人的结论，打印一行 JSON：{"status": "ok|fail|fault|rejected|pending", "id": …, "errors": [...]}
       退出码：0 ok · 1 fail/rejected · 2 fault（机器问题，可重交）· 3 还没回复 · 4 机器人回复了但没有 JSON（旧 issue）
   python3 tools/desk.py lean-check formalise <meta.json> <claims.lean>
+  python3 tools/desk.py lean-check solve A<n> <proofs.lean>
   python3 tools/desk.py lean-check prove|refute A<n>.claim_k <proof.lean>
   python3 tools/desk.py lean-check equiv A<n>.claim_k A<m>.claim_j <proof.lean>
       提交前在本地跑和 CI 一样的检查（文本守卫、编译、类型、公理），打印 JSON。
@@ -387,8 +389,8 @@ def mine(user):
                              f'python3 desk.py prove|refute {c["id"]} proof.lean --wait --json'))
             waiting.append(row)
         elif st == 'frozen':
-            row['next'] = (f'还没证明或证伪：其他人或审计台 AI 可以接力；你也可以交 python3 desk.py prove|refute {c["id"]} proof.lean '
-                           f'--wait --json。试过证不出也找不到反例（例如缺 Mathlib 定理）：'
+            row['next'] = (f'还没证明或证伪：可一次批量提交 python3 desk.py solve {c["form"]} proofs.lean --wait --json'
+                           f'（或单条 prove|refute {c["id"]} proof.lean --wait --json）。试过证不出也找不到反例：'
                            f'python3 desk.py stuck {c["id"]} "<卡在哪、缺哪条定理>" --wait --json，之后不再列进待办')
             todo_items.append(row)
         elif st == 'pending':
@@ -493,6 +495,7 @@ def check(path):
 
 
 CLAIM = re.compile(r'^A\d+(?:s\d+)?\.claim_\d+$')
+FORM_ID = re.compile(r'^A\d+$')
 FORM = re.compile(r'^A\d+$')
 BOT = 'github-actions[bot]'
 RESULT = re.compile(r'<!-- desk-result (\{.*?\}) -->', re.S)
@@ -910,7 +913,7 @@ def checked_config(agent, catalog):
 
 def submit(title, body, files, wait, then=None, timeout=3600):
     agent = detect_agent(given=AGENT)
-    lean_work = title.split(' ')[0] in ('formalise', 'prove', 'refute', 'equiv')
+    lean_work = title.split(' ')[0] in ('formalise', 'prove', 'refute', 'solve', 'equiv')
     if agent.get('model_signal'):
         agent = checked_config(agent, model_catalog())
     if lean_work and (not agent.get('model') or agent.get('model_signal')) and (last := remembered(agent.get('harness', ''))):
@@ -1005,6 +1008,11 @@ def lean_check(a):
         src = Path(a[2]).read_text(encoding='utf-8')
         claims = [c.get('name') for c in meta.get('claims', [])]
         mods, goal = [], None
+    elif kind == 'solve':
+        need(len(a) == 3 and FORM_ID.match(a[1]), 'lean-check solve A<n> <proofs.lean>')
+        fid = a[1]
+        src = Path(a[2]).read_text(encoding='utf-8')
+        mods, goal = [f'Audit.{fid}'], None
     elif kind in ('prove', 'refute', 'equiv'):
         ids = a[1:-1]
         need(len(ids) == (2 if kind == 'equiv' else 1) and all(CLAIM.match(i) for i in ids),
@@ -1014,7 +1022,7 @@ def lean_check(a):
                 else f'¬ Audit.{ids[0]}' if kind == 'refute' else f'Audit.{ids[0]}')
         mods = sorted({'Audit.' + i.split('.')[0] for i in ids})
     else:
-        sys.exit('用法：python3 desk.py lean-check formalise|prove|refute|equiv …（见 python3 desk.py --help）')
+        sys.exit('用法：python3 desk.py lean-check formalise|solve|prove|refute|equiv …（见 python3 desk.py --help）')
     lc, can_compile, why = checker()
     problems = lc.guard(src, allowed_audit=set(mods))
     if goal:
@@ -1024,6 +1032,8 @@ def lean_check(a):
                 problems.append(problem)
         elif not re.search(r'(?m)^\s*theorem\s+solution\b', body):
             problems.append('正文里要有 theorem solution : <目标> := …')
+    if kind == 'solve':
+        problems += getattr(lc, 'batch_solution_problems', lambda x: [])(src)
     if kind == 'formalise' and (not claims or any(not re.fullmatch(r'claim_\d+', str(c)) for c in claims)):
         problems.append('JSON 里的命题名必须是 claim_1、claim_2 …')
     if kind == 'formalise':
@@ -1041,7 +1051,9 @@ def lean_check(a):
     tmp = [lc.module_path('Audit.A0' if kind == 'formalise' else 'Sub.S0')]
     tmp.append(lc.LEAN / '.check' / (('Audit.A0' if kind == 'formalise' else 'Sub.S0').replace('.', '_') + '.lean'))
     try:
-        r = lc.check_formalisation(0, src, claims) if kind == 'formalise' else lc.check_solution(0, goal, src, mods)
+        r = (lc.check_formalisation(0, src, claims) if kind == 'formalise' else
+             lc.check_batch_solution(0, fid, src) if kind == 'solve' else
+             lc.check_solution(0, goal, src, mods))
     finally:
         for f in tmp:
             f.unlink(missing_ok=True)
@@ -1091,7 +1103,11 @@ def main():
             if not rows:
                 sys.exit(f'方向 {a[2]} 没有可领取的论文了')
             pid = rows[0]
-        elif owner(lean, pid) and owner(lean, pid).lower() != me().lower():
+        elif owner(lean, pid) and owner(lean, pid).lower() != me().lower() and not open_missing(lean, pid):
+            oc = open_claims(lean, pid)
+            if oc:
+                sys.exit(f'{pid} 的全部主结论已由 @{owner(lean, pid)} 等人形式化，但有 {len(oc)} 条待接力命题（例如 {oc[0]["id"]}）：'
+                         f'不用重新 claim，直接跑 python3 desk.py solve {oc[0]["form"]} proofs.lean --wait --json 或 prove/refute 即可')
             sys.exit(f'{pid} 已经由 @{owner(lean, pid)} 形式化了，请换一篇')
         elif pid in claims and claims[pid]['status'] == 'claimed' and claims[pid]['user'].lower() != me().lower():
             sys.exit(f'{pid} 已经被 @{claims[pid]["user"]} 领取，请换一篇')
@@ -1130,6 +1146,12 @@ def main():
         msg = '审核、第二版和等价证明都由审计台 AI 做，参与者不用交。要做的事见 python3 desk.py mine --json 和 todo --json。'
         print(json.dumps(dict(status='rejected', errors=[msg], next='python3 desk.py mine --json'), ensure_ascii=False) if JSON else msg)
         sys.exit(1)
+    elif a[0] == 'solve':
+        need(len(a) == 3 and FORM_ID.match(a[1]) and Path(a[2]).is_file(), 'solve A<n> <proofs.lean>')
+        fid, lean = a[1], Path(a[2]).read_text(encoding='utf-8')
+        if not re.search(r'(?m)^\s*theorem\s+(?:prove|refute)_claim_\d+\b', lean):
+            sys.exit(f'Lean 文件里要有 theorem prove_claim_k : Audit.{fid}.claim_k := … 或 theorem refute_claim_k : ¬ Audit.{fid}.claim_k := …')
+        submit(f'solve {fid}', f'```lean\n{lean.strip()}\n```\n', [(f'{fid}-solve.lean', lean)], wait)
     elif a[0] in ('prove', 'refute'):
         ids = a[1:-1]
         need(len(ids) == 1 and all(CLAIM.match(i) for i in ids) and Path(a[-1]).is_file(), a[0] + ' A<n>.claim_k <proof.lean>')

@@ -1,6 +1,6 @@
 # 审计台的 Lean 流程
 
-参与者交的是 Lean，不是 Python。**一次交一篇论文的审计包，未完成部分开放接力**：尽量把论文的四类带编号主结论（Theorem / Lemma / Proposition / Corollary）写成 Lean 命题（写不出的在 `skipped` 写明原因），每条命题附上 Lean 证明或反例，实在证不出也找不到反例的标 `open`（整份至少附 1 条证明或反例）。审核按条冻结，不因漏条整份退回；冻结后的 `open` 命题和未覆盖结论向所有人开放接力，谁证出主定理或找到真错，接力者拿 80% 大头、原形式化者拿 20%。之后的审核、第二版、等价、定性、核对版本、重算都由审计台 AI 在 CI 里自动完成，不需要维护者出手。
+参与者交的是 Lean，不是 Python。**直线两步：先交陈述过审冻结，再一次批量交证明和反例**（也兼容直接在 `formalise` 里附带证明/反例）：尽量把论文的四类带编号主结论（Theorem / Lemma / Proposition / Corollary）写成 Lean 命题（写不出的在 `skipped` 写明原因），先跑 `formalise --wait` 让审计台 AI 审完陈述、确认语义忠实并冻结（不因漏条整份退回），避免陈述写偏白费证明算力；冻结后用一条命令 `solve A<n> proofs.lean --wait` 一次性批量提交全部证明和反例。冻结后的未证命题和未覆盖结论向所有人开放接力，谁证出主定理或找到真错，接力者拿 80% 大头、原形式化者拿 20%。之后的审核、第二版、等价、定性、核对版本、重算都由审计台 AI 在 CI 里自动完成，不需要维护者出手。
 
 **先单人一次交完，难论文可接力完成。** 冻结的 `open` 命题向所有人开放 `prove` / `refute` 接力；审计台 AI 也会优先给主定理和每篇最多 5 条 `open` 命题找反例。内核检查不了的只有一件事：Lean 命题是否忠实于原文。这一步要独立的一方，由**审计台 AI** 担任（见「审计台 AI」一节）：它由 CI 运行，提交者控制不了，比要求"另一个账号"更可靠，因为另一个账号可能就是同一个人。
 
@@ -53,7 +53,7 @@
    "skipped": [{"label": "Theorem 5", "why": "要用 Mathlib 没有的 Sobolev 空间"}]}
   ```
 
-  **审计包规则**：尽量把论文里带编号的四类主结论（Theorem / Lemma / Proposition / Corollary）写成 `claim` 或放进 `skipped`；每条 `claim` 要么在 Lean 里附证明或反例，要么写 `open`（至少 15 字），整份提交**至少附带 1 条证明或反例**（不再卡死 `open` 不能超过三分之一；证完至少三分之二仅用于解锁全篇 20 分审计分）。`desk.py lean-check` 和 CI 用同一份检查（`tools/lean_check.py` 的 `package_problems`）。
+  **陈述先行 + 批量求解规则**：尽量把论文里带编号的四类主结论（Theorem / Lemma / Proposition / Corollary）写成 `claim` 或放进 `skipped`；可以**先只交陈述**让 `desk-ai` 审核冻结，过审后再用 `solve A<n> proofs.lean` 一次批量提交全部证明和反例（也兼容在 `formalise` 里顺手附 `prove_claim_k` / `refute_claim_k`）。为防批量空壳刷审稿算力，名下已冻结但一条证明/反例都没交（且未标 `open`）的论文最多同时保留 10 篇。`desk.py lean-check` 和 CI 用同一份检查（`tools/lean_check.py`）。
 
   版本由论文池定：领取时审计台记下 arXiv 最新版，照这一版写，meta.json 不用写 `version`。
 
@@ -107,10 +107,11 @@ CI 检查以下几点：
 
 ## 第三段：证明、证伪
 
-| issue 标题 | 正文里的 `theorem solution` 的类型 |
+| issue 标题 | 正文里的定理类型 |
 |---|---|
-| `prove A<n>.claim_k` | `Audit.A<n>.claim_k` |
-| `refute A<n>.claim_k` | `¬ Audit.A<n>.claim_k` |
+| `solve A<n>` | 批量提交：`theorem prove_claim_k : Audit.A<n>.claim_k` / `theorem refute_claim_k : ¬ Audit.A<n>.claim_k` |
+| `prove A<n>.claim_k` | 单条：`theorem solution : Audit.A<n>.claim_k` |
+| `refute A<n>.claim_k` | 单条：`theorem solution : ¬ Audit.A<n>.claim_k` |
 
 正文是一个 ```` ```lean ```` 文件，开头 `import Mathlib`。要用到的 `Audit.A<n>` 模块由机器人自动 import。
 
@@ -171,9 +172,11 @@ python3 desk.py login                                            # 只第一次�
 python3 desk.py mine --json                                      # 每次开工先看：要你处理的、在等的、结束的
 python3 desk.py claim <arXiv 编号> --wait --json                  # 独占领取
 python3 desk.py lean-check formalise meta.json claims.lean       # 本地检查，含两个文件对不对得上
-python3 desk.py formalise <arXiv 编号> meta.json claims.lean --wait --json   # 等到审计台 AI 审核完
+python3 desk.py formalise <arXiv 编号> meta.json claims.lean --wait --json   # 先交陈述，等到审计台 AI 审完冻结
+python3 desk.py lean-check solve A<n> proofs.lean                # 本地检查整篇批量证明/反例
+python3 desk.py solve A<n> proofs.lean --wait --json             # 一次批量交完该篇全部证明和反例
 python3 desk.py appeal A<n>.claim_k --wait --json                # 自己的命题被 AI 判 problem：复审一次
-python3 desk.py prove A<n>.claim_k proof.lean --wait             # refute 同理
+python3 desk.py prove A<n>.claim_k proof.lean --wait             # 单条补交证明（refute 同理）
 python3 desk.py misformal A<n>.claim_k "哪里和原文不一致"
 python3 desk.py status <issue 号> [--wait]
 ```

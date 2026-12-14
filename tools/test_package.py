@@ -37,24 +37,24 @@ def body(m, src):
 class Rule(unittest.TestCase):
     """lean_check.package_problems：CI 和 desk.py lean-check 共用。"""
 
-    def test_every_claim_needs_proof_refutation_or_open(self):
+    def test_statement_first_without_proofs_or_open_is_allowed(self):
         self.assertEqual(lean_check.package_problems(meta(), LEAN + PROVE_1 + REFUTE_2), [])
-        p = lean_check.package_problems(meta(open3=None), LEAN + PROVE_1 + REFUTE_2)
-        self.assertTrue(any('claim_3' in x and 'open' in x for x in p))
+        # 先交纯陈述过审（不附证明也不写 open）直接放行
+        self.assertEqual(lean_check.package_problems(meta(open3=None), LEAN), [])
+        self.assertEqual(lean_check.package_problems(meta(open3=None), LEAN + PROVE_1 + REFUTE_2), [])
 
     def test_open_must_say_where_it_got_stuck(self):
         p = lean_check.package_problems(meta(open3='做不出'), LEAN + PROVE_1 + REFUTE_2)
         self.assertTrue(any('claim_3' in x for x in p))
 
-    def test_allows_many_open_but_requires_at_least_one_solution(self):
-        m = meta()
-        m['claims'][1]['open'] = OPEN_3
-        # 2/3 都是 open，只要至少附了 1 条证明或反例就放行（不再卡死 1/3 上限）
-        self.assertEqual(lean_check.package_problems(m, LEAN + PROVE_1), [])
-        # 全部都是 open（0 条证明和反例）：拒收，防空壳占位
-        m['claims'][0]['open'] = OPEN_3
-        p = lean_check.package_problems(m, LEAN)
-        self.assertTrue(any('至少证明或证伪 1 条' in x for x in p))
+    def test_batch_solution_problems_checks_presence_dups_and_polarity(self):
+        self.assertTrue(any('没有找到' in x for x in lean_check.batch_solution_problems('import Mathlib\n')))
+        dup = 'import Mathlib\ntheorem prove_claim_1 : True := trivial\ntheorem refute_claim_1 : ¬ False := by simp\n'
+        self.assertTrue(any('最多附一个' in x for x in lean_check.batch_solution_problems(dup)))
+        rev = 'import Mathlib\ntheorem prove_claim_1 : ¬ Audit.A10.claim_1 := by trivial\n'
+        self.assertTrue(any('否定类型' in x for x in lean_check.batch_solution_problems(rev)))
+        good = 'import Mathlib\ntheorem prove_claim_1 : Audit.A10.claim_1 := by trivial\ntheorem refute_claim_2 : ¬ Audit.A10.claim_2 := by trivial\n'
+        self.assertEqual(lean_check.batch_solution_problems(good), [])
 
     def test_all_skipped_is_not_checked(self):
         self.assertEqual(lean_check.package_problems(dict(claims=[], skipped=[dict(label='T1', why='x')]), ''), [])
@@ -143,8 +143,39 @@ class Flow(base.FlowBase):
     PACKAGE = True
     sweep = ai.OneShot.sweep
 
-    def test_incomplete_package_is_rejected_before_any_ai(self):
-        out = self.act('formalise 2501.00001', body(meta(open3=None), LEAN + PROVE_1 + REFUTE_2), 'alice', 10)
+    def test_statement_first_then_batch_solve_straight_line(self):
+        # 第一步：先只交纯陈述（0 证明、不写 open）→ 审核冻结后 next 直接指向 solve A10
+        out = self.act('formalise 2501.00001', body(meta(open3=None), LEAN), 'alice', 10)
+        self.assertIn('"status": "ok"', out)
+        cov = dict(results=['Theorem 1', 'Lemma 2', 'Lemma 3'], missing=[])
+        model = ai.Model(review={f'claim_{i}': ai.REVIEW_OK for i in (1, 2, 3)}, coverage=cov)
+        _, notes = self.sweep(model, limits=dict(second=0, judge=0, hunt=0))
+        self.assertEqual([self.claim(f'A10.claim_{i}')['status'] for i in (1, 2, 3)], ['frozen'] * 3)
+        msg = next(n['text'] for n in notes if n['issue'] == 10)
+        self.assertIn('solve A10 proofs.lean', msg)
+        # 第二步：用 solve A10 一次批量交完 prove_claim_1 + refute_claim_2（无需一条一个 issue）
+        proofs = ('```lean\nimport Mathlib\nimport Audit.A10\n'
+                  'theorem prove_claim_1 : Audit.A10.claim_1 := by trivial\n'
+                  'theorem refute_claim_2 : ¬ Audit.A10.claim_2 := by trivial\n```')
+        out2 = self.act('solve A10', proofs, 'alice', 20)
+        self.assertIn('"status": "ok"', out2)
+        self.assertIn('批量证明/证伪通过', out2)
+        self.assertEqual(self.claim('A10.claim_1')['status'], 'proved')
+        self.assertEqual(self.claim('A10.claim_2')['status'], 'refuted')
+        self.assertEqual(self.claim('A10.claim_3')['status'], 'frozen')
+        self.assertEqual(self.claim('A10.claim_1')['result']['module'], 'Sub.S20')
+        # 重复提交已解决的命题会被 precheck 拒收
+        out3 = self.act('solve A10', proofs, 'bob', 21)
+        self.assertIn('"status": "rejected"', out3)
+        self.assertIn('已经被证明', out3)
+        # 别人也可以用 solve A10 接力剩余的 frozen 命题
+        relay = '```lean\nimport Mathlib\nimport Audit.A10\ntheorem prove_claim_3 : Audit.A10.claim_3 := by trivial\n```'
+        out4 = self.act('solve A10', relay, 'bob', 22)
+        self.assertIn('"status": "ok"', out4)
+        self.assertEqual((self.claim('A10.claim_3')['status'], self.claim('A10.claim_3')['result']['user']), ('proved', 'bob'))
+
+    def test_short_open_is_rejected_before_any_ai(self):
+        out = self.act('formalise 2501.00001', body(meta(open3='太难'), LEAN + PROVE_1 + REFUTE_2), 'alice', 10)
         self.assertIn('claim_3', out)
         self.assertIn('"status": "rejected"', out)
         self.assertEqual(lean_desk.state()['forms'], {})

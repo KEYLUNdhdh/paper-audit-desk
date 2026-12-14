@@ -382,3 +382,15 @@ class QualityGate(unittest.TestCase):
         n, bad = ci.quality(dict(claims=claims, forms={}), 'w')
         self.assertEqual((n, bad), (12, 6))       # big 占 5 + p2 占 1 + ok 占 6；6/12 未超过一半
         self.assertIsNone(ci.quality_gate(dict(claims=claims, forms={}), 'w', 'new'))
+
+    def test_unsolved_statement_cap_blocks_spam_not_normal_flow(self):
+        forms = {f'A{i}': dict(id=f'A{i}', paper=f'p{i}', user='w', package=True) for i in range(10)}
+        claims = {f'A{i}.claim_1': dict(id=f'A{i}.claim_1', form=f'A{i}', paper=f'p{i}', user='w', status='frozen', reviews=[])
+                  for i in range(10)}
+        lean = dict(forms=forms, claims=claims)
+        msg = ci.quality_gate(lean, 'w', 'new')
+        self.assertIsNotNone(msg)
+        self.assertIn('solve ', msg)
+        # 其中一篇交了证明后降到 9 篇（< 10），立刻放行
+        lean['claims']['A0.claim_1']['status'] = 'proved'
+        self.assertIsNone(ci.quality_gate(lean, 'w', 'new'))
