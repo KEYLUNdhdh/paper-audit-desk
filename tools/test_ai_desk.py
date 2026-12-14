@@ -1905,6 +1905,99 @@ class ReliabilityAndFastSharding(base.FlowBase):
         self.assertEqual(seen_rev, ['strong', 'strong', 'peer'])
         self.assertEqual(seen_trial, ['backup', 'backup', 'backup_alt'])
 
+    def test_auto_equiv_source_passes_guard_and_short_circuits_llm(self):
+        ai_desk.reset_providers()
+        ai_desk.CALLS.clear()
+        a_src = 'import Mathlib\ndef myHelper (x : Nat) := x + 1\ndef claim_1 : Prop := myHelper 0 = 1\n'
+        b_src = 'import Mathlib\nabbrev altHelper (x : Nat) := x + 1\ndef claim_1 : Prop := altHelper 0 = 1\n'
+        src = ai_desk._auto_equiv_source('Audit.A10', 'claim_1', 'Audit.A10s1', a_src, b_src)
+        self.assertEqual(lean_check.guard(src, allowed_audit={'Audit.A10', 'Audit.A10s1'}), [])
+        self.assertIn('set_option maxHeartbeats 150000 in', src)
+        self.assertIn('Audit.A10.myHelper', src)
+        self.assertIn('Audit.A10s1.altHelper', src)
+
+        # 构造两道待证等价命题：claim_1 走零 LLM 确定性 tactic 秒过，claim_2 自动失败再落到 LLM
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 91)
+        s = lean_desk.state()
+        for k in (1, 2):
+            sid = f'A91s{k}'
+            p = lean_check.module_path(f'Audit.{sid}')
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(f'import Mathlib\nnamespace Audit.{sid}\ndef claim_1 : Prop := True\nend Audit.{sid}\n', encoding='utf-8')
+            s['forms'][sid] = dict(id=sid, paper='2501.00001', version='v2', user=lean_desk.AI_USER, second_of=f'A91.claim_{k}')
+        llm_prompts = []
+
+        def fake_ask(prompt):
+            llm_prompts.append(prompt)
+            return '```lean item_1\nimport Mathlib\nimport Audit.A91\nimport Audit.A91s2\ntheorem solution : Audit.A91.claim_2 ↔ Audit.A91s2.claim_1 := by rfl\n```'
+
+        def fake_check_sol(n, goal, code, mods):
+            # 只有 claim_1 的自动证明通过；claim_2 的自动证明返回失败，手写证明才通过
+            if 'set_option maxHeartbeats 150000 in' in code:
+                return dict(ok=('claim_1 ↔' in goal), errors=[] if 'claim_1 ↔' in goal else ['auto failed'])
+            return dict(ok=True, errors=[])
+
+        def fake_check_batch(items):
+            return dict(ok=True, errors=[])
+
+        items = [('A91.claim_1', 'A91s1', ''), ('A91.claim_2', 'A91s2', '')]
+        solved = ai_desk._run_equiv_batch(s, items, [fake_ask], check_sol_batch=fake_check_batch, check_sol=fake_check_sol, auto_equiv=True)
+        self.assertEqual(sorted(solved), ['A91.claim_1', 'A91.claim_2'])
+        self.assertTrue(solved['A91.claim_1'].get('auto'))
+        self.assertEqual(solved['A91.claim_1']['attempts'], 0)
+        self.assertEqual(ai_desk.CALLS.get('auto_equiv'), 1)
+        # LLM 只收到未解的 claim_2，没为 claim_1 花一分钱
+        self.assertEqual(len(llm_prompts), 1)
+        self.assertNotIn('A91.claim_1', llm_prompts[0])
+        self.assertIn('A91.claim_2', llm_prompts[0])
+
+    def test_provider_concurrency_cap_spills_to_peer_without_failures(self):
+        ai_desk.reset_providers()
+        ai_desk.CALLS.clear()
+        entered = threading.Event()
+        release = threading.Event()
+        seen = []
+
+        def fake_call(provider, prompt, effort='high'):
+            seen.append(provider)
+            if provider == 'strong':
+                entered.set()
+                release.wait(timeout=2.0)
+            return provider
+
+        env = {'BACKUP_API_KEY': 'b', 'STRONG_MODEL': 'qwen4-max', 'PEER_MODEL': 'glm-5.4',
+               'DESK_AI_PROVIDER_CONCURRENCY': 'strong=1,peer=1'}
+        res_holder = []
+        with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, env):
+            t = threading.Thread(target=lambda: res_holder.append(ai_desk._call_order(['strong', 'peer'], 'p1', profile='equiv')))
+            t.start()
+            self.assertTrue(entered.wait(timeout=2.0))
+            # strong 的 1 个并发槽已满：第二个调用直接零等待溢出到 peer，且不记 strong_failed
+            got2 = ai_desk._call_order(['strong', 'peer'], 'p2', profile='equiv')
+            release.set()
+            t.join(timeout=2.0)
+        self.assertEqual(got2, 'peer')
+        self.assertEqual(res_holder, ['strong'])
+        self.assertNotIn('strong_failed', ai_desk.CALLS)
+
+    def test_group_seconds_splits_equiv_tries_0_fast_and_tries_1_strong(self):
+        s = dict(
+            forms={'A1': dict(id='A1', paper='2501.00001', version='v1'),
+                   **{f'A1s{i}': dict(id=f'A1s{i}', paper='2501.00001', version='v1') for i in range(1, 8)}},
+            claims={},
+        )
+        claims = []
+        for i in range(1, 6):
+            claims.append(dict(id=f'A1.claim_{i}', form='A1', paper='2501.00001', ai_equiv=dict(tries=0)))
+        for i in range(6, 9):
+            claims.append(dict(id=f'A1.claim_{i}', form='A1', paper='2501.00001', ai_equiv=dict(tries=1)))
+        # 第 8 条还没有第二版，应独立成新写第二版组
+        s['forms'].pop('A1s8', None)
+        chunks = ai_desk.group_seconds(s, claims, batch_size=8)
+        sizes = [(len(g), (g[0].get('ai_equiv') or {}).get('tries', 0), lean_desk.second_id(g[0]['id']) in s['forms']) for g in chunks]
+        # tries==0 的 5 条按 EQUIV_FAST_BATCH=4 拆成 4 + 1；tries==1 的 2 条按 EQUIV_BATCH=2 打包为 2；缺第二版的 1 条独立
+        self.assertEqual(sizes, [(4, 0, True), (1, 0, True), (2, 1, True), (1, 1, False)])
+
 
 
 

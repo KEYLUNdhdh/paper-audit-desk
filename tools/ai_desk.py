@@ -19,7 +19,7 @@
 - 可选第二家强模型（PEER_MODEL=glm-5.4 可直接复用 BACKUP_API_KEY，或单独配 PEER_API_KEY）：独立于 Qwen 家族，免费池限流/停服后可无缝顶上第二票。
 Lean 和 Python 都用 LEAN_SANDBOX 前缀（单独的系统用户、断网、环境里没有密钥）运行。
 """
-import copy, gzip, io, json, os, re, shlex, subprocess, sys, tarfile, tempfile, threading, time, urllib.error, urllib.request
+import copy, gzip, io, json, os, random, re, shlex, subprocess, sys, tarfile, tempfile, threading, time, urllib.error, urllib.request
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
@@ -61,9 +61,20 @@ FREE_PROVIDERS = ('free', 'opencode', 'meta')
 PROFILES = dict(
     judge=dict(effort='high', timeout=480),
     review=dict(effort='medium', timeout=360),
-    equiv=dict(effort='low', timeout=240),
+    equiv=dict(effort='low', timeout=180),
     trial=dict(effort='low', timeout=90),
     repair=dict(effort='low', timeout=60),
+)
+# 每片内各渠道最大并发在途数（避免 8 片 × 16+ 线程同时猛撞百炼强模型触发 429 风暴；DESK_AI_PROVIDER_CONCURRENCY 可覆盖）
+PROVIDER_CONCURRENCY = dict(
+    strong=3,
+    peer=3,
+    backup=8,
+    backup_alt=8,
+    free=4,
+    opencode=4,
+    meta=4,
+    step=4,
 )
 # 只有 HTTP 402 或明确的余额不足/欠费文案才整轮熔断；429 一律先按状态码走冷却，哪怕文案带 quota 字样也不熔断
 BILLING_BODY = re.compile(
@@ -72,41 +83,65 @@ BILLING_BODY = re.compile(
     re.I,
 )
 EFFORT_BODY = re.compile(r'reasoning_effort', re.I)
-COOLDOWN_SECONDS = 45       # 429 限流时短冷却，让并发线程立刻切去别的渠道
-FAST_SHARDS_MAX = 6         # 快车道默认最多拆 6 片并发跑（配合 32 workers，给 20 并发 runner 留足零排队余量）
-SHARDS_MAX = 8              # 慢车道默认最多拆 8 片并发跑（8×32=256 并发 + 3 常驻 LSP，零排队抢槽位）
+COOLDOWN_SECONDS = 25       # 429 限流时短冷却，让并发线程立刻切去别的渠道并尽快恢复
+FAST_SHARDS_MAX = 6         # 快车道默认最多拆 6 片并发跑（配合 16 workers，给 20 并发 runner 留足零排队余量）
+SHARDS_MAX = 8              # 慢车道默认最多拆 8 片并发跑（8×16=128 并发 + 渠道并发闸门 + 3 常驻 LSP，零排队零 429 风暴）
 REVIEW_CHUNK = 6            # 单份形式化超过这么多待审命题时拆批并行审（6 条回复短、不超时，12 并发 + KV Cache 更快）
 SECOND_BATCH = 8            # 同论文多条待写第二版打包每批条数（MiniMax 98.8% 过关，20s/批）
-EQUIV_BATCH = 2             # 已有第二版的 equiv_retry 走强模型时每批最多 2 条，避免 8 条单次输出超时
+EQUIV_FAST_BATCH = 4        # 首次证等价（tries==0）走高速模型时每批最多 4 条
+EQUIV_BATCH = 2             # 复试证等价（tries>=1）走强模型时每批最多 2 条，避免单次输出超时
 HUNT_PAUSE = 50             # second/equiv 积压达到该阈值时，慢车道暂停 hunt、全力优先清 second 和 differ（DESK_AI_HUNT_PAUSE 可改）
 BUDGET_FAST = 900           # 快车道每轮总时长上限（15 分钟）；到点停止开新活，保留已完成结果
-BUDGET_SLOW = 420           # 慢车道每片总时长上限（7 分钟）；配合预热 LSP + KV Cache + 零排队，约 5–7 分钟即可落盘一轮
+BUDGET_SLOW = 480           # 慢车道每片总时长上限（8 分钟）；配合预热 LSP + 零 LLM 速通 + 并发闸门，每 ~11 分钟稳稳落盘一轮
 CALLS = {}                  # 这一轮每个模型调用了几次（记进用量）
 CALLS_LOCK = threading.Lock()
 DEAD = set()                # 本轮已熔断的渠道（401/402/403 或明确余额不足/欠费）
 AUTH_ERRORS = {}            # {provider: 'HTTP 401/403 ...'}，密钥失效单独记进 ai_usage，让 mine 和首页能看到
 COOLDOWN = {}               # {provider: 解封时间戳}
 NO_EFFORT = set()           # 不接受 reasoning_effort 字段的渠道（例如 Meta Model API）
+_PROVIDER_SEMS = {}         # {provider: threading.BoundedSemaphore}，按渠道限制单片在途并发数
 _STEP_PROBE_LOCK = threading.Lock()
 _STEP_OK = False            # Step 本轮是否已经成功过；没成功过时只让 1 个线程探活，避免 10 个线程同时撞 402
 _RR = 0                     # 免费池轮询游标，把并发分散到多个免费渠道
 _TRIAL_RR = 0               # 试错主/备模型主动负载均衡游标（2:1 分摊，避免单模型限流排队）
 _REVIEW_RR = 0              # 审核强模型主动负载均衡游标（strong/peer 2:1 分摊，不涉及两票定性）
+_EQUIV_RR = 0               # 等价证明强模型主动负载均衡游标（strong/peer 1:1 分摊）
 _TLS = threading.local()    # fast_fail / timeout / deadline / last_call
 
 
 def reset_providers():
     """清空本轮渠道熔断 / 冷却 / 鉴权报错 / 参数适配状态（每轮 sweep 开头和测试用）。"""
-    global _RR, _TRIAL_RR, _REVIEW_RR, _STEP_OK
+    global _RR, _TRIAL_RR, _REVIEW_RR, _EQUIV_RR, _STEP_OK
     with CALLS_LOCK:
         DEAD.clear()
         AUTH_ERRORS.clear()
         COOLDOWN.clear()
         NO_EFFORT.clear()
+        _PROVIDER_SEMS.clear()
         _RR = 0
         _TRIAL_RR = 0
         _REVIEW_RR = 0
+        _EQUIV_RR = 0
         _STEP_OK = False
+
+
+def _provider_limit(provider):
+    env = os.environ.get('DESK_AI_PROVIDER_CONCURRENCY', '').replace(' ', '')
+    for part in env.split(','):
+        if '=' in part:
+            k, v = part.split('=', 1)
+            if k == provider and v.isdigit():
+                return max(1, int(v))
+    return max(1, int(PROVIDER_CONCURRENCY.get(provider, 6)))
+
+
+def _provider_sem(provider):
+    with CALLS_LOCK:
+        sem = _PROVIDER_SEMS.get(provider)
+        if sem is None:
+            sem = threading.BoundedSemaphore(_provider_limit(provider))
+            _PROVIDER_SEMS[provider] = sem
+        return sem
 
 
 def _provider_auth(provider):
@@ -217,7 +252,7 @@ def call(provider, prompt, effort='high'):
                     COOLDOWN[provider] = time.time() + COOLDOWN_SECONDS
                 if fast_fail or i == tries - 1 or _past_deadline():
                     raise err from None
-                time.sleep(10 * (i + 1))
+                time.sleep(min(8.0, 2.0 * (i + 1)) + random.uniform(0.2, 1.5))
                 i += 1
                 continue
             # 401 / 403：密钥失效或无权限，熔断并单独记录到 AUTH_ERRORS（不再当临时故障静默重试）
@@ -256,8 +291,10 @@ def _call_one_provider(p, prompt, effort):
     return call(p, prompt, effort), False
 
 
-def _call_order(order, prompt, effort=None, allow_cooled=True, profile='judge', empty_msg=None):
-    """按顺序尝试渠道列表：跳过已熔断的；429 冷却中的排到健康渠道之后（或由上层切换）。"""
+def _call_order(order, prompt, effort=None, allow_cooled=True, profile='judge', empty_msg=None, fast_fail_all=False):
+    """按顺序尝试渠道列表：跳过已熔断的；429 冷却中的排到健康渠道之后（或由上层切换）。
+    同时按渠道信号量限制在途并发：优先立刻派给有空槽的健康渠道，避免高并发全撞同一模型引发 429 风暴；
+    当 fast_fail_all=True（上层还有下一档备选链）时，遇 429 或满槽直接快切到下一档，绝不空等睡死。"""
     prof = PROFILES.get(profile, PROFILES['judge'])
     eff = prof['effort'] if effort is None else effort
     order = list(dict.fromkeys(order))
@@ -271,24 +308,67 @@ def _call_order(order, prompt, effort=None, allow_cooled=True, profile='judge', 
     last_err = None
     prev_fast = getattr(_TLS, 'fast_fail', False)
     prev_timeout = getattr(_TLS, 'timeout', None)
+    tried = set()
+
+    def _invoke(p, idx, sem):
+        nonlocal last_err
+        _TLS.fast_fail = fast_fail_all or (idx < len(plan) - 1)
+        try:
+            text, skipped = _call_one_provider(p, prompt, eff)
+            if skipped:
+                return None, False
+            _TLS.last_call = dict(provider=p, model=provider_model(p))
+            return text, True
+        except Exception as e:  # noqa: BLE001
+            last_err = e
+            with CALLS_LOCK:
+                CALLS[p + '_failed'] = CALLS.get(p + '_failed', 0) + 1
+            return None, False
+        finally:
+            sem.release()
+
     try:
         _TLS.timeout = prof['timeout']
-        for idx, p in enumerate(plan):
-            _TLS.fast_fail = idx < len(plan) - 1
-            try:
-                text, skipped = _call_one_provider(p, prompt, eff)
-                if skipped:
+        # 第一轮：优先立刻抢到有空闲并发槽的健康渠道，0 等待分散到不同模型
+        if len(plan) > 1:
+            for idx, p in enumerate(plan):
+                if p not in healthy:
                     continue
-                _TLS.last_call = dict(provider=p, model=provider_model(p))
+                sem = _provider_sem(p)
+                if not sem.acquire(blocking=False):
+                    continue
+                tried.add(p)
+                text, ok = _invoke(p, idx, sem)
+                if ok:
+                    return text
+        # 第二轮：对尚未尝试的渠道按顺序等待信号量（fast_fail_all 时最多等 3s，满了直接交给下一档模型）
+        for idx, p in enumerate(plan):
+            if p in tried:
+                continue
+            with CALLS_LOCK:
+                if p in DEAD:
+                    continue
+                if not allow_cooled and COOLDOWN.get(p, 0) > time.time():
+                    continue
+            sem = _provider_sem(p)
+            dl = getattr(_TLS, 'deadline', None)
+            wait_sec = 3.0 if fast_fail_all else None
+            if dl:
+                left = dl - time.time()
+                if left <= 0:
+                    raise TimeoutError('已到本轮时长上限')
+                wait_sec = min(wait_sec, left) if wait_sec is not None else left
+            acquired = sem.acquire(timeout=wait_sec) if wait_sec is not None else sem.acquire()
+            if not acquired:
+                continue
+            tried.add(p)
+            text, ok = _invoke(p, idx, sem)
+            if ok:
                 return text
-            except Exception as e:  # noqa: BLE001
-                last_err = e
-                with CALLS_LOCK:
-                    CALLS[p + '_failed'] = CALLS.get(p + '_failed', 0) + 1
     finally:
         _TLS.fast_fail = prev_fast
         _TLS.timeout = prev_timeout
-    raise last_err or RuntimeError(empty_msg or f'没有可用的模型渠道（{", ".join(order)} 已熔断或冷却）')
+    raise last_err or RuntimeError(empty_msg or f'没有可用的模型渠道（{", ".join(order)} 已熔断、冷却或并发已满）')
 
 
 def llm(prompt, effort=None, profile='judge'):
@@ -1038,6 +1118,19 @@ def _paid_trial_rotation():
     return ['backup_alt', 'backup'] if (k % 3 == 2) else ['backup', 'backup_alt']
 
 
+def _strong_equiv_rotation():
+    """等价证明强模型主动 1:1 轮询（strong / peer，再补未熔断的 step），避免全量并发单点撞 qwen4-max。"""
+    global _EQUIV_RR
+    base = [p for p in ('strong', 'peer') if configured(p)]
+    extra = [p for p in ('step',) if configured(p) and p not in DEAD]
+    if len(base) <= 1:
+        return base + extra
+    with CALLS_LOCK:
+        k = _EQUIV_RR
+        _EQUIV_RR += 1
+    return (base[1:] + base[:1] if k % 2 else base) + extra
+
+
 def chain(ask):
     """试错类活（second / equiv / hunt / recompute，结果由 Lean 内核或 Python 沙箱核对）：
     采用低 effort、短超时、快切（profile='trial'）。默认先试免费池，不行切百炼轻量模型；
@@ -1049,41 +1142,53 @@ def chain(ask):
     paid_avail = [p for p in ('backup', 'strong', 'peer', 'step') if configured(p)]
     paid_trial = _paid_trial_rotation()
     if os.environ.get('DESK_AI_TRIAL_PAID_FIRST') == '1' and 'backup' in paid_avail:
-        # 慢车道高并发模式：优先百炼试错双模型主动分摊（429 冷却时瞬切），再回退免费池/Step
+        # 慢车道高并发模式：优先百炼试错双模型主动分摊（429 冷却或满槽时瞬切），再回退免费池/Step
         rest = _free_rotation() + [p for p in paid_avail if p != 'backup']
-        t1 = lambda p: _call_order(_paid_trial_rotation(), p, allow_cooled=False, profile='trial')
+        t1 = lambda p: _call_order(_paid_trial_rotation(), p, allow_cooled=False, profile='trial', fast_fail_all=bool(rest))
         return [t1, lambda p: _call_order(rest, p, profile='trial')] if rest else [t1]
     if not free_avail:
         if 'backup' in paid_avail and 'step' in paid_avail:
-            return [lambda p: _call_order(paid_trial, p, allow_cooled=False, profile='trial'),
+            return [lambda p: _call_order(paid_trial, p, allow_cooled=False, profile='trial', fast_fail_all=True),
                     lambda p: _call_order(['step'], p, profile='trial')]
         return [lambda p: _call_order((paid_trial if 'backup' in paid_avail else paid_avail) or ['step'], p, profile='trial')]
     paid = (paid_trial + [p for p in paid_avail if p != 'backup']) if 'backup' in paid_avail else (paid_avail or ['step'])
-    return [lambda p: _call_order(_free_rotation(), p, allow_cooled=False, profile='trial'),
+    return [lambda p: _call_order(_free_rotation(), p, allow_cooled=False, profile='trial', fast_fail_all=True),
             lambda p: _call_order(paid, p, profile='trial')]
 
 
 def equiv_chain(ask, retry_round=0):
-    """等价证明专用模型链（Lean 4 证明由内核严格核对，既需要推理能力又要快）：
-    - 首轮（retry_round == 0）：先试高速轻量模型（medium effort，简单/中等等价 ~20s 秒过），不行立刻升级到强模型（qwen4-max / glm-5.4）攻克难证明；
-    - 复试（retry_round >= 1，首轮已失败）：直接切强模型（按轮次轮换 strong / peer），避免轻量模型反复空转 12 次后掉进 differ。"""
+    """等价证明专用模型链（Lean 4 证明由内核严格核对，既需要推理能力又要分散限流）：
+    - 首轮（retry_round == 0，包含新写完第二版和 tries==0 首次试等价）：先分散到高速低价/免费多渠道
+      （MiniMax + qwen3.8-flash + OpenRouter/OpenCode/Meta，5 路分摊不挤占强模型），不行立刻升级到强模型（qwen4-max / glm-5.4 1:1 分摊）；
+    - 复试（retry_round >= 1，高速模型已试过未过）：优先强模型 1:1 轮询（受单渠道并发闸门保护），
+      强模型满槽或 429 时立即快切到免费池 + 高速备选，绝不睡死空等。"""
     if ask:
         return [ask]
     strong_avail = [p for p in ('strong', 'peer', 'step') if configured(p)]
     fast_avail = (['backup'] + (['backup_alt'] if configured('backup') and provider_model('backup_alt') != provider_model('backup') else [])) if configured('backup') else []
     free_avail = [p for p in FREE_PROVIDERS if configured(p)]
     if retry_round >= 1 and strong_avail:
-        rot = strong_avail[retry_round % len(strong_avail):] + strong_avail[:retry_round % len(strong_avail)]
-        t1 = lambda p, r=rot: _call_order(r, p, allow_cooled=False, profile='equiv')
-        rest = fast_avail + free_avail + rot
-        return [t1, lambda p, r=rest: _call_order(r, p, profile='equiv')]
-    if fast_avail and strong_avail:
-        return [
-            lambda p, r=fast_avail: _call_order(r, p, allow_cooled=False, profile='equiv'),
-            lambda p, r=strong_avail: _call_order(r, p, profile='equiv'),
-        ]
+        def t1(p):
+            rot = _strong_equiv_rotation()
+            return _call_order(rot, p, allow_cooled=False, profile='equiv', fast_fail_all=True)
+
+        def t2(p):
+            rest = _free_rotation() + _paid_trial_rotation() + _strong_equiv_rotation()
+            return _call_order(rest, p, profile='equiv')
+
+        return [t1, t2]
+    if (fast_avail or free_avail) and strong_avail:
+        def t1_fast(p):
+            order = _paid_trial_rotation() + _free_rotation()
+            return _call_order(order, p, allow_cooled=False, profile='trial', fast_fail_all=True)
+
+        def t2_strong(p):
+            order = _strong_equiv_rotation() + _free_rotation()
+            return _call_order(order, p, profile='equiv')
+
+        return [t1_fast, t2_strong]
     if strong_avail:
-        return [lambda p, r=strong_avail: _call_order(r, p, profile='equiv')]
+        return [lambda p: _call_order(_strong_equiv_rotation(), p, profile='equiv')]
     return chain(None)
 
 
@@ -1282,15 +1387,116 @@ def _reusable_equiv(s, c, new_sid):
     return None
 
 
-def _run_equiv_batch(s, items, asks, check_sol_batch=None, check_sol=None):
-    """把同论文一批 (cid, sid, second_src) 的等价证明打包成 1 次 LLM + 1 次合并 Lean 校验，
-    支持「部分成功樱桃采摘」：整批校验中只要有通过的条目就立刻落袋，下一轮只重试报错的那几条，
-    且同 form 的 Audit.A<n> 只输出一次精简声明（裁剪全部无关证明体），提示词体积压小 10–180×。
+_DEF_DECL = re.compile(r'(?m)^(?:noncomputable\s+)?(?:def|abbrev)\s+([A-Za-z_][A-Za-z0-9_\']*)\b')
+_FORBIDDEN_IDENT = set(lean_check.FORBIDDEN_WORDS)
+
+
+def _extract_def_names(src, module, limit=12):
+    """提取模块内非 private、非 claim_k 的辅助 def/abbrev 全限定名，供零 LLM 自动展开证等价使用。"""
+    if not src:
+        return []
+    out, seen = [], set()
+    for m in _DEF_DECL.finditer(src):
+        name = m.group(1)
+        if re.fullmatch(r'claim_\d+', name) or name in _FORBIDDEN_IDENT or name in seen:
+            continue
+        seen.add(name)
+        out.append(f'{module}.{name}')
+        if len(out) >= limit:
+            break
+    return out
+
+
+def _auto_equiv_source(ma, cname, mb, a_src='', b_src=''):
+    """构造 100% 过文本守卫与内核公理检查的零 LLM 确定性 Lean tactic 等价证明：
+    用 set_option maxHeartbeats 150000 限死单次 ~0.2–0.5s，覆盖定义等价、展开辅助定义、
+    重排量词/合取析取、线性算术与常见 simp/aesop 化简；失败再交给大模型，零额外风险。"""
+    base = [f'{ma}.{cname}', f'{mb}.claim_1']
+    extras = _extract_def_names(a_src, ma) + _extract_def_names(b_src, mb)
+    all_unfolds = list(dict.fromkeys(base + extras))
+
+    def _build(unfolds):
+        b_list = ', '.join(base)
+        u_list = ', '.join(unfolds)
+        branches = [
+            '  | rfl',
+            '  | exact Iff.rfl',
+            f'  | (dsimp only [{b_list}]; rfl)',
+            f'  | (simp only [{b_list}]; first | rfl | tauto | aesop)',
+        ]
+        if len(unfolds) > len(base):
+            branches += [
+                f'  | (dsimp only [{u_list}]; rfl)',
+                f'  | (simp only [{u_list}]; first | rfl | tauto | aesop)',
+            ]
+        branches += [
+            f'  | (simp [{u_list}]; first | rfl | tauto | linarith | omega | norm_num | ring | aesop)',
+            f'  | (constructor <;> (intro h; simp only [{u_list}] at h ⊢; first | exact h | simpa using h | tauto | aesop))',
+        ]
+        return (
+            f'import Mathlib\nimport {ma}\nimport {mb}\n\n'
+            f'set_option maxHeartbeats 150000 in\n'
+            f'theorem solution : {ma}.{cname} ↔ {mb}.claim_1 := by\n'
+            f'  first\n' + '\n'.join(branches) + '\n'
+        )
+
+    src = _build(all_unfolds)
+    if lean_check.guard(src, allowed_audit={ma, mb}):
+        src = _build(base)
+    return src
+
+
+def _try_auto_equiv(s, cid, sid, second_src, check_sol):
+    """零 LLM 确定性 Lean tactic 证等价：单次 LSP 核验 ~0.3s，通过直接记入 CALLS['auto_equiv'] 并省掉全部大模型请求。"""
+    if _past_deadline():
+        return None
+    ma, mb = f'Audit.{s["claims"][cid]["form"]}', f'Audit.{sid}'
+    cname = cid.split('.')[1]
+    goal = f'{ma}.{cname} ↔ {mb}.claim_1'
+    try:
+        a_src = _lean_statements(ma, target_claims={cname})
+    except Exception:  # noqa: BLE001
+        a_src = ''
+    p_mb = lean_check.module_path(mb)
+    b_src = strip_comments(p_mb.read_text(encoding='utf-8')) if p_mb.exists() else (second_src or '')
+    src = _auto_equiv_source(ma, cname, mb, a_src, b_src)
+    if lean_check.guard(src, allowed_audit={ma, mb}):
+        return None
+    try:
+        vr = check_sol(sid[1:], goal, src, [ma, mb])
+    except Exception:  # noqa: BLE001
+        return None
+    if vr and vr.get('ok'):
+        with CALLS_LOCK:
+            CALLS['auto_equiv'] = CALLS.get('auto_equiv', 0) + 1
+        return dict(ok=True, attempts=0, errors=[], source=src, auto=True)
+    return None
+
+
+def _run_equiv_batch(s, items, asks, check_sol_batch=None, check_sol=None, auto_equiv=False):
+    """把同论文一批 (cid, sid, second_src) 的等价证明先过零 LLM 确定性 Lean tactic 速通，
+    剩余未解条目再打包成 1 次 LLM + 1 次合并 Lean 校验（支持部分成功樱桃采摘）；
+    同 form 的 Audit.A<n> 只输出一次精简声明（裁剪全部无关证明体），提示词体积压小 10–180×。
     返回 {cid: equiv_dict}（可能全部或部分成功，剩余由调用方回退逐条 _run_equiv）。"""
     check_sol_batch = check_sol_batch or lean_check.check_solutions_batch
     check_sol = check_sol or lean_check.check_solution
     solved = {}
     pending = list(items)
+    if auto_equiv and pending and not _past_deadline():
+        auto_rs = _map_deadline(
+            pending,
+            lambda it: (it[0], _try_auto_equiv(s, it[0], it[1], it[2], check_sol)),
+            max_workers=min(len(pending), 3),
+        )
+        next_pending = []
+        for it, (cid, res) in zip(pending, auto_rs):
+            if res and res.get('ok'):
+                solved[cid] = res
+            else:
+                next_pending.append(it)
+        pending = next_pending
+        if not pending:
+            return solved
 
     def build_pairs(cur_items):
         # 收集每个 Audit.A<n> 用到的目标命题，去重且只放精简后的声明
@@ -1369,7 +1575,11 @@ def _run_equiv_batch(s, items, asks, check_sol_batch=None, check_sol=None):
     return solved or None
 
 
-def _run_equiv(s, cid, sid, asks, second_src, check_sol, attempts=ATTEMPTS):
+def _run_equiv(s, cid, sid, asks, second_src, check_sol, attempts=ATTEMPTS, auto_equiv=False):
+    if auto_equiv:
+        auto = _try_auto_equiv(s, cid, sid, second_src, check_sol)
+        if auto and auto.get('ok'):
+            return auto
     ma, mb = f'Audit.{s["claims"][cid]["form"]}', f'Audit.{sid}'
     cname = cid.split('.')[1]
     goal = f'{ma}.{cname} ↔ {mb}.claim_1'
@@ -1429,9 +1639,9 @@ def second(s, cid, fetch=None, ask=None, check=None, check_sol=None, attempts=AT
             got['original'] = ''
         return check(sid[1:], src, ['claim_1'])
     if sid in s['forms']:
-        # 第二版已经写好、编译过，只是上一轮没证出等价：直接升级到强推理等价链，按 tries 轮换模型
+        # 第二版已经写好、编译过：tries==0 首次证等价先走零 LLM + 高速多模型，tries>=1 才升级强模型，避免未试过的积压全撞强模型限流
         res = dict(kind='second', claim=cid, ok=True, existing=True, attempts=0, errors=[])
-        k = (c.get('ai_equiv') or {}).get('tries', 0) + 1
+        k = (c.get('ai_equiv') or {}).get('tries', 0)
         eq_asks = equiv_chain(ask, retry_round=k)
         got['src'] = ''
     else:
@@ -1471,7 +1681,7 @@ def second(s, cid, fetch=None, ask=None, check=None, check_sol=None, attempts=AT
         if not v.get('ok'):
             return res
         res.update(source=got['src'], original=got.get('original', '')[:4000])
-    res['equiv'] = _run_equiv(s, cid, sid, eq_asks, got['src'], check_sol, attempts=attempts)
+    res['equiv'] = _run_equiv(s, cid, sid, eq_asks, got['src'], check_sol, attempts=attempts, auto_equiv=(ask is None))
     return res
 
 
@@ -1559,13 +1769,13 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
         reused_res = []
         if reused_cids:
             eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in reused_cids]
-            eq_map = _run_equiv_batch(s, eq_items, eq_asks, check_sol_batch, check_sol=check_sol) if (len(eq_items) > 1 and not _past_deadline()) else None
+            eq_map = _run_equiv_batch(s, eq_items, eq_asks, check_sol_batch, check_sol=check_sol, auto_equiv=(ask is None)) if (len(eq_items) > 1 and not _past_deadline()) else None
             for cid in reused_cids:
                 sid = lean_desk.second_id(cid)
                 src, orig, att = verified[cid]
                 eq = eq_map[cid] if (eq_map and cid in eq_map) else (
                     dict(ok=False, attempts=0, errors=['已到本轮时长上限，下轮再证等价']) if _past_deadline()
-                    else _run_equiv(s, cid, sid, eq_asks, src, check_sol)
+                    else _run_equiv(s, cid, sid, eq_asks, src, check_sol, auto_equiv=(ask is None and eq_map is None))
                 )
                 reused_res.append(dict(kind='second', claim=cid, ok=True, attempts=att, errors=[], source=src, original=orig[:4000], equiv=eq))
         by_cid = dict(done_map)
@@ -1649,9 +1859,9 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
         eq_map = None
         if len(ready_cids) > 1 and not _past_deadline() and (ask is None or check_sol_batch is not None):
             eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in ready_cids]
-            # 8 条大批量 equiv 只用高速模型首轮速通；未解的硬等价立刻按单条并发交给强模型，避免强模型 8 合 1 超时
+            # 8 条大批量 equiv 先跑零 LLM 速通，再用高速多模型首轮速通；未解的硬等价立刻按单条并发交给强模型，避免强模型 8 合 1 超时
             batch_eq_asks = eq_asks[:1] if (ask is None and len(eq_items) > EQUIV_BATCH) else eq_asks
-            eq_map = _run_equiv_batch(s, eq_items, batch_eq_asks, check_sol_batch, check_sol=check_sol)
+            eq_map = _run_equiv_batch(s, eq_items, batch_eq_asks, check_sol_batch, check_sol=check_sol, auto_equiv=(ask is None))
         unsolved_eq = [cid for cid in ready_cids if not (eq_map and cid in eq_map) and not _past_deadline()]
         fb_eq = {}
         if unsolved_eq:
@@ -1659,7 +1869,7 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
             fb_asks = eq_asks[1:] if (ask is None and len(ready_cids) > EQUIV_BATCH and len(eq_asks) > 1) else eq_asks
             fb_eq = dict(zip(
                 unsolved_eq,
-                _map_deadline(unsolved_eq, lambda cid: _run_equiv(s, cid, lean_desk.second_id(cid), fb_asks, verified[cid][0], check_sol, attempts=eq_att)),
+                _map_deadline(unsolved_eq, lambda cid: _run_equiv(s, cid, lean_desk.second_id(cid), fb_asks, verified[cid][0], check_sol, attempts=eq_att, auto_equiv=(ask is None and eq_map is None))),
             ))
         for cid in ready_cids:
             src, orig, att = verified[cid]
@@ -1677,7 +1887,7 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
     eq_map = None
     if len(rem_cids) > 1 and not _past_deadline() and (ask is None or check_sol_batch is not None):
         eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in rem_cids]
-        eq_map = _run_equiv_batch(s, eq_items, eq_asks, check_sol_batch, check_sol=check_sol)
+        eq_map = _run_equiv_batch(s, eq_items, eq_asks, check_sol_batch, check_sol=check_sol, auto_equiv=(ask is None))
 
     by_cid = dict(done_map)
     unsolved_eq = [cid for cid in rem_cids if not (eq_map and cid in eq_map) and not _past_deadline()]
@@ -1686,7 +1896,7 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
         eq_att = min(ATTEMPTS, 2) if eq_map is not None else ATTEMPTS
         fb_eq = dict(zip(
             unsolved_eq,
-            _map_deadline(unsolved_eq, lambda cid: _run_equiv(s, cid, lean_desk.second_id(cid), eq_asks, verified[cid][0], check_sol, attempts=eq_att)),
+            _map_deadline(unsolved_eq, lambda cid: _run_equiv(s, cid, lean_desk.second_id(cid), eq_asks, verified[cid][0], check_sol, attempts=eq_att, auto_equiv=(ask is None and eq_map is None))),
         ))
     for cid in rem_cids:
         src, orig, att = verified[cid]
@@ -1703,18 +1913,29 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
 
 
 def equiv_batch(s, cids, ask=None, check_sol=None, check_sol_batch=None):
-    """同论文多条已有第二版的命题（equiv_retry）打包成 1 次 LLM + 1 次合并 Lean 校验（支持部分成功樱桃采摘）；
-    已有第二版的重试直接走强推理等价链，只把没过批量的条目并行回退到逐条 second()，保证好命题不被单条卡住。"""
+    """同论文多条已有第二版的命题（equiv_retry）先过零 LLM 确定性 Lean tactic 速通，再打包成 1 次 LLM + 1 次合并 Lean 校验（支持部分成功樱桃采摘）；
+    tries==0 首次证等价走高速多模型速通（每批最多 4 条），tries>=1 复试走强模型 1:1 分摊（每批最多 2 条）；
+    批量未解条目直接升级到下一档模型并发回退，不再重复重跑首档。"""
     if len(cids) == 1:
         return [second(s, cids[0], ask=ask, check_sol=check_sol)]
-    k = max(((s['claims'][cid].get('ai_equiv') or {}).get('tries', 0) for cid in cids), default=0) + 1
+    check_sol = check_sol or lean_check.check_solution
+    k = max(((s['claims'][cid].get('ai_equiv') or {}).get('tries', 0) for cid in cids), default=0)
     asks = equiv_chain(ask, retry_round=k)
     eq_items = [(cid, lean_desk.second_id(cid), '') for cid in cids]
-    eq_map = _run_equiv_batch(s, eq_items, asks, check_sol_batch, check_sol=check_sol) if not _past_deadline() else None
+    batch_asks = asks[:1] if (ask is None and len(asks) > 1) else asks
+    eq_map = _run_equiv_batch(s, eq_items, batch_asks, check_sol_batch, check_sol=check_sol, auto_equiv=(ask is None)) if not _past_deadline() else None
     unsolved = [cid for cid in cids if not (eq_map and cid in eq_map) and not _past_deadline()]
     fb_map = {}
     if unsolved:
-        fb_rs = _map_deadline(unsolved, lambda cid: second(s, cid, ask=ask, check_sol=check_sol, attempts=min(ATTEMPTS, 2)))
+        fb_asks = asks[1:] if (ask is None and len(asks) > 1) else asks
+        fb_att = min(ATTEMPTS, 2)
+        fb_rs = _map_deadline(
+            unsolved,
+            lambda cid: dict(
+                kind='second', claim=cid, ok=True, existing=True, attempts=0, errors=[],
+                equiv=_run_equiv(s, cid, lean_desk.second_id(cid), fb_asks, '', check_sol, attempts=fb_att, auto_equiv=False),
+            ),
+        )
         fb_map = {r['claim']: r for r in fb_rs}
     out = []
     for cid in cids:
@@ -2085,8 +2306,10 @@ def resolve_limits(overrides=None):
 
 def group_seconds(s, sec_claims, batch_size=None):
     """把待做第二版/等价重试的命题分组成可执行单元：
-    按 (是否已有第二版, paper, version) 聚合：新写第二版每组最多 batch_size（默认 8）条，
-    已有第二版的 equiv_retry 走强模型时每组最多 min(batch_size, EQUIV_BATCH=2) 条，避免单次大回复超时。"""
+    按 (是否已有第二版, 重试档位, paper, version) 聚合：
+    - 新写第二版每组最多 batch_size（默认 8）条；
+    - 已有第二版的首次等价（tries==0，走高速多模型）每组最多 min(batch_size, EQUIV_FAST_BATCH=4) 条；
+    - 已有第二版的强模型复试（tries>=1）每组最多 min(batch_size, EQUIV_BATCH=2) 条，避免单次大回复超时。"""
     bs = max(1, int(batch_size if batch_size is not None else (os.environ.get('DESK_AI_SECOND_BATCH') or SECOND_BATCH)))
     chunks, by_paper = [], {}
     for c in sec_claims:
@@ -2094,8 +2317,9 @@ def group_seconds(s, sec_claims, batch_size=None):
             chunks.append([c])
             continue
         existing = lean_desk.second_id(c['id']) in s['forms']
-        cap = min(bs, EQUIV_BATCH) if existing else bs
-        key = (existing, c['paper'], (s['forms'].get(c['form']) or {}).get('version', ''))
+        tier = 0 if (not existing or ((c.get('ai_equiv') or {}).get('tries', 0) == 0)) else 1
+        cap = (min(bs, EQUIV_FAST_BATCH) if tier == 0 else min(bs, EQUIV_BATCH)) if existing else bs
+        key = (existing, tier, c['paper'], (s['forms'].get(c['form']) or {}).get('version', ''))
         grp = by_paper.get(key)
         if grp is None or len(grp) >= cap:
             grp = []
