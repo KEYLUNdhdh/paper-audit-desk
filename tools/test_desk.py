@@ -39,6 +39,38 @@ def fake_run(stdout, calls=None, graphql=None):
     return run
 
 
+class CommandLine(unittest.TestCase):
+    def setUp(self):
+        self.addCleanup(setattr, desk, 'JSON', desk.JSON)
+        self.addCleanup(setattr, sys, 'argv', sys.argv)
+        for name in ('get', 'gh', 'login'):
+            p = mock.patch.object(desk, name, side_effect=AssertionError(name))
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_help_stops_before_update_or_submission(self):
+        for args in (['--help'], ['--json'], ['claim', '--help'], ['claim', '-h', '--json'],
+                     ['claim', '2501.00001', '-h'], ['claim', '--topic', 'ai', '--help', '--json'],
+                     ['login', '-h', '--json']):
+            buf = io.StringIO()
+            with self.subTest(args=args), redirect_stdout(buf), mock.patch.object(desk, 'self_update') as update:
+                sys.argv = ['desk.py', *args]
+                desk.main()
+                update.assert_not_called()
+                if '--json' in args:
+                    self.assertEqual(json.loads(buf.getvalue()), dict(status='ok', help=desk.__doc__))
+                else:
+                    self.assertEqual(buf.getvalue().strip(), desk.__doc__.strip())
+
+    def test_invalid_claim_arguments_do_not_open_issue(self):
+        for args in ([], ['--topci', 'ai'], ['--bad'], ['2501.00001', '--waite'], ['2501.00001', '--model']):
+            with self.subTest(args=args), mock.patch.object(desk, 'self_update'):
+                sys.argv = ['desk.py', 'claim', *args, '--json']
+                with self.assertRaisesRegex(SystemExit, '用法'):
+                    desk.main()
+                self.assertTrue(desk.JSON)
+
+
 class Status(unittest.TestCase):
     def test_status_uses_issue_number_from_comment_link(self):
         calls, buf = [], io.StringIO()

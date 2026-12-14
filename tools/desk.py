@@ -1205,7 +1205,12 @@ def lean_check(a):
 
 
 def main():
+    global JSON
     a = sys.argv[1:]
+    JSON = '--json' in a
+    # 先处理帮助，避免把 claim --help 当成论文编号发到 GitHub。
+    if '-h' in a or '--help' in a:
+        return out(dict(status='ok', help=__doc__), __doc__)
     wait = '--wait' in a
     timeout = int(a[a.index('--timeout') + 1]) if '--timeout' in a else 3600
     if '--timeout' in a:
@@ -1213,14 +1218,12 @@ def main():
     for k in ('model', 'harness', 'effort'):   # 自报的模型 / Harness / 推理强度，进模型榜
         if '--' + k in a:
             i = a.index('--' + k)
-            need(i + 1 < len(a), f'--{k} 后面要跟一个值')
+            need(i + 1 < len(a) and not a[i + 1].startswith('-'), f'--{k} 后面要跟一个值')
             AGENT[k] = a[i + 1]
             del a[i:i + 2]
-    global JSON
-    JSON = '--json' in a
     a = [x for x in a if x not in ('--wait', '--json')]
-    if not a or a[0] in ('-h', '--help'):
-        print(__doc__); return
+    if not a:
+        return out(dict(status='ok', help=__doc__), __doc__)
     if a[0] != 'login':
         self_update()
     if a[0] == 'tasks':
@@ -1233,7 +1236,8 @@ def main():
         need(len(a) == 2, 'prompt <arXiv 编号> | prompt tasks')
         print(full_prompt(a[1]))
     elif a[0] == 'claim':
-        need(len(a) >= 2, 'claim <arXiv 编号> | claim --topic <方向>')
+        need(a[1:2] == ['--topic'] or (len(a) == 2 and not a[1].startswith('-')),
+             'claim <arXiv 编号> | claim --topic <方向>')
         pid = a[1]
         claims, lean = get('claims.json'), get('lean.json')
         if pid == '--topic':
