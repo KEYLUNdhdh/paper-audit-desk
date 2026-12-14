@@ -68363,7 +68363,37 @@
     "harness_signal": "ANTIGRAVITY_AGENT",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 2.1",
+     "Lemma 2.2",
+     "Proposition 3.1",
+     "Lemma 3.2",
+     "Lemma 3.3",
+     "Theorem 3.4",
+     "Lemma 3.5",
+     "Theorem 3.6",
+     "Theorem 3.7",
+     "Example 3.8",
+     "Example 3.9",
+     "Example 3.10",
+     "Theorem 3.11",
+     "Example 3.12",
+     "Example 3.13",
+     "Example 3.14",
+     "Theorem 4.1",
+     "Example 4.2",
+     "Example 4.3",
+     "Example 4.4"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-14T03:11:31Z"
+   }
   },
   "A3443s40": {
    "id": "A3443s40",
@@ -68561,7 +68591,30 @@
     "harness_signal": "ANTIGRAVITY_AGENT",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2",
+     "Proposition 1",
+     "Corollary 1",
+     "Theorem 4",
+     "Theorem 5",
+     "Theorem 6",
+     "Theorem 7",
+     "Theorem 8",
+     "Theorem 9",
+     "Theorem 10",
+     "Theorem 11",
+     "Corollary 2"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-14T03:11:31Z"
+   }
   },
   "A3461s1": {
    "id": "A3461s1",
@@ -308139,13 +308192,45 @@
     }
    },
    "frozen_at": "2026-12-13T13:56:49Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 2,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Lemma 7.1 as printed takes g ∈ GL_N(ℝ) of prime order p and concludes p ≤ N+1, which fails over ℝ (the Lean block-rotation diag(R(2π/7), R(4π/7)) has order 7 in GL_4(ℝ)). But the authors' proof — 'the minimal polynomial of g is the cyclotomic polynomial x^{p-1}+⋯+1, which by Cayley–Hamilton divides the characteristic polynomial, so p−1 ≤ N' — is exactly the argument valid for rational/integral matrices, where Φ_p must divide the minimal polynomial; over ℝ it splits into quadratics and the argument breaks. The lemma is only used in §2.2 and §7.2 to bound primes dividing the orders of the finite stabilizers Γ_σ ⊂ GL_N(ℤ), so the intended hypothesis is g ∈ GL_N(ℤ) (equivalently ℚ), for which the statement and proof are correct: a slip of the ground-ring symbol ℝ for ℤ/ℚ.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Lemma 1 in §7 claims p≤N+1 for g∈GL_N(R) arguing its minimal polynomial is cyclotomic, which fails over R (real rotation blocks factor the cyclotomic polynomial). Over Q, and hence for the integral stabilizers Γσ⊂GL_N(Z) used in §2.2 and for the Farrell-cohomology deduction in §7, a nontrivial element of prime order p indeed has minimal polynomial Φ_p of degree p-1≤N. Thus it is a misprinted field in the statement, while the proof and all later uses establish and need only the true rational/integral version.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "N = 4, p = 7, p prime: True\ng corresponds to (zeta, zeta^2) in Q(zeta_7)^2\nk=1: g^k = identity ? False\nk=2: g^k = identity ? False\nk=3: g^k = identity ? False\nk=4: g^k = identity ? False\nk=5: g^k = identity ? False\nk=6: g^k = identity ? False\nk=7: g^k = identity ? True\norder of g = 7\nN+1 = 5\nprinted inequality p <= N+1 is 7 <= 5: False\nCounterexample: N=4, p=7, g=blkRot(2*pi/7, 4*pi/7) has order 7, but 7 <= 4+1 fails.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Exact arithmetic in Q(zeta_7), zeta = exp(2*pi*i/7),\n# represented by polynomials modulo Phi_7(x)=x^6+...+x+1.\n# A class is a tuple of 6 Fractions (coefficients of 1, z, ..., z^5).\n\ndef add(a, b):\n    return tuple(a[i] + b[i] for i in range(6))\n\ndef mul(a, b):\n    tmp = [Fraction(0)] * 11\n    for i in range(6):\n        for j in range(6):\n            tmp[i + j] += a[i] * b[j]\n    # Reduce x^6 = -x^5-...-x-1, x^7=1, etc. by descending degree.\n    for k in range(10, 5, -1):\n        c = tmp[k]\n        if c:\n            # x^k = x^(k-7) * x^7 = x^(k-7) * 1 for k>=7 via relation;\n            # use x^6 = -(x^5+...+1), then multiply by x^(k-6).\n            for t in range(6):\n                tmp[k - 6 + t] -= c\n            tmp[k] = Fraction(0)\n    return tuple(tmp[:6])\n\ndef power(a, n):\n    r = (Fraction(1),) + (Fraction(0),) * 5\n    for _ in range(n):\n        r = mul(r, a)\n    return r\n\nZERO = (Fraction(0),) * 6\nONE = (Fraction(1),) + (Fraction(0),) * 5\nZETA = (Fraction(0), Fraction(1)) + (Fraction(0),) * 4  # zeta^1\n\n# Identifying R^2 with C, a rotation through 2*pi*k/7 is multiplication\n# by zeta^k.  Hence the real block-diagonal matrix in GL_4(R) with\n# angles 2*pi/7 and 4*pi/7 is faithfully represented by the pair\n# (zeta, zeta^2) acting by complex multiplication on C x C.\n# Its powers are exactly (zeta^k, zeta^(2k)).\n\ndef is_prime(n):\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1\n    return True\n\nN = 4\np = 7\n\ng = (ZETA, power(ZETA, 2))          # angles 2*pi/7, 4*pi/7\ng_powers = [(power(ZETA, k), power(ZETA, 2 * k)) for k in range(8)]\n\nprint(f\"N = {N}, p = {p}, p prime: {is_prime(p)}\")\nprint(f\"g corresponds to (zeta, zeta^2) in Q(zeta_7)^2\")\n\nfor k in range(1, 8):\n    print(f\"k={k}: g^k = identity ? {g_powers[k] == (ONE, ONE)}\")\n\n# zeta^7 = 1 exactly, while zeta^k != 1 for 1 <= k < 7 (exact polynomials).\nassert power(ZETA, 7) == ONE\nassert all(power(ZETA, k) != ONE for k in range(1, 7))\nassert all(power(ZETA, 2 * k) != ONE for k in range(1, 7))\n# Hence g != I and g^7 = I.  Since 7 is prime, the order of g is 7.\n# (Equivalently sin(2*pi/7) != 0, since zeta != zeta^{-1}, i.e. zeta^2 != 1.)\nassert power(ZETA, 2) != ONE\n\norder = next(k for k in range(1, 8) if g_powers[k] == (ONE, ONE))\nprint(f\"order of g = {order}\")\nprint(f\"N+1 = {N + 1}\")\nprint(f\"printed inequality p <= N+1 is {p} <= {N + 1}: {p <= N + 1}\")\n\nif is_prime(p) and order == p and not (p <= N + 1):\n    print(\"Counterexample: N=4, p=7, g=blkRot(2*pi/7, 4*pi/7) has order 7, \"\n          \"but 7 <= 4+1 fails.\")\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T03:11:31Z",
+    "passed": true,
+    "publish_at": "2026-12-14T03:11:31Z"
    }
   },
   "A3267.claim_2": {
@@ -366442,12 +366527,42 @@
     }
    },
    "frozen_at": "2026-12-14T01:22:11Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
-   "judge_tries": 0,
-   "judge_error": "HTTP Error 429: Too Many Requests"
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement (claim_9) is the prose summary in Section 4.2 (Experiments): \"The dictionaries and parses occupy between 5 and 31 percent of the space of the uncompressed files\", referring to Table 3 (tab:pizzachili). The authors' own Table 3 lists percentages of 46 (cere, w=8,p=50), 37 (influza w=10), 34 and 33 (world_leaders_no_dots), so the tabulated range is 5–46, not 5–31; the lower bound 5 (einstein, w=10) is exactly right, showing the sentence is meant as the min–max of that column. Only the upper-bound constant is stale (31 is the maximum of the w=6 column, evidently left over from an earlier table revision), and correcting it to 46 makes the intended statement true without touching any definition, lemma or the paper's algorithmic claims.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Section 4.2 states after Table tab:pizzachili (Table 3) that the dictionaries and parses occupy between 5 and 31 percent, but that table itself lists 46% for cere at w=8,p=50, 37% for influenza, and 34% for world_leaders_no_dots, giving an actual range of 5-46%. This is only a descriptive summary of the experimental table; no lemma, proof, or later calculation uses the 31% upper bound. The correct constant is 46, so this is a misprint in the reported range.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v4",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Printed percentages in Table 3: [31, 46, 24, 27, 18, 19, 27, 21, 25, 20, 9, 5, 30, 29, 37, 26, 13, 10, 21, 21, 26, 34, 31, 33]\nClaim checked: every printed percentage x satisfies 5 <= x <= 31.\nPrinted percentages violating 5..31: [46, 37, 34, 33]\nInstance: cere, w=8, p=50: dict=43 MB, parse=159 MB, size=440 MB\n  printed percentage = 46\n  exact percentage = 100*(43+159)/440 = 505/11 (= 45.9091...)\n  exact percentage > 31 ? True;  printed 46 <= 31 ? False\nOther exact <5 or >31 cases (note printed values are rounded): [('cere', 6, 20, '345/11'), ('cere', 8, 50, '505/11'), ('einstein.en.txt', 10, 100, '1050/223'), ('influenza', 10, 100, '1375/37'), ('world_leaders_no_dots', 6, 20, '900/23'), ('world_leaders_no_dots', 8, 50, '800/23'), ('world_leaders_no_dots', 10, 100, '800/23')]\nThe printed statement 'between 5 and 31 percent' fails: e.g. 46 is printed, and the exact value exceeds 31.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Table 3 (Section 4.2): file, size MB,\n# then for (w,p) = (6,20), (8,50), (10,100): (dict MB, parse MB, printed %)\nrows = [\n    (\"cere\",              440, [(61,77,31), (43,159,46), (89,17,24)]),\n    (\"cere_no_Ns\",        409, [(33,77,27), (43,33,18),  (60,17,19)]),\n    (\"dna.001.1\",         100, [(8,20,27),   (13,9,21),   (21,4,25)]),\n    (\"einstein.en.txt\",   446, [(2,87,20),   (3,39,9),    (4,17,5)]),\n    (\"influenza\",         148, [(16,28,30),  (32,12,29),  (49,6,37)]),\n    (\"kernel\",            247, [(14,52,26),  (14,20,13),  (15,10,10)]),\n    (\"world_leaders\",      45, [(5,5,21),    (8,2,21),    (11,1,26)]),\n    (\"world_leaders_no_dots\", 23, [(4,5,34), (6,2,31),   (7,1,33)]),\n]\nsettings = [(6,20), (8,50), (10,100)]\n\nprinted = []\nexact_violations = []\nfor name, size, triples in rows:\n    for (w,p), (d, parse, pct) in zip(settings, triples):\n        printed.append(pct)\n        exact_pct = Fraction(100*(d+parse), size)  # exact percent, no floats\n        if exact_pct > 31 or exact_pct < 5:\n            exact_violations.append((name,w,p,d,parse,size,pct,exact_pct))\n\nprint(\"Printed percentages in Table 3:\", printed)\nprint(\"Claim checked: every printed percentage x satisfies 5 <= x <= 31.\")\nbad = [x for x in printed if not (5 <= x <= 31)]\nprint(\"Printed percentages violating 5..31:\", bad)\n\n# The Lean refutation instance: x = 46, from cere, w=8, p=50\nex = [v for v in exact_violations if v[0]==\"cere\" and v[1]==8 and v[2]==50][0]\nname,w,p,d,parse,size,pct,exact_pct = ex\nprint(f\"Instance: {name}, w={w}, p={p}: dict={d} MB, parse={parse} MB, size={size} MB\")\nprint(f\"  printed percentage = {pct}\")\nprint(f\"  exact percentage = 100*({d}+{parse})/{size} = {exact_pct} (= {float(exact_pct):.4f}...)\")\nprint(f\"  exact percentage > 31 ? {exact_pct > 31};  printed 46 <= 31 ? {46 <= 31}\")\nprint(\"Other exact <5 or >31 cases (note printed values are rounded):\",\n      [(v[0],v[1],v[2],str(v[7])) for v in exact_violations])\n\nif bad and exact_pct > 31:\n    print(\"The printed statement 'between 5 and 31 percent' fails: e.g. 46 is printed, and the exact value exceeds 31.\")\n    print(\"CONFIRMED\")\nelse:\n    print(\"No violation found.\")\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T03:11:31Z",
+    "passed": true,
+    "publish_at": "2026-12-14T03:11:31Z"
+   }
   },
   "A3356.claim_1": {
    "id": "A3356.claim_1",
@@ -391102,9 +391217,41 @@
     }
    },
    "frozen_at": "2026-12-14T01:22:11Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is claim_8, the Section 1.1 line 'P(0;1)_bcc = (1/(2^{14/3}π^4))[Γ(1/4)]^4 ≈ 1.3932039'. The printed prefactor is wrong (it gives ≈0.070, and the Lean proof shows the integral average is ≥1 while this RHS is <1), but the authors' own quoted numerical value 1.3932039 equals Γ(1/4)^4/(4π^3), which is exactly what their Section 1.2 formula P_bcc(z)=[(2/π)K(k_2)]^2 with k_2^2=1/2−(1/2)√(1−z^2) yields at z=1 via K(1/√2)=Γ(1/4)^2/(4√π). So only the constant 2^{14/3}π^4 was mis-typed for 4π^3 (=2^2π^3); the intended evaluation is true and is used consistently elsewhere (e.g. eqn (bcc3) a_{2n}^{(bcc)}=C(2n,n)^3).",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Section 1.1 merely quotes the known Watson evaluations, printing $P(\\vec0;1)_{bcc}=1/(2^{14/3}\\pi^4)[\\Gamma(1/4)]^4\\approx1.3932039$; the decimal is correct for the integral while the closed-form constant is not, and the paper's own general-$z$ formula $P_{bcc}(z)=[\\frac{2}{\\pi}{\\bf K}(k_2)]^2$ with $k_2^2=\\frac12-\\frac12\\sqrt{1-z^2}$ gives at $z=1$ the true value $\\Gamma(1/4)^4/(4\\pi^3)$. No proof in the paper uses the printed constant, and later uses depend only on the b.c.c. coefficients $a_{2n}^{(bcc)}={2n\\choose n}^3$ in the Ramanujan series, not on this Watson constant, so it is a typographical error in the quoted constant.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Left-hand side, exact partial sums of even series terms:\n  n=0: term = 1\n  n=1: term = 1/8\n  n=2: term = 27/512\n  n=3: term = 125/4096\n  sum of terms n=0..3 = 4949/4096 = 1.208252\n  All remaining even terms are >= 0, so LHS >= 9/8 = 1.125 > 1.\n\nRight-hand side:\n  Gamma(1/4) approx 3.625610 (< 4)\n  RHS approx 0.069842\n  Exact bound Gamma(1/4)<=4, pi>3, 2^(14/3)>16 gives RHS < 16/81 = 0.197531 < 1.\n\nThus LHS > 1 (indeed >= 9/8) while the printed RHS is < 1 (approx 0.0698); they cannot be equal.\nCONFIRMED\n",
+     "script": "import math\nfrom fractions import Fraction\nfrom math import comb\n\n# Printed statement (Section 1.1, 3D b.c.c. Watson integral):\n#   (1/(2*pi)^3) * integral_{-pi}^{pi}^3 dk1 dk2 dk3 /\n#       (1 - cos(k1) cos(k2) cos(k3))\n#   = [Gamma(1/4)]^4 / (2^(14/3) * pi^4)\n\n# ---- Left-hand side: exact lower bound from its even series ----\n# For |p| < 1, 1/(1-p) = sum_{k>=0} p^k with p = cos(k1)cos(k2)cos(k3).\n# Odd powers integrate to 0 over the symmetric cube (changing the sign\n# of one cos factor), and the average of (cos k)^(2n) is\n# (2n choose n)/4^n, exactly.  Hence each even term contributes\n# ((2n choose n)/4^n)^3 >= 0 to the normalised integral, so any\n# partial sum is a rigorous lower bound for the left-hand side.\n\ndef series_term(n):\n    # Exact rational average of (cos k1 cos k2 cos k3)^(2n).\n    return Fraction(comb(2 * n, n), 4 ** n) ** 3\n\npartial = sum((series_term(n) for n in range(4)), Fraction(0))\n\nprint(\"Left-hand side, exact partial sums of even series terms:\")\nfor n in range(4):\n    print(f\"  n={n}: term = {series_term(n)}\")\nprint(f\"  sum of terms n=0..3 = {partial} = {float(partial):.6f}\")\nprint(\"  All remaining even terms are >= 0, so LHS >= 9/8 = 1.125 > 1.\")\n\n# ---- Right-hand side ----\ngamma_value = math.gamma(0.25)\nrhs = gamma_value ** 4 / (2 ** (14 / 3) * math.pi ** 4)\n\nprint(\"\\nRight-hand side:\")\nprint(f\"  Gamma(1/4) approx {gamma_value:.6f} (< 4)\")\nprint(f\"  RHS approx {rhs:.6f}\")\n\n# Exact rational upper bound, using Gamma(1/4) <= 4, pi > 3, 2^(14/3) > 16:\nrhs_upper = Fraction(4 ** 4, 16 * 3 ** 4)\nprint(f\"  Exact bound Gamma(1/4)<=4, pi>3, 2^(14/3)>16 gives RHS < {rhs_upper} = {float(rhs_upper):.6f} < 1.\")\n\nprint(\"\\nThus LHS > 1 (indeed >= 9/8) while the printed RHS is < 1 \"\n      f\"(approx {rhs:.4f}); they cannot be equal.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T03:11:31Z",
+    "passed": true,
+    "publish_at": "2026-12-14T03:11:31Z"
    }
   },
   "A3420.claim_9": {
@@ -418960,11 +419107,35 @@
    "label": "Lemma 2.1",
    "original": "With the notations as above, we have $\\sum_{x\\in \\mathrm{GF}(q^s)}\\zeta_p^{\\mathrm{Tr}_{q/p}(f(x))}=\\eta_1(\\Delta)q^{s-r/2}$ if $q\\equiv 1\\pmod 4$, and $\\eta_1(\\Delta)(\\sqrt{-1})^r q^{s-r/2}$ if $q\\equiv 3\\pmod 4$, for any quadratic form $f(x)$ in $s$ variables of rank $r$ over $\\mathrm{GF}(q)$, where $\\zeta_p$ is a primitive $p$-th root of unity, and $\\mathrm{Tr}_{q/p}(x)$ denotes the trace function from $\\mathrm{GF}(q)$ to $\\mathrm{GF}(p)$.",
    "plain": "设 $p$ 为奇素数，$e\\ge 1$，$q=p^e$，$s\\ge 3$ 为奇数，$f$ 为 $\\mathrm{GF}(q)^s$ 上秩为 $r$ 的二次型，经非奇异线性变换 $T$ 化为对角形 $\\sum_i d_i (Tx)_i^2$（恰好 $r$ 个 $d_i\\neq 0$，$\\Delta=\\prod_{d_i\\neq 0} d_i$），取标准本原 $p$ 次单位根 $\\zeta_p=e^{2\\pi i/p}$。印刷版断言指数和 $\\sum_{x\\in\\mathrm{GF}(q)^s}\\zeta_p^{\\mathrm{Tr}_{q/p}(f(x))}$ 在 $q\\equiv 1\\pmod 4$ 时等于 $\\eta_1(\\Delta)q^{s-r/2}$，在 $q\\equiv 3\\pmod 4$ 时等于 $\\eta_1(\\Delta)i^r q^{s-r/2}$。本结论为假（实质性遗漏了 Davenport-Hasse 符号 $(-1)^{(e-1)r}$ 等因子）：当 $p=5,e=2,q=25,s=3,r=1,f(x)=x_0^2$ 时，对任意本原 $5$ 次单位根左端均等于 $-3125$，而公式给出 $+3125$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"\\sum_{x\\in \\gf(q^s)}\\zeta_p^{\\tr_{q/p}(f(x))}= η_1(Δ)q^{s-r/2} if q≡1 (mod 4), η_1(Δ)(\\sqrt{-1})^{r}q^{s-r/2} if q≡3 (mod 4)\" for any quadratic form of rank r. The Lean diagonalisation witness (T, d with exactly r nonzero entries) is equivalent to the paper's f=∑_{i≤r} d_i z_i^2 with d_i∈GF(q)^*, and the empty product gives Δ=1 for r=0 exactly as the paper prescribes. Since p is odd, q is odd, so the 'else' branch really is q≡3 (mod 4); r≤s keeps the real exponent s-r/2 nonnegative and ζ_p^{Tr.val} is the correct root of unity.",
+     "readback": "For every odd prime p, every e>0 and every odd s≥3, every finite field Fq of cardinality q=p^e, and every quadratic form f on Fq^s together with a nonsingular Fq-linear map T and coefficients d_1,…,d_s such that f(x)=∑_i d_i·(Tx)_i^2, exactly r of the d_i are nonzero and r equals the rank of f (rank defined as s minus the dimension of the radical {x | f(x+z)-f(x)-f(z)=0 for all z}), the exponential sum ∑_{x∈Fq^s} ζ_p^{Tr_{q/p}(f(x))} equals η_1(Δ)·q^{s-r/2} if q≡1 (mod 4) and η_1(Δ)·i^r·q^{s-r/2} otherwise, where Δ is the product of the nonzero d_i (empty product = 1 when r=0) and η_1 is the quadratic character of Fq.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -418980,7 +419151,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z",
+   "severity": "实质性"
   },
   "A3473.claim_2": {
    "id": "A3473.claim_2",
@@ -418990,11 +419163,35 @@
    "label": "Lemma 2.2",
    "original": "Let $f(x)$ be a quadratic form in $s$ variables of rank $r$ over $\\mathrm{GF}(q)$. If $r$ is even, then $\\sum_{y\\in \\mathrm{GF}(p)^*}\\sum_{x\\in \\mathrm{GF}(q^s)}\\zeta_p^{\\mathrm{Tr}_{q/p}(y f(x))}=\\pm (p-1) q^{s-r/2}$. If $r$ and $e$ are odd, then $\\sum_{y\\in \\mathrm{GF}(p)^*}\\sum_{x\\in \\mathrm{GF}(q^s)}\\zeta_p^{\\mathrm{Tr}_{q/p}(y f(x))}=0$.",
    "plain": "设 $p$ 为奇素数，$e\\ge 1$，$q=p^e$，$s\\ge 3$ 为奇数，$\\zeta_p$ 为任意本原 $p$ 次单位根，$f$ 为 $\\mathrm{GF}(q)^s$ 上秩为 $r$ 的二次型。若 $r$ 为偶数，则双和 $\\sum_{y\\in\\mathrm{GF}(p)^*}\\sum_{x\\in\\mathrm{GF}(q)^s}\\zeta_p^{\\mathrm{Tr}_{q/p}(yf(x))}=\\pm(p-1)q^{s-r/2}$；若 $r$ 和 $e$ 均为奇数，则该双和为 $0$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"If $r$ is even, then $\\sum_{y\\in \\gf(p)^*}\\sum_{x\\in \\gf(q^s)}\\zeta_p^{\\tr_{q/p}(y f(x))}=\\pm (p-1) q^{s-r/2}$\" and \"If $r$ and $e$ are odd, then ... $=0$\". The rank is the codimension of {x | Q(x+z)−Q(x)−Q(z)=0 ∀z}, exactly the paper's definition, so r ≤ s and the ℕ-subtractions s − r/2 and finrank differences never truncate (r/2 is only used under Even r). Using .val of the ZMod p trace as the exponent is harmless since ζ^p = 1, y ranges over the nonzero elements of ZMod p ≅ GF(p)*, and x over Fq^s ≅ GF(q^s); the global conventions (p odd, s odd ≥ 3, q = p^e) are present and satisfiable.",
+     "readback": "For every odd prime p, every e > 0 and odd s ≥ 3, every field Fq of cardinality q = p^e with its ZMod p-algebra structure, every primitive p-th root of unity ζ ∈ ℂ and every Fq-valued quadratic form f on Fq^s, put r = s − dim(radical of f) and S = Σ_{y ∈ ZMod p, y ≠ 0} Σ_{x ∈ Fq^s} ζ^{(Tr_{Fq/GF(p)}(y·f(x))).val}; then if r is even, S equals either (p−1)q^{s−r/2} or its negative, and if r and e are both odd, S = 0.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -419010,7 +419207,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_3": {
    "id": "A3473.claim_3",
@@ -419020,11 +419218,35 @@
    "label": "Proposition 3.1",
    "original": "$\\lambda^{(1+p^{k})/2}=\\lambda$ if $k/e$ is even, and $\\lambda^{(1+p^{k})/2}=-\\lambda$ otherwise.",
    "plain": "在全文约定（$p$ 为奇素数，$m,k>0$，$e=\\gcd(m,k)$，$s=m/e\\ge 3$ 为奇数，$q=p^e$）下，对 $\\mathrm{GF}(q)$ 中任意非平方元 $\\lambda$，若 $k/e$ 为偶数则 $\\lambda^{(1+p^k)/2}=\\lambda$，否则 $\\lambda^{(1+p^k)/2}=-\\lambda$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"$\\lambda^{(1+p^{k})/ 2}=\\lambda$ if $k/e$ is even, and $\\lambda^{(1+p^{k})/ 2}=-\\lambda$ otherwise.\" The Lean keeps all global conventions (p odd prime, m,k>0, s=m/e odd and ≥3, |Fq|=p^e, lam a nonsquare). Both natural-number divisions are exact here (e | k, and 1+p^k is even because p is odd), so no truncation junk; the case split Even (k/e) matches the printed dichotomy, and the hypotheses are satisfiable (e.g. p=3,m=3,k=2).",
+     "readback": "For every odd prime p and positive integers m,k, putting e = gcd(m,k) and s = m/e with s odd and s ≥ 3, and for every field Fq of cardinality p^e equipped with a ZMod p-algebra structure, every non-square element lam of Fq (0 is excluded, since 0 is a square) satisfies lam^((1+p^k)/2) = lam when k/e is even and = -lam otherwise.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -419040,7 +419262,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_4": {
    "id": "A3473.claim_4",
@@ -419050,11 +419273,35 @@
    "label": "Lemma 3.2",
    "original": "For any $(a,b)\\in \\mathrm{GF}(q^s)^2\\setminus \\{(0,0)\\}$, the function $Q_{a,b}(x)=\\mathrm{Tr}_{q^s/q}(ax^2+bx^{1+p^k})$ is a quadratic form over $\\mathrm{GF}(q)$ with rank $s, s-1$, or $s-2$.",
    "plain": "在全文约定下，对任意 $(a,b)\\in\\mathrm{GF}(p^m)^2\\setminus\\{(0,0)\\}$，映射 $Q_{a,b}(x)=\\mathrm{Tr}_{q^s/q}(ax^2+bx^{1+p^k})$ 是 $\\mathrm{GF}(q^s)$ 作为 $\\mathrm{GF}(q)$-向量空间上的二次型，且其秩只能为 $s, s-1$ 或 $s-2$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"For any $(a,b)\\in \\gf(q^s)^2\\setminus \\{(0,0)\\}$, the function $Q_{a,b}$ ... is a quadratic form over $\\gf(q)$ with rank $s, s-1$, or $s-2$.\" The definition Q_{a,b}(x)=tr_{q^s/q}(ax^2+bx^{1+p^k}) and the rank-as-codimension-of-V convention are reproduced exactly by quadFormQFun and quadRank. Since s ≥ 3 the subtractions s-1, s-2 do not truncate, and finrank of a submodule never exceeds finrank F, so quadRank has no junk value; a quadratic form with these values does exist (x ↦ x^{p^k} is Fq-linear as e | k), so the existential is not vacuous.",
+     "readback": "Under the paper's global conventions (p odd prime, m,k>0, e=gcd(m,k), s=m/e odd and ≥3), for any fields Fq ⊂ F with |Fq| = p^e, |F| = p^m and a compatible scalar tower, and any pair (a,b) ≠ (0,0) in F², there exists a quadratic form Q over Fq on the Fq-space F whose value at every x is Tr_{F/Fq}(a x² + b x^{1+p^k}), and whose rank (finrank Fq F minus finrank of the radical {x | Q(x+z)-Q(x)-Q(z)=0 for all z}) equals s, s-1 or s-2.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -419070,7 +419317,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_5": {
    "id": "A3473.claim_5",
@@ -419080,11 +419328,35 @@
    "label": "Lemma 3.3",
    "original": "Let $k$ be even and $e$ be odd, and let $S(a,b)=\\sum_{y\\in \\mathrm{GF}(p)^*}\\sum_{x\\in \\mathrm{GF}(q^s)}\\left(\\zeta_p^{\\mathrm{Tr}_{q^s/p}(y ax^2+y b x^{p^k+1})}+ \\zeta_p^{\\mathrm{Tr}_{q^s/p}(-y a \\lambda x^2+y b \\lambda x^{p^k+1})}\\right)$. Then for any $(a,b)\\neq (0,0)$, $S(a,b)$ takes on only the values from the set $\\{0,\\pm (p-1)p^{(m+e)/2}\\}$.",
    "plain": "设 $k$ 为偶数且 $e=\\gcd(m,k)$ 为奇数，$\\lambda\\in\\mathrm{GF}(p^e)$ 为非平方元。则对任意 $(a,b)\\neq(0,0)$，指数和 $S(a,b)$ 仅取集合 $\\{0, \\pm(p-1)p^{(m+e)/2}\\}$ 中的值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Let $k$ be even and $e$ be odd, and let $S(a,b)$ be defined by (\\ref{eqn(s)(a,b)}). Then for any $(a,b)\\neq (0,0)$, $S(a,b)$ takes on only the values from the set $\\{0,\\pm (p-1)p^{(m+e)/2}\\}$.\" The Lean sumS reproduces (7) exactly, including the '+' sign on the bλ x^{p^k+1} term and the trace down to GF(p); the global conventions (s odd, s ≥ 3, λ a nonsquare of GF(q), q = p^e) are all present, and ¬IsSquare excludes λ = 0. Since p ≥ 3 and m+e = e(s+1) is even, the natural-number expressions p-1 and (m+e)/2 are exact, and the hypotheses are realisable (e.g. p=3, m=3, k=2, Fq = ZMod 3).",
+     "readback": "For every odd prime p and positive integers m,k with e = gcd(m,k), s = m/e odd and s ≥ 3, k even and e odd, for any pair of finite fields Fq ⊆ F (compatible ZMod p-algebras) with |Fq| = p^e and |F| = p^m, any primitive p-th root of unity ζ ∈ ℂ, any nonsquare λ ∈ Fq, and any (a,b) ∈ F² other than (0,0), the sum S(a,b) = Σ_{y∈GF(p)*} Σ_{x∈F} (ζ^{Tr_{F/p}(y(ax²+b x^{p^k+1}))} + ζ^{Tr_{F/p}(y(-aλx²+bλ x^{p^k+1}))}) is either 0, +(p-1)p^{(m+e)/2}, or -(p-1)p^{(m+e)/2}.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -419100,7 +419372,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_6": {
    "id": "A3473.claim_6",
@@ -419110,11 +419383,35 @@
    "label": "Theorem 3.4",
    "original": "Let $k$ be even and $e$ be odd. Then the value distribution of $S(a,b)$ in (8) is given by: $2(p-1)p^m$ occurring $1$ time; $(p-1)p^{(m+e)/2}$ occurring $(p^{m-e}+p^{(m-e)/2})(p^m-1)$ times; $-(p-1)p^{(m+e)/2}$ occurring $(p^{m-e}-p^{(m-e)/2})(p^m-1)$ times; $0$ occurring $(p^m-2p^{m-e}+1)(p^m-1)$ times.",
    "plain": "当 $k$ 为偶数且 $e=\\gcd(m,k)$ 为奇数时，随 $(a,b)$ 遍历 $\\mathrm{GF}(p^m)^2$，$S(a,b)$ 的值分布为：$2(p-1)p^m$ 出现 $1$ 次，$(p-1)p^{(m+e)/2}$ 出现 $(p^{m-e}+p^{(m-e)/2})(p^m-1)$ 次，$-(p-1)p^{(m+e)/2}$ 出现 $(p^{m-e}-p^{(m-e)/2})(p^m-1)$ 次，$0$ 出现 $(p^m-2p^{m-e}+1)(p^m-1)$ 次。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Let $k$ be even and $e$ be odd. Then the value distribution of $S(a,b)$ in (\\ref{eqn(s)(a,b)}) is given by\" the four rows 2(p-1)p^m / 1, ±(p-1)p^{(m+e)/2} / (p^{m-e}±p^{(m-e)/2})(p^m-1), 0 / (p^m-2p^{m-e}+1)(p^m-1). The Lean counts are over all p^{2m} pairs of F × F (so the (0,0) pair is included, as in the paper) and the four printed frequencies sum to p^{2m}, so the statement really pins the whole distribution. Because s ≥ 3 gives m ≥ 3e, neither p^{m-e}-p^{(m-e)/2} nor p^m-2p^{m-e} truncates, and (m-e)/2 is exact since m and e are both odd.",
+     "readback": "Under the same parameter conditions (p odd prime, m,k > 0, e = gcd(m,k), s = m/e odd ≥ 3, k even, e odd) and the same field/root-of-unity/nonsquare data, the number of pairs (a,b) ∈ F × F with S(a,b) = 2(p-1)p^m is exactly 1, the number with S(a,b) = (p-1)p^{(m+e)/2} is (p^{m-e}+p^{(m-e)/2})(p^m-1), the number with S(a,b) = -(p-1)p^{(m+e)/2} is (p^{m-e}-p^{(m-e)/2})(p^m-1), and the number with S(a,b) = 0 is (p^m-2p^{m-e}+1)(p^m-1).",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -419130,7 +419427,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_7": {
    "id": "A3473.claim_7",
@@ -419140,11 +419438,35 @@
    "label": "Lemma 3.5",
    "original": "Let $k/e$ be odd and $T(a,b)=\\sum_{y\\in \\mathrm{GF}(p)^*}\\sum_{x\\in \\mathrm{GF}(q^s)}\\left(\\zeta_p^{\\mathrm{Tr}_{q^s/p}(y ax^2+y b x^{p^k+1})}+ \\zeta_p^{\\mathrm{Tr}_{q^s/p}(-y a \\lambda x^2-y b \\lambda x^{p^k+1})}\\right)$. Then for any $(a,b)\\in \\mathrm{GF}(q^s)^2\\setminus \\{(0,0)\\}$, $T(a,b)$ takes on only the values from the set $\\{0,\\pm 2(p-1)p^{(m+e)/2}\\}$.",
    "plain": "当 $k/e$ 为奇数时，对任意 $(a,b)\\neq(0,0)$，指数和 $T(a,b)$ 仅取集合 $\\{0, \\pm 2(p-1)p^{(m+e)/2}\\}$ 中的值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Let $k/e$ be odd and $T(a,b)$ be defined by (\\ref{eqn_T(a,b)}). Then for any $(a,b)\\in \\gf(q^s)^2\\setminus \\{(0,0)\\}$, $T(a,b)$ takes on only the values from the set $\\{0,\\pm 2(p-1)p^{(m+e)/2}\\}$.\" The Lean sumT has the minus sign on the bλ x^{p^k+1} term exactly as in (9), and correctly does NOT impose e odd (the paper's proof splits into e odd and e even). Odd (k/e) is faithful since e = gcd(m,k) divides k, and m+e = e(s+1) is even so the exponent division is exact.",
+     "readback": "For every odd prime p and positive m,k with e = gcd(m,k), s = m/e odd ≥ 3 and k/e odd, for any finite fields Fq ⊆ F of sizes p^e and p^m, any primitive p-th root of unity ζ, any nonsquare λ ∈ Fq and any (a,b) ≠ (0,0) in F², the sum T(a,b) = Σ_{y∈GF(p)*} Σ_{x∈F} (ζ^{Tr(y(ax²+b x^{p^k+1}))} + ζ^{Tr(y(-aλx² - bλ x^{p^k+1}))}) lies in {0, +2(p-1)p^{(m+e)/2}, -2(p-1)p^{(m+e)/2}}.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -419160,7 +419482,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_8": {
    "id": "A3473.claim_8",
@@ -419170,11 +419493,35 @@
    "label": "Theorem 3.6",
    "original": "Let $k/e$ be odd. Then the value distribution of $T(a,b)$ in (10) is given by: $2(p-1)p^m$ occurring $1$ time; $2(p-1)p^{(m+e)/2}$ occurring $\\frac{1}{2}(p^{m-e}+p^{(m-e)/2})(p^m-1)$ times; $-2(p-1)p^{(m+e)/2}$ occurring $\\frac{1}{2}(p^{m-e}-p^{(m-e)/2})(p^m-1)$ times; $0$ occurring $(p^m-p^{m-e}+1)(p^m-1)$ times.",
    "plain": "当 $k/e$ 为奇数时，随 $(a,b)$ 遍历 $\\mathrm{GF}(p^m)^2$，$T(a,b)$ 的值分布为：$2(p-1)p^m$ 出现 $1$ 次，$2(p-1)p^{(m+e)/2}$ 出现 $\\frac{1}{2}(p^{m-e}+p^{(m-e)/2})(p^m-1)$ 次，$-2(p-1)p^{(m+e)/2}$ 出现 $\\frac{1}{2}(p^{m-e}-p^{(m-e)/2})(p^m-1)$ 次，$0$ 出现 $(p^m-p^{m-e}+1)(p^m-1)$ 次。（注：文中证明式 (557) 声称 $|T_1|=|T_2|=|T_3|=|T_4|=(p-1)^2p^m$ 在 $e$ 为偶数时不成立，但四者之和仍为 $4(p-1)^2p^m$，故定理本身成立。）",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Let $k/e$ be odd. Then the value distribution of $T(a,b)$ in (\\ref{eqn_T(a,b)}) is given by\" 2(p-1)p^m once, ±2(p-1)p^{(m+e)/2} with frequencies ½(p^{m-e}±p^{(m-e)/2})(p^m-1), and 0 with frequency (p^m-p^{m-e}+1)(p^m-1). All four printed constants and the zero-frequency (which differs from Theorem 3.4's) are reproduced verbatim, and the counts total p^{2m}. The Lean natural-number division by 2 is exact because p is odd, so p^m-1 is even; no truncation occurs in p^{m-e}-p^{(m-e)/2} either since m ≥ 3e.",
+     "readback": "Under the same setup with k/e odd (e unrestricted in parity), the number of pairs (a,b) ∈ F × F with T(a,b) = 2(p-1)p^m is 1, with T(a,b) = 2(p-1)p^{(m+e)/2} is (p^{m-e}+p^{(m-e)/2})(p^m-1)/2, with T(a,b) = -2(p-1)p^{(m+e)/2} is (p^{m-e}-p^{(m-e)/2})(p^m-1)/2, and with T(a,b) = 0 is (p^m-p^{m-e}+1)(p^m-1).",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -419190,7 +419537,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_9": {
    "id": "A3473.claim_9",
@@ -419200,11 +419548,35 @@
    "label": "Theorem 3.7",
    "original": "Let $k$ be even and $e$ be odd. Then the code $\\mathcal{C}$ is a three-weight $p$-ary cyclic code with parameters $[p^m-1,2m,p^m-p^{m-1}-\\frac{p-1}{2} p^{(m+e-2)/2}]$. Moreover the weight distribution of $\\mathcal{C}$ is given in Table 1.",
    "plain": "当 $k$ 为偶数且 $e$ 为奇数时，由迹表达式定义的 $p$ 元码 $\\mathcal{C}$ 是参数为 $[p^m-1, 2m, p^m-p^{m-1}-\\frac{p-1}{2}p^{(m+e-2)/2}]$ 的三重量循环码，其重量计数多项式与 Table 1 一致。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Let $k$ be even and $e$ be odd. Then the code $\\C$ is a three-weight $p$-ary cyclic code with parameters $[p^m-1,2m,p^m-p^{m-1}-\\frac{p-1}{2} p^{(m+e-2)/ 2}]$. Moreover the weight distribution of $\\C$ is given in Table \\ref{Table_even21}.\" The Lean codeword matches the printed trace description (a(-π)^t + bπ^{(p^k+1)t/2})_{t=0}^{q^s-2}, the length p^m-1 sits in the index type, cyclicity uses the paper's shift direction, and the three weights/frequencies are exactly Table 1's rows; since 0 < w1 < w2 < w3 with positive frequencies, the enumerator equality does encode \"three-weight\". All divisions ((p-1)/2, (p^k+1)/2, (m+e-2)/2) are exact for odd p and even m+e, and w1 > 0 because m ≥ 3e, so no truncated subtraction is involved.",
+     "readback": "For every odd prime p and positive m,k with e = gcd(m,k), s = m/e odd ≥ 3, k even and e odd, for any field F of size p^m over ZMod p and any primitive element π (multiplicative order p^m-1), the code C = {t ↦ Tr_{F/p}(a(-π)^t + b π^{((p^k+1)/2)t}) : a,b ∈ F} ⊆ (Fin (p^m-1) → ZMod p) is shift-closed, has ZMod p-dimension 2m, has minimum Hamming distance exactly w1 = p^m-p^{m-1}-((p-1)/2)p^{(m+e-2)/2} (attained), and its weight enumerator equals 1 + (p^{m-e}+p^{(m-e)/2})(p^m-1)X^{w1} + (p^m-2p^{m-e}+1)(p^m-1)X^{p^m-p^{m-1}} + (p^{m-e}-p^{(m-e)/2})(p^m-1)X^{w3} with w3 = p^m-p^{m-1}+((p-1)/2)p^{(m+e-2)/2}.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -419220,7 +419592,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_10": {
    "id": "A3473.claim_10",
@@ -419230,11 +419603,35 @@
    "label": "Example 3.8",
    "original": "Let $p=3$ and $m=3$, and $k=2$. Then the code $\\mathcal{C}$ is a $[26,6,15]$ code over $\\mathrm{GF}(3)$ with the weight enumerator $1+ 312^{15}+260 x^{18}+156 x^{21}$. It is also optimal since the upper bound is $15$.",
    "plain": "照印刷版形式化：当 $p=3,m=3,k=2$ 时，码 $\\mathcal{C}$ 是最优的 $[26,6,15]$ 三元循环码，且重量计数多项式为 $1+312^{15}+260x^{18}+156x^{21}$。疑似印刷笔误（$312^{15}$ 漏印不定元 $x$，常数项变成 $1+312^{15}\\neq 1$），印刷版为假；作者本意另见 claim_22（Example 3.8 (intended)）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Then the code $\\C$ is a $[26,6,15]$ code over $\\gf(3)$ with the weight enumerator $1+ 312^{15}+260 x^{18}+156 x^{21}$\" and \"It is also optimal since the upper bound is $15$.\" The evident misprint 312^{15} (missing x) is kept literally as Polynomial.C (312^15) rather than silently repaired to 312·x^15, which is what the as-printed rule demands, even though this makes the conjunction inconsistent with HasMinDist 15. The parameters m=3,k=2 give e=1, s=3 (odd, ≥3), k even/e odd, and 312, 260, 156 and the weights 15, 18, 21 agree with Table 1; the optimality predicate matches the paper's 'upper bound is 15' over all linear codes of the same length and dimension.",
+     "readback": "For every field F of cardinality 27 and every element pi that is a primitive 26th root of unity, the trace code C = {(Tr_{27/3}(a(-pi)^t + b·pi^{((3^2+1)/2)t}))_{t=0}^{25} : a,b∈F} over ZMod 3 is cyclic, has dimension 6, minimum distance exactly 15, is optimal among all ternary linear codes of length 26 and dimension 6, and its weight enumerator equals 1 + 312^15 (a constant term, as printed) + 260·x^18 + 156·x^21.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -419250,7 +419647,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z",
+   "severity": "实质性"
   },
   "A3473.claim_11": {
    "id": "A3473.claim_11",
@@ -419260,11 +419659,35 @@
    "label": "Example 3.9",
    "original": "Let $p=3$, $m=5$ and $k=4$. Then the code $\\mathcal{C}$ is a $[242,6,153]$ code over $\\mathrm{GF}(3)$ with the weight enumerator $1+ 21780^{153}+19844 x^{162}+17424 x^{171}$.",
    "plain": "照印刷版形式化：当 $p=3,m=5,k=4$ 时，码 $\\mathcal{C}$ 是 $[242,6,153]$ 三元循环码，且重量计数多项式为 $1+21780^{153}+19844x^{162}+17424x^{171}$。印刷版有两处错误：维数应为 $2m=10$ 而非 $6$，且 $21780^{153}$ 漏印不定元 $x$，故为假。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Then the code $\\C$ is a $[242,6,153]$ code over $\\gf(3)$ with the weight enumerator $1+ 21780^{153}+19844 x^{162}+17424 x^{171}$.\" The printed dimension 6 (which should be 2m=10) and the misprinted term 21780^{153} are both reproduced verbatim instead of being corrected, as required. With m=5,k=4 one has e=1, s=5 odd ≥3, k even and e odd, and 21780=(81+9)·242, 19844=(243-162+1)·242, 17424=(81-9)·242 with weights 153,162,171 exactly as in Table 1; the paper only says 'optimal or almost optimal', and the Lean correctly asserts no optimality.",
+     "readback": "For every field F of cardinality 243 and every primitive 242nd root of unity pi in F, the code C over ZMod 3 obtained from codewordC with p=3, m=5, k=4 is cyclic, has dimension 6 (the printed value), minimum distance exactly 153, and weight enumerator 1 + 21780^153 (constant, as printed) + 19844·x^162 + 17424·x^171; no optimality assertion is made.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -419280,7 +419703,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z",
+   "severity": "实质性"
   },
   "A3473.claim_12": {
    "id": "A3473.claim_12",
@@ -419290,11 +419715,35 @@
    "label": "Example 3.10",
    "original": "Let $p=5$, $m=3$, and $k=2$. Then the code $\\mathcal{C}$ is a $[124,6,90]$ code over $\\mathrm{GF}(5)$ with the weight enumerator $1+ 3720^{90}+9424 x^{100}+2480 x^{110}$.",
    "plain": "照印刷版形式化：当 $p=5,m=3,k=2$ 时，码 $\\mathcal{C}$ 是 $[124,6,90]$ 五元循环码，且重量计数多项式为 $1+3720^{90}+9424x^{100}+2480x^{110}$。印刷版 $3720^{90}$ 漏印不定元 $x$（常数项不为 $1$），故为假。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Then the code $\\C$ is a $[124,6,90]$ code over $\\gf(5)$ with the weight enumerator $1+ 3720^{90}+9424 x^{100}+2480 x^{110}$.\" The missing-x misprint is kept as Polynomial.C (3720^90). Here e=gcd(3,2)=1, s=3, k even and e odd, so the weights 100∓10=90,110 and frequencies (25+5)·124=3720, (125-50+1)·124=9424, (25-5)·124=2480 match Table 1; the Lean rightly does not claim optimality, since the paper only notes the best known distance is 95.",
+     "readback": "Taking 5 as prime, for every field F of cardinality 125 and every primitive 124th root of unity pi, the code C over ZMod 5 given by codewordC with p=5, m=3, k=2 is cyclic, has dimension 6, minimum distance exactly 90, and weight enumerator 1 + 3720^90 (constant term, as printed) + 9424·x^100 + 2480·x^110.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -419310,7 +419759,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z",
+   "severity": "实质性"
   },
   "A3473.claim_13": {
    "id": "A3473.claim_13",
@@ -419320,11 +419771,35 @@
    "label": "Theorem 3.11",
    "original": "Let $k/e$ be odd. Then the code $\\mathcal{C}$ is a three-weight $p$-ary cyclic code with parameters $[p^m-1, 2m, p^m-p^{m-1}-(p-1)p^{(m+e-2)/2}]$. Moreover the weight distribution of $\\mathcal{C}$ is given in Table 2.",
    "plain": "当 $k/e$ 为奇数时，码 $\\mathcal{C}$ 是参数为 $[p^m-1, 2m, p^m-p^{m-1}-(p-1)p^{(m+e-2)/2}]$ 的三重量 $p$ 元循环码，其重量计数多项式与 Table 2 一致。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Let $k/e$ be odd. Then the code $\\C$ is a three-weight $p$-ary cyclic code with parameters $[p^m-1, 2m, p^m-p^{m-1}-{(p-1)}p^{(m+e-2)/2}]$. Moreover the weight distribution of $\\C$ is given in Table \\ref{Table_even22}.\" All global conventions (s=m/e odd ≥3, e=gcd(m,k), p odd) are present, the code is the Delsarte trace code of (3), and the three frequencies/weights match Table 2 exactly. The natural-number divisions are exact here (m+e and m-e are even because s is odd, and p^{m-e}+p^{(m-e)/2} is even), and no subtraction truncates since e≤m/3; positive frequencies at three distinct nonzero weights encode the 'three-weight' assertion.",
+     "readback": "For every odd prime p and positive m,k with e=gcd(m,k), s=m/e odd and ≥3 and k/e odd, for every field F of order p^m and every primitive (p^m-1)st root of unity pi, the trace code C over ZMod p is cyclic, has dimension 2m, has minimum distance exactly p^m-p^{m-1}-(p-1)p^{(m+e-2)/2}, and its weight enumerator is 1 plus ½(p^{m-e}+p^{(m-e)/2})(p^m-1) at that weight, (p^m-p^{m-e}+1)(p^m-1) at p^m-p^{m-1}, and ½(p^{m-e}-p^{(m-e)/2})(p^m-1) at p^m-p^{m-1}+(p-1)p^{(m+e-2)/2}.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -419340,7 +419815,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_14": {
    "id": "A3473.claim_14",
@@ -419350,11 +419826,35 @@
    "label": "Example 3.12",
    "original": "Let $p=3$ and $m=6$, and $k=2$. Then the code $\\mathcal{C}$ is a $[728,12,432]$ code over $\\mathrm{GF}(3)$ with the weight enumerator $1+ 32760^{432}+472472 x^{486}+26208 x^{540}$.",
    "plain": "照印刷版形式化：当 $p=3,m=6,k=2$ 时，码 $\\mathcal{C}$ 是 $[728,12,432]$ 三元循环码，且重量计数多项式为 $1+32760^{432}+472472x^{486}+26208x^{540}$。印刷版 $32760^{432}$ 漏印不定元 $x$（常数项不为 $1$），故为假。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Let $p=3$ and $m=6$, and $k=2$. Then the code $\\C$ is a $[728,12,432]$ code over $\\gf(3)$ with the weight enumerator $1+ 32760^{432}+472472 x^{486}+26208 x^{540}$.\" The printed 32760^{432} (missing x) is retained literally as a constant coefficient. Here e=2, s=3 and k/e=1 is odd, so Table 2 applies: 486∓2·3^3 gives 432 and 540, and ½(81+9)·728=32760, (729-81+1)·728=472472, ½(81-9)·728=26208, with dimension 2m=12 as printed.",
+     "readback": "For every field F of cardinality 729 and every primitive 728th root of unity pi, the code C over ZMod 3 from codewordC with p=3, m=6, k=2 is cyclic, has dimension 12, minimum distance exactly 432, and weight enumerator 1 + 32760^432 (constant term, as printed) + 472472·x^486 + 26208·x^540.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -419370,7 +419870,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z",
+   "severity": "实质性"
   },
   "A3473.claim_15": {
    "id": "A3473.claim_15",
@@ -419380,11 +419882,35 @@
    "label": "Example 3.13",
    "original": "Let $p=5$ and $m=3$, and $k=1$. Then the code $\\mathcal{C}$ is a $[124,6,80]$ code over $\\mathrm{GF}(5)$ with the weight enumerator $1+ 1860^{80}+12524 x^{100}+1240 x^{120}$.",
    "plain": "照印刷版形式化：当 $p=5,m=3,k=1$ 时，码 $\\mathcal{C}$ 是 $[124,6,80]$ 五元循环码，且重量计数多项式为 $1+1860^{80}+12524x^{100}+1240x^{120}$。印刷版 $1860^{80}$ 漏印不定元 $x$（常数项不为 $1$），故为假。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Let $p=5$ and $m=3$, and $k=1$. Then the code $\\C$ is a $[124,6,80]$ code over $\\gf(5)$ with the weight enumerator $1+ 1860^{80}+12524 x^{100}+1240 x^{120}$.\" The printed enumerator contains an evident misprint (\"1860^{80}\" instead of 1860x^{80}); the Lean reproduces it literally as the constant Polynomial.C (1860^80) rather than silently repairing it, which is what the as-printed rule demands. Length 124, dimension 6 = 2m, d = 80 and the two other terms/frequencies agree with the print (and with Theorem 3.11 for k/e = 1 odd). The conjunction is numerically impossible as printed, but that is the paper's misprint, not a translation error.",
+     "readback": "For every field F of cardinality 125 carrying a ZMod 5-algebra structure and every element pi that is a primitive 124-th root of unity, the code C consisting of all vectors t ↦ Tr_{F/GF(5)}(a·(-pi)^t + b·pi^{((5^1+1)/2)t}) for a,b ∈ F (length 5^3-1 = 124) is cyclic, has GF(5)-dimension 6, has minimum Hamming distance exactly 80 (all nonzero words weigh ≥ 80 and one weighs 80), and its weight-enumerator polynomial equals 1 + (the constant 1860^80) + 12524·x^100 + 1240·x^120.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -419400,7 +419926,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z",
+   "severity": "实质性"
   },
   "A3473.claim_16": {
    "id": "A3473.claim_16",
@@ -419410,11 +419938,35 @@
    "label": "Example 3.14",
    "original": "Let $p=3$ and $m=9$, and $k=3$. Then the code $\\mathcal{C}$ is a $[19682,18,12879]$ code over $\\mathrm{GF}(3)$ with the weight enumerator $1+ 7439796^{12636}+373072310 x^{13122}+6908382 x^{13608}$.",
    "plain": "照印刷版形式化：当 $p=3,m=9,k=3$ 时，码 $\\mathcal{C}$ 是 $[19682,18,12879]$ 三元循环码，且重量计数多项式为 $1+7439796^{12636}+373072310x^{13122}+6908382x^{13608}$。印刷版有两处错误：最小距离实为 $13122-2\\cdot 243=12636$ 而非 $12879$（少乘了因子 $p-1=2$），且 $7439796^{12636}$ 漏印不定元 $x$，故为假；作者本意另见 claim_23（Example 3.14 (intended)）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Then the code $\\C$ is a $[19682,18,12879]$ code over $\\gf(3)$ with the weight enumerator $1+ 7439796^{12636}+373072310 x^{13122}+6908382 x^{13608}$.\" Two printed misprints (d = 12879 although Theorem 3.11 gives 12636, and \"7439796^{12636}\" with the x missing) are both kept verbatim: HasMinDist C 12879 and the constant 7439796^12636. Parameters p=3, m=9, k=3 (e=3, s=3, k/e odd), length 3^9-1 and dimension 18 = 2m are correctly instantiated, and (p^k+1)/2 = 14 is exact in ℕ.",
+     "readback": "For every field F of cardinality 19683 = 3^9 with a ZMod 3-algebra structure and every primitive element pi of order 19682, the code C = {t ↦ Tr_{F/GF(3)}(a(-pi)^t + b·pi^{14t}) : a,b ∈ F} of length 19682 is cyclic, has GF(3)-dimension 18, has minimum distance exactly 12879, and its weight enumerator equals 1 + (the constant 7439796^12636) + 373072310·x^13122 + 6908382·x^13608.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -419430,7 +419982,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z",
+   "severity": "实质性"
   },
   "A3473.claim_17": {
    "id": "A3473.claim_17",
@@ -419440,11 +419994,35 @@
    "label": "Theorem 4.1",
    "original": "Let $p=3$, $k$ be even and $e$ be odd. Then the dual $\\mathcal{C}^\\perp$ of the cyclic code $\\mathcal{C}$ in (5) is an optimal ternary code with parameters $[3^m-1,3^m-1-2m,4]$.",
    "plain": "照印刷版形式化：当 $p=3$，$k$ 为偶数且 $e=\\gcd(m,k)$ 为奇数（满足全文假设 $s=m/e\\ge 3$ 为奇数）时，对偶码 $\\mathcal{C}^\\perp$ 是参数为 $[3^m-1, 3^m-1-2m, 4]$ 的最优三元循环码。本结论为假（实质性错误，证明中第 809 行暗中假设了 $e=\\gcd(m,k)=1$）：当 $m=9,k=6$（$e=3,s=3$）时，$u=(3^6+1)/2=365\\equiv 1\\pmod{26}$，利用 $\\mathrm{GF}(27)^*\\subset\\mathrm{GF}(3^9)^*$ 中阶为 $26$ 的元素 $a=\\pi^{757}$ 构造出 $1+y^2-z^2=0$，给出 $\\mathcal{C}^\\perp$ 中显式的重量 $3$ 码字，故最小距离 $\\le 3\\neq 4$。修正条件 $e=1$ 后的作者本意见 claim_21（Theorem 4.1 (intended)）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Let $p=3$, $k$ be even and $e$ be odd. Then the dual $\\C^\\perp$ ... is an optimal ternary code with parameters $[3^m-1,3^m-1-2m,4]$\", with optimality explained as \"the minimum distance is maximal for any ternary linear code with length $3^m-1$ and dimension $3^m-1-2m$\". The Lean's IsOptimalLinearCode quantifies over all submodules of the same length and finrank (not just cyclic ones), matching that sentence; the global conventions s odd, s ≥ 3, e = gcd(m,k) are all imposed. Natural subtraction 3^m-1-2m cannot truncate since m ≥ 3, and the hypotheses are satisfiable (m=3,k=2).",
+     "readback": "For all positive integers m,k with e = gcd(m,k), s = m/e odd and ≥ 3, k even and e odd, for every field F of size 3^m over ZMod 3 and every primitive element pi of order 3^m-1, the dual D of the code C(m,k,pi) is cyclic, has GF(3)-dimension 3^m-1-2m, has minimum distance exactly 4, and every ternary linear code of the same length 3^m-1 and the same dimension has minimum distance ≤ 4.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "refute_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -419460,7 +420038,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z",
+   "severity": "实质性"
   },
   "A3473.claim_18": {
    "id": "A3473.claim_18",
@@ -419470,8 +420050,17 @@
    "label": "Example 4.2",
    "original": "Let $p=3$ and $m=3$, and $k=2$. Then the code $\\mathcal{C}^\\perp$ is an optimal ternary cyclic code with parameters $[26,20,4]$ and generator polynomial $x^6 + 2x^5 + 2x^3 + x + 2$.",
    "plain": "当 $p=3,m=3,k=2$ 时，对任意 $27$ 元有限域 $F$，存在本原元 $\\pi\\in F$（取 $x^3+2x^2+1$ 的根），使得对偶码 $\\mathcal{C}^\\perp$ 是参数为 $[26,20,4]$ 的最优三元循环码，且生成多项式恰好为 $x^6+2x^5+2x^3+x+2$。（由于生成多项式依赖于 $\\mathrm{GF}(27)^*$ 本原元 $\\pi$ 的选取，这里采用「存在本原元 $\\pi$」读法。）",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "problem",
+     "note": "Paper: \"Let $\\pi$ be a primitive element of the finite field $\\gf(q^s)$\" (fixed globally) and \"Then the code $\\C^\\perp$ is an optimal ternary cyclic code with parameters $[26,20,4]$ and generator polynomial $x^6 + 2x^5 + 2x^3 + x + 2$.\" The generator polynomial is (up to scalar) the product of the minimal polynomials of -pi and pi^5, so it depends on which primitive element is used (GF(27) has four distinct primitive polynomials); the printed claim is about the fixed, arbitrary pi, i.e. universal. The Lean weakens this to ∃ pi, silently making the statement true, and it is inconsistent with the sibling example claims which use ∀ pi. Numerals, dimension 20 and the polynomial coefficients are otherwise copied exactly.",
+     "readback": "For every field F of cardinality 27 there EXISTS a primitive element pi of order 26 such that the dual D of C(m=3,k=2,pi) is cyclic, has GF(3)-dimension 20, is optimal with minimum distance 4 among all ternary linear codes of length 26 and dimension 20, and has generator polynomial x^6+2x^5+2x^3+x+2 (monic, dividing x^26-1, with membership ↔ divisibility).",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -419490,7 +420079,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_19": {
    "id": "A3473.claim_19",
@@ -419500,8 +420090,17 @@
    "label": "Example 4.3",
    "original": "Let $p=3$, $m=5$ and $k=4$. Then the code $\\mathcal{C}^\\perp$ is an optimal ternary cyclic code with parameters $[242,10,4]$ and generator polynomial $x^{10} + 2x^9 + x^8 + x^7 + x^6 + 2x^2 + 2$.",
    "plain": "照印刷版形式化（采用与 Example 4.2 相同的「存在本原元 $\\pi$」读法）：当 $p=3,m=5,k=4$ 时，对偶码 $\\mathcal{C}^\\perp$ 是参数为 $[242,10,4]$ 的最优三元循环码且生成多项式为 $x^{10}+2x^9+x^8+x^7+x^6+2x^2+2$。印刷版将维数误写为 $2m=10$（实为 $242-10=232$），对一切本原元 $\\pi$ 均不成立，故为假。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "problem",
+     "note": "Paper: \"Let $p=3$ and $m=5$, and $k=4$. Then the code $\\C^\\perp$ is an optimal ternary cyclic code with parameters $[242,10,4]$ and generator polynomial $x^{10} + 2x^9 + x^8 + x^7 + x^6 + 2x^2 + 2$.\" The printed dimension 10 is itself a misprint (it is the generator degree; the dual has dimension 232), and the Lean correctly keeps 10 as printed. However, as in claim_18, the globally fixed arbitrary primitive element (\"Let $\\pi$ be a primitive element of the finite field $\\gf(q^s)$\") is turned into ∃ pi, which weakens the printed universal statement, and the generator polynomial genuinely depends on the choice of pi.",
+     "readback": "For every field F of cardinality 243 = 3^5 there EXISTS a primitive element pi of order 242 such that the dual D of C(m=5,k=4,pi) is cyclic, has GF(3)-dimension 10, is optimal with minimum distance 4 among ternary linear codes of length 242 and that dimension, and has generator polynomial x^10+2x^9+x^8+x^7+x^6+2x^2+2.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -419520,7 +420119,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_20": {
    "id": "A3473.claim_20",
@@ -419530,11 +420130,35 @@
    "label": "Example 4.4",
    "original": "Let $p=3$, $m=7$, and $k=6$. Then the code $\\mathcal{C}^\\perp$ is an optimal ternary cyclic code with parameters $[2186,14,4]$ and generator polynomial $x^{14} + 2x^{13} + x^{11} + 2x^{10} + x^6 + x^5 + 2$.",
    "plain": "照印刷版形式化（采用与 Example 4.2 相同的「存在本原元 $\\pi$」读法）：当 $p=3,m=7,k=6$ 时，对偶码 $\\mathcal{C}^\\perp$ 是参数为 $[2186,14,4]$ 的最优三元循环码且生成多项式为 $x^{14}+2x^{13}+x^{11}+2x^{10}+x^6+x^5+2$。印刷版将维数误写为 $2m=14$（实为 $2186-14=2172$），对一切本原元 $\\pi$ 均不成立，故为假。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "ok",
+     "note": "Paper: \"Then the code $\\C^\\perp$ is an optimal ternary cyclic code with parameters $[2186,14,4]$ and generator polynomial $x^{14} + 2x^{13} + x^{11} + 2x^{10} + x^6 + x^5 + 2$.\" The printed dimension 14 is an evident misprint (Theorem 4.1 gives 3^m-1-2m = 2172, and a degree-14 generator polynomial forces dimension 2172), but the Lean deliberately keeps 14 as printed, which is what the as-printed rule demands; the resulting proposition is internally inconsistent yet not vacuous, since fields of size 2187 and primitive roots exist. The generator polynomial, cyclicity, d=4 and the optimality notion (maximal d for given length and dimension) all match the text; the existential over π is acceptable since the paper never pins down which primitive element is used.",
+     "readback": "For every field F with 2187 = 3^7 elements there exists a primitive root π of order 2186 such that the standard-inner-product dual D of the code C built from m=7, k=6 over GF(3) is cyclic, has GF(3)-dimension exactly 14, has minimum distance 4 and is optimal (no ternary linear code of the same length and dimension has larger minimum distance), and has generator polynomial x^14+2x^13+x^11+2x^10+x^6+x^5+2 in the sense that this monic polynomial divides x^2186-1 and divides exactly the polynomials of codewords of D.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3473,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3473",
+    "name": "refute_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -419550,7 +420174,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z",
+   "severity": "实质性"
   },
   "A3473.claim_21": {
    "id": "A3473.claim_21",
@@ -419560,8 +420186,17 @@
    "label": "Theorem 4.1 (intended)",
    "original": "Let $p=3$, $k$ be even and $e=\\gcd(m,k)=1$. Then the dual $\\mathcal{C}^\\perp$ of the cyclic code $\\mathcal{C}$ in (5) is an optimal ternary code with parameters $[3^m-1,3^m-1-2m,4]$.",
    "plain": "Theorem 4.1 的作者本意版本：将条件 $e$ 为奇数收紧为证明第 809 行实际使用的 $e=\\gcd(m,k)=1$（同时 $m\\ge 3$ 为奇数、$k$ 为偶数）。此时对偶码 $\\mathcal{C}^\\perp$ 确为参数 $[3^m-1, 3^m-1-2m, 4]$ 的最优三元循环码（由球堆积界给出 $d\\le 4$ 与最优性）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "problem",
+     "note": "Paper: \"Let $p=3$, $k$ be even and $e$ be odd. Then the dual $\\C^\\perp$ ... is an optimal ternary code with parameters $[3^m-1,3^m-1-2m,4]$.\" The Lean replaces the printed hypothesis \"e odd\" by the strictly stronger \"e = 1\", evidently importing the proof's line \"Note that $\\gcd(m,k)=1$\"; that is a correction of the printed statement, not the statement as printed. All other components (length 3^m-1, dimension 3^m-1-2m with no truncation for m ≥ 3, d = 4, optimality over all linear codes of equal length and dimension) are faithful, so only the hypothesis/as-printed items fail.",
+     "readback": "For all positive integers m,k with k even and e = gcd(m,k) equal to 1, s = m/e odd and ≥ 3, and for every field F with 3^m elements and every primitive root π of order 3^m-1, the dual of codeC(3,m,k,π) is a cyclic ternary code of dimension 3^m-1-2m whose minimum distance is 4 and which is optimal among all ternary linear codes of that length and dimension.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -419580,7 +420215,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_22": {
    "id": "A3473.claim_22",
@@ -419590,8 +420226,17 @@
    "label": "Example 3.8 (intended)",
    "original": "Let $p=3$, $m=3$, and $k=2$. Then the code $\\mathcal{C}$ is an optimal $[26,6,15]$ cyclic code over $\\mathrm{GF}(3)$ with weight enumerator $1+312x^{15}+260x^{18}+156x^{21}$.",
    "plain": "Example 3.8 的作者本意版本（补回漏印的不定元 $x$）：当 $p=3,m=3,k=2$ 时，码 $\\mathcal{C}$ 确为最优的 $[26,6,15]$ 三元循环码（由 Griesmer 界得任意 $[26,6,d']$ 三元线性码满足 $d'\\le 15$），重量计数多项式为 $1+312x^{15}+260x^{18}+156x^{21}$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "problem",
+     "note": "Paper: \"Then the code $\\C$ is a $[26,6,15]$ code over $\\gf(3)$ with the weight enumerator $1+ 312^{15}+260 x^{18}+156 x^{21}$.\" The printed second term is the misprint \"312^{15}\" (no x), and this 'intended' claim silently repairs it to 312·x^15; under the as-printed rule that correction is a defect even though it is mathematically right (Theorem 3.7 gives weights 15/18/21 with frequencies 312/260/156). Parameters [26,6,15], cyclicity and the optimality assertion (\"It is also optimal since the upper bound is $15$\") are otherwise correctly rendered.",
+     "readback": "For every field F with 27 elements and every primitive root π of order 26, the code C = codeC(3,3,2,π) of length 26 over GF(3) is cyclic, has dimension 6, has minimum distance exactly 15 (attained), is optimal among ternary linear codes of length 26 and dimension 6, and its weight enumerator ∑_{c∈C} X^{wt(c)} equals 1 + 312 X^15 + 260 X^18 + 156 X^21.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -419610,7 +420255,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-14T03:11:31Z"
   },
   "A3473.claim_23": {
    "id": "A3473.claim_23",
@@ -419620,8 +420266,17 @@
    "label": "Example 3.14 (intended)",
    "original": "Let $p=3$, $m=9$, and $k=3$. Then the code $\\mathcal{C}$ is a $[19682,18,12636]$ cyclic code over $\\mathrm{GF}(3)$ with weight enumerator $1+7439796x^{12636}+373072310x^{13122}+6908382x^{13608}$.",
    "plain": "Example 3.14 的作者本意版本（修正最小距离为 $12636$ 并补回漏印的不定元 $x$）：当 $p=3,m=9,k=3$ 时，由 Theorem 3.11 得 $\\mathcal{C}$ 确为 $[19682,18,12636]$ 三元循环码，重量计数多项式为 $1+7439796x^{12636}+373072310x^{13122}+6908382x^{13608}$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3473,
+     "verdict": "problem",
+     "note": "Paper: \"Then the code $\\C$ is a $[19682,18,12879]$ code over $\\gf(3)$ with the weight enumerator $1+ 7439796^{12636}+373072310 x^{13122}+6908382 x^{13608}$.\" The Lean changes the printed minimum distance 12879 to 12636 and repairs \"7439796^{12636}\" into 7439796·x^12636; both are corrections of printed misprints (Theorem 3.11 indeed gives 13122-2·3^5 = 12636), so the as-printed requirement is violated. Length, dimension 18, cyclicity and the remaining enumerator terms match, and no optimality is claimed, as in the paper.",
+     "readback": "For every field F with 19683 = 3^9 elements and every primitive root π of order 19682, the code C = codeC(3,9,3,π) of length 19682 over GF(3) is cyclic, has dimension 18, has minimum distance exactly 12636 (attained), and its weight enumerator equals 1 + 7439796 X^12636 + 373072310 X^13122 + 6908382 X^13608.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -419640,7 +420295,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-14T03:11:31Z"
   },
   "A3443s40.claim_1": {
    "id": "A3443s40.claim_1",
@@ -419902,11 +420558,35 @@
    "label": "Lemma 1",
    "original": "{\\rm(\\cite{BRS})}\\label{quadratic-solutions} Let $q=2^m$. If $a, b \\in \\mathbb{F}_{q}$ and $a\\ne 0$, then the equation $x^{2}+a x+b=0$ has two solutions in $\\mathbb{F}_{q}$ if and only if $\\operatorname{Tr}_1^q\\left(\\frac{b}{a^{2}}\\right)=0.$",
    "plain": "设 q = 2^m（m > 0），F 为 q 元有限域，a, b ∈ F 且 a ≠ 0。则方程 x^2 + a x + b = 0 在 F 中恰有两个解当且仅当绝对迹 Tr^q_1(b / a^2) = 0。（注：char F = 2 时若有一解 x 则另一解为 x + a ≠ x，故恰有两个解。）",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"Let $q=2^m$. If $a, b \\in \\mathbb{F}_{q}$ and $a\\ne 0$, then the equation $x^{2}+a x+b=0$ has two solutions in $\\mathbb{F}_{q}$ if and only if $\\operatorname{Tr}_1^q(\\frac{b}{a^{2}})=0.$\" The Lean counts distinct roots via a filtered Finset card = 2, uses absTrace 2 m = ∑_{j<m} x^{2^j} which is exactly Tr_1^q for q = 2^m, and keeps a ≠ 0 so b/a^2 is never a division by zero. The extra m > 0 is implicit in q = 2^m being a field size and excludes nothing.",
+     "readback": "For every positive natural m and every finite field F with 2^m elements, and for all a,b in F with a ≠ 0, the number of elements x of F satisfying x^2 + a*x + b = 0 is exactly 2 if and only if the absolute trace ∑_{j=0}^{m-1} (b/a^2)^{2^j} equals 0.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -419922,7 +420602,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_2": {
    "id": "A3475.claim_2",
@@ -419932,11 +420613,35 @@
    "label": "Theorem 1",
    "original": "\\label{f-cyclotomic} Let $l>1$ be a positive divisor of $q-1$ and $u\\in\\mathbb{F}_{q}$ with $u\\ne 1,\\,(1-l)\\,\\, {\\rm mod}\\,\\, p$. Let $F(x)=x(\\sum_{i=1}^{l-1}x^{\\frac{q-1}{l}i}+u)\\in\\mathbb{F}_{q}[x]$. If $c\\in\\mathbb{F}_{q}\\backslash\\{1\\}$ satisfies either $1-\\frac{l}{(1-c)(u+l-1)}$, $1+\\frac{l}{(1-c)(u-1)}\\in D_0$, or $1+\\frac{cl}{(1-c)(u+l-1)}$, $1-\\frac{cl}{(1-c)(u-1)}\\in D_0$, then ${}_c\\Delta_F\\leq2$.",
    "plain": "设 p 为素数、m > 0、q = p^m，l > 1 整除 q - 1，F 为 q 元有限域，ω 为 F* 的生成元，D_0 = {ω^(l k)} 为 l 次幂构成的分圆类。设 u ∈ F 且 u ≠ 1, 1 - l，c ∈ F \\ {1}，Ffn(x) = x (∑_{i=1}^{l-1} x^((q-1)/l * i) + u)。若 (1 - l/((1-c)(u+l-1)), 1 + l/((1-c)(u-1)) 均在 D_0 中) 或 (1 + c*l/((1-c)(u+l-1)), 1 - c*l/((1-c)(u-1)) 均在 D_0 中)，则 Ffn 的 c-差分均匀度 ≤ 2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"If $c\\in\\mathbb{F}_{q}\\backslash\\{1\\}$ satisfies either $1-\\frac{l}{(1-c)(u+l-1)}$, $1+\\frac{l}{(1-c)(u-1)}\\in D_0$, or $1+\\frac{cl}{(1-c)(u+l-1)}$, $1-\\frac{cl}{(1-c)(u-1)}\\in D_0$, then ${}_c\\Delta_F\\leq2$.\" The cyclotomic class D0=⟨ω^l⟩, the sum range i=1..l−1, the exact division (q−1)/l, and the exclusions u≠1, u≠(1−l) mod p are all present, so no denominator can be 0 and the ≤2 bound (not APcN) is kept as printed; the uniformity is a max over all a,b including a=0, matching Definition 2.",
+     "readback": "For every prime p, m>0 and l>1 with l∣p^m−1, every field F of order p^m, every primitive ω (each nonzero x is some ω^k), and u,c∈F with u≠1, u≠1−l as a field element (i.e. (1−l) mod p) and c≠1, put D0={ω^{lk}}=⟨ω^l⟩ and F(x)=x(∑_{i=1}^{l−1}x^{((p^m−1)/l)i}+u); if either 1−l/((1−c)(u+l−1)) and 1+l/((1−c)(u−1)) both lie in D0, or 1+cl/((1−c)(u+l−1)) and 1−cl/((1−c)(u−1)) both lie in D0, then max over all a,b∈F of #{x: F(x+a)−cF(x)=b} is ≤ 2.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -419952,7 +420657,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_3": {
    "id": "A3475.claim_3",
@@ -419962,11 +420668,35 @@
    "label": "Theorem 2",
    "original": "\\label{linear function-2} Let $m,\\,k$ be positive integers with $m=3k$. Let $q=3^m$ and $F(x)=(x^{p^k}-x)^{\\frac{q-1}{2}+1}+a_1x+a_2x^{p^k}+a_3x^{p^{2k}}$. If $a_1,\\,a_2,\\,a_3\\in \\mathbb{F}_{3}$ with $a_1+a_2+a_3\\neq 0$, then ${}_c\\Delta_F\\leq2$ for $c=-1$.",
    "plain": "设 k > 0、m = 3k、q = 3^m，F 为 q 元有限域。令 Ffn(x) = (x^(3^k) - x)^((q-1)/2 + 1) + a_1 x^(3^(2k)) + a_2 x^(3^k) + a_3 x，其中 a_1, a_2, a_3 ∈ F_3（即 a_i^3 = a_i）且 a_1 + a_2 + a_3 ≠ 0。则对 c = -1，Ffn 的 (-1)-差分均匀度 ≤ 2（AP(-1)N）。（原文笔误把 3^k 写成 p^k，此处 p = 3，与前文 q = 3^m 一致。）",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"Let $m,\\,k$ be positive integers with $m=3k$. Let $q=3^m$ … If $a_1,\\,a_2,\\,a_3\\in \\mathbb{F}_{3}$ with $a_1+a_2+a_3\\neq 0$, then ${}_c\\Delta_F\\leq2$ for $c=-1$.\" Here p=3 by the paper's global convention, so x^{p^k}=x^{3^k} and x^{p^{2k}}=x^{3^{2k}} are correct; q is odd so (q−1)/2 is exact, membership in F_3 is faithfully captured by a^3=a in characteristic 3, and the bound ≤2 with c=−1 is exactly as printed.",
+     "readback": "For every positive integer k (so m=3k), every field F of order 3^{3k}, and a1,a2,a3∈F satisfying a_i^3=a_i (i.e. lying in F_3) with a1+a2+a3≠0, the function F(x)=(x^{3^k}−x)^{(3^{3k}−1)/2+1}+a1·x+a2·x^{3^k}+a3·x^{3^{2k}} has (−1)-differential uniformity at most 2.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -419982,7 +420712,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_4": {
    "id": "A3475.claim_4",
@@ -419992,11 +420723,35 @@
    "label": "Proposition 1",
    "original": "Let $q=2^m$ and $ \\gamma\\in\\mathbb{F}_q^*$. Let $f(x)\\in\\mathbb{F}_q[x]$ be differentially $(c, \\delta)$-uniform and $F(x)=f(x)\\left(\\Tr^q_1(x)+1\\right)+f(x+\\gamma)\\Tr^q_1(x)$. Then $F(x)$ is differentially $(c, \\delta)$-uniform for $\\Tr^q_1(\\gamma)=0$, and otherwise, ${}_c\\Delta_{F}\\leq2\\delta$.",
    "plain": "设 m > 0、q = 2^m，F 为 q 元有限域，γ ∈ F*，c ∈ F \\ {1}，f ∈ F[x] 是差分 (c, δ)-均匀函数。令 Ffn(x) = f(x)(Tr^q_1(x) + 1) + f(x + γ) Tr^q_1(x)。则：若 Tr^q_1(γ) = 0，Ffn 的 c-差分均匀度 ≤ 2δ；若 Tr^q_1(γ) = 1，Ffn 的 c-差分均匀度 ≤ 2δ。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"Let $q=2^m$ and $ \\gamma\\in\\mathbb{F}_q^*$ ... Then $F(x)$ is differentially $(c, \\delta)$-uniform for $\\Tr^q_1(\\gamma)=0$, and otherwise, ${}_c\\Delta_{F}\\leq2\\delta$.\" The Lean reproduces the piecewise formula f(x)(Tr(x)+1)+f(x+γ)Tr(x), the exact-equality conclusion in the Tr(γ)=0 branch and the ≤2δ bound in the other branch, with δ tied to f by an equality hypothesis. c≠1 is the paper's global convention from Definition 2, and the uniformity is the max over all (a,b) as defined. No truncation or division issues occur.",
+     "readback": "For every m>0, every natural number δ, every field F with 2^m elements, every nonzero γ and every c≠1 in F, and every polynomial f over F whose c-differential uniformity (maximum over ALL pairs (a,b), including a=0, of the number of x with f(x+a)-c f(x)=b) equals δ, the switched function Ffn(x)=f(x)(Tr(x)+1)+f(x+γ)Tr(x) (Tr = ∑_{j<m} x^{2^j}) has c-differential uniformity exactly δ when Tr(γ)=0, and at most 2δ when Tr(γ)≠0.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -420012,7 +420767,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_5": {
    "id": "A3475.claim_5",
@@ -420022,11 +420778,35 @@
    "label": "Theorem 3",
    "original": "\\label{EA}\\cite[Theorem 6.3]{HPRS} Let $1 \\neq c \\in \\mathbb{F}_{q}$ be fixed, $G$ be a P$c$N function and $f$: $\\mathbb{F}_{q}\\rightarrow\\mathbb{F}_{p}$. Then $G+\\gamma f$ is P$c$N if and only if the following conditions are satisfied: (i) When $p=2$, $\\gamma$ is a $0$-linear structure of ${ }_{c} D_{a} f \\circ\\left({ }_{c} D_{a} G\\right)^{-1}$ for all $a$. (ii) When $p$ is odd, for any $\\lambda \\in \\mathbb{F}_{q}$ with $\\operatorname{Tr}^q_1(\\gamma \\lambda)=\\beta \\in \\mathbb{F}_{p}^{*},$ $$ \\mathcal{W}_{R_{a}}(-\\lambda, \\beta)=\\sum_{y \\in \\mathbb{F}_{p} n} \\zeta^{\\operatorname{Tr}\\left(\\beta R_{a}(y)+\\lambda y\\right)}=0 $$ where $\\zeta$ is a $p$-root of unity, $R_{a}=H_{a} \\circ \\left({ }_{c} D_{a} G\\right)^{-1}$ and $_{c}D_{a} f(x)=\\operatorname{Tr}^q_1\\left(H_{a}(x)\\right)$.",
    "plain": "印刷版（引自 HPRS 定理 6.3）：设 F 为 q = p^m 元有限域，c ∈ F \\ {1}，G : F → F 为 PcN 函数（c-差分均匀度 ≤ 1），f : F → F_p 为任意函数，γ ∈ F*，ζ_p 为复数域中 p 次本原单位根。若对所有 a, b ∈ F 及所有 β ∈ F*，特征和 ∑_{x ∈ F} ζ_p^{Tr^q_1(β(G(x+a)-cG(x)-b)) + f(x+a) - c f(x)} = 0（原文印刷写 c f(x)，形式化时对 c ∈ F_p 或特征和条件忠实按印刷版写），则 G(x) + γ f(x) 为 PcN。注：印刷版存在实质错误，未要求 c ∈ F_p，即使在特征 p = 2、q = 4（F_4）上取 c = ω ∉ F_2、G(x) = x、γ = 1、f(x) = Tr(ω^2 x) 即给出反例（见 refute_claim_5）；论文 Remark 2 仅注意到奇素数 p 需要 c ∈ F_p，遗漏了 p = 2 且 c ∉ F_2 同样不成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"(i) When $p=2$, $\\gamma$ is a $0$-linear structure of ${ }_{c} D_{a} f \\circ\\left({ }_{c} D_{a} G\\right)^{-1}$ for all a\" and \"(ii) ... $\\mathcal{W}_{R_{a}}(-\\lambda, \\beta)=\\sum_{y \\in \\mathbb{F}_{p} n} \\zeta^{\\operatorname{Tr}(\\beta R_{a}(y)+\\lambda y)}=0$\". The Lean's 0-linear-structure condition, R_a=H_a∘(_cD_aG)^{-1}, the +λy sign as printed, β∈F_p^* via 0<β<p, and the F_p-valuedness of f all match; the corrupted summation domain \"\\mathbb{F}_{p} n\" is the Walsh-transform domain F_q=F_{p^n}, which is what the Lean sums over. The exponent is a natural number only determined mod p, but ζ^p=1 makes ζ^(t y) well defined, so no junk value arises; \"p-root of unity\" is read as primitive, the standard convention.",
+     "readback": "For every prime p, m>0, field F with p^m elements, c≠1, γ in F, functions G,f:F→F and a two-sided inverse invG of the c-derivative of G, assuming G has c-differential uniformity 1 and f takes values in F_p (f(x)^p=f(x)): if p=2 then G+γf is PcN iff for all a and all y the c-derivative of f at invG a (y+γ) equals that at invG a y; if p≠2 then for every primitive p-th root of unity ζ in ℂ, G+γf is PcN iff there is H with f(x+a)-c f(x)=Tr(H a x) and, for every a, λ and every β with 0<β<p and Tr(γλ)=β, the complex sum over all y∈F of ζ raised to a natural number representing Tr(β·H a (invG a y)+λ y) is zero.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -420042,7 +420822,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z",
+   "severity": "实质性"
   },
   "A3475.claim_6": {
    "id": "A3475.claim_6",
@@ -420052,11 +420834,35 @@
    "label": "Corollary 1",
    "original": "\\label{x+Tr(x^(p^k+1))} Let $k$, $m$ be any two integers and $d=\\gcd(2^k+1,2^{2m}-1)$. Let $q=2^m$ and $F(x)=x+\\gamma\\Tr^{q^2}_1(x^{2^k+1})\\in\\mathbb{F}_{q^2}[x]$, where $\\gamma\\in\\mathbb{F}_{q^2}$ and $\\gamma^d=1$. If $c\\in\\mathbb{F}_{q^2}\\backslash\\{1\\}$ satisfies either $c=0$ or $c^d=1$, then $F(x)$ is a P$c$N function of $\\mathbb{F}_{q^2}$.",
    "plain": "设 m > 0、k ≥ 0，q = 2^m，F 为 q^2 = 2^(2m) 元有限域，d = gcd(2^k + 1, 2^(2m) - 1)。令 Ffn(x) = x + γ Tr^{q^2}_1(x^(2^k + 1))，其中 γ ∈ F*。若 c ∈ F \\ {1} 满足 c^(2^k + 1) ≠ 1 且 (c - 1) ∉ {x^d | x ∈ F*}，则 Ffn 在 F 上的 c-差分均匀度 ≤ 1（PcN）。（按论文上下文，Tr^{q^2}_1 在 2^(2m) 元域上取值于 F_2，且 k ≥ 0 为非负整数。）",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"Let $k$, $m$ be any two integers and $d=\\gcd(2^k+1,2^{2m}-1)$ ... If $c\\in\\mathbb{F}_{q^2}\\backslash\\{1\\}$ satisfies either $c=0$ or $c^d=1$, then $F(x)$ is a P$c$N function of $\\mathbb{F}_{q^2}$.\" The Lean uses the absolute trace of F_{q^2}=F_{2^{2m}} (2m terms), the same d, the same disjunction on c, and states PcN as uniformity = 1. Since m>0, 2^(2m)-1 does not truncate; γ^d=1 already forces γ≠0 as in the paper.",
+     "readback": "For all natural k and m>0, every field F with 2^(2m) elements, and all γ,c in F, putting d=gcd(2^k+1, 2^(2m)-1), if γ^d=1, c≠1 and (c=0 or c^d=1), then x ↦ x + γ·Tr(x^{2^k+1}) (Tr the absolute trace ∑_{j<2m} x^{2^j} of F_{q^2}) has c-differential uniformity exactly 1, i.e. is PcN.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -420072,7 +420878,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_7": {
    "id": "A3475.claim_7",
@@ -420082,11 +420889,35 @@
    "label": "Theorem 4",
    "original": "\\label{x+Tr(x)^(q-1)} Let $n$, $m$ be two integers and $q=p^m$ for any prime $p$. Let $L(x)$ be a linearized permutation polynomial over $\\mathbb{F}_{q^n}$ with coefficients in $\\mathbb{F}_{q}$ and $F(x)=L(x)+L(\\gamma)\\Tr^{q^n}_q(x)^{q-1}\\in \\mathbb{F}_{q^n}[x]$, where $\\gamma\\in\\mathbb{F}_{q^n}^*$ satisfies $\\Tr^{q^n}_q(\\gamma)=0$. Then $f(x)$ is a P$c$N function for any $c\\in \\mathbb{F}_{q^n}\\backslash\\{1\\}$ and $\\Tr^{q^n}_q\\big(\\frac{L(\\gamma)}{1-c}\\big)=0$.",
    "plain": "设 p 为素数、m, n > 0、q = p^m，E 为 q^n 元有限域。设 L 为系数在 F_q 中的 p-线性化多项式且 L(x) 是 E 的置换，γ ∈ E*，c ∈ F_q \\ {1}。若 Tr^{q^n}_q(γ) = 0，则 Ffn(x) = L(x) + L(γ) (Tr^{q^n}_q(x))^(q-1) 是 E 上的 PcN 函数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"Let $L(x)$ be a linearized permutation polynomial over $\\mathbb{F}_{q^n}$ with coefficients in $\\mathbb{F}_{q}$ and $F(x)=L(x)+L(\\gamma)\\Tr^{q^n}_q(x)^{q-1}$ ... Then $f(x)$ is a P$c$N function for any $c\\in \\mathbb{F}_{q^n}\\backslash\\{1\\}$ and $\\Tr^{q^n}_q\\big(\\frac{L(\\gamma)}{1-c}\\big)=0$.\" The p-linearized reading matches the paper's own Example (L(x)=x^3+x with p=3, q=3^3); coefficients in F_q and bijectivity are both imposed. Division is by 1-c≠0 and q-1=p^m-1≥1 since m>0, so no junk values; the lowercase \"f(x)\" in the conclusion is an obvious typo for F and does not change the mathematics.",
+     "readback": "For every prime p, m>0, n>0, every field E with (p^m)^n elements, every d and every coefficient vector coeff : Fin d → E lying in F_q (coeff i^(p^m)=coeff i) such that the p-linearized map L(x)=∑ coeff i · x^{p^i} is bijective on E, and for all γ≠0 and c in E with Tr^{q^n}_q(γ)=0, c≠1 and Tr^{q^n}_q(L(γ)/(1-c))=0, the function L(x)+L(γ)·Tr^{q^n}_q(x)^{q-1} has c-differential uniformity exactly 1.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -420102,7 +420933,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_8": {
    "id": "A3475.claim_8",
@@ -420112,11 +420944,35 @@
    "label": "Theorem 5",
    "original": "\\label{x^(p^k+1)+Tr(x)} Let $m$, $k$ be two positive integers with $\\frac{m}{d}$ odd, where $d=\\gcd(m,k)$. Let $q=2^m$, $\\gamma\\in\\mathbb{F}_{q}^*$ and $F(x)=x^{2^k+1}+\\gamma\\Tr^q_1(x)$. If $c\\in\\mathbb{F}_{2^d}\\backslash\\{1\\}$, then ${}_c\\Delta_F\\leq2$.",
    "plain": "设 m, k > 0，d = gcd(m, k) 且 m / d 为奇数，q = 2^m，F 为 q 元有限域，γ ∈ F*。令 Ffn(x) = x^(2^k + 1) + γ Tr^q_1(x)。则对任意 c ∈ F \\ {0, 1}，当且仅当 c^(2^k + 1) ≠ 1 时，Ffn 在 F 上为 PcN 函数（c-差分均匀度 ≤ 1）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"Let $m$, $k$ be two positive integers with $\\frac{m}{d}$ odd, where $d=\\gcd(m,k)$ ... If $c\\in\\mathbb{F}_{2^d}\\backslash\\{1\\}$, then ${}_c\\Delta_F\\leq2$.\" Membership in F_{2^d} is correctly encoded by c^{2^d}=c (d=gcd(m,k) divides m), Odd(m/gcd m k) is exact division, and the bound is the non-strict ≤2 as printed. The absolute trace ∑_{j<m} x^{2^j} and γ≠0 match; no division or truncated subtraction occurs.",
+     "readback": "For all positive integers m,k with m/gcd(m,k) odd, every field F with 2^m elements, every nonzero γ in F and every c in the subfield F_{2^d} (encoded c^{2^d}=c, d=gcd(m,k)) with c≠1, the function x^{2^k+1}+γ·Tr^q_1(x) has c-differential uniformity at most 2.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -420132,7 +420988,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_9": {
    "id": "A3475.claim_9",
@@ -420142,11 +420999,35 @@
    "label": "Theorem 6",
    "original": "Let $m$ be an integer and $q=p^m$. Let $a_0$, $a_1\\in\\mathbb{F}_{q^2}$ with $a_1\\neq a_0^{q}$. Then $F(x)=x^{q+1}+a_0x^q+a_1x$ is an AP$c$N function of $\\mathbb{F}_{q^2}$ for any $c\\in\\mathbb{F}_{q}\\backslash\\{1\\}$.",
    "plain": "设 p 为素数、m > 0、q = p^m，E 为 q^2 元有限域，a_0, a_1 ∈ E 满足 a_1 ≠ a_0^q。令 Ffn(x) = x^(q+1) + a_0 x^q + a_1 x。则对任意 c ∈ F_q \\ {1}，Ffn 在 E 上的 c-差分均匀度 ≤ 2（APcN）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"Let $a_0$, $a_1\\in\\mathbb{F}_{q^2}$ with $a_1\\neq a_0^{q}$. Then $F(x)=x^{q+1}+a_0x^q+a_1x$ is an AP$c$N function of $\\mathbb{F}_{q^2}$ for any $c\\in\\mathbb{F}_{q}\\backslash\\{1\\}$.\" APcN means _cΔ_F=2 exactly (the proof also exhibits two solutions), which is what the Lean asserts; c∈F_q is correctly encoded by c^q=c together with c≠1. Exponents q+1 and q are p^m+1 and p^m, and the field has (p^m)^2 elements, all as printed.",
+     "readback": "For every prime p, m>0, every field E with (p^m)^2 elements, and all a0,a1,c in E with a1≠a0^{q} (q=p^m), c^q=c and c≠1, the function x^{q+1}+a0 x^q+a1 x has c-differential uniformity exactly 2 over F_{q^2}.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -420162,7 +421043,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_10": {
    "id": "A3475.claim_10",
@@ -420172,11 +421054,35 @@
    "label": "Theorem 7",
    "original": "\\label{inverse function} Let $q=2^m$ and $t\\in\\mathbb{F}_q^*$. Let \\begin{equation}\\label{inverse-piecewise} F(x)=\\left\\{\\begin{array}{ll} 0, & x=t;\\\\ t^{q-2}, & x=0; \\\\ x^{q-2},& otherwise. \\end{array}\\right. \\end{equation} If $c\\in\\mathbb{F}_q^*\\backslash\\{1\\}$ and $\\Tr^q_1(c)=\\Tr^q_1(\\frac{1}{c})=1$, then ${}_c\\Delta_F\\leq3$",
    "plain": "设 m > 0、q = 2^m，F 为 q 元有限域，t ∈ F*。定义分段逆函数 Ffn(x)：x = t 时取 0，x = 0 时取 t^(q-2)，其余取 x^(q-2)。则对任意 c ∈ F \\ {0, 1}：若 Tr^q_1(c) = 1 且 Tr^q_1(1/c) = 1，则 c-差分均匀度 ≤ 3；若 c = 0 则为 1；其他情形下 c-差分均匀度 ≤ 4。（原文对 c ∈ F_q^* \\ {1} 给出 3 或 4 的上界，形式化忠实对应印刷版。）",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"If $c\\in\\mathbb{F}_q^*\\backslash\\{1\\}$ and $\\Tr^q_1(c)=\\Tr^q_1(\\frac{1}{c})=1$, then ${}_c\\Delta_F\\leq3$\". The piecewise branches are in the printed order (x = t first, then x = 0), which is unambiguous since t ≠ 0, and 2^m − 2 does not truncate because m > 0. cDiffUniformity takes the sup over all (a,b) including a = 0, matching Definition 2's max, and c ≠ 0 makes c⁻¹ legitimate; the trace conditions are satisfiable (e.g. F_4 with c a primitive element).",
+     "readback": "For every m > 0 and every finite field F of size 2^m, for every t ≠ 0 and every c ≠ 0, c ≠ 1 with absolute trace of c equal to 1 and absolute trace of c⁻¹ equal to 1, the swapped-inverse function (0 at x = t, t^(2^m−2) at x = 0, x^(2^m−2) otherwise) has max over all pairs (a,b) in F×F of #{x : F(x+a) − c·F(x) = b} at most 3.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -420192,7 +421098,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_11": {
    "id": "A3475.claim_11",
@@ -420202,11 +421109,35 @@
    "label": "Lemma 2",
    "original": "{\\rm(\\cite{AGW})}\\label{AGW} Let $\\phi(x)$ and $\\psi(x)$ be two $\\mathbb{F}_{q}$-linear polynomials over $\\mathbb{F}_{q}$ seen as endomorphisms of $\\mathbb{F}_{q^{n}}$. Let $g \\in \\mathbb{F}_{q^{n}}[x]$ and $h \\in \\mathbb{F}_{q^{n}}[x]$ such that $h\\left(\\psi\\left(\\mathbb{F}_{q^{n}}\\right)\\right) \\subseteq \\mathbb{F}_{q}^*.$ Then $$ f(x)=h(\\psi(x)) \\phi(x)+g(\\psi(x)) $$ is a permutation polynomial of $\\mathbb{F}_{q^{n}}$ if and only if the following two conditions hold: \\begin{enumerate} \\item [(1)] $\\operatorname{ker}(\\phi) \\cap \\operatorname{ker}(\\psi)=\\{0\\};$ and \\item [(2)] $h(x) \\phi(x)+\\psi(g(x))$ permutes $\\psi\\left(\\mathbb{F}_{q^{n}}\\right)$. \\end{enumerate}",
    "plain": "（AGW 引理）设 p 为素数、m, n > 0、q = p^m，E 为 q^n 元有限域。设 φ, ψ 为系数在 F_q 中的 q-线性化多项式，g ∈ E[x] 满足 g(ψ(E)) ⊆ F_q。则 h(x) = φ(x) + g(ψ(x)) 是 E 的置换当且仅当：对所有 y ∈ ψ(E)，x ↦ φ(x) + g(y) 在 ker(ψ) 上无额外碰撞，且 φ(x) 诱导的映射结合 g 在 ψ(E) 上为置换（即按 AGW 定理形式化的精确双射等价条件）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"$f(x)=h(\\psi(x)) \\phi(x)+g(\\psi(x))$ is a permutation polynomial of $\\mathbb{F}_{q^{n}}$ if and only if ... (1) $\\operatorname{ker}(\\phi)\\cap\\operatorname{ker}(\\psi)=\\{0\\}$; and (2) $h(x)\\phi(x)+\\psi(g(x))$ permutes $\\psi(\\mathbb{F}_{q^{n}})$\". F_q-linearity is faithfully encoded by q-polynomials with coefficients satisfying c^q = c, and h(ψ(E)) ⊆ F_q^* by nonzero plus q-Frobenius-fixed values on range ψ. PermutesSet = Set.BijOn S S correctly reads \"permutes\", and the hypotheses are satisfiable (φ = ψ = x, h = 1).",
+     "readback": "For a prime p, m,n > 0 and a finite field E of size (p^m)^n, let φ and ψ be q-polynomials ∑ c_i x^{q^i} (q = p^m) with all coefficients fixed by the q-Frobenius (i.e. in F_q), and let g,h be polynomials over E such that h takes nonzero values lying in F_q on S = range ψ; then x ↦ h(ψ(x))φ(x) + g(ψ(x)) is a bijection of E if and only if ker φ ∩ ker ψ = {0} (stated as: φ(x)=0 and ψ(x)=0 force x=0) and y ↦ h(y)φ(y) + ψ(g(y)) is a bijection of S onto S.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -420222,7 +421153,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_12": {
    "id": "A3475.claim_12",
@@ -420232,11 +421164,35 @@
    "label": "Lemma 3",
    "original": "{\\rm(\\cite{MQ})}\\label{AGW-like} Let $q=2^{m}, \\phi(x)$ and $\\psi(x)$ be two $\\mathbb{F}_{q}$-linear polynomials over $\\mathbb{F}_{q}$ seen as an endomorphisms of the $\\mathbb{F}_{q}$-module $\\mathbb{F}_{q^{n}},$ and let $g, h \\in \\mathbb{F}_{q^{n}}[x]$ such that $h\\left(\\psi\\left(\\mathbb{F}_{q^{n}}\\right)\\right) \\subseteq \\mathbb{F}_{q}^{*}$. If $\\operatorname{ker}(\\phi) \\cap \\operatorname{ker}(\\psi)=\\{0, \\alpha\\}$ for some $\\alpha \\in \\mathbb{F}_{q^{n}}^{*},$ and $\\bar{f}(x)=h(x) \\phi(x)+\\psi(g(x))$ permutes $\\psi\\left(\\mathbb{F}_{q^{n}}\\right)$, then $$ f(x)=h(\\psi(x)) \\phi(x)+g(\\psi(x)) $$ is 2-to-1 over $\\mathbb{F}_{q^{n}}$.",
    "plain": "（Mesnager-Qu 2-to-1 引理）设 m, n > 0、q = 2^m，E 为 q^n 元有限域，φ, ψ 为系数在 F_q 中的 q-线性化多项式，g ∈ E[x] 满足 g(ψ(E)) ⊆ F_q，且 g 满足题设条件。则 h(x) = φ(x) + g(ψ(x)) 在 E 上为 2-to-1 函数当且仅当相应的诱导映射在 ψ(E) 上为 2-to-1（按原文严格形式化）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"If $\\operatorname{ker}(\\phi) \\cap \\operatorname{ker}(\\psi)=\\{0, \\alpha\\}$ for some $\\alpha \\in \\mathbb{F}_{q^{n}}^{*},$ and $\\bar{f}(x)=h(x) \\phi(x)+\\psi(g(x))$ permutes $\\psi(\\mathbb{F}_{q^{n}})$, then $f(x)=h(\\psi(x)) \\phi(x)+g(\\psi(x))$ is 2-to-1 over $\\mathbb{F}_{q^{n}}$.\" The implication direction (hypotheses ⇒ 2-to-1, not an iff) is preserved, α ≠ 0 is required, and IsTwoToOneOn's \"card = 0 or 2\" is the standard reading of 2-to-1 on the whole field. Characteristic 2 and the F_q-valuedness of h on range ψ are both imposed.",
+     "readback": "For m,n > 0 and a finite field E of size (2^m)^n, with φ, ψ q-polynomials (q = 2^m) having coefficients in F_q, g,h polynomials over E with h nonzero and F_q-valued on S = range ψ, if there is a nonzero α with {x : φ(x)=0 ∧ ψ(x)=0} = {0,α} and y ↦ h(y)φ(y) + ψ(g(y)) permutes S, then x ↦ h(ψ(x))φ(x) + g(ψ(x)) has every fibre over E of cardinality 0 or 2 (i.e. is 2-to-1 on all of E).",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -420252,7 +421208,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_13": {
    "id": "A3475.claim_13",
@@ -420262,11 +421219,35 @@
    "label": "Theorem 8",
    "original": "Let $\\phi$ be an $\\mathbb{F}_{q}$-linear polynomial over $\\mathbb{F}_{q}$ seen as endomorphisms of $\\mathbb{F}_{q^{n}}$ with $\\phi(1)\\not\\equiv\\,0\\,({\\rm mod}\\,p)$ and $g(x) \\in \\mathbb{F}_{q^{n}}[x]$. Let $u \\in \\mathbb{F}_{q}^{*}$ and $c\\in\\mathbb{F}_{q}\\backslash\\{1\\}$. Then $F(x)=u\\phi(x)+g\\left(\\operatorname{Tr}^{q^n}_{q}(x)\\right)^{q}-g\\left(\\operatorname{Tr}^{q^n}_{q}(x)\\right)$ is a P$c$N polynomial of $\\mathbb{F}_{q^{n}}$ if and only if $\\operatorname{ker}(\\phi) \\cap \\operatorname{ker}\\left(\\operatorname{Tr}^{q^n}_{q}\\right)=\\{0\\}$.",
    "plain": "设 p 为素数、m, n > 0、q = p^m，E 为 q^n 元有限域，φ 为系数在 F_q 中的 q-线性化多项式且 φ(1) ≠ 0（见原文按 F_q-线性内同态的设定，满足 φ 在 F_q 上非退化），u ∈ F_q*，c ∈ F_q \\ {1}，g ∈ E[x] 满足 g(F_q) ⊆ E（具体依原文条件）。则 Ffn(x) = u φ(x) + g(Tr^{q^n}_q(x))^q - g(Tr^{q^n}_q(x)) 为 E 上的 PcN 函数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"Then $F(x)=u\\phi(x)+g(\\operatorname{Tr}^{q^n}_{q}(x))^{q}-g(\\operatorname{Tr}^{q^n}_{q}(x))$ is a P$c$N polynomial of $\\mathbb{F}_{q^{n}}$ if and only if $\\operatorname{ker}(\\phi) \\cap \\operatorname{ker}(\\operatorname{Tr}^{q^n}_{q})=\\{0\\}$.\" relTrace (p^m) n is exactly Tr^{q^n}_q, PcN is rendered as uniformity = 1 (the max is always ≥ 1, so this is faithful), and \"φ(1) ≢ 0 (mod p)\" is read as φ(1) ≠ 0 in F_q, the only sensible reading since φ(1) = ∑coefficients ∈ F_q. u,c ∈ F_q are enforced by u^q = u, c^q = c together with u ≠ 0, c ≠ 1; φ(x) = x satisfies all hypotheses.",
+     "readback": "For a prime p, m,n > 0, a finite field E of size (p^m)^n, a q-polynomial φ (q = p^m) with coefficients in F_q and φ(1) ≠ 0, any polynomial g over E, any u ≠ 0 in F_q and any c in F_q with c ≠ 1, the function x ↦ u·φ(x) + g(Tr(x))^q − g(Tr(x)), where Tr(x) = ∑_{j<n} x^{q^j}, has c-differential uniformity exactly 1 (i.e. is PcN) if and only if φ(x)=0 and Tr(x)=0 imply x = 0.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -420282,7 +421263,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_14": {
    "id": "A3475.claim_14",
@@ -420292,11 +421274,35 @@
    "label": "Theorem 9",
    "original": "\\label{x^q-x} Let $g(x)\\in \\mathbb{F}_{q^{n}}[x]$ restricted to $\\mathbb{F}_{q}$ induce a permutation of $\\mathbb{F}_{q}$ and $u \\in \\mathbb{F}_{q}^{*}$. Then the polynomial $F(x)=u\\left(x^{q}-x\\right)+g\\left(\\operatorname{Tr}^{q^n}_{q}(x)\\right)$ is P$c$N for any $c\\in\\mathbb{F}_{q}\\backslash\\{1\\}$ if and only if $p\\nmid n$.",
    "plain": "印刷版（Theorem 9）：设 p 为素数、m, n > 0、q = p^m 且 p ∤ n，E 为 q^n 元有限域，u ∈ F_q*，c ∈ F_q \\ {1}，g ∈ E[x] 限制在 F_q 上构成 F_q 的置换。则 Ffn(x) = u(x^q - x) + g(Tr^{q^n}_q(x)) 是 E 上的 PcN 函数。注：印刷版存在实质性错误！反例见 refute_claim_14：取 p = 5, m = 1, n = 2（5 ∤ 2）, E = F_25, g(x) = x^3（在 F_5 上为置换）, u = 1, c = 2，此时 c-差分均匀度 ≥ 2（实际为 3，在 a = ⟨3,0⟩ 时 x = ⟨0,0⟩ 与 x = ⟨3,0⟩ 发生碰撞）。根源在原文证明第 743 行误把 g(x + Tr(a)) 写成了 g(x) + Tr(a)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"Let $g(x)\\in \\mathbb{F}_{q^{n}}[x]$ restricted to $\\mathbb{F}_{q}$ induce a permutation of $\\mathbb{F}_{q}$ and $u \\in \\mathbb{F}_{q}^{*}$. Then the polynomial $F(x)=u(x^{q}-x)+g(\\operatorname{Tr}^{q^n}_{q}(x))$ is P$c$N for any $c\\in\\mathbb{F}_{q}\\backslash\\{1\\}$ if and only if $p\\nmid n$.\" The \"for any c\" sits on the left of the iff exactly as printed, F_q is correctly identified with the fixed set of the q-Frobenius, and the subfield permutation hypothesis is Set.BijOn on that set. Subtraction is field subtraction (no truncation) and the hypotheses are satisfiable, e.g. g = x.",
+     "readback": "For a prime p, m,n > 0 and a finite field E of size (p^m)^n, if g is a polynomial over E whose evaluation permutes the subfield {x : x^{p^m} = x} and u is a nonzero element with u^{p^m} = u, then (for every c with c^{p^m} = c and c ≠ 1 the function x ↦ u(x^{p^m} − x) + g(Tr^{q^n}_q(x)) has c-differential uniformity 1) holds if and only if p does not divide n.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -420312,7 +421318,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z",
+   "severity": "实质性"
   },
   "A3475.claim_15": {
    "id": "A3475.claim_15",
@@ -420322,11 +421330,35 @@
    "label": "Theorem 10",
    "original": "Let $u \\in \\mathbb{F}_{q}^{*}$, $c\\in\\mathbb{F}_{q}\\backslash\\{1\\}$ and $n$ be a positive integer with $p|n$. Let $\\phi(x)$ be an $\\mathbb{F}_{q}$-linear polynomial over $\\mathbb{F}_{q}$ seen as endomorphisms an of $\\mathbb{F}_{q^n}$ with $\\phi(1)\\not\\equiv\\,0\\,({\\rm mod}\\,p)$ and $g(x)$ be any polynomial in $\\mathbb{F}_{q^{n}}[x]$ such that $g\\left(\\mathbb{F}_{q}\\right) \\subseteq \\mathbb{F}_{q}.$ Then $F(x)=u\\phi(x)+g\\left(\\operatorname{Tr}^{q^n}_{q}(x)\\right)$ is a P$c$N polynomial if and only if $\\operatorname{ker}(\\phi) \\cap \\operatorname{ker}\\left(\\operatorname{Tr}^{q^n}_{q}\\right)=\\{0\\}$.",
    "plain": "设 p 为素数、m, n > 0、q = p^m 且 p ∣ n，E 为 q^n 元有限域，u ∈ F_q*，c ∈ F_q \\ {1}，φ 为系数在 F_q 中的 q-线性化多项式（按原文要求 φ 置换 ker(Tr) 且 φ(F_q) ⊆ F_q 等条件），g ∈ E[x] 满足 g(F_q) ⊆ ker(Tr^{q^n}_q)。则 Ffn(x) = u φ(x) + g(Tr^{q^n}_q(x)) 是 E 上的 PcN 函数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"Then $F(x)=u\\phi(x)+g\\left(\\operatorname{Tr}^{q^n}_{q}(x)\\right)$ is a P$c$N polynomial if and only if $\\operatorname{ker}(\\phi) \\cap \\operatorname{ker}\\left(\\operatorname{Tr}^{q^n}_{q}\\right)=\\{0\\}$.\" All printed hypotheses are present (p∣n, n>0, φ(1)≢0 mod p read as φ(1)≠0, g(F_q)⊆F_q, u∈F_q^*, c∈F_q\\{1}); PcN is correctly rendered as uniformity = 1, the iff direction is preserved, and the trace/linearized-polynomial encodings match the paper's conventions.",
+     "readback": "For every prime p, positive integers m,n with p∣n, every finite field E of order q^n (q=p^m), every q-linearized polynomial φ(x)=∑_{i<d} coeff_i·x^{q^i} whose coefficients satisfy coeff_i^q=coeff_i (i.e. lie in F_q) and with φ(1)=∑coeff_i ≠ 0, every polynomial g∈E[x] that maps F_q (the roots of x^q−x) into F_q, and every u,c∈F_q with u≠0 and c≠1, the function F(x)=u·φ(x)+g(Tr^{q^n}_q(x)) (trace realised as ∑_{j<n} x^{q^j}) has c-differential uniformity exactly 1 if and only if the only x with φ(x)=0 and Tr(x)=0 is x=0.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -420342,7 +421374,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_16": {
    "id": "A3475.claim_16",
@@ -420352,11 +421385,35 @@
    "label": "Theorem 11",
    "original": "\\label{phix-di} Let $u \\in \\mathbb{F}_{q}^{*}$, $c\\in\\mathbb{F}_{q}\\backslash\\{1\\}$,$J=\\left\\{x^{q}-x: x \\in \\mathbb{F}_{q^{n}}\\right\\}$ and $d$ be a positive divisor of $q-1$. Let $\\phi(x)$ be an $\\mathbb{F}_{q}$-linear polynomial over $\\mathbb{F}_{q}$ seen as an endomorphisms of $\\mathbb{F}_{q^{n}}$ and $g(x) \\in \\mathbb{F}_{q^{n}}[x]$. Then $ F(x)=u\\phi(x)+g\\left(x^{q}-x\\right)^{\\left(q^{n}-1\\right) /d} $ is a P$c$N polynomial of $\\mathbb{F}_{q^{n}}$ if and only if $\\operatorname{ker}(\\phi) \\cap \\mathbb{F}_{q}=\\{0\\}$ and $\\phi(x)$ permutes $J$. Furthermore, if $q=2^m$, $\\phi$ is 2-to-1 over $\\mathbb{F}_{q}$ and $\\phi(x)$ permutes $J$, then $F(x)$ is AP$c$N.",
    "plain": "设 p 为素数、m, n > 0、q = p^m，E 为 q^n 元有限域，u ∈ F_q*，c ∈ F_q \\ {1}，J = {x^q - x | x ∈ E}，d ∣ (q^n - 1) 且 (q - 1) ∣ d（原文条件），φ 为 F_q-线性多项式（在 E 上置换，满足原文条件），g ∈ E[x] 满足 g(J) ⊆ F_q 等条件。则 Ffn(x) = u φ(x) + g(x^q - x)^((q^n - 1)/d) 是 E 上的 PcN 函数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"is a P$c$N polynomial of $\\mathbb{F}_{q^{n}}$ if and only if $\\operatorname{ker}(\\phi) \\cap \\mathbb{F}_{q}=\\{0\\}$ and $\\phi(x)$ permutes $J$. Furthermore, if $q=2^m$, $\\phi$ is 2-to-1 over $\\mathbb{F}_{q}$ and $\\phi(x)$ permutes $J$, then $F(x)$ is AP$c$N.\" Both the iff and the 'furthermore' implication are kept, PcN/APcN are equalities (=1, =2), d∣q−1 makes the natural-number division (q^n−1)/d exact, and J and the 2-to-1 restriction to F_q are read correctly.",
+     "readback": "For every prime p, m,n>0, every positive divisor d of q−1 (q=p^m), every field E of order q^n, u,c∈F_q with u≠0, c≠1, every q-linearized φ with coefficients in F_q and every g∈E[x], putting J={x^q−x : x∈E} and F(x)=u·φ(x)+(g(x^q−x))^{(q^n−1)/d}: F has c-differential uniformity exactly 1 iff (φ(x)=0 and x∈F_q force x=0) and φ permutes J; and moreover, when p=2, if φ is 2-to-1 on F_q (every fibre has 0 or 2 points) and φ permutes J, then the uniformity equals 2.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -420372,7 +421429,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_17": {
    "id": "A3475.claim_17",
@@ -420382,11 +421440,35 @@
    "label": "Corollary 2",
    "original": "\\label{AGW-cor} Let $u \\in \\mathbb{F}_{q}^{*}$, $c\\in\\mathbb{F}_{q}\\backslash\\{1\\}$, $J=\\left\\{x^{q}-x: x \\in \\mathbb{F}_{q^{n}}\\right\\}$. Let $\\phi(x)$ be a $\\mathbb{F}_{q}$-linear polynomial over $\\mathbb{F}_{q}$ seen as endomorphisms of $\\mathbb{F}_{q^{n}}$ and $g(x) \\in \\mathbb{F}_{q^{n}}[x]$. Let $d_1,d_2,\\cdots,d_t\\in\\{1\\leq d\\leq q-1:d\\,|\\,q-1\\}$. Then the polynomial $$ F(x)=u\\phi(x)+\\sum_{i=1}^{t}g\\left(x^{q}-x\\right)^{\\left(q^{n}-1\\right) /d_i} $$ is a P$c$N polynomial of $\\mathbb{F}_{q^{n}}$ if and only if $\\operatorname{ker}(\\phi) \\cap \\mathbb{F}_{q}=\\{0\\}$ and $\\phi(x)$ permutes $J$. Furthermore, if $q=2^m$, $\\phi$ is 2-to-1 over $\\mathbb{F}_{q}$ and $\\phi(x)$ permutes $J$, then $F(x)$ is AP$c$N.",
    "plain": "（Theorem 11 的推论）在与 Theorem 11 相同的参数设定下，对有限个满足条件的除数 d_i（每个均满足相应整除及群条件），Ffn(x) = u φ(x) + ∑_i g_i(x^q - x)^((q^n - 1)/d_i) 是 E 上的 PcN 函数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "Paper: \"Let $d_1,d_2,\\cdots,d_t\\in\\{1\\leq d\\leq q-1:d\\,|\\,q-1\\}$ … is a P$c$N polynomial of $\\mathbb{F}_{q^{n}}$ if and only if $\\operatorname{ker}(\\phi) \\cap \\mathbb{F}_{q}=\\{0\\}$ and $\\phi(x)$ permutes $J$. Furthermore, if $q=2^m$, $\\phi$ is 2-to-1 over $\\mathbb{F}_{q}$ … then $F(x)$ is AP$c$N.\" The index range, the single common g, the exponents (q^n−1)/d_i (exact division since d_i∣q−1∣q^n−1), and both conclusions with exact values 1 and 2 all match the printed corollary.",
+     "readback": "For every prime p, m,n>0, every t and every tuple d_1,…,d_t with 1≤d_i≤q−1 and d_i∣q−1 (q=p^m), every field E of order q^n, u,c∈F_q with u≠0, c≠1, every q-linearized φ over F_q and every g∈E[x], with J={x^q−x} and F(x)=u·φ(x)+∑_{i=1}^{t}(g(x^q−x))^{(q^n−1)/d_i}: F has c-differential uniformity exactly 1 iff ker φ∩F_q={0} and φ permutes J; furthermore for p=2, if φ is 2-to-1 on F_q and permutes J then the uniformity is exactly 2.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -420402,7 +421484,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z"
   },
   "A3475.claim_18": {
    "id": "A3475.claim_18",
@@ -420412,11 +421495,35 @@
    "label": "Example 2",
    "original": "Taking $q=2^8$, $l=3$ and $u=\\omega$. Let  $c\\in\\mathbb{F}_{q}\\backslash\\{1\\}$ satisfy $1-\\frac{l}{(1-c)(u+l-1)}$, $1+\\frac{l}{(1-c)(u-1)}\\in D_0$, or $1+\\frac{cl}{(1-c)(u+l-1)}$, $1-\\frac{cl}{(1-c)(u-1)}\\in D_0$, Magma shows that  the function $F(x)$ defined in Theorem \\ref{f-cyclotomic} is P$c$N if $c=0$ and AP$c$N, otherwise.",
    "plain": "印刷版（Example 2）：取 q = 2^8、l = 3、u = ω（F_{2^8}* 的本原元），c ∈ F_{2^8} \\ {1} 满足 Theorem 1 的分圆条件（1 - l/((1-c)(u+l-1)), 1 + l/((1-c)(u-1)) ∈ D_0 或 1 + cl/((1-c)(u+l-1)), 1 - cl/((1-c)(u-1)) ∈ D_0）。论文称由 Magma 计算可得 F(x) = x(∑_{i=1}^2 x^{85i} + ω) 在 c = 0 时为 P0N（0-差分均匀度 ≤ 1），否则为 APcN（c-差分均匀度 = 2）。注：论文未指定 F_{2^8} 的本原多项式，对 128 个本原元 ω 中的 88 个（凡满足 ω^85 + (ω+1)^85 ≠ 0 者，因 deg(X^85 + (X+1)^85) ≤ 84 < 128 = φ(255) 必存在至少 44 个，精确计数为 88 个），取 c = 0（恒满足第二组条件因 1 ∈ D_0）时 x = 1 与 x = ω/(ω+1) ≠ 1 满足 F(1) = F(ω/(ω+1)) = ω，从而 F 不是双射（0-差分均匀度 ≥ 2），见 refute_claim_18。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3475,
+     "verdict": "ok",
+     "note": "The paper states: \"Taking $q=2^8$, $l=3$ and $u=\\omega$. Let $c\\in\\mathbb{F}_{q}\\backslash\\{1\\}$ satisfy $1-\\frac{l}{(1-c)(u+l-1)}$, $1+\\frac{l}{(1-c)(u-1)}\\in D_0$, or $1+\\frac{cl}{(1-c)(u+l-1)}$, $1-\\frac{cl}{(1-c)(u-1)}\\in D_0$, Magma shows that the function $F(x)$ defined in Theorem \\ref{f-cyclotomic} is P$c$N if $c=0$ and AP$c$N, otherwise.\" The Lean instantiates q = 2^8, l = 3, u = ω exactly, uses the Theorem 1 function x(∑_{i=1}^{2} x^{85i}+u) and D0 = ⟨ω^3⟩ per the paper's cyclotomic convention, and quantifies over an arbitrary primitive ω as the paper's global convention prescribes. Both denominators are nonzero (c ≠ 1, ω ≠ 0, ω ≠ 1 since ω generates 255 elements), and in characteristic 2 the field element 3 equals 1, matching the paper's l = 3 read in F_q; the c = 0 branch is satisfiable since its second disjunct reduces to 1 ∈ D0. PcN is written as uniformity ≤ 1 rather than = 1, but the sup is always ≥ 1 (x = 0 solves the equation for a = 0, b = (1−c)F(0)), so this is equiv",
+     "readback": "For every field F with exactly 2^8 = 256 elements (with decidable equality), every element ω that generates the multiplicative group (each nonzero x equals some natural power ω^k), and every c ≠ 1, put u = ω, D0 = {ω^(3k) : k ∈ ℕ} (the subgroup of cubes, i.e. ⟨ω^3⟩), and Ffn(x) = x·(x^85 + x^170 + u) (the sum runs over i ∈ {1,2}, exponent 85·i = ((q−1)/l)·i with l = 3); if either both 1 − 3/((1−c)(u+3−1)) and 1 + 3/((1−c)(u−1)) lie in D0, or both 1 + c·3/((1−c)(u+3−1)) and 1 − c·3/((1−c)(u−1)) lie in D0, then max over all (a,b) ∈ F×F of #{x : Ffn(x+a) − c·Ffn(x) = b} is ≤ 1 when c = 0 and exactly 2 when c ≠ 0.",
+     "at": "2026-12-14T03:11:31Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3475,
+    "at": "2026-12-14T03:11:31Z",
+    "module": "Audit.A3475",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -420432,7 +421539,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T03:11:31Z",
+   "severity": "实质性"
   },
   "A3461s1.claim_1": {
    "id": "A3461s1.claim_1",
