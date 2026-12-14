@@ -75743,6 +75743,83 @@
    "version": "v4",
    "skipped": [],
    "second_of": "A3254.claim_4"
+  },
+  "A3593": {
+   "id": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "issue": 3593,
+   "at": "2026-12-14T07:16:28Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Assumption 1 (Interior Point)",
+     "why": "这是第 2 节的模型假设（Assumption），不是待证结论。其内容已作为 claim_3/claim_4/claim_5 的显式前提：对某 $\bar x$ 与 $\\delta>0$，$\\|z-\bar x\\|\\le\\delta\\Rightarrow z\\in X_i$（对所有 i）。"
+    },
+    {
+     "label": "Assumption 2 (Weights Rule)",
+     "why": "模型假设而非结论：要求存在 $0<\\eta<1$ 使时变权重 $a^i_j(k)$ 满足 $a^i_i(k)\\ge\\eta$ 且正项不少于 $\\eta$。claim_9..claim_14 只用到其中可陈述的部分（非负、行和为 1），正下界 $\\eta$ 本身属于对权重族的约束，不是要证的命题。"
+    },
+    {
+     "label": "Assumption 3 (Double Stochasticity)",
+     "why": "模型假设而非结论：$a^i(k)\\ge0$、$\\sum_j a^i_j(k)=1$、$\\sum_i a^i_j(k)=1$。这三条已原样作为 claim_10..claim_14 的显式前提 (∀ k i j, 0 ≤ a k i j)、(∀ k i, ∑_j a k i j = 1)、(∀ k j, ∑_i a k i j = 1)；假设本身不需要证明。"
+    },
+    {
+     "label": "Assumption 4 (Connectivity)",
+     "why": "模型假设而非结论，且其陈述需要“通信图序列 $E_k\\subseteq V\times V$ 与在无穷多个时刻出现的边集 $E_\\infty$ 强连通”这套时变图框架；Mathlib 4.36 只有静态 SimpleGraph，没有“边在无穷多个时间下标出现”的概念（需自行定义 $E_\\infty$ 与连通性），而该假设只是后续定理的前提，不是要证的结论。"
+    },
+    {
+     "label": "Assumption 5 (Bounded Intercommunication Interval)",
+     "why": "模型假设而非结论：需要通信时刻序列 $t_k$ 与整数 $B\\ge1$ 满足“每条 $E_\\infty$ 中的边至少每 $B$ 个时刻通信一次”。这既依赖 Assumption 4 的时变图框架，本身又只是对时刻序列的约束，不是命题。"
+    },
+    {
+     "label": "Assumption 6 (equal constraint sets and bounded subgradients)",
+     "why": "模型假设而非结论，其中 (b) 用到了凸函数的次微分 $\\partial f_i(x)$ 与“存在 $L>0$ 使 $\\|d\\|\\le L$ 对所有 $d\\in\\partial f_i(x)$”。Mathlib 4.36 没有凸分析次梯度/次微分的任何定义（lean_search 对 subdifferential、Subgradient 均无结果），连该假设里的 $\\partial f_i$ 都无法陈述，故只能跳过。"
+    },
+    {
+     "label": "Assumption 7 (compactness of local constraint sets)",
+     "why": "模型假设而非结论：$\\|x\\|\\le B$ 对所有 $x\\in X_i$ 成立。它是对集合族的紧性约束，用作 Prop. 5 的前提，不需要（也无法“证明”）。"
+    },
+    {
+     "label": "Lemma 4",
+     "why": "结论是 $\\lim_k\\|x^i(k)-y(k)\\|=0$ 与 $\\lim_k\\|w^i(k)-y(k)\\|=0$。其证明依赖 Prop. 1 的过渡矩阵乘积 $\\Phi(k,s)$ 的几何收敛速率（Tsitsiklis 定理）以及 Lemma 3 的求和估计，还需要辅助序列 $y(k)$ 的定义；Mathlib 4.36 没有任何关于时变随机矩阵无穷乘积收敛速率的结果，也没有本算法的 $y(k)$ 演化（式 (y_evol)），因此该结论无法写成可证命题。"
+    },
+    {
+     "label": "Lemma 6",
+     "why": "结论 $\\sum_i\\|x^i(k+1)-z\\|^2\\le\\sum_i\\|x^i(k)-z\\|^2+\u0007_k^2\\sum_i\\|d_i(k)\\|^2-2\u0007_k\\sum_i(f_i(v^i(k))-f_i(z))-\\sum_i\\|\\phi^i(k)\\|^2$ 需要 (combine)-(sgdstep) 迭代与 $d_i(k)\\in\\partial f_i(v^i(k))$。Mathlib 4.36 没有凸函数次梯度（subdifferential）的定义与次梯度不等式 $f_i(z)\\ge f_i(v)+d'(z-v)$，故其中的 $d_i(k)$、$\\partial f_i$ 无法陈述，命题无法写出。"
+    },
+    {
+     "label": "Lemma 8",
+     "why": "(a) $\u0007_k\to0\\Rightarrow\\|x^i(k)-y(k)\\|\to0$、(b) $\\sum\u0007_k^2<\\infty\\Rightarrow\\sum\u0007_k\\|x^i(k)-y(k)\\|<\\infty$ 都依赖辅助序列 $y(k)$（次梯度步的加权平均）与 Assumption 6 的次梯度界 $L$；Mathlib 4.36 既无次微分，也无时变随机矩阵乘积的收敛速率（Prop. 1），缺少定义与关键定理，无法形式化。"
+    },
+    {
+     "label": "Proposition 1 (transition matrix convergence rate)",
+     "why": "结论给出 $|[\\Phi(k,s)]^i_j-1/m|\\le 2\frac{1+\\eta^{-B_0}}{1-\\eta^{B_0}}(1-\\eta^{B_0})^{(k-s)/B_0}$，即 Tsitsiklis 关于时变双随机矩阵无穷乘积的几何混合速率定理。Mathlib 4.36 没有任何随机矩阵乘积/时变马尔可夫链混合速率的结果（没有 $\\Phi(k,s)$、没有该速率定理），这是文献中的深层定理，无法在本次形式化中重建。"
+    },
+    {
+     "label": "Proposition 2 (Consensus)",
+     "why": "投影共识算法收敛到某个 $\tilde x\\in X$ 的证明直接建立在 Prop. 1 的混合速率（$\\Phi(k,s)\to 1/m$）与 Lemma 4 之上；Mathlib 4.36 缺少时变随机矩阵乘积的收敛速率，因此该结论无法证明。"
+    },
+    {
+     "label": "Proposition 3 (linear rate for uniform weights)",
+     "why": "结论是 $\\sum_i\\|x^i(k)-\tilde x\\|^2\\le(1-\frac{1}{4R^2})^k\\sum_i\\|x^i(0)-\tilde x\\|^2$，其中 $\tilde x$ 是 Prop. 2 意义下的极限点。证明需要先有 Prop. 2 的收敛性与极限存在，再迭代使用 Lemma 2（已形式化为 claim_3/4/5）的误差界；由于 Prop. 2 无法形式化（见上），该线性速率结论缺少极限点 $\tilde x$ 的存在性前提，无法写成可证命题。"
+    },
+    {
+     "label": "Proposition 4 (convergence of the distributed subgradient method)",
+     "why": "结论是分布式次梯度算法（combine)-(sgdstep) 收敛到最优解集 $X^*$ 中某点。证明依赖 Lemma 6/8 的次梯度不等式与 Prop. 1 的矩阵乘积速率，而 Mathlib 4.36 没有凸函数次微分与次梯度下降收敛性的任何理论，故无法形式化。"
+    },
+    {
+     "label": "Proposition 5 (common limit for constant uniform weights)",
+     "why": "结论是各 $x^i(k)$ 收敛到同一最优点 $x^*\\in X^*$。证明依赖 Prop. 4（次梯度收敛）、Lemma 8 与 Assumption 6/7；Mathlib 4.36 缺少次微分、次梯度法与随机矩阵乘积速率，无法形式化。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-v4.1-flash",
+    "harness": "pi",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -486898,6 +486975,398 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3593.claim_1": {
+   "id": "A3593.claim_1",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 1 (a)",
+   "original": "Let $X$ be a nonempty closed convex set in $\\R^n$. Then for any $x\\in\\R^n$: $(P_X[x]-x)'\\,(x-y)\\le -\\|P_X[x]-x\\|^2$ for all $y\\in X$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_2": {
+   "id": "A3593.claim_2",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 1 (b)",
+   "original": "Let $X$ be a nonempty closed convex set in $\\R^n$. Then for any $x\\in\\R^n$: $\\|P_X[x]-y\\|^2\\le \\|x-y\\|^2 - \\|P_X[x]-x\\|^2$ for all $y\\in X$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_3": {
+   "id": "A3593.claim_3",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 2 (a)",
+   "original": "Let $X_i\\subseteq\\R^n$, $i=1,\\ldots,m$, be nonempty closed convex sets satisfying Assumption 1 (interior point: $\\{z\\mid\\|z-\\bar x\\|\\le\\delta\\}\\subset X=\\cap_i X_i$). Let $x^i\\in X_i$ be arbitrary, $\\hat x={1\\over m}\\sum_{i=1}^m x^i$, and $s={\\e\\over \\e+\\delta}\\bar x+{\\delta\\over\\e+\\delta}\\hat x$ with $\\e=\\sum_{j=1}^m\\dist(\\hat x,X_j)$. (a) The vector $s$ belongs to $X=\\cap_{i=1}^m X_i$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_4": {
+   "id": "A3593.claim_4",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 2 (b)",
+   "original": "Under the hypotheses of Lemma 2: $\\|\\hat x-s\\|\\le {1\\over\\delta m}\\Big(\\sum_{j=1}^m\\|x^j-\\bar x\\|\\Big)\\Big(\\sum_{j=1}^m\\dist(\\hat x,X_j)\\Big)$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_5": {
+   "id": "A3593.claim_5",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 2 (b), particular consequence",
+   "original": "Under the hypotheses of Lemma 2, as a particular consequence of (b): $\\dist(\\hat x,X)\\le {1\\over\\delta m}\\Big(\\sum_{j=1}^m\\|x^j-\\bar x\\|\\Big)\\Big(\\sum_{j=1}^m\\dist(\\hat x,X_j)\\Big)$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_6": {
+   "id": "A3593.claim_6",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 5",
+   "original": "Let $Y$ be a nonempty closed convex set in $\\R^n$. Let $\\{u(k)\\}\\subseteq\\R^n$ be a sequence converging to some $\\tilde y\\in Y$, and such that $\\|u(k+1)-y\\|\\le\\|u(k)-y\\|$ for all $y\\in Y$ and all $k$. Then $\\|u(k)-\\tilde y\\|\\le 2\\,\\dist(u(k),Y)$ for all $k\\ge0$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_7": {
+   "id": "A3593.claim_7",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 7 (first part)",
+   "original": "Let $0<\\beta<1$ and let $\\{\\gamma_k\\}$ be a positive scalar sequence with $\\lim_{k\\to\\infty}\\gamma_k=0$. Then $\\lim_{k\\to\\infty}\\sum_{\\ell=0}^k\\beta^{k-\\ell}\\gamma_\\ell=0$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_8": {
+   "id": "A3593.claim_8",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 7 (second part)",
+   "original": "Let $0<\\beta<1$ and let $\\{\\gamma_k\\}$ be a positive scalar sequence. If $\\sum_k\\gamma_k<\\infty$, then $\\sum_k\\sum_{\\ell=0}^k\\beta^{k-\\ell}\\gamma_\\ell<\\infty$ (i.e. the sequence $k\\mapsto\\sum_{\\ell=0}^k\\beta^{k-\\ell}\\gamma_\\ell$ is summable).",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_9": {
+   "id": "A3593.claim_9",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 3 (a)(i)",
+   "original": "Let $X=\\cap_{i=1}^m X_i$ be nonempty and let Doubly Stochasticity hold. Let $x^i(k)$, $w^i(k)$, $e^i(k)$ be defined by $w^i(k)=\\sum_{j=1}^m a^i_j(k)x^j(k)$, $x^i(k+1)=P_{X_i}[w^i(k)]$, $e^i(k)=x^i(k+1)-w^i(k)$. Then for all $x\\in X$, all $k$ and all $i$: $\\|x^i(k+1)-x\\|^2\\le\\|w^i(k)-x\\|^2-\\|e^i(k)\\|^2$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_10": {
+   "id": "A3593.claim_10",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 3 (a)(ii)",
+   "original": "Under the hypotheses of Lemma 3 (a), for all $x\\in X$ and all $k$: $\\sum_{i=1}^m\\|w^i(k)-x\\|^2\\le\\sum_{i=1}^m\\|x^i(k)-x\\|^2$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_11": {
+   "id": "A3593.claim_11",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 3 (a)(iii)",
+   "original": "Under the hypotheses of Lemma 3 (a), for all $x\\in X$ and all $k$: $\\sum_{i=1}^m\\|w^i(k)-x\\|\\le\\sum_{i=1}^m\\|x^i(k)-x\\|$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_12": {
+   "id": "A3593.claim_12",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 3 (b)",
+   "original": "Under the hypotheses of Lemma 3, for all $x\\in X$ the sequences $\\{\\sum_{i=1}^m\\|w^i(k)-x\\|^2\\}$ and $\\{\\sum_{i=1}^m\\|x^i(k)-x\\|^2\\}$ are monotonically nonincreasing with $k$, i.e. $\\sum_i\\|x^i(k+1)-x\\|^2\\le\\sum_i\\|x^i(k)-x\\|^2$ and $\\sum_i\\|w^i(k+1)-x\\|^2\\le\\sum_i\\|w^i(k)-x\\|^2$ for all $k$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_13": {
+   "id": "A3593.claim_13",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 3 (c)",
+   "original": "Under the hypotheses of Lemma 3, for all $x\\in X$ the sequences $\\{\\sum_{i=1}^m\\|w^i(k)-x\\|\\}$ and $\\{\\sum_{i=1}^m\\|x^i(k)-x\\|\\}$ are monotonically nonincreasing with $k$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3593.claim_14": {
+   "id": "A3593.claim_14",
+   "form": "A3593",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 3 (d)",
+   "original": "Under the hypotheses of Lemma 3: the errors satisfy $\\lim_{k\\to\\infty}e^i(k)=0$ for all $i$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3593,
+    "at": "2026-12-14T07:16:28Z",
+    "module": "Audit.A3593",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
   }
  }
 }
