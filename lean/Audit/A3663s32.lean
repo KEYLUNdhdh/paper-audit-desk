@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
-namespace Audit.A3680s32
+namespace Audit.A3663s32
 
 def NeighboursIn {K H : Type*} [DecidableEq K] [DecidableEq H]
     (Gamma : H → Finset K) (I : Finset K) (J : Finset H) : Finset H :=
@@ -30,4 +30,4 @@ def claim_1 : Prop :=
           (∃ j ∈ Jpp, mu j ≠ 0) ∧
           ∀ i ∈ I, cvec j0 i = ∑ j ∈ Jpp, mu j * cvec j i
 
-end Audit.A3680s32
+end Audit.A3663s32
