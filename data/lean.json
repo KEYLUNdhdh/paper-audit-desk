@@ -90434,7 +90434,7 @@
    "ai_hunt": {
     "tries": 1
    },
-   "severity": "笔误",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -90444,16 +90444,20 @@
    },
    "judge_tries": 1,
    "judge": {
-    "severity": "笔误",
-    "agree": false,
+    "severity": "轻微",
+    "agree": true,
     "reasons": [
      {
-      "severity": "实质性",
-      "reason": "The second assertion of Theorem 1.2 is false as stated, not merely affected by an index or symbol slip. For n=2, at the constant vector x=(1/2,1/2,1/2,1/2), the symmetrized Catalan indicator equals 1, while the rank-2 direct sum U_{2,2}⊕U_{0,2} has value 0; since every such direct-sum indicator is at most 1 at x, the required relative-interior condition is impossible. The paper’s indicator decomposition in Proposition Theoindicator concerns the special family U_λ and does not establish interior in the hull of all direct sums of uniform matroids."
+      "severity": "轻微",
+      "reason": "The refutation attacks only the 'moreover' clause of Theorem 1.2: at the symmetric point x0=(1/2,...,1/2) the (symmetrised) Catalan indicator equals 1, while a direct sum of uniforms with a loop (U_{2,2}⊕U_{0,2}) gives 0, so evaluation at x0 is a non-constant linear functional maximised at the Catalan point — it lies on the relative boundary of the hull of *all* direct sums of uniform matroids of rank n on 2n. What the paper's own proof actually delivers (Prop. 3.4/3.5: indicator(P(C_n)) = Σ_{λ⊢n} (1/z_λ) indicator(P(U_λ)) with all weights strictly positive and summing to 1) is relative interiority of the hull of the partition-indexed sums U_λ only; restricting the hull to that family (equivalently, asserting a strictly positive convex combination) repairs the statement exactly as proved. ",
+      "provider": "strong",
+      "model": "qwen4-max"
      },
      {
-      "severity": "笔误",
-      "reason": "The proof of Proposition Theoindicator and Proposition coroindicatorab establishes only \\(\\indicator{\\mathcal P(C_n)}=\\sum_{\\lambda\\vdash n}z_\\lambda^{-1}\\indicator{\\mathcal P(U_\\lambda)}\\) for the balanced partition direct sums \\(U_\\lambda^{1,1}\\), with positive coefficients summing to 1, hence non-extremality and relative interior in the convex hull of those \\(U_\\lambda\\) points. Theorem 1.2 as printed omits this restriction to partition direct sums and thus also allows degenerate/unbalanced summands such as \\(U_{2,2}\\oplus U_{0,2}\\) for \\(n=2\\). No later result uses the stronger unrestricted interior claim; the Ehrhart, Tutte, and Kazhdan--Lusztig corollaries use only the main decomposition formula \\eqref{main-formula}."
+      "severity": "轻微",
+      "reason": "Theorem 1.2 (Theo_nonextrme) claims $C_n$ lies in the interior of the hull of all direct sums of uniform matroids, but its proof via Proposition Theoindicator only gives a positive combination of the partition direct sums $U_\\lambda$, $\\lambda\\vdash n$. The broad reading fails already for $n=2$, since $U_{2,2}\\oplus U_{0,2}$ is an allowed generator separated by evaluation at $(1/2,1/2,1/2,1/2)$, putting the Catalan point on a supporting face. Restricting to the $U_\\lambda$ family used throughout the proof and Corollary CoroVI repairs the statement, and the non-extremality and later valuative-invariant applications survive; only the unqualified interior wording of the main theorem is affected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
      }
     ],
     "version": {
@@ -90468,10 +90472,26 @@
     "fact": "",
     "at": "2026-12-12T19:54:27Z",
     "passed": true,
-    "publish_at": "2026-12-12T19:54:27Z"
+    "publish_at": "2026-12-12T19:54:27Z",
+    "two_level": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "实质性",
+       "reason": "The second assertion of Theorem 1.2 is false as stated, not merely affected by an index or symbol slip. For n=2, at the constant vector x=(1/2,1/2,1/2,1/2), the symmetrized Catalan indicator equals 1, while the rank-2 direct sum U_{2,2}⊕U_{0,2} has value 0; since every such direct-sum indicator is at most 1 at x, the required relative-interior condition is impossible. The paper’s indicator decomposition in Proposition Theoindicator concerns the special family U_λ and does not establish interior in the hull of all direct sums of uniform matroids."
+      },
+      {
+       "severity": "笔误",
+       "reason": "The proof of Proposition Theoindicator and Proposition coroindicatorab establishes only \\(\\indicator{\\mathcal P(C_n)}=\\sum_{\\lambda\\vdash n}z_\\lambda^{-1}\\indicator{\\mathcal P(U_\\lambda)}\\) for the balanced partition direct sums \\(U_\\lambda^{1,1}\\), with positive coefficients summing to 1, hence non-extremality and relative interior in the convex hull of those \\(U_\\lambda\\) points. Theorem 1.2 as printed omits this restriction to partition direct sums and thus also allows degenerate/unbalanced summands such as \\(U_{2,2}\\oplus U_{0,2}\\) for \\(n=2\\). No later result uses the stronger unrestricted interior claim; the Ehrhart, Tutte, and Kazhdan--Lusztig corollaries use only the main decomposition formula \\eqref{main-formula}."
+      }
+     ]
+    },
+    "tiebreak": false,
+    "scale": 3,
+    "rejudged_at": "2026-12-14T20:46:22Z"
    },
-   "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
+   "split_tries": 1
   },
   "A1640.claim_2": {
    "id": "A1640.claim_2",
@@ -107802,7 +107822,7 @@
     "name": "refute_claim_1"
    },
    "frozen_at": "2026-12-11T14:13:50Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -107810,6 +107830,40 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The last row of Table 3 (tab:c5s) prints the characteristic polynomial of $\\widetilde{C}_5''$ as $t^5-5t^3+5t+2$, which factors as $(t+2)(t^2-t-1)^2$ (proved in Lean), so its simple eigenvalue is $-2$, not the printed $2$; the printed list also violates $\\operatorname{tr}H=0$, whereas $\\{-2,((1\\pm\\sqrt5)/2)^{(2)}\\}$ sums to $0$ and is exactly the negation of the $C_5$ row $\\{2,((-1\\pm\\sqrt5)/2)^{(2)}\\}$ printed just above, showing the authors simply dropped a minus sign (the same slip is copied into Corollary 9.4). With the sign restored the intended statement is true, and the later use in the proof of the $(-\\sqrt3,\\sqrt3)$ characterisation still works, since $-2<-\\sqrt3$ still rules out $C_5$ components via interlacing (only the proof's phrase 'eigenvalue strictly greater than $\\sqrt3$' ",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Table tab:c5s lists the polynomial t^5-5t^3+5t+2=(t+2)(t^2-t-1)^2, whose roots are -2 and ((1\\pm\\sqrt5)/2)^{(2)}, so the printed eigenvalue 2 (repeated in Corollary 9.4) is a sign slip for -2. Its only later use is in the proof of the \\sqrt3-characterisation, where -2 is still outside (-\\sqrt3,\\sqrt3) and the exclusion of C_5 stands. Theorem 4.6 lies in an earlier section and does not depend on Table 3/Corollary 9.4, so the main theorem is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Printed polynomial: p(t) = t^5 - 5*t^3 + 5*t + 2\nPrinted eigenvalue: t = 2\np(2) = 2^5 - 5*2^3 + 5*2 + 2 = 4\nRequired for an eigenvalue: p(2) = 0\nActual value: p(2) = 4\n(t+2)*(t^2-t-1)^2 coefficients (t^5..t^0): ['1', '0', '-5', '0', '5', '2']\np(t) coefficients (t^5..t^0):              ['1', '0', '-5', '0', '5', '2']\nFactorisation agrees with p(t): True\np(-2) = 0, so -2 is a root, whereas +2 is not.\nt=-2: p(t)=0, (t+2)*(t^2-t-1)^2=0\nt=2: p(t)=4, (t+2)*(t^2-t-1)^2=4\nThe printed statement fails on this instance.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\ndef printed_poly(t):\n    # Printed polynomial in Table 3 / Corollary 9.4, last row:\n    # t^5 - 5*t^3 + 5*t + 2\n    t = Fraction(t)\n    return t**5 - 5*t**3 + 5*t + 2\n\ndef claimed_factor(t):\n    # (t+2)*(t^2 - t - 1)^2, whose roots are -2 and (1 +/- sqrt(5))/2\n    t = Fraction(t)\n    return (t + 2) * (t*t - t - 1)**2\n\n# Eigenvalue +2 is printed for this polynomial.\n# An eigenvalue lambda must be a root: printed_poly(lambda) == 0.\nt_claimed = Fraction(2)\nvalue_at_claimed = printed_poly(t_claimed)\nprint(f\"Printed polynomial: p(t) = t^5 - 5*t^3 + 5*t + 2\")\nprint(f\"Printed eigenvalue: t = {t_claimed}\")\nprint(f\"p(2) = 2^5 - 5*2^3 + 5*2 + 2 = {value_at_claimed}\")\nprint(f\"Required for an eigenvalue: p(2) = 0\")\nprint(f\"Actual value: p(2) = {value_at_claimed}\")\n\n# Exact integer-coefficient check of the true factorisation.\n# Coefficients are listed from t^5 down to t^0.\npoly_coeffs = [Fraction(1), Fraction(0), Fraction(-5), Fraction(0), Fraction(5), Fraction(2)]\nfactor1 = [Fraction(1), Fraction(2)]          # t + 2\nfactor2 = [Fraction(1), Fraction(-1), Fraction(-1)]  # t^2 - t - 1\n\ndef multiply(a, b):\n    result = [Fraction(0)] * (len(a) + len(b) - 1)\n    for i, ca in enumerate(a):\n        for j, cb in enumerate(b):\n            result[i + j] += ca * cb\n    return result\n\nfactorised = multiply(factor1, multiply(factor2, factor2))\nprint(f\"(t+2)*(t^2-t-1)^2 coefficients (t^5..t^0): {[str(c) for c in factorised]}\")\nprint(f\"p(t) coefficients (t^5..t^0):              {[str(c) for c in poly_coeffs]}\")\nprint(f\"Factorisation agrees with p(t): {factorised == poly_coeffs}\")\nprint(f\"p(-2) = {printed_poly(-2)}, so -2 is a root, whereas +2 is not.\")\n\nfor t in [-2, 2]:\n    print(f\"t={t}: p(t)={printed_poly(t)}, (t+2)*(t^2-t-1)^2={claimed_factor(t)}\")\n\nfailed = (value_at_claimed != 0)\nprint(\"The printed statement fails on this instance.\" if failed else \"The printed statement holds on this instance.\")\nprint(\"CONFIRMED\" if failed else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T20:46:22Z",
+    "passed": true,
+    "publish_at": "2026-12-14T20:46:22Z"
    }
   },
   "A2223.claim_2": {
@@ -115981,7 +116035,7 @@
     "publish_at": "2026-12-19T08:43:54Z"
    },
    "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free、strong/qwen4-max），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
   },
   "A2492.claim_2": {
    "id": "A2492.claim_2",
@@ -123564,7 +123618,7 @@
     "publish_at": "2026-12-12T10:55:03Z"
    },
    "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free、strong/qwen4-max），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
   },
   "A2527.claim_2": {
    "id": "A2527.claim_2",
@@ -216824,7 +216878,7 @@
     }
    },
    "frozen_at": "2026-12-13T09:55:43Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -216832,6 +216886,40 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "On p.21 the paper defines Q_n(C,D) for arbitrary n≥1 and prints 'Q(C,D)=Q_n(C,D)'; the intended example is the n=1 case, Q(C,D)=Q_1(C,D), with subscript n a slip for 1, as the surrounding definitions show. The later use in Lemma 5 and Theorem 3 treats Q_n as a distinct generalization for general n, not as identical to Q, so the correction restores the intended true statement. Theorem A, that each H_n is a true M24 character, is not affected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     },
+     {
+      "severity": "笔误",
+      "reason": "The flagged line is the parenthetical \"For example, $\\mathcal{Q}(C,D)=\\mathcal{Q}_n(C,D)$\" in Section 4, immediately after \"First, choose any integer $n\\ge1$\" and the definition of $\\mathcal{Q}_n(C,D)$ (forms $[n\\alpha,\\beta,\\gamma]$ with $n\\mid$ leading coefficient, $n\\mid y$, $Q(r,ns)=nC$); the intended right-hand side is $\\mathcal{Q}_1(C,D)$, which is literally the definition of $\\mathcal{Q}(C,D)$, and the paper's own parallel remark \"Of course $\\mathcal{Q}_{n;1}(C,D)=\\mathcal{Q}_n(C,D)$\" and Lemma 5(a) specialised to $n=1$ (recovering Hooley's bijection between $m^2\\equiv_{4C}1$ and SL$_2(\\mathbb{Z})$-orbits) show this is a single index slip (the same proof also writes $\\mathcal{Q}_{n;d}$ for $\\mathcal{Q}_{n;h}$). The Lean refutation only exhibits the false general-$n$ reading ($\\mathc",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Instance: n=2, C=1, D=-4, Q=[1,0,1], (r,s)=(1,0)\ndiscriminant b^2-4ac = -4\nIn Q(C,D): checks={'positive_definite': True, 'discriminant': True, 'gcd(r,s)=1': True, 'Q(r,s)=C': True, 'value': 1}, member=True, Q(r,s)=1, required C=1\nIn Q_n(C,D): checks={'positive_definite': True, 'discriminant': True, 'first_coeff_divisible_by_n': False, 'second_component_divisible_by_n': True, 'gcd(r,second)=1': True, 'Q(r,second)=n*C': False, 'value': 1, 'required_value': 2, 'member': False}\nThe triple is in Q(1,-4), but for n=2 it is not in Q_2(1,-4): its first coefficient 1 is not divisible by 2 (not of form [2*alpha,beta,gamma]), and Q(1,0)=1 is not n*C=2.\nTherefore Q(C,D) != Q_n(C,D) on this instance, contrary to the printed equality.\nCONFIRMED\n",
+     "script": "from math import gcd\n\n# Paper definition, Section on Q_n(C,D):\n# Q(C,D): triples (Q;r,s), Q=[a,b,c] positive-definite,\n#         discriminant b^2-4ac=D, gcd(r,s)=1, Q(r,s)=C.\n# Q_n(C,D): triples (Q;r,ns), Q=[n*alpha,beta,gamma] positive-definite,\n#           discriminant D, gcd(r,ns)=1, Q(r,ns)=n*C.\n# Printed claim: Q(C,D) = Q_n(C,D) for the previously chosen arbitrary n>=1.\n\ndef disc(a, b, c):\n    return b * b - 4 * a * c\n\ndef Q(a, b, c, x, y):\n    return a * x * x + b * x * y + c * y * y\n\ndef in_plain_Q(a, b, c, r, s, C, D):\n    return {\n        \"positive_definite\": a > 0 and c > 0 and disc(a, b, c) < 0,\n        \"discriminant\": disc(a, b, c) == D,\n        \"gcd(r,s)=1\": gcd(r, s) == 1,\n        \"Q(r,s)=C\": Q(a, b, c, r, s) == C,\n        \"value\": Q(a, b, c, r, s),\n    }\n\ndef in_Qn(a, b, c, r, second, n, C, D):\n    # second is the second component of the vector, i.e. n*s in the notation.\n    checks = {\n        \"positive_definite\": a > 0 and c > 0 and disc(a, b, c) < 0,\n        \"discriminant\": disc(a, b, c) == D,\n        \"first_coeff_divisible_by_n\": a % n == 0,\n        \"second_component_divisible_by_n\": second % n == 0,\n        \"gcd(r,second)=1\": gcd(r, second) == 1,\n        \"Q(r,second)=n*C\": Q(a, b, c, r, second) == n * C,\n        \"value\": Q(a, b, c, r, second),\n        \"required_value\": n * C,\n    }\n    checks[\"member\"] = all(v for k, v in checks.items() if k not in (\"value\", \"required_value\"))\n    return checks\n\n# Counterexample instance, the same shape as the Lean mxOrd witness:\n# n=2, C=1, D=-4, Q=[1,0,1], (r,s)=(1,0).\nn, C, D = 2, 1, -4\na, b, c = 1, 0, 1\nr, s = 1, 0\n\nplain = in_plain_Q(a, b, c, r, s, C, D)\nplain_member = all(v for k, v in plain.items() if k != \"value\")\n\nqn = in_Qn(a, b, c, r, n * s, n, C, D)\n\nprint(f\"Instance: n={n}, C={C}, D={D}, Q=[{a},{b},{c}], (r,s)=({r},{s})\")\nprint(f\"discriminant b^2-4ac = {disc(a,b,c)}\")\nprint(f\"In Q(C,D): checks={plain}, member={plain_member}, Q(r,s)={plain['value']}, required C={C}\")\nprint(f\"In Q_n(C,D): checks={qn}\")\nprint(\n    \"The triple is in Q(1,-4), but for n=2 it is not in Q_2(1,-4): \"\n    \"its first coefficient 1 is not divisible by 2 (not of form [2*alpha,beta,gamma]), \"\n    \"and Q(1,0)=1 is not n*C=2.\"\n)\nprint(\"Therefore Q(C,D) != Q_n(C,D) on this instance, contrary to the printed equality.\")\nif plain_member and not qn[\"member\"]:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T20:46:22Z",
+    "passed": true,
+    "publish_at": "2026-12-14T20:46:22Z"
    }
   },
   "A2892.claim_76": {
@@ -326220,7 +326308,7 @@
     "publish_at": "2026-12-14T05:55:30Z"
    },
    "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 opencode: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend c"
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free、strong/qwen4-max），留到下一轮重试"
   },
   "A3249.claim_1": {
    "id": "A3249.claim_1",
@@ -441594,7 +441682,7 @@
    },
    "notified": "2026-12-14T02:16:55Z",
    "frozen_at": "2026-12-14T08:53:15Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -441602,6 +441690,40 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "Lemma 6.2 (the 'L1error' lemma: for H ≥ 0 with ‖H‖₁ ≤ ε, ‖H‖_∞ ≤ R, with probability ≥ 1 − 2exp(−ε²p|X|/3R²) one has |⟨μ−1,φ⟩−⟨μ−1,ψ⟩| ≤ 3ε whenever |φ−ψ| ≤ H) is false as printed: the Lean refutation takes |X|=1, p=1/800, ε=200, R=1, H≡1, where U=X forces ⟨μ−1,H⟩=799 > 3ε=600 while the claimed probability bound is essentially 1. The gap is a missing hypothesis: its proof invokes Lemma 5.2 ('correlation') with λ=ε and C=R, and that lemma explicitly requires C ≥ λ, so the intended statement carries ε ≤ R; with that hypothesis the proof (and the Lean proof of the repaired form) goes through. The failure occurs only in the degenerate regime ε ≫ R, whereas every application in the paper (Corollary 6.3, Lemma 'allprofile', and hence Theorems 4.x/9.x and the main results 1.2–1.6) uses ε tiny and",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "轻微",
+      "reason": "Lemma 6.2 is the L1error lemma: it is used through Corollary 6.3 in Lemma allprofile to obtain P3, and hence in Theorems main:density, main:colouring and main:structure leading to the sparse Ramsey, Turán, Szemerédi and removal results. As printed it is false when \\epsilon>R, because its proof applies the correlation lemma with \\lambda=\\epsilon and C=R although that lemma requires C\\ge\\lambda. In the paper's applications the error functions satisfy \\|H\\|_1 made arbitrarily small and \\|H\\|_\\infty\\le 2 or d6^d, so adding \\epsilon\\le R repairs it without changing the main theorems' scope.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "U=empty: P(U)=799/800, mu=0, mu-1=-1, |<mu-1,phi>-<mu-1,psi>|=1, 3*eps=600, estimate holds: True\nU=univ: P(U)=1/800, mu=800, mu-1=799, |<mu-1,phi>-<mu-1,psi>|=799, 3*eps=600, estimate holds: False\nActual probability that the estimate holds for all such pairs: 799/800\nExponent eps^2*p*|X|/(3R^2) = 50/3 = 16.666666666666668\nClaimed lower bound 1-2*exp(-50/3) ~= 0.9999998844450296\nActual success probability = 799/800 ~= 0.99875\nFor U = univ (probability 1/800) and phi=1, psi=0 with |phi-psi|<=H, the inner-product difference is 799 > 600 = 3*eps, so the estimate fails with probability 1/800, whereas the printed bound allows failure probability only 2*exp(-50/3) < 1/800.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nimport math\n\n# Instance from the Lean refutation of claim_18:\n# X = Fin 1 (one point), p = 1/800, epsilon = 200, R = 1, H = 1 constantly.\n# Paper definitions: <f,g> = E_x f(x)g(x) = |X|^{-1} sum_x f(x)g(x),\n# ||H||_1 = E_x |H(x)|, ||H||_inf = max_x |H(x)|,\n# mu(x) = p^{-1} if x in U else 0, where U = X_p.\n\nn = 1\np = Fraction(1, 800)\neps = Fraction(200, 1)\nR = Fraction(1, 1)\nH = Fraction(1, 1)          # constant function on the one point\n\nL1_H = H / n                # |X|^{-1} * sum |H|\nLinf_H = H\nassert H >= 0 and L1_H <= eps and Linf_H <= R\n\n# The two possible outcomes for U are {} and {the point}.\n# U = {}:      probability (1-p) = 799/800, mu = 0\n# U = univ:    probability p = 1/800,       mu = p^{-1} = 800\n\ndef inner(mu_minus_1, f):\n    # |X| = 1, so this is just the single term.\n    return Fraction(mu_minus_1 * f, n)\n\nresults = {}\nfor name, U_in, prob in [(\"empty\", False, 1 - p), (\"univ\", True, p)]:\n    mu = Fraction(1, 1) / p if U_in else Fraction(0, 1)\n    d = mu - 1\n    # Witness pair phi = 1, psi = 0, with |phi-psi| = 1 <= H.\n    phi, psi = Fraction(1, 1), Fraction(0, 1)\n    assert abs(phi - psi) <= H\n    diff = abs(inner(d, phi) - inner(d, psi))\n    holds = diff <= 3 * eps\n    results[name] = (prob, mu, diff, holds)\n    print(f\"U={name}: P(U)={prob}, mu={mu}, mu-1={d}, \"\n          f\"|<mu-1,phi>-<mu-1,psi>|={diff}, 3*eps={3*eps}, estimate holds: {holds}\")\n\nsuccess_prob = sum(prob for prob, mu, diff, holds in results.values() if holds)\nprint(f\"Actual probability that the estimate holds for all such pairs: {success_prob}\")\n\n# Claimed lower bound: 1 - 2*exp(-eps^2 * p * |X| / (3 R^2))\nexponent = eps * eps * p * n / (3 * R * R)   # exact Fraction\nprint(f\"Exponent eps^2*p*|X|/(3R^2) = {exponent} = {float(exponent)}\")\nclaimed = 1 - 2 * math.exp(-float(exponent))\nprint(f\"Claimed lower bound 1-2*exp(-{exponent}) ~= {claimed}\")\nprint(f\"Actual success probability = {success_prob} ~= {float(success_prob)}\")\n\n# Rigorous check of the numerical comparison:\n# exponent = 50/3 >= 16, and exp(16) >= 2^16 = 65536 (since exp(1) >= 2),\n# so 2*exp(-50/3) <= 2/65536 = 1/32768 < 1/800.\nassert exponent >= 16\nassert Fraction(2, 65536) < Fraction(1, 800)\nassert success_prob == Fraction(799, 800)\n# claimed bound > 1 - 1/32768 > 799/800 = actual success probability.\nassert 1 - Fraction(1, 32768) > success_prob\n\nprint(\"For U = univ (probability 1/800) and phi=1, psi=0 with |phi-psi|<=H, \"\n      \"the inner-product difference is 799 > 600 = 3*eps, so the estimate fails \"\n      \"with probability 1/800, whereas the printed bound allows failure \"\n      \"probability only 2*exp(-50/3) < 1/800.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T20:46:22Z",
+    "passed": true,
+    "publish_at": "2026-12-14T20:46:22Z"
    }
   },
   "A3450.claim_19": {
@@ -493461,7 +493583,7 @@
    },
    "notified": "2026-12-14T06:22:35Z",
    "frozen_at": "2026-12-14T08:53:15Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -493469,8 +493591,40 @@
     "tries": 2,
     "errors": []
    },
-   "judge_tries": 0,
-   "judge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free、strong/qwen4-max），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "Lemma 2.18 (Lemma ext) asserts the sharp estimate \\(X_E(G)=(1\\pm(e_E+1)c)d(G)^{e_E}n^{v_E}\\) for injective extensions, but its proof multiplies typical neighbourhood counts while ignoring collisions with \\(F\\) and previously chosen vertices; the complete-graph counterexample shows the stated constant is false. In the paper this lemma is used only to deduce Theorem 1.10 via extendability, where the hypotheses give \\(n\\) large, \\(d(G)>n^{-\\alpha}\\), and \\(c<c_0d(G)^{h^2}\\), so the collision loss is \\(o(1)\\) and a weaker lower bound such as \\(X_E(G)\\ge \\tfrac12 d(G)^{e_E}n^{v_E}\\) still suffices. Hence the main theorem is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     },
+     {
+      "severity": "轻微",
+      "reason": "Lemma 2.18 (the extension-bound lemma `extbdd`: |{φ* ∈ X_E(K^r_n) : φ*(H∖H[F]) ∩ J ≠ ∅}| < c|H∖H[F]|n^{v_E}) is refuted only in the degenerate case where H∖H[F] = ∅ (e_E = 0, as in the Lean counterexample H = F = {{0,1}}, J = ∅): both sides are then 0, so the strict inequality fails, while the authors' proof — which fixes e ∈ H∖H[F] and sums the strict bound c n^{v_E} over such e — is valid whenever e_E ≥ 1. Its only use in the paper is in the proof of the cover lemma (Lemma 4.5, `cover`), where the extension has H = K^r_q minus one edge and e_E = Q−1 ≥ 1, so replacing '<' by '≤' or adding the hypothesis e_E ≥ 1 repairs the statement without weakening any application. The chain to the main theorem (template Lemma 3.x, nibble/cover, Lemma 5.x bounded integral decomposition, Lemma 6.x/7.x ab",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v4",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "J is c-bounded: every (r-1)-set has J-degree 0 < c*n = 4\nH[F] = {frozenset({0, 1})}, H\\H[F] = set(), e_E = 0, v_E = 0\nembeddings in X_E(K^r_n): [{0: 0, 1: 1}]\nLHS = |{phi* : phi*(H\\H[F]) intersect J != empty}| = 0\nRHS = c*|H\\H[F]|*n^v_E = 1*0*4^0 = 0\nPrinted strict inequality LHS < RHS is '0 < 0', i.e. False.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom itertools import permutations\n\n# Lemma 2.18 (extbdd): for an extension E=(phi,F,H) and c-bounded J,\n# |{phi* in X_E(K^r_n) : phi*(H\\H[F]) intersect J != empty}|\n#     < c * |H\\H[F]| * n^{v_E}.\n\n# Counterexample instance:\nr = 2\nn = 4          # host vertices 0,1,2,3\nm = 2          # H-vertices 0,1\nc = Fraction(1, 1)\n\nF = {0, 1}\nH = {frozenset({0, 1})}\nJ = set()      # empty 2-graph\nphi = {0: 0, 1: 1}   # phi on F, injective\n\n# Extension check: H is an r-graph, no isolated H-vertices, phi injective.\nassert all(len(e) == r for e in H)\nassert set().union(*H) == set(range(m))\nassert len(set(phi.values())) == len(phi)\n\n# Paper's c-boundedness for J (0/1-valued):\n# for every (r-1)-subset f, sum_{e superset f} |J_e| < c*n.\nfrom itertools import combinations\nfor f in map(frozenset, combinations(range(n), r - 1)):\n    s = sum(1 for e in J if f <= e)\n    assert Fraction(s) < c * n, (f, s)\nprint(\"J is c-bounded: every (r-1)-set has J-degree 0 < c*n =\", c * n)\n\n# Edges of H inside F, and the remaining edges.\nH_F = {e for e in H if e <= F}          # H[F]\nnew_edges = H - H_F                      # H \\ H[F]\ne_E = len(new_edges)\nv_E = m - len(F)                         # |V(H) \\ F|\nprint(f\"H[F] = {H_F}, H\\\\H[F] = {new_edges}, e_E = {e_E}, v_E = {v_E}\")\n\n# X_E(K^r_n): injective psi: V(H)->[n] extending phi on F,\n# with psi(e) in K^r_n for every e in H\\H[F] (automatic: every\n# injective image of a 2-set is a 2-set of [4]).\nembeddings = []\nfor vals in permutations(range(n), m):\n    psi = dict(enumerate(vals))\n    if all(psi[x] == phi[x] for x in F):\n        if all(len({psi[x] for x in e}) == r for e in new_edges):\n            embeddings.append(psi)\n\n# Left-hand side: those psi with psi(new edge) in J for some new edge.\nlhs = 0\nfor psi in embeddings:\n    hit = any(frozenset(psi[x] for x in e) in J for e in new_edges)\n    if hit:\n        lhs += 1\n\nrhs = c * e_E * Fraction(n ** v_E)\nprint(f\"embeddings in X_E(K^r_n): {embeddings}\")\nprint(f\"LHS = |{{phi* : phi*(H\\\\H[F]) intersect J != empty}}| = {lhs}\")\nprint(f\"RHS = c*|H\\\\H[F]|*n^v_E = {c}*{e_E}*{n}^{v_E} = {rhs}\")\nprint(f\"Printed strict inequality LHS < RHS is '{lhs} < {rhs}', i.e. {lhs < rhs}.\")\n\nprint(\"CONFIRMED\" if not (Fraction(lhs) < rhs) else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T20:46:22Z",
+    "passed": true,
+    "publish_at": "2026-12-14T20:46:22Z"
+   }
   },
   "A3551.claim_4": {
    "id": "A3551.claim_4",
@@ -547692,6 +547846,15 @@
      "note": "The paper only remarks: 'One readily verifies that a strongly discretely embeddable field in the sense of Definition [SDE] is discretely embeddable in the sense of [GHW].' It does not print the GHW definition of discrete embeddability, whereas the Lean invents grDE with quantification over an arbitrary positive threshold function N(v) for infinitely many norms. That invented definition is not the printed statement and is stronger/different from the SDE finite-subset condition stated in the paper.",
      "readback": "For every field K, if every finitely generated subring has a finite set of discrete norms and a countable set of archimedean norms with the stated finite-intersection property, then for every finitely generated subring there is a countable set of discrete-or-archimedean norms such that bounding every norm in the set by an arbitrary positive threshold function depending on the norm leaves only finitely many elements of the subring.",
      "at": "2026-12-14T19:51:14Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3792,
+     "verdict": "problem",
+     "appeal": true,
+     "note": "Paper sentence: \"One readily verifies that a strongly discretely embeddable field in the sense of Definition~\\ref{def:sde} is discretely embeddable in the sense of \\cite{GHW}.\" The printed remark gives no definition of GHW discrete embeddability, only referring to GHW Definition 2.1 and noting the family depends only on A. Lean instead defines grDE by an arbitrary positive bound function with strict inequalities for all norms, an added stronger bound condition not stated in the printed remark, so the definitions/bounds do not match as printed.",
+     "readback": "For every field K, if K is strongly discretely embeddable in the Lean sense (for every finitely generated subring A there are finitely many discrete norms and countably many archimedean norms such that for each real k some finite subset of the archimedean norms bounds A to a finite set at every s>0), then K is discretely embeddable in the Lean sense (for every finitely generated subring A there is a countable family of discrete or archimedean norms such that, for every assignment of positive bounds to those norms, the elements of A strictly below all the assigned bounds form a finite set).",
+     "at": "2026-12-14T20:46:22Z"
     }
    ],
    "equiv": [],
@@ -547711,12 +547874,13 @@
      "effort": "unknown"
     }
    },
-   "notified": "2026-12-14T19:51:14Z",
+   "notified": "2026-12-14T20:46:22Z",
    "appeal": {
     "user": "wanghaoyu-hue",
     "issue": 3792,
     "at": "2026-12-14T20:08:49Z",
-    "status": "open"
+    "status": "rejected",
+    "tries": 1
    }
   },
   "A3637.claim_33": {
@@ -549646,7 +549810,7 @@
    "label": "A.2 Rips of a disjoint union · p.49 · TeX 3933-3945",
    "original": "For a family $\\Cc=\\{\\, C \\,\\}$\nof subspaces of $\\Gamma$ we define\n\\begin{equation*}\n  P_d(\\Cc) = \\bigcup_{C\\in\\Cc} P_d(C) \\subset P_d(\\Gamma),\n\\end{equation*}\nwhich we shall always equip with the subspace metric.  Typically, we\nshall employ this notation when the family $\\Cc$ is disjoint.  Note that\nif the family $\\Cc$ is $d$-disjoint and $\\tilde C$ is the union of\nthe $C\\in\\Cc$ then\n\\begin{equation*}\n  P_d(\\Cc) = P_d(\\tilde C).\n\\end{equation*}",
    "plain": "局部有限、异点距离至少 1 的 X，d≥0 及可数子集族 C。 严格保留 D4 的 ≥d 分离和 7.1.1 中 ≤d 的边。 族 Rips 等于其并的 Rips。 d=1，取整数 0、1 两点，各自成一单元素子空间。两族成员距离恰一，其并的 Rips 含连接边、族 Rips 没有。仅证伪边界全称陈述。",
-   "status": "disputed",
+   "status": "refuted",
    "reviews": [
     {
      "user": "desk-ai",
@@ -549655,11 +549819,33 @@
      "note": "The paper asserts: \"if the family Cc is d-disjoint … then P_d(Cc)=P_d(C̃).\" Equality of complexes requires separation >d, as the paper itself uses elsewhere (\"r−2(t+a)>a so that P_a(Cc)=P_a(C)\"), whereas Lean assumes only d≤dist x y. At exact distance d a cross-member pair lies in P_d(C̃) but not in the union of the member complexes, so the Lean bound does not give the printed equality.",
      "readback": "For a countable family C of subsets of a locally finite separated metric space, if distinct members are at pairwise distance at least d, then the finset Rips complex of the family equals the finset Rips complex of the union of its members.",
      "at": "2026-12-14T19:51:14Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3794,
+     "verdict": "ok",
+     "appeal": true,
+     "note": "The paper defines P_d(Cc) as the union over C in Cc of P_d(C), and states: \"Note that if the family Cc is d-disjoint and \\tilde C is the union of the C\\in Cc then P_d(Cc) = P_d(\\tilde C).\" Its global appendix convention assumes Gamma is locally finite with distinct points at distance at least 1, and r-disjoint is defined using >= r, which the Lean encodes with <= for distances. The Lean therefore reproduces the printed statement, including the non-strict disjointness bound.",
+     "readback": "For every metric space X whose closed balls are finite and whose distinct points are at distance at least 1, every real scale d>=0, and every countable family C of subsets of X whose distinct members are pairwise at distance at least d, the finsets that are nonempty, contained in a single member of C, and pairwise at distance at most d are exactly the nonempty finsets contained in the union of C and pairwise at distance at most d.",
+     "at": "2026-12-14T20:46:22Z"
     }
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T20:46:22Z",
+    "module": "Audit.A3637",
+    "name": "refute_claim_96",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -549679,8 +549865,11 @@
     "user": "wanghaoyu-hue",
     "issue": 3794,
     "at": "2026-12-14T20:12:37Z",
-    "status": "open"
-   }
+    "status": "upheld",
+    "tries": 1
+   },
+   "frozen_at": "2026-12-14T20:46:22Z",
+   "severity": "实质性"
   },
   "A3637.claim_97": {
    "id": "A3637.claim_97",
@@ -567587,7 +567776,7 @@
     "errors": []
    },
    "judge_tries": 0,
-   "judge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试"
+   "judge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
   },
   "A3672.claim_21": {
    "id": "A3672.claim_21",
@@ -602811,7 +603000,7 @@
     }
    },
    "frozen_at": "2026-12-14T16:39:05Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -602819,8 +603008,40 @@
     "tries": 2,
     "errors": []
    },
-   "judge_tries": 0,
-   "judge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free、strong/qwen4-max），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The faulty item is the f_max recursion in the concluding remarks (Section 5.1, 'Degree conditions'), not Theorem 1.2: its base branch prints 2^{ρ_0} where the λ-weighted quantity is (1+λ)^{ρ_0} (the Lean refutation takes ρ = e_0, λ = 2, where the true value is P_{K_1}(2) = 3 > 2), and in the degenerate regular case δ(ρ) = Δ(ρ) the two subtractions ρ_δ e_δ and (δ/Δ)ρ_δ e_Δ hit the same index, producing a negative remainder, so the accompanying assertion that 'the support of ρ becomes strictly smaller at each step' and the recursion terminates fails (e.g. ρ = e_1). Both defects are confined to boundary/degenerate degree distributions and are repaired by writing (1+λ)^{ρ_0} and treating δ = Δ separately (f_max = P_{K_{δ,δ}}(λ)^{ρ_δ/(2δ)}), which is exactly what the paper's own greedy-pairing ",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "轻微",
+      "reason": "Section 5.1's displayed $f_{\\max}$ recursion fails in the boundary case $\\delta=\\Delta$, e.g. degree distribution concentrated on a single positive degree (or only on degree $0$), where the two extreme subtractions coincide, the support does not shrink as claimed, and the terminal factor is not $2^{\\rho_0}$ for general $\\lambda$; treating the regular/empty case separately repairs it. Section 5.1 is a concluding-remarks corollary derived from the weighted upper-bound theorem, not a step in the proof of Theorem 1.2 in Section 4. Hence Theorem 1.2 and the paper's main bounds are unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v3",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "lambda = 2, rho_0 = 1\nPrinted base-case value 2^rho_0 = 2\nActual P_G(lambda)^(1/|V(G)|) for isolated vertices = 1+lambda = 3\nPrinted value equals actual maximum: False\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Paper instance (Section 5.1, displayed recursion for f_max):\n#   lambda = 2\n#   rho_0 = 1, rho_i = 0 for i >= 1\n# There is no positive degree present, so delta = Delta = -1\n# in the paper's terminology and the base case applies:\n#   f_max(rho; lambda) = 2^{rho_0}.\n# For lambda = 2 this printed value is 2^1 = 2.\n\nlam = Fraction(2, 1)\nrho0 = Fraction(1, 1)\n\nprinted = Fraction(2, 1) ** rho0  # base case 2^{rho_0}\n\n# Actual value from the paper's definition:\n# rho is the degree distribution of a graph consisting only of\n# isolated vertices.  For one isolated vertex,\n# P_G(lambda) = 1 + lambda (empty set and the singleton).\n# For n isolated vertices P_G(lambda) = (1+lambda)^n, hence\n# P_G(lambda)^{1/|V(G)|} = 1+lambda for every n.\nactual = 1 + lam\n\nprint(f\"lambda = {lam}, rho_0 = {rho0}\")\nprint(f\"Printed base-case value 2^rho_0 = {printed}\")\nprint(f\"Actual P_G(lambda)^(1/|V(G)|) for isolated vertices = 1+lambda = {actual}\")\nprint(f\"Printed value equals actual maximum: {printed == actual}\")\n\nprint(\"CONFIRMED\" if printed != actual else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T20:46:22Z",
+    "passed": true,
+    "publish_at": "2026-12-14T20:46:22Z"
+   }
   },
   "A3757.claim_66": {
    "id": "A3757.claim_66",
@@ -608733,13 +608954,47 @@
     }
    },
    "frozen_at": "2026-12-14T18:01:02Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Appendix A.1, proof of Lemma g-derivative, displays (log k)''>0 for k(x)=(xλ+1)^{(x-1)/x}, but immediately calls k strictly log-concave and says this is equivalent to xλ(2+3xλ-x^2λ)/(2(xλ+1)^2)<log(xλ+1), which is exactly (log k)''<0. The Lean formalisation proves the displayed expression is always negative, so only the inequality direction is misprinted; with <0 the argument is correct and Theorem 1.2 is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In Appendix A.1 (Lemma A.1, lem:g-derivative, p. 13) the paper computes d²/dx²[log k(x)] = [xλ(2+3xλ−x²λ) − 2(xλ+1)²log(xλ+1)]/[x³(xλ+1)²] and prints '> 0', but the intended sign is '< 0': the same sentence announces that k(x)=(xλ+1)^{(x−1)/x} is 'strictly log-concave', and the very next line says the display 'is equivalent to xλ(2+3xλ−x²λ)/(2(xλ+1)²) < log(xλ+1)', which the authors then prove via a positive derivative (Lean's prove_claim_5 and logK2_negative confirm the expression is strictly negative for all p,x>0). Only the inequality symbol is wrong; the concavity actually used downstream (eq:a12, i.e. monotonicity of k(x)/k(x+1), Lean's logK1_anti/claim_2 feeding Lemma A.1's g'<0 and eq:pf-lower-final) is exactly what the corrected sign gives, and it is verified in Lean. Theorem 1.2 (",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v3",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "lambda = 1, x = 1\ntrue second derivative (from Taylor coefficients): 1 + (-2)*log(2)\nprinted formula evaluates to: 1 + (-2)*log(2)\nrigorous lower bound: log(2) > 2/3 (partial sum k=1..3 of sum 1/(k*2^k), remainder > 0)\nhence second derivative < a + b*(2/3) = -1/3 < 0\nThe printed claim requires this quantity to be > 0; it is in fact negative.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Paper's definitions (Appendix A.1):\n#   k(x) = (x*lambda + 1)^((x-1)/x)\n#   log k(x) = ((x-1)/x) * log(x*lambda + 1)\n# Printed claim: (d^2/dx^2)[log k(x)] > 0, with displayed formula\n#   [x*lambda*(2 + 3*x*lambda - x^2*lambda)\n#    - 2*(x*lambda+1)^2*log(x*lambda+1)] / [x^3*(x*lambda+1)^2]\n#\n# Counterexample instance used in the Lean refutation: lambda = 1, x = 1.\n# A value a + b*log(2) is represented by the pair (a, b) of Fractions.\n\nlam = Fraction(1)\nx0 = Fraction(1)\n\n# --- Independent Taylor-series computation of the true second derivative ---\n# Work in h = x - x0 up to degree 2.  Coefficients are pairs (a, b)\n# meaning a + b*log(2), with a, b exact Fractions.\nN = 2\n\ndef const_pair(v):\n    return [(Fraction(v), Fraction(0))] + [(Fraction(0), Fraction(0))] * N\n\ndef add_series(s, t):\n    return [(s[i][0] + t[i][0], s[i][1] + t[i][1]) for i in range(N + 1)]\n\ndef mul_series(s, t):\n    out = [(Fraction(0), Fraction(0))] * (N + 1)\n    out = list(out)\n    for i in range(N + 1):\n        for j in range(N + 1 - i):\n            # (a1 + b1*L)(a2 + b2*L) would need L^2 terms in general;\n            # here at most one factor below has a nonzero L-part except\n            # products that vanish at the needed degrees, and for this\n            # computation the only L-bearing factor is log(2+h), whose\n            # higher coefficients are rational.  The code asserts this\n            # invariant where it matters.\n            a = s[i][0] * t[j][0]\n            b = s[i][0] * t[j][1] + s[i][1] * t[j][0]\n            if s[i][1] != 0 and t[j][1] != 0:\n                raise AssertionError(\"unexpected log^2 term\")\n            out[i + j] = (out[i + j][0] + a, out[i + j][1] + b)\n    return out\n\ndef inv_series(s):\n    # s[0] must be a nonzero rational with zero log-part.\n    assert s[0][1] == 0 and s[0][0] != 0\n    inv0 = Fraction(1) / s[0][0]\n    out = [(inv0, Fraction(0))] + [(Fraction(0), Fraction(0))] * N\n    for n in range(1, N + 1):\n        # out[n] = -(sum_{k=1..n} s[k]*out[n-k]) / s[0]\n        acc = (Fraction(0), Fraction(0))\n        for k in range(1, n + 1):\n            prod = mul_series(\n                [(Fraction(0), Fraction(0))] * k + [s[k]] + [(Fraction(0), Fraction(0))] * (N - k),\n                out,\n            )\n            acc = (acc[0] + prod[n][0], acc[1] + prod[n][1])\n        out[n] = (-acc[0] / s[0][0], -acc[1] / s[0][0])\n    return out\n\n# log(x*lambda + 1) at x = 1 + h, lambda = 1  is  log(2 + h)\n#   = log 2 + h/2 - h^2/8 + O(h^3)\nlog_series = [\n    (Fraction(0), Fraction(1)),          # log 2\n    (Fraction(1, 2), Fraction(0)),       # 1/2\n    (Fraction(-1, 8), Fraction(0)),      # -1/8\n]\n\n# (x-1)/x at x = 1 + h  is  h/(1+h)\none_plus_h = const_pair(1)\none_plus_h[1] = (Fraction(1), Fraction(0))\nh_series = [(Fraction(0), Fraction(0)), (Fraction(1), Fraction(0)), (Fraction(0), Fraction(0))]\nratio_series = mul_series(h_series, inv_series(one_plus_h))\n\nlogk_series = mul_series(ratio_series, log_series)\n# Second derivative at 0 is 2! times the h^2 coefficient.\ntrue_second = (2 * logk_series[2][0], 2 * logk_series[2][1])\n\n# --- The printed displayed formula, evaluated exactly ---\nu = x0 * lam                       # x*lambda = 1\npoly_part = u * (2 + 3 * u - x0 * x0 * lam)      # 4\nlog_coeff = -2 * (u + 1) ** 2                    # -8 branch, times log(2)\ndenom = x0 ** 3 * (u + 1) ** 2                   # 4\nprinted_second = (poly_part / denom, log_coeff / denom)\n\nassert true_second == printed_second, (true_second, printed_second)\nprint(f\"lambda = {lam}, x = {x0}\")\nprint(f\"true second derivative (from Taylor coefficients): \"\n      f\"{true_second[0]} + ({true_second[1]})*log(2)\")\nprint(f\"printed formula evaluates to: \"\n      f\"{printed_second[0]} + ({printed_second[1]})*log(2)\")\n\n# --- Rigorous sign determination without floats ---\n# log(2) = sum_{k>=1} 1/(k*2^k), all terms positive, hence log(2) exceeds\n# the partial sum over k = 1..3.\nlog2_lower = sum(Fraction(1, k * 2**k) for k in range(1, 4))\nprint(f\"rigorous lower bound: log(2) > {log2_lower} \"\n      f\"(partial sum k=1..3 of sum 1/(k*2^k), remainder > 0)\")\nassert log2_lower == Fraction(2, 3)\n\na, b = true_second\nassert b < 0\n# Since log(2) > 2/3 and b < 0:  a + b*log(2) < a + b*(2/3) = -1/3 < 0.\nupper_bound = a + b * log2_lower\nprint(f\"hence second derivative < a + b*(2/3) = {upper_bound} < 0\")\nassert upper_bound < 0\nprint(\"The printed claim requires this quantity to be > 0; it is in fact negative.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T20:46:22Z",
+    "passed": true,
+    "publish_at": "2026-12-14T20:46:22Z"
    }
   },
   "A3761.claim_2": {
@@ -616814,13 +617069,47 @@
     }
    },
    "frozen_at": "2026-12-14T18:28:19Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The audited item is the p.6 subregular case \"G has a single vertex of degree δ\" in the proof of Theorem 2's inequality (in2): the printed c = (nk-1)/n + 1/(n(k+3)) contradicts the very next expression k-(k+1)/(n(k+2)) used throughout that computation (refute_claim_31), and the factored line P(c) = (1/(n²(k+2)))(-2n+2k+1+1/(k+2)+(k-1)/(n-1)) is off by the constant's sign — the correct factorization of the preceding (verified) line has -2n+2k-1 (refute_claim_33; low_algebra shows the printed right-hand side equals P(c)+2/(n²(k+2))). Both are single-symbol slips (k+3 copied from the preceding \"single vertex of degree Δ\" case, and +1 for -1), and the paper's own subsequent estimate with +1 is still a valid upper bound, so P(c)<0 and μ>c go through. The main theorems are unaffected: the Lean fi",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "On p.6, in the proof of Theorem 2 for a subregular graph with a unique minimum-degree vertex, the preceding expression for P(c) correctly factors with -1, not the printed +1, inside the parentheses (an error of 2/(n^2(k+2))). With that constant corrected the stated upper bound is even smaller and still <0, so P(mu)>=0>P(c) gives mu>c as required. Theorem 2, and hence the main theorem, is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "vertices: [0, 1, 2, 3, 4]\nedges: [(0, 3), (0, 4), (1, 2), (1, 3), (1, 4), (2, 3), (2, 4)]\ndegrees: {0: 2, 1: 3, 2: 3, 3: 3, 4: 3}\nn=5, k=3\nleft side  = -43/1250\nright side = -23/1250\ndifference left-right = -2/125\nThe two printed sides are unequal for n=5, k=3, with exact rational arithmetic.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Counterexample graph from the Lean refutation (lowGraph on Fin 5):\n# complement of edges (0-1), (0-2), (3-4) on vertices {0,1,2,3,4}.\nbase_edges = {(0, 1), (0, 2), (3, 4)}\nvertices = list(range(5))\nedges = set()\nfor i in vertices:\n    for j in vertices:\n        if i < j and (i, j) not in base_edges:\n            edges.add((i, j))\n\ndegrees = {v: sum(1 for (a, b) in edges if v in (a, b)) for v in vertices}\nprint(\"vertices:\", vertices)\nprint(\"edges:\", sorted(edges))\nprint(\"degrees:\", degrees)\n\n# exceptional lowGraph 0 3 2: vertex 0 has degree 2, all others have degree 3.\nassert degrees[0] == 2\nassert all(degrees[v] == 3 for v in vertices if v != 0)\n\nn = Fraction(5)\nk = Fraction(3)\n\n# Printed statement on p. 6, Theorem 2 proof, single minimum-degree case:\n# LHS = -2/(n(k+2)) + 1/n^2*((k+1)/(k+2))^2 + (k-1)/(n(n-1)(k+2))\nlhs = (\n    Fraction(-2) / (n * (k + 2))\n    + Fraction(1) / (n ** 2) * ((k + 1) / (k + 2)) ** 2\n    + (k - 1) / (n * (n - 1) * (k + 2))\n)\n\n# RHS = 1/(n^2(k+2)) * (-2n+2k+1 + 1/(k+2) + (k-1)/(n-1))\nrhs = (\n    Fraction(1) / (n ** 2 * (k + 2))\n    * (-2 * n + 2 * k + 1 + Fraction(1) / (k + 2) + (k - 1) / (n - 1))\n)\n\nprint(f\"n={n}, k={k}\")\nprint(f\"left side  = {lhs}\")\nprint(f\"right side = {rhs}\")\nprint(f\"difference left-right = {lhs - rhs}\")\nprint(\"The two printed sides are unequal for n=5, k=3, with exact rational arithmetic.\")\nprint(\"CONFIRMED\" if lhs != rhs else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T20:46:22Z",
+    "passed": true,
+    "publish_at": "2026-12-14T20:46:22Z"
    }
   },
   "A3770.claim_34": {
@@ -630180,6 +630469,15 @@
      "note": "The printed sentence is: \"we can claim that the {\\tt Interpolate} procedure solves the problem---as required in equation (\\ref{eqn:defQ})---of finding the bivariate linearized polynomial $Q(x,y)$ of minimal $(1,k-1)$ weighted degree $\\tau-1$\", and (defQ) itself only caps the degrees: \"$Q_x(x)$ ... of degree at most $q^{\\tau-1}$ and $Q_y(y)$ ... at most $q^{\\tau-k}$\", i.e. weighted degree ≤ τ−1. The Lean turns this bound into an exact identity ntWeightedDegree ... Q = τ−1, which is a stronger assertion than the printed bound and is false for admissible inputs: take k=1, ℓ=r=2, ρ=t=0, A a basis of F_{q^2}/F_q and U = ⟨A⟩⊕{0} (the zero message); the algorithm returns y, of weighted degree 0, while τ−1 = 1. Theorem 16 only supplies x-/y-minimality, so the exact-value clause is an over-reading of the printed degree cap (the ≤ τ−1 bound and the minimality clause are what the paper supports).",
      "readback": "For every finite R (=F_q) and finite extension F, all ℓ,k,r,ρ,t, every linearly independent A : Fin ℓ → F and every linearly independent family of r points of (span A) × F with 0<k, k ≤ ℓ, ρ ≤ ℓ, r = ℓ−ρ+t and ρ+t < ℓ−k+1, the polynomial Q returned by the Lean transcription of Interpolate on those points (with τ = ⌈(r+k)/2⌉) is nonzero, vanishes at all points, has (1,k−1)-weighted degree exactly τ−1, and its weighted degree is ≤ that of every nonzero bivariate linearized polynomial vanishing at those points.",
      "at": "2026-12-14T19:51:14Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3793,
+     "verdict": "problem",
+     "appeal": true,
+     "note": "The paper says: 'Based on Theorem Interpolation we can claim that the Interpolate procedure solves the problem---as required in equation (defQ)---of finding the bivariate linearized polynomial Q(x,y) of minimal (1,k-1) weighted degree tau-1'. In context this is for a received space U from a transmitted codeword V, with dim(U cap V)=ell-rho, rho erasures and t errors, and a decodable tau satisfying the decoding conditions. The Lean drops the transmitted V/f and intersection hypothesis entirely, keeping only arithmetic relations for arbitrary independent points, and then asserts exact degree tau-1 and minimality over all vanishing H; that is broader/stronger than the printed contextual claim.",
+     "readback": "For all fields R and F with F finite and an R-algebra structure, all natural numbers ell,k,r,rho,t, a linearly independent family A in F, and a linearly independent family of r points in span(A) x F satisfying 0<k<=ell, rho<=ell, r=ell-rho+t, and rho+t<ell-k+1, the Interpolate output on those points is nonzero, vanishes at the points, has (1,k-1)-weighted degree exactly tau-1 for tau=(r+k+1)/2, and every nonzero vanishing bivariate polynomial has weighted degree at least that of the output.",
+     "at": "2026-12-14T20:46:22Z"
     }
    ],
    "equiv": [],
@@ -630199,12 +630497,13 @@
      "effort": "unknown"
     }
    },
-   "notified": "2026-12-14T19:51:14Z",
+   "notified": "2026-12-14T20:46:22Z",
    "appeal": {
     "user": "wanghaoyu-hue",
     "issue": 3793,
     "at": "2026-12-14T20:09:05Z",
-    "status": "open"
+    "status": "rejected",
+    "tries": 1
    }
   },
   "A3788.claim_31": {
