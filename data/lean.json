@@ -86741,6 +86741,22 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3790": {
+   "id": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "issue": 3790,
+   "at": "2026-12-14T19:23:06Z",
+   "version": "v4",
+   "skipped": [],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -622352,6 +622368,488 @@
    "reports": [],
    "result": null,
    "open": "The count is stated for all distance triples and all centers. A verified orbit-transitivity or direct intersection-count proof has not been included."
+  },
+  "A3790.claim_1": {
+   "id": "A3790.claim_1",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1",
+   "original": "\\begin{thm}\\label{mainthm} Suppose $G$ and $H=\\mathbf{Sparsify}(G,q)$ have\nLaplacians $L$ and $\\tilde{L}$ respectively, \nand $1/\\sqrt{n}<\\epsilon\\le 1$. If $q=9C^2n\\log n/\\epsilon^2$, where $C$ is the constant in Lemma \\ref{lemrud} and if $n$ is sufficiently large, \nthen with probability at least $1/2$\n\\begin{equation}\\label{xtlx} \\forall x\\in\\R^n\\quad (1-\\epsilon)x^TLx\\le x^T\\tilde{L}x\\le\n(1+\\epsilon)x^TLx.\\end{equation}\n\\end{thm}",
+   "plain": "以任意连通加权图和正边权、实际 Laplacian 赝逆和 wₑRₑ 比例分布定义独立有放回重采样，保留充分大 n、1/√n<ε≤1、原印的 q 等式，及一次抽样对所有 x 同时成立、概率至少 1/2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "主定理量词保留。引述的矩阵集中界需用适用的大样本版本重新建立有效的谱概率, 尚未在核内得到正确的通用依赖。"
+  },
+  "A3790.claim_2": {
+   "id": "A3790.claim_2",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2",
+   "original": "\\begin{thm}\\label{th2}  There is an $\\Otilde(m (\\log r)/\\epsilon^2)$\ntime algorithm which on input $\\epsilon>0$ and $G=(V,E,w)$ with\n  $r = w_{max} / w_{min}$  computes a \n$(24\\log n/\\epsilon^2)\\times n$ matrix $\\Ztilde $\nsuch that with probability at least $1-1/n$\n \\[ (1-\\epsilon)R_{uv}\\le \\|\\Ztilde (\\chi_u-\\chi_v)\\|^2\\le (1+\\epsilon)R_{uv}\\]\n for every pair of vertices $u,v\\in V$.\n\\end{thm}",
+   "plain": "The coefficient matrix has n columns and the least integral row count at or above 24 log(n)/ε², as required by Lemma 7 for the projection used in the proof. All vertex pairs must succeed on the same run with probability at least 1−1/n. The sparse machine reads real conductances through the Laplacian and its own step count is bounded by the printed soft-O expression. The statement and refutation of exact real dimension are preserved in separate declarations.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "The actual randomized real-RAM implementation must attain the simultaneous distortion inequalities under the printed uniform soft-O runtime bound. The row rounding is verified and the solver-based algorithm has not been verified as an implementation."
+  },
+  "A3790.claim_3": {
+   "id": "A3790.claim_3",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3",
+   "original": "\\begin{lem}[Projection Matrix]\\label{lempi} (i) $\\Pi$ is a projection matrix. (ii)\n$\\im(\\Pi)=\\im(W^{1/2}B)=W^{1/2}\\mathbb{B}$. \n(iii) The eigenvalues of\n$\\Pi$ are $1$ with multiplicity $n-1$ and $0$ with multiplicity $m-n+1$. \n(iv) $\\Pi(e,e)=\\|\\Pi(\\cdot,e)\\|^2$. \n\n\\end{lem}",
+   "plain": "对任意连通加权图、任意定向的权重平方根乘关联矩阵 F，以及对应赝逆，核验证 Π 幂等，像空间等于 F 的像，0 与 1 两特征值的明确重数，以及每个对角元等于该列范数的平方。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_4": {
+   "id": "A3790.claim_4",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4",
+   "original": "\\begin{lem}\\label{lemS} Suppose $S$ is a nonnegative diagonal matrix such that\n\\[\\|\\Pi S \\Pi - \\Pi \\Pi\\|_2\\le \\epsilon.\\] \nThen \n\\[ \\forall x\\in\\R^n\\quad(1-\\epsilon)x^TLx\\le x^T\\tilde{L}x\\le (1+\\epsilon)\nx^TLx,\\]\nwhere $L=B^TWB$ and $\\tilde{L}=B^TW^{1/2}SW^{1/2}B$.\n\\end{lem}",
+   "plain": "对任意非负对角重采样矩阵 S 和原投影 Π，采用真实欧氏算子范数控制 ΠSΠ−ΠΠ，忠实保留 BᵀWB、BᵀW^½SW^½B 与对所有 x 的直接一加减 ε 界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_5": {
+   "id": "A3790.claim_5",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5",
+   "original": "\\begin{lem}[Rudelson \\& Vershynin, \\cite{rudversh} Thm. 3.1] \n\\label{lemrud} Let $\\mathbf{p}$ be a probability distribution over\n$\\Omega\\subseteq\\R^d$ such\nthat $\\sup_{y\\in\\Omega}\\|y\\|_2\\le M$ and $\\|\\E_{\\mathbf{p}} yy^T\\|_2\\le 1$. Let\n$y_1\\ldots y_q$ be independent samples drawn from $\\mathbf{p}$. Then \n\\[\\E \\left\\|\\frac{1}{q}\\sum_{i=1}^q y_iy_i^T-\\E yy^T\\right\\|_2\\le\n\\min\\left(CM\\sqrt{\\frac{\\log q}{q}},1\\right)\\]\nwhere $C$ is an  absolute constant.\n\\end{lem}",
+   "plain": "在任意有限欧氏空间的概率律，取 q 个独立同分布样本，保留对向量范数的上界及二阶矩算子范数不超过 1，再检验印版绝对常数与 min(CM√(ln q/q),1)。q=1 的二点分布给期望偏差 1/2、右侧为 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_6": {
+   "id": "A3790.claim_6",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 6",
+   "original": "\\begin{cor} \\label{approxok} Suppose $Z_e$ are numbers satisfying $Z_e\\ge\nR_e/\\alpha$ and $\\sum_e w_eZ_e\\le \\alpha \\sum_e w_eR_e$ for some $\\alpha\\ge 1$. \nIf we sample as in $\\mathbf{Sparsify}$ but take each edge with probability\n$p_e'=\\frac{w_eZ_e}{\\sum_e w_eZ_e}$ instead of $p_e=\\frac{w_eR_e}{\\sum_e\nw_eR_e}$, then $H$ satisfies:\n\\[ (1-\\epsilon\\alpha)x^T\\tilde{L}x\\le x^TLx\\le (1+\\epsilon\\alpha)x^T\\tilde{L}x\n\\quad\\forall x\\in\\R^n,\\]\nwith probability at least $1/2$.\n\\end{cor}",
+   "plain": "保留印版不受上限限制的 α、所有边逐点下界和加权总和上界、充分大的 n、精确 q 关系及印版反向谱不等式与 1/2 概率。完整图使一个顶点 incident 边抽样质量极小，隔离事件导致反向上界失败。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_7": {
+   "id": "A3790.claim_7",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 7",
+   "original": "\\begin{lem} Given fixed vectors $v_1\\ldots v_n\\in \\R^d$ and\n$\\epsilon>0$, let\n$Q_{k\\times d}$ be a random $\\pm 1/\\sqrt{k}$ matrix (i.e., independent Bernoulli entries)\nwith $k\\ge 24\\log n/\\epsilon^2$. Then with probability at least $1-1/n$\n\\[(1-\\epsilon)\\|v_i-v_j\\|_2^2\\le \\|Qv_i-Qv_j\\|_2^2\\le\n(1+\\epsilon)\\|v_i-v_j\\|_2^2\\] for all pairs $i,j\\le n$.\n\\end{lem}",
+   "plain": "随机投影矩阵为独立均匀 ±1/√k，量化任意 n 个向量、任意正 ε 和满足 ln 维数界的 k，保证所有向量对同时保持平方范数。全正号的一行足以给原印无上限 ε 的违例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_9": {
+   "id": "A3790.claim_9",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 9",
+   "original": "\\begin{lem}\\label{lem:error2} \n Suppose  \n\\[\n(1-\\epsilon) R_{uv} \\leq \n\\norm{Z (\\chi_{u} - \\chi_{v})}^{2}\n\\leq \n(1+\\epsilon) R_{uv},\n\\]\nfor every pair $u,v\\in V$.\nIf for all $i$,\n\\begin{equation}\\label{stapprox} \\|z_i-\\tilde{z}_i\\|_L\\le\\delta\n\\|z_{i}\\|_L,\\end{equation}\nwhere\n\\begin{equation}\\label{eqn:stprecision}\n  \\delta \\leq  \\frac{\\epsilon }{3}\n            \\sqrt{\\frac{2 (1-\\epsilon) \\wmin}{(1+\\epsilon) n^{3}\\wmx}}\n\\end{equation}\nthen \n\\[\n(1-\\epsilon)^{2} R_{uv} \n\\leq \n\\|\\Ztilde  (\\chi_{u} - \\chi_{v})\\|^{2}\n\\leq \n(1 + \\epsilon)^{2} R_{uv},\n\\]\n for every $uv$.\n\\end{lem}",
+   "plain": "用每个近似求解向量的 Laplacian 误差范数、最大最小权重、两段范数参数及原公式 δ 同时控制任意顶点对电阻草图平方距离。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已证两段范数的收尾估算，仍需把带权路径、Frobenius 控制与图拉普拉斯赝逆的相对误差界完整接通。"
+  },
+  "A3790.claim_10": {
+   "id": "A3790.claim_10",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 10",
+   "original": "\\begin{pro}\\label{pro:resistances}\nIf $G = (V,E,w)$ is a connected graph, then for all $u,v \\in V$,\n\\[\n   R_{uv} \\geq   \\frac{2}{n w_{max}}.\n\\]\n\\end{pro}",
+   "plain": "对任意连通图、达到的最大正边权、Moore–Penrose 赝逆和所有顶点对，断言 R_uv≥2/(n w_max)。原文保留 u=v，单位边图的对角电阻为零，正文证明另外从互异顶点对求和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_11": {
+   "id": "A3790.claim_11",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 11",
+   "original": "\\begin{lem} \\label{mindeg} Suppose we sample $q > 4 n \\log n / \\beta $ edges of $G$ as in\n$\\mathbf{Sparsify}$ with probabilities that satisfy\n\\[ p_{(u,v)} \\ge \\frac{\\beta}{n\\min(\\deg(u),\\deg(v))}\\] for some constant\n$0<\\beta<1$. Then with probability at least $1-1/n$,\n\\[ \\sum_{e\\ni v} \\frac{\\tilde{w}_e}{w_e} \\le 2\\deg(v)\\quad\\textrm{for all $v\\in\nV$.}\\]\n\\end{lem}",
+   "plain": "对于全部满足 p_(u,v)≥β/(n min(deg u,deg v)) 的抽样分布，0<β<1 及 q>4 n ln n/β，所有顶点的相对边权总和一起不超过原度数两倍，成功概率至少 1−1/n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_12": {
+   "id": "A3790.claim_12",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 12",
+   "original": "\\begin{thm} There is an $\\Otilde(m/\\epsilon^2)$ time algorithm which on input\n$G=(V,E,w),\\epsilon>0$ produces a weighted subgraph $H=(V,\\tilde{E},\\tilde{w})$\nof $G$ with $O(n\\log n/\\epsilon^2)$ edges which, with probability at least\n$1/2$, satisfies both (\\ref{xtlx}) and\n(\\ref{ultraprop}).\\end{thm}",
+   "plain": "The algorithm reads the weighted graph and ε>0, outputs a weighted subgraph and respects the edge bound with the original n, m and ε. The single success event requires the Laplacian comparison and rescaled weighted-degree comparison together. The actual fair-bit machine must terminate within the soft-O bound on its step count, independently of any values it outputs.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "The near-linear sparse randomized algorithm including resistance estimation, sampling, spectral approximation and the degree comparison has not been verified in Lean."
+  },
+  "A3790.claim_13": {
+   "id": "A3790.claim_13",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Section 5 final paragraph",
+   "original": "Sampling with probabilities\n\\[p'_e=p'_{(u,v)}=\\frac{1}{2}\\left(\\frac{\\|Zb_e^T\\|^2w_e}{\\sum_e\n\\|Zb_e^T\\|^2w_e} + \\frac{1}{n\\min(\\deg(u),\\deg(v))}\\right)\\] satisfies the\nrequirements of both Corollary \\ref{approxok} (with $\\alpha=2$) and Lemma \\ref{mindeg} (with\n$\\beta=1/2$) and yields a sparsifier with the desired property.",
+   "plain": "保留正文印版 p′ 的两个项、各自的 1/2 权重以及其宣称同时可作为 Corollary 6 和 Lemma 11 的输入分布。单位边图唯一边的质量为 3/4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_14": {
+   "id": "A3790.claim_14",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Walk and normalized-Laplacian eigenvalue comparison",
+   "original": "As the eigenvalues of the normalized Laplacian are given by\n\\[\n \\lambda_i=\\max_{S:\\dim(S)=k}\\min_{x\\in S} \\frac{x^T D^{-1/2} L D^{-1/2} x}{x^Tx},\n\\]\nand are the same as the eigenvalues of the walk matrix $D^{-1} L$,\n  we obtain the same relationship between the eigenvalues of the walk matrix of the original\n  graph and its sparsifier.",
+   "plain": "For each weighted graph the symmetric normalized Laplacian and the walk Laplacian have the same characteristic polynomial. The ordered roots of the former are used in the max–min expression and in both sparsifier inequalities at every index, with each graph using its own degree matrix. The four-vertex refutation compares graphs meeting the unnormalized Laplacian inequalities at ε=1/2.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_15": {
+   "id": "A3790.claim_15",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Laplacian quadratic form and positive semidefiniteness",
+   "original": "\\begin{align*}\nx^TLx=0 &\\iff \\|W^{1/2}Bx\\|_2^2=0\n\\\\&\\iff \\sum_{uv\\in E}w_{uv}(x(u)-x(v))^2=0\n\\\\&\\iff x(u)-x(v)=0\\quad\\textrm{for all edges $(u,v)$}",
+   "plain": "全部有限加权无向图和顶点实向量，二次型等于全有序顶点对差的平方和乘边权再除以 2，等价于原无向边和，因权重非负而半正定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_16": {
+   "id": "A3790.claim_16",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Zero Laplacian form exactly for constant vectors",
+   "original": "\\\\&\\iff \\textrm{ $x$ is constant, since $G$ is connected.}\\end{align*}\n\n\\subsection{The Pseudoinverse}\\label{secpseudo}\nSince $L$ is symmetric we can diagonalize it and write\n\\[ L=\\sum_{i=1}^{n-1}\\lambda_i u_iu_i^T\\]\nwhere $\\lambda_1,\\ldots,\\lambda_{n-1}$ are the nonzero eigenvalues of $L$ and\n$u_1,\\ldots,u_{n-1}$ are a corresponding set of orthonormal eigenvectors. The {\\em\nMoore-Penrose Pseudoinverse} of $L$ is then defined as",
+   "plain": "任意连通加权图和任意顶点实向量，Laplacian 二次型为零当且仅当实向量在所有顶点上的值相同。用二次展开和每一项非负，从边上相等推广到整张连通图。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_17": {
+   "id": "A3790.claim_17",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Unbiased edge weights and Laplacian under resampling",
+   "original": "\\[ \\tilde{L}=B^T\\tilde{W}B=B^TW^{1/2}SW^{1/2}B\\] since\n$\\tilde{W}=WS=W^{1/2}SW^{1/2}$.  The scaling of weights by $1/qp_e$ in $\\mathbf{Sparsify}$ implies that $\\E\n\\tilde{w_e}=w_e$ (since $q$ independent samples are taken, each with probability\n$p_e$), and thus $\\E S=I$ and $\\E \\tilde{L}=L$. \n",
+   "plain": "每个正长度 q，任意全部边严格正的合法抽样律，独立有放回模型中对每个真边 p_e 用印版的 w_e/(q p_e) 累加，实际权重的期望等于 w_e。任意固定向量的重加权 Laplacian 能量期望因此等于原始能量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_18": {
+   "id": "A3790.claim_18",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Pseudoinverse quadratic form comparison",
+   "original": "We remark that the condition (\\ref{xtlx}) also implies\n\\[ \\forall x\\in\\R^n\\quad \\frac{1}{1+\\epsilon}x^TL^{+}x\\le x^T\\tilde{L}^{+}x\\le\n\\frac{1}{1-\\epsilon}x^TL^{+}x,\\]\nwhere $L^{+}$ is the pseudoinverse of $L$.\nThus sparsifiers also approximately preserve the effective resistances between\nvertices, since for vertices $u$ and $v$, the effective resistance between them is given by the formula\n  $(\\chi_{u} - \\chi_{v})^{T} L^{+} (\\chi_{u} - \\chi_{v})$, where $\\chi_{u}$ is the elementary unit vector with a coordinate\n  1 in position $u$.",
+   "plain": "在 0≤ε<1 的非奇异因子范围内，任意图 Laplacian 的 Moore–Penrose 赝逆在全部向量的二次型上满足倒数因子夹逼。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "仍需在公共核的正交补上证明逆算子 Loewner 反序，再传回全空间与电阻二次型。"
+  },
+  "A3790.claim_19": {
+   "id": "A3790.claim_19",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Laplacian eigenvalue comparison through Courant–Fischer",
+   "original": "The Courant-Fischer Theorem tells us that\n\\[ \\lambda_i=\\max_{S:\\dim(S)=k}\\min_{x\\in S} \\frac{x^TLx}{x^Tx}.\\] \nThus, if $\\lambda_{1}, \\dots , \\lambda_{n}$\n  are the eigenvalues of $L$ and $\\tilde{\\lambda}_{1}, \\dots , \\tilde{\\lambda}_{n}$ are the eigenvalues\n  of $\\tilde{L}$, then we have\n\\[\n  (1-\\epsilon) \\lambda_{i} \\leq \\tilde{\\lambda}_{i} \\leq (1+\\epsilon) \\lambda_{i},\n\\]\nand the eigenspaces spanned by corresponding eigenvalues are related.",
+   "plain": "两个未归一化 Laplacian 的全部 Rayleigh 商按同样的两个因子夹逼。使用原文 Courant–Fischer 的子空间最大最小刻画，对每个子空间维数 k 分别对比选出的最大值和最小值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_20": {
+   "id": "A3790.claim_20",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Effective resistance and spanning-tree edge probability",
+   "original": "Our main idea is to include each edge of $G$ in the sparsifier $H$ with probability\nproportional to its effective resistance. The effective resistance of an edge is known\nto be equal to the probability that the edge\nappears in a random spanning tree of $G$ (see, e.g., \\cite{doylesnell} or",
+   "plain": "The displayed resistance-to-probability identity is tested for the random spanning tree law proportional to the product of its conductances. On two vertices with a single edge of conductance 2 that tree has probability 1 and the inner-kernel resistance is 1/2. The relation that uses conductance times resistance explains the distinction while the original expression remains in the claim.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3790,
+    "at": "2026-12-14T19:23:06Z",
+    "module": "Audit.A3790",
+    "name": "refute_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3790.claim_8": {
+   "id": "A3790.claim_8",
+   "form": "A3790",
+   "paper": "0803.0929",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 8",
+   "original": "\\begin{thm}[Spielman-Teng]\\label{st}\nThere is an algorithm $x = \\mathtt{STSolve}(L,y,\\delta)$ which\ntakes a Laplacian matrix $L$, \na column vector $y$, and an error\nparameter $\\delta > 0$, and returns a column vector $x$ satisfying\n\\[\n\\|x - L^{\\cross} y\\|_{L} \\leq \\epsilon \\|L^{\\cross} y\\|_{L},\n\\] \nwhere $\\norm{y}_{L} = \\sqrt{y^{T} L y}$.\nThe algorithm runs in expected time $\\Otilde \\left(m \\log(1/\\delta) \\right)$,\nwhere $m$ is the number of non-zero entries in $L$.\n\\end{thm}",
+   "plain": "STSolve takes the graph Laplacian, an arbitrary column vector and a single tolerance δ>0. The displayed error factor ε is read as that same input, as in the immediately following application and in Spielman–Teng. The stated L-seminorm error uses the pseudoinverse on the original column, and the expected fair-bit instruction count uses every nonzero Laplacian entry and the positive log(1/δ) regime. A second proposition preserves the independent two-symbol reading and proves it would require exact output in the seminorm.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "The cited solver supplies a high-probability approximation for its stated input class. Deriving the printed arbitrary-column solver with accuracy on every halting trace and the stated expected cost requires additional work."
   }
  }
 }
