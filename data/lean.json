@@ -77637,6 +77637,53 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A3619": {
+   "id": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "issue": 3619,
+   "at": "2026-12-14T08:30:00Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Assumption 1 (Interior Point)",
+     "why": "模型假设（Assumption）而非待证结论；其内容已作为 claim_3、claim_4、claim_5、claim_19、claim_20、claim_25 的显式前提。"
+    },
+    {
+     "label": "Assumption 2 (Weights Rule)",
+     "why": "模型假设（Assumption）而非待证结论；其内容已作为 claim_15–claim_24 的显式前提。"
+    },
+    {
+     "label": "Assumption 3 (Doubly Stochasticity)",
+     "why": "模型假设（Assumption）而非待证结论；其内容已作为 claim_9–claim_15、claim_17–claim_24 的显式前提（claim_16 显式保留其 (a) 部分）。"
+    },
+    {
+     "label": "Assumption 4 (Connectivity)",
+     "why": "模型假设（Assumption）而非待证结论；已通过 `infEdge` 与 `Relation.ReflTransGen (infEdge a)` 形式化并作为 claim_15–claim_20、claim_22–claim_24 的显式前提。"
+    },
+    {
+     "label": "Assumption 5 (Bounded Intercommunication Interval)",
+     "why": "模型假设（Assumption）而非待证结论；其内容已作为 claim_15–claim_20、claim_22–claim_24 的显式前提。"
+    },
+    {
+     "label": "Assumption 6 (Equal Constraint Sets and Bounded Subgradients)",
+     "why": "模型假设（Assumption）而非待证结论；已通过 `IsSubgradient` 形式化并作为 claim_22–claim_24 的显式前提。"
+    },
+    {
+     "label": "Assumption 7 (Compactness of Local Constraint Sets)",
+     "why": "模型假设（Assumption）而非待证结论；其内容已作为 claim_25 的显式前提。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "unknown",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -506782,6 +506829,756 @@
      "effort": "high",
      "harness_signal": "AI_AGENT",
      "harness_confidence": "high"
+    }
+   }
+  },
+  "A3619.claim_1": {
+   "id": "A3619.claim_1",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 1 (a)",
+   "original": "Let $X$ be a nonempty closed convex set in $\\R^n$. Then for any $x\\in\\R^n$: $(P_X[x]-x)'\\,(x-y)\\le -\\|P_X[x]-x\\|^2$ for all $y\\in X$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_2": {
+   "id": "A3619.claim_2",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 1 (b)",
+   "original": "Let $X$ be a nonempty closed convex set in $\\R^n$. Then for any $x\\in\\R^n$: $\\|P_X[x]-y\\|^2\\le \\|x-y\\|^2 - \\|P_X[x]-x\\|^2$ for all $y\\in X$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_3": {
+   "id": "A3619.claim_3",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 2 (a)",
+   "original": "Let $X_i\\subseteq\\R^n$, $i=1,\\ldots,m$, be nonempty closed convex sets satisfying Assumption 1 (interior point: $\\{z\\mid\\|z-\\bar x\\|\\le\\delta\\}\\subset X=\\cap_i X_i$). Let $x^i\\in X_i$ be arbitrary, $\\hat x={1\\over m}\\sum_{i=1}^m x^i$, and $s={\\e\\over \\e+\\delta}\\bar x+{\\delta\\over\\e+\\delta}\\hat x$ with $\\e=\\sum_{j=1}^m\\dist(\\hat x,X_j)$. (a) The vector $s$ belongs to $X=\\cap_{i=1}^m X_i$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_4": {
+   "id": "A3619.claim_4",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 2 (b)",
+   "original": "Under the hypotheses of Lemma 2: $\\|\\hat x-s\\|\\le {1\\over\\delta m}\\Big(\\sum_{j=1}^m\\|x^j-\\bar x\\|\\Big)\\Big(\\sum_{j=1}^m\\dist(\\hat x,X_j)\\Big)$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_5": {
+   "id": "A3619.claim_5",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 2 (b), particular consequence",
+   "original": "Under the hypotheses of Lemma 2, as a particular consequence of (b): $\\dist(\\hat x,X)\\le {1\\over\\delta m}\\Big(\\sum_{j=1}^m\\|x^j-\\bar x\\|\\Big)\\Big(\\sum_{j=1}^m\\dist(\\hat x,X_j)\\Big)$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_6": {
+   "id": "A3619.claim_6",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 5",
+   "original": "Let $Y$ be a nonempty closed convex set in $\\R^n$. Let $\\{u(k)\\}\\subseteq\\R^n$ be a sequence converging to some $\\tilde y\\in Y$, and such that $\\|u(k+1)-y\\|\\le\\|u(k)-y\\|$ for all $y\\in Y$ and all $k$. Then $\\|u(k)-\\tilde y\\|\\le 2\\,\\dist(u(k),Y)$ for all $k\\ge0$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_7": {
+   "id": "A3619.claim_7",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 7 (first part)",
+   "original": "Let $0<\\beta<1$ and let $\\{\\gamma_k\\}$ be a positive scalar sequence with $\\lim_{k\\to\\infty}\\gamma_k=0$. Then $\\lim_{k\\to\\infty}\\sum_{\\ell=0}^k\\beta^{k-\\ell}\\gamma_\\ell=0$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_8": {
+   "id": "A3619.claim_8",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 7 (second part)",
+   "original": "Let $0<\\beta<1$ and let $\\{\\gamma_k\\}$ be a positive scalar sequence. If $\\sum_k\\gamma_k<\\infty$, then $\\sum_k\\sum_{\\ell=0}^k\\beta^{k-\\ell}\\gamma_\\ell<\\infty$ (i.e. the sequence $k\\mapsto\\sum_{\\ell=0}^k\\beta^{k-\\ell}\\gamma_\\ell$ is summable).",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_9": {
+   "id": "A3619.claim_9",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 3 (a)(i)",
+   "original": "Let $X=\\cap_{i=1}^m X_i$ be nonempty and let Doubly Stochasticity hold (cf. Assumption 3). Let $x^i(k)$, $w^i(k)$, $e^i(k)$ be defined by $w^i(k)=\\sum_{j=1}^m a^i_j(k)x^j(k)$, $x^i(k+1)=P_{X_i}[w^i(k)]$, $e^i(k)=x^i(k+1)-w^i(k)$. Then for all $x\\in X$, all $k$ and all $i$: $\\|x^i(k+1)-x\\|^2\\le\\|w^i(k)-x\\|^2-\\|e^i(k)\\|^2$.",
+   "plain": "设 $X_1,\\dots,X_m\\subseteq\\mathbb{R}^n$ 为非空闭凸集且交集 $X=\\bigcap_i X_i$ 非空，权重 $a^i_j(k)$ 满足双随机假设（Assumption 3：$a^i_j(k)\\ge 0$，行和 $\\sum_j a^i_j(k)=1$，列和 $\\sum_i a^i_j(k)=1$）。对投影共识迭代 $w^i(k)=\\sum_j a^i_j(k)x^j(k)$、$x^i(k+1)=P_{X_i}[w^i(k)]$、$e^i(k)=x^i(k+1)-w^i(k)$，对任意 $y\\in X$、$k$、$i$ 有 $\\|x^i(k+1)-y\\|^2\\le\\|w^i(k)-y\\|^2-\\|e^i(k)\\|^2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_10": {
+   "id": "A3619.claim_10",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 3 (a)(ii)",
+   "original": "Under the hypotheses of Lemma 3 (a), for all $x\\in X$ and all $k$: $\\sum_{i=1}^m\\|w^i(k)-x\\|^2\\le\\sum_{i=1}^m\\|x^i(k)-x\\|^2$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_11": {
+   "id": "A3619.claim_11",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 3 (a)(iii)",
+   "original": "Under the hypotheses of Lemma 3 (a), for all $x\\in X$ and all $k$: $\\sum_{i=1}^m\\|w^i(k)-x\\|\\le\\sum_{i=1}^m\\|x^i(k)-x\\|$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_12": {
+   "id": "A3619.claim_12",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 3 (b)",
+   "original": "Under the hypotheses of Lemma 3, for all $x\\in X$ the sequences $\\{\\sum_{i=1}^m\\|w^i(k)-x\\|^2\\}$ and $\\{\\sum_{i=1}^m\\|x^i(k)-x\\|^2\\}$ are monotonically nonincreasing with $k$, i.e. $\\sum_i\\|x^i(k+1)-x\\|^2\\le\\sum_i\\|x^i(k)-x\\|^2$ and $\\sum_i\\|w^i(k+1)-x\\|^2\\le\\sum_i\\|w^i(k)-x\\|^2$ for all $k$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_13": {
+   "id": "A3619.claim_13",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 3 (c)",
+   "original": "Under the hypotheses of Lemma 3, for all $x\\in X$ the sequences $\\{\\sum_{i=1}^m\\|w^i(k)-x\\|\\}$ and $\\{\\sum_{i=1}^m\\|x^i(k)-x\\|\\}$ are monotonically nonincreasing with $k$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_14": {
+   "id": "A3619.claim_14",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 3 (d)",
+   "original": "Under the hypotheses of Lemma 3: the errors satisfy $\\lim_{k\\to\\infty}e^i(k)=0$ for all $i$.",
+   "plain": "",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_15": {
+   "id": "A3619.claim_15",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Proposition 1 (a)",
+   "original": "Let Assumptions 2, 3, 4 and 5 hold. The entries $[\\Phi(k,s)]^i_j$ of the transition matrices $\\Phi(k,s)=A(s)A(s+1)\\cdots A(k)$ converge to $1/m$ as $k\\to\\infty$ with a geometric rate uniformly with respect to $i$ and $j$, i.e., for all $i,j\\in\\{1,\\ldots,m\\}$, $|[\\Phi(k,s)]^i_j - 1/m| \\le 2\\frac{1+\\eta^{-B_0}}{1-\\eta^{B_0}}(1-\\eta^{B_0})^{(k-s)/B_0}$ for all $s$ and $k$ with $k\\ge s$, where $B_0=(m-1)B$.",
+   "plain": "对 $m\\ge 2$ 个智能体（保证 $B_0=(m-1)B\\ge 1$，使分母 $1-\\eta^{B_0}$ 与指数 $(k-s)/B_0$ 均有定义），在假设 2（权重下界 $\\eta\\in(0,1)$）、假设 3（双随机）、假设 4（无穷次通信边图 $E_\\infty$ 强连通）和假设 5（有界通信间隔 $B\\ge 1$）下，转移矩阵乘积 $\\Phi(k,s)=A(s)\\cdots A(k)$（其中 $A(s)$ 第 $i$ 列为 $a^i(s)$）的每个元素满足 $|[\\Phi(k,s)]^i_j-1/m|\\le 2\\frac{1+\\eta^{-B_0}}{1-\\eta^{B_0}}(1-\\eta^{B_0})^{(k-s)/B_0}$（$k\\ge s$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_16": {
+   "id": "A3619.claim_16",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Proposition 1 (b)",
+   "original": "In the absence of Assumption 3(b) [i.e., the weights $a^i(k)$ are stochastic but not doubly stochastic], under Assumptions 2, 3(a), 4, and 5, the columns $[\\Phi(k,s)]^i$ of the transition matrices converge to a stochastic vector $\\phi(s)$ as $k\\to\\infty$ with a geometric rate uniformly with respect to $i$ and $j$, i.e., for all $i,j\\in\\{1,\\ldots,m\\}$, $|[\\Phi(k,s)]^i_j - \\phi_j(s)| \\le 2\\frac{1+\\eta^{-B_0}}{1-\\eta^{B_0}}(1-\\eta^{B_0})^{(k-s)/B_0}$ for all $s$ and $k$ with $k\\ge s$, where $B_0=(m-1)B$.",
+   "plain": "去掉假设 3(b)（仅保留列随机假设 3(a) 以及假设 2、4、5，$m\\ge 2$），存在随机向量族 $\\phi(s)$（$\\phi_j(s)\\ge 0$ 且 $\\sum_j \\phi_j(s)=1$），使所有 $k\\ge s$ 与 $i,j$ 满足 $|[\\Phi(k,s)]^i_j-\\phi_j(s)|\\le 2\\frac{1+\\eta^{-B_0}}{1-\\eta^{B_0}}(1-\\eta^{B_0})^{(k-s)/B_0}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_17": {
+   "id": "A3619.claim_17",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 4",
+   "original": "Let the intersection set $X=\\cap_{i=1}^m X_i$ be nonempty. Also, let Assumptions 2, 3, 4, and 5 hold. For the projected consensus iterates $w^i(k)=\\sum_{j=1}^m a^i_j(k)x^j(k)$, $x^i(k+1)=P_{X_i}[w^i(k)]$ and auxiliary sequence $y(k)=\\frac{1}{m}\\sum_{i=1}^m w^i(k)$, we have $\\lim_{k\\to\\infty}\\|x^i(k)-y(k)\\|=0$ and $\\lim_{k\\to\\infty}\\|w^i(k)-y(k)\\|=0$ for all $i$.",
+   "plain": "在交集 $X=\\bigcap_{i=1}^m X_i$ 非空（$m\\ge 1$）及假设 2、3、4、5 下，投影共识迭代产生的 $x^i(k),w^i(k)$ 与平均序列 $y(k)=\\frac{1}{m}\\sum_i w^i(k)$ 满足：对所有 $i$，$\\lim_{k\\to\\infty}\\|x^i(k)-y(k)\\|=0$ 且 $\\lim_{k\\to\\infty}\\|w^i(k)-y(k)\\|=0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_18": {
+   "id": "A3619.claim_18",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Proposition 2",
+   "original": "Let the set $X=\\cap_{i=1}^m X_i$ be nonempty. Also, let Assumptions 2, 3, 4, and 5 hold. For all $i$, let the sequence $\\{x^i(k)\\}$ be generated by the projected consensus algorithm (1). We then have for some $\\tilde x\\in X$, $\\lim_{k\\to\\infty}\\|x^i(k)-\\tilde x\\|=0$ and $\\lim_{k\\to\\infty}\\|w^i(k)-\\tilde x\\|=0$ for all $i$.",
+   "plain": "在交集 $X=\\bigcap_i X_i$ 非空及假设 2、3、4、5 下，投影共识算法生成的迭代满足：存在公共极限点 $\\tilde x\\in X$，使所有智能体 $i$ 均有 $\\lim_{k\\to\\infty}\\|x^i(k)-\\tilde x\\|=0$ 与 $\\lim_{k\\to\\infty}\\|w^i(k)-\\tilde x\\|=0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_19": {
+   "id": "A3619.claim_19",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Proposition 3",
+   "original": "Let Assumptions 1, 2, 3, 4, and 5 hold. Let the weight vectors $a^i(k)$ in algorithm (1) be given by $a^i(k)=(1/m,\\ldots,1/m)'$ for all $i$ and $k$. For all $i$, let the sequence $\\{x^i(k)\\}$ be generated by the algorithm (1). We then have $\\sum_{i=1}^m\\|x^i(k)-\\tilde x\\|^2 \\le (1 - \\frac{1}{4R^2})^k \\sum_{i=1}^m\\|x^i(0)-\\tilde x\\|^2$ for all $k\\ge 0$, where $\\tilde x\\in X$ is the limit of the sequence $\\{x^i(k)\\}$, and $R=\\frac{1}{\\delta}\\sum_{i=1}^m\\|x^i(0)-\\bar x\\|$ with $\\bar x$ and $\\delta$ given in Assumption 1.",
+   "plain": "照印刷版形式化 Proposition 3（加 $m>0$ 与 $R\\neq 0$ 避免除零默认值，且带入第 3.1 节初值 $x^i(0)\\in X_i$）。印刷版漏掉了条件 $R\\ge 1/2$：证明末尾将 $m\\|w(k)-\\tilde x\\|^2\\le\\sum_i\\|x^i(k)-\\tilde x\\|^2$ 乘以 $(1-\\frac{1}{4R^2})$ 时隐含假设了 $1-\\frac{1}{4R^2}\\ge 0$。当 $0<R<1/2$ 时该因子为负，奇数 $k$ 时右端严格为负而左端非负。反例（`refute_claim_19`）：$n=1,m=2,X_1=[-10,12],X_2=[-12,10],\\bar x=0,\\delta=10,x^1(0)=1,x^2(0)=-1$ 得 $R=1/5>0$、$\\tilde x=0$，$k=1$ 时左端 $0$ 而右端 $-21/2<0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "refute_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_20": {
+   "id": "A3619.claim_20",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Proposition 3 (intended)",
+   "original": "Under the hypotheses of Proposition 3 together with $R \\ge 1/2$ (so $1 - \\frac{1}{4R^2} \\ge 0$), we have $\\sum_{i=1}^m\\|x^i(k)-\\tilde x\\|^2 \\le (1 - \\frac{1}{4R^2})^k \\sum_{i=1}^m\\|x^i(0)-\\tilde x\\|^2$ for all $k\\ge 0$.",
+   "plain": "Proposition 3 补齐隐含条件 $R\\ge 1/2$（即 $1-\\frac{1}{4R^2}\\ge 0$）后的本意版本：对任意满足假设 1–5、等权 $a^i_j(k)=1/m$、初值 $x^i(0)\\in X_i$ 且 $R=\\frac{1}{\\delta}\\sum_i\\|x^i(0)-\\bar x\\|\\ge 1/2$ 的投影共识迭代，存在极限点 $\\tilde x\\in X$ 且几何收敛速率不等式对一切 $k\\ge 0$ 成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_21": {
+   "id": "A3619.claim_21",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 6",
+   "original": "Let Assumptions 2 and 3 hold. Let $\\{x^i(k)\\}$ be the iterates generated by the distributed projected subgradient algorithm $v^i(k)=\\sum_{j=1}^m a^i_j(k)x^j(k)$, $x^i(k+1)=P_{X_i}[v^i(k)-\\alpha_k d_i(k)]$ with $d_i(k)\\in\\partial f_i(v^i(k))$ and $\\phi^i(k)=x^i(k+1)-(v^i(k)-\\alpha_k d_i(k))$. Then for any $z\\in X=\\cap_{i=1}^m X_i$ and all $k\\ge 0$, $\\sum_{i=1}^m\\|x^i(k+1)-z\\|^2 \\le \\sum_{i=1}^m\\|x^i(k)-z\\|^2 + \\alpha_k^2\\sum_{i=1}^m\\|d_i(k)\\|^2 - 2\\alpha_k\\sum_{i=1}^m(f_i(v^i(k))-f_i(z)) - \\sum_{i=1}^m\\|\\phi^i(k)\\|^2$.",
+   "plain": "在假设 2（权重规则）与假设 3（双随机）下，对凸函数 $f_i:\\mathbb{R}^n\\to\\mathbb{R}$、非空闭凸集 $X_i$、步长 $\\alpha_k>0$、初值 $x^i(0)\\in X_i$ 及分布式投影次梯度算法生成的 $v^i(k),d_i(k)\\in\\partial f_i(v^i(k)),x^i(k+1),\\phi^i(k)$，对任意 $z\\in\\bigcap_i X_i$ 与 $k\\ge 0$ 成立基本下降不等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_22": {
+   "id": "A3619.claim_22",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 8 (a)",
+   "original": "Let Assumptions 2, 3, 4, 5, and 6 hold. Let $\\{x^i(k)\\}$ be the iterates generated by the algorithm (17)-(18) and consider $y(k)=\\frac{1}{m}\\sum_{j=1}^m x^j(k)$. (a) If the stepsize satisfies $\\lim_{k\\to\\infty}\\alpha_k=0$, then $\\lim_{k\\to\\infty}\\|x^i(k)-y(k)\\|=0$ for all $i$.",
+   "plain": "在假设 2–6（所有智能体共享同一非空闭凸集 $X$，且各 $f_i$ 在 $X$ 上的次梯度范数有统一上界 $L>0$，$m\\ge 1$）下，若步长 $\\alpha_k>0$ 满足 $\\lim_{k\\to\\infty}\\alpha_k=0$，则分布式投影次梯度迭代满足 $\\lim_{k\\to\\infty}\\|x^i(k)-y(k)\\|=0$（对一切 $i$），其中 $y(k)=\\frac{1}{m}\\sum_j x^j(k)$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_23": {
+   "id": "A3619.claim_23",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Lemma 8 (b)",
+   "original": "Let Assumptions 2, 3, 4, 5, and 6 hold. Let $\\{x^i(k)\\}$ be the iterates generated by the algorithm (17)-(18) and consider $y(k)=\\frac{1}{m}\\sum_{j=1}^m x^j(k)$. (b) If the stepsize satisfies $\\sum_k\\alpha_k^2<\\infty$, then $\\sum_{k=1}^\\infty\\alpha_k\\|x^i(k)-y(k)\\|<\\infty$ for all $i$.",
+   "plain": "在 Lemma 8 相同假设下，若步长满足 $\\sum_k \\alpha_k^2<\\infty$，则对每个 $i$ 均有加权分歧级数 $\\sum_{k=1}^\\infty \\alpha_k\\|x^i(k)-y(k)\\|<\\infty$（在 Lean 中写作 `Summable (fun k => α (k + 1) * ‖x (k + 1) i - y (k + 1)‖)`）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_24": {
+   "id": "A3619.claim_24",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Proposition 4",
+   "original": "Let Assumptions 2, 3, 4, 5, and 6 hold. Let $\\{x^i(k)\\}$ be the iterates generated by the algorithm (17)-(18) with the stepsize satisfying $\\sum_k\\alpha_k=\\infty$ and $\\sum_k\\alpha_k^2<\\infty$. In addition, assume that the optimal solution set $X^*$ is nonempty. Then, there exists an optimal point $x^*\\in X^*$ such that $\\lim_{k\\to\\infty}\\|x^i(k)-x^*\\|=0$ for all $i$.",
+   "plain": "在假设 2–6 下，设分布式投影次梯度算法的步长 $\\alpha_k>0$ 满足 $\\sum_k\\alpha_k=\\infty$（`¬ Summable α`）与 $\\sum_k\\alpha_k^2<\\infty$，且最优解集 $X^*=\\arg\\min_{x\\in X}\\sum_i f_i(x)$ 非空，则存在最优解 $x^*\\in X^*$ 使所有智能体迭代满足 $\\lim_{k\\to\\infty}\\|x^i(k)-x^*\\|=0$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3619.claim_25": {
+   "id": "A3619.claim_25",
+   "form": "A3619",
+   "paper": "0802.3922",
+   "user": "shittass",
+   "label": "Proposition 5",
+   "original": "Let Assumptions 1 and 7 hold. Let $\\{x^i(k)\\}$ be the iterates generated by the algorithm (17)-(18) with the weight vectors $a^i(k)=(1/m,\\ldots,1/m)'$ for all $i$ and $k$, and the stepsize satisfying $\\sum_k\\alpha_k=\\infty$ and $\\sum_k\\alpha_k^2<\\infty$. Then, the sequences $\\{x^i(k)\\}$, $i=1,\\ldots,m$, converge to the same optimal point, i.e., $\\lim_{k\\to\\infty} x^i(k)=x^*$ for some $x^*\\in X^*$ and all $i$.",
+   "plain": "在假设 1（交集 $X=\\bigcap_i X_i$ 有内点球 $B(\\bar x,\\delta)\\subseteq X$）和假设 7（各闭凸集 $X_i$ 一致有界 $\\|x\\|\\le B$，故紧致）下，对常值等权 $a^i_j(k)=1/m$（$m\\ge 1$）且步长满足 $\\sum_k\\alpha_k=\\infty$、$\\sum_k\\alpha_k^2<\\infty$ 的分布式投影次梯度迭代，存在公共最优解 $x^*\\in X^*$（最小化 $\\sum_i f_i$ 于 $X$ 上）使所有 $i$ 均有 $\\lim_{k\\to\\infty}x^i(k)=x^*$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3619,
+    "at": "2026-12-14T08:30:00Z",
+    "module": "Audit.A3619",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
     }
    }
   }
