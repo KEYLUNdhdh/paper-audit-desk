@@ -1,15 +1,19 @@
-/* 「我的进度」：颜色按含义分（要你处理 / 在等结果 / 三种结束），所有主题都从主题变量混出来。 */
+/* 「我的进度」：颜色按含义分（要你处理 / 在等结果 / 几种结束）。语义色固定，不跟主题主色走：
+   swiss 的主色是红、mono 是黑，跟主题走会把「证明成立」画成红色或黑色，和「问题」混在一起。只有底色、线条跟主题。 */
 .my-progress {
-  --mp-good: var(--primary);
-  /* 「要你处理」和「发现问题」不跟主题的 amber / vermilion 走：几个主题里这两色几乎一样，会把两类混在一起。 */
+  --mp-good: #1f8a5b;
+  --mp-on-good: #ffffff;
   --mp-problem: #c62828;
   --mp-minor: #e8a39b;
   --mp-neutral: color-mix(in srgb, var(--dim) 45%, var(--bg));
-  --mp-wait: color-mix(in srgb, var(--primary) 28%, var(--bg));
+  --mp-wait: color-mix(in srgb, var(--mp-good) 32%, var(--bg));
   --mp-todo: #d98200;
   --mp-track: color-mix(in srgb, var(--line) 70%, var(--bg));
 }
-[data-theme="dark"] .my-progress { --mp-problem: #ff6f61; --mp-todo: #f5b041; --mp-minor: #8f4a44; --mp-wait: color-mix(in srgb, var(--primary) 50%, var(--bg)); }
+[data-theme="dark"] .my-progress {
+  --mp-good: #4cc38a; --mp-on-good: #0b1a12; --mp-problem: #ff6f61; --mp-todo: #f5b041; --mp-minor: #8f4a44;
+  --mp-wait: color-mix(in srgb, var(--mp-good) 45%, var(--bg));
+}
 .my-progress [data-tone="good"] { --tone: var(--mp-good); }
 .my-progress [data-tone="problem"] { --tone: var(--mp-problem); }
 .my-progress [data-tone="minor"] { --tone: var(--mp-minor); }
@@ -36,7 +40,7 @@
   .my-progress .mp-bar > [data-tone="wait"] { animation: mp-run 1.2s linear infinite; }
   .my-progress .mp-chip[data-tone="wait"]::before {
     content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .4em; border-radius: 50%;
-    background: var(--primary); vertical-align: .08em; animation: mp-pulse 1.4s ease-in-out infinite;
+    background: var(--mp-good); vertical-align: .08em; animation: mp-pulse 1.4s ease-in-out infinite;
   }
 }
 @keyframes mp-run { to { background-position: 16.97px 0; } }
@@ -69,8 +73,8 @@
   display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%;
   border: 2px solid var(--line); background: var(--bg); color: var(--dim); font-weight: 620; font-size: .9375rem;
 }
-.mp-pipeline li[data-active] .mp-node { border-color: var(--primary); color: var(--ink); }
-.mp-pipeline li[data-last][data-active] .mp-node { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.mp-pipeline li[data-active] .mp-node { border-color: var(--mp-good); color: var(--ink); }
+.mp-pipeline li[data-last][data-active] .mp-node { background: var(--mp-good); border-color: var(--mp-good); color: var(--mp-on-good); }
 .mp-stage { font-size: .8125rem; line-height: 1.4; color: var(--ink-2); padding-inline: 2px; }
 @media (max-width: 520px) {
   .mp-node { width: 38px; height: 38px; font-size: .8125rem; }
