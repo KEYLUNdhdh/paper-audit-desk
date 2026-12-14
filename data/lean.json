@@ -63767,6 +63767,24 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3434": {
+   "id": "A3434",
+   "paper": "2310.12036",
+   "user": "shittass",
+   "issue": 3434,
+   "at": "2026-12-14T01:03:46Z",
+   "version": "v2",
+   "skipped": [],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -384755,6 +384773,186 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "unknown"
+    }
+   }
+  },
+  "A3434.claim_1": {
+   "id": "A3434.claim_1",
+   "form": "A3434",
+   "paper": "2310.12036",
+   "user": "shittass",
+   "label": "Proposition 1",
+   "original": "Suppose $\\Psi(q) = \\log(q / (1-q))$. When the Bradley-Terry model holds for $p^*$, that is, there exists $r : \\mathcal{Y} \\rightarrow \\mathbb{R}$ such that $p^*(y \\succ y') = \\sigma(r(y) - r(y'))$, then the optimal policy for Equation (6) [$\\Psi$PO], for the RLHF objective in Equation (3), and for the standard DPO objective in Equation (5) [population DPO] are identical.",
+   "plain": "按印刷版形式化（未额外补充支撑集假设 $\\mathrm{Supp}(\\mu) = \\mathrm{Supp}(\\pi_{\\mathrm{ref}})$）：对任意有限非空动作集 $\\mathcal{Y}$、行为策略分布 $\\mu \\in \\Delta_{\\mathcal{Y}}$、全正参考策略 $\\pi_{\\mathrm{ref}} \\in \\Delta^+_{\\mathcal{Y}}$、奖励函数 $r : \\mathcal{Y} \\to \\mathbb{R}$ 以及正则化系数 $\\tau > 0$，令 $p^*(y \\succ y') = \\sigma(r(y) - r(y'))$ 且 $\\Psi(q) = \\log(q / (1 - q))$，则在严格正策略集合 $\\Delta^+_{\\mathcal{Y}}$ 上，$\\Psi$PO 目标（式 (6)）、RLHF 目标（式 (3)）与总体 DPO 目标（式 (5)）的最优策略集合完全相同。此处存在漏写前提的问题：当 $\\mathrm{Supp}(\\mu) \\subsetneq \\mathrm{Supp}(\\pi_{\\mathrm{ref}})$ 时（如 $|\\mathcal{Y}|=2, \\mu=(1,0), \\pi_{\\mathrm{ref}}=(1/2,1/2), r=(0,0), \\tau=1$），DPO 损失对不在 $\\mathrm{Supp}(\\mu)$ 中的动作概率不敏感，从而有无穷多个最优策略（例如 $\\pi=(1/4,3/4)$），而 RLHF/$\\Psi$PO 有唯一最优策略 $\\pi^*=(1/2,1/2)$，故印刷版命题为假（由 refute_claim_1 证伪）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3434,
+    "at": "2026-12-14T01:03:46Z",
+    "module": "Audit.A3434",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3434.claim_2": {
+   "id": "A3434.claim_2",
+   "form": "A3434",
+   "paper": "2310.12036",
+   "user": "shittass",
+   "label": "Proposition 1 (intended)",
+   "original": "Suppose $\\Psi(q) = \\log(q / (1-q))$. When the Bradley-Terry model holds for $p^*$, that is, there exists $r : \\mathcal{Y} \\rightarrow \\mathbb{R}$ such that $p^*(y \\succ y') = \\sigma(r(y) - r(y'))$, then the optimal policy for Equation (6) [$\\Psi$PO], for the RLHF objective in Equation (3), and for the standard DPO objective in Equation (5) [population DPO] are identical.",
+   "plain": "按作者本意补充行为策略全支撑假设（$\\forall y \\in \\mathcal{Y},\\, \\mu(y) > 0$，使 $\\mathrm{Supp}(\\mu) = \\mathrm{Supp}(\\pi_{\\mathrm{ref}}) = \\mathcal{Y}$）：对任意有限非空动作集 $\\mathcal{Y}$、全正分布 $\\mu, \\pi_{\\mathrm{ref}} \\in \\Delta^+_{\\mathcal{Y}}$、奖励函数 $r : \\mathcal{Y} \\to \\mathbb{R}$ 及 $\\tau > 0$，令 $p^*(y \\succ y') = \\sigma(r(y) - r(y'))$、$\\pi^*(y) = \\frac{\\pi_{\\mathrm{ref}}(y)e^{r(y)/\\tau}}{\\sum_{y'} \\pi_{\\mathrm{ref}}(y')e^{r(y')/\\tau}}$，则 $\\pi^* \\in \\Delta^+_{\\mathcal{Y}}$ 同时是 $\\Psi$PO 目标（式 (6)）、RLHF 目标（式 (3)）与总体 DPO 目标（式 (5)）在 $\\Delta^+_{\\mathcal{Y}}$ 上的唯一最优策略（由 prove_claim_2 证明）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3434,
+    "at": "2026-12-14T01:03:46Z",
+    "module": "Audit.A3434",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3434.claim_3": {
+   "id": "A3434.claim_3",
+   "form": "A3434",
+   "paper": "2310.12036",
+   "user": "shittass",
+   "label": "Theorem 2",
+   "original": "Assume that $\\texttt{Supp}(\\mu) = \\texttt{Supp}(\\pi_{\\mathrm{ref}})$ and define $\\Pi$ to be the set of policies $\\pi$ such that $\\texttt{Supp}(\\pi) = \\texttt{Supp}(\\mu)$. Then $\\pi \\mapsto L(\\pi)$ has a unique local/global minimum in $\\Pi$, which is $\\pi^*$.",
+   "plain": "对任意有限动作集 $\\mathcal{Y}$、概率分布 $\\mu, \\pi_{\\mathrm{ref}} \\in \\Delta_{\\mathcal{Y}}$ 满足 $\\mathrm{Supp}(\\mu) = \\mathrm{Supp}(\\pi_{\\mathrm{ref}})$、任意偏好函数 $p^* : \\mathcal{Y} \\times \\mathcal{Y} \\to \\mathbb{R}$ 及 $\\tau > 0$，记 $\\Pi = \\{\\pi \\in \\Delta_{\\mathcal{Y}} \\mid \\mathrm{Supp}(\\pi) = \\mathrm{Supp}(\\mu)\\}$ 以及 $\\pi^*(y) = \\frac{\\pi_{\\mathrm{ref}}(y)\\exp(\\tau^{-1} p^*(y \\succ \\mu))}{\\sum_{y'} \\pi_{\\mathrm{ref}}(y')\\exp(\\tau^{-1} p^*(y' \\succ \\mu))}$。则 $\\pi^* \\in \\Pi$，$\\pi^*$ 是 IPO 损失 $L(\\pi) = \\mathbb{E}_{y,y'\\sim\\mu}[(h_\\pi(y,y') - \\tau^{-1}(p^*(y\\succ\\mu)-p^*(y'\\succ\\mu)))^2]$ 在 $\\Pi$ 上的全局极小值点，且 $\\Pi$ 上（关于 $\\mathbb{R}^{\\mathcal{Y}}$ 乘积拓扑的）任意局部极小值点或全局极小值点都唯一等于 $\\pi^*$（由 prove_claim_3 证明）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3434,
+    "at": "2026-12-14T01:03:46Z",
+    "module": "Audit.A3434",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3434.claim_4": {
+   "id": "A3434.claim_4",
+   "form": "A3434",
+   "paper": "2310.12036",
+   "user": "shittass",
+   "label": "Proposition 3",
+   "original": "The expressions in Equation (13) [$L(\\pi) = \\mathbb{E}_{y,y'\\sim\\mu}[(h_\\pi(y,y') - \\frac{p^*(y\\succ\\mu)-p^*(y'\\succ\\mu)}{\\tau})^2]$] and Equation (16) [$\\mathbb{E}_{y,y'\\sim\\mu}[(h_\\pi(y,y') - \\tau^{-1} I(y,y'))^2]$] are equal, up to an additive constant independent of $\\pi$.",
+   "plain": "对任意有限动作集 $\\mathcal{Y}$、概率分布 $\\mu, \\pi_{\\mathrm{ref}} \\in \\Delta_{\\mathcal{Y}}$ 满足 $\\mathrm{Supp}(\\mu) \\subseteq \\mathrm{Supp}(\\pi_{\\mathrm{ref}})$、满足反对称约定 $p^*(y \\succ y') + p^*(y' \\succ y) = 1$ 的偏好函数（该约定在原文第 4.2 节证明与第 4.3.1 节中被使用）及 $\\tau > 0$，将式 (16) 对 Bernoulli($p^*(y \\succ y')$) 变量 $I(y,y')$ 取期望写成 $\\sum_{y,y'} \\mu(y)\\mu(y')[p^*(y,y')(h_\\pi(y,y')-\\tau^{-1})^2 + (1-p^*(y,y'))h_\\pi(y,y')^2]$，则存在与 $\\pi$ 无关的常数 $C \\in \\mathbb{R}$，使得对所有满足 $\\mathrm{Supp}(\\mu) \\subseteq \\mathrm{Supp}(\\pi)$ 的分布 $\\pi \\in \\Delta_{\\mathcal{Y}}$，均有式 (13) 等于式 (16) 加上 $C$（由 prove_claim_4 证明）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3434,
+    "at": "2026-12-14T01:03:46Z",
+    "module": "Audit.A3434",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3434.claim_5": {
+   "id": "A3434.claim_5",
+   "form": "A3434",
+   "paper": "2310.12036",
+   "user": "shittass",
+   "label": "Proposition 4",
+   "original": "Consider a preference model $p^*$ such that there exists a minimizer to the Bradley-Terry loss $\\arg\\min_r -\\mathbb{E}_{x\\sim\\rho, y\\sim\\mu(\\cdot|x), y'\\sim\\mu(\\cdot|x)}[p^*(y\\succ y'|x)\\log\\sigma(r(x,y)-r(x,y'))]$. Then, the optimal policy for the DPO objective in Equation (4) and for the RLHF objective in Equation (3) with reward model given as the minimizer to the Bradley-Terry loss above are identical, regardless of whether or not $p^*$ corresponds to a Bradley-Terry preference model.",
+   "plain": "注：印刷版正文中引用了经验 DPO 目标 Equation (4)（eq:dpo-obj），而其证明实际使用的是总体 DPO 目标 Equation (5)（eq:dpo-pop-obj），存在交叉引用笔误。即使按证明改用总体 DPO 目标，印刷版命题仍未假设行为策略具有全支撑 $\\mathrm{Supp}(\\mu(\\cdot|x)) = \\mathrm{Supp}(\\pi_{\\mathrm{ref}}(\\cdot|x))$。对任意有限非空上下文集 $\\mathcal{X}$ 与动作集 $\\mathcal{Y}$、全正上下文分布 $\\rho$、行为策略 $\\mu(x) \\in \\Delta_{\\mathcal{Y}}$、全正参考策略 $\\pi_{\\mathrm{ref}}(x) \\in \\Delta^+_{\\mathcal{Y}}$、偏好模型 $p^* \\ge 0$ 满足 $p^*(x,y,y')+p^*(x,y',y)=1$、$\\tau > 0$ 以及 Bradley-Terry 损失的任意极小值点 $r$，若主张总体 DPO 与以 $r$ 为奖励的 RLHF 在全正策略集上具有相同的最优策略集合，则当 $\\mathrm{Supp}(\\mu(\\cdot|x)) \\subsetneq \\mathrm{Supp}(\\pi_{\\mathrm{ref}}(\\cdot|x))$ 时为假（例如 $|\\mathcal{X}|=1, |\\mathcal{Y}|=2, \\mu=(1,0), \\pi_{\\mathrm{ref}}=(1/2,1/2), p^*\\equiv 1/2, r\\equiv 0, \\tau=1$，由 refute_claim_5 证伪）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3434,
+    "at": "2026-12-14T01:03:46Z",
+    "module": "Audit.A3434",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3434.claim_6": {
+   "id": "A3434.claim_6",
+   "form": "A3434",
+   "paper": "2310.12036",
+   "user": "shittass",
+   "label": "Proposition 4 (intended)",
+   "original": "Consider a preference model $p^*$ such that there exists a minimizer to the Bradley-Terry loss $\\arg\\min_r -\\mathbb{E}_{x\\sim\\rho, y\\sim\\mu(\\cdot|x), y'\\sim\\mu(\\cdot|x)}[p^*(y\\succ y'|x)\\log\\sigma(r(x,y)-r(x,y'))]$. Then, the optimal policy for the DPO objective in Equation (5) and for the RLHF objective in Equation (3) with reward model given as the minimizer to the Bradley-Terry loss above are identical, regardless of whether or not $p^*$ corresponds to a Bradley-Terry preference model.",
+   "plain": "按作者本意修正交叉引用为总体 DPO 目标（式 (5)）并补充全支撑条件（$\\rho > 0$ 且 $\\forall x, \\mu(x) \\in \\Delta^+_{\\mathcal{Y}}, \\pi_{\\mathrm{ref}}(x) \\in \\Delta^+_{\\mathcal{Y}}$）以及自然偏好条件（$p^* \\ge 0$ 且 $p^*(x,y,y')+p^*(x,y',y)=1$）：不要求 $p^*$ 满足 Bradley-Terry 模型，只要 $r : \\mathcal{X} \\times \\mathcal{Y} \\to \\mathbb{R}$ 是 Bradley-Terry 总体损失的全局极小值点，则在严格正策略集 $\\Pi^+$ 上，总体 DPO 目标（式 (5)）与以 $r$ 为奖励的 RLHF 目标（式 (3)）具有完全相同的（唯一）最优策略（由 prove_claim_6 证明）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3434,
+    "at": "2026-12-14T01:03:46Z",
+    "module": "Audit.A3434",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
     }
    }
   }
