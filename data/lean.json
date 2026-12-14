@@ -87189,6 +87189,22 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3782": {
+   "id": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "issue": 3782,
+   "at": "2026-12-14T18:26:21Z",
+   "version": "v2",
+   "skipped": [],
+   "agent": {
+    "model": "claude-opus-5-5",
+    "harness": "claude-code",
+    "harness_version": "2.1.345",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -614385,6 +614401,230 @@
      "harness": "codex",
      "harness_version": "unknown",
      "effort": "max"
+    }
+   }
+  },
+  "A3782.claim_1": {
+   "id": "A3782.claim_1",
+   "form": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Lemma 2.3",
+   "original": "If $\\mathcal{C}_{k,n}(\\boldsymbol{\\alpha},\\boldsymbol{v},t,h,\\eta)$ is self-dual, then it is an $m$-MDS code with $$m\\le\\min\\{t,k-h\\}.$$",
+   "plain": "在 TGRS 码的定义条件下（有限域 F，0≤h<k≤q，t>0，α 两两不同，v 各分量非零，η≠0），若该 TGRS 码自对偶，则存在 m ≤ min{t, k−h} 使它是 m-MDS 码（S(C)=S(C^⊥)=m，S 为 Singleton 亏量 n+1−dim−d）。h 按定义 2.1 取 0≤h<k（定义 2.2 写「正整数」，但定义 2.1、定理 4.1 都允许 h=0）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3782.claim_2": {
+   "id": "A3782.claim_2",
+   "form": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Lemma 2.4",
+   "original": "For positive integers $k$ and $n$ with $k<n$ and $\\boldsymbol{\\alpha}=(\\alpha_1,\\ldots,\\alpha_n)\\in\\mathbb{F}_q^{n}$ with $\\alpha_i\\neq\\alpha_j$ $(i\\neq j)$, denote $$S_k(1,\\boldsymbol{\\alpha})=\\Big\\{\\sum_{i\\in I}\\alpha_i~\\bigg|~\\forall I\\subsetneq \\{1,\\ldots,n\\} \\text{~with~}|I|=k\\Big\\},$$ then we have (1) $\\mathcal{C}_{k,n}(\\boldsymbol{\\alpha},\\boldsymbol{v},1,k-1,\\eta)$ is an MDS code if and only if $\\eta^{-1}\\notin S_k(1,\\boldsymbol{\\alpha})$; (2) $\\mathcal{C}_{k,n}(\\boldsymbol{\\alpha},\\boldsymbol{v},1,k-1,\\eta)$ is an NMDS code if and only if $\\eta^{-1}\\in S_k(1,\\boldsymbol{\\alpha})$.",
+   "plain": "0<k<n，k≤q，α 两两不同，v 非零，η≠0。S_k(1,α) 为所有 k 元下标集 I 上 α_i 之和的集合（k<n 时 |I|=k 的 I 自动是真子集）。(1) 钩 k−1、扭 1 的 TGRS 码是 MDS（0-MDS：S(C)=S(C^⊥)=0）当且仅当 η⁻¹∉S_k(1,α)；(2) 它是 NMDS（1-MDS）当且仅当 η⁻¹∈S_k(1,α)。MDS/NMDS 按定义 2.1 取 m=0/1 的 m-MDS。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3782.claim_3": {
+   "id": "A3782.claim_3",
+   "form": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Lemma 3.1",
+   "original": "Denote $G$ the $n\\times n$ matrix with rows $(1,\\ldots,1),(\\alpha_1,\\ldots,\\alpha_n),\\ldots,(\\alpha_1^{n-1},\\ldots,\\alpha_n^{n-1})$, then for the system of equations over $\\mathbb{F}_q$ $G(u_1,u_2,\\ldots,u_n)^T=(0,0,\\ldots,1)^T$, there is an unique solution $(u_1,u_2,\\ldots,u_n)^T$, where $u_i=\\prod\\limits_{j=1,j\\neq i}^{n}(\\alpha_i-\\alpha_{j})^{-1}$ $(1\\le i\\le n)$.",
+   "plain": "n≥1，α 两两不同（全文约定）。方程组 Σ_j α_j^i u_j = [i=n−1]（i=0..n−1）有解 u_i=∏_{j≠i}(α_i−α_j)^{-1}，且这是唯一解：任何满足同一方程组的 w 都等于它。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3782.claim_4": {
+   "id": "A3782.claim_4",
+   "form": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Theorem 3.1",
+   "original": "For any integer $m$, let $L_m=\\sum_{l=1}^{n}u_l\\alpha_{l}^{n-1+m}$ and $u_i=\\prod_{j=1,j\\neq i}^{n}(\\alpha_i-\\alpha_{j})^{-1}$ $(i=1,\\ldots,n)$, then $\\mathcal{C}_{k,n}(\\boldsymbol{\\alpha},\\boldsymbol{v},t,h,\\eta)$ has the parity-check matrix $H_{n-k}(\\boldsymbol{v})=(\\boldsymbol{\\beta}_1,\\ldots,\\boldsymbol{\\beta}_n)$, where $\\boldsymbol{\\beta}_{j}=\\big(\\frac{u_j}{v_j},\\frac{u_j}{v_j}\\alpha_j,\\ldots,\\frac{u_j}{v_j}\\alpha_j^{n-(k+t+1)},\\frac{u_j}{v_j}\\big(\\alpha_j^{n-(h+1)}-\\sum_{m=1}^{k-h-1}L_{m}\\alpha_j^{n-(h+1)-m}+\\tilde{L}\\alpha_j^{n-(k+t)}\\big),\\frac{u_j}{v_j}\\big(\\alpha_j^{n-(k+t-1)}-L_1\\alpha_j^{n-(k+t)}\\big),\\ldots,\\frac{u_j}{v_j}\\big(\\alpha_j^{n-(k+1)}- L_{t-1}\\alpha_j^{n-(k+t)}\\big)\\big)^T_{(n-k)\\times 1}$ and $\\tilde{L}=\\sum_{m=1}^{k-h-1}L_{m} L_{k+t-h-1-m}-\\eta^{-1}(1+\\eta L_{k+t-h-1})$.",
+   "plain": "在 TGRS 码定义条件下（0<t，0≤h<k≤q，α 两两不同，v 非零，η≠0），再加 k+t≤n（印刷的矩阵前 n−(k+t) 行要有意义）。命题：对所有 c，c 属于 TGRS 码当且仅当 H_{n−k}(v)·c=0，H 按印刷版逐行写：前 n−(k+t) 行 (u_j/v_j)α_j^i；第 n−(k+t) 行（从 0 数）是含 L̃ 的那一行；其后 t−1 行是 α_j^{n−(k+t−m)}−L_m α_j^{n−(k+t)}（m=1..t−1）。「有校验矩阵 H」读作 C = ker H。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3782,
+    "at": "2026-12-14T18:26:21Z",
+    "module": "Audit.A3782",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3782.claim_5": {
+   "id": "A3782.claim_5",
+   "form": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "For any positive integers $m$ and $s$ with $s\\ge 2$, let $u_i=\\prod_{j=1,j\\neq i}^{n}(\\alpha_i-\\alpha_{j})^{-1}$, $L_m=\\sum_{l=1}^{n}u_l\\alpha_{l}^{n-1+m}$ and $\\sigma_i=(-1)^{n-i}\\sum_{1\\le l_1<\\cdots<l_{n-i}\\le n}\\alpha_{l_1}\\cdots\\alpha_{l_{n-i}}~(0\\le i\\le n-1).$ Then the following two assertions hold. (1) $L_1=\\cdots=L_{s-1}=0$ if and only if $\\sigma_{n-1}=\\cdots=\\sigma_{n-(s-1)}=0$. (2) If $L_1=\\cdots=L_{s-1}=0$, then $L_{2s-1}=-\\sigma_{n-(2s-1)}$.",
+   "plain": "α 两两不同，s≥2。σ_i 只对 0≤i≤n−1 定义，结论 (2) 用到 σ_{n−(2s−1)}，所以加 2s−1≤n 让下标有意义（否则 Lean 自然数减法截断成 σ_0）。(1) L_1=…=L_{s−1}=0 ⇔ σ_{n−1}=…=σ_{n−(s−1)}=0；(2) 若 L_1=…=L_{s−1}=0，则 L_{2s−1}=−σ_{n−(2s−1)}。m 在原文只是 L_m 的下标，不单独量化。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3782.claim_6": {
+   "id": "A3782.claim_6",
+   "form": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Theorem 4.1",
+   "original": "Let $n$, $k$, $t$ and $h$ be non-negative integers with $n=2k$, $k\\ge 4$, $t\\ge 1$ and $ k-1+t\\le n$. For $\\eta\\in\\mathbb{F}_q^{*}$, $\\mathcal{C}_{k,n}(\\boldsymbol{\\alpha},\\boldsymbol{v},t,h,\\eta)$ is self-dual if the following three conditions hold. (1) $h+t=k$; (2) there exists some $\\lambda\\in \\mathbb{F}_q^{*}$ such that $\\frac{v_{i}^2}{u_i}=\\lambda$ $( 1\\le i \\le n)$; (3) $\\sigma_{n-m}=0~(m=1,\\ldots,t-1)$ and $2-\\eta \\sigma _{n-(2t-1)}=0$. Conversely, if $h\\ge t$ and $\\mathcal{C}_{k,n}(\\boldsymbol{\\alpha},\\boldsymbol{v},t,h,\\eta)$ is self-dual, then $(1)$-$(3)$ hold.",
+   "plain": "n=2k，k≥4，t≥1，k−1+t≤n，h<k≤q（定义 2.1），α 两两不同，v 非零，η≠0。两部分合取：(a) 若 h+t=k、存在非零 λ 使所有 v_i²/u_i=λ、σ_{n−m}=0（1≤m≤t−1）且 2−ησ_{n−(2t−1)}=0，则码自对偶；(b) 反过来，若 t≤h 且码自对偶，则上述三条都成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3782,
+    "at": "2026-12-14T18:26:21Z",
+    "module": "Audit.A3782",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3782.claim_7": {
+   "id": "A3782.claim_7",
+   "form": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Theorem 4.2",
+   "original": "Let $t$, $k$, $s$ and $m$ be positive integers with $s\\mid m$ and $t\\le 2^{s-1}-2$. Let $\\mathbb{F}_{2^{s}}=\\{\\alpha_1,\\ldots,\\alpha_{2^{s}}\\}$ be the subfield of $\\mathbb{F}_{2^{m}}$ and $\\eta\\in\\mathbb{F}_{2^m}^{*}$. If $\\boldsymbol{\\alpha}=(\\alpha_1,\\ldots,\\alpha_{2^{s}})$ and $\\boldsymbol{v}=(v_1,\\ldots,v_{2^{s}})$ with $v_i=\\sum_{j=1,j\\neq i}^{2^{s}}(\\alpha_i-\\alpha_j)^{-2^{m-1}}$ $(i=1,\\ldots,2^{s})$, then $\\mathcal{C}_{2^{s-1},2^s}(\\boldsymbol{\\alpha},\\boldsymbol{v},t,2^{s-1}-t,\\eta)$ is a self-dual $m$-MDS code with $m\\le t$.",
+   "plain": "F 有 2^m 个元素，K 是其中 2^s 个元素的子域，α 是 K 的一个枚举（单射且像为 K），η≠0。v_i 照印刷版写成「求和」Σ_{j≠i}(α_i−α_j)^{−2^{m−1}}（证明里用的是 v_i²=u_i，像是 ∏ 被印成了 Σ；按印刷版照写，不改）。结论：码 C_{2^{s−1},2^s}(α,v,t,2^{s−1}−t,η) 自对偶，且存在 m'≤t 使它是 m'-MDS。k 在原文列为正整数但未使用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3782,
+    "at": "2026-12-14T18:26:21Z",
+    "module": "Audit.A3782",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3782.claim_8": {
+   "id": "A3782.claim_8",
+   "form": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Corollary 4.1",
+   "original": "By taking $\\eta\\in\\mathbb{F}_{2^m}^{*}\\backslash\\mathbb{F}_{2^s}$ in Theorem 4.2, then $\\mathcal{C}_{2^{s-1},2^s}(\\boldsymbol{\\alpha},\\boldsymbol{v},t,2^{s-1}-t,\\eta)$ is a self-dual MDS code.",
+   "plain": "定理 4.2 的全部条件（v_i 同样照印刷版用求和），再加 η 不在子域 K 中，则该码自对偶且是 MDS（S(C)=S(C^⊥)=0）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3782.claim_9": {
+   "id": "A3782.claim_9",
+   "form": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Theorem 4.4",
+   "original": "Let $s$, $\\lambda$, $l$, $t$ be positive integers with $t<l-1$, $q=2^s$, $q_1=2^{\\lambda}$ and $\\eta\\in\\mathbb{F}_q^{*}$. Assume that $\\mathbb{F}_q$ is the splitting field of $A(x)=x^{2l}+bx+c~(b,c\\in\\mathbb{F}_{q_1}^{*})$ over $\\mathbb{F}_{q_1}$ and $\\alpha_{1},\\ldots,\\alpha_{2l}$ are all roots of $A(x)$ over $\\mathbb{F}_q$. If $\\boldsymbol{\\alpha}=(\\alpha_1,\\ldots,\\alpha_{2l})$, then $C_{l,2l}(\\boldsymbol{\\alpha},\\mathbf{1},t,l-t,\\eta)$ is a self-dual $m$-MDS code with $m\\le t$.",
+   "plain": "F 有 2^s 个元素，K 有 2^λ 个元素且 F 是 A(x)=x^{2l}+bx+c（b,c∈K 非零）在 K 上的分裂域，η≠0。「α_1..α_{2l} 是 A 的全部根」写成 α 单射且每个 α_i 是 A 的根（A 次数 2l，故恰是全部根）。结论：C_{l,2l}(α,1,t,l−t,η) 自对偶且存在 m≤t 使它是 m-MDS。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3782.claim_10": {
+   "id": "A3782.claim_10",
+   "form": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Corollary 4.3",
+   "original": "By taking $t=1$ in Theorem 4.4, if $\\eta\\notin S_l(1,\\boldsymbol{\\alpha})$, then $\\mathcal{C}_{l,2l}(\\boldsymbol{\\alpha},\\boldsymbol{1},1,l-1,\\eta)$ is a self-dual MDS code. Otherwise, $\\mathcal{C}_{l,2l}(\\boldsymbol{\\alpha},\\boldsymbol{1},1,l-1,\\eta)$ is a self-dual NMDS code.",
+   "plain": "定理 4.4 取 t=1（于是要求 1<l−1）。照印刷版用 η 本身（不是引理 2.4 的 η⁻¹，疑似笔误，按印刷版照写）：若 η∉S_l(1,α)，则 C_{l,2l}(α,1,1,l−1,η) 自对偶且 MDS；否则（η∈S_l(1,α)）自对偶且 NMDS。S_l(1,α) 是 l 元下标集上 α_i 之和的集合。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3782.claim_11": {
+   "id": "A3782.claim_11",
+   "form": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Theorem 4.5",
+   "original": "Let $s$, $\\lambda$, $l$, $t$ be positive integers, $p$ an odd prime with $p\\nmid(2t-1)$ and $lp\\ge t$, $q=p^s$ and $q_1=p^{\\lambda}$. Assume that $\\mathbb{F}_q$ is the splitting field of $m(x)=x^{2lp}+bx^{2lp-(2t-1)}+c~(b,c\\in\\mathbb{F}_{q_1}^{*})$ over $\\mathbb{F}_{q_1}$, $\\alpha_{1},\\ldots,\\alpha_{2lp}$ are all roots of $m(x)$ and $v_i=\\alpha_i^{t-lp}$ $(i=1,\\ldots,2lp)$. Let $\\boldsymbol{\\alpha}=(\\alpha_1,\\ldots,\\alpha_{2lp})$ and $\\boldsymbol{v}=(v_1,\\dots,v_{2lp})$ and $\\eta=2{b^{-1}}$, then $C_{lp,2lp}(\\boldsymbol{\\alpha},\\boldsymbol{v},t,lp-t,\\eta)$ is a self-dual $m$-MDS code with $m\\le t$.",
+   "plain": "p 奇素数且 p∤(2t−1)，t≤lp，F 有 p^s 个元素，K 有 p^λ 个元素，F 是 m(x)=x^{2lp}+bx^{2lp−(2t−1)}+c（b,c∈K 非零）在 K 上的分裂域；α 单射且每个 α_i 是 m(x) 的根（即全部 2lp 个根）；v_i=α_i^{t−lp}（整数次幂，t<lp 时是负幂），η=2b^{-1}。结论：C_{lp,2lp}(α,v,t,lp−t,η) 自对偶，且存在 m≤t 使其为 m-MDS。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3782.claim_12": {
+   "id": "A3782.claim_12",
+   "form": "A3782",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Theorem 4.6",
+   "original": "Let $p$ be an odd prime, $t$, $s$ and $m$ be positive integers with $s\\mid \\frac{m}{2}$, $\\beta\\in\\mathbb{F}_{p^m}^{*}\\backslash\\mathbb{F}_{p^s}$ and $\\eta=-2\\beta^{-1}$. Denote $\\{\\alpha_1,\\ldots,\\alpha_{p^{s}-1}\\}=\\{\\beta+a|a\\in\\mathbb{F}_{p^{s}}^{*}\\}$, then $\\mathcal{C}_{\\frac{p^s-1}{2},p^s-1}(\\boldsymbol{\\alpha},\\boldsymbol{v},1,\\frac{p^s-1}{2}-1,\\eta)$ is self-dual, where $\\boldsymbol{\\alpha}=(\\alpha_1,\\ldots,\\alpha_{p^{s}-1})$ and $\\boldsymbol{v}=(v_1,\\ldots,v_{p^{s}-1})$ with $v_i^2=\\alpha_i^{-1}$ $(i=1,\\ldots,p^{s})$.",
+   "plain": "p 奇素数，t,s,m 正整数，s | m/2（读作 m 为偶数且 s 整除 m/2），F 有 p^m 个元素，K 是 p^s 元子域，β 非零且不在 K 中，η=−2β⁻¹；α 是 {β+a : a∈K, a≠0} 的一个枚举（单射、像恰为该集合），v 满足 v_i²=α_i⁻¹（原文下标写到 p^s，按 v 的长度 p^s−1 理解）。结论：C_{(p^s−1)/2, p^s−1}(α,v,1,(p^s−1)/2−1,η) 自对偶。t 在原文列出但未使用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3782,
+    "at": "2026-12-14T18:26:21Z",
+    "module": "Audit.A3782",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
     }
    }
   }
