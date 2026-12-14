@@ -76555,6 +76555,30 @@
    "version": "v2",
    "skipped": [],
    "second_of": "A3490.claim_9"
+  },
+  "A3633": {
+   "id": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "issue": 3633,
+   "at": "2026-12-14T08:43:47Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 4.1 (Group CDP)",
+     "original": "Let $\\mathcal{M}$ be a $(\\mu,\\tau)$-concentrated differentially private mechanism. Let $x, y$ be a pair of databases that differ on exactly $s$ rows. Suppose that $(\\tau \\cdot s \\cdot \\log^3 s)$ is bounded from above by a sufficiently small constant and $\\mu \\leq \\tau^2/2$. Then $D_{\\mathrm{subG}}(\\mathcal{M}(x)||\\mathcal{M}(y)) \\preceq ((s\\cdot\\tau)^2/2 + \\tilde{O}((s\\cdot\\tau)^{2.5}), (s\\cdot\\tau) + \\tilde{O}((s\\cdot\\tau)^{1.5}))$.",
+     "why": "印刷陈述本身包含两处未定渐近量：前提仅要求 τ·s·log³ s 小于“某个充分小的常数”（未给出具体阈值），结论使用含未指定通用常数及隐含多对数因子 polylog(s) 的渐近记号 \\tilde{O}(·)（且正文证明仅对 s 为 2 的幂次给出归纳，并在第 909/930 行有若干多对数幂次省略）；在不人为选定常数与多对数幂次的前提下无法写成唯一忠实的闭式 Lean 命题。其底层所有精确非渐近引理（Lemma 4.2、Lemma 4.3、Claim 4.4、Claim 4.5、Fact 4.6）均已全部形式化并给出完整证明或证伪（claim_23–claim_28）。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -507141,6 +507165,846 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3633.claim_1": {
+   "id": "A3633.claim_1",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Theorem 1.1 (Advanced Composition)",
+   "original": "For all $\\varepsilon, \\delta, \\delta' \\geq 0$, the class of $(\\varepsilon, \\delta')$-differentially private mechanisms satisfies $(\\sqrt{2k\\ln(1/\\delta)}\\varepsilon + k\\varepsilon(e^\\varepsilon-1)/2, k\\delta' + \\delta)$-differential privacy under $k$-fold adaptive composition.",
+   "plain": "在有限离散输出空间上形式化 k 折自适应复合博弈（每步由历史前缀自适应选取 (ε, δ')-DP 机制 M_i 与相邻数据库对 x_i, y_i，按自适应转移核的链式乘积给出联合分布 U_joint、V_joint）。参数取 ε ≥ 0, 0 < δ ≤ 1, δ' ≥ 0（使 √(2k ln(1/δ)) 在实数域有定义且 δ 为有效失败概率），结论为对任意事件 S 双向成立 (√(2k ln(1/δ))ε + kε(e^ε-1)/2, kδ'+δ)-DP。证明按 DRV 逐步耦合构造公共子概率分布（approxDP_couple_step）+ 望远镜总变差界（adaptive_subprob_telescope）+ 纯 ε-DP 鞅 MGF 界（结合 Lemma 3.11 的 ε(e^ε-1)/2 期望界与 Hoeffding 引理）。附 prove_claim_1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_2": {
+   "id": "A3633.claim_2",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 2.6 (Subgaussian Concentration)",
+   "original": "If $X$ is $\\tau$-subgaussian for $\\tau > 0$, then for every $t \\geq 0$: $\\Pr[X \\geq t\\cdot\\tau] \\leq e^{-t^2/2}$ and $\\Pr[X \\leq -t\\cdot\\tau] \\leq e^{-t^2/2}$.",
+   "plain": "在概率测度空间 (Ω, μ)（显式带 [MeasureTheory.IsProbabilityMeasure μ] 约束，忠实对应原文 Pr[...]）上，对 τ > 0、t ≥ 0 与 τ-subgaussian 随机变量 X（定义 2.5，用 Mathlib 的 HasSubgaussianMGF X (‖τ‖₊^2) μ 表达），给出双侧尾部界 μ.real {X ≥ tτ} ≤ e^{-t²/2} 与 μ.real {X ≤ -tτ} ≤ e^{-t²/2}。附 prove_claim_2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_3": {
+   "id": "A3633.claim_3",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Fact 2.7 (Subgaussian Variance)",
+   "original": "The variance of any $\\tau$-subgaussian random variable $Y$ is bounded by $\\mathrm{Var}(Y) \\leq \\tau^2$.",
+   "plain": "在概率空间 (Ω, μ) 上，若 τ ≥ 0 且 Y 是 τ-subgaussian，则 ProbabilityTheory.variance Y μ ≤ τ²。证明由 MGF 的解析展开（Mathlib 的 analyticAt_mgf / iteratedDeriv_mgf_zero）先证均值 E[Y]=0，再由二阶展开与 2(e^{τ²t²/2}-1)/t² → τ² 推出 E[Y²] ≤ τ²。附 prove_claim_3。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_4": {
+   "id": "A3633.claim_4",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Fact 2.8 (Subgaussian Moments)",
+   "original": "For any $\\tau$-subgaussian random variable $Y$, and integer $k$, the $k$-th moment is bounded by $\\mathbb{E}[Y^k] \\leq (\\lceil k/2 \\rceil!) \\cdot 2^{\\lceil k/2 \\rceil + 1} \\cdot \\tau^k$.",
+   "plain": "在概率空间 (Ω, μ) 上，对 τ ≥ 0、自然数 k : ℕ 与 τ-subgaussian 随机变量 Y，证明 E[Y^k] ≤ (⌈k/2⌉!) · 2^{⌈k/2⌉+1} · τ^k（实际先对 |Y|^k 用 layer-cake 积分公式 + 双侧尾部界 2e^{-u²/(2τ²)} + Gamma 函数上界 Γ(m+1/2) ≤ m! 证明更强的绝对矩界 subG_abs_moment_le，再由 Y^k ≤ |Y|^k 得出）。附 prove_claim_4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_5": {
+   "id": "A3633.claim_5",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 2.9 (Sum of Subgaussians)",
+   "original": "Let $X_1,\\ldots,X_k$ be (jointly distributed) real-valued random variables such that for every $i \\in [k]$, and for every $(x_1,\\ldots,x_{i-1}) \\in \\mathrm{Supp}(X_1,\\ldots,X_{k-1})$, the random variable $(X_i | X_1=x_1,\\ldots,X_{i-1}=x_{i-1})$ is $\\tau_i$-subgaussian. Then $\\sum_{i \\in [k]} X_i$ is $\\tau$-subgaussian, where $\\tau = \\sqrt{\\sum_{i \\in [k]} \\tau_i^2}$.",
+   "plain": "用 Mathlib 的过滤 Filtration ℕ mΩ + StronglyAdapted + HasCondSubgaussianMGF 表达条件 τ_i-subgaussian，方差代理 c_i = τ_i² (NNReal)，结论为前 n 项和具有 subgaussian 参数 ∑ c_i（即 √(∑ τ_i²)）。直接调用 Mathlib 的 sum_of_hasCondSubgaussianMGF。附 prove_claim_5。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_6": {
+   "id": "A3633.claim_6",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 2.10 (Expected Product with Exponential in Subgaussian, as printed)",
+   "original": "Let $X$ and $Y$ be jointly distributed random variables, where $Y$ is $\\tau$-subgaussian for $\\tau \\leq 1/3$. Then $\\mathbb{E}[X\\cdot e^Y] \\leq \\mathbb{E}[X] + \\sqrt{\\mathbb{E}[X^2]}\\cdot(\\tau + 3\\tau^2) \\leq \\mathbb{E}[X] + (\\sqrt{\\mathrm{Var}(X)} + \\mathbb{E}[X])\\cdot(\\tau + 3\\tau^2)$.",
+   "plain": "按印刷原文形式化为两条不等式的合取。该命题按字面为假：取常数随机变量 X ≡ -1, Y ≡ 0, τ = 1/3（Y 显然 1/3-subgaussian），则 E[X] = -1, Var(X) = 0, √(E[X²]) = 1，第二条不等式退化为 -1 + 1·(2/3) ≤ -1 + (0 + (-1))·(2/3)，即 -1/3 ≤ -5/3，矛盾。根因是作者误将 √(E[X²]) ≤ √(Var X) + |E[X]| 写成了 √(Var X) + E[X]。正确意图版见 claim_7。附 refute_claim_6。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_7": {
+   "id": "A3633.claim_7",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 2.10 (Expected Product with Exponential in Subgaussian, intended)",
+   "original": "Intended version of Lemma 2.10 replacing $\\mathbb{E}[X]$ by $|\\mathbb{E}[X]|$ inside the second bound: $\\mathbb{E}[X\\cdot e^Y] \\leq \\mathbb{E}[X] + \\sqrt{\\mathbb{E}[X^2]}\\cdot(\\tau + 3\\tau^2) \\leq \\mathbb{E}[X] + (\\sqrt{\\mathrm{Var}(X)} + |\\mathbb{E}[X]|)\\cdot(\\tau + 3\\tau^2)$.",
+   "plain": "将 Lemma 2.10 第二条不等式中的 E[X] 修正为 |E[X]| 后的正确版本。证明先建立初等 4 阶导数逐点界 (e^y - 1 - y)² ≤ (1/t²)(e^{ty} + e^{-ty} - 2)（取 t=2/τ ≥ 6），结合 Cauchy-Schwarz 证得更锐利的一步界 E[Xe^Y] ≤ E[X] + √(E[X²])(τ + 2τ²)（subG_expected_exp_sharp，同样为后文 Lemma 4.2 所需），再由 √(E[X²]) = √(Var X + (E[X])²) ≤ √(Var X) + |E[X]| 完成第二条。附 prove_claim_7。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_8": {
+   "id": "A3633.claim_8",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Corollary 3.4 (Concentrated Privacy Loss)",
+   "original": "For every $(\\mu,\\tau)$-CDP algorithm $\\mathcal{M}$, for all pairs of adjacent databases $x,y$, taking $Y$ to be the distribution of $\\mathcal{M}(x)$ and $Z$ the distribution of $\\mathcal{M}(y)$: $\\Pr[L_{(Y||Z)} \\geq \\mu + (t\\cdot\\tau)] \\leq \\exp(-t^2/2)$.",
+   "plain": "按定义 3.2 展开 (μ, τ)-CDP：隐私损失随机变量 L 满足 E[L] ≤ μ 且中心化后的 L - E[L] 是 τ-subgaussian。对任意 t ≥ 0，事件 {L ≥ μ + tτ} ⊆ {L - E[L] ≥ tτ}，由 Lemma 2.6（claim_2）的单侧尾部界即得 Pr[L ≥ μ + tτ] ≤ exp(-t²/2)。附 prove_claim_8。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_9": {
+   "id": "A3633.claim_9",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Theorem 3.5 (Gaussian is CDP)",
+   "original": "Let $f : x \\to \\mathbb{R}$ be any real-valued function with sensitivity $\\Delta(f)$. Then the Gaussian mechanism with noise magnitude $\\sigma$ is $(\\tau^2/2, \\tau)$-CDP, where $\\tau = \\Delta(f)/\\sigma$.",
+   "plain": "使用测度论定义 DsubGm（基于 Mathlib 的 MeasureTheory.llr 与 ProbabilityTheory.gaussianReal），对任意敏感度 ≤ Δf 的函数 f : (Fin n → U) → ℝ 与噪声标准差 σ > 0，显式计算两个高斯测度 N(f(x), σ²) 与 N(f(y), σ²) 的 Radon-Nikodym 对数似然比 llr（llr_gaussianReal_ae），证明其分布为高斯分布、期望为 (f(x)-f(y))²/(2σ²) ≤ (Δf/σ)²/2 且中心化后为 (Δf/σ)-subgaussian（gaussian_dsubG）。附 prove_claim_9。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_10": {
+   "id": "A3633.claim_10",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Corollary 3.6 (Group CDP for the Gaussian Mechanism, as printed)",
+   "original": "The Gaussian mechanism with noise magnitude $\\sigma$ satisfies $((s\\Delta f/\\sigma)^2/2, s\\Delta f)$-CDP.",
+   "plain": "按印刷原文形式化：对任意相差至多 s 行的数据库 x, y，高斯机制满足 DsubGm ... ((sΔf/σ)²/2, sΔf)。该印刷陈述为假（原文在第二参数遗漏了除以 σ）：取 U = Bool, n = 1, s = 1, Δf = 1, σ = 1/2, f(x) = if x 0 then 1 else 0，则中心化隐私损失的真实方差为 (Δf/σ)² = 4，而按印刷界 Fact 2.7 要求方差 ≤ (sΔf)² = 1，矛盾（4 ≤ 1 为假）。正确意图版见 claim_11。附 refute_claim_10。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "refute_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_11": {
+   "id": "A3633.claim_11",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Corollary 3.6 (Group CDP for the Gaussian Mechanism, intended)",
+   "original": "Intended version of Corollary 3.6 restoring the missing factor $1/\\sigma$ in the subgaussian standard: the Gaussian mechanism with noise magnitude $\\sigma$ satisfies $((s\\Delta f/\\sigma)^2/2, s\\Delta f/\\sigma)$-CDP for groups of size $s$.",
+   "plain": "补回遗漏的 1/σ 因子后的正确群组隐私推论：对任意 Hamming 距离 ≤ s 的数据库 x, y，先按距离归纳证得 |f(x) - f(y)| ≤ s·Δf（hammingDist_sensitivity_bound），再直接调用 gaussian_dsubG 得 ((sΔf/σ)²/2, sΔf/σ)-CDP。附 prove_claim_11。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_12": {
+   "id": "A3633.claim_12",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Theorem 3.7 (Composition of CDP, as printed)",
+   "original": "For every integer $k \\in \\mathbb{N}$, every $\\mu_1,\\dots,\\mu_k, \\tau_1,\\dots,\\tau_k \\geq 0$, and $(U,V)=((U^{(1)},V^{(1)}),\\dots,(U^{(k)},V^{(k)}))$ constructed as in the adaptive composition game, $D_{\\mathrm{subG}}(U||V) \\preceq (\\sum_{i=1}^k \\mu_i, (\\sum_{i=1}^k \\tau_i^2)^{1/2})$.",
+   "plain": "按第 3.1 节自适应复合博弈原文形式化（每步对手可根据前缀自适应选择 (μ_i, τ_i)-CDP 机制 M_i 与相邻数据库对 x_i, y_i）。该印刷定理为假（这是 Dwork-Rothblum 2016 中的著名实质漏洞，后来催生了 Bun-Steinke 的 zCDP）：原因是单步隐私损失 C_i 的条件均值 E[C_i | y_{<i}] 可依赖前步输出 y_{<i}，不再是常数，因此全局中心化项 L - E[L] 含额外的条件均值方差 Var(E[C_2 | y_1])，破坏 ∑(C_i - E[C_i]) 的鞅差假设。反例取 k=2, U=Fin 3, n=1：第 1 步输出均匀比特 y_1 ∈ Bool（(0,0)-CDP）；第 2 步固定使用 16 位独立随机响应机制 rrProd16（每比特 3-DP，故整体 (μ_1, 12)-CDP 且 μ_1 > 43），若 y_1=true 则选相邻库 (0,1)（均值 μ_1），若 y_1=false 则选相同库 (1,1)（均值 0）。由此总方差 ≥ μ_1²/8 > 231 > 144 = τ_1² + τ_2²，与 Fact 2.7 矛盾。非自适应正确版见 claim_13。附 refute_claim_12。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_13": {
+   "id": "A3633.claim_13",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Theorem 3.7 (Composition of CDP, intended: non-adaptive composition)",
+   "original": "Non-adaptive version of Theorem 3.7: for fixed mechanisms $\\mathcal{M}_1,\\dots,\\mathcal{M}_k$ satisfying $(\\mu_i,\\tau_i)$-CDP and fixed pairs of adjacent databases $(x_i, y_i)$, the joint output distributions satisfy $D_{\\mathrm{subG}}(U||V) \\preceq (\\sum_{i=1}^k \\mu_i, (\\sum_{i=1}^k \\tau_i^2)^{1/2})$.",
+   "plain": "Theorem 3.7 的非自适应正确版本（各步机制 M_i 与相邻数据库对 x_i, y_i 预先固定，不依赖前步输出）：此时各步隐私损失相互独立，KL 散度严格可加（nonadaptive_kld_eq），且中心化隐私损失之和的 MGF 因子分解为各步 MGF 之积，直接由 adaptive_martingale_mgf 证得 DsubGd U V (∑ μ_i) (√(∑ τ_i²))。附 prove_claim_13。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_14": {
+   "id": "A3633.claim_14",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Theorem 3.8 (DP implies CDP)",
+   "original": "Let $\\mathcal{M}$ be any $\\varepsilon$-DP algorithm. Then $\\mathcal{M}$ is $(\\varepsilon \\cdot (e^\\varepsilon - 1)/2, \\varepsilon)$-CDP.",
+   "plain": "在有限离散公共正支撑设置下，若 ε ≥ 0 且 M 满足 IsPureDP M ε（即对任意相邻数据库输出概率比值有界于 e^ε），则 M 满足 IsCDPd M (ε(e^ε-1)/2) ε：KL 散度上界由 Lemma 3.11（claim_17）直接给出，中心化隐私损失落在 [-ε-μ, ε-μ] 区间内，由 Hoeffding 引理（discrete_hoeffding）得 ε-subgaussian。附 prove_claim_14。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_15": {
+   "id": "A3633.claim_15",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 3.9 (Hoeffding's Lemma)",
+   "original": "Let $X$ be a zero-mean random variable such that $\\Pr[X \\in [a,b]] = 1$. Then $\\mathbb{E}[e^{\\lambda X}] \\leq e^{(1/8)\\lambda^2(b-a)^2}$.",
+   "plain": "在概率空间 (Ω, μ) 上，若 X 几乎处处取值于 [a, b] 且 E[X] = 0，则 X 是 (b-a)/2-subgaussian（对应 MGF ≤ e^{λ²(b-a)²/8}）。直接调用 Mathlib 的 hasSubgaussianMGF_of_mem_Icc_of_integral_eq_zero 并换算常数。附 prove_claim_15。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_16": {
+   "id": "A3633.claim_16",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 3.10 (Dwork-Rothblum-Vadhan)",
+   "original": "For any two distributions $D$ and $D'$ such that $D_\\infty(D||D'), D_\\infty(D'||D) \\leq \\varepsilon$, $D_{\\mathrm{KL}}(D||D') \\leq D_{\\mathrm{KL}}(D||D') + D_{\\mathrm{KL}}(D'||D) \\leq \\varepsilon \\cdot (e^\\varepsilon - 1)$.",
+   "plain": "对有限公共正支撑分布 p, q，若双向 max-divergence ≤ ε（ε ≥ 0），则 KLd p q ≤ KLd p q + KLd q p ≤ ε(e^ε - 1)。第一条由 KL 非负性（kld_nonneg）得出；第二条按 p a ≥ q a 与 p a < q a 二分支撑，令 Δ = ∑_{p≥q} (p a - q a) = ∑_{p<q} (q a - p a)，利用 (e^ε + 1)Δ ≤ e^ε - 1 及逐点 |log(p a / q a)| ≤ ε 推出 (p-q)log(p/q) 求和 ≤ 2εΔ ≤ ε(e^ε-1)。附 prove_claim_16。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_17": {
+   "id": "A3633.claim_17",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 3.11 (Tight KL bound for max-divergent pairs)",
+   "original": "For any two distributions $D$ and $D'$ such that $\\Delta_\\infty(D, D') = \\varepsilon$, $D_{\\mathrm{KL}}(D||D') \\leq \\varepsilon \\cdot (e^\\varepsilon - 1) / 2$.",
+   "plain": "对有限公共正支撑分布 p, q 与 ε ≥ 0，若双向 max-divergence ≤ ε，则 KLd p q ≤ ε(e^ε-1)/2。按原文路线组合 Lemma 3.13（claim_18）、Lemma 3.14（claim_19）与 Lemma 3.10（claim_16）：先归约到保持最大散度且 KL 不减的 antipodal（MD）分布对 M, M'，由对称性 KLd M M' = KLd M' M 得 2 KLd M M' ≤ ε(e^ε-1)，从而 KLd p q ≤ ε(e^ε-1)/2。附 prove_claim_17。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_18": {
+   "id": "A3633.claim_18",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 3.13 (Max-divergent reduction)",
+   "original": "For any two distributions $D$ and $D'$, there exist maximally divergent distributions $M$ and $M'$ such that $\\Delta_\\infty(M, M') = \\Delta_\\infty(D, D')$ and $D_{\\mathrm{KL}}(D, D') \\leq D_{\\mathrm{KL}}(M, M')$. Note that the support of $D, D'$ may differ from the support of $M, M'$.",
+   "plain": "完整形式化原文全部结论（修复了原提交遗漏最大散度相等的问题）：对有限非空公共正支撑分布 p, q，存在新有限非空支撑 β 及公共正支撑分布 M, M'，同时满足 IsAntipodal M M'（定义 3.12）、SymMaxDiv M M' = SymMaxDiv p q（精确保持对称最大散度）以及 KLd p q ≤ KLd M M'。证明在 SymMaxDiv p q = 0 时取原分布，在 ε = SymMaxDiv p q > 0 时按原文对每个 x 分裂为 (x, true) 与 (x, false) 并限制到正质量子类型 β，逐点调用 Proposition 3.15（claim_20）证明 KL 不减且最大散度精确等于 ε。附 prove_claim_18。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_19": {
+   "id": "A3633.claim_19",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 3.14 (KL symmetry for antipodal / MD distributions)",
+   "original": "For any maximally divergent distributions $M$ and $M'$, as in Definition 3.12, $D_{\\mathrm{KL}}(M, M') = D_{\\mathrm{KL}}(M', M)$.",
+   "plain": "忠实包含定义 3.12 要求的公共正支撑条件 ∀ a, 0 < M a ∧ 0 < M' a（修复了原提交仅假设 0 < M' a 的漏洞），对任意有限非空公共正支撑上的 antipodal（MD）分布对 M, M'，按 log(M a / M' a) ∈ {-ε, 0, ε} 将支撑分为三部分，利用质量守恒 ∑M = ∑M' = 1 推出 P(1 - e^{-ε}) = Q(e^ε - 1)（即 P = Q e^ε），代回 KL 差即得 KLd M M' = KLd M' M。附 prove_claim_19。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_20": {
+   "id": "A3633.claim_20",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Proposition 3.15 (KL contribution grows under antipodal split)",
+   "original": "For every $x \\in \\mathcal{X}$: $(M[x] \\cdot \\ln(M[x]/M'[x]) - D[x] \\cdot \\ln(D[x]/D'[x])) \\geq 0$.",
+   "plain": "对有限非空公共正支撑分布 D, D'（满足 ε = SymMaxDiv D D' > 0）以及按 Lemma 3.13 证明中构造的分裂分布 splitM、splitM'，对任意 x ∈ α 证明 splitM D D' ε x * log(splitM / splitM') - D x * log(D x / D' x) ≥ 0。证明按 D x = D' x、D x < D' x、D x > D' x 分情况，分别调用 Claim 3.17（claim_22）与 Claim 3.16（claim_21）完成代数恒等变形。附 prove_claim_20。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_21": {
+   "id": "A3633.claim_21",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Claim 3.16 (Case I of Proposition 3.15)",
+   "original": "For $\\varepsilon \\geq 0, \\alpha \\in [0, 1]$: $\\alpha \\cdot (-1 + e^{-\\varepsilon}) \\geq e^{-\\alpha \\cdot \\varepsilon} - 1$.",
+   "plain": "对 ε ≥ 0, α ∈ Set.Icc 0 1，由实指数 Bernoulli 不等式 (1 + s)^α ≤ 1 + α·s（s = e^{-ε} - 1 ≥ -1）直接得 e^{-αε} - 1 ≤ α(-1 + e^{-ε})。附 prove_claim_21。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_22": {
+   "id": "A3633.claim_22",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Claim 3.17 (Case II of Proposition 3.15)",
+   "original": "For $\\varepsilon \\geq 0, \\alpha \\in [-1, 0)$: $\\alpha \\cdot (-1 + e^\\varepsilon) \\leq -e^{-\\alpha \\cdot \\varepsilon} + 1$.",
+   "plain": "严格使用原文印刷的半开区间 α ∈ Set.Ico (-1) 0（即 [-1, 0)，修复了原提交错用闭区间 [-1, 0] 的问题），令 β = -α ∈ (0, 1]，由 Bernoulli 不等式 (1 + (e^ε - 1))^β ≤ 1 + β(e^ε - 1) 整理即得。附 prove_claim_22。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_23": {
+   "id": "A3633.claim_23",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 4.2 (Group Privacy: Bounding the Expected Privacy Loss)",
+   "original": "Let $D, D', D''$ be distributions over domain $\\mathcal{X}$, such that $D_{\\mathrm{subG}}(D||D'), D_{\\mathrm{subG}}(D'||D) \\preceq (\\mu_1, \\tau_1)$ and $D_{\\mathrm{subG}}(D'||D''), D_{\\mathrm{subG}}(D''||D') \\preceq (\\mu_2, \\tau_2)$. Suppose moreover that $\\tau_1 \\leq 1/3$. Then $D_{\\mathrm{KL}}(D||D'') \\leq \\mu_1 + \\mu_2 + \\tau_1 \\cdot \\tau_2 + ((2\\tau_1^2 \\cdot \\tau_2) + ((\\tau_1 + 3\\tau_1^2) \\cdot \\mu_2))$.",
+   "plain": "对有限公共正支撑分布 D, D', D'' 与 0 ≤ τ_1 ≤ 1/3, 0 ≤ τ_2，满足两步双向 subgaussian 不可区分，证明印刷版精确系数（含 2τ_1²τ_2，比原文证明末尾写出的 3τ_1²τ_2 更紧！）：利用我们在 claim_7 证明的更锐利不等式 discrete_expected_exp_sharp（系数 τ_1 + 2τ_1²）并对换测度积分 A 的正负号严格分情况处理（弥补了原文在 A < 0 时直接放缩 e^{-KL}·A ≤ A 的漏洞），最终得到印刷版全部结论。附 prove_claim_23。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_24": {
+   "id": "A3633.claim_24",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Lemma 4.3 (Group Privacy: Bounding the Subgaussian Standard)",
+   "original": "Let $D, D', D''$ be distributions over domain $\\mathcal{X}$, such that $D_{\\mathrm{subG}}(D||D'), D_{\\mathrm{subG}}(D'||D) \\preceq (\\mu_1, \\tau_1)$ and $D_{\\mathrm{subG}}(D'||D''), D_{\\mathrm{subG}}(D''||D') \\preceq (\\mu_2, \\tau_2)$. Suppose moreover that $\\tau_1, \\tau_2 \\leq \\tau \\leq 1/4$ and $\\mu_1, \\mu_2 \\leq \\tau^2/2$. Then for any real $\\lambda$: $\\mathbb{E}_{x \\sim D}[e^{\\lambda(\\ln(D[x]/D''[x]) - D_{\\mathrm{KL}}(D||D''))}] \\leq e^{\\frac{\\lambda^2}{2}(2\\tau + 34\\tau^{1.5})^2}$.",
+   "plain": "在原文全部假设下完整证明印刷结论（无需依赖原文有误的 Claim 4.5 与 WLOG 翻转漏洞）：τ=0 时退化为 D=D'=D'' 平凡成立；0 < τ ≤ 1/4 时，先由换测度 + Cauchy-Schwarz + Lemma 4.2 证得对所有实数 t 成立的通用 MGF 上界 exp(2t²τ² + (21/4)|t|τ² + τ²)（group_mgf_universal），然后按 |λ| ≥ 1/(5√τ)（Case I 直接吸收低阶项）与 |λ| < 1/(5√τ)（Case II 用逐点三次余项界 e^u ≤ 1 + u + u²/2 + |u|³/6·e^{|u|}、Claim 4.4、Cauchy-Schwarz 与 Fact 2.8 的 6/12 阶矩界 group_sixth_moment_le）两类完全闭合。附 prove_claim_24。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_25": {
+   "id": "A3633.claim_25",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Claim 4.4 (Second-moment bound in Lemma 4.3 Case II)",
+   "original": "$\\mathbb{E}_{x \\sim D}[\\ln^2(D[x]/D''[x])] \\leq 2(\\tau_1^2 + \\tau_2^2) + 2\\mu_1^2 + 2\\mu_2^2 + 50\\tau_1 \\cdot \\tau_2^2 \\leq 4\\tau^2 + 51\\tau^3 \\leq 4\\tau^2 + 26\\tau^{2.5}$.",
+   "plain": "在 Lemma 4.3 全部假设下完整证明三条连环不等式。先证普适界 dsubGd_kld_le_half_sq（对任意 (μ,τ)-subgaussian 分布对自动有 KLd p q ≤ τ²/2，令 λ=-1 代入 MGF 界即得），从而弥补了原文第 1112 行在 τ_2 < τ 时直接用 6τ_1 μ_2² ≤ τ_1 τ_2² 的漏洞；再结合 Fact 2.8（k=4，四阶矩 ≤ 16τ_2⁴）、(a+b)⁴ ≤ 8(a⁴+b⁴) 与 discrete_expected_exp_sharp 完成三条不等式。附 prove_claim_25。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_26": {
+   "id": "A3633.claim_26",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Claim 4.5 (Higher-order Taylor remainder bound in Lemma 4.3 Case II, as printed)",
+   "original": "$\\sum_{k=3}^\\infty \\frac{\\lambda^k}{k!} \\cdot \\mathbb{E}_{x \\sim D}[\\ln^k(D[x]/D''[x])] \\leq (33 \\cdot \\tau_1^{2.5} \\cdot \\lambda^2) + (32 \\cdot \\tau_2^{2.5} \\cdot \\lambda^2) \\leq 55 \\cdot \\tau^{2.5} \\cdot \\lambda^2$.",
+   "plain": "在 Lemma 4.3 Case II 全部假设（含 0 < τ ≤ 1/4 与 |λ| < 1/(8√τ)）下按印刷形式化为两条不等式的合取。该陈述按印刷形式为假：第二条不等式中 33 + 32 = 65 > 55！取单点分布 α = Unit, D = D' = D'' = 1, τ = τ_1 = τ_2 = 1/4, μ_1 = μ_2 = 0, λ = 1/8（满足 |1/8| < 1/(8√(1/4)) = 1/4 及全部假设），第二条不等式退化为 65 · (1/4)^{2.5} · (1/8)² ≤ 55 · (1/4)^{2.5} · (1/8)²，矛盾。注意这不影响主引理 Lemma 4.3 的正确性（claim_24 已绕过该有误中间引理直接证毕）。附 refute_claim_26。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "refute_claim_26",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_27": {
+   "id": "A3633.claim_27",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Fact 4.6 (Powers of sums, as printed)",
+   "original": "For a real value $k \\geq 1$ and for any two reals $a, b$: $(a + b)^k \\leq 2^{k-1} \\cdot (a^k + b^k)$.",
+   "plain": "严格按印刷原文形式化（不私自添加 a, b ≥ 0，修复了原提交静默修补原文的问题）。该命题按字面为假：取整数指数 k = 3 ≥ 1, a = -1, b = 0（此时幂为通常的实数立方，与实幂负底数约定无关），则 (a+b)³ = (-1)³ = -1，而 2²((-1)³ + 0³) = -4，断言 -1 ≤ -4 为假。正确意图版（加 a, b ≥ 0）见 claim_28。附 refute_claim_27。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "refute_claim_27",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3633.claim_28": {
+   "id": "A3633.claim_28",
+   "form": "A3633",
+   "paper": "1603.01887",
+   "user": "shittass",
+   "label": "Fact 4.6 (Powers of sums, intended)",
+   "original": "Intended version of Fact 4.6 restricting to nonnegative reals: for a real value $k \\geq 1$ and $a, b \\geq 0$, $(a + b)^k \\leq 2^{k-1} \\cdot (a^k + b^k)$.",
+   "plain": "Fact 4.6 补充非负前提 a ≥ 0, b ≥ 0 后的正确版本（即正文证明中用 x^k 在 [0, ∞) 上凸性 + Jensen 不等式实际所证陈述）。直接由 Mathlib 的 NNReal.rpow_add_le_mul_rpow_add_rpow 证毕。附 prove_claim_28。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3633,
+    "at": "2026-12-14T08:43:47Z",
+    "module": "Audit.A3633",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
   }
  }
 }
