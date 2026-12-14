@@ -87140,6 +87140,22 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3777": {
+   "id": "A3777",
+   "paper": "2603.04912",
+   "user": "lizaixi01",
+   "issue": 3777,
+   "at": "2026-12-14T18:07:13Z",
+   "version": "v4",
+   "skipped": [],
+   "agent": {
+    "model": "claude-opus-5-5",
+    "harness": "claude-code",
+    "harness_version": "2.1.345",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -611746,6 +611762,188 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "unknown"
+    }
+   }
+  },
+  "A3777.claim_1": {
+   "id": "A3777.claim_1",
+   "form": "A3777",
+   "paper": "2603.04912",
+   "user": "lizaixi01",
+   "label": "Theorem 2.3",
+   "original": "Let $m,n\\ge 2$, $G = (S,T,E_1 \\cup E_2)$ be an $m \\times n$ augmented bipartite graph with vertex sets $S=[m]$, $T=[n]$. Then, if $G$ does not contain any generalized $C_4$-cycle in the sense of Definition 2.1, then $P_G$ defined by (e7) is irreducible. Namely, $\\sos(P_G)=|E_1|+|E_2|$.",
+   "plain": "引言里有一句全文假设 Assume that m ≥ n ≥ 2（针对双二次型），但本定理印刷版自己写的是 m,n ≥ 2，按定理印刷版写，不加 m ≥ n。对所有 m,n≥2、所有增广二部图 (E₁,E₂)，若不含广义 C4，则 P_G 的 SOS 秩等于 |E₁|+|E₂|。P_G = Σ_{E₁} x_i²y_j² + Σ_{E₂} (x_iy_j+x_ky_l)²，是 ℝ 上变量 x_i=X(inl i)、y_j=X(inr j) 的多项式；SOS 秩 sosRank = 能把 P 写成 r 个 m×n 双线性型 Σ a_ij x_i y_j 的平方和的最小 r（sInf；P_G 本身就是 |E₁|+|E₂| 个平方和，集合非空）。约定：格子 (i,j) 用 Fin m × Fin n（0 起标，原文 1 起标）；1-边集 E₁ 是格子的 Finset；2-边 (i,j;k,l) 写成无序对 s((i,j),(k,l))，因为 (x_iy_j+x_ky_l)^2 对两半对称，且条件 (S) 不允许同一对的两种写法同时出现。增广二部图 isAugGraph：E₁ 无 C4，2-边不能 i=k 且 j=l，条件 (S)：2-边的半格不在 E₁ 里、不同 2-边不共用格子。广义 C4（Def 2.1）三个条件逐字照抄：occupied = 在 E₁ 里或是某条 2-边的一半；条件 3 的“distinct cell (k,l)”由 k≠i,k≠p,l≠j,l≠q 蕴含；“非退化时五格两两不同”写成 i≠p ∧ j≠q → 列表 Nodup。z(m,n) 用 Mathlib 的 SimpleGraph.zarankiewicz m n 2 2（部分大小 m、n 的 K_{2,2}-free 二部图最多边数，即无 C4 的 m×n 二部图最多边数）。z_L、z_A 用 sSup 表示“最大值”；集合有限（|E₁|+|E₂| ≤ 格子数 + Sym2 个数）且非空（E₂=∅ 取极值图），没有 sSup 的垃圾值问题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3777.claim_2": {
+   "id": "A3777.claim_2",
+   "form": "A3777",
+   "paper": "2603.04912",
+   "user": "lizaixi01",
+   "label": "Theorem 2.4",
+   "original": "For all $m,n\\ge 2$, we have $\\operatorname{BSR}(m,n) \\ge z_A(m,n) \\ge z_L(m,n) \\ge z(m,n)$.",
+   "plain": "引言里有一句全文假设 Assume that m ≥ n ≥ 2（针对双二次型），但本定理印刷版自己写的是 m,n ≥ 2，按定理印刷版写，不加 m ≥ n。对所有 m,n≥2：z_A ≤ BSR，z_L ≤ z_A，z ≤ z_L。BSR(m,n) = m×n SOS 双二次型（能写成双线性型平方和的多项式）SOS 秩的最大值，用 sSup；真实情况下这个集合有上界（秩不超过 mn），所以没有 sSup 垃圾值问题。z_A = 不含广义 C4 的增广二部图的 |E₁|+|E₂| 最大值；z_L 再要求 |E₁|=z(m,n)。约定：格子 (i,j) 用 Fin m × Fin n（0 起标，原文 1 起标）；1-边集 E₁ 是格子的 Finset；2-边 (i,j;k,l) 写成无序对 s((i,j),(k,l))，因为 (x_iy_j+x_ky_l)^2 对两半对称，且条件 (S) 不允许同一对的两种写法同时出现。增广二部图 isAugGraph：E₁ 无 C4，2-边不能 i=k 且 j=l，条件 (S)：2-边的半格不在 E₁ 里、不同 2-边不共用格子。广义 C4（Def 2.1）三个条件逐字照抄：occupied = 在 E₁ 里或是某条 2-边的一半；条件 3 的“distinct cell (k,l)”由 k≠i,k≠p,l≠j,l≠q 蕴含；“非退化时五格两两不同”写成 i≠p ∧ j≠q → 列表 Nodup。z(m,n) 用 Mathlib 的 SimpleGraph.zarankiewicz m n 2 2（部分大小 m、n 的 K_{2,2}-free 二部图最多边数，即无 C4 的 m×n 二部图最多边数）。z_L、z_A 用 sSup 表示“最大值”；集合有限（|E₁|+|E₂| ≤ 格子数 + Sym2 个数）且非空（E₂=∅ 取极值图），没有 sSup 的垃圾值问题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3777.claim_3": {
+   "id": "A3777.claim_3",
+   "form": "A3777",
+   "paper": "2603.04912",
+   "user": "lizaixi01",
+   "label": "Theorem 3.1",
+   "original": "The limited augmented Zarankiewicz number satisfies $z_L(m,2) = m+1$ for all $m\\ge 2$, $z_L(3,3) = 6$, $z_L(4,3) = 8$.",
+   "plain": "三条合取：对所有 m≥2 有 z_L(m,2)=m+1；z_L(3,3)=6；z_L(4,3)=8。数值都是原文印的。约定：格子 (i,j) 用 Fin m × Fin n（0 起标，原文 1 起标）；1-边集 E₁ 是格子的 Finset；2-边 (i,j;k,l) 写成无序对 s((i,j),(k,l))，因为 (x_iy_j+x_ky_l)^2 对两半对称，且条件 (S) 不允许同一对的两种写法同时出现。增广二部图 isAugGraph：E₁ 无 C4，2-边不能 i=k 且 j=l，条件 (S)：2-边的半格不在 E₁ 里、不同 2-边不共用格子。广义 C4（Def 2.1）三个条件逐字照抄：occupied = 在 E₁ 里或是某条 2-边的一半；条件 3 的“distinct cell (k,l)”由 k≠i,k≠p,l≠j,l≠q 蕴含；“非退化时五格两两不同”写成 i≠p ∧ j≠q → 列表 Nodup。z(m,n) 用 Mathlib 的 SimpleGraph.zarankiewicz m n 2 2（部分大小 m、n 的 K_{2,2}-free 二部图最多边数，即无 C4 的 m×n 二部图最多边数）。z_L、z_A 用 sSup 表示“最大值”；集合有限（|E₁|+|E₂| ≤ 格子数 + Sym2 个数）且非空（E₂=∅ 取极值图），没有 sSup 的垃圾值问题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3777,
+    "at": "2026-12-14T18:07:13Z",
+    "module": "Audit.A3777",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3777.claim_4": {
+   "id": "A3777.claim_4",
+   "form": "A3777",
+   "paper": "2603.04912",
+   "user": "lizaixi01",
+   "label": "Theorem 4.1",
+   "original": "$z_L(4,4) = 10$.",
+   "plain": "z_L(4,4)=10。约定：格子 (i,j) 用 Fin m × Fin n（0 起标，原文 1 起标）；1-边集 E₁ 是格子的 Finset；2-边 (i,j;k,l) 写成无序对 s((i,j),(k,l))，因为 (x_iy_j+x_ky_l)^2 对两半对称，且条件 (S) 不允许同一对的两种写法同时出现。增广二部图 isAugGraph：E₁ 无 C4，2-边不能 i=k 且 j=l，条件 (S)：2-边的半格不在 E₁ 里、不同 2-边不共用格子。广义 C4（Def 2.1）三个条件逐字照抄：occupied = 在 E₁ 里或是某条 2-边的一半；条件 3 的“distinct cell (k,l)”由 k≠i,k≠p,l≠j,l≠q 蕴含；“非退化时五格两两不同”写成 i≠p ∧ j≠q → 列表 Nodup。z(m,n) 用 Mathlib 的 SimpleGraph.zarankiewicz m n 2 2（部分大小 m、n 的 K_{2,2}-free 二部图最多边数，即无 C4 的 m×n 二部图最多边数）。z_L、z_A 用 sSup 表示“最大值”；集合有限（|E₁|+|E₂| ≤ 格子数 + Sym2 个数）且非空（E₂=∅ 取极值图），没有 sSup 的垃圾值问题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3777.claim_5": {
+   "id": "A3777.claim_5",
+   "form": "A3777",
+   "paper": "2603.04912",
+   "user": "lizaixi01",
+   "label": "Theorem 5.1",
+   "original": "$z_L(5,3) \\ge 9$.",
+   "plain": "9 ≤ z_L(5,3)。约定：格子 (i,j) 用 Fin m × Fin n（0 起标，原文 1 起标）；1-边集 E₁ 是格子的 Finset；2-边 (i,j;k,l) 写成无序对 s((i,j),(k,l))，因为 (x_iy_j+x_ky_l)^2 对两半对称，且条件 (S) 不允许同一对的两种写法同时出现。增广二部图 isAugGraph：E₁ 无 C4，2-边不能 i=k 且 j=l，条件 (S)：2-边的半格不在 E₁ 里、不同 2-边不共用格子。广义 C4（Def 2.1）三个条件逐字照抄：occupied = 在 E₁ 里或是某条 2-边的一半；条件 3 的“distinct cell (k,l)”由 k≠i,k≠p,l≠j,l≠q 蕴含；“非退化时五格两两不同”写成 i≠p ∧ j≠q → 列表 Nodup。z(m,n) 用 Mathlib 的 SimpleGraph.zarankiewicz m n 2 2（部分大小 m、n 的 K_{2,2}-free 二部图最多边数，即无 C4 的 m×n 二部图最多边数）。z_L、z_A 用 sSup 表示“最大值”；集合有限（|E₁|+|E₂| ≤ 格子数 + Sym2 个数）且非空（E₂=∅ 取极值图），没有 sSup 的垃圾值问题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3777,
+    "at": "2026-12-14T18:07:13Z",
+    "module": "Audit.A3777",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3777.claim_6": {
+   "id": "A3777.claim_6",
+   "form": "A3777",
+   "paper": "2603.04912",
+   "user": "lizaixi01",
+   "label": "Theorem 6.1",
+   "original": "$z_L(5,4) \\ge 12$.",
+   "plain": "12 ≤ z_L(5,4)。只写定理陈述；原文证明用的构造（含列退化 2-边 (4,2;5,2)）按 Def 2.1 条件 3 其实触发了广义 C4（(k,l)=(3,4) 时五格全被占，退化边不要求两两不同），但这里只形式化定理结论。约定：格子 (i,j) 用 Fin m × Fin n（0 起标，原文 1 起标）；1-边集 E₁ 是格子的 Finset；2-边 (i,j;k,l) 写成无序对 s((i,j),(k,l))，因为 (x_iy_j+x_ky_l)^2 对两半对称，且条件 (S) 不允许同一对的两种写法同时出现。增广二部图 isAugGraph：E₁ 无 C4，2-边不能 i=k 且 j=l，条件 (S)：2-边的半格不在 E₁ 里、不同 2-边不共用格子。广义 C4（Def 2.1）三个条件逐字照抄：occupied = 在 E₁ 里或是某条 2-边的一半；条件 3 的“distinct cell (k,l)”由 k≠i,k≠p,l≠j,l≠q 蕴含；“非退化时五格两两不同”写成 i≠p ∧ j≠q → 列表 Nodup。z(m,n) 用 Mathlib 的 SimpleGraph.zarankiewicz m n 2 2（部分大小 m、n 的 K_{2,2}-free 二部图最多边数，即无 C4 的 m×n 二部图最多边数）。z_L、z_A 用 sSup 表示“最大值”；集合有限（|E₁|+|E₂| ≤ 格子数 + Sym2 个数）且非空（E₂=∅ 取极值图），没有 sSup 的垃圾值问题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3777,
+    "at": "2026-12-14T18:07:13Z",
+    "module": "Audit.A3777",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3777.claim_7": {
+   "id": "A3777.claim_7",
+   "form": "A3777",
+   "paper": "2603.04912",
+   "user": "lizaixi01",
+   "label": "Theorem 7.1",
+   "original": "$z_L(5,5) \\ge 14$.",
+   "plain": "14 ≤ z_L(5,5)。约定：格子 (i,j) 用 Fin m × Fin n（0 起标，原文 1 起标）；1-边集 E₁ 是格子的 Finset；2-边 (i,j;k,l) 写成无序对 s((i,j),(k,l))，因为 (x_iy_j+x_ky_l)^2 对两半对称，且条件 (S) 不允许同一对的两种写法同时出现。增广二部图 isAugGraph：E₁ 无 C4，2-边不能 i=k 且 j=l，条件 (S)：2-边的半格不在 E₁ 里、不同 2-边不共用格子。广义 C4（Def 2.1）三个条件逐字照抄：occupied = 在 E₁ 里或是某条 2-边的一半；条件 3 的“distinct cell (k,l)”由 k≠i,k≠p,l≠j,l≠q 蕴含；“非退化时五格两两不同”写成 i≠p ∧ j≠q → 列表 Nodup。z(m,n) 用 Mathlib 的 SimpleGraph.zarankiewicz m n 2 2（部分大小 m、n 的 K_{2,2}-free 二部图最多边数，即无 C4 的 m×n 二部图最多边数）。z_L、z_A 用 sSup 表示“最大值”；集合有限（|E₁|+|E₂| ≤ 格子数 + Sym2 个数）且非空（E₂=∅ 取极值图），没有 sSup 的垃圾值问题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3777,
+    "at": "2026-12-14T18:07:13Z",
+    "module": "Audit.A3777",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3777.claim_8": {
+   "id": "A3777.claim_8",
+   "form": "A3777",
+   "paper": "2603.04912",
+   "user": "lizaixi01",
+   "label": "Remark after Theorem 6.1",
+   "original": "Our study shows that if we do not allow degenerate 2-edges, the maximum edge number of a limited augmented $5 \\times 4$ bipartite graph, which has no generalized $C_4$ cycles, only can reach $11$.",
+   "plain": "Theorem 6.1 后面那段 Remark 里的一句。读法：不允许退化 2-边（E₂ 里每条 2-边 s((i,j),(p,q)) 都有 i≠p 且 j≠q）时，不含广义 C4 的 5×4 受限增广二部图（|E₁|=z(5,4)）的 |E₁|+|E₂| 最大值是 11：写成两条合取——存在一个这样的图恰好达到 11，并且所有这样的图都 ≤ 11。数 11 是原文印的。约定：格子 (i,j) 用 Fin m × Fin n（0 起标，原文 1 起标）；1-边集 E₁ 是格子的 Finset；2-边 (i,j;k,l) 写成无序对 s((i,j),(k,l))，因为 (x_iy_j+x_ky_l)^2 对两半对称，且条件 (S) 不允许同一对的两种写法同时出现。增广二部图 isAugGraph：E₁ 无 C4，2-边不能 i=k 且 j=l，条件 (S)：2-边的半格不在 E₁ 里、不同 2-边不共用格子。广义 C4（Def 2.1）三个条件逐字照抄：occupied = 在 E₁ 里或是某条 2-边的一半；条件 3 的“distinct cell (k,l)”由 k≠i,k≠p,l≠j,l≠q 蕴含；“非退化时五格两两不同”写成 i≠p ∧ j≠q → 列表 Nodup。z(m,n) 用 Mathlib 的 SimpleGraph.zarankiewicz m n 2 2（部分大小 m、n 的 K_{2,2}-free 二部图最多边数，即无 C4 的 m×n 二部图最多边数）。z_L、z_A 用 sSup 表示“最大值”；集合有限（|E₁|+|E₂| ≤ 格子数 + Sym2 个数）且非空（E₂=∅ 取极值图），没有 sSup 的垃圾值问题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3777,
+    "at": "2026-12-14T18:07:13Z",
+    "module": "Audit.A3777",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
     }
    }
   }
