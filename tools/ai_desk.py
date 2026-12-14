@@ -1411,8 +1411,8 @@ def _extract_def_names(src, module, limit=12):
 
 def _auto_equiv_source(ma, cname, mb, a_src='', b_src=''):
     """构造 100% 过文本守卫与内核公理检查的零 LLM 确定性 Lean tactic 等价证明：
-    用 set_option maxHeartbeats 150000 限死单次 ~0.2–0.5s，覆盖定义等价、展开辅助定义、
-    重排量词/合取析取、线性算术与常见 simp/aesop 化简；失败再交给大模型，零额外风险。"""
+    用 set_option maxHeartbeats 30000 限死单次 ~0.1–0.3s（不用重回溯的 aesop），
+    覆盖定义等价、展开辅助定义、重排命题与线性算术化简；不过瞬间退给大模型，绝不拖慢 LSP 池。"""
     base = [f'{ma}.{cname}', f'{mb}.claim_1']
     extras = _extract_def_names(a_src, ma) + _extract_def_names(b_src, mb)
     all_unfolds = list(dict.fromkeys(base + extras))
@@ -1424,20 +1424,19 @@ def _auto_equiv_source(ma, cname, mb, a_src='', b_src=''):
             '  | rfl',
             '  | exact Iff.rfl',
             f'  | (dsimp only [{b_list}]; rfl)',
-            f'  | (simp only [{b_list}]; first | rfl | tauto | aesop)',
+            f'  | (simp only [{b_list}]; first | rfl | tauto)',
         ]
         if len(unfolds) > len(base):
             branches += [
                 f'  | (dsimp only [{u_list}]; rfl)',
-                f'  | (simp only [{u_list}]; first | rfl | tauto | aesop)',
+                f'  | (simp only [{u_list}]; first | rfl | tauto)',
             ]
         branches += [
-            f'  | (simp [{u_list}]; first | rfl | tauto | linarith | omega | norm_num | ring | aesop)',
-            f'  | (constructor <;> (intro h; simp only [{u_list}] at h ⊢; first | exact h | simpa using h | tauto | aesop))',
+            f'  | (simp [{u_list}]; first | rfl | tauto | omega | linarith | norm_num | ring)',
         ]
         return (
             f'import Mathlib\nimport {ma}\nimport {mb}\n\n'
-            f'set_option maxHeartbeats 150000 in\n'
+            f'set_option maxHeartbeats 30000 in\n'
             f'theorem solution : {ma}.{cname} ↔ {mb}.claim_1 := by\n'
             f'  first\n' + '\n'.join(branches) + '\n'
         )
@@ -1449,8 +1448,11 @@ def _auto_equiv_source(ma, cname, mb, a_src='', b_src=''):
 
 
 def _try_auto_equiv(s, cid, sid, second_src, check_sol):
-    """零 LLM 确定性 Lean tactic 证等价：单次 LSP 核验 ~0.3s，通过直接记入 CALLS['auto_equiv'] 并省掉全部大模型请求。"""
+    """零 LLM 确定性 Lean tactic 证等价：仅在常驻 LSP 内联路径下快速探测（lsp_only=True, timeout=8s），
+    绝不触发耗时的 lake build；通过即记入 CALLS['auto_equiv'] 并省掉全部大模型请求。"""
     if _past_deadline():
+        return None
+    if check_sol is lean_check.check_solution and not lean_check._lsp_enabled():
         return None
     ma, mb = f'Audit.{s["claims"][cid]["form"]}', f'Audit.{sid}'
     cname = cid.split('.')[1]
@@ -1465,7 +1467,10 @@ def _try_auto_equiv(s, cid, sid, second_src, check_sol):
     if lean_check.guard(src, allowed_audit={ma, mb}):
         return None
     try:
-        vr = check_sol(sid[1:], goal, src, [ma, mb])
+        if check_sol is lean_check.check_solution:
+            vr = check_sol(sid[1:], goal, src, [ma, mb], lsp_only=True, lsp_timeout=8)
+        else:
+            vr = check_sol(sid[1:], goal, src, [ma, mb])
     except Exception:  # noqa: BLE001
         return None
     if vr and vr.get('ok'):

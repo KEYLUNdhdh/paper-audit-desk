@@ -1912,7 +1912,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
         b_src = 'import Mathlib\nabbrev altHelper (x : Nat) := x + 1\ndef claim_1 : Prop := altHelper 0 = 1\n'
         src = ai_desk._auto_equiv_source('Audit.A10', 'claim_1', 'Audit.A10s1', a_src, b_src)
         self.assertEqual(lean_check.guard(src, allowed_audit={'Audit.A10', 'Audit.A10s1'}), [])
-        self.assertIn('set_option maxHeartbeats 150000 in', src)
+        self.assertIn('set_option maxHeartbeats 30000 in', src)
         self.assertIn('Audit.A10.myHelper', src)
         self.assertIn('Audit.A10s1.altHelper', src)
 
@@ -1933,7 +1933,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
 
         def fake_check_sol(n, goal, code, mods):
             # 只有 claim_1 的自动证明通过；claim_2 的自动证明返回失败，手写证明才通过
-            if 'set_option maxHeartbeats 150000 in' in code:
+            if 'set_option maxHeartbeats 30000 in' in code:
                 return dict(ok=('claim_1 ↔' in goal), errors=[] if 'claim_1 ↔' in goal else ['auto failed'])
             return dict(ok=True, errors=[])
 

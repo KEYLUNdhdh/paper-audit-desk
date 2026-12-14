@@ -254,11 +254,13 @@ def _unwrap_audit_for_inline(module, extra_refs='', target_claims=None):
     imports, rest = split_imports(text)
     if not imports or any(m != 'Mathlib' and not m.startswith('Mathlib.') for m in imports):
         return None
-    if re.search(r'\bprivate\b', rest):
-        return None
     lines = [l for l in rest.split('\n') if l.strip() not in HEADER_LINES]
-    return strip_unused_proofs('\n'.join(lines).strip(), extra_refs=extra_refs,
-                               target_claims=target_claims, prune_defs=bool(target_claims))
+    pruned = strip_unused_proofs('\n'.join(lines).strip(), extra_refs=extra_refs,
+                                 target_claims=target_claims, prune_defs=bool(target_claims))
+    # 先裁剪无关证明体再检查 private：80%+ 的 Audit 模块里 private 只出现在证明体中，裁剪后即可安全内联走 0.28s LSP
+    if re.search(r'\bprivate\b', pruned):
+        return None
+    return pruned
 
 
 def _inline_audit_blocks(audit_modules, extra_refs='', target_by_mod=None):
@@ -285,7 +287,7 @@ def _ensure_oleans(modules):
     missing = [m for m in dict.fromkeys(modules)
                if m.startswith('Audit.') and not (LEAN / '.lake/build/lib/lean' / (m.replace('.', '/') + '.olean')).exists()]
     if missing:
-        _run(['lake', 'build', *missing], BUILD_SECONDS)
+        _run(['lake', 'build', *missing], min(BUILD_SECONDS, 180))
 
 
 class _LeanLspWorker:
@@ -496,11 +498,11 @@ def shutdown_lsp_pool():
 atexit.register(shutdown_lsp_pool)
 
 
-def _lsp_check_body(body, min_err_line=0):
+def _lsp_check_body(body, min_err_line=0, timeout=None):
     """尝试用常驻 LSP 池检查 body；未启用或进程异常返回 None（调用方回退子进程）。"""
     if not _lsp_enabled():
         return None
-    return _lsp_pool().check_body(body, min_err_line=min_err_line)
+    return _lsp_pool().check_body(body, timeout=_LSP_TIMEOUT if timeout is None else timeout, min_err_line=min_err_line)
 
 
 def compile_and_query(module, source, queries, build=True):
@@ -700,9 +702,10 @@ def check_formalisation(n, src, claims):
                 attached=[[k, c] for k, c in extra])
 
 
-def check_solution(n, goal, src, audit_modules):
+def check_solution(n, goal, src, audit_modules, lsp_only=False, lsp_timeout=None):
     """一份证明：正文里要有 theorem solution，它的类型（由内核核对）就是 goal。
-    goal 里出现的冻结命题来自主分支上已提交的 Audit 模块；提交只能 import 这些模块和 Mathlib。"""
+    goal 里出现的冻结命题来自主分支上已提交的 Audit 模块；提交只能 import 这些模块和 Mathlib。
+    lsp_only=True（零 LLM 速通探测用）：只在能走常驻 LSP 内联时检查，绝不退回耗时的 lake build。"""
     module = f'Sub.S{n}'
     problems = guard(src, allowed_audit=set(audit_modules))
     if problems:
@@ -720,7 +723,7 @@ def check_solution(n, goal, src, audit_modules):
         if inlined is not None:
             lsp_body = f'{inlined}\n\nnamespace {module}\n\n{body.strip()}\n\nend {module}\n\n' + '\n'.join(queries) + '\n'
             min_line = LSP_HEADER.count('\n') + inlined.count('\n') + 2
-            lsp_res = _lsp_check_body(lsp_body, min_err_line=min_line)
+            lsp_res = _lsp_check_body(lsp_body, min_err_line=min_line) if lsp_timeout is None else _lsp_check_body(lsp_body, min_err_line=min_line, timeout=lsp_timeout)
             if lsp_res is not None:
                 ok, errors, out, slow = lsp_res
                 if not ok:
@@ -732,6 +735,8 @@ def check_solution(n, goal, src, audit_modules):
                 if bad:
                     return dict(ok=False, fault=False, module=module, errors=[f'用到了不允许的公理：{", ".join(bad)}'])
                 return dict(ok=True, fault=False, module=module, errors=[], axioms=used, source=wrapped)
+    if lsp_only:
+        return dict(ok=False, fault=False, module=module, errors=['跳过非 LSP 探测'])
     if _lsp_enabled():
         _ensure_oleans(audit_modules)
     ok, errors, out, slow = compile_and_query(module, wrapped, queries, build=False)

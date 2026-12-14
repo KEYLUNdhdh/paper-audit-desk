@@ -562,11 +562,27 @@ class Guard(unittest.TestCase):
                 self.assertTrue(rsb['ok'])
                 self.assertEqual(cmds, [])
 
-                # 3) Audit 含 private 时无法安全内联 → 自动回退 _ensure_oleans (lake build) + lake env lean
+                # 3) private 只在无关证明体里：裁剪后不含 private，仍走 0.28s LSP 内联、0 次 lake build
+                (lean_dir / 'Audit/A70.lean').write_text(
+                    'import Mathlib\nset_option autoImplicit false\nnamespace Audit.A70\ndef claim_1 : Prop := True\nprivate lemma helper_p : True := trivial\ntheorem prove_claim_1 : claim_1 := helper_p\nend Audit.A70\n',
+                    encoding='utf-8',
+                )
+                r_pruned = lean_check.check_solution('70s1', 'Audit.A70.claim_1 ↔ Audit.A70s1.claim_1',
+                                                     'import Mathlib\ntheorem solution : Audit.A70.claim_1 ↔ Audit.A70s1.claim_1 := Iff.rfl\n',
+                                                     ['Audit.A70', 'Audit.A70s1'])
+                self.assertTrue(r_pruned['ok'])
+                self.assertEqual(cmds, [])
+
+                # 4) Audit 目标命题确实依赖 private def 时：lsp_only=True 直接跳过不跑 lake build；正常模式自动回退 lake build + lake env lean
                 (lean_dir / 'Audit/A70.lean').write_text(
                     'import Mathlib\nset_option autoImplicit false\nnamespace Audit.A70\nprivate def h : Nat := 1\ndef claim_1 : Prop := h = 1\nend Audit.A70\n',
                     encoding='utf-8',
                 )
+                r_skip = lean_check.check_solution('70s1', 'Audit.A70.claim_1 ↔ Audit.A70s1.claim_1',
+                                                   'import Mathlib\ntheorem solution : Audit.A70.claim_1 ↔ Audit.A70s1.claim_1 := Iff.rfl\n',
+                                                   ['Audit.A70', 'Audit.A70s1'], lsp_only=True)
+                self.assertFalse(r_skip['ok'])
+                self.assertEqual(cmds, [])
                 r_priv = lean_check.check_solution('70s1', 'Audit.A70.claim_1 ↔ Audit.A70s1.claim_1',
                                                    'import Mathlib\ntheorem solution : Audit.A70.claim_1 ↔ Audit.A70s1.claim_1 := Iff.rfl\n',
                                                    ['Audit.A70', 'Audit.A70s1'])

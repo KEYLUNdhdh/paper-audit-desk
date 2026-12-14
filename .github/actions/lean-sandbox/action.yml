@@ -98,9 +98,12 @@ runs:
         sudo useradd --system --create-home --shell /usr/sbin/nologin outsider
         sudo iptables -A OUTPUT -m owner --uid-owner outsider -j REJECT
         sudo ip6tables -A OUTPUT -m owner --uid-owner outsider -j REJECT
-        # 沙箱用户要能进到工作目录（/home/runner 默认 750）并读 elan；只给穿过目录的权限
+        # 沙箱用户要能进到工作目录（/home/runner 默认 750）并读 elan；先做 0.2s 探测，已可读就跳过 56 秒的递归 chmod -R /opt/elan
         d="$GITHUB_WORKSPACE"; while [ "$d" != / ]; do sudo chmod o+x "$d"; d=$(dirname "$d"); done
-        [ ! -d /opt/elan ] || sudo chmod -R a+rX /opt/elan
+        if [ -d /opt/elan ]; then
+          sudo chmod a+rX /opt/elan /opt/elan/bin 2>/dev/null || true
+          sudo -u outsider env PATH=/opt/elan/bin:/usr/bin:/bin ELAN_HOME=/opt/elan HOME=/home/outsider lean --version >/dev/null 2>&1 || sudo chmod -R a+rX /opt/elan
+        fi
         # 只给可写工作区加写权限（跳过 5 万+ 文件的只读 .lake/packages，把 45 秒压到 <0.5 秒）
         mkdir -p lean/.check lean/Audit lean/Sub lean/.lake/build out
         chmod a+rwX lean lean/.lake
