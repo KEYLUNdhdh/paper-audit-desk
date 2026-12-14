@@ -20799,7 +20799,7 @@
     "tries": 1
    },
    "ai_cover": {
-    "tries": 6,
+    "tries": 7,
     "error": "HTTP 402 step: {\"code\":402,\"msg\":\"Budget pool quota has been exhausted. Please ask an administrator to increase the limit or select another budget pool.\",\"data\":null}"
    }
   },
@@ -52371,7 +52371,7 @@
     "tries": 1
    },
    "ai_cover": {
-    "tries": 2
+    "tries": 3
    }
   },
   "A3264": {
@@ -59974,7 +59974,7 @@
     "tries": 1
    },
    "ai_cover": {
-    "tries": 2
+    "tries": 3
    }
   },
   "A3418": {
@@ -72607,6 +72607,56 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A3508.claim_14"
+  },
+  "A3070s9": {
+   "id": "A3070s9",
+   "paper": "1306.5809",
+   "user": "desk-ai",
+   "issue": 3070,
+   "at": "2026-12-14T05:06:59Z",
+   "version": "v2",
+   "skipped": [],
+   "second_of": "A3070.claim_9"
+  },
+  "A2924s10": {
+   "id": "A2924s10",
+   "paper": "1711.00429",
+   "user": "desk-ai",
+   "issue": 2924,
+   "at": "2026-12-14T05:06:59Z",
+   "version": "v3",
+   "skipped": [],
+   "second_of": "A2924.claim_10"
+  },
+  "A3505s1": {
+   "id": "A3505s1",
+   "paper": "1301.0369",
+   "user": "desk-ai",
+   "issue": 3505,
+   "at": "2026-12-14T05:06:59Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A3505.claim_1"
+  },
+  "A3505s2": {
+   "id": "A3505s2",
+   "paper": "1301.0369",
+   "user": "desk-ai",
+   "issue": 3505,
+   "at": "2026-12-14T05:06:59Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A3505.claim_2"
+  },
+  "A3505s23": {
+   "id": "A3505s23",
+   "paper": "1301.0369",
+   "user": "desk-ai",
+   "issue": 3505,
+   "at": "2026-12-14T05:06:59Z",
+   "version": "v1",
+   "skipped": [],
+   "second_of": "A3505.claim_23"
   }
  },
  "claims": {
@@ -176625,7 +176675,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A2807.claim_4": {
@@ -211469,9 +211522,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "没有可用的模型"
     ]
    }
   },
@@ -211822,6 +211875,31 @@
      ".check/Sub_S2920s14.lean:15:6: error: Type mismatch",
      ".check/Sub_S2920s14.lean:16:6: error: Type mismatch"
     ]
+   },
+   "ai_differ": {
+    "tries": 1
+   },
+   "differ": {
+    "outcome": "unclear",
+    "verdicts": [
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "",
+      "why": "Both reproduce Theorem 12 (th:n3) exactly: the k≥i+3 case ½(7F_iF_{i+2}−F_i−F_{i+2}+1), the four unconditional cases 2i+2, 2i+1, 2i, the i≥4 case 2i−1, the i≥5 case 2i−2, and the r=⌊(F_i−1)/F_k⌋≥3, 3≤k≤i−3 case ½((F_i+6F_k−1)F_{i+2}−F_i+1)−½(2rF_i−(r+4)(r−3)F_k)F_{k−2}; the only gaps are encoding ones — the recursive list-denumerant `repCount` versus `Nat.card {t : ℕ×ℕ×ℕ // a*t.1+b*t.2.1+c*t.2.2 = m}` (equal for the positive Fibonacci entries used), the ℕ-floor cast to ℚ (`let r : ℚ := ((…/…:ℕ):ℚ)` with `3 ≤ r`) versus the ℕ-floor `let r := (Nat.fib i-1)/Nat.fib k` with `r ≥ 3` and `(r:ℚ)` in the formula, and a global `∀ i k, 3≤i → 3≤k` versus k quantified locally in the first and last conjuncts (the middle conjuncts are k-free), all of which are provably equivalent, so the failed attempts are due to the missing lemma identifying the two representation-counting definitions (and finiteness of the counted sets), not to any logical or mathematical discrepancy.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "equivalent": true,
+      "matches": "both",
+      "difference": "",
+      "why": "Both statements transcribe Theorem 12 (th:n3) faithfully: the seven cases (k ≥ i+3; 2i+2; 2i+1; 2i; 2i-1 for i ≥ 4; 2i-2 for i ≥ 5; and the general case with k ≥ 3, k ≤ i-3, r = ⌊(F_i-1)/F_k⌋ ≥ 3) match the paper hypothesis-by-hypothesis, and the differing quantifier grouping in claim_14 (conjuncts placed under '∀ k, i+3 ≤ k', always instantiable at k = i+3) versus claim_1 (under '3 ≤ k', instantiable at k = 3) is logically immaterial since those conjuncts do not mention k. The failed equivalence proofs are explained by the definitional gap, not a semantic one: one file counts representations by an explicit recursion on the list while the other takes the cardinality of the subtype of nonnegative solutions, and n_p is defined via Set.ncard in one case and a direct cast in the other — these are mathematically equal denumerants, so the statements are equivalent and both say what the paper says.",
+      "provider": "peer",
+      "model": "glm-5.4"
+     }
+    ],
+    "at": "2026-12-14T05:06:59Z"
    }
   },
   "A2920.claim_15": {
@@ -212582,7 +212660,7 @@
    "frozen_at": "2026-12-13T07:41:18Z",
    "severity": "实质性",
    "ai_second": {
-    "tries": 0
+    "tries": 1
    },
    "second_redone": "2026-12-14T04:32:34Z"
   },
@@ -214872,7 +214950,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "LSP 检查超时"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -217107,6 +217185,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A2948.claim_2": {
@@ -217674,6 +217758,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A2953.claim_1": {
@@ -231497,11 +231587,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "Unknown identifier `IntegrableOn`",
-     "unsolved goals\nhA : ¬Audit.A3034.claim_34\nh : Audit.A3034s34.claim_1\nh1 :\n  ↑(1 / 2) ^ 1 * Audit.A3034s34.degenGamma (1 / 2) 1 =\n      ∫ (t : ℝ) in Set.Ioi 0, ↑((1 + t) ^ (-(1 / (1 / 2)))) * ↑t ^ (1 - 1) ∧\n    ∫ (t : ℝ) in Set.Ioi 0, ↑((1 + t) ^ (-(1 / (1 / 2)))) * ↑t ^ (1 - 1) =\n      1 / (2 * Comp",
-     "unsolved goals\nhA : ¬Audit.A3034.claim_34\nh : Audit.A3034s34.claim_1\nh1 :\n  ↑(1 / 2) ^ 1 * Audit.A3034s34.degenGamma (1 / 2) 1 =\n      ∫ (t : ℝ) in Set.Ioi 0, ↑((1 + t) ^ (-(1 / (1 / 2)))) * ↑t ^ (1 - 1) ∧\n    ∫ (t : ℝ) in Set.Ioi 0, ↑((1 + t) ^ (-(1 / (1 / 2)))) * ↑t ^ (1 - 1) =\n      1 / (2 * Comp"
+     "unexpected token ')'; expected command",
+     "Invalid projection: Projections cannot be used on functions, and\n  hs\nhas function type\n  0 < Complex.re 1 →\n    Complex.re 1 < 1 / (1 / 2) →\n      ↑(1 / 2) ^ 1 * Audit.A3034s34.degenGamma (1 / 2) 1 =\n          ∫ (t : ℝ) in Set.Ioi 0, ↑((1 + t) ^ (-(1 / (1 / 2)))) * ↑t ^ (1 - 1) ∧\n        ∫ (t : ℝ) ",
+     "failed to prove positivity/nonnegativity/nonzeroness"
     ]
    }
   },
@@ -231637,11 +231727,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "No goals to be solved",
-     "Invalid argument name `l` for function `tendsto_id`\n\nHint: Perhaps you meant one of the following parameter names:\n  • `α`: l̵α̲\n  • `x`: l̵x̲\n  • `U`: l̵U̲",
-     "Application type mismatch: The argument\n  hderiv\nhas type\n  ∀ t ∈ Ioi 0, HasDerivAt (fun x => -2 * (1 + x / 2)⁻¹) ((1 + t / 2)⁻¹ ^ 2) t\nbut is expected to have type\n  ContinuousWithinAt ?m.770 (Ici ?m.772) ?m.772\nin the application\n  integral_Ioi_of_hasDerivAt_of_nonneg hderiv"
+     "LSP 检查超时"
     ]
    }
   },
@@ -233910,7 +233998,13 @@
    "ai_second": {
     "tries": 1
    },
-   "second_redone": "2026-12-14T04:32:34Z"
+   "second_redone": "2026-12-14T04:32:34Z",
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
+   }
   },
   "A3049.claim_2": {
    "id": "A3049.claim_2",
@@ -236214,9 +236308,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     ".check/Sub_S3054s6.lean:16:16: error: Type mismatch",
-     ".check/Sub_S3054s6.lean:17:20: error: Type mismatch",
-     ".check/Sub_S3054s6.lean:25:16: error: Type mismatch"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -244697,7 +244789,7 @@
    "frozen_at": "2026-12-13T09:19:41Z",
    "severity": "实质性",
    "ai_second": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
      "模型出错：已到本轮时长上限"
     ]
@@ -248395,9 +248487,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "禁止使用 sorry"
+     "结构不等价早停转 differ：Audit.A3075.claim_2 requires the explicit hypothesis `(hk : 0 < k)`, whereas Audit.A3075s2.claim_1 only assumes `(k : ℕ)` and `k < n`, without requiring `k > 0`.",
+     "unsolved goals\na✝ : Audit.A3075.claim_2\ns n : ℕ\nhs : 0 < s\nhn : 0 < n\nhcop : n.Coprime s\nL : Type\ninst✝¹ : Field L\ninst✝ : Fintype L\nS T P : Subfield L\nMsub : Submodule (↥S) (L → L)\nk : ℕ\nhk : k < n\nhfin : Module.finrank ↥S ↥Msub = k\na : ↥P\nf g : L → L\nhf' : f ∈ ↑Msub\nhg' : g ∈ ↑Msub\np e : ℕ\nhp : Na",
+     "Unknown constant `Nat.pos_pow_of_prime`"
     ]
    }
   },
@@ -248564,9 +248658,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "禁止使用 sorry"
+     "numerals are data in Lean, but the expected type is a proposition\n  4 ≠ 0 : Prop",
+     "failed to synthesize instance of type class\n  Fintype (GaloisField 2 4)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+     "failed to synthesize instance of type class\n  Fintype (GaloisField 2 4)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
     ]
    }
   },
@@ -251791,7 +251887,7 @@
    "ai_equiv": {
     "tries": 2,
     "errors": [
-     "禁止使用 sorry"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -252204,7 +252300,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "LSP 检查超时"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -255097,7 +255193,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "禁止使用 sorry"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -255723,6 +255819,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3104.claim_10": {
@@ -256545,6 +256647,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3104s29.lean:111:7: error: unknown tactic",
+     ".check/Sub_S3104s29.lean:26:19: error: Application type mismatch: The argument",
+     ".check/Sub_S3104s29.lean:26:27: error: Application type mismatch: The argument"
+    ]
    }
   },
   "A3104.claim_30": {
@@ -258640,9 +258750,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "No goals to be solved",
+     "failed to synthesize instance of type class\n  CStarAlgebra ℝ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+     "Application type mismatch: The argument\n  hbounds\nhas type\n  1 • @OfNat.ofNat ℝ 1 (@One.toOfNat1 ℝ Real.instOne) ≤ 4 ∧ 4 ≤ 4 • 1 ∧ 9 • 1 ≤ 9 ∧ 9 ≤ 16 • 1 ∨\n    1 • 1 ≤ 9 ∧ 9 ≤ 4 • 1 ∧ 9 • 1 ≤ 4 ∧ 4 ≤ 16 • 1\nbut is expected to have type\n  1 • @OfNat.ofNat ℝ 1 (@One.toOfNat1 ℝ CStarAlgebra.toNormedRin"
     ]
    }
   },
@@ -259958,9 +260070,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "LSP 检查超时"
     ]
    }
   },
@@ -260380,9 +260492,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "禁止使用 sorry"
+     "`map_smul'` is not a field of structure `QuadraticMap`",
+     "`exists_forall` is not a field of structure `QuadraticMap`",
+     "Fields missing: `toFun_smul`, `exists_companion'`"
     ]
    }
   },
@@ -260443,8 +260557,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "Tactic `unfold` failed to unfold `Audit.A3140.claim_6` in\n  ∀ (p m : ℕ) (K : Type) [inst : Fact (Nat.Prime p)] [inst_1 : Field K] [inst_2 : Algebra (ZMod p) K]\n    [inst_3 : Module.Free (ZMod p) K] [inst : Module.Finite (ZMod p) K] [inst_4 : Fintype K],\n    Nat.Prime p →\n      Odd p →\n        0 < m ",
-     "Tactic `unfold` failed to unfold `Audit.A3140s6.claim_1` in\n  ∀ (p m : ℕ) [inst : Fact (Nat.Prime p)],\n    Odd p →\n      0 < m →\n        Even m →\n          ∀ (F : Type) [inst_1 : Field F] [inst_2 : Fintype F] [inst_3 : Algebra (ZMod p) F],\n            Fintype.card F = p ^ m →\n              ∀ (Q : Qu"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -260503,11 +260616,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "No goals to be solved",
-     "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  Nat.card (GaloisField ?p ?n)\nin the target expression\n  Fintype.card (GaloisField 3 2) = 9\n\n⊢ Fintype.card (GaloisField 3 2) = 9",
-     "Function expected at\n  Module.card_eq_pow_finrank\nbut this term has type\n  Fintype.card ?m.17 = Fintype.card ?m.16 ^ Module.finrank ?m.16 ?m.17\n\nNote: Expected a function because this term is being applied to the argument\n  (ZMod 3)"
+     "Application type mismatch: The argument\n  fun hAB => ?m.61\nhas type\n  (hAB : ?m.59) → ?m.62 hAB\nbut is expected to have type\n  Audit.A3140s7.EpsTypeCond p m K Q ?m.58 ∧\n    Audit.A3140s7.HasTable2For p m K (Audit.A3140s7.DQFinset p K Q) ?m.58 ∧\n      (Audit.A3140s7.IsListedAB p m K πf → ?m.58 = Audi",
+     "Application type mismatch: The argument\n  ?m.100\nhas type\n  Field K\nof sort `Type` but is expected to have type\n  Fintype.card K = p ^ m\nof sort `Prop` in the application\n  h p m ?m.91 ?m.96 K ?m.100",
+     "unsolved goals\nh : Audit.A3140.claim_7\np m : ℕ\nK : Type\ninst✝⁵ : Fact (Nat.Prime p)\ninst✝⁴ : Field K\ninst✝³ : Algebra (ZMod p) K\ninst✝² : Module.Free (ZMod p) K\ninst✝¹ : Module.Finite (ZMod p) K\ninst✝ : Fintype K\nhpp : Nat.Prime p\nhpm : Odd p\nhm : 0 < m\nhcard : Fintype.card K = p ^ m\nπf : K → K\nc : "
     ]
    }
   },
@@ -260626,9 +260739,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "Application type mismatch: The argument\n  y\nhas type\n  ℤ\nbut is expected to have type\n  ℕ\nin the application\n  Exists.intro y",
+     "Unknown constant `Finset.exists_smaller_set`",
+     "Tactic `rcases` failed: `x✝ : ?m.78` is not an inductive datatype"
     ]
    }
   },
@@ -261051,9 +261166,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "禁止使用 sorry"
+     "结构不等价早停转 differ：In the Even m conclusion, claim_16 states `∀ ε : ℤ, ((ε = 1 ∧ IsFullRankTypeI p m Q) ∨ (ε = -1 ∧ IsFullRankTypeIII p m Q)) → (table properties for ε)` (a universal conditional that does NOT assert the type exists), while",
+     "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\ncase mp\nh : Audit.A3140.claim_16\np m : ℕ\nK : Type\ninst✝⁵ : Fact (Nat.Prime p)\ninst✝⁴ : Field K\ninst✝³ : Algebra (ZMod p) K\ninst✝² : Module.Free (ZMod p) K\ninst✝¹ : Module.Finite (ZMod p) K\ninst✝ : Fin",
+     "Tactic `constructor` failed: target is not an inductive datatype\n\ncase mpr\nh : Audit.A3140s16.claim_1\np m : ℕ\nop : Fact (Nat.Prime p)\nhm : Odd p\nF : 0 < m\nF✝ : Type\ninst✝ : Field F✝\ncardF : Fintype F✝\nc : Algebra (ZMod p) F✝\nhQ : Fintype.card F✝ = p ^ m\nhB : Fin (m / 2 + 1) → F✝\n⊢ let Q := ∑ i, Audi"
     ]
    }
   },
@@ -261233,9 +261350,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "禁止使用 sorry"
+     "结构不等价早停转 differ：claim_19 universally quantifies over ε and Dbar (∀ ε, (type cond) → ∀ Dbar, IsPuncturedBase → conclusions) while claim_1 existentially quantifies (∃ e, EpsTypeCond ∧ ∃ Db, IsRepSet ∧ HasTable4For) — the ∀→conclusions dir",
+     "unexpected token 'at'; expected ')', ',' or ':'",
+     "failed to synthesize instance of type class\n  Fintype (GaloisField 3 2)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
     ]
    }
   },
@@ -264250,6 +264369,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3138s12.lean:28:22: error: unsolved goals",
+     ".check/Sub_S3138s12.lean:29:21: error: unsolved goals",
+     ".check/Sub_S3138s12.lean:31:16: error(lean.unknownIdentifier): Unknown constant `MvPolynomial.totalDegree_map_le`"
+    ]
    }
   },
   "A3138.claim_13": {
@@ -264305,6 +264432,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3138.claim_14": {
@@ -264792,9 +264925,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     ".check/Sub_S3221s1.lean:18:4: error: Tactic `assumption` failed",
+     ".check/Sub_S3221s1.lean:23:34: error(lean.unknownIdentifier): Unknown identifier `auditAdjacent`",
+     ".check/Sub_S3221s1.lean:19:2: error: unsolved goals"
     ]
    }
   },
@@ -272932,9 +273067,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "unknown tactic",
-     "Application type mismatch: The argument\n  x\nhas type\n  U ∈ 𝒰\nof sort `Prop` but is expected to have type\n  X i\nof sort `Type u_2` in the application\n  hψsupp ⟨U, hU⟩ x",
-     "unsolved goals\ncase neg\na✝ : Audit.A3225.claim_26\nι : Type u_1\nX : ι → Type u_2\ninst : (i : ι) → PseudoMetricSpace (X i)\nh : Audit.A3225s26.EquiExactFamily X\nR : ℝ\nhR : R > 0\nε : ℝ\nhε : ε > 0\nB : ℝ\nhB :\n  ∀ (i : ι),\n    ∃ 𝒰 ψ,\n      (∀ (U : ↑𝒰), ∀ x ∉ ↑U, ψ U x = 0) ∧\n        (∀ (U : ↑𝒰) (x : X i), "
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -273117,9 +273250,13 @@
    "frozen_at": "2026-12-13T13:32:46Z",
    "severity": "实质性",
    "ai_second": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "expected token",
+     "expected token",
+     "failed to synthesize instance of type class\n  MulOne WreathZZ\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+     "Invalid field `support`: The environment does not contain `AddMonoidAlgebra.support`, so it is not possible to project the field `support` from an expression\n  p\nof type `AddMonoidAlgebra ℤ ℤ`",
+     "invalid {...} notation, expected type is not known"
     ],
     "revived": 1,
     "escalate": true
@@ -283183,6 +283320,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3235s32.lean:16:41: error: Type mismatch: After simplification, term",
+     ".check/Sub_S3235s32.lean:17:43: error: Type mismatch: After simplification, term",
+     ".check/Sub_S3235s32.lean:48:44: error: unsolved goals"
+    ]
    }
   },
   "A3235.claim_33": {
@@ -283328,6 +283473,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3235s35.lean:13:4: error: linarith failed to find a contradiction",
+     ".check/Sub_S3235s35.lean:17:4: error: linarith failed to find a contradiction",
+     ".check/Sub_S3235s35.lean:21:4: error: linarith failed to find a contradiction"
+    ]
    }
   },
   "A3235.claim_36": {
@@ -283386,6 +283539,12 @@
     "errors": [
      "Function expected at\n  lam i\nbut this term has type\n  ℝ\n\nNote: Expected a function because this term is being applied to the argument\n  j",
      "Application type mismatch: The argument\n  lam\nhas type\n  ℕ → ℕ → ℝ\nbut is expected to have type\n  ℕ → ℝ\nin the application\n  ratioF2 m n lam"
+    ]
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -283981,6 +284140,13 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3235s48.lean:47:6: error: Type mismatch",
+     ".check/Sub_S3235s48.lean:79:6: error: Type mismatch"
+    ]
    }
   },
   "A3235.claim_49": {
@@ -295477,9 +295643,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "unsolved goals\nhpow2 : ∀ (a : ℝ), 0 ≤ a → (a ^ (1 / 2)) ^ 2 = a\nh9 : 9 ^ (1 / 2) = 3\nhtriple : ∀ {α : Type} (a b c : Set α), {a, b, c}.ncard ≤ 3\nhcA : {0}.card = 1\nhcL : ({0, 1, 2} ×ˢ {0, 1, 2}).card = 9\n⊢ 9 ^ 2⁻¹ = 3",
-     "Application type mismatch: The argument\n  htriple ?m.1571 ?m.1572 ?m.1573\nhas type\n  {?m.1571, ?m.1572, ?m.1573}.ncard ≤ 3\nbut is expected to have type\n  {(s, 0), (s, 1), (s, 2)}.ncard ≤ 3\nin the application\n  le_trans\n    (Set.ncard_le_ncard hsub\n      (of_eq_true\n        (Eq.trans Set.finite_inser",
-     "unsolved goals\nhpow2 : ∀ (a : ℝ), 0 ≤ a → (a ^ (1 / 2)) ^ 2 = a\nh9 : 9 ^ (1 / 2) = 3\nhtriple : ∀ {α : Type} (a b c : Set α), {a, b, c}.ncard ≤ 3\nhcA : {0}.card = 1\nhcL : ({0, 1, 2} ×ˢ {0, 1, 2}).card = 9\nhRHS : ↑{0}.card ^ (1 / 2) * ↑({0, 1, 2} ×ˢ {0, 1, 2}).card ^ (1 / 2) = 3\nh : Audit.A3254.claim_"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -306394,7 +306558,15 @@
      "at": "2026-12-13T13:32:46Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A3264s1.claim_1",
+     "user": "desk-ai",
+     "issue": 3264,
+     "module": "Sub.S3264s1",
+     "at": "2026-12-14T05:06:59Z"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -306430,10 +306602,8 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 1,
+    "errors": []
    }
   },
   "A3249.claim_1": {
@@ -310373,7 +310543,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "禁止使用 sorry"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -322366,9 +322536,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     ".check/Sub_S3271s14.lean:11:2: error: unsolved goals",
+     ".check/Sub_S3271s14.lean:25:23: error: unsolved goals",
+     ".check/Sub_S3271s14.lean:27:28: error: elaboration function for `Mathlib.Tactic.subscriptTerm` has not been implemented"
     ]
    }
   },
@@ -323160,10 +323332,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     ".check/Sub_S3271s35.lean:12:4: error: Type mismatch",
-     ".check/Sub_S3271s35.lean:14:4: error: Type mismatch"
+     "结构不等价早停转 differ：`claim_35` requires `lrDesign X`, `lrCentered y`, `lrAt X y k μ`, `lrCurrent ...`, `lrAdvance ...`, and `lrOLS ...` and concludes a three-way conjunction involving `ν`, whereas `claim_1` requires conditions such as `‖u‖ ",
+     ".check/Sub_S3271s35.lean:94:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     ".check/Sub_S3271s35.lean:117:22: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
     ]
    }
   },
@@ -323780,11 +323953,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     ".check/Sub_S3271s52.lean:20:6: error: unsolved goals",
-     ".check/Sub_S3271s52.lean:33:17: error: Function expected at",
-     ".check/Sub_S3271s52.lean:35:6: error: No goals to be solved"
+     "结构不等价早停转 differ：claim_52 has extensive hypotheses (lrDesign X, lrCentered y, lrAt, lrCurrent, lrAdvance, lrOLS) that constrain the vectors and R2 values to a specific regression structure, while claim_1 quantifies over arbitrary R2, βba",
+     ".check/Sub_S3271s52.lean:13:4: error: Application type mismatch: The argument",
+     ".check/Sub_S3271s52.lean:9:57: error: unsolved goals"
     ]
    }
   },
@@ -325113,11 +325286,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     ".check/Sub_S3271s90.lean:13:8: error: don't know how to synthesize implicit argument `n`",
-     ".check/Sub_S3271s90.lean:13:92: error(lean.inferBinderTypeFailed): Failed to infer binder type",
-     ".check/Sub_S3271s90.lean:13:73: error(lean.inferBinderTypeFailed): Failed to infer binder type"
+     "结构不等价早停转 differ：claim_90 concludes via `HasDerivWithinAt f (-s) (Set.Ici 0) 0` (right derivative) while claim_1 concludes via `deriv (Chat x y mu u hm) 0` (two-sided derivative, which Mathlib sets to 0 at non-differentiable points), mak",
+     ".check/Sub_S3271s90.lean:32:6: error: unsolved goals",
+     ".check/Sub_S3271s90.lean:39:14: error(lean.unknownIdentifier): Unknown identifier `j`"
     ]
    }
   },
@@ -325492,9 +325665,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "Application type mismatch: The argument\n  hQ\nhas type\n  ¬Audit.A3277s1.claim_1\nbut is expected to have type\n  ¬∀ (n : ℕ) (X : Set ?m.197) (A : Fin n → Set ?m.197) (f : Fin (n + 1) → ?m.197 → ?m.197) (M : ℕ),\n      X.Finite →\n        (∀ (i : Fin n), (A i).Finite) →\n          (∀ (i : Fin n), ∀ x ∈ X, ",
+     "unsolved goals\nhcardfun : Nat.card (Fin 2 → Fin 2) = 4\nhP : ¬Audit.A3277.claim_1\nhQ : ¬Audit.A3277s1.claim_1\n⊢ Audit.A3277.claim_1 ↔ Audit.A3277s1.claim_1"
     ]
    }
   },
@@ -325557,9 +325731,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "Application type mismatch: The argument\n  h1\nhas type\n  ¬Audit.A3277s2.claim_1\nbut is expected to have type\n  ¬((∀ p ∈ ?m.565, p.1 ∈ ?m.563 ∧ p.2 ∈ ?m.564) →\n      ∀ (a₀ b₀ b₀' a₁ b₁ b₁' a₂ b₂ b₂' a₃ b₃ b₃' : ?m.561),\n        (a₀, b₀) ∈ ?m.565 →\n          (a₀, b₀') ∈ ?m.565 →\n            (a₁, b₁) ∈ ",
+     "unsolved goals\nh2 : ¬Audit.A3277.claim_2\nh1 : ¬Audit.A3277s2.claim_1\n⊢ Audit.A3277.claim_2 ↔ Audit.A3277s2.claim_1"
     ]
    }
   },
@@ -326261,6 +326436,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3273.claim_4": {
@@ -327291,6 +327472,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "禁止使用 sorry"
+    ]
    }
   },
   "A3273.claim_27": {
@@ -332270,9 +332457,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "Application type mismatch: The argument\n  Φ\nhas type\n  ℕ → Finset G\nof sort `Type u_1` but is expected to have type\n  Audit.A3307.Window ?m.48\nof sort `Type` in the application\n  Audit.A3307.twoWin Φ",
+     "'change' tactic failed, pattern\n  ∀ (G : Type) [Countable G] [inst : Group G] (Φ : ℕ → Finset G),\n    Audit.A3307s3.folnerGrp Φ →\n      ∀ (A : Set G), 0 < Audit.A3307s3.upDensGrp Φ A → ∃ B C, B.Infinite ∧ C.Infinite ∧ ∀ b ∈ B, ∀ c ∈ C, b * c ∈ A\nis not definitionally equal to target\n  Audit.A3307s3."
     ]
    }
   },
@@ -332653,9 +332841,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e ≥ 0\n  d ≥ 0\n  d - e ≥ 1\n  c ≥ 0\nwhere\n c := ↑↑⟨b + 1, ⋯⟩\n d := ↑b\n e := ↑a",
+     "omega could not prove the goal:\na possible counterexample may satisfy the constraints\n  e ≥ 1\n  d ≥ 1\n  c ≥ 1\n  c - d ≤ -1\nwhere\n c := ↑↑a\n d := ↑↑b\n e := ↑↑a",
+     "Unknown identifier `eventually_of_forall`"
     ]
    }
   },
@@ -332711,6 +332901,12 @@
    "frozen_at": "2026-12-13T14:16:37Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3307.claim_13": {
@@ -332765,6 +332961,12 @@
    "frozen_at": "2026-12-13T14:16:37Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3307.claim_14": {
@@ -333055,9 +333257,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "禁止使用 sorry"
     ]
    }
   },
@@ -333116,9 +333318,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "结构不等价早停转 differ：`claim_23` assumes `cmp F f`, whose bounded-energy condition is only `inL F f` (finite `limsup`), while `claim_1` assumes `lp2Nat Φ f` and additionally `lp2Nat Φ h`, requiring uniform energy bounds at every window.",
+     "禁止使用 sorry"
     ]
    }
   },
@@ -333677,9 +333880,11 @@
     ]
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "expected token",
+     "Application type mismatch: The argument\n  Set.subset_univ ?m.20\nhas type\n  ?m.20 ⊆ Set.univ\nbut is expected to have type\n  Set.univ ⊆ {n | Audit.A3307s37.BesicovitchSeminorm Φ (Audit.A3307s37.Shift f n - f) < ε}\nin the application\n  And.intro (Set.subset_univ ?m.20)",
+     "Unknown identifier `limsup_const_zero`"
     ]
    }
   },
@@ -334013,9 +334218,11 @@
     ]
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "typeclass instance problem is stuck\n  TopologicalSpace ?m.210\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `TopologicalSpace` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.\n\nHint: Adding typ",
+     "Type mismatch: After simplification, term\n  tendsto_const_nhds\n has type\n  Tendsto (fun x => ?m.250) ?m.251 (nhds ?m.250)\nbut is expected to have type\n  Audit.A3307.gapSet {PUnit.unit} {g * PUnit.unit} = 0",
+     "Type mismatch: After simplification, term\n  tendsto_const_nhds\n has type\n  Tendsto (fun x => ?m.290) ?m.291 (nhds ?m.290)\nbut is expected to have type\n  Audit.A3307.proportion ∅ {PUnit.unit} = 0"
     ]
    }
   },
@@ -334130,6 +334337,12 @@
      "failed to synthesize instance of type class\n  Max (Finset G)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
     ],
     "revived": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3307.claim_49": {
@@ -336232,9 +336445,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "结构不等价早停转 differ：Audit.A3306.claim_12 concludes `(9*n).choose (9*k+3*b) ≡ (3*n).choose (3*k+b) [MOD 3^l]` for quantified `k,b`, whereas Audit.A3306s12.claim_1 instead universally quantifies `W` and concludes divisibility of `W (9*n)`, `W",
+     "Function expected at\n  hN (3 * N + 1) ?m.33 0 1 ?m.38\nbut this term has type\n  (9 * (3 * N + 1)).choose (9 * 0 + 3 * 1) ≡ (3 * (3 * N + 1)).choose (3 * 0 + 1) [MOD 3 ^ 5]\n\nNote: Expected a function because this term is being applied to the argument\n  (by norm_num)"
     ]
    }
   },
@@ -336293,9 +336507,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "linarith failed to find a contradiction\ncase h1\nh : Audit.A3306.claim_13\nhD0 : (PowerSeries.coeff 0) (Audit.A3306.denL 3 Audit.A3306.unrestrictedL) = 1\nhmul : Audit.A3306.denL 3 Audit.A3306.unrestrictedL * (Audit.A3306.denL 3 Audit.A3306.unrestrictedL)⁻¹ = 1\nhD : ∀ (k : ℕ), (PowerSeries.coeff k) (Au",
+     "linarith failed to find a contradiction\ncase h1\nh : Audit.A3306.claim_13\nhD0 : (PowerSeries.coeff 0) (Audit.A3306.denL 3 Audit.A3306.unrestrictedL) = 1\nhmul : Audit.A3306.denL 3 Audit.A3306.unrestrictedL * (Audit.A3306.denL 3 Audit.A3306.unrestrictedL)⁻¹ = 1\nhD : ∀ (k : ℕ), (PowerSeries.coeff k) (Au"
     ]
    }
   },
@@ -336516,9 +336731,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "禁止使用 sorry"
     ]
    }
   },
@@ -336577,9 +336792,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "unsolved goals\nh : Audit.A3306.claim_18\nhbad : Audit.A3306.W (9 * 3 + 3) ≡ -(-1) ^ 3 [ZMOD 3 ^ ((3 * 3 + 1) / 2)]\nhmul : Audit.A3306s18.LehmerW 0 = 0\n⊢ ¬MvPowerSeries.constantCoeff (PowerSeries.mk fun k => (↑(3 * k).factorial)⁻¹) = 0",
+     "Unknown constant `Finset.sum_antidiagonal_eq_sum_range_succ`",
+     "Type mismatch\n  hck\nhas type\n  ∑ x ∈ Finset.HasAntidiagonal.antidiagonal k,\n      (↑(3 * x.1).factorial)⁻¹ * (PowerSeries.coeff x.2) (Audit.A3306.denL 3 Audit.A3306.unrestrictedL)⁻¹ =\n    if k = 0 then 1 else 0\nbut is expected to have type\n  ∑ i ∈ Finset.range (k + 1),\n      (↑(3 * i).factorial)⁻¹ *"
     ]
    }
   },
@@ -337136,6 +337353,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3306.claim_28": {
@@ -337461,6 +337684,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3306.claim_34": {
@@ -337956,6 +338185,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ?a ^ 1\nin the target expression\n  -8 *\n      (1 / 3 *\n        ∑ j ∈ Finset.range 3, (Audit.A3306s40.omegaC ^ j) ^ 1 * (1 + Audit.A3306s40.omegaC ^ j * -1) ^ (3 * n + 2)) =\n    -8 / 3 * ∑ j ∈ Finset.range 3, Audit.A3306s40.omegaC ^ "
+    ]
    }
   },
   "A3306.claim_41": {
@@ -337977,7 +338212,15 @@
      "at": "2026-12-13T14:16:37Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A3306s41.claim_1",
+     "user": "desk-ai",
+     "issue": 3306,
+     "module": "Sub.S3306s41",
+     "at": "2026-12-14T05:06:59Z"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -338011,6 +338254,10 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A3306.claim_42": {
@@ -339200,6 +339447,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "Type mismatch: After simplification, term\n  hφ0\n has type\n  PowerSeries.constantCoeff (Audit.A3306.baseHL 1) = 1\nbut is expected to have type\n  ¬PowerSeries.constantCoeff (Audit.A3306.baseHL 1) = 0",
+     "Unknown constant `PowerSeries.coeff_zero_mul`",
+     "Type mismatch: After simplification, term\n  hc\n has type\n  (PowerSeries.coeff 1) (Audit.A3306.baseHL 1)⁻¹ * PowerSeries.constantCoeff (Audit.A3306.baseHL 1) +\n      (PowerSeries.coeff 1) (Audit.A3306.baseHL 1) * (PowerSeries.constantCoeff (Audit.A3306.baseHL 1))⁻¹ =\n    0\nbut is expected to have typ"
+    ]
    }
   },
   "A3306.claim_64": {
@@ -339473,11 +339728,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "Application type mismatch: The argument\n  fun x => 0\nhas type\n  ?m.9 → ℂ\nbut is expected to have type\n  ℕ\nin the application\n  h fun x => 0",
-     "Type mismatch\n  (-1 + (-3).sqrt) / 2\nhas type\n  ℂ\nbut is expected to have type\n  ℕ",
-     "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  0\nin the target expression\n  True\n\ncase mpr\nh : Audit.A3306s68.claim_1\nh0 : 0 = 1\nh1 : True\n⊢ Audit.A3306.claim_68"
+     "结构不等价早停转 differ：In claim_68, W is a fixed definition (`W n := fullL 3 unrestrictedL n`) and the statement asserts a property about this specific function; in claim_1, W is universally quantified (`∀ (W : ℕ → ℂ)`), making the statement c",
+     "不允许 import Audit.A3606（只能 Mathlib 和本题给出的 Audit 模块）"
     ]
    }
   },
@@ -340974,6 +341228,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3308.claim_8": {
@@ -341184,11 +341444,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     ".check/Sub_S3308s11.lean:67:37: error: Application type mismatch: The argument",
-     ".check/Sub_S3308s11.lean:80:46: error(lean.unknownIdentifier): Unknown constant `Real.digamma`",
-     ".check/Sub_S3308s11.lean:80:40: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+     "结构不等价早停转 differ：The first requires only a positive matrix and unrestricted ρ and concludes Tendsto (deriv (deriv (lnR L ρ))) at 0, whereas the second requires positive row/column marginals, λ-consistency, ρ ≤ 2, and measurable G, and co",
+     ".check/Sub_S3308s11.lean:79:11: error: unexpected token '>'; expected ':' or term",
+     ".check/Sub_S3308s11.lean:11:59: error(lean.unknownIdentifier): Unknown constant `Real.digamma`"
     ]
    }
   },
@@ -341247,9 +341507,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "禁止使用 sorry"
+     "结构不等价早停转 differ：claim_12 asserts that the second derivative deriv (deriv (lnR L ρ)) is completely monotone (completelyR) with image Ioo 0 (capR L ρ), while claim_1 asserts existence of f where f itself is completely monotone (CM f) and ",
+     ".check/Sub_S3308s12.lean:37:83: error: unsolved goals",
+     ".check/Sub_S3308s12.lean:56:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
     ]
    }
   },
@@ -341394,7 +341656,15 @@
      "at": "2026-12-13T14:16:38Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A3308s15.claim_1",
+     "user": "desk-ai",
+     "issue": 3308,
+     "module": "Sub.S3308s15",
+     "at": "2026-12-14T05:06:59Z"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -341428,6 +341698,10 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A3308.claim_16": {
@@ -341534,6 +341808,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3308.claim_18": {
@@ -341981,6 +342261,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3308s24.lean:14:6: error: typeclass instance problem is stuck"
+    ]
    }
   },
   "A3308.claim_25": {
@@ -342684,6 +342970,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "禁止使用 admit"
+    ]
    }
   },
   "A3311.claim_4": {
@@ -342738,6 +343030,12 @@
    "frozen_at": "2026-12-13T14:49:57Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3311.claim_5": {
@@ -343114,6 +343412,12 @@
    "frozen_at": "2026-12-13T14:49:57Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "禁止使用 sorry"
+    ]
    }
   },
   "A3311.claim_11": {
@@ -343168,6 +343472,14 @@
    "frozen_at": "2026-12-13T14:49:57Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "unsolved goals\ncase mp.refine_1\nh : Audit.A3311.claim_11\nS : Finset (ℤ × ℤ)\nhS : ∀ p ∈ S, (p.1 = -1 ∨ p.1 = 0 ∨ p.1 = 1) ∧ (p.2 = -1 ∨ p.2 = 0 ∨ p.2 = 1)\nhnc : Audit.A3311s11.notContainedHalfPlane S\n⊢ deriv (fun t => ∑ x ∈ S, t ^ x.1) 1 = 0",
+     "unsolved goals\ncase mp.refine_2\nh : Audit.A3311.claim_11\nS : Finset (ℤ × ℤ)\nhS : ∀ p ∈ S, (p.1 = -1 ∨ p.1 = 0 ∨ p.1 = 1) ∧ (p.2 = -1 ∨ p.2 = 0 ∨ p.2 = 1)\nhnc : Audit.A3311s11.notContainedHalfPlane S\n⊢ deriv (fun t => ∑ x ∈ S, t ^ x.2) 1 = 0",
+     "Application type mismatch: The argument\n  rfl\nhas type\n  ?m.83 = ?m.83\nbut is expected to have type\n  y = 1\nin the application\n  ⟨?m.81, rfl⟩"
+    ]
    }
   },
   "A3313.claim_1": {
@@ -345538,7 +345850,7 @@
    "ai_equiv": {
     "tries": 2,
     "errors": [
-     "LSP 检查超时"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -346226,7 +346538,15 @@
      "at": "2026-12-14T01:22:11Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A3313s65.claim_1",
+     "user": "desk-ai",
+     "issue": 3313,
+     "module": "Sub.S3313s65",
+     "at": "2026-12-14T05:06:59Z"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -346270,10 +346590,8 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 1,
+    "errors": []
    }
   },
   "A3313.claim_66": {
@@ -346928,11 +347246,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "Tactic `cases` failed with a nested error:\nDependent elimination failed: Failed to solve equation\n  Bool.rec (motive := fun x => x.Reflects ([(0, 1)].contains (0, 0) = true) → List (ℝ × ℝ)) (fun x => [(0, 0), (0, 1)])\n      (fun x => [(0, 1)]) (decide ([(0, 1)].contains (0, 0) = true)) ⋯ =\n    a :: ",
-     "Tactic `cases` failed with a nested error:\nDependent elimination failed: Failed to solve equation\n  Bool.rec (motive := fun x => x.Reflects ([(0, 1)].contains (0, 0) = true) → List (ℝ × ℝ)) (fun x => [(0, 0), (0, 1)])\n      (fun x => [(0, 1)]) (decide ([(0, 1)].contains (0, 0) = true)) ⋯ =\n    b :: ",
-     "Tactic `cases` failed with a nested error:\nDependent elimination failed: Failed to solve equation\n  Bool.rec (motive := fun x => x.Reflects ([(0, 1)].contains (0, 0) = true) → List (ℝ × ℝ)) (fun x => [(0, 0), (0, 1)])\n      (fun x => [(0, 1)]) (decide ([(0, 1)].contains (0, 0) = true)) ⋯ =\n    c :: "
+     "结构不等价早停转 differ：Audit.A3319.IsCup requires each point to satisfy the lower inequality `p.2 - m * p.1 ≤ q.2 - m * q.1` for some slope `m`, while Audit.A3319s3.CupForm allows arbitrary per-point linear functionals `a * q.1 + b * q.2 ≤ a *",
+     "Invalid `⟨...⟩` notation: The expected type\n  ∀ (X : Finset (ℝ × ℝ)), X.card = 0 → Audit.A3319s3.GeneralPosition X → Audit.A3319s3.ContainsCupOrCap X 0 0\nis not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor",
+     "No goals to be solved"
     ]
    }
   },
@@ -347049,6 +347367,12 @@
    "frozen_at": "2026-12-13T14:49:57Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3319.claim_6": {
@@ -347070,7 +347394,15 @@
      "at": "2026-12-13T14:49:57Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A3319s6.claim_1",
+     "user": "desk-ai",
+     "issue": 3319,
+     "module": "Sub.S3319s6",
+     "at": "2026-12-14T05:06:59Z"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "prove",
@@ -347103,6 +347435,10 @@
    "frozen_at": "2026-12-13T14:49:57Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": []
    }
   },
   "A3319.claim_7": {
@@ -347554,9 +347890,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "禁止使用 sorry"
+     "结构不等价早停转 differ：The cycle clause in Audit.A3322 requires “3 ≤ n,” whereas Audit.A3322s1 requires only “2 ≤ n,” so the latter additionally covers n = 2.",
+     "type class instance expected\n  SimpleGraph (Fin 2)",
+     "Application type mismatch: The argument\n  True.intro\nhas type\n  True\nbut is expected to have type\n  G0.connected\nin the application\n  h.left G0 2 True.intro"
     ]
    }
   },
@@ -348069,11 +348407,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "Function expected at\n  (Audit.A3322.wheelGraph 6).loopless\nbut this term has type\n  Std.Irrefl (Audit.A3322.wheelGraph 6).Adj\n\nNote: Expected a function because this term is being applied to the argument\n  u",
-     "Unknown constant `SimpleGraph.dist_pos`",
-     "Function expected at\n  dist_eq_one_iff_adj\nbut this term has type\n  SimpleGraph.dist ?m.44 ?m.45 ?m.46 = 1 ↔ Adj ?m.44 ?m.45 ?m.46\n\nNote: Expected a function because this term is being applied to the argument\n  (fun e => hne (Option.some.inj e))"
+     "结构不等价早停转 differ：claim_10 is a concrete statement about one specific graph `wheelGraph 6` with computationally-defined `edgeMetricDim`/`metricDim` (via sInf over Finset generators), while claim_1 is a universal statement `∀ G : Graph, G.",
+     "Invalid field `dist_eq`: The environment does not contain `False.dist_eq`, so it is not possible to project the field `dist_eq` from an expression\n  h\nof type `False`",
+     "unsolved goals\ncase none.some\nu v : Option (Fin 6)\nval✝ : Fin 6\nh : (Audit.A3322.wheelGraph 6).Adj none (some val✝)\n⊢ (Audit.A3322.wheelGraph 6).dist none (some val✝) = 1\n\ncase some.none\nu v : Option (Fin 6)\nval✝ : Fin 6\nh : (Audit.A3322.wheelGraph 6).Adj (some val✝) none\n⊢ (Audit.A3322.wheelGraph 6"
     ]
    }
   },
@@ -348189,6 +348527,12 @@
    "frozen_at": "2026-12-13T14:49:57Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3322.claim_13": {
@@ -348243,6 +348587,12 @@
    "frozen_at": "2026-12-13T14:49:57Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3322.claim_14": {
@@ -360536,6 +360886,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3336s27.lean:31:39: error: Type mismatch",
+     ".check/Sub_S3336s27.lean:39:13: error: Invalid `⟨...⟩` notation: The expected type",
+     ".check/Sub_S3336s27.lean:40:6: error: No goals to be solved"
+    ]
    }
   },
   "A3336.claim_28": {
@@ -362135,6 +362493,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3336.claim_84": {
@@ -362266,6 +362630,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3336s86.lean:55:11: error: unknown tactic",
+     ".check/Sub_S3336s86.lean:52:14: error(lean.unknownIdentifier): Unknown constant `one_lt_inv₀.mpr`",
+     ".check/Sub_S3336s86.lean:54:55: error: unsolved goals"
+    ]
    }
   },
   "A3336.claim_87": {
@@ -362524,6 +362896,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3336.claim_93": {
@@ -362695,9 +363073,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     ".check/Sub_S3336s96.lean:21:18: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
-     ".check/Sub_S3336s96.lean:32:36: error(lean.unknownIdentifier): Unknown constant `Set.finite_pair`",
-     ".check/Sub_S3336s96.lean:31:6: error: Type mismatch"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -364258,6 +364634,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3348.claim_13": {
@@ -364313,6 +364695,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3348.claim_14": {
@@ -364368,6 +364756,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3348.claim_15": {
@@ -364700,6 +365094,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3348.claim_21": {
@@ -365194,6 +365594,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3348.claim_30": {
@@ -365747,6 +366153,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "Expected type must not contain free variables\n  2 ≠ 1\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+     "Expected type must not contain free variables\n  2 ≠ 0\n\nHint: Use the `+revert` option to automatically clean up and revert free variables",
+     "Expected type must not contain free variables\n  (Audit.A3348.delS (Audit.A3348.twoS (ZMod 5)) [2]).card = 2\n\nHint: Use the `+revert` option to automatically clean up and revert free variables"
+    ]
    }
   },
   "A3348.claim_40": {
@@ -366238,6 +366652,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3348.claim_49": {
@@ -366671,6 +367091,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3348.claim_57": {
@@ -366728,11 +367154,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "Unknown constant `Finite.fintype`",
-     "unsolved goals\nhfalse1 : ¬Audit.A3348s57.claim_1\nthis✝ : Fact (Nat.Prime 2)\nthis : Fintype (GaloisField 2 3)\n⊢ Fintype.card (GaloisField 2 3) = 8",
-     "unsolved goals\nhfalse1 : ¬Audit.A3348s57.claim_1\nthis✝ : Fact (Nat.Prime 2)\nthis : Fintype (GaloisField 2 3)\nhcard : Fintype.card (GaloisField 2 3) = 8\nh : Audit.A3348.claim_57\n⊢ 3 ≤ 8"
+     "结构不等价早停转 differ：claim_57 requires `2 ≤ c` (allowing c=2), while claim_1 requires `c ≥ 3` (excluding c=2), making claim_1 strictly weaker in its hypothesis range.",
+     "unsolved goals\nh : Audit.A3348s57.claim_1\nhh : 3 * Nat.choose 7 2 * Nat.choose 7 3 ≤ (2 * Nat.choose 7 2) ^ 2\n⊢ False",
+     "`simp` made no progress"
     ]
    }
   },
@@ -366791,11 +367217,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "failed to synthesize instance of type class\n  Fintype (GaloisField 2 3)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
-     "failed to synthesize instance of type class\n  Fintype (GaloisField 2 3)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
-     "failed to synthesize instance of type class\n  Fintype (GaloisField 2 3)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command."
+     "结构不等价早停转 differ：`Audit.A3348.claim_58` requires `c ≤ Fintype.card F` and `2*k ≤ Fintype.card F-c` and uses `(k-(c-2)+i).choose k`, whereas `Audit.A3348s58.claim_1` requires `j ≤ k` and uses `(k+c-2-i).choose (c-2)`.",
+     "failed to synthesize instance of type class\n  Fintype (GaloisField 2 4)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
+     "unsolved goals\nthis : Fact (Nat.Prime 2)\n⊢ sorry () = 16"
     ]
    }
   },
@@ -368213,9 +368639,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "Unknown constant `Fintype.card_subtype_add_card_subtype_compl`",
-     "Application type mismatch: The argument\n  hi1\nhas type\n  2 = 1\nbut is expected to have type\n  1 = 2\nin the application\n  h12 hi1",
-     "Application type mismatch: The argument\n  hi1\nhas type\n  3 = 1\nbut is expected to have type\n  1 = 3\nin the application\n  h13 hi1"
+     "模型出错：The read operation timed out"
     ]
    }
   },
@@ -369967,11 +370391,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     ".check/Sub_S3351s3.lean:22:14: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
-     ".check/Sub_S3351s3.lean:35:48: error: Type mismatch",
-     ".check/Sub_S3351s3.lean:62:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+     ".check/Sub_S3351s3.lean:14:41: error: Application type mismatch: The argument"
     ]
    }
   },
@@ -370493,9 +370915,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "LSP 检查超时"
     ]
    }
   },
@@ -374630,6 +375052,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3370s6.lean:48:4: error: Tactic `apply` failed: could not unify the conclusion of `eq_univ_iff_forall.mpr`",
+     ".check/Sub_S3370s6.lean:104:64: error: unsolved goals",
+     ".check/Sub_S3370s6.lean:129:57: error: unsolved goals"
+    ]
    }
   },
   "A3370.claim_7": {
@@ -374694,7 +375124,10 @@
     ]
    },
    "ai_equiv": {
-    "tries": 0
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3370.claim_8": {
@@ -374756,7 +375189,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3370.claim_9": {
@@ -374859,6 +375295,14 @@
     "errors": [
      "Invalid field `val`: The environment does not contain `Nat.val`, so it is not possible to project the field `val` from an expression\n  ↑w\nof type `ℕ`"
     ]
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3370s10.lean:181:12: error: unexpected identifier; expected ':='",
+     ".check/Sub_S3370s10.lean:58:12: error: No goals to be solved",
+     ".check/Sub_S3370s10.lean:100:6: error: No goals to be solved"
+    ]
    }
   },
   "A3370.claim_11": {
@@ -374918,6 +375362,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3370.claim_12": {
@@ -375262,6 +375712,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3370s21.lean:25:10: error: linarith failed to find a contradiction",
+     ".check/Sub_S3370s21.lean:36:4: error: No goals to be solved",
+     ".check/Sub_S3370s21.lean:42:4: error: No goals to be solved"
+    ]
    }
   },
   "A3370.claim_22": {
@@ -376946,10 +377404,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "unsolved goals\nh : Audit.A3374.claim_25\nhpath : Audit.A3374.sgPath 0 0\nh2 :\n  have G := Audit.A3374.sgCartesian 0 0;\n  have y := fun p => 2 * (2 + Audit.A3374.sgPC p.1 + Audit.A3374.sgPC p.2);\n  Audit.A3374.sgBalanced G ∧\n    G = Matrix.kroneckerMap (fun x1 x2 => x1 * x2) 0 1 + Matrix.kroneckerMap (",
-     "Application type mismatch: The argument\n  hLap\nhas type\n  0 = 4 • 1 - (0 + 0 + 0).kronecker 1 - Matrix.kronecker 1 (0 + 0 + 0) ∧\n    (∀ (i j : ℕ),\n        1 ≤ i →\n          i ≤ 1 → 1 ≤ j → j ≤ 1 → 0 = 2 * (Real.cos (Real.pi * ↑i / (↑1 + 1)) + Real.cos (Real.pi * ↑j / (↑1 + 1)))) ∧\n      0 =\n        "
+     "Application type mismatch: The argument\n  0\nhas type\n  Matrix (Fin 1) (Fin 1) ℝ\nbut is expected to have type\n  Matrix (Fin 1 × Fin 1) (Fin 1 × Fin 1) ℝ\nin the application\n  h 1 1 0 0 0 0 0 0 0 0 0 0",
+     "unsolved goals\nhnot1 : ¬Audit.A3374s25.claim_1\nh : Audit.A3374.claim_25\nA : Matrix (Fin 1) (Fin 1) ℝ := 0\nhA : Audit.A3374.sgPath A 0\nleft✝⁶ : Audit.A3374.sgBalanced (Audit.A3374.sgCartesian A A)\nleft✝⁵ :\n  Audit.A3374.sgCartesian A A =\n    Matrix.kroneckerMap (fun x1 x2 => x1 * x2) A 1 + Matrix.kro",
+     "Application type mismatch: The argument\n  h\nhas type\n  Audit.A3374.claim_25\nbut is expected to have type\n  Audit.A3374s25.claim_1\nin the application\n  hnot1 h"
     ]
    }
   },
@@ -384615,7 +385074,15 @@
      "at": "2026-12-14T01:22:11Z"
     }
    ],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A3381s2.claim_1",
+     "user": "desk-ai",
+     "issue": 3381,
+     "module": "Sub.S3381s2",
+     "at": "2026-12-14T05:06:59Z"
+    }
+   ],
    "reports": [],
    "result": {
     "kind": "refute",
@@ -384651,10 +385118,8 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
-    "errors": [
-     "模型出错：已到本轮时长上限"
-    ]
+    "tries": 1,
+    "errors": []
    }
   },
   "A3381.claim_3": {
@@ -384737,9 +385202,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "synthesized type class instance is not definitionally equal to expression inferred by typing rules, synthesized\n  @Subtype.fintype (Fin 3 → Fin q) (fun f => ∀ (a b : Fin 3), ⊥.Adj a b → f a ≠ f b)\n    (fun a =>\n      @Nat.decidableForallFin 3 (fun a_1 => ∀ (b : Fin 3), ⊥.Adj a_1 b → a a_1 ≠ a b) fun"
+     "结构不等价早停转 differ：claim_4 asserts '∀ v G c, (c represents the chromatic polynomial of G) → StrictChrom v c' (a conditional), while claim_1 asserts '∀ D, SignAlternating ∧ LogConcave ∧ NoInternalZeros' unconditionally with no hypothesis li",
+     "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nV : Type\n⊢ Std.Symm fun x x_1 => False",
+     "Invalid `⟨...⟩` notation: The expected type `Fin 2 → Fin q` is not an inductive type\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor"
     ]
    }
   },
@@ -390487,6 +390954,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3391.claim_13": {
@@ -390821,6 +391294,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3391.claim_19": {
@@ -391234,6 +391713,14 @@
    "frozen_at": "2026-12-14T01:22:11Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3394s1.lean:25:28: error(lean.unknownIdentifier): Unknown identifier `addOrderOf_eq_one_iff.mp`",
+     ".check/Sub_S3394s1.lean:44:47: error: Application type mismatch: The argument",
+     ".check/Sub_S3394s1.lean:58:49: error: Application type mismatch: The argument"
+    ]
    }
   },
   "A3394.claim_2": {
@@ -391409,6 +391896,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3394.claim_5": {
@@ -391468,6 +391961,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3394.claim_6": {
@@ -391585,6 +392084,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3394s7.lean:25:27: error: Function expected at",
+     ".check/Sub_S3394s7.lean:25:56: error: Application type mismatch: The argument",
+     ".check/Sub_S3394s7.lean:83:27: error: Function expected at"
+    ]
    }
   },
   "A3394.claim_8": {
@@ -394203,9 +394710,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     ".check/Sub_S3410s4.lean:11:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
-     ".check/Sub_S3410s4.lean:13:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'Real.decidableLE', which is 'noncomputable'",
-     ".check/Sub_S3410s4.lean:15:4: error(lean.dependsOnNoncomputable): failed to compile definition, consider marking it as 'noncomputable' because it depends on 'fcA', which is 'noncomputable'"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -394401,9 +394906,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     ".check/Sub_S3410s8.lean:25:4: error: Type mismatch"
+     "结构不等价早停转 differ：In claim_1, SequentialPeriodWellDefined w is defined as exactly (w.head? = some 2 ∧ w.getLast? = some 2), so the biconditional is a tautology P↔P; in claim_8, the left side is Integrable (seqPeriodIntegrand w), a non-tri",
+     "正文里要有 theorem solution : <目标> := …"
     ]
    }
   },
@@ -395826,7 +396332,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "回复里没有 Lean 代码块"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -396504,9 +397010,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "Unknown identifier `div_lt_div_iff`",
-     "linarith failed to find a contradiction\ncase inr.h1\ncoeff_eq :\n  ∀ (n : ℕ),\n    (2 * n).choose n * ∑ j ∈ Finset.range (n + 1), n.choose j ^ 2 * (2 * j).choose j * (2 * n - 2 * j).choose (n - j) =\n      Audit.A3420s18.lattice_coefficient n\ntsum_eq :\n  ∀ (z : ℝ),\n    ∑' (n : ℕ),\n        ↑((2 * n).choo",
-     "Type mismatch\n  h1\nhas type\n  |z| < 1 / 8 →\n    1 / Real.pi ^ 4 *\n        ∫ (x1 : ℝ) (x2 : ℝ) (x3 : ℝ) (x4 : ℝ) in 0..Real.pi,\n          1 /\n            (1 -\n              z *\n                (Real.cos x1 * Real.cos x2 * Real.cos x3 * Real.cos x4 +\n                  Real.sin x1 * Real.sin x2 * Real."
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -397645,11 +398149,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     ".check/Sub_S3422s1.lean:55:32: error: don't know how to synthesize implicit argument `s`",
-     ".check/Sub_S3422s1.lean:55:45: error: don't know how to synthesize placeholder for argument `s`",
-     ".check/Sub_S3422s1.lean:96:8: error: Tactic `apply` failed: could not unify the conclusion of `@Subtype.ext`"
+     "结构不等价早停转 differ：Audit.A3422.claim_1 quantifies over groups with `[IsTopologicalGroup G]`, whereas Audit.A3422s1.claim_1 omits that hypothesis; moreover A3422's `ExtremelyAmenable` requires `[Nonempty X]`, while A3422s1's definition does",
+     ".check/Sub_S3422s1.lean:13:18: error(lean.unknownIdentifier): Unknown identifier `G`",
+     ".check/Sub_S3422s1.lean:13:41: error: Missing cases:"
     ]
    }
   },
@@ -397979,11 +398483,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     ".check/Sub_S3422s9.lean:13:9: error(lean.unknownIdentifier): Unknown constant `FirstOrder.Language.ordering`",
-     ".check/Sub_S3422s9.lean:16:42: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
-     ".check/Sub_S3422s9.lean:18:28: error(lean.unknownIdentifier): Unknown constant `FirstOrder.Language.ordering`"
+     "结构不等价早停转 differ：Audit.A3422.claim_9 requires `LΘ` to be an actual language with `HasFiniteRelSignature LΘ`, whereas Audit.A3422s9.claim_1 quantifies over an arbitrary `RelTheta : (n : ℕ) → ((Fin n → D) → Prop)` with an unrelated `hTheta",
+     ".check/Sub_S3422s9.lean:15:2: error: `relMap` is not a field of structure `FirstOrder.Language.Structure`",
+     ".check/Sub_S3422s9.lean:13:39: error: could not synthesize default value for field 'RelMap' of 'FirstOrder.Language.Structure' using tactics"
     ]
    }
   },
@@ -398067,9 +398571,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     ".check/Sub_S3422s11.lean:32:16: error: Invalid `⟨...⟩` notation: The expected type of this term could not be determined",
+     ".check/Sub_S3422s11.lean:37:13: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+     ".check/Sub_S3422s11.lean:44:13: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
     ]
    }
   },
@@ -398185,6 +398691,14 @@
    "frozen_at": "2026-12-14T01:22:11Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "Application type mismatch: The argument\n  ha\nhas type\n  Rel n a\nbut is expected to have type\n  Rel n (⇑α ∘ ⇑α.symm ∘ a)\nin the application\n  (hA n (⇑α.symm ∘ a)).mpr ha",
+     "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  ⇑α ∘ ⇑α.symm ∘ a\nin the target expression\n  Rel n (⇑α.symm ∘ a)\n\ncase mp.mp.right\nh : Audit.A3422.claim_13\nD : Type\nRel : (n : ℕ) → (Fin n → D) → Prop\nα : D ≃ D\nhA : Audit.A3422s13.IsAutFor Rel α\nn : ℕ\na : Fin n → D\nha : Rel n a\nh1",
+     "Application type mismatch: The argument\n  hR\nhas type\n  FirstOrder.Language.Structure.RelMap R a\nbut is expected to have type\n  FirstOrder.Language.Structure.RelMap R (⇑e ∘ a)\nin the application\n  (FirstOrder.Language.Equiv.map_rel e R a).mp hR"
+    ]
    }
   },
   "A3422.claim_14": {
@@ -398301,6 +398815,12 @@
    "frozen_at": "2026-12-14T01:22:11Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3422.claim_16": {
@@ -400972,7 +401492,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "禁止使用 sorry"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -401249,9 +401769,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "failed to synthesize instance of type class\n  Fintype (GaloisField 3 4)\n\nHint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.",
-     "Unknown constant `GaloisField.charP`",
-     "Unknown constant `ZMod.field`"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -401636,11 +402154,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "Unknown constant `isPrimePow_nat_iff.mpr`",
-     "numerals are data in Lean, but the expected type is a proposition\n  ∃ e, 1 ≤ e ∧ 2 ^ e = 2 : Prop",
-     "Invalid `⟨...⟩` notation: The expected type `(Nat.succ 1).le 4` has more than one constructor\n\nNote: This notation can only be used when the expected type is an inductive type with a single constructor"
+     "Application type mismatch: The argument\n  Nat.prime_two\nhas type\n  Nat.Prime 2\nbut is expected to have type\n  Prime 2\nin the application\n  And.intro Nat.prime_two"
     ]
    }
   },
@@ -402537,7 +403053,15 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A3308.claim_15",
+     "user": "desk-ai",
+     "issue": 3308,
+     "module": "Sub.S3308s15",
+     "at": "2026-12-14T05:06:59Z"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -405716,7 +406240,15 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A3306.claim_41",
+     "user": "desk-ai",
+     "issue": 3306,
+     "module": "Sub.S3306s41",
+     "at": "2026-12-14T05:06:59Z"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -406420,7 +406952,15 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A3319.claim_6",
+     "user": "desk-ai",
+     "issue": 3319,
+     "module": "Sub.S3319s6",
+     "at": "2026-12-14T05:06:59Z"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -406644,7 +407184,15 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A3264.claim_1",
+     "user": "desk-ai",
+     "issue": 3264,
+     "module": "Sub.S3264s1",
+     "at": "2026-12-14T05:06:59Z"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -409506,7 +410054,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "没有可用的模型"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -410202,6 +410750,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3442.claim_3": {
@@ -411067,6 +411621,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3442.claim_20": {
@@ -411272,6 +411832,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3442.claim_27": {
@@ -411327,6 +411893,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3442.claim_28": {
@@ -411688,6 +412260,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3443.claim_2": {
@@ -411797,9 +412375,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     ".check/Sub_S3443s4.lean:14:25: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
-     ".check/Sub_S3443s4.lean:14:41: error: Expected type must not contain metavariables",
-     ".check/Sub_S3443s4.lean:51:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -411857,9 +412433,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "结构不等价早停转 differ：claim_5 requires hypotheses `1 < n`, `1 < N`, and `k < N`, while claim_1 uses the weaker `0 < n`, `0 < N`, and imposes NO bound on k.",
+     "禁止使用 sorry"
     ]
    }
   },
@@ -411975,9 +412552,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     ".check/Sub_S3443s7.lean:12:63: error: Application type mismatch: The argument",
+     ".check/Sub_S3443s7.lean:13:31: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Units.mk` has 4 explicit field, but only 2 were provided",
+     ".check/Sub_S3443s7.lean:12:19: error: Application type mismatch: The argument"
     ]
    }
   },
@@ -412184,6 +412763,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3443.claim_15": {
@@ -412240,9 +412825,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     ".check/Sub_S3443s15.lean:14:24: error: `simp` made no progress",
+     ".check/Sub_S3443s15.lean:16:4: error: `simp` made no progress"
     ]
    }
   },
@@ -412298,6 +412884,14 @@
    "frozen_at": "2026-12-14T01:49:37Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3443s16.lean:14:78: error: unexpected identifier; expected '}'",
+     ".check/Sub_S3443s16.lean:14:11: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Exists.intro` has 2 explicit field, but only 1 was provided",
+     ".check/Sub_S3443s16.lean:14:12: error: Fields missing: `minimumDistance`, `distribution`"
+    ]
    }
   },
   "A3443.claim_17": {
@@ -412486,6 +413080,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3443.claim_21": {
@@ -412541,6 +413141,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3443.claim_22": {
@@ -412596,6 +413202,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3443s22.lean:15:48: error: Invalid argument name `G` for function `IsCyclic.exists_generator`",
+     ".check/Sub_S3443s22.lean:15:11: error: Tactic `rcases` failed: `x✝ : ?m.32` is not an inductive datatype",
+     ".check/Sub_S3443s22.lean:55:50: error: Invalid argument name `G` for function `IsCyclic.exists_generator`"
+    ]
    }
   },
   "A3443.claim_23": {
@@ -412676,6 +413290,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3443.claim_25": {
@@ -412839,6 +413459,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3443s27.lean:16:37: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
    }
   },
   "A3443.claim_28": {
@@ -412948,6 +413574,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3443.claim_30": {
@@ -413005,9 +413637,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     ".check/Sub_S3443s30.lean:23:46: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
     ]
    }
   },
@@ -416168,7 +416800,12 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0
+    "tries": 1,
+    "errors": [
+     "unsolved goals\ncase mp.refine_1\n_h4 : Audit.A3451.claim_4\nS : Audit.A3451s4.RMSyn\nL M N : Audit.A3451s4.LeftE S\nr : S.Hom S.R S.R\n⊢ S.comp (S.tensorHom (S.tensorHom (L.act r) (S.idHom M.obj)) (S.idHom N.obj)) (S.gamma L.obj M.obj N.obj) =\n    S.comp (S.gamma L.obj M.obj N.obj) (S.tensorHom (L.act r)",
+     "unsolved goals\ncase mp.refine_2\n_h4 : Audit.A3451.claim_4\nS : Audit.A3451s4.RMSyn\nL M N : Audit.A3451s4.LeftE S\nr : S.Hom S.R S.R\n⊢ S.comp (S.tensorHom (S.tensorHom (S.idHom L.obj) (M.act r)) (S.idHom N.obj)) (S.gamma L.obj M.obj N.obj) =\n    S.comp (S.gamma L.obj M.obj N.obj) (S.tensorHom (S.idHom ",
+     "unsolved goals\ncase mp.refine_3\n_h4 : Audit.A3451.claim_4\nS : Audit.A3451s4.RMSyn\nL M N : Audit.A3451s4.LeftE S\nr : S.Hom S.R S.R\n⊢ S.comp (S.tensorHom (S.idHom (S.tens L.obj M.obj)) (N.act r)) (S.gamma L.obj M.obj N.obj) =\n    S.comp (S.gamma L.obj M.obj N.obj) (S.tensorHom (S.idHom L.obj) (S.tenso"
+    ]
    }
   },
   "A3451.claim_5": {
@@ -416402,7 +417039,10 @@
     ]
    },
    "ai_equiv": {
-    "tries": 0
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3451.claim_9": {
@@ -416515,7 +417155,12 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3451s10.lean:36:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     ".check/Sub_S3451s10.lean:49:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     ".check/Sub_S3451s10.lean:51:12: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+    ]
    }
   },
   "A3451.claim_11": {
@@ -417203,6 +417848,14 @@
     "errors": [
      "模型出错：已到本轮时长上限"
     ]
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3454s1.lean:36:21: error: Application type mismatch: The argument",
+     ".check/Sub_S3454s1.lean:56:43: error: Application type mismatch: The argument",
+     ".check/Sub_S3454s1.lean:61:17: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
+    ]
    }
   },
   "A3454.claim_2": {
@@ -417709,6 +418362,12 @@
     "errors": [
      "模型出错：已到本轮时长上限"
     ]
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3454.claim_11": {
@@ -417763,6 +418422,12 @@
    "frozen_at": "2026-12-14T02:16:55Z",
    "ai_second": {
     "tries": 2,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
+   },
+   "ai_equiv": {
+    "tries": 0,
     "errors": [
      "模型出错：已到本轮时长上限"
     ]
@@ -417821,6 +418486,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3454.claim_13": {
@@ -418909,9 +419580,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "回复里没有 Lean 代码块"
     ]
    }
   },
@@ -419046,7 +419717,7 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
      "禁止使用 sorry"
     ]
@@ -420220,7 +420891,15 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A3381.claim_2",
+     "user": "desk-ai",
+     "issue": 3381,
+     "module": "Sub.S3381s2",
+     "at": "2026-12-14T05:06:59Z"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -420526,7 +421205,15 @@
    "plain": "",
    "status": "second",
    "reviews": [],
-   "equiv": [],
+   "equiv": [
+    {
+     "other": "A3313.claim_65",
+     "user": "desk-ai",
+     "issue": 3313,
+     "module": "Sub.S3313s65",
+     "at": "2026-12-14T05:06:59Z"
+    }
+   ],
    "reports": [],
    "result": null
   },
@@ -420649,9 +421336,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     ".check/Sub_S3461s1.lean:70:11: error: Tactic `cases` failed with a nested error:"
+     "结构不等价早停转 differ：In A3461 the graph is on existentially-quantified `Fin n` (vertex count independent of k) with g,t required to be actual MinimumSize values of Dominates and TotalDominates∘Prism, while in A3461s1 the graph is forced onto",
+     ".check/Sub_S3461s1.lean:13:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+     ".check/Sub_S3461s1.lean:25:49: error(lean.unknownIdentifier): Unknown identifier `one`"
     ]
    }
   },
@@ -421180,9 +421869,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     "LSP 检查超时"
+     "结构不等价早停转 differ：claim_10 asserts existence of a total dominating set of size 4k+1 (i.e. TotalDominationNumber ≤ 4k+1), while claim_1 asserts TotalDominationNumber = 2*DominationNumber − 1 = 4k+1 (an equality requiring both upper AND low",
+     "不允许 import Audit.A346s10（只能 Mathlib 和本题给出的 Audit 模块）"
     ]
    }
   },
@@ -421633,9 +422323,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     ".check/Sub_S3461s19.lean:12:20: error: Type mismatch",
-     ".check/Sub_S3461s19.lean:22:24: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
-     ".check/Sub_S3461s19.lean:25:26: error: Tactic `subst` failed: invalid equality proof, it is not of the form (x = t) or (t = x)"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -422164,9 +422852,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     ".check/Sub_S3465s6.lean:16:34: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+     ".check/Sub_S3465s6.lean:24:79: error: unsolved goals",
+     ".check/Sub_S3465s6.lean:55:6: error: Type mismatch: After simplification, term"
     ]
    }
   },
@@ -422549,11 +423239,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     ".check/Sub_S3465s15.lean:16:6: error: Tactic `tauto` failed",
-     ".check/Sub_S3465s15.lean:24:11: error: Invalid `⟨...⟩` notation: The expected type `∀ (u v : α), G.Reachable u v` is not an inductive type",
-     ".check/Sub_S3465s15.lean:24:11: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+     ".check/Sub_S3465s15.lean:17:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+     ".check/Sub_S3465s15.lean:24:10: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
+     ".check/Sub_S3465s15.lean:38:9: error: Invalid `⟨...⟩` notation: The expected type `∀ (u v : β), G.Reachable u v` is not an inductive type"
     ]
    }
   },
@@ -423017,9 +423707,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     "Type mismatch\n  fun x => 1\nhas type\n  (x : ?m.3) → ?m.6 x\nbut is expected to have type\n  EuclideanSpace ℝ (Fin 1)",
-     "unsolved goals\n⊢ ¬-1 = 1",
-     "unsolved goals\n⊢ 1 - 2 * (sorry ()).ofLp 0 = -1"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -423122,9 +423810,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     "禁止使用 sorry"
+     "failed to synthesize\n  Nonempty { α // α * (2 * 0 - 1) ≤ 0 }\n\nHint: Additional diagnostic information may be available using the `set_option diagnostics true` command.",
+     "Application type mismatch: The argument\n  hstrict\nhas type\n  Audit.A3471s4.Hfun φ 0 < Audit.A3471s4.Hminus φ 0\nbut is expected to have type\n  Audit.A3471s4.Hminus φ 0 < Audit.A3471s4.Hfun φ 0\nin the application\n  not_lt_of_ge hle hstrict",
+     "Application type mismatch: The argument\n  hstrict\nhas type\n  Audit.A3471.optCondRisk φ 0 < Audit.A3471.optCondRiskMinus φ 0\nbut is expected to have type\n  Audit.A3471.optCondRiskMinus φ 0 < Audit.A3471.optCondRisk φ 0\nin the application\n  not_lt_of_ge hle hstrict"
     ]
    }
   },
@@ -423277,11 +423967,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "Application type mismatch: The argument\n  Mathlib.Meta.NormNum.isNat_le_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 13))\n    (Mathlib.Meta.NormNum.isNat_ofNat ℝ (Eq.refl 16)) (Eq.refl true)\nhas type\n  13 ≤ 16\nbut is expected to have type\n  0 < ?m.104\nin the application\n  Real.logb_le_logb\n    ",
-     "Unknown identifier `Metric.dist`",
-     "Type mismatch: After simplification, term\n  hdist\n has type\n  edist (Function.update 0 k 1) y ≤ ↑⟨4⁻¹, ⋯⟩\nbut is expected to have type\n  False"
+     "结构不等价早停转 differ：`Audit.A3471.claim_8` bounds `Metric.coveringNumber ... (linearEvalSet d n q a xs)` and requires it to be non-`⊤`, whereas `Audit.A3471s8.claim_1` requires the logarithmic bound for every arbitrary function `Ncover : ℝ →",
+     "unsolved goals\nh : Audit.A3471.claim_8\np q a b : ℝ\nn : ℕ\nNcover : ℝ → ℕ → ℝ\nα β : Type\nnormp : α → ℝ\nnormq : β → ℝ\nx : α\nw : β\nhp : 2 ≤ p\nhq : 1 / p + 1 / q = 1\nhnp : normp x ≤ b\nhnw : normq w ≤ a\nγ : ℝ\nhγ : 0 < γ\n⊢ 0 < a",
+     "unsolved goals\nh : Audit.A3471.claim_8\np q a b : ℝ\nn : ℕ\nNcover : ℝ → ℕ → ℝ\nα β : Type\nnormp : α → ℝ\nnormq : β → ℝ\nx : α\nw : β\nhp : 2 ≤ p\nhq : 1 / p + 1 / q = 1\nhnp : normp x ≤ b\nhnw : normq w ≤ a\nγ : ℝ\nhγ : 0 < γ\n⊢ 0 < b"
     ]
    }
   },
@@ -423347,9 +424037,10 @@
     ]
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "结构不等价早停转 differ：Audit.A3471 requires `μ ({p | ‖p.1‖ ≤ b ∧ (p.2 = 1 ∨ p.2 = -1)}ᶜ) = 0` (along with `0 < b` and `δ < 1`), whereas Audit.A3471s9 instead assumes `∀ᶠ p in ae D, ‖p.1‖ ≤ b` and omits those additional hypotheses.",
+     "禁止使用 sorry"
     ]
    }
   },
@@ -424123,6 +424814,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "禁止使用 sorry"
+    ]
    }
   },
   "A3473.claim_2": {
@@ -424622,6 +425319,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3473.claim_11": {
@@ -424681,6 +425384,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3473.claim_12": {
@@ -424740,6 +425449,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3473.claim_13": {
@@ -424856,9 +425571,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     ".check/Sub_S3473s14.lean:13:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+     ".check/Sub_S3473s14.lean:16:27: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+     ".check/Sub_S3473s14.lean:17:6: error: maximum recursion depth has been reached"
     ]
    }
   },
@@ -424921,9 +425638,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     ".check/Sub_S3473s15.lean:18:52: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern",
+     ".check/Sub_S3473s15.lean:32:17: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
+     ".check/Sub_S3473s15.lean:34:18: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
     ]
    }
   },
@@ -424986,11 +425705,10 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 3,
     "errors": [
-     ".check/Sub_S3473s16.lean:12:10: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
-     ".check/Sub_S3473s16.lean:12:31: error: unsolved goals",
-     ".check/Sub_S3473s16.lean:14:12: error: Application type mismatch: The argument"
+     "结构不等价早停转 differ：`claim_16` requires `weightEnum C = 1 + Polynomial.C (7439796 ^ 12636) + Polynomial.C 373072310 * Polynomial.X ^ 13122 + Polynomial.C 6908382 * Polynomial.X ^ 13608`, whereas `claim_1` requires `enum2 π = 1 + (7439796 : ",
+     "回复里没有 Lean 代码块"
     ]
    }
   },
@@ -425053,9 +425771,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     ".check/Sub_S3473s17.lean:9:8: error: (kernel) invalid declaration, it uses unsafe declaration 'unsafeCast'"
     ]
    }
   },
@@ -425198,9 +425916,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 2,
+    "tries": 3,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "结构不等价早停转 differ：Audit.A3473.claim_20 requires `D := dualCode (codeC (p := 3) 7 6 pi)` to have finrank 14 and the biconditional `c ∈ D ↔ g ∣ polyOfVec c`, whereas Audit.A3473s20.claim_1 merely existentially quantifies arbitrary `C, D` sa",
+     ".check/Sub_S3473s20.lean:13:16: error: `simp` made no progress",
+     ".check/Sub_S3473s20.lean:14:14: error(lean.unknownIdentifier): Unknown identifier `codeC`"
     ]
    }
   },
@@ -425884,9 +426604,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "Tactic `rewrite` failed: Did not find an occurrence of the pattern\n  {x | (fun x => 0) (x + 0) - 0 * (fun x => 0) x = 0}\nin the target expression\n  {x | (fun x => 0) (x + 0) - 0 * (fun x => 0) x = 0}.card = 2\n\nh : Audit.A3475.claim_5\nh2 :\n  Audit.A3475.cDiffUniformity (fun x => x) 0 = 1 →\n    (∀ (a ",
+     "Application type mismatch: The argument\n  hcon\nhas type\n  ZMod 2\nof sort `Type` but is expected to have type\n  ∀ (a y : ZMod 2),\n    (fun x => x) ((fun a x => x - a) a (y + 1) + a) - 0 * (fun x => x) ((fun a x => x - a) a (y + 1)) =\n      (fun x => x) ((fun a x => x - a) a y + a) - 0 * (fun x => x) ",
+     "Tactic `decide` failed to reduce\n  @decide (Nat.card (ZMod 2) = 2 ^ 1) (instDecidableEqNat (Nat.card (ZMod 2)) (2 ^ 1))\nto `true` or `false`.\n\nAfter unfolding the instances `instDecidableEqNat`, `Classical.propDecidable`, and `Nat.decEq`, reduction got stuck at\n  (Nat.card (ZMod 2)).beq (2 ^ 1)"
     ]
    }
   },
@@ -426419,9 +427141,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "LSP 检查超时"
     ]
    }
   },
@@ -432877,9 +433599,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "禁止使用 sorry"
     ]
    }
   },
@@ -433236,11 +433958,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 1,
+    "tries": 2,
     "errors": [
-     ".check/Sub_S3489s26.lean:14:75: error: unsolved goals",
-     ".check/Sub_S3489s26.lean:18:9: error(lean.synthInstanceFailed): failed to synthesize instance of type class",
-     ".check/Sub_S3489s26.lean:19:12: error(lean.synthInstanceFailed): failed to synthesize instance of type class"
+     ".check/Sub_S3489s26.lean:32:59: error: Type mismatch"
     ]
    }
   },
@@ -433299,9 +434019,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "set_option 只允许 maxHeartbeats / maxRecDepth / synthInstance.* 加 in"
     ]
    }
   },
@@ -434777,6 +435497,13 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     ".check/Sub_S3492s4.lean:21:2: error: No goals to be solved",
+     ".check/Sub_S3492s4.lean:24:21: error: Application type mismatch: The argument"
+    ]
    }
   },
   "A3492.claim_5": {
@@ -434836,6 +435563,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "禁止使用 sorry"
+    ]
    }
   },
   "A3492.claim_6": {
@@ -435007,9 +435740,9 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     "typeclass instance problem is stuck\n  LinearOrder ?m.72\n\nNote: Lean will not try to resolve this typeclass instance problem because the type argument to `LinearOrder` is a metavariable. This argument must be fully determined before Lean will try to resolve the typeclass.\n\nHint: Adding type annotatio"
     ]
    }
   },
@@ -435165,6 +435898,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "Unknown constant `Finset.exists_maximal_wrt`",
+     "Tactic `rcases` failed: `x✝ : ?m.27` is not an inductive datatype",
+     "Unknown constant `Finset.exists_maximal_wrt`"
+    ]
    }
   },
   "A3492.claim_12": {
@@ -435319,6 +436060,14 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "Application type mismatch: The argument\n  hc\nhas type\n  1 < S 0\nbut is expected to have type\n  S 0 < ↑1\nin the application\n  le_of_lt hc",
+     "Type mismatch\n  hij\nhas type\n  i < j\nbut is expected to have type\n  (fun x => 0) i < (fun x => 0) j",
+     "unsolved goals\nh : Audit.A3492.claim_14\nn k : ℕ\ngamma epsilon : ℝ\nell : Audit.A3492s14.LossFunction\nS : ℝ → ℝ\nhn : 0 < n\nhk : 0 < k\nhgamma : 0 < gamma\nhepsilon : 0 ≤ epsilon\nhspread : Audit.A3492s14.SpreadBounded ell S\nhconcave : Audit.A3492s14.ConcaveFn S\ncr : ℝ\nhcr : cr ≥ 0\nh0 :\n  S 0 ≤ ↑1 → ∀ (A "
+    ]
    }
   },
   "A3492.claim_15": {
@@ -435860,9 +436609,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     ".check/Sub_S3491s7.lean:17:29: error(lean.unknownIdentifier): Unknown identifier `hB`",
+     ".check/Sub_S3491s7.lean:20:23: error: Application type mismatch: The argument",
+     ".check/Sub_S3491s7.lean:20:29: error: unsolved goals"
     ]
    }
   },
@@ -435921,9 +436672,11 @@
     "tries": 1
    },
    "ai_equiv": {
-    "tries": 0,
+    "tries": 1,
     "errors": [
-     "模型出错：已到本轮时长上限"
+     ".check/Sub_S3491s8.lean:16:26: error: Application type mismatch: The argument",
+     ".check/Sub_S3491s8.lean:17:48: error: Application type mismatch: The argument",
+     ".check/Sub_S3491s8.lean:23:26: error: Application type mismatch: The argument"
     ]
    }
   },
@@ -436091,9 +436844,7 @@
    "ai_equiv": {
     "tries": 1,
     "errors": [
-     ".check/Sub_S3491s11.lean:15:20: error: Insufficient number of fields for `⟨...⟩` constructor: Constructor `Audit.A3491s11.BohrSet.mk` has 5 explicit field, but only 2 were provided",
-     ".check/Sub_S3491s11.lean:15:21: error: Invalid `⟨...⟩` notation: The expected type `ZMod 1 → Prop` is not an inductive type",
-     ".check/Sub_S3491s11.lean:15:42: error: type class instance expected"
+     "模型出错：已到本轮时长上限"
     ]
    }
   },
@@ -437890,6 +438641,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3496.claim_20": {
@@ -438453,6 +439210,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3496.claim_33": {
@@ -439207,6 +439970,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3496.claim_50": {
@@ -439262,6 +440031,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3471s9.claim_1": {
@@ -441208,6 +441983,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3504.claim_3": {
@@ -441432,6 +442213,12 @@
    "frozen_at": "2026-12-14T04:32:48Z",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3504.claim_7": {
@@ -441596,7 +442383,10 @@
     }
    },
    "frozen_at": "2026-12-14T04:32:48Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A3505.claim_2": {
    "id": "A3505.claim_2",
@@ -441648,7 +442438,10 @@
     }
    },
    "frozen_at": "2026-12-14T04:32:48Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A3505.claim_3": {
    "id": "A3505.claim_3",
@@ -442551,7 +443344,10 @@
     }
    },
    "frozen_at": "2026-12-14T04:32:48Z",
-   "severity": "实质性"
+   "severity": "实质性",
+   "ai_second": {
+    "tries": 1
+   }
   },
   "A3505.claim_24": {
    "id": "A3505.claim_24",
@@ -445330,6 +446126,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3509.claim_10": {
@@ -445385,6 +446187,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3513.claim_1": {
@@ -445695,6 +446503,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 1,
+    "errors": [
+     "LSP 检查超时"
+    ]
    }
   },
   "A3513.claim_7": {
@@ -445750,6 +446564,12 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
+   },
+   "ai_equiv": {
+    "tries": 0,
+    "errors": [
+     "模型出错：已到本轮时长上限"
+    ]
    }
   },
   "A3513.claim_8": {
@@ -458341,6 +459161,76 @@
    "user": "desk-ai",
    "label": "Conjecture",
    "original": "Conjecture For any $q$ and $n\\ge 5,{\\cal O}_{n}{(q)}= {\\cal T}_{n}{(q)}.$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3070s9.claim_1": {
+   "id": "A3070s9.claim_1",
+   "form": "A3070s9",
+   "paper": "1306.5809",
+   "user": "desk-ai",
+   "label": "Theorem 5.4",
+   "original": "Theorem. If $q=2$ and $\\gcd(n_1, n_2)=1$, then the weight distribution of the cyclic code $\\mathcal C_{(q, m, n_1, n_2, 1)}$ is given by Table 4.\n\nTable 4. Weight distribution of $\\mathcal C_{(q, m,n_1, n_2, 1)}$ when $N_1 \\mid N_0$ and $N_2 \\mid N_0$.\nWeight | Frequency\n$0$ | $1$\n$n_1n_2$ | $1$\n$\\frac {n_1n_2} 2 -\\frac {n_1} 2 \\eta_k^{(N_2, r)}$ | $\\frac {r-1} {N_2}(0\\leq k \\leq N_2-1)$\n$\\frac {n_1n_2} 2 +\\frac {n_1} 2 \\eta_k^{(N_2, r)}$ | $\\frac {r-1} {N_2}(0\\leq k \\leq N_2-1)$\n$\\frac {n_1n_2} 2 -\\frac {n_2} 2 \\eta_j^{(N_1, r)}$ | $\\frac {r-1} {N_1}(0\\leq j \\leq N_1-1)$\n$\\frac {n_1n_2} 2 +\\frac {n_2} 2 \\eta_j^{(N_1, r)}$ | $\\frac {r-1} {N_1}(0\\leq j \\leq N_1-1)$\n$\\frac {n_1n_2} 2 -\\frac 1 2 \\eta_j^{(N_1, r)}\\eta_k^{(N_2, r)}$ | $\\frac {r-1} {N_2}(\\begin{array}{c} 0\\leq j \\leq N_1-1 \\\\ 0\\leq k \\leq N_2-1\\end{array})$\n$\\frac {n_1n_2} 2 +\\frac 1 2 \\eta_j^{(N_1, r)}\\eta_k^{(N_2, r)}$ | $\\frac {r-1} {N_2}(\\begin{array}{c} 0\\leq j \\leq N_1-1 \\\\ 0\\leq k \\leq N_2-1\\end{array})$",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2924s10.claim_1": {
+   "id": "A2924s10.claim_1",
+   "form": "A2924s10",
+   "paper": "1711.00429",
+   "user": "desk-ai",
+   "label": "Theorem 5 (Rödl, cited as printed on p. 4)",
+   "original": "Fix $\\epsilon>0$, $r\\in \\mathbb N$, the following holds for sufficiently large $n$ and $d$.\\nLet $\\mathcal{H}$ be an $r$-uniform, $d$-regular, $n$-vertex hypergraph with every pair of vertices $u,v$ having $d(u,v)\\leq o(n)$. Then $\\mathcal H$ has a matching with $(1-\\epsilon)n/r$ edges.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3505s1.claim_1": {
+   "id": "A3505s1.claim_1",
+   "form": "A3505s1",
+   "paper": "1301.0369",
+   "user": "desk-ai",
+   "label": "Theorem 3.2 (n-isometry), as printed",
+   "original": "Theorem 3.2 (n-isometry). For any $\\lambda,\\mu\\in F_q^*$, the following three statements are equivalent to each other: (i) $\\lambda\\cong_n\\mu$. (ii) $\\langle\\lambda,\\xi^n\\rangle=\\langle\\mu,\\xi^n\\rangle$, where $\\langle\\lambda,\\xi^n\\rangle$ denotes the subgroup of $F_q^*$ generated by $\\lambda$ and $\\xi^n$. (iii) There is a positive integer $k<n$ with $\\gcd(k,n)=1$ and an element $a\\in F_q^*$ such that $a^n\\lambda=\\mu^k$ and the following map $\\varphi_{a}: F_q[X]/\\langle X^n-\\mu^k\\rangle \\longrightarrow F_q[X]/\\langle X^n-\\lambda\\rangle$, which maps any element $f(X)+\\langle X^n-\\mu^k\\rangle$ of $F_q[X]/\\langle X^n-\\mu^k\\rangle$ to the element $f(aX)+\\langle X^n-\\lambda\\rangle$ of $F_q[X]/\\langle X^n-\\lambda\\rangle$, is an isometry. In particular, the number of $n$-isometry classes of $F_q^*$ is equal to the number of positive divisors of $\\gcd(n, q-1)$.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3505s2.claim_1": {
+   "id": "A3505s2.claim_1",
+   "form": "A3505s2",
+   "paper": "1301.0369",
+   "user": "desk-ai",
+   "label": "Theorem 3.2 (n-isometry), (ii) implies (iii), as printed",
+   "original": "Theorem 3.2 (n-isometry), (ii) implies (iii): (ii) $\\langle\\lambda,\\xi^n\\rangle=\\langle\\mu,\\xi^n\\rangle$, where $\\langle\\lambda,\\xi^n\\rangle$ denotes the subgroup of $F_q^*$ generated by $\\lambda$ and $\\xi^n$, implies (iii) There is a positive integer $k<n$ with $\\gcd(k,n)=1$ and an element $a\\in F_q^*$ such that $a^n\\lambda=\\mu^k$ and the following map $\\varphi_{a}: F_q[X]/\\langle X^n-\\mu^k\\rangle \\longrightarrow F_q[X]/\\langle X^n-\\lambda\\rangle$, which maps any element $f(X)+\\langle X^n-\\mu^k\\rangle$ of $F_q[X]/\\langle X^n-\\mu^k\\rangle$ to the element $f(aX)+\\langle X^n-\\lambda\\rangle$ of $F_q[X]/\\langle X^n-\\lambda\\rangle$, is an isometry.",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3505s23.claim_1": {
+   "id": "A3505s23.claim_1",
+   "form": "A3505s23",
+   "paper": "1301.0369",
+   "user": "desk-ai",
+   "label": "Section 5, length-20 example: class-count sentence as printed",
+   "original": "By Theorem~\\ref{thm4-1}, the number of the $20$-isometry classes of $F_{2^4}^*$ is $3$.",
    "plain": "",
    "status": "second",
    "reviews": [],
