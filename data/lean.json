@@ -150833,7 +150833,7 @@
    "label": "10-dimensional construction conclusion (clique form)",
    "original": "Apply the block substitution construction to the second and third columns only on $\\tilde{\\scr T}$ to obtain a set $\\tilde{\\scr S}$ of $2^{10}$ 10-vectors. This is a clique in $G^*_{10}$, as required. The sets satisfy: (i) Each of S0, S0prime, S1, S1prime, S2, S3 is a clique in G*_4. (ii) No two have a common vector. (iii) S0 union S2, S0prime union S2, S1 union S3, and S1prime union S3 are each a clique in G_4.",
    "plain": "10 维替换集: 模式取 16 个 (S0 的 12 个无 prime 模式与 S2 的 prime 矩阵 4 行), 只展开第 2、3 列为 Table 2 块 (Fin 6 符号含 1prime), 第 1、4 列保留单点值, 得到 Fin 10 向量集合; 断言它是 G*_10 的 1024-clique。",
-   "status": "frozen",
+   "status": "proved",
    "reviews": [
     {
      "user": "desk-ai",
@@ -150846,7 +150846,19 @@
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3668,
+    "at": "2026-12-14T10:16:07Z",
+    "module": "Sub.S3668",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "open": "证明卡在把 claim_1 的均匀三块替换论证 (每块长 k, 索引 Fin 3 x Fin k) 适配到混合块长 (1,4,4,1) 与 Fin 6 模式字母表: 首尾单点坐标的符号不同未必值不同 (0 与 0prime 同值), 逐对边论证须按坐标类别分情况且 prime 只出现在被展开列上这一性质要单独处理, 本稿未完成该适配。反例搜索: 已用 Python 按印刷 Table 2 块与 16 个模式构造全部 1024 个 10 维向量, 穷举全部 523776 对验证条件 (a)(b) 均成立且集合大小为 1024, 未发现反例; 对 1024 元集合直接内核 decide 逐对验证规模过大故未采用。",
    "frozen_at": "2026-12-13T09:55:43Z"
   },
