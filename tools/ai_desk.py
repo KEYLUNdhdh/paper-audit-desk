@@ -705,24 +705,24 @@ _ATTACHED_THM = re.compile(r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomp
 
 
 def _unwrap_audit_source(text):
-    """把包装过的 lean/Audit/A*.lean 还原成可提交的原始源码（去掉 set_option autoImplicit false 与 namespace Audit.*）。"""
+    """把包装过的 lean/Audit/A*.lean 还原成可提交的原始源码（去掉包装加的 set_option 与 namespace Audit.*）。"""
     lines = text.replace('\r\n', '\n').split('\n')
     out = []
     for line in lines:
         s = line.strip()
-        if s == 'set_option autoImplicit false' or re.match(r'^(?:namespace|end)\s+Audit\.A\S+$', s):
+        if s in lean_check.HEADER_LINES or re.match(r'^(?:namespace|end)\s+Audit\.A\S+$', s):
             continue
         out.append(line)
     return '\n'.join(out).strip() + '\n'
 
 
 def _unwrap_sub_source(text):
-    """把包装过的 lean/Sub/S*.lean 还原成原始证明源码（去掉 set_option autoImplicit false 与 namespace Sub.*）。"""
+    """把包装过的 lean/Sub/S*.lean 还原成原始证明源码（去掉包装加的 set_option 与 namespace Sub.*）。"""
     lines = text.replace('\r\n', '\n').split('\n')
     out = []
     for line in lines:
         s = line.strip()
-        if s == 'set_option autoImplicit false' or re.match(r'^(?:namespace|end)\s+Sub\.S\S+$', s):
+        if s in lean_check.HEADER_LINES or re.match(r'^(?:namespace|end)\s+Sub\.S\S+$', s):
             continue
         out.append(line)
     return '\n'.join(out).strip() + '\n'

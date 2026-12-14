@@ -428,6 +428,20 @@ class Guard(unittest.TestCase):
         self.assertTrue(lean_check.guard('import Lean\n'))
         self.assertEqual(lean_check.guard('import Mathlib\nimport Audit.A3\n', allowed_audit={'Audit.A3'}), [])
 
+    def test_wrap_raises_heartbeats_without_shifting_lines_and_unwraps_clean(self):
+        import ai_desk
+        src = 'import Mathlib\n\ndef claim_1 : Prop := True\n'
+        imports, body = lean_check.split_imports(src)
+        wrapped = lean_check.wrap('Audit.A9', imports, body)
+        self.assertIn(f'set_option maxHeartbeats {lean_check.MAX_HEARTBEATS}\n', wrapped)
+        self.assertGreater(lean_check.MAX_HEARTBEATS, 200000)
+        # 报错行号和加这一行之前一样：claim_1 在第 7 行
+        self.assertEqual(wrapped.split('\n').index('def claim_1 : Prop := True'), 6)
+        # 还原出来的源码不带包装加的行，能原样重新提交
+        raw = ai_desk._unwrap_audit_source(wrapped)
+        self.assertNotIn('set_option', raw)
+        self.assertEqual(lean_check.guard(raw), [])
+
     def test_check_solution_uses_single_lean_pass_and_batch_formalisation_checks_once(self):
         cmds = []
 

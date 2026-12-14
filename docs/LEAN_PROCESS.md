@@ -58,7 +58,7 @@
   版本由论文池定：领取时审计台记下 arXiv 最新版，照这一版写，meta.json 不用写 `version`。
 
   **一条都写不出时**（比如论文的核心概念 Mathlib 里没有），`claims` 写成空列表，在 `skipped` 里逐条写明原因，不用交 Lean 文件。机器人记下这份「暂时没法形式化」的记录（不计分），并在待领池里给论文打上标记：排到最后，`desk.py tasks` 默认不列出（加 `--all` 才列）。要另一位参与者独立判断也全部跳过，或维护者在该 issue 下评论 `/unformalisable`，论文才移出待领池；同一个人交两次不算。之后有人写出命题，标记自动撤掉；已移出的论文可以开 `add <arXiv 编号>` 推荐回来。
-- ```` ```lean ````：一个文件，开头只能 `import Mathlib…`。每条结论写一个 `def claim_k : Prop := …`，可以有辅助定义。机器人会把它包进命名空间 `Audit.A<issue 号>`，并加上 `autoImplicit false`。
+- ```` ```lean ````：一个文件，开头只能 `import Mathlib…`。每条结论写一个 `def claim_k : Prop := …`，可以有辅助定义。机器人会把它包进命名空间 `Audit.A<issue 号>`，并加上 `autoImplicit false` 和 `maxHeartbeats 1000000`（每条声明的计算上限是 Lean 默认值的 5 倍，一般不用自己写 `set_option`）。
 
   **每条附上结论**：成立的附 `theorem prove_claim_k : claim_k := …`（照论文的证明写，辅助引理写成文件里的 `theorem`），不成立的附 `theorem refute_claim_k : ¬ claim_k := …`。每条最多附一个。附带的证明、反例在命题**冻结时**才生效（审计台 AI 审核判 ok）；判 problem 的，反例不算数，因为错的是形式化，不是论文。所以照印刷版写最重要：顺手改对了，反例就没了；写歪了，审核和第二版会拦下。证明成立的也一样要过第二版：命题写弱了（少了条件、换成特例）好证，但和 AI 照原文盲写的第二版证不出等价，就不计分。
 

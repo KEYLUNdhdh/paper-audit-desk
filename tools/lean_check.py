@@ -17,6 +17,12 @@ MAX_BYTES = 2 * 1024 * 1024
 ALLOWED_AXIOMS = {'propext', 'Classical.choice', 'Quot.sound'}
 BUILD_SECONDS = int(os.environ.get('LEAN_BUILD_SECONDS', '1800'))
 CHECK_SECONDS = 600
+# 每条声明的计算上限。Lean 默认 20 万，长证明里一个 nlinarith 就能用光（#3393）；调到 5 倍，
+# 参与者不用自己写 set_option。仍有上限，死循环照样会停；墙钟超时另有 BUILD_SECONDS / LEAN_LSP_SECONDS 兜底。
+MAX_HEARTBEATS = 1000000
+# 包装时加在正文前的选项，一行一个。还原源码时要整行去掉（ai_desk._unwrap_*、_inline_source 都靠 HEADER_LINES）
+HEADER_LINES = ('set_option autoImplicit false', f'set_option maxHeartbeats {MAX_HEARTBEATS}')
+HEADER = '\n'.join(HEADER_LINES)
 
 # 照搬哥德巴赫台 .github/scripts/outside-guard.mjs 的禁用表（对注释同样生效），外加本台的命名空间规则
 FORBIDDEN = [
@@ -85,9 +91,10 @@ def guard(src, allowed_audit=()):
 
 
 def wrap(module, imports, body):
-    """把提交的正文包进固定命名空间。autoImplicit 关掉：没声明的变量直接报错，而不是悄悄变成参数。"""
+    """把提交的正文包进固定命名空间。autoImplicit 关掉：没声明的变量直接报错，而不是悄悄变成参数。
+    HEADER 替换原来的空行，行号和以前一样。"""
     head = '\n'.join(f'import {m}' for m in imports)
-    return f'{head}\n\nset_option autoImplicit false\n\nnamespace {module}\n\n{body.strip()}\n\nend {module}\n'
+    return f'{head}\n\n{HEADER}\nnamespace {module}\n\n{body.strip()}\n\nend {module}\n'
 
 
 # 审计台 AI 并发巡检时，同一个 lean/ 工作区最多同时跑几个 lake；排队等的时间不算进超时。
@@ -141,7 +148,7 @@ def module_path(module):
 # 持久化 Lean 4 LSP 校验池（LEAN_LSP=1 时启用，跑在同样的 LEAN_SANDBOX 断网用户下）：
 # Mathlib 只冷加载一次常驻内存，之后每次 second/equiv/hunt 校验通过 didChange 增量更新正文，
 # 实测从 ~25 秒降到 ~0.2 秒（提速 ~100×），且无需预编 Audit.*.olean。异常或含 private 时自动回退子进程。
-LSP_HEADER = 'import Mathlib\n\nset_option autoImplicit false\n'
+LSP_HEADER = f'import Mathlib\n\n{HEADER}\n'
 _LSP_POOL_LOCK = threading.Lock()
 _LSP_POOL = None
 _LSP_TIMEOUT = int(os.environ.get('LEAN_LSP_SECONDS', '120'))
@@ -249,7 +256,7 @@ def _unwrap_audit_for_inline(module, extra_refs='', target_claims=None):
         return None
     if re.search(r'\bprivate\b', rest):
         return None
-    lines = [l for l in rest.split('\n') if l.strip() != 'set_option autoImplicit false']
+    lines = [l for l in rest.split('\n') if l.strip() not in HEADER_LINES]
     return strip_unused_proofs('\n'.join(lines).strip(), extra_refs=extra_refs,
                                target_claims=target_claims, prune_defs=bool(target_claims))
 
@@ -576,7 +583,7 @@ def check_formalisations_batch(items):
                         items={n: dict(ok=True, fault=False, module=module, errors=[], source=wrapped)
                                for n, module, _, wrapped in parsed})
     head = '\n'.join(f'import {m}' for m in all_imports)
-    combined = f'{head}\n\nset_option autoImplicit false\n\n' + '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
+    combined = f'{head}\n\n{HEADER}\n' + '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
     check = LEAN / '.check' / f'batch_{threading.get_ident()}_{items[0][0]}.lean'
     check.parent.mkdir(parents=True, exist_ok=True)
     check.write_text(combined, encoding='utf-8')
@@ -790,7 +797,7 @@ def check_solutions_batch(items):
     if _lsp_enabled():
         _ensure_oleans(audit_all)
     head = '\n'.join(f'import {m}' for m in all_imports)
-    combined = f'{head}\n\nset_option autoImplicit false\n\n' + '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
+    combined = f'{head}\n\n{HEADER}\n' + '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
     check = LEAN / '.check' / f'batch_sol_{threading.get_ident()}_{items[0][0]}.lean'
     check.parent.mkdir(parents=True, exist_ok=True)
     check.write_text(combined, encoding='utf-8')
