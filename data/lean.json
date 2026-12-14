@@ -67233,6 +67233,161 @@
    "version": "v4",
    "skipped": [],
    "second_of": "A3422.claim_23"
+  },
+  "A3470": {
+   "id": "A3470",
+   "paper": "math/0207208",
+   "user": "Zinczinc67",
+   "issue": 3470,
+   "at": "2026-12-14T02:03:24Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 2 (tH2.1)",
+     "why": "二进制 Gray 像的距离不变性；依赖 Mathlib 没有的四元线性码与距离不变码定义、以及 Gray 像与 Lee 距离的关系，无法照原文写出一般 n 与任意四元线性码的命题。"
+    },
+    {
+     "label": "Theorem 3 (H2.5)",
+     "why": "对偶四元码的二进制像满足二元 MacWilliams 变换；Mathlib 没有 complete/symmetrized/Lee 权枚举子、也没有 Z4 码的 MacWilliams 变换，写不出该等式的一般形式。"
+    },
+    {
+     "label": "Theorem 4 (L2)",
+     "why": "偶长二元码 C 是 Z4-线性的当且仅当 u+v+(u+sigma(u))*(v+sigma(v))∈C；Mathlib 没有 sigma 交换映射、分量积与 Z4-线性的定义，无法表达该充要条件。"
+    },
+    {
+     "label": "Theorem 5 (L1)",
+     "why": "四元线性码的 Gray 像为线性当且仅当 2 alpha(a)*alpha(b)∈C；Mathlib 没有 alpha 映射、Z4 码与分量积的定义，写不出该充要条件。"
+    },
+    {
+     "label": "Theorem 6 (L3)",
+     "why": "偶长二元线性码 C 是 Z4-线性的充要条件 (u+sigma(u))*(v+sigma(v))∈C；sigma 与 Z4-线性均非 Mathlib 概念，无法表达。"
+    },
+    {
+     "label": "Theorem 7 (RM)",
+     "why": "r 阶二元 Reed-Muller 码 RM(r,m) 在 r=0,1,2,m-1,m 时 Z4-线性；Mathlib 没有 Reed-Muller 码族、ZRM 构造与 Z4-线性判据，无法形式化。"
+    },
+    {
+     "label": "Theorem 8 (XH)",
+     "why": "长度 2^m 的扩展 Hamming 码 RM(m-2,m) 在 m≥5 时不是 Z4-线性的；Mathlib 没有扩展 Hamming 码族与 Z4-线性概念，证明还依赖 Steiner 系统与缩短 Hamming 码最优性等缺失结果。"
+    },
+    {
+     "label": "Theorem 9 (G)",
+     "why": "[24,12,8] Golay 码不是 Z4-线性的；Mathlib 没有 Golay 码、MOG 描述、Mathieu 群 M24 的共轭类结果，无法表达该否证。"
+    },
+    {
+     "label": "Theorem 10 (K)",
+     "why": "Kerdock 码的构造、长度 2^{m+1}、码字数 4^{m+1} 与最小距离 2^m-2^{(m-1)/2}；需要本原基本不可约多项式、Z4 上循环码与 Galois 环，Mathlib 均无相应定义。"
+    },
+    {
+     "label": "Theorem 11 (KT)",
+     "why": "K^- 与 K 的迹描述 c_t=T(lambda xi^t)+epsilon；Mathlib 没有 Galois 环 GR(4^m) 的相对迹 T 与 Teichmuller 集 T，写不出该刻画。"
+    },
+    {
+     "label": "Theorem 12 (NR)",
+     "why": "Nordstrom-Robinson 码是八元码的 Gray 像；Mathlib 没有八元码(octacode)的定义及其唯一性刻画，无法形式化该同一性。"
+    },
+    {
+     "label": "Theorem 13 (KW1)",
+     "why": "Kerdock 码的权分布表；证明依赖 Galois 环迹、二平方和丢番图唯一性与具体权枚举，相关定义与定理在 Mathlib 中不存在。"
+    },
+    {
+     "label": "Theorem 14 (P)",
+     "why": "Preparata 码 P 的参数、最小距离 6、距离不变性与 MacWilliams 权分布；Mathlib 缺少 Z4 上循环码、权分布和 Preparata 码族定义。"
+    },
+    {
+     "label": "Theorem 15 (PD)",
+     "why": "奇数 m≥5 时 P 含于与扩展 Hamming 码同权分布的非线性码且线性张成最小重量为 2；依赖 ZRM 码链与生成矩阵论证，Mathlib 无这些码族与概念。"
+    },
+    {
+     "label": "Theorem 16 (C16A)",
+     "why": "四元 Preparata 码的 Galois 环变换约束 c_infty+chat(0)=0, chat(1)=0；Mathlib 没有 Galois 环变换定义，写不出该充要条件。"
+    },
+    {
+     "label": "Theorem 17 (GRT)",
+     "why": "二元 Preparata 码的有限域变换刻画（含半卷积 H）；Mathlib 没有有限域变换与半卷积的定义，无法表达这四个方程。"
+    },
+    {
+     "label": "Theorem 18 (NR2)",
+     "why": "m=3 时我们的 Preparata 码与原始 Preparata 码相同；需要两套码的变换刻画与分圆陪集论证，相关定义在 Mathlib 中不存在。"
+    },
+    {
+     "label": "Theorem 19 (QRM)",
+     "why": "QRM(1,m)=K、QRM(m-2,m)=P、alpha(QRM(r,m))=RM(r,m)、QRM(r,m)^perp=QRM(m-r-1,m)；Mathlib 没有 QRM 码族与这些具体码，无法形式化四个等式。"
+    },
+    {
+     "label": "Theorem 20 (NOT)",
+     "why": "线性方程组 Omega 在形如 x→(ax+b)^{2^m} 的二重传递仿射群 G 下不变且 |G|=2^m(2^m-1)；Mathlib 没有 Teichmuller 集、Galois 环与该系统 Omega 的定义。"
+    },
+    {
+     "label": "Corollary (Theorem NOT 后的推论)",
+     "why": "Kerdock/Preparata/Goethals/DG/GD 码在阶为 2^{m+1}(2^m-1)m 的二重传递群下不变；依赖上一命题的群作用及这些具体码族，Mathlib 均无定义。"
+    },
+    {
+     "label": "Lemma 1 (A1)",
+     "why": "P 的覆盖半径为 4；需要 P 的定义、覆盖半径与超码引理，Mathlib 中覆盖半径与超码引理均不存在。"
+    },
+    {
+     "label": "Lemma 2 (A2)",
+     "why": "P 中重量 6 的码字构成 3-(2^{m+1},6,(2^{m+1}-4)/3) 设计；Mathlib 没有 t-设计定义与 P 的码字结构，无法表达。"
+    },
+    {
+     "label": "Theorem 21 (A)",
+     "why": "Preparata 码 P 是完全正则码；需要完全正则码、外部分布矩阵与 P 的定义，Mathlib 中这些概念缺失。"
+    },
+    {
+     "label": "Theorem 22 (B)",
+     "why": "图 Gamma_m 是 N^2 个点、直径 4、度 N 的距离正则图；需要由陪集构造的商图与距离正则图理论，Mathlib 中没有相应定义。"
+    },
+    {
+     "label": "Lemma 3 (C1)",
+     "why": "Gamma_m 是二部图；Gamma_m 依赖 Z4-陪集与商图构造，Mathlib 无此定义，无法表达。"
+    },
+    {
+     "label": "Lemma 4 (C2)",
+     "why": "距 P 为 4 的 x 满足 B_{x,4}=N(N-1)/12；需要外部分布矩阵、四个对偶距离与 Krawtchouk 反演公式，Mathlib 无相应工具。"
+    },
+    {
+     "label": "Theorem 23 (C)",
+     "why": "Gamma_m 的 valencies v_j 与交叉数 a_j,b_j,c_j 的具体取值；依赖 Gamma_m 与距离正则图交叉数理论，Mathlib 无定义。"
+    },
+    {
+     "label": "Corollary (Theorem C 后的推论)",
+     "why": "Gamma_m 的特征矩阵 P 的具体 5×5 矩阵；需要距离正则图的特征矩阵理论与 Gamma_m，Mathlib 中均不存在。"
+    },
+    {
+     "label": "Theorem 24 (DG)",
+     "why": "Delsarte-Goethals 码的类型 4^{m+1}2^{rm}、最小 Lee 重量 2^m-2^{m-delta} 及对偶码性质；Mathlib 没有 DG 码族与 Galois 环定义。"
+    },
+    {
+     "label": "Theorem 25 (G8)",
+     "why": "Goethals 码 G=phi(Gq) 的最小距离为 8；需要 Gq 的定义、扩展双错 BCH 码与文中的有限域方程论证，Mathlib 无这些码族。"
+    },
+    {
+     "label": "Property (P1)",
+     "why": "±xi^j±xi^k 在 m≥2 时可逆；Mathlib 没有 Galois 环 GR(4^m)、Teichmuller 集与归约映射 mu，写不出该结论。"
+    },
+    {
+     "label": "Property (P2)",
+     "why": "xi^j-xi^k 不等于 ±xi^l；依赖 Galois 环 GR(4^m) 及其 Frobenius 自同构，Mathlib 无相应定义。"
+    },
+    {
+     "label": "Property (P3)",
+     "why": "xi^i-xi^j=xi^k-xi^l 当且仅当 i=k 且 j=l；依赖 Galois 环 GR(4^m) 与有限域 GF(2^m) 的归约，Mathlib 无相应定义。"
+    },
+    {
+     "label": "Property (P4)",
+     "why": "奇数 m≥3 时 xi^i+xi^j+xi^k+xi^l=0 蕴含四指数相等；依赖 Galois 环、有限域迹与 t^2+t+1≠0 的论证，Mathlib 无相应定义。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "AI_AGENT",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -411926,6 +412081,36 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3470.claim_1": {
+   "id": "A3470.claim_1",
+   "form": "A3470",
+   "paper": "math/0207208",
+   "user": "Zinczinc67",
+   "label": "Theorem 1 (Iso)",
+   "original": "phi is a distance-preserving map or isometry from (Z_4^n, Lee distance) to (Z_2^{2n}, Hamming distance). Proof: wt(phi(a)) = wt_L(a) and d(phi(a),phi(b)) = d_L(a,b).",
+   "plain": "定理 1（Gray 映射等距性）：对任意 n 与任意 a,b∈(Z/4Z)^n，其 Gray 像的汉明距离等于 a,b 的 Lee 距离。原液的 2n 位二元字写成 (beta 段, gamma 段) 两段 n 位向量；β(0,1,2,3)=(0,0,1,1)，γ(c)=α(c)+β(c) 且 α(c)=c mod 2。权重等式由取 b=0 涵盖。证明：单坐标 16 种情形逐一核验，再对坐标求和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3470,
+    "at": "2026-12-14T02:03:24Z",
+    "module": "Audit.A3470",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   }
   }
  }
 }
