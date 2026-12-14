@@ -555565,7 +555565,7 @@
    "label": "Lemma 24",
    "original": "p.39 · ξₖ ≤ (1−μη/6)ξₖ₋₁−(η/6)E‖∇f(yₖ₋₁)‖²+7βη²σ². ξ̃ uses ∇f(Eyₖ₋₁) and no noise term.",
    "plain": "给定历史，定义每个客户端的两个势函数，保留三项步长限制、当前校正和两个下降式。a 是附录 F 的二次函数中心。非强凸时 μ=0 令最后一个步长限制自动成立。",
-   "status": "frozen",
+   "status": "refuted",
    "reviews": [
     {
      "user": "desk-ai",
@@ -555578,9 +555578,25 @@
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3684,
+    "at": "2026-12-14T11:15:02Z",
+    "module": "Sub.S3684",
+    "name": "refute_claim_24",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "open": "已用引理 22 核对漂移系数，并分开随机路径和均值路径。仍需在同一步中吸收 Hessian 差的交叉项，尤其第二个势函数不能直接带入方差项。单客户确定性二次式未得到反例。",
-   "frozen_at": "2026-12-14T11:09:38Z"
+   "frozen_at": "2026-12-14T11:09:38Z",
+   "severity": "实质性"
   },
   "A3673.claim_25": {
    "id": "A3673.claim_25",
@@ -555646,7 +555662,7 @@
    "label": "Theorem II",
    "original": "p.4 · K≥2, σ=0, N=S, f(xʳ)−f(x*) ≥ Ω(G²/(μR²)).",
    "plain": "任意正 G、μ，存在光滑强凸客户函数、A1 参数和非最优起点。等权、全参与、精确梯度，每轮 K 步。按正文指向的 D.4 采用 ηg=1、同轮步长相同且至多 1/μ。Ω 读成统一正倍数，1≤r≤R。",
-   "status": "frozen",
+   "status": "proved",
    "reviews": [
     {
      "user": "desk-ai",
@@ -555659,7 +555675,22 @@
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3684,
+    "at": "2026-12-14T11:15:02Z",
+    "module": "Sub.S3684",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "open": "直接检验 D.4 展示的函数后发现第二个客户为线性，不能满足逐客户正强凸。改为二次扰动会改变精确迭代式。引理 9 的反例只满足其单侧递推，并非所有 FedAvg 轨迹，不能据此否定存在性下界。",
    "frozen_at": "2026-12-14T11:09:38Z"
   },
@@ -555671,7 +555702,7 @@
    "label": "Theorem VI",
    "original": "p.22 · A1, A6 ⇒ f(xʳ)−f(x*) ≥ Ω(min(f(x⁰)−f(x*),G²/(μR²))).",
    "plain": "按 D.4 的确定性全参与下界场景量化正 G、μ，选择一组强凸损失和具有正误差的起点，再任取非自适应的客户凸组合权重及各轮正步长。与正文定理 II 不同，取初始误差和速率的较小者。",
-   "status": "frozen",
+   "status": "proved",
    "reviews": [
     {
      "user": "desk-ai",
@@ -555684,7 +555715,22 @@
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3684,
+    "at": "2026-12-14T11:15:02Z",
+    "module": "Sub.S3684",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "open": "已将本地 K 步和凸组合精确写成迭代。由二客户公式直接比较 α 和 1/2 时，漂移项方向依赖权重与梯度符号，尚不能给出对所有固定权重成立的同一实例。也未证出任意实例都能被某种权重破坏。",
    "frozen_at": "2026-12-14T11:09:38Z"
   },
