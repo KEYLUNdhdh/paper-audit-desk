@@ -45,6 +45,10 @@ export interface Task {
   doi?: string
   /** true = arXiv 上作者写的是 To appear / Accepted 等，前端标「已录用」。 */
   accepted?: Bool
+  /** 发表处简称（CVPR、J. Amer. Math. Soc.）；取不到时没有。 */
+  venue_short?: string
+  /** 正式发表年份（Crossref 或名称里写明的），不用 arXiv 首发年份；取不到时没有。 */
+  venue_year?: Num
   cls?: string
   why?: string
   source?: string
@@ -89,6 +93,10 @@ export interface Paper {
   doi?: string
   /** true = arXiv 上作者写的是 To appear / Accepted 等，前端标「已录用」。 */
   accepted?: Bool
+  /** 发表处简称（CVPR、J. Amer. Math. Soc.）；取不到时没有。 */
+  venue_short?: string
+  /** 正式发表年份（Crossref 或名称里写明的），不用 arXiv 首发年份；取不到时没有。 */
+  venue_year?: Num
 }
 
 export interface SubmissionClaim {
