@@ -84308,6 +84308,162 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3723": {
+   "id": "A3723",
+   "paper": "1603.08453",
+   "user": "ff66ccff",
+   "issue": 3723,
+   "at": "2026-12-14T12:57:42Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Proposition 1.1 (dependence)",
+     "original": "存在乘性 f:N→[-1,1] 使 D(1,f;x)=2 log log x + O(1)，且 limsup_{x→∞} |(1/x)Σ_{n≤x} f(n²+1)| ≥ 1/2 + o(1)。",
+     "why": "Mathlib 没有 pretentious distance D(f,g;x)=(Σ_{p≤x}(1−Re(f(p)conj(g(p))))/p)^{1/2} 的定义，也没有乘性函数均值的 Halász/Wirsing 定理；命题还要求多项式 n²+1 取值上的均值和 limsup 下界，需要素数局部因子与 Euler 乘积收敛性，无法写出忠实命题。"
+    },
+    {
+     "label": "Corollary 1.2 (nair)",
+     "original": "对乘性 f:N→𝕌 与 P∈Z[x]：(1/x)Σ_{n≤x} f(P(n)) = Π_{p≤x} M_p(f(P)) + O(D_P(1,f;log x;x) + 1/log log x)。",
+     "why": "Mathlib 没有局部因子 M_p（乘性函数在单个素数处的均值）的定义，也没有按素数截断的 Euler 乘积及其收敛性，更没有 Wirsing/Halász 的均值展开；误差项 D_P(1,f;log x;x) 也依赖未定义的 pretentious distance。"
+    },
+    {
+     "label": "Theorem 1.3 (intromain)",
+     "original": "f,g:N→𝕌 乘性，P,Q∈Z[x] 且 res(P,Q)≠0：(1/x)Σ_{n≤x} f(P(n))g(Q(n)) = Π_{p≤x} M_p(f(P),g(Q)) + Error，Error ≪ D_P(1,f;log x;x)+D_Q(1,g;log x;x)+1/log log x。",
+     "why": "这是两个乘性函数在多项式取值上的相关均值主定理，需要 M_p(f(P),g(Q)) 的局部因子定义、Euler 乘积收敛性、pretentious distance D_P 与 D_Q，以及 Halász 型均值定理；Mathlib 一项都没有。"
+    },
+    {
+     "label": "Corollary 1.4 (introlinear)",
+     "original": "线性情形：(1/x)Σ f(an+c)g(bn+d) = M_i(f(P),g(Q),x) Π_{p≤x} M_p(f_0(P),g_0(Q)) + o(1)，其中 f_0=1*θ、g_0=1*γ，M_p 写成 Σ θ(p^i)γ(p^j)/p^j 的显式公式，M_i 含 x^{i(t+u)}/(1+i(t+u))。",
+     "why": "命题依赖 Dirichlet 卷积分解 f_0=1*θ、按素数的局部因子 M_p 及其收敛性、以及 M_i 的连续参数积分因子；Mathlib 没有这些 Euler 因子，也没有乘性函数相关和的均值定理。"
+    },
+    {
+     "label": "Theorem 1.5 (charactercor)",
+     "original": "若 D(f(n),n^{it}χ(n);∞)<∞（χ primitive，conductor q），则对 d≠0：(1/x)Σ f(n)conj(f(n+d)) = Π_{p≤x,p∤q} M_p(F,conj F;d) Π_{p^l||q} M_{p^l}(f,conj f,d) + o(1)，其中 M_{p^l} 按 p^{l-1}||d、p^{l+k}||d 分段定义，M_p(F,conj F;d)=1−2/p^{n+1}+(1−1/p)Σ_{j>n}(...)（p^n||d）。",
+     "why": "命题按 p-adic 赋值分段定义局部因子 M_{p^l}(f,conj f,d) 与 M_p(F,conj F;d)，并对素数乘积取极限；Mathlib 只有 DirichletCharacter 的基本定义，没有局部因子、Euler 乘积收敛性，也没有这类相关和均值定理。"
+    },
+    {
+     "label": "Theorem 1.6 (tao)",
+     "original": "f:N→{−1,1} 乘性：\\ eqref{boundedsum} 成立当且仅当存在 m≥1 使 f(n+m)=f(n) 对所有 n 成立且 Σ_{n=1}^m f(n)=0。",
+     "why": "命题把乘性函数部分和的有界性等价于“周期且一个周期内和为 0”，需要乘性函数均值的 Halász 理论和有界部分和的结构定理；Mathlib 没有乘性函数均值理论，也没有这种周期分类定理。"
+    },
+    {
+     "label": "Theorem 1.7 (complexcor)",
+     "original": "若乘性 f:N→𝕋 满足 boundedsum1，则存在奇 conductor q 的 primitive χ 与 t∈R 使 D(f(n),χ(n)n^{it};∞)<∞ 且 f(2^k)=−χ^k(2)2^{−ikt}（k≥1）。",
+     "why": "需要用 pretentious distance 刻画“与特征 twist 接近”，并在 2 的幂上给出精确取值约束；Mathlib 没有 pretentious distance，也没有乘性函数与 Dirichlet 特征相关的均值定理。"
+    },
+    {
+     "label": "Theorem 1.8 (introkatai)",
+     "original": "Kátai 猜想：f:N→C 乘性且 lim_x (1/x)Σ_{n≤x}|Δf(n)|=0，则要么 lim_x (1/x)Σ|f(n)|=0，要么 f(n)=n^s（Re(s)<1）。",
+     "why": "命题涉及差分 Δf(n)=f(n+1)−f(n)、复值乘性函数的极限均值，以及 n^s 的分类；Mathlib 没有差分算子与乘性函数均值理论，也没有这类结构分类。"
+    },
+    {
+     "label": "Theorem 1.9 (brudern)",
+     "original": "A、B 是密度为 ρ_A、ρ_B 的乘性序列，a(p^k)=ρ_A(p^k)/p^k−ρ_A(p^{k−1})/p^{k−1}：r(n)=ρ_Aρ_Bσ(n)n+o(n)，σ(n)=Π_{p^m||n}(1+Σ_{k=1}^m p^{k−1}a(p^k)b(p^k)/(p−1)−p^m a(p^{m+1})b(p^{m+1})/(p−1)²)。",
+     "why": "Mathlib 没有乘性序列的密度 ρ_A(d)=lim (1/x)#{n≤x : d|n, n∈A} 的定义，也没有这种加法表示 r(n) 的渐近计数与局部因子 σ(n)；无从写出忠实命题。"
+    },
+    {
+     "label": "Lemma 2.1 (largeprimes)",
+     "original": "P(x)=x²+1：对任意 x≥2 和任意 g(p^k)∈𝕋（p≤2x），存在乘性 f:N→𝕋 使 f(p^k)=g(p^k) 且 |(1/x)Σ_{n≤x} f(P(n))| ≥ 1/2 + o(1)。",
+     "why": "需要在指定素数幂上任意插值的乘性函数，并控制多项式取值的均值下界；这依赖 Euler 乘积与局部因子理论，Mathlib 没有乘性函数均值定理，也没有在素数幂上插值的构造。"
+    },
+    {
+     "label": "Lemma 2.2 (erdoskacpol)",
+     "original": "h 为加法函数，h(p^k)=0（p^k≥x）、|h(p^k)|≤2，P 不可约：Σ_{n≤x}|h(P(n))−μ_{h,P}|² ≪ x Σ_{p^k≤x}|h(p^k)|²/p^k + x(log log x)³/log x，其中 μ_{h,P}、σ²_{h,P} 由 ω_P(p^k) 定义。",
+     "why": "Mathlib 没有加法函数的 Erdős–Kac 型概率极限理论，也没有 ω_P(p^k)（P(n) 被 p^k 整除的计数）和 μ_{h,P}、σ²_{h,P} 的定义；无法写出忠实命题。"
+    },
+    {
+     "label": "Proposition 2.3 (key)",
+     "original": "f 乘性、g 任意，|f|≤1、|g|≤1：Σ_{n≤x} f(P(n))g(n) = P(f;P;x) Σ_{n≤x} g(n) + O(x D*_P(1,f;x) + x(log log x)^{3/2}/√log x)。",
+     "why": "命题的主项 P(f;P;x) 是按素数的 Euler 乘积，误差项 D*_P 是 pretentious distance 的变体；Mathlib 没有这两个定义，也没有乘性函数在多项式取值上的均值定理。"
+    },
+    {
+     "label": "Lemma 2.4 (localcorrelations1)",
+     "original": "f_p 为只在 p 处等于 f 的局部因子：(1/x)Σ_{n≤x} f_p(P(n))g_p(Q(n)) = Σ f(p^k)g(p^l)ω(p^k,p^l) + O(log x/(x log p))，并给出 p∤res(P,Q) 时的显式局部平均。",
+     "why": "需要 f_p 的局部因子定义（\\ eqref{localfactor}）、素数幂计数 ω(p^k,p^l) 和局部平均的收敛性；Mathlib 没有这些定义，也没有相应的均值估计。"
+    },
+    {
+     "label": "Corollary 3.1 (linearmain)",
+     "original": "f,g:N→𝕌 乘性且 D(1,f;∞),D(1,g;∞)<∞：(1/x)Σ_{n≤x} f(an+c)g(bn+d) = Σ_{r|ad−bc} G(f;g;r;x)/r + o(1)。",
+     "why": "命题把线性多项式的相关均值写成局部因子 G(f;g;r;x) 的和，需要 Euler 局部因子、收敛性与均值定理；Mathlib 没有乘性函数相关和理论，也没有 G 的定义。"
+    },
+    {
+     "label": "Corollary 3.3 (relation)",
+     "original": "f:N→𝕌 乘性、D(1,f;∞)<∞、f=1*θ：(1/x)Σ f(n)conj(f(n+m)) = Σ_{r|m} G_0(r)/r + o(1)，G_0(r)=Π_{p^k||r}(|θ(p^k)|²+2Σ_{i>k}Re(θ(p^k)conj(θ(p^i)))/p^{i−k})。",
+     "why": "依赖 Dirichlet 卷积分解 f=1*θ、局部因子 G_0(r) 及其收敛性；Mathlib 没有这些局部因子与乘性函数均值理论，无法写出忠实命题。"
+    },
+    {
+     "label": "Corollary 3.4 (keytotao)",
+     "original": "f 乘性、|f|≤1、D(f(n),n^{it}χ(n);∞)<∞（χ primitive，conductor q）：(1/x)Σ f(n)conj(f(n+1)) = μ(q)/q Π_{p∤q}(2Re(1−1/p)Σ_k f(p^k)conj(χ(p^k))p^{−ikt}/p^k − 1) + o(1)。",
+     "why": "需要 Möbius 函数 μ、primitive Dirichlet 特征、局部因子 Euler 乘积及乘性函数均值定理；Mathlib 只有 μ 与特征的基本定义，没有这些解析数论工具。"
+    },
+    {
+     "label": "Proposition 3.5",
+     "original": "f,g 乘性且 D(f(n),n^{it_1}χ(n);∞)<∞、D(g(n),n^{it_2}ψ(n);∞)<∞：给出 (1/x)Σ f(n)g(n+1) 的渐近式，含 R^{it_1}S^{it_2}/(i(t_1+t_2)+1) f(R)g(S)、模 Q 的特征和 Σ_a χ(aS+b(R))ψ(aR+b(S)) 与 Π_{p∤Q} 的局部因子。",
+     "why": "命题同时用到两个 primitive 特征、模 Q 的特征和、局部因子乘积与均值定理；Mathlib 没有 pretentious distance、局部因子或这类特征和渐近，无法写出忠实命题。"
+    },
+    {
+     "label": "Theorem 4.1 (averagedelliot)",
+     "original": "Tao：若 g_1 对周期 ≤A 的所有 χ 与 |t|≤Ax 满足 Σ_{p≤x}(1−Re(f(p)χ(p)p^{it}))/p ≥ A，则 |Σ_{x/ω<n≤x} g_1(a_1n+b_1)g_2(a_2n+b_2)/n| ≤ ε log ω。",
+     "why": "这是非 pretentious 乘性函数的加权 Elliott 型大筛估计，需要 pretentious distance 与乘性函数在算术级数上的均值估计；Mathlib 没有这些理论。"
+    },
+    {
+     "label": "Lemma 4.2 (pretenditerations)",
+     "original": "Elliott：若 |g(p)|≤1 且对一切 x≥2 有 Σ_{p≤x}(1−Re(g(p)p^{itλ(x)}))/p ≪ 1、λ(x)≪x，则存在 C 使 λ(x)−C ≪ 1/log x 且 Σ_p (1−Re(g(p)p^{itC}))/p < ∞。",
+     "why": "需要 pretentious distance 的迭代（Elliott 的论证）以及素数倒数和上 Euler 乘积的收敛性；Mathlib 没有 D 的定义，也没有这类收敛判据。"
+    },
+    {
+     "label": "Lemma 4.3 (generaltao)",
+     "original": "若乘性 f:N→𝕋 满足 boundedsum1，则存在 primitive χ 与 t∈R 使 D(f(n),χ(n)n^{it};∞)<∞。",
+     "why": "需要 pretentious distance、Dirichlet 特征与乘性函数均值理论；Mathlib 没有 D 的定义，也没有把“部分和条件”转成“与特征 twist 接近”的定理。"
+    },
+    {
+     "label": "Proposition 4.4 (equiv)",
+     "original": "f 乘性且 |f(n)|≤1：存在 m 使 f(n+m)=f(n) 且 Σ_{n=1}^m f(n)=0，当且仅当 f(2^k)=−1（k≥1）且存在 M 使 p^k≥M 时 f(p^k)=f(p^{k−1})。",
+     "why": "这是乘性函数的结构分类（2 的幂上恒为 −1、素数幂上最终稳定），需要乘性函数均值与周期性理论；Mathlib 没有这类分类定理。"
+    },
+    {
+     "label": "Theorem 4.5 (taopret)",
+     "original": "Tao：若 f:N→{−1,1} 乘性且 limsup_x |Σ_{n≤x} f(n)| < ∞，则 f(2^j)=−1（j≥0）且 Σ_p (1−f(p))/p < ∞。",
+     "why": "需要乘性函数部分和/均值的 Halász 理论以及素数倒数和收敛判据；Mathlib 没有乘性函数均值理论，也没有 Σ_p 1/p 型的收敛定理。"
+    },
+    {
+     "label": "Lemma 4.6 (properties)",
+     "original": "G(4a)=0；G(2a)=−4G(a)（a 奇）；Σ_{a≥1} G(a)/a²=0；若 f(3)=1 则 G(a)≤0（a 奇）；Σ_{a≥1} G(a)/a=1。",
+     "why": "这五条性质关于由局部因子定义的系数 G(a)，需要 G 的定义、Euler 乘积与 Dirichlet 级数的解析性质；Mathlib 没有 G，也没有这些解析恒等式。"
+    },
+    {
+     "label": "Lemma 4.7",
+     "original": "若 G(a)≠0，则 G(a) ≫ (5/4)^{ω(a)−1}·(2/5)·G(1)。",
+     "why": "需要 G(a) 的乘性/局部因子结构以及 ω(a)（不同素因子个数）的估计；Mathlib 没有 G 的定义，也没有这类乘性系数的下界估计。"
+    },
+    {
+     "label": "Lemma 4.8 (correlation)",
+     "original": "H∈N：(1/x)Σ_{n≤x}(Σ_{k=n+1}^{n+H+1} f(k))² = −2Σ_{a≥1, a odd} G(a)||H/(2a)|| + o(1)。",
+     "why": "涉及短区间和的二阶矩、系数 G(a) 与距离函数 ||·||；Mathlib 没有 G 的定义，也没有乘性函数的二阶矩/相关性均值估计。"
+    },
+    {
+     "label": "Lemma 5.1 (kataireduction)",
+     "original": "f:N→𝕋 乘性且 Σ_{n≤x}|Δf(n)|²/n ≤ 2(1−ε)log x（x 充分大、ε<1），则存在 primitive χ_1 与 t 使 D(f(n),χ_1(n)n^{it};∞)<∞。",
+     "why": "需要差分 Δf(n)=f(n+1)−f(n)、pretentious distance、Dirichlet 特征与乘性函数均值估计；Mathlib 没有这些定义或定理。"
+    },
+    {
+     "label": "Proposition 5.3 (pretentiouskatai)",
+     "original": "若 D(f,n^{it}χ(n);∞)<∞，则 Σ_{n≤x}|Δf(n)|²/n = 2(1−E(f)+o(1))log x，E(f)=μ(q)/q Π_{p∤q}(2Re(1−1/p)Σ_k f(p^k)conj(χ(p^k))p^{−ikt}/p^k − 1)。",
+     "why": "需要差分平方和的均值、局部因子 E(f) 的 Euler 乘积以及 Kátai 的解析理论；Mathlib 没有 Δf、Euler 局部因子或相应均值定理。"
+    },
+    {
+     "label": "Corollary 5.4 (largecor)",
+     "original": "若 D(f,n^{it}χ(n);∞)<∞ 且 Σ_{n≤x}|Δf(n)|²/n = o(log x)，则 f(n)=n^{it}。",
+     "why": "需要 Kátai 的均值定理与乘性函数分类（从差分平方和的渐近推出 f(n)=n^{it}）；Mathlib 没有这套理论。"
+    },
+    {
+     "label": "Proposition 5.5",
+     "original": "f:N→𝕋 乘性且 Σ_{n≤x}|Δf(n)|²/n = o(log x)，则存在 t∈R 使 f(n)=n^{it}。",
+     "why": "这是 Kátai 猜想的核心结论，需要 Δf 的定义、差分平方和的均值估计与乘性函数的结构分类；Mathlib 没有这些工具。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
