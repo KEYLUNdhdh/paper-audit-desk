@@ -455,7 +455,9 @@ class Guard(unittest.TestCase):
                 return 0, '\n'.join(axioms), False
             return 0, '', False
 
-        with mock.patch.object(lean_check, '_run', fake_run):
+        # 批量校验会把模块写进 LEAN/Audit/ 给 lake build 用：指到临时目录，别往仓库的 lean/Audit/ 留文件
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(lean_check, '_run', fake_run), \
+                mock.patch.object(lean_check, 'LEAN', Path(tmp)):
             sol = lean_check.check_solution('10s1', 'True', 'import Mathlib\ntheorem solution : True := trivial\n', ['Audit.A10'])
             self.assertTrue(sol['ok'])
             # check_solution 是叶子模块，只跑 1 次 lake env lean，不再先跑 lake build
