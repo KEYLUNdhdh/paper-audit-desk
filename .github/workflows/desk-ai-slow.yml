@@ -46,7 +46,7 @@ jobs:
     if: ${{ needs.plan.outputs.shards != '0' }}
     runs-on: ubuntu-latest
     permissions: {}
-    timeout-minutes: 22
+    timeout-minutes: 36
     strategy:
       fail-fast: false
       matrix:
@@ -98,7 +98,7 @@ jobs:
           DESK_AI_LIMITS: ${{ vars.DESK_AI_LIMITS }}         # 例如 review=48,hunt=32,second=160,proved=80,judge=24
           DESK_AI_WORKERS: ${{ vars.DESK_AI_WORKERS }}       # 每片同时做几件，默认 4
           DESK_AI_PROVIDER_CONCURRENCY: ${{ vars.DESK_AI_PROVIDER_CONCURRENCY }}  # 单片每渠道并发闸门（默认 strong=3,peer=3,backup=8,backup_alt=8）
-          DESK_AI_BUDGET: ${{ vars.DESK_AI_BUDGET }}         # 每片总时长上限（秒），慢车道默认 480（8 分钟）
+          DESK_AI_BUDGET: ${{ vars.DESK_AI_BUDGET }}         # 每片总时长上限（秒），慢车道默认 1200（20 分钟）
           DESK_AI_SECOND_BATCH: ${{ vars.DESK_AI_SECOND_BATCH }}  # 同论文打包盲写/等价每批条数，默认 8
           DESK_AI_HUNT_PAUSE: ${{ vars.DESK_AI_HUNT_PAUSE }}      # second 积压达到该数时暂停 hunt，默认 50
           DESK_AI_TRIAL_PAID_FIRST: ${{ vars.DESK_AI_TRIAL_PAID_FIRST || '1' }}  # 慢车道试错优先走百炼高速模型，避免高并发打爆免费池 429
@@ -106,8 +106,8 @@ jobs:
           LEAN_LSP_WORKERS: ${{ vars.LEAN_LSP_WORKERS || '3' }}   # 4 核 16 GB runner 常驻 3 个 LSP 进程共享 Mathlib 只读内存页
           LEAN_SANDBOX: sudo -u outsider env PATH=/opt/elan/bin:/usr/bin:/bin ELAN_HOME=/opt/elan HOME=/home/outsider
         run: python3 tools/ai_desk.py sweep out slow "${{ matrix.shard }}/${{ needs.plan.outputs.shards }}"
-        # sweep 内置 7 分钟总时长上限 + 异步预热 LSP + 增量落盘，到点不再开新活；15 分钟硬超时兜底
-        timeout-minutes: 15
+        # sweep 内置 20 分钟总时长上限 + 异步预热 LSP + 增量落盘，到点不再开新活（在跑的模型调用最长还要几分钟收尾）；28 分钟硬超时兜底
+        timeout-minutes: 28
         continue-on-error: true
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}

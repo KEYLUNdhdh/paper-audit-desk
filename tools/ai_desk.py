@@ -92,7 +92,7 @@ EQUIV_FAST_BATCH = 4        # 首次证等价（tries==0）走高速模型时每
 EQUIV_BATCH = 2             # 复试证等价（tries>=1）走强模型时每批最多 2 条，避免单次输出超时
 HUNT_PAUSE = 50             # second/equiv 积压达到该阈值时，慢车道暂停 hunt、全力优先清 second 和 differ（DESK_AI_HUNT_PAUSE 可改）
 BUDGET_FAST = 900           # 快车道每轮总时长上限（15 分钟）；到点停止开新活，保留已完成结果
-BUDGET_SLOW = 480           # 慢车道每片总时长上限（8 分钟）；配合预热 LSP + 零 LLM 速通 + 并发闸门，每 ~11 分钟稳稳落盘一轮
+BUDGET_SLOW = 1200          # 慢车道每片总时长上限（20 分钟）；8 分钟时等价证明常常轮不到就到点，开工固定开销（装沙箱约 2 分钟）也摊得更薄
 CALLS = {}                  # 这一轮每个模型调用了几次（记进用量）
 CALLS_LOCK = threading.Lock()
 DEAD = set()                # 本轮已熔断的渠道（401/402/403 或明确余额不足/欠费）
@@ -2473,7 +2473,7 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
     每一步的结果先记进内存里的状态，同一轮接着做下一步。每做完一类活就把已有结果写进 out/ai.json，超时也不丢。
 
     lane 把活分成两条车道（LANES）：fast 是等着回复的人在等的活（默认总时长上限 BUDGET_FAST=15 分钟）；
-    slow 是要编译 Lean 的活（默认拆成最多 SHARDS_MAX=8 片并行，每片总时长上限 BUDGET_SLOW=40 分钟）。
+    slow 是要编译 Lean 的活（默认拆成最多 SHARDS_MAX=8 片并行，每片总时长上限 BUDGET_SLOW=20 分钟）。
     到总时长上限后停止开新活，等在跑的收尾并把已完成部分写进 ai.json 交给 record，剩下的下轮再做。"""
     fast, slow = lane in ('all', 'fast'), lane in ('all', 'slow')
     if lane not in LANES:
