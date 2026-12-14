@@ -88863,6 +88863,39 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A3775.claim_8"
+  },
+  "A3816": {
+   "id": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "issue": 3816,
+   "at": "2026-12-14T22:28:14Z",
+   "version": "v5",
+   "skipped": [
+    {
+     "label": "Lemma 6.11",
+     "why": "Eq. (41) 最后一组为 w_{m+l+k}，局部没有绑定 m。紧随推导为 w_{e+l+k}。把 m 取为 e 会改写所印优化；令 m 为独立参数或取常见第二模维数可发生重叠，改变最优值和阈值，故不提交改写后的整条命题。"
+    },
+    {
+     "label": "Conjecture 13.1",
+     "why": "原五项是独立的组合猜想。(i) 零检验、(ii) 的精确最优值判定、(iii) 幅值计数、(iv) VNP 及 (v) 的立方限制均写有对应 open 候选；但 (ii) 的近似没有误差尺度、精度量词或相对与绝对的选择。对整个五项合取强行添加某个精度会改变原义；接收端可保留这些已明确定义的子项并将 (ii) 的近似单列 skipped。"
+    },
+    {
+     "label": "Conjecture 13.4",
+     "why": "首两行的 i、j 量词没有绑定右端 α_k、β_k 的 k，且复数 ≤ 不具定义。取不同自由 k 会改变可行性。补成 α_i、β_j 或按实部比较会改变印式，故逐项留证而不默改。"
+    },
+    {
+     "label": "Conjecture 13.5",
+     "why": "目标多项式和实变量域均明确，但 NP-hard to approximate 没有指定近似比/加性精度、需要输出可行解还是最优值，以及所需误差量词。补一个尺度会改变猜想，尤其最优值为零时。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -659508,6 +659541,2420 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3816.claim_1": {
+   "id": "A3816.claim_1",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.3",
+   "original": "\\begin{theorem}\\label{TEvalueNP}\nGraph $3$-colorability is polynomially reducible to tensor $0$-eigenvalue over $\\mathbb{R}$.  Thus, deciding tensor eigenvalue over $\\mathbb{R}$ is NP-hard.\n\\end{theorem}",
+   "plain": "保留实数域、固定 λ=0、图三染色归约和 NP-hard 两部分。已核对代数核心及实化，尚缺位模型下的算法及标准三染色复杂度连接。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留实数域、固定 λ=0、图三染色归约和 NP-hard 两部分。已核对代数核心及实化，尚缺位模型下的算法及标准三染色复杂度连接。"
+  },
+  "A3816.claim_2": {
+   "id": "A3816.claim_2",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Example 1.4",
+   "original": "\\begin{example}[Real tensor $0$-eigenvalue solves $3$-colorability]\\label{3OL_ex}\nLet $G = (V,E)$ be a simple, undirected graph with vertices $V= \\{1,\\dots, v\\}\n$ and edges $E$.  Recall that a \\textit{proper} (\\textit{vertex}) $3$-\\textit{coloring} of $G$ is an assignment of one of three colors to each of its vertices such that adjacent vertices receive different colors.  We say that $G$ is \\emph{$3$-colorable} if it has a proper $3$-coloring.  See Fig.~\\ref{smlgraph} for an example of a $3$-colorable graph on four vertices.  Determining whether $G$ is $3$-colorable is a well-known NP-complete decision problem.\n\nAs we shall see in Section~\\ref{quadfeas}, proper $3$-colorings of the left-hand side graph in Fig.~\\ref{smlgraph} can be encoded as the nonzero real solutions to the following square set of $n = 35$ quadratic polynomials in $35$ real unknowns $a_i,b_i,c_i,d_i$ ($i = 1,\\dots,4$), $u$, $w_i$ ($i = 1,\\dots,18$):\n\n{\\footnotesize\n\\begin{equation}\\label{grapheqs}\n\\begin{split}\n& a_{1}c_{1}-b_{1}d_{1}-u^2,  \\ b_{1}c_{1}+a_{1}d_1, \\ c_{1}u-a_1^2+b_1^2,  \\ d_{1}u-2a_1 b_1, \\ a_{1}u-c_1^2+d_1^2, \\ b_{1}u-2d_1 c_1, \\\\\n& a_{2}c_{2}-b_{2}d_{2}-u^2,  \\ b_{2}c_{2}+a_{2}d_2, \\ c_{2}u-a_2^2+b_2^2,  \\ d_{2}u-2a_2 b_2, \\  a_{2}u-c_2^2+d_2^2, \\ b_{2}u-2d_2 c_2, \\\\\n& a_{3}c_{3}-b_{3}d_{3}-u^2,  \\ b_{3}c_{3}+a_{3}d_3 , \\ c_{3}u-a_3^2+b_3^2,  \\ d_{3}u-2a_3 b_3, \\ a_{3}u-c_3^2+d_3^2, \\ b_{3}u-2d_3 c_3, \\\\\n& a_{4}c_{4}-b_{4}d_{4}-u^2,  \\ b_{4}c_{4}+a_{4}d_4, \\ c_{4}u-a_4^2+b_4^2,  \\ d_{4}u-2a_4 b_4, \\ a_{4}u-c_4^2+d_4^2,  \\ b_{4}u-2d_4 c_4, \\\\\n& a_{1}^2-b_{1}^2 + a_1a_3 -b_1b_3 + a_3^2 -b_3^2,  \\ a_{1}^2-b_{1}^2 + a_1a_4 -b_1b_4 + a_4^2 -b_4^2, \\ a_{1}^2-b_{1}^2 + a_1a_2 -b_1b_2 + a_2^2 -b_2^2,\\\\\n& a_{2}^2-b_{2}^2 + a_2a_3 -b_2b_3 + a_3^2 -b_3^2, \\ a_{3}^2-b_{3}^2 + a_3a_4 -b_3b_4 + a_4^2 -b_4^2,  \\ 2a_{1}b_1+a_{1}b_2+a_2b_1+2a_2b_2, \\\\\n& 2a_{2}b_2+a_{2}b_3+a_3b_2+2a_3b_3, \\ 2a_{1}b_1+a_{1}b_3+a_2b_1+2a_3b_3, \\ 2a_{1}b_1+a_{1}b_4+a_4b_1+2a_4b_4,\\\\\n& 2a_{3}b_3+a_{3}b_4+a_4b_3+2a_4b_4, \\ w_1^2 + w_2^2 +  \\dots+w_{17}^2 +  w_{18}^2.\n\\end{split}\n\\end{equation}}\n\n\\begin{figure}[!t]\n\\begin{center}\n\\includegraphics[width=5in]{figures/smlgraph_color3}\n\\caption{Simple graphs with six proper $3$-colorings (graph at the left) or none (graph at the right).}\n\\label{smlgraph}\n\\end{center}\n\\end{figure}\n\nUsing symbolic algebra or numerical algebraic geometry software\\footnote{For code used in this paper, see: \\url{http://www.msri.org/people/members/chillar/code.html}.} (see the Appendix for a list), one can solve these equations to find six real solutions (without loss of generality, we may take $u=1$ and all $w_j = 0$), which correspond to the proper $3$-colorings of the graph $G$ as follows.  Fix one such solution and define $x_k := a_k + \\mathrm{i} b_k \\in \\mathbb{C}$ for $k=1,\\dots,4$ (we set $\\mathrm{i} := \\sqrt{-1}$).   By construction, these $x_k$ are one of the three cube roots of unity $\\{1,\\alpha,\\alpha^2\\}$ where $\\alpha = \\exp(2 \\pi \\mathrm{i}/3) = -\\frac{1}{2} + \\mathrm{i}  \\frac{\\sqrt{3}}{2}$ (see also  Fig.~\\ref{approx_cube_roots}).\n\nTo determine a $3$-coloring from this solution, one ``colors\" each vertex $i$ by the root of unity that equals $x_i$.  It can be checked that no two adjacent vertices share the same color in a coloring; thus, they are proper $3$-colorings.  For example, one solution is: \n\\[ x_1 = -\\frac{1}{2} - \\mathrm{i} \\frac{\\sqrt{3}}{2}, \\quad x_2 = 1, \\quad x_3 =  -\\frac{1}{2} + \\mathrm{i} \\frac{\\sqrt{3}}{2}, \\quad x_4 = 1.\\]\n\nPolynomials for the right-hand side graph in Fig.~\\ref{smlgraph} are the same as \\eqref{grapheqs} except for two additional ones encoding a new restriction for colorings, the extra edge $\\{2,4\\}$:\n\\[ a_{2}^2-b_{2}^2 + a_2a_4 -b_2b_4 + a_4^2 -b_4^2,  \\quad 2a_{2}b_2+a_{2}b_4+a_4b_2+2a_4b_4.\\]\nOne can verify with the same software that these extra equations force the system to have no nonzero real solutions, and thus no proper $3$-colorings.\n\nFinally, note that since equivalence classes of eigenvectors co",
+   "plain": "保留印版系统和原列举解。原指定归一化解使边 {1,3} 的虚部印式为 −3√3/4；原文在该项采用 a₂ b₁。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_3": {
+   "id": "A3816.claim_3",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.5",
+   "original": "\\begin{theorem}\\label{approx_evect}\nIt is NP-hard to approximate tensor eigenvector over $\\mathbb{R}$ to  $\\varepsilon = \\frac{3}{4}$.\n\\end{theorem}",
+   "plain": "按 §5 证明固定 λ=0，严格比值误差 3/4 且原分母不为零时近似分母也非零。已证明几何唯一恢复，尚缺位模型归约。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "按 §5 证明固定 λ=0，严格比值误差 3/4 且原分母不为零时近似分母也非零。已证明几何唯一恢复，尚缺位模型归约。"
+  },
+  "A3816.claim_4": {
+   "id": "A3816.claim_4",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 1.6",
+   "original": "\\begin{corollary}\nNo PTAS  approximating tensor eigenvector exists unless $\\mathit{P} = \\mathit{NP}$.\n\\end{corollary}",
+   "plain": "保留所有固定正误差的 PTAS 及 P≠NP 限制。它依赖 H01_05 的未决复杂度子句。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留所有固定正误差的 PTAS 及 P≠NP 限制。它依赖 H01_05 的未决复杂度子句。"
+  },
+  "A3816.claim_5": {
+   "id": "A3816.claim_5",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.7",
+   "original": "\\begin{theorem}\\label{sing_nphard_thm}\nLet $\\mathbb{F} = \\mathbb{R}$ or $\\mathbb{C}$, and fix $\\sigma \\in \\mathbb{Q}$.  Deciding whether $\\sigma$ is a singular value over $\\mathbb{F}$ of a tensor is NP-hard.\n\\end{theorem}",
+   "plain": "保留每个有理 σ 以及实、复两域的 ℓ² 印式。任意非零实 σ 在印式下等价于张量非零；完整 Cook 复杂度命题仍未证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留每个有理 σ 以及实、复两域的 ℓ² 印式。任意非零实 σ 在印式下等价于张量非零；完整 Cook 复杂度命题仍未证明。"
+  },
+  "A3816.claim_6": {
+   "id": "A3816.claim_6",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Conjecture 1.9",
+   "original": "\\begin{conjecture}\\label{hyp_conj}\nIt is NP-hard to decide the vanishing of the hyperdeterminant.\n\\end{conjecture}",
+   "plain": "采用 GKZ 形状和几何超行列式零集，保留本文的 Cook 归约。印版列为猜想，未证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "采用 GKZ 形状和几何超行列式零集，保留本文的 Cook 归约。印版列为猜想，未证明。"
+  },
+  "A3816.claim_7": {
+   "id": "A3816.claim_7",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.10",
+   "original": "\\begin{theorem}\\label{spec_norm_nphard_thm}\nFix any nonzero $\\sigma \\in \\mathbb{Q}$.  Deciding whether $\\sigma$ is the spectral norm of a tensor is NP-hard.\n\\end{theorem}",
+   "plain": "每个固定非零有理 σ，包括负数。已验证负值的语言为空。Cook 允许零次或全否查询，空语言事实不能单独无条件证伪 NP-hard。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "每个固定非零有理 σ，包括负数。已验证负值的语言为空。Cook 允许零次或全否查询，空语言事实不能单独无条件证伪 NP-hard。"
+  },
+  "A3816.claim_8": {
+   "id": "A3816.claim_8",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.11",
+   "original": "\\begin{theorem}\\label{approx_spec_nphard_thm}\nIt is NP-hard to approximate the spectral norm of a tensor $\\mathcal{A}$ to within \\[\\varepsilon = 1- \\left(1+\\frac{1}{N(N-1)}\\right)^{-1/2} = \\frac{1}{2N(N-1)} + O(N^{-4}),\\] where $N$ is the input size of $\\mathcal{A}$.\n\\end{theorem}",
+   "plain": "保留比特输入规模 N、精确根式因子及渐近估计。已验证 O(N⁻⁴) 和证明末段选择最大下标的局部错误，完整复杂度断言未证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留比特输入规模 N、精确根式因子及渐近估计。已验证 O(N⁻⁴) 和证明末段选择最大下标的局部错误，完整复杂度断言未证明。"
+  },
+  "A3816.claim_9": {
+   "id": "A3816.claim_9",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 1.12",
+   "original": "\\begin{corollary}\\label{FPTAS_spec_nphard_thm}\nNo FPTAS to approximate spectral norm exists unless $\\mathit{P} = \\mathit{NP}$.\n\\end{corollary}",
+   "plain": "保持精度倒数多项式界及 P≠NP 条件。FPTAS 形式化用精度倒数上取整的补长输入，复杂度推论未核准。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保持精度倒数多项式界及 P≠NP 条件。FPTAS 形式化用精度倒数上取整的补长输入，复杂度推论未核准。"
+  },
+  "A3816.claim_10": {
+   "id": "A3816.claim_10",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.13",
+   "original": "\\begin{theorem}\\label{rank1approx_nphard_thm}\nRank-$1$ tensor approximation is NP-hard.\n\\end{theorem}",
+   "plain": "以等价 Frobenius 残差阈值决定问题表示精确秩一优化；原证明所需谱范数 NP-hard 的连接仍未完成。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "以等价 Frobenius 残差阈值决定问题表示精确秩一优化；原证明所需谱范数 NP-hard 的连接仍未完成。"
+  },
+  "A3816.claim_11": {
+   "id": "A3816.claim_11",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.14",
+   "original": "\\begin{theorem}\\label{rankQRthm}\nThere is a rational tensor $\\mathcal{A} \\in \\mathbb{Q}^{2 \\times 2 \\times 2}$ with $\\operatorname{rank}_{\\mathbb{R}}(\\mathcal{A}) < \\operatorname{rank}_{\\mathbb{Q}}(\\mathcal{A})$.\n\\end{theorem}",
+   "plain": "完整构造原印 2×2×2 张量，实秩 ≤2、有理秩 >2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_12": {
+   "id": "A3816.claim_12",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1.15",
+   "original": "\\begin{theorem}[H\\aa stad]\nTensor rank is NP-hard over $\\mathbb{R}$ and $\\mathbb{C}$.\n\\end{theorem}",
+   "plain": "保留实秩、复秩与有理输入的两部分。Håstad 的实际规约还未在本审计文件证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留实秩、复秩与有理输入的两部分。Håstad 的实际规约还未在本审计文件证明。"
+  },
+  "A3816.claim_13": {
+   "id": "A3816.claim_13",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 1.16",
+   "original": "\\begin{corollary}\\label{sharp_p_3col}\nIt is \\#P-hard to count tensor eigenvectors over $\\mathbb{R}$. \n\\end{corollary}",
+   "plain": "依第 8 页证明计数实投影 λ=0 特征向量类，以有限等价类为计数 oracle 的约定。完整 #P 归约未验证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "依第 8 页证明计数实投影 λ=0 特征向量类，以有限等价类为计数 oracle 的约定。完整 #P 归约未验证。"
+  },
+  "A3816.claim_14": {
+   "id": "A3816.claim_14",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 2.3",
+   "original": "\\begin{remark}\\label{real_hom_rmk}\nIt is elementary that the (polynomial) complexity of Problem~\\ref{QuadFeasDef} is the same as that of Problem~\\ref{HomQuadFeasDef} when $\\mathbb{F} = \\mathbb{Q}$ or $\\mathbb{R}$.  To see this, homogenize each equation $G_{i} = 0$ in Problem \\ref{QuadFeasDef} by introducing $z$ as a new unknown: $\\mathbf{x}^{\\top}A_{i}\\mathbf{x} + \\mathbf{b}_i^{\\top}\\mathbf{x}z + c_iz^2 = 0$.  Next, introduce the quadratic equation $x_1^2+\\cdots + x_n^2- z^2 = 0$.  This new set of equations is easily seen to have a nonzero solution if and only if the original system has any solution at all.  The main trick used here is that $\\mathbb R$ is a \\textit{formally real field}: that is, we always have $\\sum x_i^2 = 0 \\ \\Rightarrow \\ x_i = 0$ for all $i$.\n\\end{remark}",
+   "plain": "保留印版追加的 x₁²+⋯+xₙ²−z²=0。以 x−2=0 证伪声称给出等价的具体变换；未据此判定两一般问题的复杂度关系。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_15": {
+   "id": "A3816.claim_15",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2.4",
+   "original": "\\begin{theorem}[Davis--Putnam--Robinson, Matijasevic]\\label{QFQ_undec_thm}\nProblem~\\ref{QuadFeasDef} is undecidable over $\\mathbb{Z}$.\n\\end{theorem}",
+   "plain": "保留系数有理、未知量取整数、有限输入编码的可判定性命题。未重建 MRDP 归约。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留系数有理、未知量取整数、有限输入编码的可判定性命题。未重建 MRDP 归约。"
+  },
+  "A3816.claim_16": {
+   "id": "A3816.claim_16",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 2.5",
+   "original": "\\begin{remark}\nUsing \\cite[pp.~552]{jones80}, one can construct an explicit set of quadratics whose solvability over $\\mathbb Z$ encodes whether a given Turing machine halts.\n\\end{remark}",
+   "plain": "用显式有限状态机及编码输入表示停机，保留向整数二次方程组的可计算变换。未实现 Jones 的显式方程系统。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "用显式有限状态机及编码输入表示停机，保留向整数二次方程组的可计算变换。未实现 Jones 的显式方程系统。"
+  },
+  "A3816.claim_17": {
+   "id": "A3816.claim_17",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2.6",
+   "original": "\\begin{theorem}\\label{QFHard}\nLet $\\mathbb{F} = \\mathbb{R}$ or $\\mathbb{C}$.  Graph $3$-colorability is polynomially reducible to quadratic feasibility over $\\mathbb{F}$.  Thus, Problem~\\ref{HomQuadFeasDef} over $\\mathbb{F}$ is NP-hard.\n\\end{theorem}",
+   "plain": "保留实/复两域及图三染色归约和 NP-hard。4v × (2v+1) 的复域有理解编码和实化为已核对代数子步骤，机器级复杂度归约待完成。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留实/复两域及图三染色归约和 NP-hard。4v × (2v+1) 的复域有理解编码和实化为已核对代数子步骤，机器级复杂度归约待完成。"
+  },
+  "A3816.claim_18": {
+   "id": "A3816.claim_18",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2.7",
+   "original": "\\begin{lemma}\n\\label{complexrealquad} Let $\\mathbb{F} = \\mathbb{R}$ and $A_{i}$, $G_i$ be as in\nProblem~\\ref{HomQuadFeasDef}. Consider a new system $H_{j}(\\mathbf{x}\n)=\\mathbf{x}^{\\top}B_{j}\\mathbf{x}$ of $2m$ equations in $2n$ unknowns\ngiven by:\n\\[\nB_{i}=\n\\begin{bmatrix}\nA_{i} & 0\\\\\n0 & -A_{i}\n\\end{bmatrix}\n,\\quad B_{m+i}=\n\\begin{bmatrix}\n0 & A_{i}\\\\\nA_{i} & 0\n\\end{bmatrix}\n,\\quad i=1,\\dots,m.\n\\]\nThe equations $\\{H_{j}(\\mathbf{x})=0\\}_{j=1}^{2m}$ have a nonzero real\nsolution $\\mathbf{x}\\in\\mathbb{R}^{2n}$ if and only if the\nequations $\\{G_{i}(\\mathbf{z})=0\\}_{i=1}^{m}$ have a nonzero complex\nsolution $\\mathbf{z}\\in\\mathbb{C}^{n}$.\n\\end{lemma}",
+   "plain": "完整实化块方程和双向等价，保持 A_i 可非对称。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_19": {
+   "id": "A3816.claim_19",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2.8",
+   "original": "\\begin{lemma}\\label{quadfeasmoreeqvars} \nLet $G_{i}(\\mathbf{x})=\\mathbf{x}^{\\top}%\nA_{i}\\mathbf{x}$ for $i=1,\\dots,m$ with $A_{i}\\in \\mathbb{R}^{n \\times n}$. Consider a new system $H_{i}(\\mathbf{x})= \\mathbf{x}^{\\top}B_{i}\\mathbf{x}$ of $r \\geq m+1$ equations in $s \\geq n$ unknowns given by $s \\times s$ matrices:\n\\[\nB_{i}=\n\\begin{bmatrix}\nA_{i} & 0\\\\\n0 & 0\n\\end{bmatrix}\n, \\ i=1,\\dots,m; \\quad B_{j}=\n\\begin{bmatrix}\n0 & 0\\\\\n0 & 0\n\\end{bmatrix}\n, \\ j=m+1,\\dots,r-1; \\quad B_{r} =\n\\begin{bmatrix}\n0 & 0\\\\\n0 & I\n\\end{bmatrix}\n;\n\\]\nin which $I$ is the $(s-n) \\times(s-n)$ identity matrix. Equations\n$\\{H_{i}(\\mathbf{x})=0\\}_{i=1}^{r}$ have a nonzero solution\n$\\mathbf{x}\\in\\mathbb{R}^{s}$ if and only if $\\{G_{i}(\\mathbf{x})=0\\}_{i=1}^{m}$ have a nonzero solution\n$\\mathbf{x}\\in\\mathbb{R}^{n}$.\n\\end{lemma}",
+   "plain": "保持 r≥m+1、s≥n 及实体单位尾块、全零其余块，证明双向。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_20": {
+   "id": "A3816.claim_20",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2.10",
+   "original": "\\begin{lemma}\n\\label{colorencodinglemma} $C_{G}$ has a nonzero\ncomplex solution if and only if  $G$ is $3$-colorable.\n\\end{lemma}",
+   "plain": "保留原 C_G 四类式，对任意顶点数证明齐次非零复解与正确三染色双向等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_21": {
+   "id": "A3816.claim_21",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Example 3.2",
+   "original": "\\begin{example}\n[$2\\times2\\times2$ hyperdeterminant]\\label{neq2Hyperdet} For $\\mathcal{A}%\n=\\llbracket a_{ijk}\\rrbracket\\in\\mathbb{C}^{2\\times2\\times2}$, define\n\\begin{multline*}\n\\operatorname*{Det}\\nolimits_{2,2,2}(\\mathcal{A}):=\\frac{1}{4}\\biggl[\\det\n\\left(\n\\begin{bmatrix}\na_{000} & a_{010}\\\\\na_{001} & a_{011}%\n\\end{bmatrix}\n+%\n\\begin{bmatrix}\na_{100} & a_{110}\\\\\na_{101} & a_{111}%\n\\end{bmatrix}\n\\right)  -\\det\\left(\n\\begin{bmatrix}\na_{000} & a_{010}\\\\\na_{001} & a_{011}%\n\\end{bmatrix}\n-%\n\\begin{bmatrix}\na_{100} & a_{110}\\\\\na_{101} & a_{111}%\n\\end{bmatrix}\n\\right)  \\biggr]^{2}\\\\\n-4\\det%\n\\begin{bmatrix}\na_{000} & a_{010}\\\\\na_{001} & a_{011}\n\\end{bmatrix}\n\\det\n\\begin{bmatrix}\na_{100} & a_{110}\\\\\na_{101} & a_{111}\n\\end{bmatrix}.\n\\end{multline*}\nGiven a matrix $A \\in\\mathbb{C}^{n \\times n}$, the pair of linear equations $\\mathbf{x}^{\\top}\nA =\\mathbf{0}$, $A\\mathbf{y} = \\mathbf{0}$ has a nontrivial solution ($\\mathbf{x}, \\mathbf{y}$\nboth nonzero) if and only if $\\det(A) = 0$. Cayley proved a multilinear version that parallels the\nmatrix case.  The following system of bilinear equations:{\\small\n\\begin{align*}\na_{000}x_{0}y_{0}+a_{010}x_{0}y_{1}+a_{100}x_{1}y_{0}+a_{110}x_{1}y_{1}  &\n=0, & a_{001}x_{0}y_{0}+a_{011}x_{0}y_{1}+a_{101}x_{1}y_{0}+a_{111}x_{1}y_{1}\n&  =0,\\\\\na_{000}x_{0}z_{0}+a_{001}x_{0}z_{1}+a_{100}x_{1}z_{0}+a_{101}x_{1}z_{1}  &\n=0, & a_{010}x_{0}z_{0}+a_{011}x_{0}z_{1}+a_{110}x_{1}z_{0}+a_{111}x_{1}z_{1}\n&  =0,\\\\\na_{000}y_{0}z_{0}+a_{001}y_{0}z_{1}+a_{010}y_{1}z_{0}+a_{011}y_{1}z_{1}  &\n=0, & a_{100}y_{0}z_{0}+a_{101}y_{0}z_{1}+a_{110}y_{1}z_{0}+a_{111}y_{1}z_{1}\n&  =0,\n\\end{align*}}%\nhas a nontrivial solution ($\\mathbf{x}, \\mathbf{y}, \\mathbf{z} \\in \\mathbb{C}^2$ all\nnonzero) if and only if $\\operatorname*{Det}_{2,2,2}(\\mathcal{A})=0$. \\qed\n\\end{example}",
+   "plain": "完整 2×2×2 Cayley 式、1/4 系数、六条方程和三向量分别非零，含零切片全情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_22": {
+   "id": "A3816.claim_22",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 3.3",
+   "original": "\\begin{theorem}[Gelfand--Kapranov--Zelevinsky]\\label{thm:gkz}\nGiven a tensor $\\mathcal{A} \\in \\mathbb{C}^{l \\times m \\times n}$, the hyperdeterminant $\\operatorname*{Det}_{l,m,n}$ is defined if and only if $l,m,n$ satisfy:\n\\begin{equation}\\label{eq:gkz}\nl \\le m+n - 1, \\quad m \\le l + n - 1, \\quad n \\le l + m - 1.\n\\end{equation}\nIn particular, hyperdeterminants exist when $l = m = n$.  Given any $\\mathcal{A} = \\llbracket  a_{ijk} \\rrbracket \\in\\mathbb{C}^{l \\times m \\times n}$ with \\eqref{eq:gkz} satisfied, the system\n\\begin{equation}\\label{GKZbilinear}\n\\begin{split}\n\\sum\\nolimits_{j,k=1}^{m,n}a_{ijk}v_{j}w_{k} &=  0\\quad  i = 1,\\dots, l; \\\\\n\\sum\\nolimits_{i,k=1}^{l,n}a_{ijk}u_{i}w_{k} &=  0,\\quad  j = 1,\\dots,m; \\\\\n\\sum\\nolimits_{i,j=1}^{l,m}a_{ijk}u_{i}v_{j}   &=  0,\\quad  k = 1,\\dots,n;\n\\end{split}\n\\end{equation}\nhas a nontrivial complex solution if and only if $\\operatorname*{Det}\\nolimits_{l,m,n}(\\mathcal{A}) = 0$.\n\\end{theorem}",
+   "plain": "用不可约复多项式且其零集恰为原全组双线性方程有非零解的输入表达几何超行列式。GKZ 存在与维度充要条件尚未验证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "用不可约复多项式且其零集恰为原全组双线性方程有非零解的输入表达几何超行列式。GKZ 存在与维度充要条件尚未验证。"
+  },
+  "A3816.claim_23": {
+   "id": "A3816.claim_23",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 3.4",
+   "original": "\\begin{remark}\nCondition \\eqref{eq:gkz} is the $3$-tensor equivalent of ``$m \\le n$ and $n \\le m$\" for the existence of determinants of matrices.\n\\end{remark}",
+   "plain": "二阶维数条件按原注化为 m≤n 与 n≤m，再得方阵。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_24": {
+   "id": "A3816.claim_24",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.6",
+   "original": "\\begin{lemma}\n\\label{tensorfeascomplex} Let $\\mathcal{A}\\in\\mathbb{R}^{l\\times m\\times n}$.\nThere is a tensor $\\mathcal{B}\\in\\mathbb{R}^{2l\\times2m\\times2n}$ such that\ntensor bilinear feasibility over $\\mathbb{R}$ for $\\mathcal{B}$ is the same\nas tensor bilinear feasibility over $\\mathbb{C}$ for $\\mathcal{A}$.\n\\end{lemma}",
+   "plain": "保持两倍各模式维数和两域同解性，并用首模负虚部对应印版的符号矩阵。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_25": {
+   "id": "A3816.claim_25",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 3.7",
+   "original": "\\begin{theorem}\\label{zerosingvaluethm}\nLet $\\mathbb{F} = \\mathbb{R}$ or $\\mathbb{C}$.  Graph $3$-colorability is polynomially reducible to\nProblem~\\ref{tripletensorfeas} (tensor bilinear feasibility). Thus, Problem~\\ref{tripletensorfeas} is NP-hard.\n\\end{theorem}",
+   "plain": "保留实和复两域的 Cook 归约与 NP-hard。已证明实际整数张量构造、v(2v+5) 行、两列维 2v+1 和全部非零模式的可行性等价，尚缺标准三染色及位模型实现。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留实和复两域的 Cook 归约与 NP-hard。已证明实际整数张量构造、v(2v+5) 行、两列维 2v+1 和全部非零模式的可行性等价，尚缺标准三染色及位模型实现。"
+  },
+  "A3816.claim_26": {
+   "id": "A3816.claim_26",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 3.8",
+   "original": "\\begin{theorem}\n\\label{tri_quad_feas_thm}Problem~\\ref{triquadfeas}, triple bilinear feasibility, is NP-hard over $\\mathbb{R}$.\n\\end{theorem}",
+   "plain": "保持 Problem 3.5 的平方条件。印版递归保留原 A_i 总数却逐次缩维，未写满足平方条件的变换。已证明首两分支及丢弃一行会改变可行性的实例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保持 Problem 3.5 的平方条件。印版递归保留原 A_i 总数却逐次缩维，未写满足平方条件的变换。已证明首两分支及丢弃一行会改变可行性的实例。"
+  },
+  "A3816.claim_27": {
+   "id": "A3816.claim_27",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.1",
+   "original": "\\begin{theorem}[Barvinok]\\label{thm:bar}Let $\\mathcal{A} \\in \\mathbb{Z}^{n \\times n \\times n \\times n}$. Deciding if $\\det_n (\\mathcal{A}) = 0$ is NP-hard.\n\\end{theorem}",
+   "plain": "保持整数四模等边界输入、组合型超行列式零检验，未重建带指定端点的 Hamilton 路归约。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保持整数四模等边界输入、组合型超行列式零检验，未重建带指定端点的 Hamilton 路归约。"
+  },
+  "A3816.claim_28": {
+   "id": "A3816.claim_28",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.2",
+   "original": "\\begin{theorem}[Gurvits]\\label{thm:gur}Let $\\mathcal{A} \\in \\{0,1\\}^{n \\times n \\times n \\times n}$. Computing $\\det_n (\\mathcal{A})$ is \\#P-hard.\n\\end{theorem}",
+   "plain": "全量二元四阶输入及带符号整数结果的 #P-hard。已证明永久式的精确二元系数嵌入，完整计数机器归约待证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "全量二元四阶输入及带符号整数结果的 #P-hard。已证明永久式的精确二元系数嵌入，完整计数机器归约待证。"
+  },
+  "A3816.claim_29": {
+   "id": "A3816.claim_29",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 4.3",
+   "original": "\\begin{corollary}\\label{cor:gur}The homogeneous polynomial $\\det_n$ is VNP-hard to compute.\n\\end{corollary}",
+   "plain": "对整族齐次组合超行列式，以非一致算术电路定义 VP、以布尔见证和定义 VNP、以多项式指数投影定义困难性。未重构永久式的 VNP 完全性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "对整族齐次组合超行列式，以非一致算术电路定义 VP、以布尔见证和定义 VNP、以多项式指数投影定义困难性。未重构永久式的 VNP 完全性。"
+  },
+  "A3816.claim_30": {
+   "id": "A3816.claim_30",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6.2",
+   "original": "\\begin{theorem}\\label{singvalue0thm} \nLet $\\mathbb{F} = \\mathbb{R}$ or $\\mathbb{C}$.   Deciding whether $\\sigma=0$ is an ($\\ell^2$ or $\\ell^3$) singular\nvalue over $\\mathbb{F}$ of a tensor is NP-hard.\n\\end{theorem}",
+   "plain": "保持实/复两域及 ℓ²/ℓ³ 四种原印零奇异值。零处的公式完全等价已证，仍依赖 H03_07 的位复杂度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保持实/复两域及 ℓ²/ℓ³ 四种原印零奇异值。零处的公式完全等价已证，仍依赖 H03_07 的位复杂度。"
+  },
+  "A3816.claim_31": {
+   "id": "A3816.claim_31",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6.3",
+   "original": "\\begin{theorem}\\label{approx_singvect}\nIt is NP-hard to approximate a triple of tensor singular vectors over $\\mathbb{R}$ to within $\\varepsilon = \\frac{3}{4}$ and over $\\mathbb{C}$ to within $\\varepsilon = \\frac{\\sqrt{3}}{2}$.\n\\end{theorem}",
+   "plain": "保留 σ=0 的三组非零向量、实误差 3/4 和复误差 √3/2。按各模式使用前文的严格 projective 比值误差，算法归约未证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留 σ=0 的三组非零向量、实误差 3/4 和复误差 √3/2。按各模式使用前文的严格 projective 比值误差，算法归约未证明。"
+  },
+  "A3816.claim_32": {
+   "id": "A3816.claim_32",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 6.4",
+   "original": "\\begin{corollary}\nUnless $\\mathit{P} = \\mathit{NP}$, there is no PTAS for approximating tensor singular vectors.\n\\end{corollary}",
+   "plain": "保持实与复两种无 PTAS 以及 P≠NP 条件，依赖 H06_03。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保持实与复两种无 PTAS 以及 P≠NP 条件，依赖 H06_03。"
+  },
+  "A3816.claim_33": {
+   "id": "A3816.claim_33",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6.5",
+   "original": "\\begin{theorem}\\label{singvalue1thm} \nFix $0 \\neq \\sigma \\in \\mathbb{Q}$.  Deciding whether $\\sigma$ is an $\\ell^2$-singular\nvalue over $\\mathbb{R}$ of a tensor is NP-hard.\n\\end{theorem}",
+   "plain": "保持非零有理 σ、实域及不加单位化的 ℓ² 印式。Lean 证明任一实张量对任意 σ≠0 的判定等价于张量非零，原证明不能继续用归一化 T_l 阈值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保持非零有理 σ、实域及不加单位化的 ℓ² 印式。Lean 证明任一实张量对任意 σ≠0 的判定等价于张量非零，原证明不能继续用归一化 T_l 阈值。"
+  },
+  "A3816.claim_34": {
+   "id": "A3816.claim_34",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6.7",
+   "original": "\\begin{theorem}[Motzkin--Straus]\\label{Motzkin-Straus} Let $\\Delta_{v} := \\{(x_{1},\\dots,x_{v})\n\\in\\mathbb{R}_{\\geq0}^{v}: \\sum_{i =1}^{v} x_{i} = 1\\}$ and let $G = (V,E)$ be\na graph on $v$ vertices with clique number $\\omega(G)$. Then,\n\\[\n1 - \\frac{1}{\\omega(G)} = 2 \\cdot\\max_{ \\mathbf{x} \\in\\Delta_{v}} \\sum\\nolimits_{\\{i,j\\} \\in E}\nx_{i} x_{j}.\n\\]\n\\end{theorem}",
+   "plain": "完整有限简单非空图、原单纯形及团数，证明达到原边和最大值与 2 的因子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_35": {
+   "id": "A3816.claim_35",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 6.8",
+   "original": "\\begin{lemma}\\label{lem:M=N}\nFor any graph $G$, we have $M_l = N_l$.\n\\end{lemma}",
+   "plain": "保存正整数 l、邻接加全一矩阵、半权边矩阵以及重复 l 次的 I/l，共同且达到的最大值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_36": {
+   "id": "A3816.claim_36",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6.9",
+   "original": "\\begin{theorem}[Banach]\\label{thm:banach1}\nLet $\\mathcal{S}\\in\\mathbb{R}^{n\\times n \\times n}$ be a symmetric $3$-tensor. Then\n\\begin{equation}\n\\lVert\\mathcal{S}\\rVert_{2,2,2} = \\sup_{\\mathbf{x},\\mathbf{y},\\mathbf{z}\n\\neq\\mathbf{0}}\\frac{\\lvert\\mathcal{S}(\\mathbf{x},\\mathbf{y},\\mathbf{z}\n)\\rvert}{\\lVert\\mathbf{x}\\rVert_{2}\\lVert\\mathbf{y}\\rVert_{2}\\lVert\n\\mathbf{z}\\rVert_{2}}=\\sup_{\\mathbf{x}\\neq\\mathbf{0}}\\frac{\\lvert\n\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x})\\rvert}{\\lVert\\mathbf{x}\n\\rVert_{2}^{3}}.\n\\label{eq:banach3}\n\\end{equation}\nLet $\\mathcal{S}\\in\\mathbb{R}^{n\\times n \\times n \\times n}$ be a symmetric $4$-tensor. Then\n\\begin{equation}\n\\lVert\\mathcal{S}\\rVert_{2,2,2,2}=\\sup_{\\mathbf{w}, \\mathbf{x},\\mathbf{y},\\mathbf{z}\n\\neq\\mathbf{0}}\\frac{\\lvert\\mathcal{S}(\\mathbf{w}, \\mathbf{x},\\mathbf{y},\\mathbf{z}\n)\\rvert}{ \\lVert \\mathbf{w} \\rVert_2 \\lVert\\mathbf{x}\\rVert_{2}\\lVert\\mathbf{y}\\rVert_{2}\\lVert\n\\mathbf{z}\\rVert_{2}}=\\sup_{\\mathbf{x}\\neq\\mathbf{0}}\\frac{\\lvert\n\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x},\\mathbf{x})\\rvert}{\\lVert\\mathbf{x}\n\\rVert_{2}^{4}}.\n\\label{eq:banach4}\n\\end{equation}\n\\end{theorem}",
+   "plain": "完整实对称 3 阶、4 阶张量的独立向量谱范数和对角谱范数相等，确证分母次幂。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_37": {
+   "id": "A3816.claim_37",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 6.10",
+   "original": "\\begin{proposition}[He--Li--Zhang] \\label{prop:HLZ}\nLet $A_{1},\\dots,A_{m}\\in\\mathbb{R}^{n\\times n}$ be symmetric.\nThen,\n\\begin{equation}\n\\max_{\\lVert\\mathbf{u}\\rVert_{2}=\\lVert\\mathbf{v}\\rVert_{2}=1}\\sum_{k=1}%\n^{m}(\\mathbf{u}^{\\top}A_{k}\\mathbf{v})^{2}=\\max_{\\lVert\\mathbf{v}\\rVert_{2}%\n=1}\\sum_{k=1}^{m}(\\mathbf{v}^{\\top}A_{k}\\mathbf{v})^{2}.\\label{eqhlz0}%\n\\end{equation}\n\\end{proposition}",
+   "plain": "全量实对称矩阵族和单位球面，两原目标达到同一个最大值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_39": {
+   "id": "A3816.claim_39",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Example 7.1",
+   "original": "\\begin{example}\nLet $\\mathbf{x}_{i},\\mathbf{y}_{i}\\in\\mathbb{R}^{m}$, $i=1,2,3$. Let\n\\[\n\\mathcal{A}=\\mathbf{x}_{1}\\otimes\\mathbf{x}_{2}\\otimes\\mathbf{y}_{3}+\\mathbf{x}\n_{1}\\otimes\\mathbf{y}_{2}\\otimes\\mathbf{x}_{3}+\\mathbf{y}_{1}\\otimes\n\\mathbf{x}_{2}\\otimes\\mathbf{x}_{3},\n\\]\nand for $n\\in\\mathbb{N}$, let\n\\[\n\\mathcal{A}_{n}=\\mathbf{x}_{1}\\otimes\\mathbf{x}_{2}\\otimes(\\mathbf{y}_{3}\n-n\\mathbf{x}_{3})+\\left(  \\mathbf{x}_{1}+\\frac{1}{n}\\mathbf{y}_{1}\\right)\n\\otimes\\left(  \\mathbf{x}_{2}+\\frac{1}{n}\\mathbf{y}_{2}\\right)  \\otimes\nn\\mathbf{x}_{3}.\n\\]\nOne can show that $\\operatorname{rank}_{\\mathbb{R}}(\\mathcal{A})=3$ if and only if the pair $\\mathbf{x}_{i},\\mathbf{y}_{i}$ are linearly independent, $i=1,2,3$. Since $\\operatorname{rank}_{\\mathbb{F}}(\\mathcal{A}_{n})\\leq2$ and\n\\[\n\\lim_{n\\rightarrow\\infty} \\mathcal{A}_{n}=\\mathcal{A},\n\\]\nthe rank-$3$ tensor $\\mathcal{A}$ has no best rank-$2$ approximation. \\qed\n\\end{example}",
+   "plain": "完整原 A、A_n、三对向量独立充要条件、低秩序列收敛、最佳秩二 Frobenius 近似不取到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_39",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_40": {
+   "id": "A3816.claim_40",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 8.1",
+   "original": "\\begin{lemma}\\label{rankdroplemma}\nThe system of $8$ equations in $12$ unknowns:\n\\begin{equation}\\label{rationaltensoreqs}\n\\begin{split}\na_{1}a_{2}a_{3}+c_{1}c_{2}c_{3}=\\  &  2,\\ a_{1}a_{3}b_{2}+c_{1}c_{3}d_{2}=0, \\ a_{2}a_{3}b_{1}+c_{2}c_{3}d_{1}=  0, \\\\\na_{3}b_{1}b_{2}+c_{3}d_{1}d_{2}= \\ & -4, \\ a_{1}a_{2}b_{3}+c_{1}c_{2}d_{3}= 0,\\ a_{1}b_{2}b_{3}+c_{1}d_{2}d_{3}=-4, \\\\\na_{2}b_{1}b_{3}+c_{2}d_{3}d_{1}=\\  &  4,\\ b_{1}b_{2}b_{3}+d_{1}d_{2}d_{3}=0\n\\end{split}\n\\end{equation}\nhas no solution in rational numbers $a_{1},a_{2},a_{3}$, $b_{1},b_{2},b_{3}$, $c_{1},c_{2},c_{3}$, and $d_{1},d_{2},d_{3}$.  \n\\end{lemma}",
+   "plain": "原样保留 12 个有理变量和 8 条等式，全部无解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_41": {
+   "id": "A3816.claim_41",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 8.2",
+   "original": "\\begin{theorem}\\label{rank_nphard_thm} %[H\\aa stad] LH: We already made it sufficiently clear that it's based entirely on his proof.\nTensor rank is NP-hard over fields $\\mathbb{F} \\supseteq \\mathbb{Q}$; in particular, over $\\mathbb{R}$, $\\mathbb{C}$.\n\\end{theorem}",
+   "plain": "任一特征零域、有理输入的张量秩判定，保持普通秩和各模式。还未重建 Håstad 良构的三 SAT 规约。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "任一特征零域、有理输入的张量秩判定，保持普通秩和各模式。还未重建 Håstad 良构的三 SAT 规约。"
+  },
+  "A3816.claim_42": {
+   "id": "A3816.claim_42",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 9.2",
+   "original": "\\begin{theorem}[Nesterov]\\label{thm:nesterov}\nLet $G=(V,E)$ on $v$ vertices have stability number\n$\\alpha(G)$. Let $n=v + \\frac{v(v-1)}{2}$ and $\\mathbb{S}^{n-1}=\\{(\\mathbf{x},\\mathbf{y})\\in\\mathbb{R}\n^{v}\\times \\mathbb{R}^{v(v-1)/2}:\\lVert\\mathbf{x}\\rVert_{2}^{2}+\\lVert\\mathbf{y}\\rVert_{2}^{2}=1\\}$.  Then,\n\\begin{equation}\n\\sqrt{1-\\frac{1}{\\alpha(G)}}=3\\sqrt{\\frac{3}{2}}\\cdot\\max_{(\\mathbf{x},\\mathbf{y}\n)\\in\\mathbb{S}^{n-1}}\\sum\\nolimits_{i<j,\\,\\{i,j\\}\\notin E}x_{i}x_{j}y_{ij}.\n\\label{eqNest}%\n\\end{equation}\n\\end{theorem}",
+   "plain": "完整稳定数、全部 i<j 配对变量、只在非边求和、联合球面和 3√(3/2) 系数。另有维数等式证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_43": {
+   "id": "A3816.claim_43",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 9.3",
+   "original": "\\begin{theorem}\\label{symm_evalue_nphard_thm}\nSymmetric tensor eigenvalue over $\\mathbb{R}$ is NP-hard.\n\\end{theorem}",
+   "plain": "按 Problem 9.1 的 ℓ² 印式保留 x≠0、二次域有理三元组，未作为定义补入单位化。非零阈值因缩放等价，原印复杂度证明需补条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "按 Problem 9.1 的 ℓ² 印式保留 x≠0、二次域有理三元组，未作为定义补入单位化。非零阈值因缩放等价，原印复杂度证明需补条件。"
+  },
+  "A3816.claim_44": {
+   "id": "A3816.claim_44",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 9.4",
+   "original": "\\begin{remark}\nHere we have implicitly used the assumption that inputs to the symmetric tensor eigenvalue decision problem are allowed to be quadratic irrationalities of the form $2\\sqrt{\\frac{2}{3}\\left(1-\\frac{1}{l}\\right)}$ for each integer $l \\in \\{1,\\ldots,v\\}$.\n\\end{remark}",
+   "plain": "保留对 1≤l≤v 的原式。若按印出的 quadratic irrationalities 词义要求每个输入都无理，l=1 已给 0，l=3 又给有理 4/3。另已证明所有这些输入确可由二次域三元组表示。把本条仅理解为允许传入二次数时应采用后者作为证据，而非把可编码性判为错误。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_44",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_45": {
+   "id": "A3816.claim_45",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 9.5",
+   "original": "\\begin{theorem}[H\\aa stad, Zuckerman]\\label{hastad_clique_thm}\nIt is impossible to approximate $\\alpha(G)$ in polynomial time to within a factor of $v^{1-\\varepsilon}$ for any $\\varepsilon>0$, unless $\\mathit{P}=\\mathit{NP}$.\n\\end{theorem}",
+   "plain": "保持任意 epsilon>0、顶点数 v、v^(1−epsilon) 稳定数近似比例和 P≠NP。尚未重建 PCP 型复杂度证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保持任意 epsilon>0、顶点数 v、v^(1−epsilon) 稳定数近似比例和 P≠NP。尚未重建 PCP 型复杂度证明。"
+  },
+  "A3816.claim_46": {
+   "id": "A3816.claim_46",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 9.6",
+   "original": "\\begin{corollary}\\label{cor:npzpp}\nUnless $\\mathit{P}=\\mathit{NP}$, there is no FPTAS for approximating the largest $\\ell^{2}\n$-eigenvalue of a real symmetric tensor.\n\\end{corollary}",
+   "plain": "对应印版最大 ℓ² 特征值的相对近似和 FPTAS 位界；当前按印式谱集要求最大值实际存在。单位化常见解释另保留，原推论的复杂度性质未证明。逐字采用未单位化公式时，Lean 核准无 FPTAS，因为合法有理输入可以根本没有最大值；单位化后的有定义近似复杂度断言仍待证。 已证印版结论的整个条件命题。一个合法有理输入使未归一化谱集合无最大值，因此量化的算法无法返回所要求的目标近似。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_47": {
+   "id": "A3816.claim_47",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 10.1",
+   "original": "\\begin{theorem}\n[Banach]\\label{thm:banach}Let $\\mathcal{S}\\in\\mathbb{R}^{n\\times n\\times\nn}$ be a symmetric $3$-tensor. Then,\n\\begin{equation}\n\\min_{\\sigma\\geq0,\\;\\lVert\\mathbf{u}\\rVert_{2}=\\lVert\\mathbf{v}\\rVert\n_{2}=\\lVert\\mathbf{w}\\rVert_{2}=1}\\lVert\\mathcal{S}-\\sigma\\mathbf{u}%\n\\otimes\\mathbf{v}\\otimes\\mathbf{w}\\rVert_{F}=\\min_{\\lambda\\geq0,\\;\\lVert\n\\mathbf{v}\\rVert_{2}=1}\\lVert\\mathcal{S}-\\lambda\\mathbf{v}\\otimes\n\\mathbf{v}\\otimes\\mathbf{v}\\rVert_{F}.\\label{eq:banach}%\n\\end{equation}\nFurthermore, the optimal $\\sigma$ and $\\lambda$ may be chosen to be\nequal. % and the solution for the \\textsc{lhs} may be chosen so that $\\mathbf{u}=\\mathbf{v}=\\mathbf{w}$.\n\\end{theorem}",
+   "plain": "完整两个 Frobenius 最小值、每个单位约束及两边可选择同一个非负最佳系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_48": {
+   "id": "A3816.claim_48",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 10.2",
+   "original": "\\begin{theorem}\n\\label{thm:symmresults}The following problems are all NP-hard over $\\mathbb{F} = \\mathbb{R}$:\n\\begin{enumerate}[\\upshape (i)]\n\\item Deciding the largest $\\ell^{2}$-singular value or eigenvalue of a symmetric $3$-tensor.\n\\item Deciding the spectral norm of a symmetric $3$-tensor.\n\\item Determining the best symmetric rank-$1$ approximation of a symmetric $3$-tensor.\n\\end{enumerate}\nFurthermore, unless $\\mathit{P}=\\mathit{NP}$, there are no FPTAS for these problems.\n%Furthermore, unless $\\mathit{NP}=\\mathit{ZPP}$, there are no FPTAS for these problems.\n\\end{theorem}",
+   "plain": "包含最大奇异值和特征值、谱范数、最佳对称秩一近似的精确判定和四类无 FPTAS。最佳近似按目标值判定表述；印式谱集的最大值本身存在缺口，原联合复杂度结论仍未验证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "包含最大奇异值和特征值、谱范数、最佳对称秩一近似的精确判定和四类无 FPTAS。最佳近似按目标值判定表述；印式谱集的最大值本身存在缺口，原联合复杂度结论仍未验证。"
+  },
+  "A3816.claim_49": {
+   "id": "A3816.claim_49",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 11.1",
+   "original": "\\begin{theorem}[Murty--Kabadi, Dickinson--Gijben]Deciding copositivity and complete positivity are both NP-hard.\n\\end{theorem}",
+   "plain": "对称有理矩阵的共正和完全正两种判定，保留非负因子 B 及实变量。还未重建所引标准复杂度论证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "对称有理矩阵的共正和完全正两种判定，保留非负因子 B 及实变量。还未重建所引标准复杂度论证。"
+  },
+  "A3816.claim_50": {
+   "id": "A3816.claim_50",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 11.2",
+   "original": "\\begin{theorem}\\label{thm:nonneg}\nDeciding whether a symmetric $4$-tensor is nonnegative definite is NP-hard. Deciding whether a symmetric $4$-tensor is Grammian is also NP-hard.\n\\end{theorem}",
+   "plain": "全量原对称四阶非负定和 Gram 两个 NP-hard。所给构造却不全对称，Gram 充要性在全一矩阵上失败，完整复杂度断言与这一具体构造分别记录。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "全量原对称四阶非负定和 Gram 两个 NP-hard。所给构造却不全对称，Gram 充要性在全一矩阵上失败，完整复杂度断言与这一具体构造分别记录。"
+  },
+  "A3816.claim_51": {
+   "id": "A3816.claim_51",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 11.3",
+   "original": "\\begin{theorem}[Qi]\nThe following are equivalent for a symmetric $\\mathcal{S}\\in\\mathbb{R}^{n\\times n\\times n\\times n}$: \n\n\\begin{enumerate}[\\upshape (i)]\n\\item $\\mathcal{S}$ is nonnegative definite.\n\n\\item All $\\ell^{2}$-eigenvalues of $\\mathcal{S}$ are nonnegative.\n\n\\item All $\\ell^{4}$-eigenvalues of $\\mathcal{S}$ are nonnegative.\n\\end{enumerate}\n\\end{theorem}",
+   "plain": "对称实四阶张量同时证明非负定与全部 ℓ² 谱非负、全部 ℓ⁴ 谱非负的双向等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_52": {
+   "id": "A3816.claim_52",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 11.4",
+   "original": "\\begin{corollary}\nDetermining the signature, i.e., the signs of the real eigenvalues,\nof symmetric $4$-tensors is NP-hard.\n\\end{corollary}",
+   "plain": "以判定是否存在负实特征值形式覆盖会破坏全部符号判定的子任务。它依赖 H11_02 未验证的 NP-hard 前提。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "以判定是否存在负实特征值形式覆盖会破坏全部符号判定的子任务。它依赖 H11_02 未验证的 NP-hard 前提。"
+  },
+  "A3816.claim_53": {
+   "id": "A3816.claim_53",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 12.2",
+   "original": "\\begin{proposition}[Halava--Harju--Hirvensalo]\\label{prop:biv}\nProblem~\\ref{prob:biv} is undecidable when $n > 20$.\n\\end{proposition}",
+   "plain": "保持每个 n>20、两矩阵字词及在输入有限位模型下的不可判定性。按本文默认有理输入；未重建引用的不可判定归约。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保持每个 n>20、两矩阵字词及在输入有限位模型下的不可判定性。按本文默认有理输入；未重建引用的不可判定归约。"
+  },
+  "A3816.claim_55": {
+   "id": "A3816.claim_55",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Conjecture 13.2",
+   "original": "\\begin{conjecture}\\label{sym_rank_conj}\nLet $\\mathbb{F}$ be an extension field of $\\mathbb{Q}$. Let $\\mathcal{S} \\in \\mathbb{Q}^{n \\times n \\times n}$  be a symmetric $3$-tensor   and $r \\in \\mathbb{N}$. Deciding if  $\\operatorname{srank}_{\\mathbb F} (\\mathcal{S}) \\le r$  is NP-hard.\n\\end{conjecture}",
+   "plain": "任意特征零域、对称有理三阶输入、保留标量权重和 srank≤r，原猜想待证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "任意特征零域、对称有理三阶输入、保留标量权重和 srank≤r，原猜想待证。"
+  },
+  "A3816.claim_56": {
+   "id": "A3816.claim_56",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Conjecture 13.3",
+   "original": "\\begin{conjecture}\\label{rankQ_conj}\nTensor and symmetric tensor rank over $\\mathbb{Q}$ are undecidable.\n\\end{conjecture}",
+   "plain": "两种有理域秩判定同时不可判定，保留同一位模型，原猜想待证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "两种有理域秩判定同时不可判定，保留同一位模型，原猜想待证。"
+  },
+  "A3816.claim_59": {
+   "id": "A3816.claim_59",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§1 特征对同时缩放",
+   "original": "\\subsection{Tensor Eigenvalue}\n\nWe now explain in detail the tensor eigenvalue problem since it is the simplest multilinear generalization. We shall also use the problem  to illustrate many of the concepts that arise when studying other, more difficult, tensor problems.  The basic notions for eigenvalues of tensors were introduced independently in \\cite{L2} and \\cite{Qi}, with more developments appearing in \\cite{NiQi,Qi2}.  Additional theory from the perspective of toric algebraic geometry and intersection theory was provided recently in \\cite{CartSturm}.  We will describe the ideas more formally in Section~\\ref{sec:EVP}, but for now it suffices to say that the usual eigenvalues and eigenvectors of a matrix $A\\in\\mathbb{R}^{n\\times n}$ are the stationary values and  points of its Rayleigh quotient, and this  view generalizes to higher order tensors. This gives, for example, an \\textit{eigenvector} of a tensor $\\mathcal{A} = \\llbracket a_{ijk}\\rrbracket_{i,j,k=1}^{n,n,n}\\in\\mathbb{F}\n^{n\\times n\\times n}$ as a nonzero vector $\\mathbf{x}  = [x_1,\\dots,x_n]^{\\top} \\in \\mathbb{F}^n$ satisfying:\n\\begin{equation}\\label{l2eig}\n\\sum_{i,j=1}^{n}a_{ijk}x_{i}x_{j}=\\lambda x_{k},\\quad k=1,\\dots,n,\n\\end{equation}\nfor some $\\lambda \\in \\mathbb{F}$, which is called an \\textit{eigenvalue} of $\\mathcal{A}$.  Notice that if $(\\lambda,\\mathbf{x})$ is an eigenpair, then so is $(t\\lambda,t\\mathbf{x})$ for any $t \\neq 0$; thus, eigenpairs are more naturally defined projectively.\n\nAs in the matrix case, generic or ``random\" tensors over $\\mathbb{F} = \\mathbb{C}$ have a finite number of eigenvalues and eigenvectors (up to this scaling equivalence), although their count is exponential in $n$.  Still, it is possible for a tensor to have an infinite number of non-equivalent eigenvalues, but in that case they  comprise a cofinite set of complex numbers.  Another important fact is that over the reals ($\\mathbb{F} = \\mathbb{R}$), every $3$-tensor has a real eigenpair.  These results and more can be found in \\cite{CartSturm}.   The following problem is natural for applications.",
+   "plain": "以非零 t 同时缩放 λ 与 x，完整保留印式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_59",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_60": {
+   "id": "A3816.claim_60",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 1",
+   "original": "We make two claims about solutions to $S$, $S^{\\prime}$.\n\n\\underline{Claim 1}: If $S$ has a solution, then $u_1 = v_1 = w_{1} = 0$.\n\nFirst note that $u_1v_1 = 0$ since $S$ has a solution.  Suppose that $u_{1} = 0$ and $v_{1}\n\\neq0$. The form of the matrices $C_{i}$ forces $u_{2} = \\dots= u_{n} =\n0$. But then $\\mathbf{u} = 0$, which contradicts $S$ having a\nsolution. A similar examination with $u_{1} \\neq0$ and $v_{1} = 0$ proves that $u_1 = v_1 = 0$. \nIt is now easy to see that we must also have $w_{1} = 0$.",
+   "plain": "S 的每一个解都满足三个首坐标为零，均保留各整向量非零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_60",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_61": {
+   "id": "A3816.claim_61",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "Claim 2",
+   "original": "\n\\underline{Claim 2}: Suppose that $S$ has no solution. If $S^{\\prime}$ has a\nsolution, then $\\mathbf{v} = c \\mathbf{u}$ and $\\mathbf{w} = d \\mathbf{u}$ for\nsome $0 \\neq c,d \\in\\mathbb{R}$. Moreover, if $S^{\\prime}$ has no solution,\nthen the original quadratic problem has no solution.\n\nTo verify Claim 2, suppose first that $S^{\\prime}$ has a solution $\\mathbf{u}$, \n$\\mathbf{v}$, and $\\mathbf{w}$, but $S$ does not. In that case we must have\n$u_{1} \\neq0$. Also, $v_{1} \\neq0$ since otherwise the third set of equations\n$\\{u_{1} v_{i} - u_{i} v_{1} = 0\\}_{i=2}^{n} $ would force $\\mathbf{v} = 0$.\nBut then $\\mathbf{v} = c \\mathbf{u}$ for $c = \\frac{v_{1}}{u_{1}}$ and\n$\\mathbf{w} = d \\mathbf{u}$ for $d = \\frac{w_{1}} {u_{1}}$ as desired. On the\nother hand, suppose that both $S $ and $S^{\\prime}$ have no solution. We claim\nthat $\\mathbf{x}^{\\top}A_{i} \\mathbf{x} = 0$ ($i = 1,\\dots,n$) has no solution\n$\\mathbf{x} \\neq0$ either. Indeed, if it did, then setting $\\mathbf{u} =",
+   "plain": "S 无解且 S' 有解时每个 v,w 分别是 u 的非零倍数；同一分支的原二次可行性等价也有 hlH3NoSBranch。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_61",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_62": {
+   "id": "A3816.claim_62",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§4 奇阶组合超行列式",
+   "original": "\\ref{triquadfeas}.\n\\end{proof}\nAlthough in the above proof, we have $l = m =n$ and thus \\eqref{eq:gkz} is satisfied, our choice of the coefficient matrices $A_k, B_k, C_k$ do not arise from slices of a single tensor $\\mathcal{A}$. So again, NP-hardness of deciding the vanishing of the hyperdeterminant does not follow.\n\n\\section{Combinatorial hyperdeterminant is NP-, \\#P-, and VNP-hard}\\label{sec:combdet}\n\nThere is another notion of hyperdetermnant, which we shall call the \\textit{combinatorial hyperdeterminant}\\footnote{The hyperdeterminants discussed earlier in Section~\\ref{bilineareqs} are then called \\textit{geometric hyperdeterminants} for distinction \\cite{hla}; these are denoted  $\\operatorname{Det}$. The combinatorial determinants are also called \\textit{Pascal determinants} by some authors.} and denote by the all lowercase $\\det_n$. This quantity (only nonzero for even values of $d$) is defined for tensors $\\mathcal{A}=[a_{i_{1}i_{2}\\cdots i_{d}}] \\in \\mathbb{C}^{n \\times n \\times \\dots \\times n}$ by the formula:\n\\[\n\\det\\nolimits_n(\\mathcal{A})=\\sum\\nolimits_{\\pi_{2},\\dots,\\pi_{d}\\in \\mathfrak{S}_{n}}\\operatorname{sgn}\n(\\pi_{2}\\cdots\\pi_{d})\\prod_{i=1}^{n}a_{i\\pi_{2}(i)\\cdots\\pi_{d}(i)}.\n\\]",
+   "plain": "对印出的缩减置换式直接取三阶对角单位张量，值为 1。若通过改回全部模式交错求和定义奇阶量，那是另一公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_62",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_63": {
+   "id": "A3816.claim_63",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§5 两种坐标中的根间隔",
+   "original": "\\begin{figure}[!t]\n\\begin{center}\n\\includegraphics[width=3in]{figures/approx_cube_roots_2.pdf}\n\\caption{\\textbf{It is NP-hard to approximate a real eigenvector.} Each colored circle above in the complex plane represents a pair of real numbers which are coordinates of a cube root of unity.  If one could approximate an eigenvector of a rational tensor  to within $\\varepsilon = \\frac{3}{4}$ in each real coordinate, then one would be able to properly color the vertices of a $3$-colorable graph $G$ (see Example~\\ref{3OL_ex}).}\\label{approx_cube_roots}\n\\end{center}\\end{figure}\n\nWe will see in Section~\\ref{symm_tensor_eig} that the eigenvalue problem for \\textit{symmetric} $3$-tensors is also NP-hard. We close this section with a proof  that it is even NP-hard to approximate an eigenvector of a tensor.\n\n\\begin{proof}[of Theorem~\\ref{approx_evect}]\nSuppose that one could approximate in polynomial time a tensor eigenvector with eigenvalue $\\lambda = 0$ to within $\\varepsilon = \\frac{3}{4}$ as in \\eqref{approx_def}.   By the discussion in Section~\\ref{quadfeas}, given a graph $G$, we can form a square set of polynomial equations (see Example~\\ref{3OL_ex}), having eigenvectors of a rational tensor $\\mathcal{A}_G$ as solutions, encoding proper $3$-colorings of $G$.   Since such vectors represent cube roots of unity separated by a distance of at least $\\frac{3}{2}$ in each real or imaginary part (see Fig.~\\ref{approx_cube_roots}), finding an approximate real eigenvector to within $\\varepsilon = \\frac{3}{4}$ of an actual one in polynomial time would allow one to also decide graph $3$-colorability in polynomial time.",
+   "plain": "分别要求实部、虚部都相差至少 3/2 的字面读法被共轭根实部相同证伪。任一坐标做到的修复语义和 3/4 唯一恢复分别已证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_63",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_64": {
+   "id": "A3816.claim_64",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§6 零奇异值的两式相同",
+   "original": "When $\\sigma = 0$, definitions \\eqref{l2sing} and \\eqref{l3sing} agree and reduce to tensor bilinear feasibility (Problem~\\ref{tripletensorfeas}). In particular, if condition \\eqref{eq:gkz} holds, then $\\operatorname{Det}_{l,m,n}(\\mathcal{A}) = 0$ iff $0$ is an $\\ell^2$-singular value of $\\mathcal{A}$ iff $0$ is an $\\ell^3$-singular value of $\\mathcal{A}$ \\cite{L2}. \n",
+   "plain": "ℓ² 和 ℓ³ 奇异值系统在 σ=0 完全同解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_64",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_66": {
+   "id": "A3816.claim_66",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§6 最大 l 的恢复规则",
+   "original": "\\begin{proof}[of Theorem~\\ref{approx_spec_nphard_thm}]\nSuppose that we could approximate spectral norm to within a factor of $1-\\varepsilon = (1+1/N(N-1))^{-1/2}$, where $N$ is tensor input size.  Consider the tensors $\\mathcal{A}_l$ as in the proof of Theorems~\\ref{singvalue1thm} and \\ref{spec_norm_nphard_thm} above, which have input size $N$ that is at least the number of vertices $v$ of the graph $G$.  For each $l$, we are guaranteed an approximation for the spectral norm of  $\\mathcal{A}_{l}$ of at least \n\\begin{equation}\\label{apprx_spec_eqn}\n(1-\\varepsilon)\\cdot M_{l}^{1/2}  > \\left(1+\\frac{1}{v(v-1)}\\right)^{-1/2}\\left(1+\\frac{\\omega-l}{l\\omega}\\right)^{1/2}.\n\\end{equation}\nIt is easy to verify that  (\\ref{apprx_spec_eqn}) implies that any spectral norm approximation of $\\mathcal{A}_{l}$ is greater than $1$ whenever $l \\leq \\omega-1$.  \nIn particular, as $\\mathcal{A}_{\\omega}$ has spectral norm exactly $1$, we can determine $\\omega$ by finding the largest $l = 1,\\ldots, v$ for which a spectral norm approximation of $\\mathcal{A}_l$ is $1$ or less.",
+   "plain": "按给定阈值满足条件的最大 l 等于 v，最小 l 才等于 ω。两顶点无边图给直接反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_66",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_67": {
+   "id": "A3816.claim_67",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§7 秩一张量或零组成闭集",
+   "original": " widespread, occurring over a  range of\ndimensions, orders, and ranks, regardless of the norm (or\nBr\\`{e}gman divergence) used. These counterexamples occur with positive\nprobability and sometimes with certainty (in $\\mathbb{R}^{2\\times2\\times",
+   "plain": "保持任意实长方维数；用精确多项式恒等式与原秩一+零集合等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_67",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_68": {
+   "id": "A3816.claim_68",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§11 给出的四阶构造全对称",
+   "original": "Let $A=[a_{ij}]\\in\\mathbb{R}^{n \\times n}$ be a symmetric matrix. Consider the symmetric\n$4$-tensor $\\mathcal{S}=\\llbracket s_{ijkl} \\rrbracket\\in\\mathbb{R}^{n\\times n \\times n \\times n}$ defined by\n\\[\ns_{ijkl}=%\n\\begin{cases}\na_{ij} & \\text{if }i=k\\text{ and }j=l\\text{,}\\\\\n0 & \\text{otherwise.}%\n\\end{cases}\n\\]\nNote that $\\mathcal{S}$ is symmetric since $a_{ij} = a_{ji}$. Now $\\mathcal{S}$ is nonnegative definite if and only if",
+   "plain": "全一矩阵给 S1212=1 与 S1122=0，四阶张量非全对称。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_68",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_69": {
+   "id": "A3816.claim_69",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§11 给出的四阶构造的 Gram 充要性",
+   "original": "for all $\\mathbf{y}\\geq\\mathbf{0}$ ($y_{i}=x_{i}^{2}$), i.e., $A$ is copositive. On the other hand, the tensor $\\mathcal{S}$ is Grammian if and only if\n\\[\ns_{ijkl} = \\sum_{p=1}^r w_{ip} w_{jp} w_{kp} w_{lp}, \\quad i,j,k,l=1,\\dots,n,\n\\]\nfor some $r \\in \\mathbb{N}$, which is to say that\n\\[\na_{ij} = \\sum_{p=1}^r w_{ip}^2 w_{jp}^2 , \\quad i,j=1,\\dots,n,\n\\]",
+   "plain": "全一矩阵完全正，而其印版四阶张量非全对称，故不能为 Grammian。原对角收缩恒等式单独成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_69",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_70": {
+   "id": "A3816.claim_70",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§13 矩阵最近奇异替代为其逆",
+   "original": "\nThe optimization problem \\eqref{eq:cond} in (\\ref{item:cond}) defines a notion of \\textit{condition number} for $3$-tensors. Note that for a  non-singular  matrix $A \\in \\mathbb{C}^{n \\times n}$, the corresponding problem for (\\ref{item:cond}) has solution given by  its inverse $X = A^{-1}$ \\cite[Theorem~6.5]{higham1}:\n\\[\n\\min_{\\det(X) = 0} \\lVert A - X \\rVert_{2,2} =\\lVert A^{-1} \\rVert_{2,2}^{-1}.\n\\]\n%The norm of the input divided by the optimum value gives the condition number:",
+   "plain": "矩阵逆并非奇异约束集的点，1×1 单位矩阵已证伪。只证伪优化变量的句子；不据此否定用逆的范数计算最优值的下一行。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_70",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_71": {
+   "id": "A3816.claim_71",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§6 M_l 精确值及阈值",
+   "original": "where the second equality follows from Theorem~\\ref{Motzkin-Straus}.  We have $M_{\\omega} = 1$ and also \n\\begin{equation}\\label{mlfacts}\nM_l > 1 \\ \\text{ if } \\ l < \\omega; \\quad M_l < 1 \\ \\text{ if } \\ l > \\omega.\n\\end{equation}\n\nFor $k=1,\\dots,e$, let $E_{k}=\\frac{1}{2}E_{i_{k}j_{k}}+\\frac{1}{2}\nE_{j_{k}i_{k}}$ in which $\\{i_{k},j_{k}\\}$ is the $k$th edge of $G$. Here, the\n$v\\times v$ matrix $E_{ij}$ has a 1 in the $(i,j)$-th spot and zeroes",
+   "plain": "任意正 l 和非空有限简单图，M_l 是达到的最大值，精确等于 1+(ω−l)/(lω)，并给三种阈值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_71",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_72": {
+   "id": "A3816.claim_72",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§11 实对称三阶张量是 Grammian",
+   "original": "$\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x})$ can take both positive\nand negative values (as $\\mathcal{S}(-\\mathbf{x},-\\mathbf{x},-\\mathbf{x})=-\\mathcal{S}(\\mathbf{x}\n,\\mathbf{x},\\mathbf{x})$). Order-$3$ symmetric tensors are also trivially Gramian since $-\\lambda \\mathbf{v} \\otimes \\mathbf{v} \\otimes \\mathbf{v} =\\lambda (-\\mathbf{v}) \\otimes (- \\mathbf{v}) \\otimes (-\\mathbf{v})$, and thus $\\lambda$ may always be chosen to be positive.\n",
+   "plain": "利用明确的三次极化恒等式构造有限实立方和，逐项吸收负符号后系数非负。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_72",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_73": {
+   "id": "A3816.claim_73",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§11 共正矩阵的迹对偶",
+   "original": "We  deduce the NP-hardness of both notions of nonnegative definiteness  from \\cite{MK} and \\cite{DG}. Let $A\\in\\mathbb{R}^{n \\times n}$ be symmetric. The matrix $A$ is said to be \\textit{copositive} if $A(\\mathbf{y},\\mathbf{y})=\\mathbf{y}^{\\top}A\\mathbf{y}\\geq0$ for all $\\mathbf{y}\\geq\\mathbf{0}$, and $A$ is said to be \\textit{completely positive} if $A = BB^\\top$ for some $B \\in \\mathbb{R}^{n \\times r}$ with $B \\ge 0$ (i.e., all entries nonnegative). The set of copositive matrices in $\\mathbb{R}^{n \\times n}$ is easily seen to be a cone and it is dual to the set of completely positive matrices, which is also a cone. Duality here means that $\\operatorname{tr}(A_1 A_2) \\ge 0$ for any copositive $A_1$ and completely positive $A_2$.\n",
+   "plain": "证明 A 共正当且仅当与每个完全正 B 的 tr(AB) 非负，使用完全正分解和秩一回代。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_73",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_74": {
+   "id": "A3816.claim_74",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§13 矩阵到奇异集合的距离值",
+   "original": "\nThe optimization problem \\eqref{eq:cond} in (\\ref{item:cond}) defines a notion of \\textit{condition number} for $3$-tensors. Note that for a  non-singular  matrix $A \\in \\mathbb{C}^{n \\times n}$, the corresponding problem for (\\ref{item:cond}) has solution given by  its inverse $X = A^{-1}$ \\cite[Theorem~6.5]{higham1}:\n\\[\n\\min_{\\det(X) = 0} \\lVert A - X \\rVert_{2,2} =\\lVert A^{-1} \\rVert_{2,2}^{-1}.\n\\]\n%The norm of the input divided by the optimum value gives the condition number:",
+   "plain": "在非零有限维复 Hilbert 空间用算子范数建模，证明距离值为逆算子范数倒数且达到。与印版 X=A⁻¹ 的独立反例并行保存。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_74",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_75": {
+   "id": "A3816.claim_75",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§13 行列式和永久式单项式个数",
+   "original": "%[*** Lek, here we could use a better transition.  ***]\nOne reason for our belief in the intractability of problems involving the hyperdeterminant is that checking whether the general multivariate resultant vanishes for a system of $n$ polynomials in $n$ variables is known to be NP-hard over any field \\cite{GrenetKoiranPortier}. Theorem~\\ref{zerosingvaluethm}  strengthens this result  by saying that these polynomials may be chosen to be bilinear forms. Conjecture~\\ref{hyp_approx_conjec}(i) further specializes by stating that these  forms \\eqref{GKZbilinear} can be associated with a $3$-tensor satisfying GKZ condition \\eqref{eq:gkz}. \n",
+   "plain": "直接证明排列给出不同指数向量，系数 ±1 或 1 均不丢项，两类支持集基数均为 n!。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_75",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_76": {
+   "id": "A3816.claim_76",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§13 BLS 极小值的存在前提",
+   "original": "\\begin{conjecture}[Bilinear least squares]\\label{prob:BLS}\nGiven $3n$ coefficient matrices\n$A_{k},B_{k},C_{k}\\in\\mathbb{Q}^{n\\times n}$ and $\\alpha_{k},\\beta_{k}\n,\\gamma_{k}\\in\\mathbb{Q}$, $k=1,\\dots,n$, the bilinear least squares problem: \n\\begin{equation}\n\\min_{\\mathbf{x},\\mathbf{y},\\mathbf{z}\\in\\mathbb{R}^{n}}\\sum\\nolimits_{k=1}\n^{n}(\\mathbf{x}^{\\top}A_{k}\\mathbf{y}-\\alpha_{k})^{2}+(\\mathbf{y}^{\\top}\nB_{k}\\mathbf{z}-\\beta_{k})^{2}+(\\mathbf{z}^{\\top}C_{k}\\mathbf{x}-\\gamma\n_{k})^{2}\\label{eq:BLS}\n\\end{equation}\nis NP-hard to approximate. \n\\end{conjecture}",
+   "plain": "用 n=1 的原式 (xy−1)²+(yz−1)²+(zx)²：任一点均为正，但 (1/N,N,1/N) 的目标值趋于零，故不是可取到的 min。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_76",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_77": {
+   "id": "A3816.claim_77",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§3 构造尺寸不满足 GKZ 条件",
+   "original": "for $i = v(2v+1)+1,\\dots,v(2v+1)+3v$ whose vanishing (along with the equations\nabove) implies that the $x_{i}$ are cube roots of unity; see\n\\eqref{CGdef}. We also encode $v$ equations $\\mathbf{v}^{\\top}A_{i}\n\\mathbf{w}$ for $i = v(2v+4)+1,\\dots,v(2v+4)+v$ whose vanishing implies that\n$x_{i}$ and $x_{j}$ are different if $\\{i,j\\} \\in E $. Finally, $\\mathcal{A}_G =\n\\llbracket a_{ijk} \\rrbracket \\in\\mathbb{Z}^{l \\times m \\times n}$ is defined by\n$a_{ijk} = A_{i}(j,k).$\n\nWe verify that $\\mathcal{A}$ has the claimed property. Suppose that there are\nthree nonzero complex vectors $\\mathbf{u},\\mathbf{v},\\mathbf{w}$ which satisfy\ntensor bilinear feasibility. Then from construction,\n$\\mathbf{v} = c \\mathbf{w}$ for some $c \\neq 0$, and also $\\mathbf{v}$ encodes a proper\n$3$-coloring of the graph $G$ by Lemma~\\ref{colorencodinglemma}. Conversely, suppose that $G$ is\n$3$-colorable with a coloring represented using a vector $[x_{1}\n,\\dots,x_{v}]^{\\top} \\in\\mathbb{C}^{v}$ of cube roots of unity.\nThen, the vectors $\\mathbf{v} = \\mathbf{w} = [x_{1},\\dots,x_{v},x_{1}\n^{-1},\\dots,x_{v}^{-1},1]^{\\top}$ satisfy the first set of equations in\n\\eqref{tensorquadeq}. The other sets of equations define a homogeneous linear system for\nthe vector $\\mathbf{u}$ consisting of $4v+2$ equations in $l = v(2v+5) > 4v\n+2$ unknowns. In particular, there is always a nonzero $\\mathbf{u}$ solving\nthem, proving that tensor bilinear feasibility is true for\n$\\mathcal{A}$.\n\\end{proof}\nNote that the $l,m,n$ in this construction do not satisfy \\eqref{eq:gkz}; thus,  NP-hardness of the hyperdeterminant does not follow from Theorem~\\ref{zerosingvaluethm}. We now prove the following.",
+   "plain": "对于任意正顶点数 v，图归约的尺寸 v(2v+5),2v+1,2v+1 违反印版第一条 GKZ 不等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_77",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_78": {
+   "id": "A3816.claim_78",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§1 反多项式误差参数足够",
+   "original": "No FPTAS to approximate spectral norm exists unless $\\mathit{P} = \\mathit{NP}$.\n\\end{corollary}\n\\begin{proof}\nSuppose there is a FPTAS for the tensor spectral norm problem and take $\\varepsilon = 1/(4N^2)$ as the approximation error desired for a tensor of input size $N$.  Then, in time polynomial in $1/\\varepsilon = 4N^2$ (and thus in $N$), it would be possible to approximate the spectral norm of a tensor with input size $N$ to within $1- \\left(1+\\frac{1}{N(N-1)}\\right)^{-1/2}$ for all large $N$.  From Theorem~\\ref{approx_spec_nphard_thm}, this is only possible if $\\mathit{P} = \\mathit{NP}$.\n\\end{proof}",
+   "plain": "原文需求为充分大 N，实际逐项证明任意 N≥2 时 1/(4N²)≤1−(1+1/(N(N−1)))^(−1/2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_78",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_79": {
+   "id": "A3816.claim_79",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§7 Frobenius 最优秩一项的实系数",
+   "original": "geometry \\cite{Landsberg}. Consider the problem of finding the best rank-$1$ approximation to a tensor $\\mathcal{A}$:\n\\begin{equation}\\label{eq:bestrank1}\n\\min_{\\mathbf{x},\\mathbf{y},\\mathbf{z}}\\lVert\\mathcal{A}-\\mathbf{x}%\n\\otimes\\mathbf{y}\\otimes\\mathbf{z}\\rVert_{F}.\n\\end{equation}\nBy introducing an additional parameter $\\sigma\\geq0$, we may rewrite the\nrank-$1$ term in the form $\\mathbf{x}\n\\otimes\\mathbf{y}\\otimes\\mathbf{z}=\\sigma \\mathbf{u}\\otimes\\mathbf{v}\\otimes\\mathbf{w}$ where $\\lVert\\mathbf{u}\\rVert_{2}=$ $\\lVert\n\\mathbf{v}\\rVert_{2}=\\lVert\\mathbf{w}\\rVert_{2}=1$.  Then,\n\\begin{align*}\n\\lVert\\mathcal{A}-\\sigma\\mathbf{u}\\otimes\\mathbf{v}\\otimes\\mathbf{w}\\rVert\n_{F}^{2}  &  =\\lVert\\mathcal{A}\\rVert_{F}^{2}-2\\sigma\\langle\\mathcal{A}%\n,\\mathbf{u}\\otimes\\mathbf{v}\\otimes\\mathbf{w}\\rangle+\\sigma^{2}\\lVert\n\\mathbf{u}\\otimes\\mathbf{v}\\otimes\\mathbf{w}\\rVert_{F}^{2}\\\\\n&  =\\lVert\\mathcal{A}\\rVert_{F}^{2}-2\\sigma\\langle\\mathcal{A},\\mathbf{u}%\n\\otimes\\mathbf{v}\\otimes\\mathbf{w}\\rangle+\\sigma^{2}.\n\\end{align*}\nThis expression is minimized when\n\\[\n\\sigma=\\max_{\\lVert\\mathbf{u}\\rVert_{2}=\\lVert\\mathbf{v}\\rVert_{2}%\n=\\lVert\\mathbf{w}\\rVert_{2}=1}\\langle\\mathcal{A},\\mathbf{u}\\otimes\n\\mathbf{v}\\otimes\\mathbf{w}\\rangle = \\lVert \\mathcal{A} \\rVert_{2,2,2}\n\\]\nsince $\\langle\\mathcal{A},\\mathbf{u}\\otimes\\mathbf{v}\\otimes\\mathbf{w}\\rangle\n=\\mathcal{A}(\\mathbf{u},\\mathbf{v},\\mathbf{w})$.  If $(\\mathbf{x},\\mathbf{y},\\mathbf{z})$ is a solution to the optimization problem \\eqref{eq:bestrank1}, then $\\sigma$ may be computed as\n\\[\n\\sigma = \\lVert\\sigma \\mathbf{u}\\otimes\\mathbf{v}\\otimes\\mathbf{w} \\rVert_F = \\lVert \\mathbf{x}\n\\otimes\\mathbf{y}\\otimes\\mathbf{z} \\rVert_F =\\lVert \\mathbf{x}\\rVert_2 \\lVert\\mathbf{y}\\rVert_2 \\lVert \\mathbf{z} \\rVert_2.\n\\]",
+   "plain": "任意正矩形尺寸，证得最优秩一项存在，系数等于单位三重球上的谱范数，且以三个因子的二范数之积读出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_79",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_80": {
+   "id": "A3816.claim_80",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§9 对称张量特征值试探值的次序",
+   "original": "\\begin{proof}\nFor $l=v,\\dots,1$, we check whether $\\lambda_l = 2 \\sqrt{\\frac{2}{3}\\left(1-\\frac{1}{l}\\right)}$\nis an $\\ell^{2}$-eigenvalue of $\\mathcal{S}$. Since\n$\\alpha(G)\\in\\{1,\\dots,v\\}$, at most $v$ answers to Problem~\\ref{prob:STEV}\nwith inputs $\\lambda_{v},\\dots,\\lambda_{1}$ (taken in decreasing order of\nmagnitude so that the first eigenvalue identified would be the maximum) would reveal its value. Hence,  Problem~\\ref{prob:STEV} is NP-hard.",
+   "plain": "原式 λ_l 随正整数 l 严格增大，故从较大 l 开始与按值降序试探一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_80",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_81": {
+   "id": "A3816.claim_81",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§12 矩阵交换时单项式合并",
+   "original": "If, however, we do not assume that $A_1, A_2$ be a commuting pair (these are rare, the set of commuting pairs has measure zero in $ \\mathbb{C}^{n \\times n \\times 2}$), then \\eqref{eq:biv1} is inadequate and we need to include all possible noncommutative monomials. Consider the simplest case in which $f(A_1,A_2)$ consists of a single monic monomial and $X = I$, the identity matrix, but we  no longer assume that $A_1, A_2$ necessarily commute. Then,\n\\begin{equation}\\label{eq:biv2}\nf(A_1,A_2) (I) = A_1^{m_1} A_2^{n_1} A_1^{m_2} A_2^{n_2} \\cdots A_1^{m_r} A_2^{n_r},\n\\end{equation}\nwhere $m_1,\\dots, m_r$, $n_1,\\dots, n_r$, and $r$ are nonnegative integers. If $A_1$ and $A_2$ commute, and if we write $m = m_1 + \\dots + m_r$ and $n = n_1 + \\dots + n_r$, then \\eqref{eq:biv2} reduces to \\eqref{eq:biv1} with $a_{mn} =1$ and all other $a_{ij} = 0$; i.e., $f(A_1, A_2)(I) = A_1^m A_2^n$.",
+   "plain": "原式允许指数为零且含空积。交换条件下全部 A、B 的幂分别合并为总指数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_81",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_82": {
+   "id": "A3816.claim_82",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§12 指数块涵盖二生成元的所有单项式",
+   "original": "If, however, we do not assume that $A_1, A_2$ be a commuting pair (these are rare, the set of commuting pairs has measure zero in $ \\mathbb{C}^{n \\times n \\times 2}$), then \\eqref{eq:biv1} is inadequate and we need to include all possible noncommutative monomials. Consider the simplest case in which $f(A_1,A_2)$ consists of a single monic monomial and $X = I$, the identity matrix, but we  no longer assume that $A_1, A_2$ necessarily commute. Then,\n\\begin{equation}\\label{eq:biv2}\nf(A_1,A_2) (I) = A_1^{m_1} A_2^{n_1} A_1^{m_2} A_2^{n_2} \\cdots A_1^{m_r} A_2^{n_r},\n\\end{equation}\nwhere $m_1,\\dots, m_r$, $n_1,\\dots, n_r$, and $r$ are nonnegative integers. If $A_1$ and $A_2$ commute, and if we write $m = m_1 + \\dots + m_r$ and $n = n_1 + \\dots + n_r$, then \\eqref{eq:biv2} reduces to \\eqref{eq:biv1} with $a_{mn} =1$ and all other $a_{ij} = 0$; i.e., $f(A_1, A_2)(I) = A_1^m A_2^n$.",
+   "plain": "印版的交替指数块与任意 A、B 的乘积字表达同一集合，明确使用可为零的指数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_82",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_83": {
+   "id": "A3816.claim_83",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§12 单变量零单项式等价于幂零",
+   "original": "This fact is to be contrasted with its univariate equivalent: Given $A \\in \\mathbb{C}^{n \\times n} $, a monic monomial $f$ exists with  $f(A) = 0$ if and only if $A$ is nilpotent.",
+   "plain": "原文 monic monomial 允许零指数，因而条件正是存在自然数次矩阵幂等于零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_83",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_84": {
+   "id": "A3816.claim_84",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§9 递减试探特征值的首个肯定回答恢复 α(G)",
+   "original": "\\begin{problem}\n[Symmetric eigenvalue]\\label{prob:STEV} \nGiven a symmetric tensor $\\mathcal{S}\\in\\mathbb{Q}^{n\\times n\\times n}$ and $d \\in \\mathbb Q$, decide if $\\lambda \\in \\mathbb{Q}(\\sqrt{d})$ is an eigenvalue with \\eqref{l2eig} or \\eqref{l3eig}  for some $\\mathbf{0} \\neq \\mathbf{x}\\in\\mathbb{R}^{n}$.",
+   "plain": "三顶点图仅含边 {1,2}，α=2。印版映射在对称张量中产生两组非零指标 135、236。向量 (2/3,0,2/3,0,2/3,0) 是 λ₃=4/3 的印版 ℓ² 特征向量，所以首个肯定回答为 3。保留独立的整体复杂度命题及加入单位化的拟修正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_84",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_85": {
+   "id": "A3816.claim_85",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§12 交换复矩阵对为零测集",
+   "original": "If, however, we do not assume that $A_1, A_2$ be a commuting pair (these are rare, the set of commuting pairs has measure zero in $ \\mathbb{C}^{n \\times n \\times 2}$), then \\eqref{eq:biv1} is inadequate and we need to include all possible noncommutative monomials. Consider the simplest case in which $f(A_1,A_2)$ consists of a single monic monomial and $X = I$, the identity matrix, but we  no longer assume that $A_1, A_2$ necessarily commute. Then,",
+   "plain": "原句没有限制 n≥2。n=1 时所有复矩阵对交换，集合等于整个 C²，Lean 用复 Lebesgue 乘积测度证明其非零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_85",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_86": {
+   "id": "A3816.claim_86",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§1 二项式多项式的等价表示",
+   "original": "The VNP complexity classes involve questions about the minimum number of arithmetic operations required to evaluate multivariate polynomials. An illuminating example \\cite[Example~13.3.1.2]{Landsberg} is given by\n\\[\np_n(x,y) = x^n + nx^{n-1}y + \\binom{n}{2}x^{n-2}y^2 +\\dots +  \\binom{n}{2}x^{2}y^{n-2}  + nxy^{n-1}+ y^n,\n\\]\nwhich at first glance requires $n(n+1)$ multiplications and $n$ additions to evaluate.  However, from the binomial expansion, we have $p_n(x,y) =(x+y)^n$, and so the operation count can be reduced to $n-1$ multiplications and $1$ addition. In fact, this last count is not minimal, and a more careful study of such questions involves arithmetic circuit complexity.  We refer the reader to \\cite{Burgisser} for a detailed exposition.",
+   "plain": "保留完整求和范围及幂次，Lean 给出印版 (x+y)^n 恒等式。关于两种计算方式的操作数评论未另算入这条证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_86",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_87": {
+   "id": "A3816.claim_87",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§2 四平方方程编码正整数约束",
+   "original": "\\begin{proof}\nConsider the above system $S$ of polynomials.  For each of the unknowns $y$ in $S$, we add an equation in four new variables $a,b,c,d$ encoding (by Lagrange's Four-Square Theorem) that $y$ should be a positive integer:  \n\\[y = a^2 + b^2 + c^2 + d^2 + 1.\\] \nLet $S'$ denote this new system.  Polynomials $S'(x)$ have a common zero in integers if and only if $S(x)$ has a solution in positive integers.  Thus, if we could decide the solvability of quadratic equations over the integers, we would solve the Halting problem.",
+   "plain": "对 S 的每个未知量添加四个局部整数变量并保留印版 +1。证明附加系统有整数根当且仅当原系统有正整数根。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_87",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_88": {
+   "id": "A3816.claim_88",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§6 近似阈值中的严格数值结论",
+   "original": "Suppose that we could approximate spectral norm to within a factor of $1-\\varepsilon = (1+1/N(N-1))^{-1/2}$, where $N$ is tensor input size.  Consider the tensors $\\mathcal{A}_l$ as in the proof of Theorems~\\ref{singvalue1thm} and \\ref{spec_norm_nphard_thm} above, which have input size $N$ that is at least the number of vertices $v$ of the graph $G$.  For each $l$, we are guaranteed an approximation for the spectral norm of  $\\mathcal{A}_{l}$ of at least \n\\begin{equation}\\label{apprx_spec_eqn}\n(1-\\varepsilon)\\cdot M_{l}^{1/2}  > \\left(1+\\frac{1}{v(v-1)}\\right)^{-1/2}\\left(1+\\frac{\\omega-l}{l\\omega}\\right)^{1/2}.\n\\end{equation}\nIt is easy to verify that  (\\ref{apprx_spec_eqn}) implies that any spectral norm approximation of $\\mathcal{A}_{l}$ is greater than $1$ whenever $l \\leq \\omega-1$.  ",
+   "plain": "在 0<l<ω≤v 和 v≥2 下，原式给出的严格下界蕴涵任何这样的近似值大于 1。严格不等式为原文前提，精确边界相等时不可省略。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_88",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_89": {
+   "id": "A3816.claim_89",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§7 Frobenius 内积的平方与收缩恒等式",
+   "original": "We shall need to define the \\textit{Frobenius norm} and \\textit{inner product} for this and later sections. Let $\\mathcal{A} = \\llbracket a_{ijk} \\rrbracket_{i,j,k=1}^{l,m,n}$ and $\\mathcal{B} = \\llbracket b_{ijk} \\rrbracket_{i,j,k=1}^{l,m,n}  \\in \\mathbb{R}^{n \\times n \\times n}$. Then we define:\n\\[\n\\lVert \\mathcal{A} \\rVert_F^2 := \\sum_{i,j,k=1}^{l,m,n} \\lvert a_{ijk} \\rvert^2, \\qquad \\langle \\mathcal{A}, \\mathcal{B} \\rangle := \\sum_{i,j,k=1}^{l,m,n} a_{ijk} b_{ijk}.\n\\]\nClearly $\\lVert \\mathcal{A} \\rVert_F^2 = \\langle \\mathcal{A}, \\mathcal{A} \\rangle$ and  $\\langle \\mathcal{A}, \\mathbf{x} \\otimes \\mathbf{y} \\otimes \\mathbf{z} \\rangle = \\mathcal{A}( \\mathbf{x}, \\mathbf{y},\\mathbf{z})$, where $\\mathcal{A}( \\mathbf{x}, \\mathbf{y},\\mathbf{z})$ is as in \\eqref{eq:trilin}.\\fin",
+   "plain": "同一个矩形张量的内积等于范数平方，与三个因子的外积做内积等于其三线性收缩。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_89",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_90": {
+   "id": "A3816.claim_90",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§11 指定四阶张量非负定等价于矩阵共正",
+   "original": "s_{ijkl}=%\n\\begin{cases}\na_{ij} & \\text{if }i=k\\text{ and }j=l\\text{,}\\\\\n0 & \\text{otherwise.}%\n\\end{cases}\n\\]\nNote that $\\mathcal{S}$ is symmetric since $a_{ij} = a_{ji}$. Now $\\mathcal{S}$ is nonnegative definite if and only if\n\\[\n\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x},\\mathbf{x})=\\sum_{i,j,k,l=1}^{n}s_{ijkl}x_{i}x_{j}x_{k}x_{l}=\\sum_{i,j=1}%\n^{n}a_{ij}x_{i}^{2}x_{j}^{2}\\geq0,\n\\]\nfor all $\\mathbf{x}\\in\\mathbb{R}^{n}$, which is in turn true if and only if $\\mathbf{y}^{\\top}A\\mathbf{y}\\geq0$\nfor all $\\mathbf{y}\\geq\\mathbf{0}$ ($y_{i}=x_{i}^{2}$), i.e., $A$ is copositive. On the other hand, the tensor $\\mathcal{S}$ is Grammian if and only if",
+   "plain": "使用印版同一个四阶系数。收缩为 x_i²x_j² 形式，平方根覆盖所有非负 y；张量全对称及 Gram 等价是另外两条已证伪的断言。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_90",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_91": {
+   "id": "A3816.claim_91",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§9 图张量的三次收缩与单位球面极大值",
+   "original": "For any $1\\le i < j < k \\le v$, let\n\\[\ns_{ijk} =\n\\begin{cases}\n1 & 1 \\le i < j \\le v,\\; k = v+\\varphi(i, j),\\; \\{ i,j\\} \\not\\in E,\\\\\n0 & \\text{otherwise},\n\\end{cases}\n\\]\nwhere $\\varphi(i,j) = (i-1)v -i(i-1)/2 + j-i$ is a lexicographical enumeration of the $v(v-1)/2$ pairs $i < j$.  For the other cases $i < k < j, \\dots, k < j < i$, we set \n\\[\ns_{ijk} = s_{ikj} = s_{jik} = s_{jki} = s_{kij} = s_{kji}.\n\\]\nAlso, whenever two or more indices are equal, we put $s_{ijk} =0$. This defines a symmetric tensor $\\mathcal{S} = \\llbracket s_{ijk} \\rrbracket \\in \\mathbb{R}^{n \\times n \\times n}$ with the property that\n\\[\n\\mathcal{S}(\\mathbf{z},\\mathbf{z},\\mathbf{z})=6  \\sum\\nolimits_{i<j,\\,\\{i,j\\}\\notin E}x_{i}x_{j}y_{ij},\n\\]\nwhere $\\mathbf{z}=(\\mathbf{x},\\mathbf{y})\\in \\mathbb{R}^{v} \\times \\mathbb{R}^{v(v-1)/2} = \\mathbb{R}^n$.\n\nSince $\\lambda=\\max_{\\lVert\n\\mathbf{z}\\rVert_{2}=1}\\mathcal{S}(\\mathbf{z},\\mathbf{z},\\mathbf{z})$ is\nnecessarily a stationary value of $\\mathcal{S}(\\mathbf{z},\\mathbf{z}\n,\\mathbf{z})$ constrained to $\\lVert\\mathbf{z}\\rVert_{2}=1$, it is  an\n$\\ell^{2}$-eigenvalue of $\\mathcal{S}$.  Moreover, Nesterov's Theorem implies\n\\[\n\\lambda = 2 \\sqrt{\\frac{2}{3}\\left(1-\\frac{1}{\\alpha(G)}\\right)}.\n\\]",
+   "plain": "坐标标为原图顶点与所有按升序端点表示的顶点对。全部非边在三个模式的六种排列中取系数 1。证明精确收缩 6∑ xᵢxⱼyᵢⱼ，并证明原式 2√[(2/3)(1−1/α)] 是可达到的球面最大值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_91",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_92": {
+   "id": "A3816.claim_92",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§6 实矩阵归一化的一阶奇异值方程",
+   "original": "It is easy to verify that the singular values and singular vectors of a matrix\n$A\\in\\mathbb{R}^{m\\times n}$ are the stationary values and stationary points\nof the quotient $\\mathbf{x}^{\\top}A\\mathbf{y}/\\mathbf{\\lVert\\mathbf{x}\\rVert\n}_{2}\\mathbf{\\lVert\\mathbf{y}\\rVert}_{2}$. Indeed, the associated\nLagrangian is\n\\begin{equation}\\label{eq:lagrange2}\nL(\\mathbf{x},\\mathbf{y},\\sigma)=\\mathbf{x}^{\\top}A\\mathbf{y}-\\sigma\n(\\lVert\\mathbf{x}\\rVert_{2}\\lVert\\mathbf{y}\\rVert_{2}-1),\n\\end{equation}\nand the first order condition yields, at a stationary point $(\\mathbf{x}, \\mathbf{y})$, the familiar singular value equations:\n\\[\nA\\mathbf{v}=\\sigma\\mathbf{u},\\quad A^{\\top}\\mathbf{u}=\\sigma\\mathbf{v},\n\\]\nwhere $\\mathbf{u}=\\mathbf{x}/\\lVert\\mathbf{x}\\rVert_{2}$ and $\\mathbf{v}\n=\\mathbf{y}/\\lVert\\mathbf{y}\\rVert_{2}$.",
+   "plain": "将原文矩阵商的一阶条件写为单位球面上对任意两个切方向的变化率为零。证明它等价于 A v=σu 和 Aᵀu=σv 原式，允许原式的带符号 σ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_92",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_93": {
+   "id": "A3816.claim_93",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§11 每个实对称三阶张量均取正负值",
+   "original": "We consider tensors of order $4$  because any symmetric $3$-tensor $\\mathcal{S}\n\\in\\mathbb{R}^{n\\times n\\times n}$ is \\textit{indefinite} since \n$\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x})$ can take both positive\nand negative values (as $\\mathcal{S}(-\\mathbf{x},-\\mathbf{x},-\\mathbf{x})=-\\mathcal{S}(\\mathbf{x}\n,\\mathbf{x},\\mathbf{x})$). Order-$3$ symmetric tensors are also trivially Gramian since $-\\lambda \\mathbf{v} \\otimes \\mathbf{v} \\otimes \\mathbf{v} =\\lambda (-\\mathbf{v}) \\otimes (- \\mathbf{v}) \\otimes (-\\mathbf{v})$, and thus $\\lambda$ may always be chosen to be positive.",
+   "plain": "印版量词是任意实对称三阶张量。正维的一维零张量满足实、对称、三阶的全部条件，其三次形式恒为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_93",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_94": {
+   "id": "A3816.claim_94",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§11 非负定张量锥为 Gram 张量锥的对偶",
+   "original": "i.e.,\n\\begin{equation}\n\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x},\\mathbf{x})=\\sum\n\\nolimits_{i,j,k,l=1}^{n}s_{ijkl}x_{i}x_{j}x_{k}x_{l}\\geq0, \\quad\\text{for all $\\mathbf{x}\\in\\mathbb{R}^{n}$.}\\label{eq:psd}\n\\end{equation}\nOn the other hand, we say that $\\mathcal{S}$ is\n\\textit{Gramian} if it can be decomposed as a positive combination of rank-$1$ terms:\n\\begin{equation}\\label{eq:gram1}\n\\mathcal{S} = \\sum_{i=1}^r \\lambda_i \\mathbf{v}_i\\otimes\\mathbf{v}_i\\otimes\\mathbf{v}_i\\otimes\\mathbf{v}_i, \\quad \\lambda_i > 0, \\; \\lVert \\mathbf{v}_i \\rVert_2 = 1;\n\\end{equation}\nor equivalently, if $\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x},\\mathbf{x})$\ncan be written as a sum of fourth powers of linear forms:\n\\begin{equation}\n\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x},\\mathbf{x})=\\sum_{i=1}\n^{r}(\\mathbf{w}_{i}^{\\top}\\mathbf{x})^{4}. \\label{eq:gram2}\n\\end{equation}\nThe correspondence between \\eqref{eq:gram1} and \\eqref{eq:gram2} is to set\n$\\mathbf{w}_i = \\lambda_i^{1/4} \\mathbf{v}_i$.\nNote that for a symmetric matrix $S\\in\\mathbb{R}^{n\\times n}$, the condition\n$\\mathbf{x}^{\\top}S\\mathbf{x}\\geq0$ for all $\\mathbf{x}\\in\\mathbb{R}^{n}$ and\nthe condition $S=B^{\\top}B$ for some matrix $B$ (i.e.,~$S$ is a Gram matrix)\nare equivalent characterizations of the positive semidefiniteness of $S$. For\ntensors of even order $d>2$, condition \\eqref{eq:gram1} is strictly stronger than\n\\eqref{eq:psd}, but both are valid generalizations of the notion of nonnegative definiteness. In fact, the cone of nonnegative definite tensors as defined by \\eqref{eq:psd} and the cone of Gramian tensors as defined by \\eqref{eq:gram1} are dual \\cite{Rez}.",
+   "plain": "在对称张量空间用逐系数内积，证明所有对角取值非负当且仅当与每个 Gram 张量的内积非负。严格关系另从完全对称的实际张量构造。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_94",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_95": {
+   "id": "A3816.claim_95",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§11 偶阶 d>2 的 Gram 性严格强于非负定性",
+   "original": "i.e.,\n\\begin{equation}\n\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x},\\mathbf{x})=\\sum\n\\nolimits_{i,j,k,l=1}^{n}s_{ijkl}x_{i}x_{j}x_{k}x_{l}\\geq0, \\quad\\text{for all $\\mathbf{x}\\in\\mathbb{R}^{n}$.}\\label{eq:psd}\n\\end{equation}\nOn the other hand, we say that $\\mathcal{S}$ is\n\\textit{Gramian} if it can be decomposed as a positive combination of rank-$1$ terms:\n\\begin{equation}\\label{eq:gram1}\n\\mathcal{S} = \\sum_{i=1}^r \\lambda_i \\mathbf{v}_i\\otimes\\mathbf{v}_i\\otimes\\mathbf{v}_i\\otimes\\mathbf{v}_i, \\quad \\lambda_i > 0, \\; \\lVert \\mathbf{v}_i \\rVert_2 = 1;\n\\end{equation}\nor equivalently, if $\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x},\\mathbf{x})$\ncan be written as a sum of fourth powers of linear forms:\n\\begin{equation}\n\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x},\\mathbf{x})=\\sum_{i=1}\n^{r}(\\mathbf{w}_{i}^{\\top}\\mathbf{x})^{4}. \\label{eq:gram2}\n\\end{equation}\nThe correspondence between \\eqref{eq:gram1} and \\eqref{eq:gram2} is to set\n$\\mathbf{w}_i = \\lambda_i^{1/4} \\mathbf{v}_i$.\nNote that for a symmetric matrix $S\\in\\mathbb{R}^{n\\times n}$, the condition\n$\\mathbf{x}^{\\top}S\\mathbf{x}\\geq0$ for all $\\mathbf{x}\\in\\mathbb{R}^{n}$ and\nthe condition $S=B^{\\top}B$ for some matrix $B$ (i.e.,~$S$ is a Gram matrix)\nare equivalent characterizations of the positive semidefiniteness of $S$. For\ntensors of even order $d>2$, condition \\eqref{eq:gram1} is strictly stronger than\n\\eqref{eq:psd}, but both are valid generalizations of the notion of nonnegative definiteness. In fact, the cone of nonnegative definite tensors as defined by \\eqref{eq:psd} and the cone of Gramian tensors as defined by \\eqref{eq:gram1} are dual \\cite{Rez}.",
+   "plain": "证明任意给定偶阶 d>2 的 Gram 张量取值非负，并构造二变量实完全对称 d 阶张量，其形式 x^(d−2)y² 非负。若为偶次幂之和，则两个坐标轴取零迫使每个线性因子两系数均为零，矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_95",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_96": {
+   "id": "A3816.claim_96",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§11 正权单位项的张量 Gram 表达等价于四次幂之和",
+   "original": "On the other hand, we say that $\\mathcal{S}$ is\n\\textit{Gramian} if it can be decomposed as a positive combination of rank-$1$ terms:\n\\begin{equation}\\label{eq:gram1}\n\\mathcal{S} = \\sum_{i=1}^r \\lambda_i \\mathbf{v}_i\\otimes\\mathbf{v}_i\\otimes\\mathbf{v}_i\\otimes\\mathbf{v}_i, \\quad \\lambda_i > 0, \\; \\lVert \\mathbf{v}_i \\rVert_2 = 1;\n\\end{equation}\nor equivalently, if $\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x},\\mathbf{x})$\ncan be written as a sum of fourth powers of linear forms:\n\\begin{equation}\n\\mathcal{S}(\\mathbf{x},\\mathbf{x},\\mathbf{x},\\mathbf{x})=\\sum_{i=1}\n^{r}(\\mathbf{w}_{i}^{\\top}\\mathbf{x})^{4}. \\label{eq:gram2}\n\\end{equation}\nThe correspondence between \\eqref{eq:gram1} and \\eqref{eq:gram2} is to set\n$\\mathbf{w}_i = \\lambda_i^{1/4} \\mathbf{v}_i$.",
+   "plain": "正向取正权的第四次方根吸收入单位向量。反向从全部实 x 的四次多项式等式得到同一个对称张量，证明依次用双重极化、张量在标准基上的值恢复所有系数，再剔除零项并归一化剩下的向量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_96",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_97": {
+   "id": "A3816.claim_97",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§11 实对称矩阵 PSD 与 Gram 表达等价",
+   "original": "Note that for a symmetric matrix $S\\in\\mathbb{R}^{n\\times n}$, the condition\n$\\mathbf{x}^{\\top}S\\mathbf{x}\\geq0$ for all $\\mathbf{x}\\in\\mathbb{R}^{n}$ and\nthe condition $S=B^{\\top}B$ for some matrix $B$ (i.e.,~$S$ is a Gram matrix)\nare equivalent characterizations of the positive semidefiniteness of $S$. For",
+   "plain": "保留全体实 x 和矩阵对称条件。正向取实自伴平方根；反向允许任意矩形实 B，BᵀB 对每个实 x 的二次型非负。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_97",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_98": {
+   "id": "A3816.claim_98",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§5 Rayleigh 商单位球面驻点的特征方程",
+   "original": "The eigenvalues and eigenvectors of a symmetric matrix $A\\in\\mathbb{R}\n^{n\\times n}$ are the stationary values and points of its Rayleigh\nquotient $\\mathbf{x}^{\\top}A\\mathbf{x/x}^{\\top}\\mathbf{x}$. Equivalently, one may consider the problem of maximizing the quadratic form $\\mathbf{x}^{\\top}A\\mathbf{x}$ constrained to the unit $\\ell^2$-sphere:\n\\begin{equation}\\label{l2sphere}\n\\lVert\\mathbf{x}\\rVert_{2}^{2}=x_{1}^{2}+x_2^2 + \\dots+x_{n}^{2}=1,\n\\end{equation}\nwhich has the associated Lagrangian, $L(\\mathbf{x},\\lambda\n)=\\mathbf{x}^{\\top}A\\mathbf{x}-\\lambda(\\lVert\\mathbf{x}\\rVert_{2}^{2}-1)$. The first order condition, also known as the Karush--Kuhn--Tucker (KKT) condition, at a\nstationary point $(\\lambda,\\mathbf{x})$ yields the familiar eigenvalue\nequation $A\\mathbf{x}=\\lambda\\mathbf{x}$, which is then used to define\neigenvalue/eigenvector pairs for any square matrices.",
+   "plain": "对称条件使二次型的两个线性变化项相等。保留任意单位向量和取值，证明对所有切方向一阶变化为零恰等价于 A u=λu。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_98",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_99": {
+   "id": "A3816.claim_99",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§3 复方阵非平凡左核及右核与行列式",
+   "original": "Given a matrix $A \\in\\mathbb{C}^{n \\times n}$, the pair of linear equations $\\mathbf{x}^{\\top}\nA =\\mathbf{0}$, $A\\mathbf{y} = \\mathbf{0}$ has a nontrivial solution ($\\mathbf{x}, \\mathbf{y}$\nboth nonzero) if and only if $\\det(A) = 0$. Cayley proved a multilinear version that parallels the",
+   "plain": "同时保留左、右两组未知量都非零，左右两式分别用矩阵及转置的核与行列式等价得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_99",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_100": {
+   "id": "A3816.claim_100",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§1 实三阶张量谱范数是一个 ℓ² 奇异值",
+   "original": "We are, however, able to evaluate the complexity of computing the spectral norm (see Definition \\ref{defn:spec_norm}), which is a special singular value of a tensor.",
+   "plain": "对任意正矩形维度，在单位三重球面达到谱范数，从三个单模式的线性最大化分别得到印版三条奇异值等式。允许零张量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_100",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_101": {
+   "id": "A3816.claim_101",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§10 最佳秩一系数等于印版最大特征值、奇异值和谱范数",
+   "original": "\\begin{proof}\nLet $\\mathcal{S}\\in\\mathbb{Q}^{n\\times n\\times n}$ be a symmetric $3$-tensor.\nBy Theorem~\\ref{thm:banach}, the optimal $\\sigma$ in the best rank-$1$\napproximation of $\\mathcal{S}$ (left-hand side of \\eqref{eq:banach}) equals the\noptimal $\\lambda$ in the best symmetric rank-$1$ approximation of\n$\\mathcal{S}$ (right-hand side of \\eqref{eq:banach}). Since the optimal $\\sigma$ is\nalso the largest $\\ell^{2}$-singular value of $\\mathcal{S}$ and the optimal\n$\\lambda$ is the largest $\\ell^{2}$-eigenvalue of $\\mathcal{S}$, these also coincide.\nNote that the optimal $\\sigma$ is also equal to the spectral norm\n$\\lVert\\mathcal{S}\\rVert_{2,2,2}$. The NP-hardness and non-existence of FPTAS\nof problems (i)--(iii) now follow from Theorem~\\ref{symm_evalue_nphard_thm} and Corollary~\\ref{cor:npzpp}.\n\\end{proof}",
+   "plain": "按证明开头保留有理系数、实域和对称性。最优秩一近似中的因子满足单位长度，定义 1.2 的 ℓ² 特征对和 §6 的 ℓ² 奇异对只要求因子非零。维数一、系数 1 的张量具有任意非零实特征值，故其印版特征值集合没有最大元，证明段落的同值断言按原式失败。Theorem 10.2 自身的复杂度断言仍另列为 open。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_101",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_102": {
+   "id": "A3816.claim_102",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§6 单位球面的 T_l 是 A_l 的印版最大奇异值",
+   "original": "\\begin{proof}\n[of Theorem~\\ref{singvalue1thm}]We cast \\eqref{tensoroptform} in the\nform of a tensor singular value problem. Set $\\mathcal{A}_l$ to be the\nthree dimensional tensor with $a_{ijk}$ equal to the coefficient of the term\n$u_{i} v_{j} w_{k}$ in the multilinear form \\eqref{tensoroptform}. Then \n$T_l$ is just the maximum $\\ell^2$-singular value of $\\mathcal{A}_l$.",
+   "plain": "采用同页证明给出的 l 个单位矩阵比例切片和每条边的两个切片，不改 §6 对 ℓ² 奇异向量只要求非零的定义。反例取无边且 l=1，印式的第三项求和为空，故空闲的 m 指标无需解释；该张量非零，因此奇异值无上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_102",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_103": {
+   "id": "A3816.claim_103",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§6 通过印版正一奇异值恢复最大团数",
+   "original": "of $\\mathcal{A}_l$, then we would solve the max-clique problem. %(a well-known NP-complete problem). \n\nGiven a graph $G$, construct the tensor $\\mathcal{A}_l$ for each integer $l \\in\\{1,\\dots,v\\}$.\nThe largest value of $l$ for which $1$ is a singular value of  $\\mathcal{A}_l$ is $\\omega = \\omega(G)$.\nTo see this, notice that if $l$ is larger than $\\omega$, the maximum singular value of $\\mathcal{A}_l$ is smaller\nthan $1$ by Lemma~\\ref{mainTlem}. Therefore, $\\sigma= 1$ can not be a singular\nvalue of $\\mathcal{A}_l$ in these cases. However, $\\sigma=1$ is a\nsingular value of the tensor $\\mathcal{A}_{\\omega}$.\n\\end{proof}",
+   "plain": "与 §6 末尾用近似谱范数寻找最大 l 是不同的精确判定规则。取 2 顶点空图，团数为 1，两个边求和都为空。l=2 时切片张量仍非零，按原式仍以 1 为奇异值，故所声称的最大 l 不是团数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "refute_claim_103",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_104": {
+   "id": "A3816.claim_104",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§5 实特征向量约束的紧性与代数性",
+   "original": "The eigenvalues and eigenvectors of a symmetric matrix $A\\in\\mathbb{R}\n^{n\\times n}$ are the stationary values and points of its Rayleigh\nquotient $\\mathbf{x}^{\\top}A\\mathbf{x/x}^{\\top}\\mathbf{x}$. Equivalently, one may consider the problem of maximizing the quadratic form $\\mathbf{x}^{\\top}A\\mathbf{x}$ constrained to the unit $\\ell^2$-sphere:\n\\begin{equation}\\label{l2sphere}\n\\lVert\\mathbf{x}\\rVert_{2}^{2}=x_{1}^{2}+x_2^2 + \\dots+x_{n}^{2}=1,\n\\end{equation}\nwhich has the associated Lagrangian, $L(\\mathbf{x},\\lambda\n)=\\mathbf{x}^{\\top}A\\mathbf{x}-\\lambda(\\lVert\\mathbf{x}\\rVert_{2}^{2}-1)$. The first order condition, also known as the Karush--Kuhn--Tucker (KKT) condition, at a\nstationary point $(\\lambda,\\mathbf{x})$ yields the familiar eigenvalue\nequation $A\\mathbf{x}=\\lambda\\mathbf{x}$, which is then used to define\neigenvalue/eigenvector pairs for any square matrices.\n\nThe above discussion extends to give a notion of eigenvalues and\neigenvectors for $3$-tensors. They are suitably constrained stationary values and points of\nthe cubic form:\n\\begin{equation}\\label{eq:cubic}\n\\mathcal{A}(\\mathbf{x},\\mathbf{x},\\mathbf{x}) :=\\sum_{i,j,k=1}\n^{n}a_{ijk}x_{i}x_{j}x_{k},\n\\end{equation}\nassociated with a tensor $\\mathcal{A}\\in\\mathbb{R}^{n\\times\nn\\times n}$. However, one now has several natural generalizations of the constraint.  One may\nretain \\eqref{l2sphere}. Alternatively, one may choose\n\\begin{equation}\\label{l3sphere}\n\\lVert\\mathbf{x}\\rVert_{3}^{3}=\\lvert x_{1}\\rvert^{3}+\\lvert x_{2}\\rvert\n^{3}+\\dots+\\lvert x_{n}\\rvert^{3}=1\n\\end{equation}\nor a unit sum-of-cubes,\n\\begin{equation}\\label{cubesum}\nx_{1}^{3}+x_{2}^{3}+\\dots+x_{n}^{3}=1. \n\\end{equation}\nEach choice has an advantage: condition \\eqref{l3sphere} defines a\ncompact set while condition \\eqref{cubesum} defines an algebraic set, and both\nresult in scale-invariant eigenvectors.  Condition\n\\eqref{l2sphere} defines a set that is both compact and algebraic, but produces\neigenvectors that are not scale-invariant. These were proposed",
+   "plain": "原文讨论实坐标。ℓ² 与绝对三次幂等于一均给出紧集；ℓ² 与有符号立方和等于一分别写为显式多项式的零集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_104",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_105": {
+   "id": "A3816.claim_105",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§5 两种印版特征方程在固定特征值下的缩放性",
+   "original": "\\begin{equation}\\label{l3sphere}\n\\lVert\\mathbf{x}\\rVert_{3}^{3}=\\lvert x_{1}\\rvert^{3}+\\lvert x_{2}\\rvert\n^{3}+\\dots+\\lvert x_{n}\\rvert^{3}=1\n\\end{equation}\nor a unit sum-of-cubes,\n\\begin{equation}\\label{cubesum}\nx_{1}^{3}+x_{2}^{3}+\\dots+x_{n}^{3}=1. \n\\end{equation}\nEach choice has an advantage: condition \\eqref{l3sphere} defines a\ncompact set while condition \\eqref{cubesum} defines an algebraic set, and both\nresult in scale-invariant eigenvectors.  Condition\n\\eqref{l2sphere} defines a set that is both compact and algebraic, but produces\neigenvectors that are not scale-invariant. These were proposed\nindependently in \\cite{L2,Qi}.\n\nBy considering the stationarity conditions of the Lagrangian,\n$L(\\mathbf{x},\\lambda)=\\mathcal{A}(\\mathbf{x},\\mathbf{x},\\mathbf{x})-\\lambda\nc(\\mathbf{x})$, for $c(\\mathbf{x})$ defined by the conditions in \\eqref{l2sphere},\n\\eqref{l3sphere}, or \\eqref{cubesum}, we obtain the following.\n\n\\begin{definition}\\label{def:Eigl2}\nFix $\\mathbb{F} = \\mathbb{R}$ or $\\mathbb{C}$. The number $\\lambda\\in\\mathbb{F}$ is called an $\\ell^{2}$-\\textbf{eigenvalue} of the tensor $\\mathcal{A}\\in\\mathbb{F}^{n\\times n\\times n}$ and $\\mathbf{0} \\neq \\mathbf{x}\\in\\mathbb{F}^{n}$ its corresponding $\\ell^{2}$-\\textbf{eigenvector} if \\eqref{l2eig} holds.  Similarly, $\\lambda\\in\\mathbb{F}$ is an $\\ell^3$-\\textbf{eigenvalue} and $\\mathbf{0} \\neq \\mathbf{x}\\in\\mathbb{F}^{n}$ its  $\\ell^3$-\\textbf{eigenvector} if\n\\begin{equation}\n\\sum_{i,j=1}^{n}a_{ijk}x_{i}x_{j}=\\lambda x_{k}^{2},\\quad\nk=1,\\dots,n. \\label{l3eig}",
+   "plain": "原文与 Definition 1.2 的 ℓ² 方程左边二次、右边一次。对 ℓ³ 双方二次式，证明在同一特征值下乘任意非零标量保持且可逆；对 ℓ² 以一维非零张量显示同一特征值的向量并不普遍保持。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_105",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_106": {
+   "id": "A3816.claim_106",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§4 二阶组合超行列式退化为通常行列式",
+   "original": "\\section{Combinatorial hyperdeterminant is NP-, \\#P-, and VNP-hard}\\label{sec:combdet}\n\nThere is another notion of hyperdetermnant, which we shall call the \\textit{combinatorial hyperdeterminant}\\footnote{The hyperdeterminants discussed earlier in Section~\\ref{bilineareqs} are then called \\textit{geometric hyperdeterminants} for distinction \\cite{hla}; these are denoted  $\\operatorname{Det}$. The combinatorial determinants are also called \\textit{Pascal determinants} by some authors.} and denote by the all lowercase $\\det_n$. This quantity (only nonzero for even values of $d$) is defined for tensors $\\mathcal{A}=[a_{i_{1}i_{2}\\cdots i_{d}}] \\in \\mathbb{C}^{n \\times n \\times \\dots \\times n}$ by the formula:\n\\[\n\\det\\nolimits_n(\\mathcal{A})=\\sum\\nolimits_{\\pi_{2},\\dots,\\pi_{d}\\in \\mathfrak{S}_{n}}\\operatorname{sgn}\n(\\pi_{2}\\cdots\\pi_{d})\\prod_{i=1}^{n}a_{i\\pi_{2}(i)\\cdots\\pi_{d}(i)}.\n\\]\nFor $d=2$, this definition reduces to the usual expression for the determinant of an $n \\times n$ matrix. For such hyperdeterminants, we have the following hardness results from \\cite[Corollary~5.5.2]{Barv95} and \\cite{Gurvits}.\n\\begin{theorem}[Barvinok]\\label{thm:bar}Let $\\mathcal{A} \\in \\mathbb{Z}^{n \\times n \\times n \\times n}$. Deciding if $\\det_n (\\mathcal{A}) = 0$ is NP-hard.",
+   "plain": "对任意 n 和复 n×n 输入，原多重排列和在 d=2 时只剩单个列排列。通过转置将其与 Mathlib 的行排列展开逐项对齐。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_106",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3816.claim_107": {
+   "id": "A3816.claim_107",
+   "form": "A3816",
+   "paper": "0911.1393",
+   "user": "wanghaoyu-hue",
+   "label": "§13 矩阵归一化奇异距离是条件数倒数",
+   "original": "%\\]\nIn this case, the optimum value normalized by the  spectral norm of the input gives the reciprocal of the condition number: \n\\[\n\\frac{\\lVert A^{-1}\\rVert_{2,2}^{-1}}{\\lVert A\\rVert_{2,2}} = \\kappa (A)^{-1}.\n\\]",
+   "plain": "对有限维复内积空间上的每个可逆算子，实际到奇异集合的最小值除以输入算子谱范数，等于 2-范数条件数的倒数。通过已证绝对距离以及条件数的范数乘积定义得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3816,
+    "at": "2026-12-14T22:28:14Z",
+    "module": "Audit.A3816",
+    "name": "prove_claim_107",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
   }
  }
 }
