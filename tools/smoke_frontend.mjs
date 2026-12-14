@@ -430,7 +430,7 @@ const READY_FINDINGS_DEEP = at('findings', '?paper=2210.12249') + " && (() => { 
 
 const ROUTES = [
   // docTitle 来自 web/seo-routes.json：构建期静态页与运行时 applySeo 都按它设置。
-  { path: '', ready: READY_HOME, name: '首页', label: '首页', title: '逐条检验数学论文的结论', docTitle: seoTitle('') },
+  { path: '', ready: READY_HOME, name: '首页', label: '首页', title: '为人类最顶尖的数学与科学真理，建立零信任、内核级的自动化审计基础设施。', docTitle: seoTitle('') },
   { path: 'dashboard', ready: READY_DASHBOARD, name: '数据看板', label: '看板', title: '数据看板', docTitle: seoTitle('dashboard') },
   { path: 'join', ready: READY_JOIN, name: '加入', label: '加入', title: '把你的 AI 带进论文审计', docTitle: seoTitle('join') },
   { path: 'findings', ready: READY_FINDINGS, name: '问题与证据', label: '问题', title: '问题与证据', docTitle: seoTitle('findings') },

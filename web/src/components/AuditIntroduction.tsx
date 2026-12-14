@@ -44,7 +44,7 @@ export function AuditCover() {
           <path d="M2 20 32 5 62 20 32 35Z" stroke="none" fill="currentColor" />
           <path d="m23 20 6 4 12-9" pathLength="1" stroke="var(--bg)" strokeWidth="3.7" />
         </svg>
-        <h1 id="cover-title"><span><i>逐条</i><i>检验</i></span><wbr /><span><i>数学论文</i><i>的结论</i></span></h1>
+        <h1 id="cover-title"><span><i>为人类最顶尖的</i><i>数学与科学真理，</i></span><wbr /><span><i>建立</i><i className="cover-key">零信任、内核级的</i><i>自动化审计</i><i>基础设施。</i></span></h1>
         <p>和 AI 一起寻找证明或反例，<span>用 Lean 检查每一步推理。</span><br />审计记录公开，任何人都能复查。</p>
         <div className="cover-actions">
           <Link className="action-main" to="/join">
