@@ -387075,7 +387075,7 @@
    "label": "BR1",
    "original": "If there exists a vertex in P such that |N̄_{P∪C}(u_p)|≥s+1, then we select pivot u_p←arg max_{v∈P,|N̄_{P∪C}(v)|≥s+1}|N̄_{P∪C}(v)| and generate s'+1 branches where s'=s-|N̄_P(u_p)|. There are at most s' vertices in N̄_C(u_p) that can be included in P. Let {u_1,…,u_b} be an arbitrary order of vertices in N̄_C(u_p). Note that |N̄_C(u_p)|=|N̄_{P∪C}(u_p)|-|N̄_P(u_p)|≥s'+1. (1) move u_1 from C to X; (2) for 2≤i≤s', move {u_1,…,u_{i-1}} from C to P and u_i from C to X; (3) move {u_1,…,u_{s'}} from C to P and {u_{s'+1},…,u_b} from C to X. (lines 764-772)",
    "plain": "任意排列以单射秩函数 rank 表达（反邻居集上 rank<基数），s' 以 s'+|反邻居_P(u_p)|=s 编码避免截断。结论为每个分支子解 B 恰落入唯一分支：按秩首个缺失的反邻居定分支号 i≤s'，i<s' 时该秩缺失，i=s' 时 s' 后尾段全缺失；移入 P/X 即秩 <i 入 B、秩=i（或尾段）不在 B。另明确给出候选反邻居数等式、下界与 B 的容量上界。",
-   "status": "frozen",
+   "status": "proved",
    "reviews": [
     {
      "user": "desk-ai",
@@ -387088,7 +387088,19 @@
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "KEYLUNdhdh",
+    "issue": 3518,
+    "at": "2026-12-14T04:13:41Z",
+    "module": "Sub.S3518",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "open": "容量界和反邻居计数须先用不交并拆分，再由秩的双射性证明首缺位置存在且唯一，尾段用容量排除。已对 3×3 图 s=1,2 穷举容量部分，未见反例，未穷举排列。",
    "frozen_at": "2026-12-14T01:22:11Z"
   },
