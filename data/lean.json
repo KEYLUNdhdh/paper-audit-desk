@@ -80234,6 +80234,33 @@
     }
    ],
    "all_skipped": true
+  },
+  "A3670": {
+   "id": "A3670",
+   "paper": "1905.04956",
+   "user": "Zinczinc67",
+   "issue": 3670,
+   "at": "2026-12-14T10:25:32Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1 (thm:response_fifo, upper bound on response time)",
+     "why": "结论 Δ_l = Δ - l(1/R - 1/c)，其中 Δ 是网络演算时延上界 sup_{t>=0}(α(t)-Rt)+T。这些对象（到达曲线 α、rate-latency 服务曲线 β(t)=max(0,R(t-T))、FIFO 系统、累积函数 I/O、分组序列、右伪逆 β^↑）都是网络演算的自定义对象，Mathlib 里没有定义，也没有 min-plus 卷积与到达曲线理论。无法在 Lean 中忠实陈述该时延界。"
+    },
+    {
+     "label": "Lemma 1 (lemma:min_service_curve)",
+     "why": "结论：FIFO 系统若以 β 为服务曲线且输入是分组化的，则对每个分组 n 存在 m<=n 使 β(Q_n-A_m) <= sum_{k=m}^{n-1} l_k。依赖服务曲线定义 O(t)>=I(s)+β(t-s)、累积函数 I/O、分组到达时刻 A_k、开始传输时刻 Q_n、分组长度 l_k 等网络演算自定义对象；Mathlib 无这些定义与 min-plus 演算，无法忠实写出。"
+    },
+    {
+     "label": "Lemma 2 (lemma:right_lim_arr, right-limit of arrival curve)",
+     "why": "结论：对宽义递增 f 及其右极限 f^+、任意 R>0，sup_{t>=0}(f^+(t)-Rt)=sup_{t>=0}(f(t)-Rt)。Mathlib 虽有 Function.rightLim 与单调函数的 rightLim_le/le_rightLim，但论文的 sup 是在 ℝ 上取的，而 ℝ 的 sSup 对无界集返回 junk value 0；该引理成立依赖 sup 有限（论文在 tightness 里才假定上界有限），原文此条并未写出有界前提。若补 BddAbove 前提或改用 withTop ℝ，就不是照印刷版写；不补则落入 junk_values 陷阱，会被判为换了意思。故无法忠实形式化。"
+    },
+    {
+     "label": "Theorem 2 (thm:response_fifo_tight, tightness)",
+     "why": "结论：在网络演算上界有限、α 凹且 α^+(0)>=L_max 时上界是紧的，并构造了一个 FIFO 系统与其执行轨迹使某分组时延恰等于 Δ_l。依赖分组器 P^L、整形器 C^α、流体输出 F(t)=inf_{0<=s<=t}(I(s)+β(t-s))、凹性、rightLim 等大量网络演算自定义对象与构造，Mathlib 均无对应定义或定理，无法忠实写出。"
+    }
+   ],
+   "all_skipped": true
   }
  },
  "claims": {
