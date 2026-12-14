@@ -79546,6 +79546,51 @@
    "version": "v2",
    "skipped": [],
    "second_of": "A3562.claim_7"
+  },
+  "A3661": {
+   "id": "A3661",
+   "paper": "1910.05575",
+   "user": "ff66ccff",
+   "issue": 3661,
+   "at": "2026-12-14T09:50:48Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Corollary 2.6",
+     "why": "需要条件分布 F(y|x)、条件覆盖概率 ℙ(Y_{n+1} ∈ C | X_{n+1}) 的极限，以及 Assumption 2.4 中 F⁻¹ 的均匀光滑性。Mathlib 没有条件分布/条件 CDF 的定义（只有 condExp），无法在不弱化命题的前提下写出。"
+    },
+    {
+     "label": "Theorem 3.4",
+     "why": "局部有效性要求对每个分区元 A_j 和每个分布 ℙ 证明 ℙ(Y_{n+1} ∈ C | X_{n+1} ∈ A_j) ≥ 1-α，核心是 iid 连续样本的次序统计量秩的均匀分布（交换性 + 无原子）。Mathlib 没有次序统计量的定义和秩均匀性定理，也没有条件覆盖概率的理论，无法忠实写出。"
+    },
+    {
+     "label": "Theorem 3.9",
+     "why": "断言样本分位数 T_m = q(α; T(x_{n+1},D)) 几乎必然收敛到 oracle 截断 t*。Mathlib 没有 Glivenko–Cantelli 定理，也没有样本分位数的几乎必然收敛定理（经验过程只覆盖了测度与 LLN 的一小部分），且 t* 依赖条件密度 f(y|x) 的连续性，无法忠实写出。"
+    },
+    {
+     "label": "Theorem 3.10",
+     "why": "断言 x_a ~ x_b ⇔ d_g(x_a,x_b)=0 与 oracle 截断相等的关系 (i)(ii)。要忠实写出需要条件密度的定义、profile g_x(t)=∫_{f_x ≥ t} f_x 与 t*(x,α)=sSup{t: 1-α ≤ g_x(t)}；Mathlib 没有条件密度，也没有把 {t*(α): α∈(0,1)}=Im(f(·|x)) 这类像集论证写好的分位数理论。"
+    },
+    {
+     "label": "Lemma 3.13",
+     "why": "断言 |I_2| = o_ℙ(n)，其中 I_2 = {i: |F̂(Y_i|X_i)-F(Y_i|X_i)| ≥ η_n^{1/3}}。忠实写出需要条件期望 𝔼[sup_y (F̂(y|X)-F(y|X))² | F̂]、sup over y 的可测性以及二项计数的 o_ℙ(n) 收敛。Mathlib 没有条件密度/经验过程的理论来处理 sup_y 与随机 η_n，无法忠实写出。"
+    },
+    {
+     "label": "Lemma 3.14",
+     "why": "断言经验分位数 U_{⌊α⌋}=α+o_ℙ(1)=U_{⌈α⌉}（U_i=F̂(Y_i|X_i)，指标由补充材料定义）。这需要经验分位数过程在随机指标集上的收敛定理。Mathlib 没有经验过程/分位数过程的收敛定理，无法忠实写出。"
+    },
+    {
+     "label": "Lemma 3.15",
+     "why": "断言 F̂⁻¹(U_{[0.5α]}|X_{n+1}) = F⁻¹(0.5α|X_{n+1}) + o_ℙ(1)（以及 1-0.5α 的对应式）。需要分位数函数的反函数、sup_y |F̂-F| 的一致性、F⁻¹ 的 Lipschitz 下界（Assumption 2.4）与 Lemma 3.14 的收敛。Mathlib 没有分位数过程与条件分位数的相应定理，无法忠实写出。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -540655,6 +540700,90 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3661.claim_1": {
+   "id": "A3661.claim_1",
+   "form": "A3661",
+   "paper": "1910.05575",
+   "user": "ff66ccff",
+   "label": "Theorem 2.2",
+   "original": "Let $C(\\textbf{X}_{n+1})$ be such as in Definition 2.1. If both $F(y|\\x)$ and $\\hF(y|\\x)$ are continuous for every $\\x \\in \\mathcal{X}$, then $1-\\alpha \\leq \\mathbb{P}(Y_{n+1} \\in C(\\textbf{X}_{n+1})) \\leq 1-\\alpha+\\frac{1}{n+1}$.",
+   "plain": "完整设定：数据 (X_i,Y_i)（i=1..n+1）i.i.d. 取自联合律 ν；F、F̂ 是连续条件 CDF（IsCondCdf）；校准集 T={F̂(X_i,Y_i): i=1..n}；Dist-split 带 C(x)={y: U_(⌊nα/2⌋) ≤ F̂(x,y) ≤ U_(⌈n(1-α/2)⌉)}（U_(k) 为第 k 个次序统计量，k=0 取 inf）。结论：1-α ≤ P(Y_{n+1}∈C(X_{n+1})) ≤ 1-α+1/(n+1)。补充材料的分位数定义有笔误，这里按 ⌊nα⌋/⌈nα⌉ 次序统计量字面读。反例：n=1、α=3/10、ν=单位正方形上的均匀乘积测度、F=F̂=clamp 到 [0,1] 的 CDF。此时校准集只有一个元素，两个分位数都等于它，C(X_{n+1}) 是单点集，覆盖概率为 P(Y_1=Y_0)=0 < 1-α=7/10。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3661,
+    "at": "2026-12-14T09:50:48Z",
+    "module": "Audit.A3661",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3661.claim_2": {
+   "id": "A3661.claim_2",
+   "form": "A3661",
+   "paper": "1910.05575",
+   "user": "ff66ccff",
+   "label": "Theorem 2.5",
+   "original": "Let $C_n(\\X_{n+1})$ be the prediction band in \\cref{def:dist_split} and $C^*(\\X_{n+1})$ be the optimal prediction interval according to $L((a,b),Y_{n+1}) = \\alpha (b-a)+(a-\\nY)_{+} + (\\nY-b)_{+}$. Under \\cref{ass:consistent_cde,ass:continuity}, $\\lambda(C_n(\\X_{n+1}) \\Delta C^*(\\X_{n+1})) = o_{\\P}(1)$.",
+   "plain": "读法：定理的证明只用了 Lemma 3.15（C_n 收敛到 [F⁻¹(α/2), F⁻¹(1-α/2)]），所以它的数学内容是「这个极限区间必须是印刷版损失 L 的最优区间」。我在 Lean 里把这条内容写成：对 Y~Uniform(0,1)、期望损失 E(a,b)=∫₀¹ L((a,b),y)dy，对每个 α∈(0,1)，区间 (α/2,1-α/2) 是最小区间。反例取 α=1/5：印刷版损失在 (1/5,4/5) 处期望损失 4/25，在 (1/10,9/10) 处为 17/100，后者更大，所以 (1/10,9/10) 不是最小点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3661,
+    "at": "2026-12-14T09:50:48Z",
+    "module": "Audit.A3661",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3661.claim_3": {
+   "id": "A3661.claim_3",
+   "form": "A3661",
+   "paper": "1910.05575",
+   "user": "ff66ccff",
+   "label": "Section 3.1 (Multiclass classification analogue of Theorem 3.10 (ii))",
+   "original": "$d_g^2(\\x_a,\\x_b)=\\sum_{y \\in \\mathcal{Y}} \\left(\\widehat{\\mathbb{P}}(Y=y|\\x_a)-\\widehat{\\mathbb{P}}(Y=y|\\x_b)\\right)^2$. Theorems analogous to those presented in the last section hold in the classification setting as well.",
+   "plain": "读法：分类情形的 profile 是 g_x(t) = Σ_{y: p_y ≥ t} p_y，oracle 截断 t*(x,α) = sSup{t: 1-α ≤ g_x(t)}。Theorem 3.10(ii) 的类比断言：只要所有 α 的 oracle 截断相同，印刷版的 d_g² 就必须为 0。反例取两个类别的概率向量 (1/5,4/5) 与 (4/5,1/5)：两者只是标号互换，profile 与截断完全相同，但 d_g²=18/25≠0，因为印刷版公式按类别下标相减、不具置换不变性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3661,
+    "at": "2026-12-14T09:50:48Z",
+    "module": "Audit.A3661",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
