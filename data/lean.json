@@ -72555,7 +72555,26 @@
     "harness_signal": "ANTIGRAVITY_AGENT",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Proposition 1",
+     "Proposition 2",
+     "Proposition 3",
+     "Proposition 4",
+     "Theorem 1",
+     "Proposition 5",
+     "Proposition 6",
+     "Proposition 7",
+     "Proposition 8"
+    ],
+    "missing": [],
+    "main": "Theorem 1",
+    "at": "2026-12-14T05:55:30Z"
+   }
   },
   "A3541": {
    "id": "A3541",
@@ -72604,7 +72623,35 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 2.2",
+     "Theorem 2.5",
+     "Corollary 2.6",
+     "Theorem 3.4",
+     "Theorem 3.9",
+     "Theorem 3.10",
+     "Lemma 3.13",
+     "Lemma 3.14",
+     "Lemma 3.15"
+    ],
+    "missing": [
+     "Theorem 2.5",
+     "Corollary 2.6",
+     "Theorem 3.4",
+     "Theorem 3.9",
+     "Theorem 3.10",
+     "Lemma 3.13",
+     "Lemma 3.14",
+     "Lemma 3.15"
+    ],
+    "main": "",
+    "at": "2026-12-14T05:55:30Z"
+   }
   },
   "A3525s15": {
    "id": "A3525s15",
@@ -79560,22 +79607,26 @@
    "ai_hunt": {
     "tries": 1
    },
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
    "judge_tries": 1,
    "judge": {
-    "severity": "实质性",
+    "severity": "轻微",
     "agree": true,
     "reasons": [
      {
-      "severity": "实质性",
-      "reason": "In the Proof of Theorem 1.3, Case 1 (p. 7), the authors assert that a connected graph G with clique number 2 is bipartite. This is false: the 5-cycle is connected, has clique number 2, and is not bipartite, exactly as captured by the Lean refutation. The subsequent use of only q₁(G) ≤ n does not turn this false assertion into a mere symbol or index slip."
+      "severity": "轻微",
+      "reason": "The refuted statement is the auxiliary assertion in the proof of Theorem 1.3, Case 1 (p. 7): 'Case 1: t=2. Then by [cvetkovic2010], G is bipartite and q_1(G) ≤ n ...'. Clique number 2 means triangle-free, not bipartite, and the Lean counterexample C5 (and every odd cycle) refutes it, so this is a genuine mathematical slip rather than a typographical one. The conclusion actually needed there — q_1(G) ≤ n for K_3-free graphs with equality exactly for complete bipartite graphs — is true, and it also follows from the paper's own Lemma 2.1 with t=2 (duplication yields \\bar{K_p} ▽ H with H edgeless, i.e. complete bipartite), so Case 1 is repaired by citing the triangle-free bound instead. Theorem 1.3 (whose ω=2 bound evaluates to n for both r=0 and r=1) and all other contributions, including Cas",
+      "provider": "strong",
+      "model": "qwen4-max"
      },
      {
-      "severity": "实质性",
-      "reason": "In Case 1 of the proof of Theorem 1, the authors assert that t=2 implies, by Cvetkovic-Simic, that G is bipartite and q1(G)\\u2264n, but the 5-cycle is connected, has clique number 2, and is non-bipartite. This false triangle-free-to-bipartite implication is the sole justification for the \\u03c9=2 case of Theorem 1 and is reused for \\u03c9=2 in Corollary 3(i),(iii); no argument for non-bipartite triangle-free graphs is given, and the stated equality characterization also fails for odd n. Hence the error is substantive, not a misprint."
+      "severity": "轻微",
+      "reason": "In Case 1 of the proof of Theorem 1.3, the paper asserts that $\\omega(G)=2$ implies $G$ is bipartite by [cvetkovic2010]; this is false, e.g. the connected odd cycle $C_5$ has clique number $2$ but is not bipartite. However, the needed bound for $\\omega=2$ can be repaired within the paper's own argument: its duplication lemmas reduce a $K_3$-free graph to a complete bipartite graph, for which Lemma 2.2 gives $q_1\\le n$, hence the bound in Theorem 1.3. Thus the intermediate bipartite claim is false, but Theorem 1.3's statement and main contributions survive.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
      }
     ],
     "version": {
@@ -79590,8 +79641,25 @@
     "fact": "",
     "at": "2026-12-12T06:05:52Z",
     "passed": true,
-    "publish_at": "2026-12-19T06:05:52Z"
-   }
+    "publish_at": "2026-12-19T06:05:52Z",
+    "two_level": {
+     "severity": "实质性",
+     "agree": true,
+     "reasons": [
+      {
+       "severity": "实质性",
+       "reason": "In the Proof of Theorem 1.3, Case 1 (p. 7), the authors assert that a connected graph G with clique number 2 is bipartite. This is false: the 5-cycle is connected, has clique number 2, and is not bipartite, exactly as captured by the Lean refutation. The subsequent use of only q₁(G) ≤ n does not turn this false assertion into a mere symbol or index slip."
+      },
+      {
+       "severity": "实质性",
+       "reason": "In Case 1 of the proof of Theorem 1, the authors assert that t=2 implies, by Cvetkovic-Simic, that G is bipartite and q1(G)\\u2264n, but the 5-cycle is connected, has clique number 2, and is non-bipartite. This false triangle-free-to-bipartite implication is the sole justification for the \\u03c9=2 case of Theorem 1 and is reused for \\u03c9=2 in Corollary 3(i),(iii); no argument for non-bipartite triangle-free graphs is given, and the stated equality characterization also fails for odd n. Hence the error is substantive, not a misprint."
+      }
+     ]
+    },
+    "scale": 3,
+    "rejudged_at": "2026-12-14T05:55:30Z"
+   },
+   "rejudge_tries": 1
   },
   "A1724.claim_2": {
    "id": "A1724.claim_2",
@@ -103368,22 +103436,26 @@
     }
    },
    "frozen_at": "2026-12-12T08:43:54Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
    "judge_tries": 1,
    "judge": {
-    "severity": "实质性",
-    "agree": true,
+    "severity": "轻微",
+    "agree": false,
     "reasons": [
      {
-      "severity": "实质性",
-      "reason": "Proposition 4 in Section 3 is false even for its canonical inputs: take r=s=1, f₁=g₁=f₂=X−1, g₂=l=h₁=h₂=q₂=1. In R₁,₁ the first generator (3X+1|0) vanishes and the second (1|X+1)=(1|2) has order 4, so the code has 4 elements, whereas the printed formula gives 4⁰·2¹=2. The error is in the proof’s counting of generating-set contributions, not an isolated symbol or index slip, and the example also satisfies the degree and divisibility conditions from the preceding classification."
+      "severity": "轻微",
+      "reason": "Proposition 4 (Section 3) claims |C| = 4^{r+s-t1-r1}2^{t1+r1-t2-r2} for any presentation C=((f1+2g1|0),(l|f2+2g2)) satisfying only the degree/divisibility conditions of Proposition 3(iii); the refutation exhibits r=s=1, f1=g1=x-1, l=1, f2=x-1, g2=1, where all printed hypotheses hold but |C|=4 rather than 2, because (f1+2g1|0) fails to generate Ker(phi) (the extra kernel element (2|0) comes from 2h2*l). The formula is correct for the canonical generators that Proposition 2 actually constructs (f1+2g1 generating the kernel ideal, so |C|=|Ker|*|image|), and that is the presentation used everywhere in the paper: rewriting the counterexample canonically as ((x+1|0),(1|x+1)) gives 4, and Examples 1-5 (4^4, 4^12, 4^7, 4^5, 4^4 codewords) all satisfy canonicity and remain correct. Hence adding the",
+      "provider": "strong",
+      "model": "qwen4-max"
      },
      {
       "severity": "实质性",
-      "reason": "Proposition 4, the minimal-generating-set result with S1-S4 and |C|=4^{r+s-t1-r1}2^{t1+r1-t2-r2}, is false as stated: its proof reduces multiples modulo (x^s-1)/(h2g2) into Span(S4) and counts S4 as only a 2-power, overlooking order-4 elements such as (h2l|2h2g2) (e.g. in length (1,1) or when r1=r2, when S4 is even declared empty). This is not a mere typo, because the following corollaries reuse the same size formulas, and Examples 1-4 invoke Proposition 4 to assert that S3 alone generates and that the codes have 4^4, 4^12, 4^7 and 4^5 codewords with the stated Lee enumerators. Hence the argument and later uses genuinely depend on the false statement."
+      "reason": "Section 3, Proposition 4 asserts for every double-cyclic code in the form ((f1+2g1|0),(l|f2+2g2)) that S1∪S2∪S3∪S4 is minimal and |C|=4^{r+s-t1-r1}2^{t1+r1-t2-r2}; the Lean refutation gives counterexamples, e.g. where the second generator has extra 2-torsion kernel elements not counted, and analogous infinite families with proper-degree f2=g2 occur. This is not a symbol slip or isolated boundary case: Corollaries 1–3 and the Section 3 examples' sizes, generating sets and Lee enumerators depend directly on Proposition 4. Minimal generating sets and code sizes are stated main contributions in the abstract, so the paper's main claims, although the later dual-code proposition is proved mainly from Propositions 5–7, do not survive a repair that keeps the claimed scope for all odd r,s.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
      }
     ],
     "version": {
@@ -103398,10 +103470,25 @@
     "fact": "",
     "at": "2026-12-12T11:39:51Z",
     "passed": true,
-    "publish_at": "2026-12-12T11:39:51Z"
+    "publish_at": "2026-12-12T11:39:51Z",
+    "two_level": {
+     "severity": "实质性",
+     "agree": true,
+     "reasons": [
+      {
+       "severity": "实质性",
+       "reason": "Proposition 4 in Section 3 is false even for its canonical inputs: take r=s=1, f₁=g₁=f₂=X−1, g₂=l=h₁=h₂=q₂=1. In R₁,₁ the first generator (3X+1|0) vanishes and the second (1|X+1)=(1|2) has order 4, so the code has 4 elements, whereas the printed formula gives 4⁰·2¹=2. The error is in the proof’s counting of generating-set contributions, not an isolated symbol or index slip, and the example also satisfies the degree and divisibility conditions from the preceding classification."
+      },
+      {
+       "severity": "实质性",
+       "reason": "Proposition 4, the minimal-generating-set result with S1-S4 and |C|=4^{r+s-t1-r1}2^{t1+r1-t2-r2}, is false as stated: its proof reduces multiples modulo (x^s-1)/(h2g2) into Span(S4) and counts S4 as only a 2-power, overlooking order-4 elements such as (h2l|2h2g2) (e.g. in length (1,1) or when r1=r2, when S4 is even declared empty). This is not a mere typo, because the following corollaries reuse the same size formulas, and Examples 1-4 invoke Proposition 4 to assert that S3 alone generates and that the codes have 4^4, 4^12, 4^7 and 4^5 codewords with the stated Lee enumerators. Hence the argument and later uses genuinely depend on the false statement."
+      }
+     ]
+    },
+    "scale": 3,
+    "rejudged_at": "2026-12-14T05:55:30Z"
    },
-   "rejudge_tries": 1,
-   "rejudge_error": "已到本轮时长上限"
+   "rejudge_tries": 2
   },
   "A2504.claim_7": {
    "id": "A2504.claim_7",
@@ -125698,22 +125785,26 @@
     }
    },
    "frozen_at": "2026-12-12T15:13:59Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
    "judge_tries": 1,
    "judge": {
-    "severity": "实质性",
-    "agree": true,
+    "severity": "轻微",
+    "agree": false,
     "reasons": [
      {
       "severity": "实质性",
-      "reason": "Proposition 3.5 (labelled Proposition4.4 in the source) omits a genuine family of general pseudo-homogeneous t-norms: its third alternative allows only the minimum t-norm or the cutoff family that is zero below the cutoff and minimum otherwise. The cutoff t-norm that is zero whenever either argument is at most 1/2 and is the minimum otherwise satisfies the proposition's hypothesis at x₀ = 3/4 and conclusions (1)–(2), but satisfies neither third-alternative case. Since the later representation theorem repeats the same incomplete list, this is a substantive omission rather than an isolated symbol or index misprint."
+      "reason": "Proposition 3.5 (labelled Proposition4.4 in the source) asserts that if lim_{x↘x0}T(x,x)=x0 then T is either T_M or the family T=min on [c,1)^2 and 0 elsewhere in (0,1)^2; the Lean counterexample tHalf (T=0 when x,y∈(0,1) and min{x,y}≤1/2, min otherwise) is verified to be a t-norm satisfying T(λx,λy)=F(λ,T(x,y)) with F(x,y)=T(x,xy), yet it matches neither alternative (refute_claim_6). The same witness refutes the desk's main theorem Theorem 3.1 (refute_claim_1): it falls in none of the six listed families, and the construction works for every threshold c∈(0,1), so an infinite family of general pseudo-homogeneous t-norms is missing from the claimed complete characterisation. Theorem 3.1 is stated as 'an immediate consequence of Propositions 3.3, 3.5, 3.7, 3.8, 3.9', so the false proposition",
+      "provider": "strong",
+      "model": "qwen4-max"
      },
      {
-      "severity": "实质性",
-      "reason": "Proposition 3.5(3), case (2*), claims that apart from T=T_M there is an attained threshold c with T(c,c)=c and T=0 on (0,1)^2\\[c,1)^2, but the counterexample satisfies lim_{x↘3/4}T(x,x)=3/4 while having threshold 1/2 unattained and no such c. The proof’s dichotomy and scaling argument incorrectly derive vanishing outside [c,1)^2 from vanishing on a small square, and Theorem 3.1 item (5) then uses this false closed-square form as exhaustive. Hence the error is essential to the argument and later classification, not merely a boundary typo."
+      "severity": "轻微",
+      "reason": "Proposition 3.5 (label Proposition4.4) claims in case (2*) the threshold form with [c,1)^2, but the family T_a=0 for interior points with min(x,y)\\le a and min(x,y) otherwise (a=1/2 in the Lean counterexample) is general pseudo-homogeneous, satisfies lim_{x\\searrow 3/4}T(x,x)=3/4, and has T_a(a,a)=0\\ne a, so no closed-threshold c fits. The authors' proof itself asserts T(c,c)=c, so the intended closed form is false at the boundary only, not merely misprinted. Theorem 3.1 does use Proposition 3.5 and repeats [c,1)^2 in item (5), so its printed list misses this boundary family, but allowing the open threshold (c,1) (both boundary variants) repairs it and the other cases/main classification survive.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
      }
     ],
     "version": {
@@ -125728,10 +125819,25 @@
     "fact": "",
     "at": "2026-12-12T18:47:28Z",
     "passed": true,
-    "publish_at": "2026-12-12T18:47:28Z"
+    "publish_at": "2026-12-12T18:47:28Z",
+    "two_level": {
+     "severity": "实质性",
+     "agree": true,
+     "reasons": [
+      {
+       "severity": "实质性",
+       "reason": "Proposition 3.5 (labelled Proposition4.4 in the source) omits a genuine family of general pseudo-homogeneous t-norms: its third alternative allows only the minimum t-norm or the cutoff family that is zero below the cutoff and minimum otherwise. The cutoff t-norm that is zero whenever either argument is at most 1/2 and is the minimum otherwise satisfies the proposition's hypothesis at x₀ = 3/4 and conclusions (1)–(2), but satisfies neither third-alternative case. Since the later representation theorem repeats the same incomplete list, this is a substantive omission rather than an isolated symbol or index misprint."
+      },
+      {
+       "severity": "实质性",
+       "reason": "Proposition 3.5(3), case (2*), claims that apart from T=T_M there is an attained threshold c with T(c,c)=c and T=0 on (0,1)^2\\[c,1)^2, but the counterexample satisfies lim_{x↘3/4}T(x,x)=3/4 while having threshold 1/2 unattained and no such c. The proof’s dichotomy and scaling argument incorrectly derive vanishing outside [c,1)^2 from vanishing on a small square, and Theorem 3.1 item (5) then uses this false closed-square form as exhaustive. Hence the error is essential to the argument and later classification, not merely a boundary typo."
+      }
+     ]
+    },
+    "scale": 3,
+    "rejudged_at": "2026-12-14T05:55:30Z"
    },
-   "rejudge_tries": 0,
-   "rejudge_error": "已到本轮时长上限"
+   "rejudge_tries": 1
   },
   "A2584.claim_7": {
    "id": "A2584.claim_7",
@@ -133242,7 +133348,7 @@
     }
    },
    "frozen_at": "2026-12-12T19:11:39Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -133250,7 +133356,39 @@
     "tries": 3,
     "errors": []
    },
-   "judge_tries": 0
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted claim is Theorem 1.2 (\\label{exact}), printed as 'for every k≥3 and k-4≤d≤k-1', and the Lean counterexample uses only the boundary index d=0 (k=4), where f_0^{n/4}(4,n) is asymptotically binom(n-1,4), not (175/256)binom(n,4). The authors' intended range plainly excludes d=0: the surrounding text says the result 'confirms Conjecture \\ref{F3} asymptotically for all k and d such that 1≤k-d≤4', Conjecture 1.4 is stated for 1≤d≤k-1, and the proof of Theorem 1.2 invokes Proposition \\ref{ff}, which is asserted only for 1≤d≤k-1 (Lean proves that version, claim_1). So the lower endpoint should read max{1,k-4}≤d — an index/range slip, not a false intended theorem; Theorem 1.1 (\\label{rel}) and Corollary 1.5 (all with d≥1) are unaffected.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Theorem 1.2 ('exact') as printed allows the degenerate case k=4, d=0, for which the clique on n-1 vertices gives f_0^ {n/4}(4,n)/{1-(3/4)^4\\choose n 4} not tending to 1, but its proof invokes Proposition ff, stated for 1\\le d\\le k-1, and Theorem 34 in the range requiring d\\ge1, showing the intended hypothesis was 1\\le d and was omitted in print. With max(1,k-4)\\le d the proof goes through, and every later application, e.g. the cases in Corollary 4152, satisfies d\\ge1. The main Theorem 1.1 ('rel') is a conditional reduction from asymptotics of f_d and its proof does not use the d=0 case of Theorem 1.2, so it is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Parameters: k=4, d=0, n=20\nPrinted coefficient: 1-((k-1)/k)^(k-d) = 175/256\nf_0(4,n,n/4) >= 3877\nPrinted RHS = 847875/256\nf_0(4,n,n/4) / printed RHS >= 992512/847875\nExact limit of the normalized lower bound = 256/175\nExplanation: the fractional vertex cover of weight (n-1)/4 proves nu*(H) < n/4, so the paper's definition gives f_0(4,n,n/4) >= C(n-1,4)+1; its normalized limit is at least 256/175, whereas the printed coefficient is 175/256.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\nfrom fractions import Fraction\nfrom math import comb\n\n# Counterexample family for the printed statement at k = 4, d = 0.\n#\n# Let V have n vertices and choose v0.  Define H to consist of all\n# 4-subsets of V \\ {v0}.  Then:\n#   |E(H)| = delta_0(H) = C(n-1, 4),\n# and the vertex-cover weights 1/4 on V \\ {v0} and 0 on v0 show\n#   nu*(H) <= (n-1)/4 < n/4.\n# Consequently, by the paper's definition of f_0, which states\n# f_0 - 1 = max delta_0 among hypergraphs with nu* < n/4,\n#   f_0(4,n,n/4) >= C(n-1,4) + 1.\n\nk = 4\nd = 0\nn = 20                         # n = 4q, as required for s = n/k\ncoefficient = Fraction(1) - Fraction(k - 1, k) ** (k - d)\n\nassert coefficient == Fraction(175, 256)\n\n# Exact lower bound for the left-hand side f_d(k,n,n/k).\nleft_lower_bound = comb(n - 1, k) + 1\n\n# Exact printed right-hand side at this finite n.\nright_side = coefficient * comb(n - d, k - d)\n\n# Exact normalized lower bound.\nnormalized_lower_bound = Fraction(left_lower_bound, 1) / right_side\n\n# Along n -> infinity, the normalized lower bound has the exact limit\n# (1/coefficient) * C(n-1,4)/C(n,4) -> 1/coefficient.\nnormalized_limit = Fraction(1, 1) / coefficient\n\nprint(f\"Parameters: k={k}, d={d}, n={n}\")\nprint(f\"Printed coefficient: 1-((k-1)/k)^(k-d) = {coefficient}\")\nprint(f\"f_0(4,n,n/4) >= {left_lower_bound}\")\nprint(f\"Printed RHS = {right_side}\")\nprint(f\"f_0(4,n,n/4) / printed RHS >= {normalized_lower_bound}\")\nprint(f\"Exact limit of the normalized lower bound = {normalized_limit}\")\n\nassert normalized_lower_bound > Fraction(11, 10)\nassert normalized_limit > 1\n\nprint(\n    \"Explanation: the fractional vertex cover of weight (n-1)/4 proves \"\n    \"nu*(H) < n/4, so the paper's definition gives \"\n    \"f_0(4,n,n/4) >= C(n-1,4)+1; its normalized limit is at least \"\n    \"256/175, whereas the printed coefficient is 175/256.\"\n)\nprint(\"CONFIRMED\")"
+    },
+    "fact": "按论文第1节的定理1.2，在 k=4、d=0 时，归一化量 f_0(4,n,n/4)/(...) 应为 175/256，实际下极限至少为 256/175。",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
+   }
   },
   "A2660.claim_3": {
    "id": "A2660.claim_3",
@@ -133457,11 +133595,43 @@
     }
    },
    "frozen_at": "2026-12-12T19:11:39Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
-   "judge_tries": 0
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The refuted statement is the side calculation in Section 5 (distributed storage): \"An easy calculation shows that the above maximum equals the first term if (2/5)n ≤ T ≤ (1/2)n\". Exactly, max{C(2T,2), C(n,2)-C(n-T,2)} = C(2T,2) iff 5T ≥ 2n+1, so the printed range fails only at the boundary T = 2n/5 with 5 | n (e.g. n=5, T=2: C(4,2)=6 < C(5,2)-C(3,2)=7); the Lean proof of claim_6 with (2n+1)/5 ≤ T confirms the one-unit repair. The discrepancy there is only n/5 against terms of order n², so the paper's asymptotic conclusion (clique allocation x_1=...=x_{2T}=1/2 optimal for 2n/5 ≤ T ≤ n/2) and all applications survive. This is an auxiliary remark in the storage application, not used by Theorem 1.1 (m_d ~ max{c*,1/2}·C(n-d,k-d)), whose proof in Section 4 is untouched.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "The flagged statement is the side remark in the distributed-storage section (Section 5) that the maximum max{C(2T,2), C(n,2)-C(n-T,2)} equals C(2T,2) for 2n/5 ≤ T ≤ n/2, offered as 'an easy calculation' for the optimal storage allocation. This fails only at the single boundary value T = ⌈2n/5⌉ when (2n+1)/5 > T (e.g. n=5, T=2, where the max is 7 = C(5,2)-C(3,2), not C(4,2)=6); the authors' intended threshold (2n+1)/5 ≤ T is true (claim_6), so the printed 2/5·n is a constant slip that does not change the asymptotic conclusion of the section (x_1=...=x_{2T}=1/2 is asymptotically optimal). The paper's main theorem (Theorem 1.1 / Theorem 3.1, relating m_d(k,n) to f_d(k,n)) and its proof (Proposition ff, Theorem 2.6, Corollary 2.7) do not use this remark at all, so the main theorem is unaffecte",
+      "provider": "peer",
+      "model": "glm-5.4"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n=5, T=2\nhypothesis: (2 <= 2 <= 5/2) is True\nbinom(2T, 2) = binom(4, 2) = 6\nbinom(n, 2) - binom(n-T, 2) = binom(5, 2) - binom(3, 2) = 7\nmax = 7\nclaimed first term = 6\nThus the printed equality fails: the maximum is 7, not the first term 6.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\nfrom fractions import Fraction\nfrom math import comb\n\n\ndef main() -> None:\n    # Counterexample to the maximum calculation in Section 5.\n    n, T = 5, 2\n\n    # Exact hypothesis from the printed statement:\n    # (2/5)n <= T <= (1/2)n.\n    lower = Fraction(2, 5) * n\n    upper = Fraction(1, 2) * n\n    hypothesis_holds = lower <= T <= upper\n    assert hypothesis_holds\n\n    # Compute both terms of the maximum exactly.\n    first_term = comb(2 * T, 2)\n    second_term = comb(n, 2) - comb(n - T, 2)\n    actual_max = max(first_term, second_term)\n\n    # The printed statement says that the maximum equals the first term.\n    statement_fails = actual_max != first_term\n\n    print(f\"n={n}, T={T}\")\n    print(f\"hypothesis: ({lower} <= {T} <= {upper}) is {hypothesis_holds}\")\n    print(f\"binom(2T, 2) = binom({2 * T}, 2) = {first_term}\")\n    print(f\"binom(n, 2) - binom(n-T, 2) = \"\n          f\"binom({n}, 2) - binom({n - T}, 2) = {second_term}\")\n    print(f\"max = {actual_max}\")\n    print(f\"claimed first term = {first_term}\")\n\n    if statement_fails:\n        print(\n            f\"Thus the printed equality fails: the maximum is {actual_max}, \"\n            f\"not the first term {first_term}.\"\n        )\n        print(\"CONFIRMED\")\n    else:\n        print(\"NOT CONFIRMED\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "按论文第5节的分布式存储分配结论，在 n=5、T=2 时，最大值应为6，实际是7。",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
+   }
   },
   "A2660.claim_6": {
    "id": "A2660.claim_6",
@@ -151012,7 +151182,7 @@
     }
    },
    "frozen_at": "2026-12-13T09:55:43Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -151020,8 +151190,38 @@
     "tries": 3,
     "errors": []
    },
-   "judge_tries": 1,
-   "judge_error": "已到本轮时长上限"
+   "judge_tries": 2,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The paper (Pham et al., arXiv 2002.03293v2, Section 2) asserts 'we can check that the ententic regularized UOT problem is strongly convex in X'; the Lean refutation (refute_claim_12, using a concrete 2x2 instance) shows g is not strongly convex in the Euclidean/Frobenius sense on the nonnegative orthant — the KL and entropy terms only give strong convexity relative to an entropy/KL divergence, so the intended statement itself is false rather than a typo. However, this is a side remark: the paper's main results (Theorems 1–2 and Corollary 1, the ~O(n²/ε) complexity of Sinkhorn for UOT) are proved via the dual fixed-point equations, Lemma 4 (key equation), and Theorem 1's geometric convergence, none of which use strong convexity, and the formalization independently proves claim_18/claim_19 e",
+      "provider": "peer",
+      "model": "glm-5.4"
+     },
+     {
+      "severity": "轻微",
+      "reason": "The refuted statement is the passing assertion in Section 2 (right after eq. (3)) that 'for each η > 0 ... the entropic regularized UOT problem is strongly convex in X': a uniform modulus μ > 0 cannot exist on the whole unbounded orthant, since the Hessian of -ηH is diag(η/X_ij) → 0 as entries grow (the Lean counterexample scales the all-ones plan by t → ∞, where g grows like t log t but the μ-term grows like t²). No proof of this claim is given ('we can check') and nothing in the paper invokes it: the proof of Theorem 2 uses the scaling identity of Lemma 5 (key_equation), the sup-norm bound of Lemma 4, the geometric rate of Theorem 1, Lemma 6 and Corollary 2, all of which are verified in the Lean file (prove_claim_7, prove_claim_6, prove_claim_1, prove_claim_9, prove_claim_18), and Coroll",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": false,
+     "output": "Traceback (most recent call last):\n  File \"/tmp/recompute-1bwrdrnc/check.py\", line 148, in <module>\n    T = (Q(40) * L + ONE) / U\n        ~~~~~~~~~~~~~~~~~~^~~\nTypeError: unsupported operand type(s) for /: 'Laurent' and 'Laurent'\n",
+     "script": "#!/usr/bin/env python3\n# -*- coding: utf-8 -*-\n\n\"\"\"\nExact check of the Section 2 strong-convexity claim in\narXiv:2002.03293v2.\n\nPaper definitions:\n    KL(x || y) = x log(x/y) - x + y,\n    H(X) = -sum_ij X_ij (log(X_ij) - 1),\n    g(X) = <C,X> - eta H(X)\n           + tau KL(rows(X) || a)\n           + tau KL(cols(X) || b).\n\nAll algebra below is exact.  The symbols log(2), log(40 log(2)+1),\nexp(2), exp(-2), and the putative strong-convexity modulus mu are\nrepresented as formal independent real atoms.  The only assumption used\nfor positivity is mu > 0 and log(2) > 0.\n\"\"\"\n\nfrom fractions import Fraction as Q\n\n\nclass Laurent:\n    \"\"\"Laurent polynomial with rational coefficients and named atoms.\"\"\"\n\n    def __init__(self, terms=None):\n        self.terms = {}\n        if terms:\n            for monomial, coefficient in terms.items():\n                coefficient = Q(coefficient)\n                if coefficient:\n                    self.terms[tuple(monomial)] = coefficient\n\n    @staticmethod\n    def atom(name, power=1):\n        return Laurent({((name, power),): Q(1)})\n\n    @staticmethod\n    def constant(value):\n        value = Q(value)\n        return Laurent({(): value}) if value else Laurent()\n\n    def __add__(self, other):\n        if not isinstance(other, Laurent):\n            other = Laurent.constant(other)\n        out = dict(self.terms)\n        for monomial, coefficient in other.terms.items():\n            value = out.get(monomial, Q(0)) + coefficient\n            if value:\n                out[monomial] = value\n            else:\n                out.pop(monomial, None)\n        return Laurent(out)\n\n    def __radd__(self, other):\n        return self + other\n\n    def __neg__(self):\n        return Laurent({m: -c for m, c in self.terms.items()})\n\n    def __sub__(self, other):\n        return self + (-other)\n\n    def __rsub__(self, other):\n        return Laurent.constant(other) - self\n\n    def __mul__(self, other):\n        if not isinstance(other, Laurent):\n            scalar = Q(other)\n            if not scalar:\n                return Laurent()\n            return Laurent({m: c * scalar for m, c in self.terms.items()})\n\n        out = {}\n        for ma, ca in self.terms.items():\n            for mb, cb in other.terms.items():\n                powers = {}\n                for atom, power in ma + mb:\n                    powers[atom] = powers.get(atom, 0) + power\n                monomial = tuple(sorted(powers.items()))\n                out[monomial] = out.get(monomial, Q(0)) + ca * cb\n                if not out[monomial]:\n                    del out[monomial]\n        return Laurent(out)\n\n    def __rmul__(self, other):\n        return self * other\n\n    def __eq__(self, other):\n        return isinstance(other, Laurent) and self.terms == other.terms\n\n    def __str__(self):\n        names = {\n            \"L\": \"log(2)\",\n            \"M\": \"log(40*log(2)+1)\",\n            \"E\": \"exp(2)\",\n            \"I\": \"exp(-2)\",\n            \"U\": \"mu\",\n        }\n        pieces = []\n        for monomial, coefficient in sorted(self.terms.items()):\n            factors = []\n            for atom, power in monomial:\n                if power == 1:\n                    factors.append(names[atom])\n                elif power == -1:\n                    factors.append(\"1/\" + names[atom])\n                else:\n                    factors.append(f\"{names[atom]}^({power})\")\n            factor = \"*\".join(factors)\n\n            if factor:\n                if coefficient == 1:\n                    text = factor\n                elif coefficient == -1:\n                    text = \"-\" + factor\n                else:\n                    text = f\"({coefficient})*{factor}\"\n            else:\n                text = str(coefficient)\n\n            pieces.append(text)\n        return \" + \".join(pieces) if pieces else \"0\"\n\n\n# Formal atoms.\nL = Laurent.atom(\"L\")       # log(2)\nM = Laurent.atom(\"M\")       # log(40 log(2)+1)\nE = Laurent.atom(\"E\")       # exp(2)\nI = Laurent.atom(\"I\")       # exp(-2)\nU = Laurent.atom(\"U\")       # putative strong-convexity modulus\n\nZERO = Laurent.constant(0)\nONE = Laurent.constant(1)\nTWO = Laurent.constant(2)\n\n# Paper parameters:\n# n = 2, C = 0, tau = 2, eta = 1,\n# a = (2 exp(2), 2 exp(2)),\n# b = (2 exp(-2), 2 exp(-2)).\nTAU = TWO\nETA = ONE\n\n# For every putative modulus mu > 0, choose\n#     t = (40 log(2) + 1) / mu.\n# Then X = 0, Y = 2t * ones, and their midpoint is t * ones.\nT = (Q(40) * L + ONE) / U\n\n# log(t) = log(40 log(2)+1) - log(mu) is not needed as a new atom:\n# log(t) = M-L because T is defined through division by the formal\n# modulus mu.  The ratio t/exp(2) has logarithm M-L-2, while\n# t/exp(-2) has logarithm M-L+2.\nLOG_T = M - L\n\n\ndef uniform_objective(scale, log_scale):\n    \"\"\"\n    Exact g(scale * ones) for the 2-by-2 paper instance.\n\n    Each of the four entries is scale.  Hence:\n      H = -4 scale (log(scale)-1),\n      each row marginal is 2 scale,\n      each column marginal is 2 scale.\n    \"\"\"\n    entropy = -Q(4) * scale * (log_scale - ONE)\n\n    row_kl = Q(2) * (\n        Q(2) * scale * (log_scale - TWO)\n        - Q(2) * scale\n        + TWO * E\n    )\n    col_kl = Q(2) * (\n        Q(2) * scale * (log_scale + TWO)\n        - Q(2) * scale\n        + TWO * I\n    )\n\n    cost = ZERO\n    return cost - ETA * entropy + TAU * (row_kl + col_kl)\n\n\n# g(0): zero rows and columns contribute their target masses.\nG_ZERO = TAU * (\n    Q(2) * (TWO * E) + Q(2) * (TWO * I)\n)\n\n# Midpoint: t * ones.  Since Y = 2t * ones, log(Y_ij)=log(2t).\nG_MID = uniform_objective(T, LOG_T)\nG_Y = uniform_objective(TWO * T, M)\n\n# ||Y-X||_F^2 = 4*(2t)^2 = 16t^2.\nDISTANCE_SQUARED = Q(16) * T * T\n\n# At interpolation coefficient alpha = 1/2, strong convexity requires\n#   g(midpoint)\n#     <= (g(X)+g(Y))/2\n#        - (mu/2) * alpha*(1-alpha) * ||Y-X||_F^2.\nSTRONG_LHS = G_MID\nSTRONG_RHS = (\n    (G_ZERO + G_Y) * Q(1, 2)\n    - (U * Q(1, 2) * Q(1, 2) * DISTANCE_SQUARED)\n)\nGAP = STRONG_LHS - STRONG_RHS\n\n# Independently derive the exact cancellation:\n# g(t)-g(2t) midpoint gap before the strong-convexity term is\n# -20 t log(2), and the strong-convexity subtraction contributes\n# +2 mu t^2.  With mu*t = 40 log(2)+1 this becomes\n#   gap = t*(60 log(2)+2).\nEXPECTED_GAP = T * (Q(60) * L + TWO)\n\nif GAP != EXPECTED_GAP:\n    raise ArithmeticError(\"unexpected exact strong-convexity gap\")\n\n# Positivity is certified symbolically:\n# mu > 0 and log(2) > 0 imply t > 0 and 60 log(2)+2 > 0.\nif U.terms == {} or L.terms == {}:\n    raise ArithmeticError(\"missing symbolic parameters\")\n\nprint(\"Section 2 exact counterexample to strong convexity\")\nprint(\"n=2, C=0, tau=2, eta=1\")\nprint(\"a=(2 exp(2),2 exp(2)), b=(2 exp(-2),2 exp(-2))\")\nprint(\"mu>0 (arbitrary), t=(40 log(2)+1)/mu\")\nprint(\"X=0, Y=2t*ones, midpoint=t*ones\")\nprint()\nprint(\"g(X)          =\", G_ZERO)\nprint(\"g(midpoint)   =\", G_MID)\nprint(\"g(Y)          =\", G_Y)\nprint(\"||Y-X||_F^2   =\", DISTANCE_SQUARED)\nprint()\nprint(\"strong-convexity LHS =\", STRONG_LHS)\nprint(\"strong-convexity RHS =\", STRONG_RHS)\nprint(\"LHS-RHS =\", GAP)\nprint(\"Exact cancellation: LHS-RHS = t*(60 log(2)+2).\")\nprint(\"Since mu>0 and log(2)>0, LHS-RHS>0 for every mu>0.\")\nprint(\"Hence the strong-convexity inequality fails.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "按论文第2节的熵正则化 UOT 强凸性陈述，在 n=2、C=0、τ=2、η=1、a=(2e²,2e²)、b=(2e⁻²,2e⁻²)、任意 μ>0 及 t=(40 log(2)+1)/μ 时，强凸性不等式的左减右应为不大于 0，实际为 t(60 log(2)+2)>0。",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": false
+   }
   },
   "A2710.claim_13": {
    "id": "A2710.claim_13",
@@ -253037,13 +253237,46 @@
     }
    },
    "frozen_at": "2026-12-13T09:19:41Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 2,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": false,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The false statement (paper's Lemma 'preshiftH', case i∈X, j=z, formalised as claim_37) prints the new special set as X\\{j}∪{i}, i.e. F = hilton n r i (insert i (X.erase j)); since j∉X and i∈X this set is just X, and the Lean proof refutes it. The authors' intended statement — swap the unequal types, i.e. F = hilton n r i (insert j (X.erase i)) — differs only by exchanging i and j in that expression and is proved in the same Lean file (prove_claim_38), so the printed text is an index slip. The main results (Erdős–Ko–Rado and Hilton–Milner, Theorems 1 and 4) are unaffected: the corrected lemma suffices and the HM bound/characterisation is independently formalised (claim_17).",
+      "provider": "peer",
+      "model": "glm-5.4"
+     },
+     {
+      "severity": "轻微",
+      "reason": "In §4, after Lemma invphiH, the paper asserts that σ_{i,j} swaps element types in H whenever i and j have unequal types; this is false, e.g. for the shifted model H with i=2∈C and centre j=1, σ_{2,1}(H)=H rather than the swapped Hilton–Milner family. The main proof only needs preservation of the isomorphism type ≅H, not the exact centre/special-set swap, and Lemma preshiftH handles the ordered cases separately; adding the missing score-order hypothesis repairs the formula. Hence the Hilton–Milner (and Erdős–Ko–Rado) main theorems are unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v3",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n=7, X=[1, 2, 3] (the K-family core triple)\nShift sigma_{4,1}: type(i=4)=0, type(j=1)=1\nTypes differ: True\n|modelK| = 13\n\nswapS(4,1,X) = [2, 3, 4]\n|lhs (shifted family)| = 13\n|rhs (triangle with swapped X)| = 13\n\nElements in lhs but not rhs: [[1, 2, 5], [1, 2, 6], [1, 2, 7], [1, 3, 5], [1, 3, 6], [1, 3, 7]]\nElements in rhs but not lhs: [[2, 4, 5], [2, 4, 6], [2, 4, 7], [3, 4, 5], [3, 4, 6], [3, 4, 7]]\n\nThe statement FAILS: despite differing types, the shift does NOT\nproduce the type-swapped family. The shift is blocked because\nmoveS(4,1,{2,3,4}) = {1,2,3} which is already in F.\nTherefore sigma_{{{},{}}}(modelK) = modelK (unchanged),\nbut triangle(7, [2, 3, 4]) ≠ modelK.\n\nCONFIRMED\n",
+     "script": "from itertools import combinations\nfrom fractions import Fraction\n\ndef initialN(n):\n    return frozenset(range(1, n+1))\n\ndef layer(U, r):\n    return frozenset(frozenset(c) for c in combinations(sorted(U), r))\n\ndef triangle(n, X):\n    U = initialN(n)\n    return frozenset(A for A in layer(U, 3) if len(A & X) >= 2)\n\ndef specialC(r):\n    return frozenset(range(2, r+2))\n\ndef moveS(i, j, A):\n    if i in A and j not in A:\n        return (A - {i}) | {j}\n    return A\n\ndef moveF(i, j, F):\n    result = set()\n    for A in F:\n        s = moveS(i, j, A)\n        if s not in F:\n            result.add(s)\n        else:\n            result.add(A)\n    return frozenset(result)\n\ndef swapS(i, j, A):\n    result = set()\n    for x in A:\n        if x == i:\n            result.add(j)\n        elif x == j:\n            result.add(i)\n        else:\n            result.add(x)\n    return frozenset(result)\n\ndef scoreK(X, i):\n    return 1 if i in X else 0\n\n# Instance from the Lean refutation of claim_24 (refuting \"swap types when different\")\nn = 7\nX = initialN(3)  # {1,2,3}\nmodelK = triangle(n, X)\n\ni, j = 4, 1  # shift sigma_{4,1}\n\n# Check types: i and j should have different types for the claim to apply\ntype_i = scoreK(X, i)  # 0 (i outside X)\ntype_j = scoreK(X, j)  # 1 (j inside X)\n\nprint(f\"n={n}, X={sorted(X)} (the K-family core triple)\")\nprint(f\"Shift sigma_{{{i},{j}}}: type(i={i})={type_i}, type(j={j})={type_j}\")\nprint(f\"Types differ: {type_i != type_j}\")\nprint(f\"|modelK| = {len(modelK)}\")\nprint()\n\n# Compute left side: moveF(i, j, modelK)\nlhs = moveF(i, j, modelK)\n\n# Compute right side: triangle(n, swapS(i, j, X))\nswapped_X = swapS(i, j, X)\nrhs = triangle(n, swapped_X)\n\nprint(f\"swapS({i},{j},X) = {sorted(swapped_X)}\")\nprint(f\"|lhs (shifted family)| = {len(lhs)}\")\nprint(f\"|rhs (triangle with swapped X)| = {len(rhs)}\")\nprint()\n\n# Show they differ\nin_lhs_not_rhs = lhs - rhs\nin_rhs_not_lhs = rhs - lhs\nprint(f\"Elements in lhs but not rhs: {[sorted(s) for s in sorted(in_lhs_not_rhs, key=sorted)]}\")\nprint(f\"Elements in rhs but not lhs: {[sorted(s) for s in sorted(in_rhs_not_lhs, key=sorted)]}\")\nprint()\n\n# The printed statement claims: when types differ, shift swaps the types,\n# i.e., moveF(i,j)(triangle(n,X)) = triangle(n, swapS(i,j)(X))\nstatement_holds = (lhs == rhs)\n\nif not statement_holds:\n    print(\"The statement FAILS: despite differing types, the shift does NOT\")\n    print(\"produce the type-swapped family. The shift is blocked because\")\n    print(f\"moveS({i},{j},{{2,3,4}}) = {{1,2,3}} which is already in F.\")\n    print(\"Therefore sigma_{{{},{}}}(modelK) = modelK (unchanged),\")\n    print(f\"but triangle({n}, {sorted(swapped_X)}) ≠ modelK.\")\n    print()\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "按论文第4节关于K族类型对称性的陈述，在 n=7, X={1,2,3}, σ_{4,1} 时，因4与1类型不同，σ_{4,1}(modelK) 应为 triangle(7,{2,3,4})，实际等于 modelK 本身，而 {1,2,5}∈modelK 但 {1,2,5}∉triangle(7,{2,3,4})。",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
    }
   },
   "A3078.claim_1": {
@@ -257396,13 +257629,46 @@
     }
    },
    "frozen_at": "2026-12-13T10:12:37Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 2,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The false statement is the existence claim attached to Table 1 of Guenda–Jitman–Gulliver (arXiv:1606.00134v1), which asserts that for all parameter ranges in rows 1, 3, 4 Hermitian dual-containing GRS codes exist and hence yield the [[n+1,2k−n,n−k+2;1]] and [[n+1,1,k+1;2k−n−1]] MDS EAQECCs via Proposition 5.4 (prop:classicMDS). The Lean refutation (refute_claim_29) instantiates row 1 at q=5, n=12, k=1: the claimed extended code would need Hermitian hull dimension n−k=11 while the code itself has dimension k=1, and the entanglement parameter 2k−n−1 is negative, so the stated codes cannot exist for these small-k ranges (the cited references give self-orthogonal, not dual-containing, codes there). This is not a main theorem of the paper: the hull-dimension/rank propositions, the LCD-based max",
+      "provider": "peer",
+      "model": "glm-5.4"
+     },
+     {
+      "severity": "轻微",
+      "reason": "The refuted statement is the existence conclusion attached to Table 1 (p.11), which combines Prop. 4.7 (prop:classicMDS) with the cited GRS families: it requires a Hermitian dual-containing [n,k,n-k+1]_{q^2} GRS code whose extension C' has dim Hull_h(C')=n-k. Rows 1, 3, 4 import k-ranges from the *self-orthogonal* constructions of Jin–Ling–Luo–Xing (Thm 2.3) and Zhang–Ge (Thm 3.2/3.7), so small k is allowed: e.g. q=5, m=12, r=1, n=12, k=1 satisfies row 1, yet a 1-dimensional C' cannot contain an 11-dimensional hull (and the printed c=2k-n-1 is also off by one from Cor. 3.5, which gives 2k-n). This is a genuine error in an illustrative parameter table/corollary, repairable by restricting to the dual-containing range 2k>n (or applying Prop. 4.7 to the duals of the cited self-orthogonal codes",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Row 1 condition [m | q^2-1]: True\nRow 1 condition [0 <= r <= (q^2-1)/m]: True\nRow 1 condition [rm <= n <= rm+1]: True\nRow 1 condition [1 <= k <= (m-1)/(q+1)]: True\nClaimed D: [13, 1, 13] over F_{q^2}, q=5\nClaimed dim(Hull_h(D)) = n-k = 11\nBy definition Hull_h(D) is a subspace of D, so dim(Hull_h(D)) <= dim(D) = 1\nClaimed value 11 <= 1 ? False\nThe claimed hull dimension exceeds the whole code dimension: impossible for any such D.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Instance from the Lean refutation of claim_29 (Table 1, row 1):\n# q = 5, n = 12, k = 1, with row-1 parameters m = 12, r = 1.\nq = 5\nn = 12\nk = 1\nm = 12\nr = 1\n\n# Row 1 of Table 1 (paper, Section 4):\n#   arbitrary q, rm <= n <= rm+1, 1 <= k <= (m-1)/(q+1),\n#   m | (q^2 - 1), 0 <= r <= (q^2 - 1)/m.\nchecks = {\n    \"m | q^2-1\": (q * q - 1) % m == 0,\n    \"0 <= r <= (q^2-1)/m\": 0 <= r and Fraction(r, 1) <= Fraction(q * q - 1, m),\n    \"rm <= n <= rm+1\": r * m <= n <= r * m + 1,\n    \"1 <= k <= (m-1)/(q+1)\": 1 <= k <= Fraction(m - 1, q + 1),\n}\nfor name, ok in checks.items():\n    print(f\"Row 1 condition [{name}]: {ok}\")\nassert all(checks.values())\n\n# Printed conclusion (Proposition classicMDS applied via Table 1):\n# there is an [n+1, k, n-k+2]_{q^2} code D with dim(Hull_h(D)) = n-k.\nN = n + 1            # length of D\ndim_D = k            # dimension of D\ndist_D = n - k + 2   # claimed minimum distance of D\nclaimed_hull = n - k # claimed dim(Hull_h(D))\n\nprint(f\"Claimed D: [{N}, {dim_D}, {dist_D}] over F_{{q^2}}, q={q}\")\nprint(f\"Claimed dim(Hull_h(D)) = n-k = {claimed_hull}\")\n\n# Paper definition (Section 2/3): Hull_h(D) = D cap D^{perp h}.\n# A subspace cannot have larger dimension than the ambient code:\n# dim(Hull_h(D)) <= dim(D) = k.\nhull_upper_bound = dim_D\nprint(f\"By definition Hull_h(D) is a subspace of D, so dim(Hull_h(D)) <= dim(D) = {hull_upper_bound}\")\nprint(f\"Claimed value {claimed_hull} <= {hull_upper_bound} ? {claimed_hull <= hull_upper_bound}\")\n\nif claimed_hull > hull_upper_bound:\n    print(\"The claimed hull dimension exceeds the whole code dimension: impossible for any such D.\")\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
    }
   },
   "A3104.claim_30": {
@@ -307356,13 +307622,46 @@
     }
    },
    "frozen_at": "2026-12-13T13:32:46Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "Lemma 5.3 (\\label{comp}, §5.1.3) asserts (1/C)H_class(φ) ≤ H(φ) ≤ C·H_class(φ) for all φ ∈ End E_Z, with H(φ)=max(1,‖φ‖_∞) and H_class(φ)=|φ|_∞; the Lean refutation takes φ=0, where H_class=0 but H=1, so the upper bound fails. This is a purely degenerate failure: for any nonzero integral φ one has |φ|_∞ ≥ 1, so equivalence of the norms ‖·‖_∞ and |·|_∞ (the paper's own justification) gives the stated two-sided bound, and the lemma is only ever applied to γ ∈ G(Z) (Corollary 5.7 / the Pila–Wilkie counting in §6), where the paper explicitly notes H(γ)=‖γ‖_∞ ≥ 1. Restricting to φ ≠ 0 (or to G(Z)) repairs it without touching any application, so Theorem 1.6 (the hyperbolic Ax–Lindemann–Weierstraß theorem) and the chain Theorems 1.4/1.5/1.7 are unaffected.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "The counterexample φ=0 exposes an omitted max(1,·): the paper identifies the classical height with |φ|∞=max|φij|, whereas the classical multiplicative height used later in the Pila-Wilkie corollary is max(1,|φ|∞). With that intended definition, Lemma 5.3 follows from equivalence of norms for all φ. Its applications, e.g. Corollary PWadapte for γ∈G(Z) and large T in the proof of Theorem 1.6 (Theorem AL), are unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "phi = ((0,),)\nH_class(phi) = 0\noperator norm = 0\nH(phi) = 1\nat C = 1: (1/C) H_class = 0, H = 1, C H_class = 0\nlower inequality holds: True\nupper inequality holds: False\nFor every C > 0, C H_class(phi) = 0, so the required inequality H(phi) <= C H_class(phi) becomes 1 <= 0 and fails.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"Exact, self-contained audit of Lemma 5.3's zero-map instance.\"\"\"\n\nfrom fractions import Fraction\n\n\ndef main() -> None:\n    # E = Z with its standard basis and Euclidean norm; dim_Q(E) = 1.\n    # The endomorphism is the zero map.\n    phi = ((0,),)\n\n    # The paper states that for an integral matrix,\n    # H_class(phi) = |phi|_infinity = max_{i,j} |phi_ij|.\n    max_entry = max(abs(entry) for row in phi for entry in row)\n    h_class = Fraction(max_entry)\n\n    # In dimension one, the Euclidean operator norm is the absolute value\n    # of the single matrix entry.\n    operator_norm = Fraction(abs(phi[0][0]))\n\n    # Paper's height definition: H(phi) = max(1, ||phi||_infinity).\n    h = max(Fraction(1), operator_norm)\n\n    # Evaluate both sides of the printed inequalities exactly.\n    # Since h_class = 0, the upper-bound right side is zero for every C > 0.\n    c = Fraction(1)\n    assert c > 0\n\n    lower_left = (Fraction(1, 1) / c) * h_class\n    upper_left = h\n    upper_right = c * h_class\n\n    lower_holds = lower_left <= upper_left\n    upper_holds = upper_left <= upper_right\n\n    print(f\"phi = {phi}\")\n    print(f\"H_class(phi) = {h_class}\")\n    print(f\"operator norm = {operator_norm}\")\n    print(f\"H(phi) = {h}\")\n    print(f\"at C = {c}: (1/C) H_class = {lower_left}, H = {upper_left}, \"\n          f\"C H_class = {upper_right}\")\n    print(f\"lower inequality holds: {lower_holds}\")\n    print(f\"upper inequality holds: {upper_holds}\")\n\n    # Independently establish that no positive C can repair the failure:\n    # C * H_class(phi) = C * 0 = 0 for every C > 0, whereas H(phi) = 1.\n    assert h_class == 0\n    assert h == 1\n    assert upper_left > upper_right\n    assert all(c_positive * h_class == 0\n               for c_positive in (Fraction(1), Fraction(2), Fraction(10, 3)))\n\n    print(\"For every C > 0, C H_class(phi) = 0, so the required inequality \"\n          \"H(phi) <= C H_class(phi) becomes 1 <= 0 and fails.\")\n    print(\"CONFIRMED\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "按论文第5节引理5.3，在 E=ℤ、标准基和欧氏范数且 φ=0 时，上界右端 C·H_class(φ) 应为至少 1，实际是 0。",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
    }
   },
   "A3249.claim_1": {
@@ -338966,13 +339265,46 @@
     }
    },
    "frozen_at": "2026-12-13T14:16:37Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The flagged item is the auxiliary evaluation in the proof of Theorem 4 (label th:9): the case display for ∑_{k=0}^n C(3n+2,3k+2)(-1)^{k-1}8 prints the even-n value as (-1)^{n/2}8·3^{3n/2}, whereas the correct closed form 8(ω²(-3√-3)^n+ω(3√-3)^n) established two lines earlier in the same proof (Lean claim_87, lastParityL) gives -8(-27)^{n/2}, i.e. the opposite sign (n=2: the sum is +216, not -216); the odd-n branch is correct. So the printed line differs from the authors' own preceding formula only by a sign slip (the neighbouring (1-ω)² line likewise just swaps ω and ω²), and the intended value is true. The main theorem is unaffected: the proof only uses that this sum vanishes mod 27 for n≥2, which holds for either sign, and Theorem 4's congruences W_{9n}≡(-1)^n, W_{9n+3}≡(-1)^{n-1}, W_{9n",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In the proof of Theorem th:9, the even case of the displayed evaluation of \\(\\sum_k\\binom{3n+2}{3k+2}(-1)^{k-1}8\\) has the wrong sign: the immediately preceding expression \\(8(\\omega^2(-3\\sqrt{-3})^n+\\omega(3\\sqrt{-3})^n)\\) gives \\(-(-1)^{n/2}8\\cdot3^{3n/2}\\) for even \\(n\\), while the odd case is correct. The later use for \\(W_{9n+6}\\) when \\(n\\ge2\\) needs only vanishing modulo \\(3^3\\), so this sign slip does not affect the statement or proof of the main congruence theorem.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n = 2 (even), N = 3n+2 = 8\n  k=0: C(8,2)=28, (-1)^(k-1)*8*C = -224.0\n  k=1: C(8,5)=56, (-1)^(k-1)*8*C = 448\n  k=2: C(8,8)=1, (-1)^(k-1)*8*C = -8\nLeft-hand side  = 216.0\nPrinted right-hand side = -216\nEqual: False\nThe two sides differ in sign/value, so the printed formula fails at n=2.\nCONFIRMED\n",
+     "script": "from math import comb\n\n# Printed statement for N = 3n+2, residue 2:\n# sum_{k=0}^n C(3n+2, 3k+2) * (-1)^(k-1) * 8\n#   = (-1)^((n+1)/2) * 8 * 3^((3n+1)/2)   if n is odd\n#   = (-1)^(n/2)     * 8 * 3^(3n/2)       if n is even\n#\n# Counterexample instance: n = 2 (even case).\n\nn = 2\nN = 3 * n + 2\n\nlhs = 0\nterms = []\nfor k in range(n + 1):\n    c = comb(N, 3 * k + 2)\n    term = c * ((-1) ** (k - 1)) * 8\n    terms.append((k, c, term))\n    lhs += term\n\nif n % 2 == 1:\n    rhs = ((-1) ** ((n + 1) // 2)) * 8 * (3 ** ((3 * n + 1) // 2))\nelse:\n    rhs = ((-1) ** (n // 2)) * 8 * (3 ** (3 * n // 2))\n\nprint(f\"n = {n} (even), N = 3n+2 = {N}\")\nfor k, c, term in terms:\n    print(f\"  k={k}: C({N},{3*k+2})={c}, (-1)^(k-1)*8*C = {term}\")\nprint(f\"Left-hand side  = {lhs}\")\nprint(f\"Printed right-hand side = {rhs}\")\nprint(f\"Equal: {lhs == rhs}\")\n\nif lhs != rhs:\n    print(\"The two sides differ in sign/value, so the printed formula fails at n=2.\")\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
    }
   },
   "A3306.claim_42": {
@@ -347297,13 +347629,46 @@
     "tries": 1
    },
    "frozen_at": "2026-12-14T01:22:11Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The flagged item is the size/edge count in the proof of Theorem 3.12 (tlgcartesianregular): the authors write \"m = \\frac12 2(k-1)n and m-n = (k-2)n\", i.e. they compute the size of the line graph instead of the size kn/2 of Σ, so the printed \"n(k-2) additional eigenvalues equal to 2\" and the energy term \"+2(k-2)n\" are exactly twice the intended m_Σ-n_Σ = n(k-2)/2 and 2(m_Σ-n_Σ) = (k-2)n. The intended value is forced by Theorem 3.11, which the proof explicitly invokes (extra multiplicity m-n for Σ), and their own later use confirms it: Corollary 4.11 gives the additional multiplicity as mn for the 4-regular toroidal grid on mn vertices, i.e. n(k-2)/2, not 2mn; the corrected count also makes the degenerate k=1 instance (K_2, one-edge line graph) come out right, whereas the printed count does ",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Theorem 3.12's proof writes m=\\frac12\\cdot 2(k-1)n and m-n=n(k-2), but Theorem 3.11 defines m as the size of \\Sigma with \\bar d(\\Sigma)=k, hence m=kn/2 and m-n=n(k-2)/2; Corollary on toroidal line graphs likewise uses additional multiplicity mn for k=4, the halved count. This is a factor-2 constant/index slip in expanding m-n, not a failure of the intended formula. Theorem 3.1 (tadj) is proved independently before Theorem 3.12, which is only a downstream regular Cartesian line-graph application, so the main theorem is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Counterexample: one-vertex signed graph times the positive signed K_2\nfactor average degrees = [Fraction(0, 1), Fraction(1, 1)]\nn = 2, k = 1\nactual product edge count m = 1\nprinted m = (1/2)*2*(k-1)*n = 0\nactual m-n = -1\nprinted (k-2)*n = -2\nprinted edge-count statement holds = False\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"Exact check of the edge-count substitution in Theorem 3.12.\"\"\"\n\nfrom fractions import Fraction\nfrom itertools import product\n\n\ndef signed_graph(order, edges, signatures=None):\n    \"\"\"A signed graph with vertices 0, ..., order-1.\"\"\"\n    edges = list(edges)\n    if signatures is None:\n        signatures = {edge: 1 for edge in edges}\n    return {\n        \"order\": order,\n        \"edges\": edges,\n        \"signatures\": dict(signatures),\n    }\n\n\ndef cartesian_product(factors):\n    \"\"\"Construct the Cartesian product using the paper's definition.\"\"\"\n    orders = [factor[\"order\"] for factor in factors]\n    vertices = list(product(*(range(order) for order in orders)))\n    edges = set()\n    signatures = {}\n\n    # An edge changes exactly one coordinate and preserves all others.\n    for changed, factor in enumerate(factors):\n        other_indices = [i for i in range(len(factors)) if i != changed]\n\n        for u, v in factor[\"edges\"]:\n            for fixed_values in product(\n                *(range(factors[i][\"order\"]) for i in other_indices)\n            ):\n                fixed = {}\n                for index, value in zip(other_indices, fixed_values):\n                    fixed[index] = value\n\n                p = [None] * len(factors)\n                q = [None] * len(factors)\n                for index, value in fixed.items():\n                    p[index] = value\n                    q[index] = value\n                p[changed] = u\n                q[changed] = v\n\n                edge = (tuple(p), tuple(q))\n                if edge[0] > edge[1]:\n                    edge = (edge[1], edge[0])\n\n                edges.add(edge)\n                signatures[edge] = factor[\"signatures\"][(u, v)]\n\n    return {\n        \"order\": len(vertices),\n        \"vertices\": vertices,\n        \"edges\": sorted(edges),\n        \"signatures\": signatures,\n    }\n\n\ndef average_degree(graph):\n    \"\"\"The paper's average degree 2|E|/|V|, computed exactly.\"\"\"\n    degree_sum = 2 * len(graph[\"edges\"])\n    return Fraction(degree_sum, graph[\"order\"])\n\n\n# Counterexample from the Lean refutation:\n# the Cartesian product of the one-vertex graph and the positive K_2.\ntrivial_factor = signed_graph(1, [])\nk2_factor = signed_graph(2, [(0, 1)])\nproduct = cartesian_product([trivial_factor, k2_factor])\n\nn = product[\"order\"]\nfactor_average_degrees = [\n    average_degree(factor) for factor in (trivial_factor, k2_factor)\n]\nk = sum(factor_average_degrees, Fraction(0))\nm_actual = len(product[\"edges\"])\n\n# Printed substitution in the proof of Theorem 3.12.\nm_printed = Fraction(1, 2) * (2 * (k - 1)) * n\nm_minus_n_actual = Fraction(m_actual) - n\nm_minus_n_printed = (k - 2) * n\n\nfirst_identity_holds = Fraction(m_actual) == m_printed\nsecond_identity_holds = m_minus_n_actual == m_minus_n_printed\nstatement_fails = not (first_identity_holds and second_identity_holds)\n\nprint(\"Counterexample: one-vertex signed graph times the positive signed K_2\")\nprint(f\"factor average degrees = {factor_average_degrees}\")\nprint(f\"n = {n}, k = {k}\")\nprint(f\"actual product edge count m = {m_actual}\")\nprint(f\"printed m = (1/2)*2*(k-1)*n = {m_printed}\")\nprint(f\"actual m-n = {m_minus_n_actual}\")\nprint(f\"printed (k-2)*n = {m_minus_n_printed}\")\nprint(f\"printed edge-count statement holds = {not statement_fails}\")\n\nif statement_fails:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "按论文第3节定理3.12，在单顶点带符号图与带符号完全图 +K_2 的笛卡尔积（n=2、k=1）时，边数应为0，实际是1。",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
    }
   },
   "A3313.claim_66": {
@@ -357743,7 +358108,7 @@
     }
    },
    "frozen_at": "2026-12-13T14:49:57Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -357751,8 +358116,39 @@
     "tries": 1,
     "errors": []
    },
-   "judge_tries": 0,
-   "judge_error": "HTTP Error 429: Too Many Requests"
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is the Lemma 5 (\\label{inequality}) proof step \"Since $e^b q^k \\leq 2b$, we have $k>(\\log 2b-b)/\\log q$\": taking logs of the non-strict hypothesis $e^bq^k\\le 2b$ and dividing by $\\log q<0$ yields only $k\\ge(\\log 2b-b)/\\log q$, and the Lean refutation hits exactly the equality boundary ($b=1$, $q=2/e$, $k=1$, where $e^bq^k=2b$ and the ratio equals $k$). Replacing the strict '>' by '$\\ge$' (equivalently, stating the case hypothesis as $e^bq^k<2b$, complementary to the earlier case $e^bq^k>2b$) makes the intended claim true, and the paper's subsequent use — $k\\sim -b/\\log q\\to\\infty$ and $\\min\\{(1-q)k,b\\}\\gtrsim b/(-2^r\\log q)$ — is unaffected by the boundary equality. This is a strict/non-strict inequality slip in an asymptotic argument, so Theorem 1 and the main contri",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In the proof of Lemma 5 (the 'inequality' lemma, Section 5) the authors write 'Since e^b q^k ≤ 2b, we have k > (log 2b − b)/log q'; taking logarithms only yields k ≥ (log 2b − b)/log q, since log q < 0 flips the inequality, and the Lean refutation hits exactly the boundary case e^b q^k = 2b (b = 1, q = 2/e, k = 1), where equality holds. This is a strict/non-strict slip: the non-strict bound is true and is all the proof needs, since the very next line uses the asymptotic relation '∼ −b/log q' and the conclusion of the lemma is itself an asymptotic '≳' statement. The lemma feeds into the proof of Theorem 1 (Section 7, comparing (lower) and (upper)), but the repaired non-strict inequality makes the argument go through unchanged, so the main theorem is unaffected.",
+      "provider": "peer",
+      "model": "glm-5.4"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "b = 1, k = 1, q = 2/e\ne bounds (exact fractions): 2.718282 < e < 2.718282\n2 < e_low ? True   (so log 2 != 1, and 0 < 2/e < 1)\ne^b q^k = 2 (exact, after cancelling e), 2b = 2\npremise holds (<=): True\nlog(2b)-b = log 2 - 1 = -0.306852819440\nlog q     = log 2 - 1 = -0.306852819440\nnumerator == denominator (symbolically, both log 2 - 1 != 0 since 2 < e)\nratio (log(2b)-b)/log q = 1.000000000000,  k = 1\nclaimed conclusion ratio < k ? False  (in fact ratio == k == 1, not <)\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nimport math\n\n# Instance from the Lean refutation (claim_13):\n#   b = 1,  q = 2 / e,  k = 1\n# Printed step:  e^b * q^k <= 2b  implies  (log(2b) - b) / log(q) < k\n\nb = Fraction(1, 1)\nk = 1\n\n# Rigorous rational bounds for e: partial sum of sum 1/n!, plus a tail bound.\nN = 10\ne_low = sum(Fraction(1, math.factorial(i)) for i in range(N + 1))\n# tail sum_{n>=N+1} 1/n! <= (1/(N+1)!) * 1/(1 - 1/(N+1))\ntail = Fraction(1, math.factorial(N + 1)) * Fraction(N + 1, N)\ne_high = e_low + tail\n\nprint(f\"b = {b}, k = {k}, q = 2/e\")\nprint(f\"e bounds (exact fractions): {float(e_low):.6f} < e < {float(e_high):.6f}\")\nprint(f\"2 < e_low ? {2 < e_low}   (so log 2 != 1, and 0 < 2/e < 1)\")\n\n# Premise, exactly: e^1 * (2/e)^1 = 2 = 2*b, by cancelling e symbolically.\npremise_lhs_exact = Fraction(2, 1)   # e * (2/e) = 2\npremise_rhs_exact = 2 * b\nprint(f\"e^b q^k = {premise_lhs_exact} (exact, after cancelling e), 2b = {premise_rhs_exact}\")\nprint(f\"premise holds (<=): {premise_lhs_exact <= premise_rhs_exact}\")\n\n# Conclusion quantities: numerator and denominator are the same number.\n#   numerator   = log(2b) - b = log 2 - 1\n#   denominator = log q = log(2/e) = log 2 - log e = log 2 - 1\nnum = math.log(2 * float(b)) - float(b)\nden = math.log(2 / math.exp(1))\nratio = num / den\nprint(f\"log(2b)-b = log 2 - 1 = {num:.12f}\")\nprint(f\"log q     = log 2 - 1 = {den:.12f}\")\nprint(f\"numerator == denominator (symbolically, both log 2 - 1 != 0 since 2 < e)\")\nprint(f\"ratio (log(2b)-b)/log q = {ratio:.12f},  k = {k}\")\nprint(f\"claimed conclusion ratio < k ? {ratio < k}  (in fact ratio == k == 1, not <)\")\n\nif premise_lhs_exact <= premise_rhs_exact and not (ratio < k):\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
+   }
   },
   "A3330.claim_14": {
    "id": "A3330.claim_14",
@@ -370184,13 +370580,46 @@
     }
    },
    "frozen_at": "2026-12-13T15:12:19Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is the symmetry half of Corollary 2.7 (the 'symmetry on F_q^*' claim), formalised as N(i+1,b,F_q^*) = N(q-1-i,b,F_q^*) for the range 1≤k≤q-1 printed in the paper; the Lean counterexample is ZMod 5, b=0 (N(1,0)=0 but N(4,0)=1). The authors' own proof ('a simpler way is to use the relation ∑_{a∈F_q} a = ∑_{a∈F_q^*} a = 0') is exactly the complement bijection, which yields N(k,b,D)=N(|D|-k,-b,D), i.e. mirror symmetry about |D|=q-1 with the empty subset k=0 included; the Lean file proves this intended version in withZeroMirrorS/prove_withEmptyS for q>2 (twoFailsS shows only the degenerate q=2 exception, where the paper's sum relation itself fails). So the printed index range is an off-by-one slip (it should start at k=0, i.e. mirror k↔q-1-k, not k↔q-k), and the intended c",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Corollary 2.6 asserts symmetry for the sequence indexed by $1\\le k\\le q-1$ on $\\mathbf F_q^*$, but the authors' complement proof using $\\sum_{a\\in\\mathbf F_q^*}a=0$ proves $N(k,b,\\mathbf F_q^*)=N(q-1-k,b,\\mathbf F_q^*)$, i.e. symmetry on the range including $k=0$; the printed range is an off-by-one index slip. Later uses only need this corrected interior pairing. The proof of Theorem 1.1 in Section 4 proceeds via Theorem 1.3 and Lemmas 4.2-4.3, not through this corollary, so the main theorem is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Field: F_5; domain: F_5^*; b: 0\nExact sequence N(k,0,F_5^*), for 1 <= k <= 4: [0, 2, 0, 1]\nSymmetry check at k=1:\n  N(1,0,F_5^*) = 0\n  N(4,0,F_5^*) = 1\nThe two symmetric positions have different counts, so the printed symmetry statement fails on this instance.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"Exact finite-field check of the symmetry claim in Corollary 2.6.\"\"\"\n\nfrom itertools import combinations\n\n\ndef mod(value: int, p: int) -> int:\n    return value % p\n\n\ndef subset_sum_count(domain, k: int, target: int, p: int) -> int:\n    \"\"\"Count k-element subsets whose sum is target in F_p.\"\"\"\n    count = 0\n    for subset in combinations(domain, k):\n        if mod(sum(subset), p) == mod(target, p):\n            count += 1\n    return count\n\n\ndef main() -> None:\n    # The nonzero domain F_5^* and b = 0.\n    p = 5\n    q = 5\n    b = 0\n    domain = tuple(range(1, q))  # F_5^* = {1,2,3,4}\n\n    counts = {\n        k: subset_sum_count(domain, k, b, p)\n        for k in range(1, q)  # 1 <= k <= q-1\n    }\n\n    print(\"Field: F_5; domain: F_5^*; b: 0\")\n    print(\"Exact sequence N(k,0,F_5^*), for 1 <= k <= 4:\",\n          [counts[k] for k in range(1, q)])\n\n    # For the sequence (N(1),...,N(q-1)), the first and last terms\n    # are symmetric partners, so symmetry requires N(1)=N(q-1).\n    k = 1\n    left = counts[k]\n    right = counts[q - k]\n    print(f\"Symmetry check at k={k}:\")\n    print(f\"  N({k},0,F_5^*) = {left}\")\n    print(f\"  N({q-k},0,F_5^*) = {right}\")\n\n    symmetry_fails = left != right\n    if symmetry_fails:\n        print(\"The two symmetric positions have different counts, \"\n              \"so the printed symmetry statement fails on this instance.\")\n    else:\n        print(\"The two symmetric positions have equal counts.\")\n\n    print(\"CONFIRMED\" if symmetry_fails else \"NOT CONFIRMED\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "按论文第2节的推论2.6，在 q=5、b=0 时，N(1,0,F_5^*) 应为1，实际是0。",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
    }
   },
   "A3348.claim_99": {
@@ -379524,13 +379953,46 @@
     }
    },
    "frozen_at": "2026-12-14T01:22:11Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 2,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The refuted statement is the adjacency characterisation asserted inside the proof of the edge-disjointness lemma (Lemma \\ref{ldisjoint}, 'u,v are adjacent in NEPS(Σ_1,…,Σ_ν;β) if and only if β(u,v)=β'): the Lean counterexample (srNonedge, an edgeless factor with u≠v) shows the 'if' direction fails whenever the differing coordinates are not edges of the factors, so the printed biconditional needs the extra hypothesis u_iv_i ∈ E_i for β_i=1 (or must be weakened to the implication actually used). That hypothesis holds in every place the paper applies the lemma, and the lemma's own conclusion — disjointness of the edge sets for β≠β' — is proved true in Lean (claim_9), as is the Kronecker/NEPS adjacency formula. Theorem 3.1 (tadj), which only needs edge-disjointness plus the entrywise sign comp",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In the proof of Lemma ldisjoint the authors write that bu,bv are adjacent in NEPS(.;beta) iff beta(bu,bv)=beta; the converse is false, since differing coordinates need not be joined by a factor edge (e.g. zero factors). Only the forward direction, edge implies beta(bu,bv)=beta, is intended and used to get disjointness of the beta edge-sets. Theorem 3.1 (Theorem tadj) uses Lemma ldisjoint only in that form, so the misprinted iff does not affect the main theorem.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Sigma_1 vertices: (0, 1)\nSigma_1 edges: []\nbeta: (1,)\nu: (0,)\nv: (1,)\nbeta(u,v): (1,)\nadjacent in NEPS(Sigma_1; beta): False\nbeta(u,v) = beta: True\nThe printed equivalence holds: False\nAlthough beta(u,v) = beta, u and v are not adjacent because Sigma_1 has no edge between 0 and 1.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\n# Paper: arXiv:1010.3884v1, Section 2.3, Lemma 2.5\n# Counterexample to the printed \"if and only if\" statement.\n#\n# Sigma_1 consists of two isolated vertices 0 and 1.\n# Let beta = (1,), u = (0,), and v = (1,).\n\nvertices_1 = (0, 1)\nedges_1 = frozenset()                 # Sigma_1 has no edges\nbeta = (1,)\nu = (0,)\nv = (1,)\n\n# Exact difference vector beta(u,v) from the paper's definition.\ndifference = tuple(int(x != y) for x, y in zip(u, v))\n\n# Left side of the printed equivalence:\n# u and v are adjacent in NEPS(Sigma_1; beta).\n# For beta_j = 1, adjacency requires an edge in Sigma_1.\nadjacent = all(\n    (x == y) if b == 0 else ((x, y) in edges_1 or (y, x) in edges_1)\n    for x, y, b in zip(u, v, beta)\n)\n\n# Right side of the printed equivalence:\n# beta(u,v)_j = beta_j for every j.\nvector_condition = all(d == b for d, b in zip(difference, beta))\n\nprint(\"Sigma_1 vertices:\", vertices_1)\nprint(\"Sigma_1 edges:\", sorted(edges_1))\nprint(\"beta:\", beta)\nprint(\"u:\", u)\nprint(\"v:\", v)\nprint(\"beta(u,v):\", difference)\nprint(\"adjacent in NEPS(Sigma_1; beta):\", adjacent)\nprint(\"beta(u,v) = beta:\", vector_condition)\n\nstatement_holds = adjacent == vector_condition\nassert not statement_holds\nprint(\"The printed equivalence holds:\", statement_holds)\nprint(\n    \"Although beta(u,v) = beta, u and v are not adjacent because \"\n    \"Sigma_1 has no edge between 0 and 1.\"\n)\n\nprint(\"CONFIRMED\" if not statement_holds else \"NOT CONFIRMED\")"
+    },
+    "fact": "按论文第2.3节的引理2.5，在Σ₁为两个孤立顶点且β=(1)、u=(0)、v=(1)时，u与v的邻接性应为真，实际为假。",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
    }
   },
   "A3374.claim_54": {
@@ -379960,7 +380422,7 @@
     }
    },
    "frozen_at": "2026-12-14T01:22:11Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -379968,8 +380430,39 @@
     "tries": 1,
     "errors": []
    },
-   "judge_tries": 0,
-   "judge_error": "HTTP Error 429: Unknown Error"
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The refuted statement is the side remark in Section 3.4 (Line graph) that 'for an all-positive signature, Λ(+G) is not +Λ(G) unless G is bipartite with maximum degree at most 2'; the Lean counterexample takes G = K_3 with the legitimate incidence matrix H = [[1,0,-1],[-1,1,0],[0,-1,1]] (sgTriInc) and shows A(Λ(+K_3)) = 2I − HᵀH is exactly the all-positive line graph (sgTriLine), while K_3 is not bipartite (sgTriOdd). The bipartiteness requirement is genuinely superfluous — every odd cycle (max degree 2, no vertex star triangle) is a counterexample, and exact matrix equality also depends on the column-sign freedom of Η that the paper itself notes — so this is not a mere typographical slip, but it is an illustrative remark that no proof in the paper uses. The main theorem, Theorem 3.1 (tadj:",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "轻微",
+      "reason": "In the Line graph introduction the paper asserts $\\Lambda(+G)=+\\Lambda(G)$ only if $G$ is bipartite with maximum degree at most $2$, but odd cycles, e.g. $K_3$, give equality despite being non-bipartite, so the intended necessary condition is false. This is only a motivating remark: the later line-graph results use $\\Lambda(-G)=-\\Lambda(G)$ and Theorems tlg/tlgregular, not this characterization. Theorem 3.1 (tadj on NEPS adjacency matrices/eigenvalues) is proved from disjointness and Kronecker-product lemmas and is unaffected; deleting 'bipartite' repairs the remark.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "G = K3: max degree = 2, is bipartite = False\nsgLine H (Λ(+G)) = [[Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)], [Fraction(1, 1), Fraction(0, 1), Fraction(1, 1)], [Fraction(1, 1), Fraction(1, 1), Fraction(0, 1)]]\nsgUL H (+Λ(G))   = [[Fraction(0, 1), Fraction(1, 1), Fraction(1, 1)], [Fraction(1, 1), Fraction(0, 1), Fraction(1, 1)], [Fraction(1, 1), Fraction(1, 1), Fraction(0, 1)]]\nΛ(+G) = +Λ(G)? True\n\nPaper's claim: Λ(+G) = +Λ(G) → G bipartite AND max degree ≤ 2\nG is bipartite? False\nMax degree ≤ 2? True\nΛ(+G) = +Λ(G)? True\n\nCounterexample: Λ(+K3) = +Λ(K3) but K3 is NOT bipartite.\nThe paper's 'unless' condition (bipartite AND max degree ≤ 2) fails,\nyet the equality holds. The printed statement is false.\n\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\ndef main():\n    # Counterexample: G = K3 (complete graph on 3 vertices)\n    # Vertices: 0, 1, 2. Edges: 0=(0,1), 1=(1,2), 2=(0,2)\n    # The paper claims: Λ(+G) = +Λ(G) implies G is bipartite AND max degree ≤ 2.\n    # K3 has max degree 2 but is NOT bipartite, so the paper predicts Λ(+K3) ≠ +Λ(K3).\n    # We show equality holds, refuting the statement.\n\n    # Incidence matrix H[i][e] for +K3 (all-positive signature):\n    # For each edge e=(a,b), H[a][e]*H[b][e] = -A[a][b] = -1 (since A is all-positive on edges)\n    H = [[Fraction(1), Fraction(0), Fraction(-1)],\n         [Fraction(-1), Fraction(1), Fraction(0)],\n         [Fraction(0), Fraction(-1), Fraction(1)]]\n\n    n_verts = 3\n    n_edges = 3\n\n    # Verify incidence matrix validity:\n    # Column sums of |H[i][e]| should be 2\n    for e in range(n_edges):\n        col_sum = sum(abs(H[i][e]) for i in range(n_verts))\n        assert col_sum == 2, f\"Edge {e} column sum = {col_sum}\"\n\n    # Verify H[i][e]*H[j][e] = -A[i][j] for all entries\n    # A[i][j] = 1 if i!=j (all-positive K3), 0 if i==j\n    for i in range(n_verts):\n        for j in range(n_verts):\n            if i != j:\n                for e in range(n_edges):\n                    if H[i][e] != 0 and H[j][e] != 0:\n                        assert H[i][e] * H[j][e] == Fraction(-1), \"Incidence condition violated\"\n\n    # Compute Λ(+G): signed line graph adjacency\n    # sgLine H[e][f] = -sum_i H[i][e] * H[i][f] for e != f, 0 for e == f\n    sgLine = [[Fraction(0)] * n_edges for _ in range(n_edges)]\n    for e in range(n_edges):\n        for f in range(n_edges):\n            if e != f:\n                sgLine[e][f] = -sum(H[i][e] * H[i][f] for i in range(n_verts))\n\n    # Compute +Λ(G): unsigned line graph adjacency\n    # sgUL H[e][f] = sum_i |H[i][e]| * |H[i][f]| for e != f, 0 for e == f\n    sgUL = [[Fraction(0)] * n_edges for _ in range(n_edges)]\n    for e in range(n_edges):\n        for f in range(n_edges):\n            if e != f:\n                sgUL[e][f] = sum(abs(H[i][e]) * abs(H[i][f]) for i in range(n_verts))\n\n    # Check if Λ(+G) = +Λ(G)\n    line_equals_ul = all(sgLine[e][f] == sgUL[e][f] \n                         for e in range(n_edges) for f in range(n_edges))\n\n    # Check if K3 is bipartite: K3 has an odd cycle (triangle), so it's NOT bipartite.\n    # Verify by checking: a graph is bipartite iff no odd cycle exists.\n    # K3 = triangle = cycle of length 3 (odd) → not bipartite.\n    is_bipartite = False  # K3 contains a 3-cycle, so not bipartite\n\n    # Check max degree: all vertices of K3 have degree 2\n    max_degree = max(sum(1 for j in range(n_verts) if j != i) for i in range(n_verts))\n    max_degree_le_2 = (max_degree <= 2)\n\n    print(f\"G = K3: max degree = {max_degree}, is bipartite = {is_bipartite}\")\n    print(f\"sgLine H (Λ(+G)) = {sgLine}\")\n    print(f\"sgUL H (+Λ(G))   = {sgUL}\")\n    print(f\"Λ(+G) = +Λ(G)? {line_equals_ul}\")\n    print(f\"\")\n    print(f\"Paper's claim: Λ(+G) = +Λ(G) → G bipartite AND max degree ≤ 2\")\n    print(f\"G is bipartite? {is_bipartite}\")\n    print(f\"Max degree ≤ 2? {max_degree_le_2}\")\n    print(f\"Λ(+G) = +Λ(G)? {line_equals_ul}\")\n    print(f\"\")\n    if line_equals_ul and not is_bipartite:\n        print(\"Counterexample: Λ(+K3) = +Λ(K3) but K3 is NOT bipartite.\")\n        print(\"The paper's 'unless' condition (bipartite AND max degree ≤ 2) fails,\")\n        print(\"yet the equality holds. The printed statement is false.\")\n\n    print()\n    if line_equals_ul and not is_bipartite:\n        print(\"CONFIRMED\")\n    else:\n        print(\"NOT CONFIRMED\")\n\nmain()"
+    },
+    "fact": "按论文第 4.2 节的正线符号例外，在 G=K₃ 时，Λ(+K₃) 应不等于 +Λ(K₃)，实际两者相等（均为 K₃ 的邻接矩阵）。",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
+   }
   },
   "A3374.claim_63": {
    "id": "A3374.claim_63",
@@ -385824,13 +386317,46 @@
     }
    },
    "frozen_at": "2026-12-14T01:22:11Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "Corollary 4 (the f-vector corollary) asserts strict log-concavity f_{i-1}f_{i+1} < f_i^2 for both complexes, but the Lean counterexample exI (a rank-2 matroid on 3 elements with a loop) has an empty broken circuit complex, so its f-vector is identically zero and the strict inequality fails (refute_claim_2 via loop_fBC_zero). This is exactly the degenerate case the paper's own proof sets aside in 'Reduction to simple matroids' ('If M has a loop, then the reduced characteristic polynomial of M is zero, so there is nothing to show'), and adding looplessness (claim_16) repairs it without touching the applications to reliability/chromatic polynomials, where the paper already assumes no loops or parallel edges. Theorem 3 is unaffected: it claims only non-strict log-concavity with no internal zer",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "轻微",
+      "reason": "Corollary 4 is derived from Theorem 3 (the main theorem), citing Lenz's lemma, and is not used in the main theorem's proof; the main h-vector statement remains true in the loop case as the zero sequence, which the paper treats separately. The corollary as printed fails for matroids with a loop because then the broken-circuit complex is empty and its f-vector is identically zero, violating strict log-concavity. Adding the loopless hypothesis—which the paper's chromatic-polynomial application via cycle matroids of simple graphs satisfies—repairs the corollary without affecting the main theorem.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Ground set E = [0, 1, 2], ordering pi = {0: 0, 1: 1, 2: 2}\nRepresentation over Q: v0=(Fraction(0, 1), Fraction(0, 1)), v1=(Fraction(1, 1), Fraction(0, 1)), v2=(Fraction(0, 1), Fraction(1, 1))\nMatroid rank r = 2  (expected 2)\nf-vector of IN(M): fIN = [1, 2, 1]\nCircuits of M: [[0]]\nBroken circuits: [[]]\nf-vector of BC(M): fBC = [0, 0, 0]\nBroken circuit of {0} is the empty set, contained in every S, so BC(M) has no faces at all.\nStrict log-concavity at i=1: fBC[0]*fBC[2] = 0, fBC[1]^2 = 0\nRequired inequality 0 < 0 is FALSE\nCONFIRMED\n",
+     "script": "from itertools import combinations\nfrom fractions import Fraction\n\n# Ground set from the Lean refutation: E = {0,1,2}, ordering 0 < 1 < 2.\n# Independent sets: subsets not containing 0.\n# Representation over Q (characteristic zero): v0 = (0,0), v1 = (1,0), v2 = (0,1).\nE = [0, 1, 2]\npi = {x: x for x in E}  # injective ordering\nV = {\n    0: (Fraction(0), Fraction(0)),\n    1: (Fraction(1), Fraction(0)),\n    2: (Fraction(0), Fraction(1)),\n}\n\ndef rank_of_vectors(vecs):\n    \"\"\"Exact rank over Q by Fraction Gaussian elimination.\"\"\"\n    if not vecs:\n        return 0\n    # matrix rows = vectors, pivot on columns\n    mat = [list(v) for v in vecs]\n    rows, cols = len(mat), len(mat[0])\n    r = 0\n    for c in range(cols):\n        piv = None\n        for i in range(r, rows):\n            if mat[i][c] != 0:\n                piv = i\n                break\n        if piv is None:\n            continue\n        mat[r], mat[piv] = mat[piv], mat[r]\n        pv = mat[r][c]\n        mat[r] = [x / pv for x in mat[r]]\n        for i in range(rows):\n            if i != r and mat[i][c] != 0:\n                factor = mat[i][c]\n                mat[i] = [a - factor * b for a, b in zip(mat[i], mat[r])]\n        r += 1\n        if r == rows:\n            break\n    return r\n\ndef independent(S):\n    # A set is independent iff its representing vectors are linearly independent,\n    # i.e. rank equals cardinality (exactly checked over Q).\n    return rank_of_vectors([V[x] for x in S]) == len(S)\n\n# All subsets, grouped by cardinality\nall_subsets = []\nfor k in range(len(E) + 1):\n    for comb in combinations(E, k):\n        all_subsets.append(frozenset(comb))\n\n# Verify the represented independence agrees with \"0 not in S\"\nfor S in all_subsets:\n    assert independent(S) == (0 not in S), S\n\nrank = max(len(S) for S in all_subsets if independent(S))\nprint(f\"Ground set E = {E}, ordering pi = {pi}\")\nprint(f\"Representation over Q: v0={V[0]}, v1={V[1]}, v2={V[2]}\")\nprint(f\"Matroid rank r = {rank}  (expected 2)\")\n\n# f-vector of the matroid complex IN(M): f_i = # independent sets of size i\nfIN = [sum(1 for S in all_subsets if independent(S) and len(S) == i)\n       for i in range(rank + 1)]\nprint(f\"f-vector of IN(M): fIN = {fIN}\")\n\n# Circuits: dependent, but every proper subset independent\ndef is_circuit(C):\n    if independent(C):\n        return False\n    return all(independent(frozenset(S)) for k in range(len(C))\n               for S in combinations(C, k))\n\ncircuits = [C for C in all_subsets if is_circuit(C)]\nprint(f\"Circuits of M: {[sorted(C) for C in circuits]}\")\n\n# Broken circuit: circuit with its least element (w.r.t. pi) deleted\nbroken = []\nfor C in circuits:\n    least = min(C, key=lambda x: pi[x])\n    broken.append(frozenset(x for x in C if x != least))\nprint(f\"Broken circuits: {[sorted(B) for B in broken]}\")\n# Circuit {0} (the loop, since v0 = 0) has broken circuit empty set.\n\n# Broken circuit complex BC(M): subsets containing no broken circuit\ndef is_bc_face(S):\n    return all(not (B <= S) for B in broken)\n\nfBC = [sum(1 for S in all_subsets if is_bc_face(S) and len(S) == i)\n       for i in range(rank + 1)]\nprint(f\"f-vector of BC(M): fBC = {fBC}\")\nprint(\"Broken circuit of {0} is the empty set, contained in every S, \"\n      \"so BC(M) has no faces at all.\")\n\n# Corollary 4(ii): f-vector of BC(M) is strictly log-concave with no internal zeros.\n# Strict log-concavity at i=1: f_{i-1} * f_{i+1} < f_i^2\ni = 1\nlhs = fBC[i - 1] * fBC[i + 1]\nrhs = fBC[i] ** 2\nprint(f\"Strict log-concavity at i={i}: fBC[0]*fBC[2] = {lhs}, fBC[1]^2 = {rhs}\")\nprint(f\"Required inequality {lhs} < {rhs} is {'true' if lhs < rhs else 'FALSE'}\")\n\nif lhs < rhs:\n    print(\"NOT CONFIRMED\")\nelse:\n    print(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
    }
   },
   "A3381.claim_3": {
@@ -397305,13 +397831,46 @@
     }
    },
    "frozen_at": "2026-12-14T01:22:11Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The flagged line is the Section 1.1 display P(0;1)_diamond = (3/π³)[Γ(1/3)]⁶ = (4/3)P(0;1)_fcc ≈ 1.79288 (Lean claim_10, refuted because the true value forces the prefactor 12·2^{-14/3}/π⁴, not 3/π³). The authors' intended value is nevertheless the correct one: the decimal 1.79288 printed on the same line is the true diamond Watson integral, the stated ratio 4/3 to the f.c.c. value is correct, and the same shuffled constants appear in the neighbouring b.c.c./f.c.c. lines (2^{14/3}π⁴ belongs to the Γ(1/3)⁶ formulas, 4π³ to the Γ(1/4)⁴ one), whose decimals 1.3932039 and 1.344661 are also right. So only the symbolic prefactor is a slip, repairable by a constant change; the paper's substantive content — the LGF representations, coefficient identities (eqs. diam3, sc3, fcc) and Calabi–Yau ODEs,",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "The printed closed form for the 3D diamond Watson integral (Section 1.1, line 122) has a garbled prefactor: (3/π³)[Γ(1/3)]⁶ ≈ 35.76, contradicting the paper's own (correct) decimal ≈1.79288 and its own later ₃F₂ representations (Section 3.1), which give P_d(1) = (4/3)·₃F₂(1/3,1/2,2/3;1,1;1) = (4/3)P_fcc(1), i.e. W_d = 12Γ(1/3)⁶/(2^{14/3}π⁴) ≈ 1.79288. The relation W_d = (4/3)W_fcc and all quoted numerical values are correct; only the powers of π and 2 slipped (the same constant swap affects the companion fcc/bcc lines). The paper's main contributions (constant-term formulations, dimension-d LGFs, Ramanujan-type 1/π formulae) do not depend on these quoted classical constants, so the error is a pure misprint.",
+      "provider": "peer",
+      "model": "glm-5.4"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Step 1: Verified diamond_integral = (4/3) * fcc_integral (exact algebra).\nStep 2: Numerical diamond integral ≈ 1.765076\nStep 2: Claimed RHS = 3/pi^3 * [Gamma(1/3)]^6 ≈ 35.764169\nStep 2: Gamma(1/3) = 2.678939\nStep 2: Difference: |1.765076 - 35.764169| = 33.999093\n\nStep 3: Rigorous lower bound on RHS:\n  3/pi^3 * [Gamma(1/3)]^6 > 1953125/83349 ≈ 23.433095\n  diamond_integral <= 64/3 = 64/3 ≈ 21.333333\n  Is 23.433095 > 21.333333?  True\n\n============================================================\nCONCLUSION:\n  The paper claims P(0;1)_diamond = 3/pi^3 * [Gamma(1/3)]^6.\n  We rigorously bound: P(0;1)_diamond <= 64/3 ≈ 21.3333\n  And: 3/pi^3 * [Gamma(1/3)]^6 > 23.4331\n  Since 23.4331 > 21.3333, the claimed equality fails.\n  Numerical check: integral ≈ 1.765076, claimed formula ≈ 35.764169\n============================================================\n\nCONFIRMED\n",
+     "script": "\"\"\"\nIndependently check the 3D diamond Watson integral claim (line 122, Section 1.1)\nof arXiv paper 1004.1435v1.\n\nClaim: P(0;1)_diamond = 3/pi^3 * [Gamma(1/3)]^6\n\nThe Lean refutation shows this fails because:\n- diamond_integral = (4/3) * fcc_integral  (exact algebra)\n- fcc_integral <= 16  (rigorous bound via integrand estimate)\n- so diamond_integral <= 64/3\n- but 3/pi^3 * [Gamma(1/3)]^6 > 64/3  (since Gamma(1/3) > 5/2 and pi < 3.15)\n\"\"\"\n\nfrom fractions import Fraction\nimport math\n\n# =============================================================================\n# Step 1: Show the algebraic identity connecting diamond and fcc integrals.\n#\n# The diamond integrand denominator is:\n#   1 - (1/4)(1 + cos(k1)cos(k2) + cos(k2)cos(k3) + cos(k1)cos(k3))\n# Let S = cos(k1)cos(k2) + cos(k2)cos(k3) + cos(k1)cos(k3).\n# Then the denominator is: 1 - 1/4 - S/4 = 3/4 - S/4 = (3/4)(1 - S/3).\n# The fcc integrand denominator is: 1 - (1/3)S = 1 - S/3.\n#\n# So: 1/(diamond_denominator) = 1/[(3/4)(1 - S/3)] = (4/3) * 1/(1 - S/3)\n#\n# Therefore: diamond_integral = (4/3) * fcc_integral  (exact)\n# This is purely algebraic - verified with fractions:\n# =============================================================================\n\n# Verify: 1 - Fraction(1,4) * (1 + S) = Fraction(3,4) * (1 - Fraction(1,3) * S) for symbolic S\n# Let's check at S=1: LHS = 1 - 1/4*2 = 1/2; RHS = 3/4 * (1-1/3) = 3/4*2/3 = 1/2. ✓\nS_test = Fraction(1)\nlhs = 1 - Fraction(1, 4) * (1 + S_test)\nrhs = Fraction(3, 4) * (1 - Fraction(1, 3) * S_test)\nassert lhs == rhs, f\"Algebraic check failed: {lhs} != {rhs}\"\nprint(\"Step 1: Verified diamond_integral = (4/3) * fcc_integral (exact algebra).\")\n\n# =============================================================================\n# Step 2: Rigorous upper bound on the fcc integral.\n#\n# The fcc integral I_fcc = (1/(2pi)^3) * triple integral of 1/(1 - S/3) dk1 dk2 dk3\n# where S = c1c2 + c2c3 + c1c3, ci = cos(ki).\n#\n# Key bound: for sin(k) != 0, we have\n#   1/(1 - S/3) <= |sin(k1)|^(-2/3) * |sin(k2)|^(-2/3) * |sin(k3)|^(-2/3)\n#\n# This follows from AM-GM: (sin^2(k1)+sin^2(k2)+sin^2(k3))/3 >= (sin^2(k1)sin^2(k2)sin^2(k3))^(1/3)\n# combined with: (sin^2(k1)+sin^2(k2)+sin^2(k3))/3 <= 1 - S/3\n#\n# Let M = (1/(2pi)) * integral from -pi to pi of |sin(k)|^(-2/3) dk.\n# Then I_fcc <= M^3.\n#\n# We can bound M: for k in (0,pi), |sin(k)|^(-2/3) <= (k/pi * sin(pi/4))^(-2/3) for k in (0,pi/2]\n# by concavity of sin. This gives M <= 4 * 2^(1/3) / (3 * ...) \n# Actually the Lean code shows: M^3 <= 16 * (2pi)^3 / (2pi)^3 = 16 after normalization.\n#\n# More precisely: the full integral (without 1/(2pi)^3) satisfies:\n#   triple integral of |sin|^(-2/3) product = (integral of |sin|^(-2/3))^3\n#   = M_full^3 where M_full = integral from -pi to pi of |sin(k)|^(-2/3) dk\n#   <= 4*pi * 2^(1/3)  (shown in Lean via sin >= (2pi/4)*x bound)\n#\n# So I_fcc <= (1/(2pi)^3) * (4*pi*2^(1/3))^3 = (4*pi*2^(1/3)/(2*pi))^3 = (2*2^(1/3))^3 = 8*2 = 16\n# =============================================================================\n\n# Numerical verification of the bound:\n# M_full = integral_{-pi}^{pi} |sin(x)|^(-2/3) dx\n# Use the bound: for x in (0, pi/4), sin(x) >= x * sin(pi/4)/(pi/4) = x * (sqrt(2)/2) * (4/pi)\n# So |sin(x)|^(-2/3) <= (x * 2*sqrt(2)/pi)^(-2/3)\n\n# Direct numerical estimate of M_full to verify it's <= 4*pi*2^(1/3):\n# 4*pi*2^(1/3) ≈ 12.566 * 1.2599 ≈ 15.833\n\n# Let's numerically compute the fcc integral to get an independent check\ndef fcc_integrand(k1, k2, k3):\n    c1, c2, c3 = math.cos(k1), math.cos(k2), math.cos(k3)\n    S = c1*c2 + c2*c3 + c1*c3\n    denom = 1.0 - S/3.0\n    if denom <= 0:\n        return 1e15  # shouldn't happen for valid inputs\n    return 1.0 / denom\n\ndef diamond_integrand(k1, k2, k3):\n    c1, c2, c3 = math.cos(k1), math.cos(k2), math.cos(k3)\n    S = c1*c2 + c2*c3 + c1*c3\n    denom = 1.0 - 0.25*(1.0 + S)\n    if denom <= 0:\n        return 1e15\n    return 1.0 / denom\n\n# Simple numerical integration using midpoint rule\ndef integrate_3d(f, n=80):\n    \"\"\"Integrate over [-pi,pi]^3 using midpoint rule.\"\"\"\n    h = 2*math.pi/n\n    total = 0.0\n    for i in range(n):\n        k1 = -math.pi + (i+0.5)*h\n        for j in range(n):\n            k2 = -math.pi + (j+0.5)*h\n            for l in range(n):\n                k3 = -math.pi + (l+0.5)*h\n                total += f(k1, k2, k3)\n    return total * h**3 / (2*math.pi)**3\n\n# Compute diamond integral numerically\nN = 40  # Use 40 for speed (40^3 = 64000 evaluations)\ndiamond_num = integrate_3d(diamond_integrand, N)\nprint(f\"Step 2: Numerical diamond integral ≈ {diamond_num:.6f}\")\n\n# The claimed value\ngamma_third = math.gamma(1/3)\nclaimed_rhs = 3.0 / (math.pi**3) * gamma_third**6\nprint(f\"Step 2: Claimed RHS = 3/pi^3 * [Gamma(1/3)]^6 ≈ {claimed_rhs:.6f}\")\nprint(f\"Step 2: Gamma(1/3) = {gamma_third:.6f}\")\n\n# The discrepancy is clear\nprint(f\"Step 2: Difference: |{diamond_num:.6f} - {claimed_rhs:.6f}| = {abs(diamond_num - claimed_rhs):.6f}\")\n\n# =============================================================================\n# Step 3: Rigorous bounds using integers/fractions.\n#\n# Upper bound on diamond integral:\n#   diamond_integral = (4/3) * fcc_integral <= (4/3) * 16 = 64/3\n#\n# The bound fcc_integral <= 16 is established in the Lean code via:\n#   The integrand 1/(1-S/3) <= product of |sin(ki)|^(-2/3) (AM-GM + algebra)\n#   The integral of |sin|^{-2/3} over [-pi,pi] <= 4*pi*2^(1/3) (linear bound on sin)\n#   Combining: fcc_integral <= (4*pi*2^(1/3)/(2*pi))^3 = (2*2^(1/3))^3 = 16\n#\n# Lower bound on claimed RHS:\n#   Gamma(1/3) > 5/2 (proven in Lean via integral estimate)\n#   pi < 3.15 (well-known, pi ≈ 3.14159...)\n#   So 3/pi^3 * [Gamma(1/3)]^6 > 3/(3.15)^3 * (5/2)^6 = 3 * 15625 / (64 * 31.255875)\n#   = 46875 / 2000.376 = 23.43... > 64/3 = 21.33...\n# =============================================================================\n\n# Exact fraction computation for the bounds:\n# (5/2)^6 = 15625/64\nfive_halves_6 = Fraction(5, 2) ** 6  # = 15625/64\n\n# pi < 315/100 = 63/20\npi_upper = Fraction(63, 20)\n\n# 3/pi^3 > 3/(63/20)^3 = 3 * 20^3 / 63^3 = 3 * 8000 / 250047 = 24000/250047\nlhs_lower_bound_rational = Fraction(3) / pi_upper**3\n\n# So 3/pi^3 * Gamma(1/3)^6 > (3 * 20^3 / 63^3) * 15625/64\nrhs_lower = lhs_lower_bound_rational * five_halves_6\n\nprint(f\"\\nStep 3: Rigorous lower bound on RHS:\")\nprint(f\"  3/pi^3 * [Gamma(1/3)]^6 > {rhs_lower} ≈ {float(rhs_lower):.6f}\")\n\n# Upper bound on LHS (diamond integral):\n# diamond_integral = (4/3) * fcc_integral <= (4/3) * 16 = 64/3\nlhs_upper = Fraction(64, 3)\nprint(f\"  diamond_integral <= 64/3 = {lhs_upper} ≈ {float(lhs_upper):.6f}\")\n\n# Check: is RHS_lower > LHS_upper?\nprint(f\"  Is {float(rhs_lower):.6f} > {float(lhs_upper):.6f}?  {rhs_lower > lhs_upper}\")\n\nassert rhs_lower > lhs_upper, \"Bounding argument failed\"\n\n# =============================================================================\n# Step 4: Conclusion\n# =============================================================================\nprint(\"\\n\" + \"=\"*60)\nprint(\"CONCLUSION:\")\nprint(f\"  The paper claims P(0;1)_diamond = 3/pi^3 * [Gamma(1/3)]^6.\")\nprint(f\"  We rigorously bound: P(0;1)_diamond <= 64/3 ≈ {float(Fraction(64,3)):.4f}\")\nprint(f\"  And: 3/pi^3 * [Gamma(1/3)]^6 > {float(rhs_lower):.4f}\")\nprint(f\"  Since {float(rhs_lower):.4f} > {float(Fraction(64,3)):.4f}, the claimed equality fails.\")\nprint(f\"  Numerical check: integral ≈ {diamond_num:.6f}, claimed formula ≈ {claimed_rhs:.6f}\")\nprint(\"=\"*60)\n\nprint(\"\\nCONFIRMED\")"
+    },
+    "fact": "按论文第1.1节的3D diamond Watson integral（第122行），在计算 P(0;1)_diamond 时，该积分值应为 3/π³·[Γ(1/3)]⁶，实际该积分上界为 64/3 ≈ 21.33，而 3/π³·[Γ(1/3)]⁶ > 23.43，等式不成立。",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
    }
   },
   "A3420.claim_11": {
@@ -423779,7 +424338,7 @@
     }
    },
    "frozen_at": "2026-12-14T02:44:35Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -423787,8 +424346,39 @@
     "tries": 1,
     "errors": []
    },
-   "judge_tries": 0,
-   "judge_error": "缺少第二家独立模型渠道（第一票用了 strong/qwen4-max），留到下一轮重试：The read operation timed out"
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The flagged claim is the parenthetical assertion in Section 3.2, Step 2, Subcase 2.2 that RHS(d) = ((k+1+ξ/2)/(k+2) − √ε)dm − d(d−1)/2 is 'an increasing function of d when d ≥ m₂'; this is false because RHS is a concave quadratic peaking near d ≈ ((k+1+ξ/2)/(k+2) − √ε)m < m, and the Lean counterexample (k=3, ξ=1/20, ε=1/4·10⁻⁸, m=4·10⁸, d₁=m−2, d₂=m) exhibits the decrease. However, the only use of this remark is to substitute d = m₂ in the lower bound for |E(F_B)| leading to (\\ref{lbedge}), and the genuinely needed inequality RHS(d) ≥ RHS(m₂) for all d ∈ [m₂, m] is true (it is proved in Lean as claim_18, using concavity plus d ≤ m). Hence the contradiction (\\ref{contra}) and Theorem 2 (r(B_n^{(k)},C_n) = (k+1+o_k(1))n) are unaffected; only an overstated monotonicity side remark fails.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In Theorem 2's Step 2, Subcase 2.2 (Section 3.2), the authors write that the right hand side ((k+1+0.5ξ)/(k+2)−√ε)dm−C(d,2) is 'an increasing function of d when d ≥ m2'. As formalised (claim_16), this literal monotonicity claim is false: the RHS is a concave quadratic in d whose maximum occurs near d ≈ cm, so it decreases for large d (the refutation uses d₁≈4·10⁸, d₂=4·10⁸). However, the only consequence the proof actually uses is RHS(d) ≥ RHS(m2) for m2 ≤ d ≤ m (d = 2s is a cycle length in the reduced graph on m vertices, so d ≤ m), and this statement is true — it is proved as claim_18 in the file. So the intended statement is true and the printed words 'increasing function' constitute a slip; the lower bound (lbedge) on |E(F_B)| and the final contradiction (contra) go through unchanged, ",
+      "provider": "peer",
+      "model": "glm-5.4"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v3",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "k=3, xi=1/20, epsilon=1/400000000, m=400000000\nbeta=1/10000, sqrt(epsilon)=1/20000\nm2=79940000\nthreshold=16099/20000\nd1=399999998, d2=400000000\n|E(F_B)|=79999999800000000\nd1: sum(degrees)-C(d1,2)=79999999799999999, RHS(d1)=48792000356039997\nd2: sum(degrees)-C(d2,2)=79999999800000000, RHS(d2)=48792000200000000\nRHS(d1)-RHS(d2)=156039997\nThe printed monotonicity assertion requires RHS(d1) <= RHS(d2), but the exact values give RHS(d1) > RHS(d2).\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\nfrom fractions import Fraction\n\n\ndef show(x):\n    \"\"\"Return an exact textual representation of a rational or integer.\"\"\"\n    if isinstance(x, int):\n        return str(x)\n    if x.denominator == 1:\n        return str(x.numerator)\n    return f\"{x.numerator}/{x.denominator}\"\n\n\ndef require(condition, message):\n    if not condition:\n        raise ValueError(message)\n\n\n# Parameters used in the refutation.\nk = 3\nxi = Fraction(1, 20)\nepsilon = Fraction(1, 400_000_000)\nm = 400_000_000\nd1 = 399_999_998\nd2 = 400_000_000\n\n# Step 2 definitions.  The square root is represented exactly.\nbeta = xi / (20 * (k + 2) ** 2)\nsqrt_epsilon = Fraction(1, 20_000)\nalpha = Fraction(1, k + 2) - beta - sqrt_epsilon\nm2 = alpha * m\nthreshold = (\n    (Fraction(k + 1) + xi / 2) / (k + 2) - sqrt_epsilon\n)\n\n# Check all hypotheses in the paper's own notation.\nrequire(k >= 3, \"k is outside the required range\")\nrequire(Fraction(0) < xi < Fraction(1, 10), \"xi is outside the required range\")\nrequire(Fraction(0) < epsilon < beta ** 2, \"epsilon is outside the required range\")\nrequire(sqrt_epsilon ** 2 == epsilon, \"the square root is not exact\")\nrequire(m >= (1 / epsilon), \"m does not satisfy m >= 1/epsilon\")\nrequire(d1 % 2 == 0 and d2 % 2 == 0, \"d1 or d2 is not even\")\nrequire(m2 <= d1 <= d2 <= m, \"the ordering m2 <= d1 <= d2 <= m fails\")\n\n\ndef rhs(d):\n    \"\"\"The printed right-hand side, evaluated exactly.\"\"\"\n    return threshold * d * m - Fraction(d * (d - 1), 2)\n\n\nr1 = rhs(d1)\nr2 = rhs(d2)\n\n# A graph realizing the relevant chain is F_B = K_m.\n#\n# More precisely, this can be realized as the blue reduced graph in\n# Subcase 2.2: split each V_i into two equal parts V_i^0 and V_i^1,\n# color cross-part pairs red and same-part pairs blue.  Then W_i=V_i\n# has red density 1/2, while every reduced pair (i,j) has red and blue\n# density 1/2.  Thus every reduced vertex v_i is classified red, every\n# reduced edge is blue, and F_B is K_m.\nedge_count = m * (m - 1) // 2\nvertex_degree = m - 1\n\n\ndef middle(d):\n    \"\"\"sum_i d_{F_B}(v_i) - binom(d,2) for F_B = K_m.\"\"\"\n    return d * vertex_degree - d * (d - 1) // 2\n\n\nmiddle1 = middle(d1)\nmiddle2 = middle(d2)\n\n# Both instances satisfy the displayed chain before the monotonicity step.\nrequire(edge_count >= middle1 >= r1, \"the displayed chain fails for d1\")\nrequire(edge_count >= middle2 >= r2, \"the displayed chain fails for d2\")\n\n# The printed statement says RHS(d) is increasing for d >= m2, so it\n# requires RHS(d1) <= RHS(d2).  This is reversed on the instance.\nmonotonicity_fails = r1 > r2\n\nprint(f\"k={k}, xi={show(xi)}, epsilon={show(epsilon)}, m={m}\")\nprint(f\"beta={show(beta)}, sqrt(epsilon)={show(sqrt_epsilon)}\")\nprint(f\"m2={show(m2)}\")\nprint(f\"threshold={show(threshold)}\")\nprint(f\"d1={d1}, d2={d2}\")\nprint(f\"|E(F_B)|={edge_count}\")\nprint(\n    f\"d1: sum(degrees)-C(d1,2)={middle1}, \"\n    f\"RHS(d1)={show(r1)}\"\n)\nprint(\n    f\"d2: sum(degrees)-C(d2,2)={middle2}, \"\n    f\"RHS(d2)={show(r2)}\"\n)\nprint(f\"RHS(d1)-RHS(d2)={show(r1-r2)}\")\nif monotonicity_fails:\n    print(\n        \"The printed monotonicity assertion requires RHS(d1) <= RHS(d2), \"\n        \"but the exact values give RHS(d1) > RHS(d2).\"\n    )\nelse:\n    print(\n        \"The printed monotonicity assertion requires RHS(d1) <= RHS(d2), \"\n        \"and the exact values satisfy it.\"\n    )\n\nprint(\"CONFIRMED\" if monotonicity_fails else \"NOT CONFIRMED\")"
+    },
+    "fact": "按论文第3.2节的定理2步骤2子情形2.2，在 k=3、ξ=1/20、ε=1/400000000、m=400000000、d1=399999998、d2=400000000 时，RHS(d1)应为 48792000200000000，实际是 48792000356039997。",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
+   }
   },
   "A3465.claim_17": {
    "id": "A3465.claim_17",
@@ -423852,7 +424442,7 @@
     }
    },
    "frozen_at": "2026-12-14T02:44:35Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 2,
     "errors": [
@@ -423866,6 +424456,39 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is the sentence in Step 2 (Section 3.2) of the proof of Theorem 2 (arXiv:1909.13533v3) that the reduced graph F has at least (1-ε)m² edges; this is impossible since a simple graph on m vertices has at most m(m-1)/2 edges, as the Lean refutation (complete graph witness) shows. The intended statement is clearly |E(F)| ≥ (1-ε)m²/2 (Conlon's Lemma counts ordered pairs, so a factor of 1/2 was dropped), and the rest of the induction step only needs the resulting near-linear minimum degrees (e.g. d_{F_B}(v) ≥ m₂ ≈ m/(k+2)), which the corrected bound still delivers. Hence Theorem 2, r(B_n^{(k)},C_n) = (k+1+o_k(1))n, is unaffected; this is a constant-factor slip in a side computation of the proof.",
+      "provider": "peer",
+      "model": "glm-5.4"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In Step 2 of the proof of Theorem 2 (Theorem \\ref{main}), Lemma \\ref{con0} bounds the exceptional ordered pairs by $\\epsilon m^2$, so $(1-\\epsilon)m^2$ is the intended count of ordered adjacent pairs, not undirected edges of $F$; the printed $|E(F)|\\ge(1-\\epsilon)m^2$ is a factor-two constant slip, the correct undirected bound being about $(1/2-\\epsilon)m^2$. This corrected bound still yields, after deleting low-degree vertices and renaming $\\epsilon$, the dense minimum-degree/per-vertex $F_B$-degree bounds actually used later in Step 2. Hence the main theorem is not affected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v3",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Setup: m = 4, epsilon = 1/4\nF = complete graph K_4 on 4 vertices\nNon-adjacent ordered pairs = 0\nPremise: 0 <= epsilon*m^2 = 4  => True\nActual number of edges of F = 6\nClaimed lower bound (1-epsilon)*m^2 = 12\nConclusion requires 6 >= 12\nThis FAILS because 6 < 12.\nReason: any simple graph on m vertices has at most m(m-1)/2 < m^2/2 edges,\nbut (1-epsilon)*m^2 > m^2/2 whenever epsilon < 1/2.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Check the printed statement from Section 3.2 of arXiv:1909.13533v3 (Theorem 2, Step 2):\n# \"Let F be the reduced graph defined on {v_1,...,v_m}... Then the number of\n#  edges of F is at least (1 - epsilon) * m^2.\"\n#\n# Per the paper's definition, v_i and v_j are non-adjacent in F if the corresponding\n# pair fails the regularity/density condition. The claim asserts that if at most\n# epsilon*m^2 ordered pairs (i,j) with i!=j are non-adjacent, then |E(F)| >= (1-epsilon)*m^2.\n#\n# Counterexample (matching the Lean refutation instance, scaled down):\n#   F = complete graph K_m (all pairs adjacent), so non-adjacent pairs = 0.\n#   Premise: 0 <= epsilon * m^2  (trivially true).\n#   Conclusion requires: m(m-1)/2 >= (1-epsilon) * m^2.\n#   This is impossible for any simple graph when epsilon < 1/2 and m >= 2,\n#   since m(m-1)/2 < m^2/2 < (1-epsilon)*m^2.\n\nm = 4\nepsilon = Fraction(1, 4)\n\n# F = K_m: every pair of distinct vertices is adjacent.\n# Number of non-adjacent ordered pairs (i,j) with i != j:\nnon_adjacent_ordered = 0\n\n# Verify the premise of the claim: non_adjacent_ordered <= epsilon * m^2\npremise_value = epsilon * m * m\npremise_holds = (non_adjacent_ordered <= premise_value)\n\n# Actual number of edges in F (= number of edges in K_m):\nactual_edges = m * (m - 1) // 2\n\n# The conclusion demanded by the paper: (1 - epsilon) * m^2\nclaimed_lower_bound = (1 - epsilon) * m * m\n\nprint(f\"Setup: m = {m}, epsilon = {epsilon}\")\nprint(f\"F = complete graph K_{m} on {m} vertices\")\nprint(f\"Non-adjacent ordered pairs = {non_adjacent_ordered}\")\nprint(f\"Premise: {non_adjacent_ordered} <= epsilon*m^2 = {premise_value}  => {premise_holds}\")\nprint(f\"Actual number of edges of F = {actual_edges}\")\nprint(f\"Claimed lower bound (1-epsilon)*m^2 = {claimed_lower_bound}\")\nprint(f\"Conclusion requires {actual_edges} >= {claimed_lower_bound}\")\nprint(f\"This FAILS because {actual_edges} < {claimed_lower_bound}.\")\nprint(f\"Reason: any simple graph on m vertices has at most m(m-1)/2 < m^2/2 edges,\")\nprint(f\"but (1-epsilon)*m^2 > m^2/2 whenever epsilon < 1/2.\")\n\nif premise_holds and actual_edges < claimed_lower_bound:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "按论文第3.2节Step 2关于约化图F的边数断言，在F取m=4个顶点的完全图、epsilon=1/4时，(1-epsilon)*m^2应为12，实际边数为6。",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
    }
   },
   "A3465.claim_18": {
@@ -433821,13 +434444,46 @@
     }
    },
    "frozen_at": "2026-12-14T03:38:28Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "In Packebusch & Mertens (arXiv:1512.02475v2, Sec. 3.1.5), the worked example for C_3 with N=12 is printed with the first line reading 's_1s_4' nine times instead of s_1s_4 + s_2s_5 + ... + s_9s_12. The second line (the chain decomposition) and the general identity (13) are correct, and the corrected expansion matches the chains exactly, so the authors' intended statement is true; only the printed indices slipped. This is an illustrative example only; the main algorithmic results (branch & bound bounds, O(N 1.73^N) scaling, computed tables) are unaffected.",
+      "provider": "peer",
+      "model": "glm-5.4"
+     },
+     {
+      "severity": "笔误",
+      "reason": "The refuted item is only the illustrative first line of the C_3, N=12 display in Section 3.1.5, which prints 's_1s_4' nine times instead of the nine distinct products s_1s_4, s_2s_5, ..., s_9s_12; the Lean refutation (refute_claim_14) fails exactly on that repeated-term sum, while the second line of the same display (the three chains) and the general chain formula eq. (Ck-chains) are correct and were kernel-verified (prove_claim_13). The authors' own immediately following line and eq. (Ck-chains) show the intended statement, so this is a copy/index slip in an example, not a false result. Nothing downstream uses the printed line: the granularity/interval arguments (eqs. granularity, u-values, u-values-fixed) and the tight bound eq. (min-Ck) rest on the correct chain decomposition, and the p",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "N=12, k=3, s (1-based) = [1, 1, 1, -1, 1, 1, 1, 1, 1, 1, 1, 1]\nC_3 by definition sum_{i=1..9} s_i s_{i+3} = 5\nprinted middle expression 9*(s_1*s_4) = 9*-1 = -9\nprinted chain expression = 5\nC_3 == printed middle ? False\nprinted middle == chain expression ? False\nThe first printed equality fails: the actual C_3 differs from the repeated s_1*s_4 expression.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\nfrom fractions import Fraction\n\n# Paper definitions (1-based in the paper, 0-based here):\n# C_k = sum_{i=1}^{N-k} s_i s_{i+k}, with s_i in {+1,-1}.\n# Counterexample instance from the Lean refutation of claim_14:\n# N = 12, s_4 = -1 (0-based index 3), all other s_i = +1.\nN = 12\nk = 3\ns = [Fraction(-1) if i == 3 else Fraction(1) for i in range(N)]  # s[i] is s_{i+1}\n\ndef p(a, b):\n    \"\"\"s_{a+1} * s_{b+1} using 0-based indices, as in the Lean formalisation.\"\"\"\n    return s[a] * s[b]\n\n# Actual C_3 by the paper's definition.\ncorr = sum(s[i] * s[i + k] for i in range(N - k))\n\n# Printed middle expression: s_1*s_4 repeated 9 times.\nprinted_mid = sum(p(0, 3) for _ in range(9))\n\n# Printed chain right-hand side.\nchain_rhs = (\n    (p(0, 3) + p(3, 6) + p(6, 9))\n    + (p(1, 4) + p(4, 7) + p(7, 10))\n    + (p(2, 5) + p(5, 8) + p(8, 11))\n)\n\nprint(f\"N=12, k=3, s (1-based) = {[int(x) for x in s]}\")\nprint(f\"C_3 by definition sum_{{i=1..9}} s_i s_{{i+3}} = {corr}\")\nprint(f\"printed middle expression 9*(s_1*s_4) = 9*{p(0,3)} = {printed_mid}\")\nprint(f\"printed chain expression = {chain_rhs}\")\nprint(f\"C_3 == printed middle ? {corr == printed_mid}\")\nprint(f\"printed middle == chain expression ? {printed_mid == chain_rhs}\")\n\nif corr != printed_mid:\n    print(\"The first printed equality fails: the actual C_3 differs from the repeated s_1*s_4 expression.\")\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-14T05:55:30Z",
+    "passed": true,
+    "publish_at": "2026-12-14T05:55:30Z"
    }
   },
   "A3489.claim_15": {
@@ -462274,11 +462930,35 @@
    "label": "Proposition 1",
    "original": "When $S = [-1/2, +1/2]$ and $c \\in \\{-1, +1\\}$, then $\\ell_{\\mathrm{SPO}}(\\hat{c}, c) = \\mathbf{1}(\\mathrm{sgn}(\\hat{c}) = c)$, i.e., the SPO loss function exactly matches the 0-1 loss function associated with binary classification.",
    "plain": "当 $d=1$、可行域 $S=[-1/2, +1/2]$ 且真实标签 $c \\in \\{-1, +1\\}$ 时，无歧义 SPO 损失 $\\ell_{\\mathrm{SPO}}(\\hat{c}, c)$ 等于 $\\mathbf{1}(\\mathrm{sgn}(\\hat{c}) = c)$。注：原文在第 3 节命题 1 之前明确定义指示函数 $\\mathbf{1}(\\cdot)$ 在条件为真时取 $1$、为假时取 $0$，且在文字中说同号损失为 $0$ 却把公式印成了 $\\mathbf{1}(\\mathrm{sgn}(\\hat{c}) = c)$（应为 $\\neq$），属于明显的印刷笔误；此处严格按印刷版公式形式化，并以 $\\hat{c}=1, c=1$ 给出 Lean 证伪。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3540,
+     "verdict": "ok",
+     "note": "The paper prints: \"When $S = [-1/2, +1/2]$ and $c \\in \\{-1, +1\\}$, then $\\ellT(\\hat{c}, c) = \\mathbf{1}(\\text{sgn}(\\hat c) = c)$\". This printed indicator is an evident misprint (the surrounding text and proof say the loss is 0 when the signs agree and 1 otherwise), and the Lean deliberately keeps the printed form 'if realSgn c_hat = c then 1 else 0', which is what as_printed requires. The set S, the label restriction, the range of ĉ (all of ℝ, including 0 where sign = 0) and the sup/inf-based loss definitions are all faithful; S is nonempty compact so sSup/sInf are not junk.",
+     "readback": "For every real prediction ĉ and every real label c with c = -1 or c = +1, taking S to be the interval [-1/2, 1/2] viewed in ℝ^1, the unambiguous SPO loss (sup of c·w over the argmin set of ĉ, minus the optimal value at c) equals 1 if sign(ĉ) = c and 0 otherwise, where sign(0) = 0.",
+     "at": "2026-12-14T05:55:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3540,
+    "at": "2026-12-14T05:55:30Z",
+    "module": "Audit.A3540",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -462294,7 +462974,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T05:55:30Z",
+   "severity": "实质性"
   },
   "A3540.claim_2": {
    "id": "A3540.claim_2",
@@ -462304,11 +462986,35 @@
    "label": "Proposition 2",
    "original": "For any cost vector prediction $\\hat c \\in \\mathbb{R}^d$ and realized cost vector $c \\in \\mathbb{R}^d$, the function $\\alpha \\mapsto \\max_{w \\in S}\\{c^T w - \\alpha \\hat{c}^T w\\} + \\alpha z^*(\\hat{c})$ is monotone decreasing on $\\mathbb{R}$, and the true SPO loss function may be expressed as $\\ell_{\\mathrm{SPO}}(\\hat c, c) = \\lim_{\\alpha \\rightarrow \\infty} \\{ \\max_{w \\in S}\\{c^T w - \\alpha \\hat{c}^T w\\} + \\alpha z^*(\\hat{c}) \\} - z^*(c)$.",
    "plain": "在本文第 2 节基本设定（$S \\subseteq \\mathbb{R}^d$ 非空紧凸）下，对任意预测向量 $\\hat{c} \\in \\mathbb{R}^d$ 与真实代价向量 $c \\in \\mathbb{R}^d$，函数 $\\alpha \\mapsto \\max_{w \\in S}\\{c^T w - \\alpha \\hat{c}^T w\\} + \\alpha z^*(\\hat{c})$ 在 $\\mathbb{R}$ 上单调递减，且当 $\\alpha \\to +\\infty$ 时该函数减去 $z^*(c)$ 的极限恰好等于无歧义真实 SPO 损失 $\\ell_{\\mathrm{SPO}}(\\hat{c}, c)$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3540,
+     "verdict": "ok",
+     "note": "Printed: \"the function $\\alpha \\mapsto \\max_{w \\in S}\\{c^T w - \\alpha \\hat{c}^T w\\} + \\alpha z^*(\\hat{c})$ is monotone decreasing on $\\bbR$, and ... $\\ellT(\\hat c, c) = \\lim_{\\alpha \\rightarrow \\infty}\\{\\cdots\\} - z^\\ast(c)$\". Antitone matches the non-strict monotonicity proved in the appendix, Filter.atTop on ℝ matches α → ∞ (not α ≥ 0 only), and the global conventions on S (nonempty, compact, convex) are supplied so the suprema/infinima are attained and finite. Both the monotonicity and the limit identity are asserted, for all ĉ and c.",
+     "readback": "For every dimension d and every nonempty compact convex S ⊆ ℝ^d, and for all cost vectors ĉ, c, the map α ↦ sup_{w∈S}(c·w − α ĉ·w) + α z*(ĉ) is antitone (non-increasing) on all of ℝ, and the map α ↦ sup_{w∈S}(c·w − α ĉ·w) + α z*(ĉ) − z*(c) tends to the unambiguous SPO loss ℓ_SPO(ĉ,c) as α → +∞.",
+     "at": "2026-12-14T05:55:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3540,
+    "at": "2026-12-14T05:55:30Z",
+    "module": "Audit.A3540",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -462324,7 +463030,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T05:55:30Z"
   },
   "A3540.claim_3": {
    "id": "A3540.claim_3",
@@ -462334,11 +463041,35 @@
    "label": "Proposition 3",
    "original": "Given a fixed realized cost vector $c$, it holds that: (1) $\\ell_{\\mathrm{SPO}}(\\hat c, c) \\leq \\ell_{\\mathrm{SPO+}}(\\hat c, c)$ for all $\\hat c \\in \\mathbb{R}^d$, (2) $\\ell_{\\mathrm{SPO+}}(\\hat{c}, c)$ is a convex function of the cost vector prediction $\\hat c$, and (3) For any given $\\hat c$, $2(w^*(c) - w^*(2\\hat c - c))$ is a subgradient of $\\ell_{\\mathrm{SPO+}}(\\cdot)$ at $\\hat c$, i.e., $2(w^*(c) - w^*(2\\hat c - c)) \\in \\partial\\ell_{\\mathrm{SPO+}}(\\hat c, c)$.",
    "plain": "在 $S \\subseteq \\mathbb{R}^d$ 非空紧凸且 $w^*$ 为 $S$ 上线性优化预言机（对所有 $v$ 有 $w^*(v) \\in W^*(v)$）的设定下，固定真实代价向量 $c$，有：(1) 对所有 $\\hat{c} \\in \\mathbb{R}^d$，SPO 损失不超过 SPO+ 损失；(2) $\\hat{c} \\mapsto \\ell_{\\mathrm{SPO+}}(\\hat{c}, c)$ 是 $\\mathbb{R}^d$ 上的凸函数；(3) 对任意 $\\hat{c}$，$2(w^*(c) - w^*(2\\hat{c} - c))$ 是 $\\ell_{\\mathrm{SPO+}}(\\cdot, c)$ 在 $\\hat{c}$ 处的次梯度。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3540,
+     "verdict": "ok",
+     "note": "Printed: \"Given a fixed realized cost vector $c$, it holds that: 1. $\\ellT(\\hat c, c) \\leq \\ellS(\\hat c, c)$ for all $\\hat c$, 2. $\\ellS$ is a convex function of ... $\\hat c$, and 3. ... $2(w^\\ast(c) - w^\\ast(2\\hat c - c)) \\in \\partial\\ellS(\\hat c, c)$.\" The order of quantifiers (c fixed first, then all ĉ), the factor 2, the argument 2ĉ − c of the second oracle call, and the subgradient inequality direction all match; isOracle encodes the paper's convention w*(c) ∈ W*(c), and compactness keeps the support function finite.",
+     "readback": "For every d, every nonempty compact convex S, and every oracle w_star with w_star(c) ∈ argmin_{w∈S} c·w for all c, and for each fixed realized cost vector c: (i) ℓ_SPO(ĉ,c) ≤ ℓ_SPO+(ĉ,c) for all ĉ; (ii) ĉ ↦ ℓ_SPO+(ĉ,c) is convex on all of ℝ^d; (iii) for every ĉ the vector 2(w_star(c) − w_star(2ĉ − c)) satisfies the subgradient inequality ℓ_SPO+(c',c) ≥ ℓ_SPO+(ĉ,c) + g·(c'−ĉ) for all c'.",
+     "at": "2026-12-14T05:55:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3540,
+    "at": "2026-12-14T05:55:30Z",
+    "module": "Audit.A3540",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -462354,7 +463085,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T05:55:30Z"
   },
   "A3540.claim_4": {
    "id": "A3540.claim_4",
@@ -462364,11 +463096,35 @@
    "label": "Proposition 4",
    "original": "Under the same conditions as Proposition 1, namely when $S = [-1/2, +1/2]$ and $c \\in \\{-1, +1\\}$, it holds that $\\ell_{\\mathrm{SPO+}}(\\hat{c}, c) = \\max\\{0, 1-2c\\hat{c}\\}$, i.e., the SPO+ loss function is equivalent to the hinge loss function associated with binary classification.",
    "plain": "当 $d=1$、$S=[-1/2, +1/2]$、$w^*$ 为任意优化预言机且 $c \\in \\{-1, +1\\}$ 时，对所有 $\\hat{c} \\in \\mathbb{R}$，SPO+ 损失满足 $\\ell_{\\mathrm{SPO+}}(\\hat{c}, c) = \\max\\{0, 1 - 2c\\hat{c}\\}$（即缩放 2 倍后的合页损失）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3540,
+     "verdict": "ok",
+     "note": "Printed: \"when $S = [-1/2, +1/2]$ and $c \\in \\{-1, +1\\}$, it holds that $\\ellS(\\hat{c}, c) = \\max\\{0, 1-2c\\hat{c}\\}$\". The Lean keeps the factor 2 inside the hinge expression (rather than 'correcting' it to the plain hinge loss), uses the same S and label set, and quantifies over all real predictions and all admissible oracles; for c = ±1 the oracle value is forced to −c/2, so no oracle ambiguity affects the statement.",
+     "readback": "For every oracle w_star on the interval S = [-1/2, 1/2] ⊆ ℝ^1 (i.e. w_star(c) minimizes c·w over S for every c), and for all real ĉ and all c ∈ {-1, +1}, the SPO+ loss with prediction ĉ and realized cost c equals max{0, 1 − 2cĉ}.",
+     "at": "2026-12-14T05:55:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3540,
+    "at": "2026-12-14T05:55:30Z",
+    "module": "Audit.A3540",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -462384,7 +463140,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T05:55:30Z"
   },
   "A3540.claim_5": {
    "id": "A3540.claim_5",
@@ -462394,11 +463151,35 @@
    "label": "Theorem 1",
    "original": "Suppose Assumption 1 holds: (1) Almost surely, $W^*(\\mathbb{E}[c|x])$ is a singleton, i.e., $\\mathbb{P}_x(|W^*(\\mathbb{E}[c|x])|=1)=1$; (2) For all $x \\in \\mathcal{X}$, the distribution of $c|x$ is centrally symmetric about its mean $\\mathbb{E}[c|x]$; (3) For all $x \\in \\mathcal{X}$, the distribution of $c|x$ is continuous on all of $\\mathbb{R}^d$; (4) The interior of the feasible region $S$ is nonempty. Then, any minimizer of the SPO+ risk $\\min_f \\mathbb{E}_{(x,c) \\sim \\mathcal{D}}[\\ell_{\\mathrm{SPO+}}(f(x), c)]$ is almost surely (over the distribution of $x \\in \\mathcal{X}$) equal to $\\mathbb{E}[c|x]$ and is also a minimizer of the SPO risk $\\min_f \\mathbb{E}_{(x,c) \\sim \\mathcal{D}}[\\ell_{\\mathrm{SPO}}(f(x), c)]$. Thus, the SPO+ loss function is Fisher consistent with respect to the SPO loss.",
    "plain": "设特征空间 $X$ 上边缘分布为概率测度 $\\nu$，条件分布由马尔可夫核 $\\kappa(x)$ 给出，$(x,c) \\sim \\nu \\otimes \\kappa$ 且 $c$ 可积（每个 $x$ 下 $c|x$ 也可积），$w^*$ 为可测优化预言机。在假设 1 下：(1) 对 $\\nu$-几乎所有 $x$，$W^*(\\mathbb{E}[c|x])$ 为单点集；(2) 对所有 $x$，$c|x$ 关于均值中心对称；(3) 对所有 $x$，$c|x$ 在整个 $\\mathbb{R}^d$ 上连续（形式化为关于 Lebesgue 测度绝对连续且全支撑，即在任意非空开集上测度为正）；(4) $S$ 的内部非空。用非负损失的 Lebesgue 积分定义总体风险，则任意可测 SPO+ 风险极小化函数 $f^*$ 都满足 $\\nu$-几乎处处 $f^*(x) = \\mathbb{E}[c|x]$，并且也极小化总体 SPO 风险。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3540,
+     "verdict": "ok",
+     "note": "Printed: \"Suppose Assumption 1 holds. Then, any minimizer of the SPO+ risk (4) is almost surely ... equal to $\\E[c|x]$ and is also a minimizer of the SPO risk (3).\" All four parts of Assumption 1 are present (a.s. singleton at the conditional mean, central symmetry for all x, continuity on all of ℝ^d modelled by absolute continuity plus positive mass on open sets, nonempty interior of S), the hypothesis class is unrestricted apart from measurability as the paper states, and both conclusions (a.e. equality and SPO-risk minimality) are asserted. Measurability of the oracle and integrability of c are the technical conditions needed to make the risks and E[c|x] well defined, matching the paper's implicit assumption that the mean is finite; the losses are nonnegative so ENNReal.ofReal introduces no truncation.",
+     "readback": "For any d, nonempty compact convex S, measurable oracle w_star, any measurable feature space X with probability law ν and Markov kernel κ giving the conditional law of c, assuming joint integrability of c, integrability of c under each κ x, that almost surely the argmin set at the conditional mean ∫c dκ x is a singleton, that each κ x is invariant under c ↦ 2E[c|x] − c, that each κ x is absolutely continuous w.r.t. Lebesgue measure and gives positive mass to every nonempty open set, and that interior S is nonempty: every measurable f_star minimizing the joint SPO+ risk over all measurable f is ν-a.e. equal to x ↦ E[c|x], and it also minimizes the joint SPO risk over all measurable f.",
+     "at": "2026-12-14T05:55:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3540,
+    "at": "2026-12-14T05:55:30Z",
+    "module": "Audit.A3540",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -462414,7 +463195,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T05:55:30Z"
   },
   "A3540.claim_6": {
    "id": "A3540.claim_6",
@@ -462424,11 +463206,35 @@
    "label": "Proposition 5",
    "original": "If a cost vector $c^*$ is a minimizer of $R_{\\mathrm{SPO}}(\\cdot)$, then $W^*(c^*) \\subseteq W^*(\\bar c)$. Conversely, if $c^*$ is a cost vector such that $W^*(c^*)$ is a singleton and $W^*(c^*) \\subseteq W^*(\\bar c)$, then $c^*$ is a minimizer of $R_{\\mathrm{SPO}}(\\cdot)$.",
    "plain": "在非参数设定下，设 $c \\sim \\mu$ 为 $\\mathbb{R}^d$ 上具有有限均值 $\\bar{c} = \\mathbb{E}[c]$ 的概率分布，$S \\subseteq \\mathbb{R}^d$ 非空紧凸。若 $c^*$ 极小化期望 SPO 风险 $R_{\\mathrm{SPO}}(\\cdot)$，则 $W^*(c^*) \\subseteq W^*(\\bar{c})$；反之，若 $W^*(c^*)$ 为单点集且 $W^*(c^*) \\subseteq W^*(\\bar{c})$，则 $c^*$ 极小化 $R_{\\mathrm{SPO}}(\\cdot)$。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3540,
+     "verdict": "ok",
+     "note": "Printed: \"If a cost vector $c^\\ast$ is a minimizer of $\\riskT(\\cdot)$, then $W^\\ast(c^\\ast) \\subseteq W^\\ast(\\bar c)$. Conversely, if ... $W^\\ast(c^\\ast)$ is a singleton and $W^\\ast(c^\\ast) \\subseteq W^\\ast(\\bar c)$, then $c^\\ast$ is a minimizer.\" Both directions, the singleton requirement only in the converse, and the non-strict subset relation are reproduced; the non-parametric setting of Section 3.1 (distribution over c only, finite mean c̄) is captured by the probability measure with Integrable id, and compactness of S makes the risk integrand continuous and integrable so no default integral value is used.",
+     "readback": "For any d, nonempty compact convex S and any probability measure μ on ℝ^d with integrable identity, writing c̄ = ∫ c dμ, for every cost vector c*: if c* minimizes the SPO risk (risk at c* ≤ risk at every ĉ) then W*(c*) ⊆ W*(c̄); and conversely, if W*(c*) is a singleton and W*(c*) ⊆ W*(c̄), then c* minimizes the SPO risk.",
+     "at": "2026-12-14T05:55:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3540,
+    "at": "2026-12-14T05:55:30Z",
+    "module": "Audit.A3540",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -462444,7 +463250,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T05:55:30Z"
   },
   "A3540.claim_7": {
    "id": "A3540.claim_7",
@@ -462454,11 +463261,35 @@
    "label": "Proposition 6",
    "original": "Suppose that the distribution $\\mathcal{D}$ of $c$ is continuous and centrally symmetric about its mean $\\bar{c}$ (i.e., $c$ is equal in distribution to $2\\bar{c} - c$). a) Then $\\bar{c}$ minimizes $R_{\\mathrm{SPO+}}(\\cdot)$. b) In addition, suppose the interior of $S$ is nonempty. Then $\\bar{c}$ is the unique minimizer of $R_{\\mathrm{SPO+}}(\\cdot)$.",
    "plain": "设 $c \\sim \\mu$ 是 $\\mathbb{R}^d$ 上具有有限均值 $\\bar{c}$、关于 Lebesgue 测度绝对连续（连续分布）且关于 $\\bar{c}$ 中心对称的概率分布，$w^*$ 为可测优化预言机。(a) $\\bar{c}$ 极小化期望 SPO+ 风险 $R_{\\mathrm{SPO+}}(\\cdot)$；(b) 若 $S$ 的内部非空，则 $\\bar{c}$ 是 $R_{\\mathrm{SPO+}}(\\cdot)$ 的唯一极小值点。注：原文命题 6 的陈述只写了连续分布而遗漏了全支撑（在全空间 $\\mathbb{R}^d$ 上密度处处为正）条件；严格按印刷版形式化后，取 $d=1, S=[-1/2, 1/2], c \\sim \\mathrm{Uniform}([1,3])$ 可得 $\\bar{c}=2$ 与 $\\hat{c}=3/2$ 均使风险为 $0$，从而证伪 (b) 的唯一性。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3540,
+     "verdict": "ok",
+     "note": "Paper: \"Suppose that the distribution $\\mathcal{D}$ of $c$ is continuous and centrally symmetric about its mean $\\bar{c}$ ... a) Then $\\bar{c}$ minimizes $\\riskS(\\cdot)$. b) In addition, suppose the interior of $S$ is nonempty. Then $\\bar{c}$ is the unique minimizer of $\\riskS(\\cdot)$.\" Both parts, their order and the extra interior hypothesis are reproduced; symmetry is stated as equality in distribution of 2c̄−c with c, exactly as the paper's parenthetical. Absolute continuity w.r.t. volume renders \"continuous on all of ℝ^d\", Integrable id renders the paper's implicit finiteness of c̄, and Measurable w_star is only the technical condition needed for the Bochner integral; with S compact and μ integrable the SPO+ loss is genuinely integrable, so no integral-default (0) trap arises.",
+     "readback": "For every dimension d, every nonempty compact convex set S ⊆ ℝ^d, every oracle w_star (w_star c ∈ W*(c)) that is measurable, and every probability measure μ on ℝ^d that has a finite first moment (Integrable id μ) and is absolutely continuous with respect to Lebesgue measure, writing c_bar = ∫ c dμ and assuming μ is invariant under c ↦ 2·c_bar − c (central symmetry about the mean), it holds that (a) the SPO+ risk at c_bar is ≤ the SPO+ risk at every other prediction c_hat, and (b) if additionally the interior of S is nonempty, then any c_hat whose SPO+ risk is ≤ that of every u must equal c_bar (i.e. c_bar is the unique minimizer).",
+     "at": "2026-12-14T05:55:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3540,
+    "at": "2026-12-14T05:55:30Z",
+    "module": "Audit.A3540",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "shittass",
@@ -462474,7 +463305,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T05:55:30Z",
+   "severity": "实质性"
   },
   "A3540.claim_8": {
    "id": "A3540.claim_8",
@@ -462484,11 +463317,35 @@
    "label": "Proposition 7",
    "original": "Suppose $S = \\{w : Aw \\geq b\\}$ is a polytope. Then the regularized SPO+ ERM problem $\\min_{B \\in \\mathbb{R}^{d \\times p}} \\frac{1}{n}\\sum_{i=1}^n \\ell_{\\mathrm{SPO+}}(Bx_i, c_i) + \\lambda\\Omega(B)$ is equivalent to $\\min_{B, p} \\frac{1}{n}\\sum_{i=1}^n [-b^T p_i + 2(w^*(c_i)x_i^T)\\bullet B - z^*(c_i)] + \\lambda\\Omega(B)$ subject to $A^T p_i = 2Bx_i - c_i$, $p_i \\in \\mathbb{R}^m, p_i \\geq 0$ for all $i \\in \\{1, \\ldots, n\\}$, and $B \\in \\mathbb{R}^{d \\times p}$.",
    "plain": "设可行域 $S = \\{w \\in \\mathbb{R}^d : Aw \\geq b\\}$ 为非空紧多面体，$n > 0$，$\\lambda \\geq 0$，$w^*$ 为 $S$ 的优化预言机。对任意预测矩阵 $B \\in \\mathbb{R}^{d \\times p}$，对偶重构问题在对所有可行对偶变量 $p_i \\geq 0$（满足 $A^T p_i = 2Bx_i - c_i$）取极小时，其目标函数值下界即为正则化 SPO+ 经验风险目标值，且存在可行对偶变量精确达到该值，故两优化问题等价。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3540,
+     "verdict": "ok",
+     "note": "Paper: \"Suppose $S = \\{w : Aw \\geq b\\}$ is a polytope. Then the regularized SPO+ ERM problem \\eqref{erm_true3} is equivalent to the following optimization problem\" with constraints \"A^Tp_i = 2Bx_i - c_i\" and \"p_i \\geq 0\". The Lean keeps the printed constraint sign, the −bᵀp_i term, the trace inner product 2(w*(c_i)x_iᵀ)•B (which equals 2(Bx_i)ᵀw*(c_i)), and states equivalence as weak duality plus attainment for each B, which is exactly the content of the printed reformulation. Nonemptiness/compactness of S make z* and the support function finite and guarantee dual feasibility, and 0 < n avoids the 1/n = 0 default.",
+     "readback": "For all dimensions d, p, m, n, all A ∈ ℝ^{m×d}, b ∈ ℝ^m, training data x_i ∈ ℝ^p and c_i ∈ ℝ^d (i = 1..n), oracle w_star, λ ≥ 0 and any regularizer Ω, letting S = {w : Aw ≥ b} be nonempty and compact (a polytope) with n > 0, then for every B ∈ ℝ^{d×p} the regularized ERM objective (1/n)Σ ℓ_SPO+(Bx_i, c_i) + λΩ(B) is ≤ the dual objective (1/n)Σ[−bᵀp_i + 2(w*(c_i)x_iᵀ)•B − z*(c_i)] + λΩ(B) for every collection p_i ≥ 0 satisfying Aᵀp_i = 2Bx_i − c_i, and there exists such a feasible collection attaining equality.",
+     "at": "2026-12-14T05:55:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3540,
+    "at": "2026-12-14T05:55:30Z",
+    "module": "Audit.A3540",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -462504,7 +463361,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T05:55:30Z"
   },
   "A3540.claim_9": {
    "id": "A3540.claim_9",
@@ -462514,11 +463372,35 @@
    "label": "Proposition 8",
    "original": "Let $(x_i, c_i)$ for $i \\in \\{1, \\ldots, n\\}$, $B \\in \\mathbb{R}^{d \\times p}$, and $\\Psi \\in \\partial \\Omega(B)$ be given. Then, it holds that $2(w^*(c_i) - w^*(2Bx_i - c_i))x_i^T + \\lambda\\Psi \\in \\partial \\phi_i(B)$, where $\\phi_i(B) := \\ell_{\\mathrm{SPO+}}(Bx_i, c_i) + \\lambda\\Omega(B)$.",
    "plain": "在 $S \\subseteq \\mathbb{R}^d$ 非空紧凸、$w^*$ 为优化预言机且 $\\lambda \\geq 0$ 的设定下，给定样本 $(x_i, c_i)$、矩阵 $B \\in \\mathbb{R}^{d \\times p}$ 及正则项次梯度 $\\Psi \\in \\partial \\Omega(B)$，矩阵 $2(w^*(c_i) - w^*(2Bx_i - c_i))x_i^T + \\lambda\\Psi$ 是函数 $\\phi_i(M) := \\ell_{\\mathrm{SPO+}}(Mx_i, c_i) + \\lambda\\Omega(M)$ 在 $B$ 处的次梯度（按矩阵迹内积定义）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3540,
+     "verdict": "ok",
+     "note": "Paper: \"Let $(x_i, c_i)$ for $i \\in \\{1, \\ldots, n\\}$, $B \\in \\bbR^{d \\times p}$, and $\\Psi \\in \\partial \\Omega(B)$ be given. Then, it holds that $2(w^\\ast(c_i) - w^\\ast(2Bx_i - c_i))x_i^T + \\lambda\\Psi \\in \\partial \\phi_i(B)$.\" The Lean uses one arbitrary pair (equivalent to the statement for each i), the same φ_i(B) = ℓ_SPO+(Bx_i,c_i) + λΩ(B) as printed in the surrounding text, the outer product vecMulVec and the trace inner product convention B₁•B₂ = trace(B₁ᵀB₂); λ ≥ 0 is the paper's global condition on the regularization parameter, needed for λΨ ∈ ∂(λΩ).",
+     "readback": "For all d, p, nonempty compact convex S, oracle w_star, λ ≥ 0, regularizer Ω, a single data pair (x_i, c_i), a matrix B and a matrix Ψ that is a subgradient of Ω at B with respect to the trace inner product, the matrix 2·(w*(c_i) − w*(2Bx_i − c_i))x_iᵀ + λΨ is a subgradient at B of φ(M) = ℓ_SPO+(M x_i, c_i) + λΩ(M), i.e. φ(M') ≥ φ(B) + trace(Gᵀ(M'−B)) for all M'.",
+     "at": "2026-12-14T05:55:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3540,
+    "at": "2026-12-14T05:55:30Z",
+    "module": "Audit.A3540",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -462534,7 +463416,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T05:55:30Z"
   },
   "A3541.claim_1": {
    "id": "A3541.claim_1",
@@ -462544,8 +463427,17 @@
    "label": "Theorem 2.2",
    "original": "Let $C(\\textbf{X}_{n+1})$ be such as in Definition 2.1. If both $F(y|\\x)$ and $\\hF(y|\\x)$ are continuous for every $\\x \\in \\mathcal{X}$, then $1-\\alpha \\leq \\mathbb{P}(Y_{n+1} \\in C(\\textbf{X}_{n+1})) \\leq 1-\\alpha+\\frac{1}{n+1}$.",
    "plain": "读法：校准值 U_i = F̂(Y_i|X_i)（i=1..n）与 U_{n+1}=F̂(Y_{n+1}|X_{n+1}) 在连续性与 i.i.d. 下几乎必然互不相同、且两两对称；Dist-split 区间就是介于第 ⌊nα/2⌋ 与第 ⌈n(1-α/2)⌉ 个次序统计量之间（补充材料的定义：U_{⌊α⌋}、U_{⌈α⌉} 是 ⌊nα⌋、⌈nα⌉ 次序统计量，按印刷版字面读）。命题断言覆盖概率落在 [1-α, 1-α+1/(n+1)]。Lean 里用 rankOf（1 + 比 U_{n+1} 小的校准值个数）写区间事件，覆盖概率取 toReal。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3541,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem 2.5、Corollary 2.6、Theorem 3.4、Theorem 3.9、Theorem 3.10、Lemma 3.13、Lemma 3.14、Lemma 3.15）；这条本身也有问题：The paper says: \"If both $F(y|\\x)$ and $\\hF(y|\\x)$ are continuous for every $\\x \\in \\mathcal{X}$, then $1-\\alpha \\leq \\mathbb{P}(Y_{n+1} \\in C(\\textbf{X}_{n+1})) \\leq 1-\\alpha+\\frac{1}{n+1}$\", i.e. the event is membership of U_{n+1} in the interval of the ⌊·⌋/⌈·⌉ empirical quantiles of the n calibra",
+     "readback": "",
+     "at": "2026-12-14T05:55:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -462562,7 +463454,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T05:55:30Z"
   },
   "A3541.claim_3": {
    "id": "A3541.claim_3",
@@ -462572,8 +463465,17 @@
    "label": "Section 3.1 (Multiclass classification analogue of Theorem 3.10 (ii))",
    "original": "$d_g^2(\\x_a,\\x_b)=\\sum_{y \\in \\mathcal{Y}} \\left(\\widehat{\\mathbb{P}}(Y=y|\\x_a)-\\widehat{\\mathbb{P}}(Y=y|\\x_b)\\right)^2$. Theorems analogous to those presented in the last section hold in the classification setting as well.",
    "plain": "读法：分类情形的 profile 是 g_x(t) = Σ_{y: p_y ≥ t} p_y（取 t 超水平集的总质量），oracle 截断 t*(x,α) 是最小的、使超水平集覆盖 ≥1-α 的阈值（用 sSup 写）。Theorem 3.10(ii) 的类比断言：只要所有 α 的 oracle 截断相同，印刷版的 d_g² 就必须为 0。反例取两个类别的概率向量 (1/5,4/5) 与 (4/5,1/5)：两者只是标号互换，profile 与截断完全相同，但 d_g²=18/25≠0，因为印刷版公式按类别下标相减、不具置换不变性。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3541,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Theorem 2.5、Corollary 2.6、Theorem 3.4、Theorem 3.9、Theorem 3.10、Lemma 3.13、Lemma 3.14、Lemma 3.15）；这条本身也有问题：The paper only asserts, in the multiclass section, \"Theorems analogous to those presented in the last section hold in the classification setting as well.\" with $d_g^2(\\x_a,\\x_b)=\\sum_{y \\in \\mathcal{Y}} (\\widehat{\\P}(Y=y|\\x_a)-\\widehat{\\P}(Y=y|\\x_b))^2$ over a general discrete $\\mathcal{Y}$, and The",
+     "readback": "",
+     "at": "2026-12-14T05:55:30Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -462590,7 +463492,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T05:55:30Z"
   },
   "A3525s15.claim_1": {
    "id": "A3525s15.claim_1",
