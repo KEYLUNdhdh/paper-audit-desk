@@ -84464,6 +84464,95 @@
     }
    ],
    "all_skipped": true
+  },
+  "A3728": {
+   "id": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "issue": 3728,
+   "at": "2026-12-14T13:09:06Z",
+   "version": "v5",
+   "skipped": [
+    {
+     "label": "Homogeneous IID large-sample dissimilarity",
+     "why": "原第 5 页对每个 w 称 B(w)→1。IID 观测本身不给出梯度经验平均的积分性、风险和梯度交换条件或收敛模式。在总体平稳点，样本比值还是 0/0 型估计；第 5 页脚注只处理经验平方精确相等的点。与公式、相邻论述及大数律前提核对后，补成几乎处处或概率收敛都会改变命题。"
+    },
+    {
+     "label": "Corollary 7",
+     "why": "Corollary 7 同时使用 1≪B 与两处 ≈。原页和 A.3 未给误差或两个极限参数同步方式。按 K=4B² 走合法边界时，把印版 ρ 乘 LB² 后的精确极限与 1/24 不同。不能以严格等式或渐近等价替代该近似。复杂度另逐项核验。"
+    },
+    {
+     "label": "Appendix A.3, quantitative convex-case approximation",
+     "why": "附录 A.3 两条 ⪅ 没有量词、统一乘性因子、加性余项或误差容差。系数在 K 随 B 的增长路径下会变化，强行赋为 ≤ 或同阶会改动所印的比较。第 15 页下一条迭代阶另写存在常数、阈值和边界。"
+    },
+    {
+     "label": "Abstract, average test accuracy improvement",
+     "why": "第 20 页图 7 提供训练停止法，与摘要的 22 个百分点对应。论文图未给五对被选准确率和停止回合，公开绘图程序对两组轨迹抽样并截断横轴。没有连续轮的完整损失和准确率，不能忠实给出这五个实测差值。"
+    },
+    {
+     "label": "Figure 1",
+     "why": "第 9 页图 1 在五种数据及多档标记者比例下对比损失。曲线有交叉，经验比较未指定回合窗、共同稳定性阈值或误差容差。给全时段严格不等式会把局部经验观察改成全称结论。"
+    },
+    {
+     "label": "Figure 2",
+     "why": "第 10 页图 2 的四个合成设置含不同的损失与梯度方差纵轴。作者描述难度及正 μ 有帮助，未定义共同损失阈值、比较轮数或相关统计；无法给出同一量纲的定量断言。"
+    },
+    {
+     "label": "Figure 4",
+     "why": "第 16 页图 4 第 1 排采用固定子采样，第 2 排调整 FedDANE 参与数。类似、较差和有发散趋势在图注没有共同判据，正文也不给梯度近似误差的逐轮值。把有限图解读作数学发散将改变结论。"
+    },
+    {
+     "label": "Figure 5",
+     "why": "第 19 页图 5 支持 IID 时不大影响表现的经验观察。四组的训练损失、测试准确率没有统一接近容差，两个指标也无合并标准。未提供每轮原始数据，不能指定忠实的误差界。"
+    },
+    {
+     "label": "Figure 6",
+     "why": "第 19 页图 6 的下排把四种统计异质性下的测试准确率加到图 2 的损失、方差比较。图注未给逐轮数据或同一统计阈值。只编码三个图例或以读图近似点代表整条实验曲线均遗漏经验结论。"
+    },
+    {
+     "label": "Figure 8",
+     "why": "第 20 页图 8 用五组现实或合成数据比较无人被丢弃时的梯度方差。未规定跨面板相关指标、对齐回合或估计容差；从有限曲线外推出方差和表现之间的全称关系会改写观测。"
+    },
+    {
+     "label": "Figure 9",
+     "why": "第 21 页图 9 固定 E=1 比较训练损失。曲线有交叉，原文缺少比较窗和“优于”的量化规则。正文把标记者的轮数写作 [1,E]，公开实现使用半开随机区间，E=1 时无法由该发布代码重跑相同协议。"
+    },
+    {
+     "label": "Figure 10",
+     "why": "第 21 页图 10 固定 E=1 比较测试准确率，未给统一比较回合、数值容差、逐轮原始准确率或重复试验误差。图 9 的本地轮数复现缺口同样影响这组曲线。"
+    },
+    {
+     "label": "Figure 12",
+     "why": "第 22 页图 12 把两种采样放在相同本地训练量下比较，展示损失、测试准确率、方差。论文不指定如何联合排序三项、比较回合或“稍好”“更稳定”的阈值。只能保留经验图，不能补出定量判据。"
+    },
+    {
+     "label": "Figure 3, reported empirical effect",
+     "why": "图 3 的经验效果来自两个有限损失轨迹。作者未定义“works well”需要达到的损失、上限回合或与固定 μ 的容许差。预设阈值会添加原文没有的判断标准。"
+    },
+    {
+     "label": "Figure 11, reported empirical effect",
+     "why": "图 11 的经验效果涉及四组数据。固定 μ 对照的选择与“works well”判据无共同度量，逐轮自适应 μ 也未随图发布，其初值和更新规则已单独写入 Lean。"
+    },
+    {
+     "label": "Appendix C.1, sample counts on synthetic devices",
+     "why": "附录 C.1 说明设备样本数遵循幂律，但原页未给离散分布的指数、支撑或截断，已公开实现的对数正态取样也不能自动说明论文所用原始样本。任取一个指数或计数分布会改写该经验生成说明。"
+    },
+    {
+     "label": "Remark 5 lead-in, sufficiency",
+     "why": "第 6 页 Remark 5 前的引导句称将给出充分且非必要的条件，同一页随后只列出 Remark 5 的必要条件。会议刊本保留相同文字，未给出能确定引导句指代的另组条件。若径直把 Remark 5 的两个必要条件倒过来，原六项 ρ 下有反例。必要式由同页 T15 收录，原引导句保持为独立说明。"
+    },
+    {
+     "label": "Corollary 9",
+     "why": "第 7 页 Corollary 9 左端对整个设备集合 Sₜ 的抽样取期望，右端系数又取该随机 Sₜ 上的最大 γ。核对 v5 第 7 页、正式刊本与第 13–14 页 Appendix A.1，均未说明应对右端另取期望，还是先条件于最大值。把右端对每个正概率样本读为全称、两端同取期望，或把抽中设备最大值改成所有设备最大值会得到不同的数学式。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -573152,6 +573241,1074 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3728.claim_1": {
+   "id": "A3728.claim_1",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (1), global objective",
+   "original": "\\begin{align}\n\\label{eq:obj}\n\\min_w~f(w) = \\sum_{k=1}^N p_k F_k(w)= \\mathbb{E}_k [F_k(w)],\n\\end{align}\nwhere $N$ is the number of devices, $p_k$ $\\geq$ $0$, and $\\sum_k p_k$=$1$. In general, the local objectives measure the local empirical risk over possibly differing data distributions $\\mathcal{D}_k$, i.e., $F_k(w) \\eqdef \\E{x_k \\sim \\mathcal{D}_k}{f_k(w;x_k)}$, with $n_k$ samples available at each device $k$. Hence, we can set $p_k$=$\\frac{n_k}{n}$, where $n$= $\\sum_k n_k$ is the total number of data points. In this work, we consider $F_k(w)$ to be possibly non-convex.",
+   "plain": "按设备样本数归一化的权重确实非负且总和为 1。有限本地损失取算术均值时，全局加权经验风险等于合并样本的均值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_2": {
+   "id": "A3728.claim_2",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Definition 1",
+   "original": "\\begin{definition}[$\\gamma$-inexact solution]\\label{def: inexactness}\nFor a function $h(w; w_0) = F(w) + \\frac{\\mu}{2}\\|w-w_0\\|^2$, and $\\gamma\\in [0,1]$, we say $w^*$ is a $\\gamma$-inexact solution of $\\min_w h(w; w_0)$\nif \n$\\|\\nabla h(w^*; w_0)\\| \\leq \\gamma \\|\\nabla h(w_0; w_0)\\|$, where $\\nabla h(w; w_0) = \\nabla F(w) + \\mu (w-w_0)$.\nNote that a smaller $\\gamma$ corresponds to higher accuracy.\n\\end{definition}",
+   "plain": "在参考点 z 上建立近端目标的 Fréchet 导数。比较候选 x 与参考点的梯度范数，保留 0≤γ≤1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_3": {
+   "id": "A3728.claim_3",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Algorithm 1",
+   "original": "\\begin{algorithm}[h]\n    \\begin{algorithmic}\n\t\\caption{Federated Averaging (\\fedavg)}\n\t\\label{alg:FEDAVG}\n\t\\STATE {\\bf Input:}  $K$, $T$, $\\eta$, $E$, $w^0$, $N$, $p_k$, $k=1,\\cdots, N$\n\t\\FOR  {$t=0, \\cdots, T-1$}\n\t\t\\STATE Server selects a subset $S_t$ of $K$ devices at random (each device $k$ is chosen with probability $p_k$)\n\t\t\\STATE Server sends $w^t$ to all chosen devices \n\t\t\\STATE Each device $k \\in S_t$ updates $w^t$ for $E$ epochs of SGD on $F_k$ with step-size $\\eta$ to obtain $w_k^{t+1}$\n\t\t\\STATE Each device $k \\in S_t$ sends $w_k^{t+1}$ back to the server\n\t\t\\STATE Server aggregates the $w$'s as {\\small$w^{t+1} = \\frac{1}{K}\\sum_{k \\in S_t} w_k^{t+1}$}\n\t\\ENDFOR\n\t\\end{algorithmic}\n\\end{algorithm}",
+   "plain": "算法 1 完整从 w⁰ 运行 T 轮。每轮对正 K 元设备 Finset 使用随机律，pₖ 等于给定该集合后均匀取一个入选设备的无条件边缘概率。结合原文平均更新及附录对加权均值的依赖确定归一化。客户端用相同正学习率及 E 轮按印版选批本地 SGD，再把服务器等权平均传给下一轮。附注区分字面包含概率读法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_4": {
+   "id": "A3728.claim_4",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Definition 2",
+   "original": "\\begin{definition}[$\\gamma_k^t$-inexact solution]\\label{def: variable_inexactness}\nFor a function $h_k(w; w_t) = F_k(w) + \\frac{\\mu}{2}\\|w-w_t\\|^2$, and $\\gamma\\in [0,1]$, we say $w^*$ is a $\\gamma_k^t$-inexact solution of $\\min_w h_k(w; w_t)$\nif $\\|\\nabla h_k(w^*; w_t)\\| \\leq \\gamma_k^t \\|\\nabla h_k(w_t; w_t)\\|$, where $\\nabla h_k(w; w_t) = \\nabla F_k(w) + \\mu (w-w_t)$.\nNote that a smaller $\\gamma_k^t$ corresponds to higher accuracy.\n\\end{definition}",
+   "plain": "近端残差在每个设备 i 和轮次 t 分别采用 γ t i。函数在所有点的可微性和参考点前提齐全。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_5": {
+   "id": "A3728.claim_5",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Algorithm 2",
+   "original": "\\begin{algorithm}[h]\n\t\\begin{algorithmic}\n\t\t\\caption{\\fedprox (Proposed Framework)}\n\t\t\\label{alg:FEDPROX}\t\n\t\t\\STATE {\\bf Input:}  $K$, $T$, $\\mu$, $\\gamma$, $w^0$, $N$, $p_k$, $k=1,\\cdots, N$\n\t\t\\FOR  {$t=0, \\cdots, T-1$}\n\t\t\t\\STATE Server selects a subset $S_t$ of $K$ devices at random (each device $k$ is chosen with probability $p_k$)\n\t\t\t\\STATE Server sends $w^t$ to all chosen devices\n\t\t\t\\STATE Each chosen device $k \\in S_t$ finds a $w_k^{t+1}$ which is a $\\gamma_k^t$-inexact minimizer of:\n\t\t\t$w_k^{t+1} \\approx \\arg\\min_w~h_k(w; ~w^{t}) = F_k(w) + \\frac{\\mu}{2}\\|w-w^{t}\\|^2$\n\t\t\t\\STATE Each device $k \\in S_t$ sends $w_k^{t+1}$ back to the server\n\t\t\t\\STATE Server aggregates the $w$'s as\n\t\t\t{\\small$w^{t+1} = \\frac{1}{K} \\sum_{k \\in S_t} w_k^{t+1}$}\n\t\t\\ENDFOR\n\t\\end{algorithmic}\n\\end{algorithm}",
+   "plain": "算法 2 对同一条件抽样架构的 T 轮依次从 w⁰ 发送全局参数、在选中的客户端各自求当前近端目标的 γₖᵗ 精度解，并作 1/K 等权平均进入下一轮。保留逐设备逐轮精度、抽样归一化、约定的本地目标及算出的下一轮状态。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_6": {
+   "id": "A3728.claim_6",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Proximal convexification",
+   "original": "In our experiments (Section~\\ref{sec:exps}), we demonstrate that tolerating partial work is beneficial in the presence of systems heterogeneity and our modified local subproblem in \\fedprox results in more robust and stable convergence compared to vanilla \\fedavg for heterogeneous datasets. In Section~\\ref{sec:conv_analysis}, we also see that the usage of the proximal term makes \\fedprox more amenable to theoretical analysis (i.e., the local objective may be more well-behaved). In particular, if $\\mu$ is chosen accordingly, the Hessian of $h_k$ may be positive semi-definite. Hence, when $F_k$ is non-convex, $h_k$ will be convex, and when $F_k$ is convex, it becomes $\\mu$-strongly convex.",
+   "plain": "保持 Hessian 下界与 μ 的关系。第一项允许原局部函数非凸。凸局部函数的第二项保留 μ 强凸和完整两点线段条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需在同一近端目标上从 Hessian 正半定给出全线段凸性，并核验凸局部目标加入二次项的 μ 强凸形式。"
+  },
+  "A3728.claim_7": {
+   "id": "A3728.claim_7",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "FedAvg as a FedProx special case",
+   "original": "{Finally, we note that since \\fedprox makes only lightweight modifications to \\fedavg, this allows us to reason about the behavior of the widely-used \\fedavg method, and enables easy integration of \\fedprox into existing packages/systems, such as TensorFlow Federated and LEAF~\\cite{TFF, caldas2018leaf}. In particular, we note that \\fedavg is a special case of \\fedprox with (1) $\\mu=0$, (2) the local solver specifically chosen to be SGD, and (3) a constant $\\gamma$ (corresponding to the number of local epochs) across devices and updating rounds (i.e., no notion of systems heterogeneity). \\fedprox is in fact much more general in this regard, as it allows for partial work to be performed across devices and any local (possibly non-iterative) solver to be used on each device.}",
+   "plain": "同一非空随机 K 子集、相同 SGD 小批次、相同步长与本地轮数。固定同一个 γ，相关轮与设备的实际 SGD 输出满足 FedProx 的精度。零近端项使相同局部更新与全部服务器状态一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_8": {
+   "id": "A3728.claim_8",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Definition 3",
+   "original": "\\begin{definition}[$B$-local dissimilarity]\\label{def: similarity}\nThe local functions $F_k$ are $B$-locally dissimilar at $w$ if ${\\E{k}{\\|\\nabla F_k(w)\\|^2}}\\! \\leq\\!{\\|\\nabla f(w)\\|^2}B^2$. We further define $B(w)\\!=\\! \\sqrt{\\frac{\\E{k}{\\|\\nabla F_k(w)\\|^2}}{\\|\\nabla f(w)\\|^2}}$ for\\footnote{As an exception we define $B(w)=1$ when $\\E{k}{\\|\\nabla F_k(w)\\|^2}=\\|\\nabla f(w)\\|^2$, i.e. $w$ is a stationary solution that all the local functions $F_k$ agree on.} $\\|\\nabla f(w)\\|\\!\\neq\\!0$. \n\\end{definition}",
+   "plain": "用非负平方根系数 B，逐点逐设备按权求平方范数，与均值梯度平方相乘比较。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_9": {
+   "id": "A3728.claim_9",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Definition 3 footnote, stationary equality",
+   "original": "The local functions $F_k$ are $B$-locally dissimilar at $w$ if ${\\E{k}{\\|\\nabla F_k(w)\\|^2}}\\! \\leq\\!{\\|\\nabla f(w)\\|^2}B^2$. We further define $B(w)\\!=\\! \\sqrt{\\frac{\\E{k}{\\|\\nabla F_k(w)\\|^2}}{\\|\\nabla f(w)\\|^2}}$ for\\footnote{As an exception we define $B(w)=1$ when $\\E{k}{\\|\\nabla F_k(w)\\|^2}=\\|\\nabla f(w)\\|^2$, i.e. $w$ is a stationary solution that all the local functions $F_k$ agree on.} $\\|\\nabla f(w)\\|\\!\\neq\\!0$.",
+   "plain": "第 5 页脚注规定加权的两个平方量相等时 B(w)=1；非零全局梯度按照该比值的平方根。保留印刷定义对零的例外。相等不蕴涵驻点的实例作为脚注解释的独立辅助核验，主命题保持定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_10": {
+   "id": "A3728.claim_10",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Identical objectives give dissimilarity one",
+   "original": "As a sanity check, when all the local functions are the same, we have $B(w) = 1$ for all $w$.",
+   "plain": "相同梯度使二阶矩等于均值平方。脚注分支同时覆盖共同平稳及共同非平稳情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_12": {
+   "id": "A3728.claim_12",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Lower bound on dissimilarity",
+   "original": "However, in the federated setting, the data distributions are often heterogeneous and $B >1$ due to sampling discrepancies even if the samples are assumed to be IID. Let us also consider the case where $F_k\\left(\\cdot\\right)$'s are associated with empirical risk objectives. If the samples on all the devices are homogeneous, i.e., they are sampled in an IID fashion, then as $\\min_k~n_k$ $\\to \\infty$, it follows that $B(w) \\to 1$ for every $w$ as all the local functions converge to the same expected risk function in the large sample limit.  Thus, $B(w) \\geq 1$ and the larger the value of $B(w)$, the larger is the dissimilarity among the local functions.",
+   "plain": "逐点量化。B(w) 有定义时按脚注或平方根定义，Jensen 给出 B(w)≥1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_13": {
+   "id": "A3728.claim_13",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Assumption 1",
+   "original": "\\begin{assumption}[Bounded dissimilarity]\\label{assumption: 1}\nFor some $\\epsilon>0$, there exists a $B_\\epsilon$ such that for all the points $w\\in \\mathcal{S}_\\epsilon^c = \\{w~|~\\|\\nabla f(w)\\|^{2}> \\epsilon\\}$, $B(w)\\leq B_\\epsilon$.\n\\end{assumption}",
+   "plain": "严格阈值 ε<‖∇f(w)‖²。存在同一有限 Bε 覆盖全部达阈值的点，零梯度不产生除零见证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_14": {
+   "id": "A3728.claim_14",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4",
+   "original": "\\begin{theorem}[Non-convex \\fedprox convergence: $B$-local dissimilarity]\\label{lemma: decrease_0}\nLet Assumption~\\ref{assumption: 1} hold.\nAssume the functions $F_k$ are non-convex, $L$-Lipschitz smooth, and there exists $L_- > 0$, such that $\\nabla^2 F_k\\succeq -L_- \\mathbf{I}$, with $\\bar{\\mu} \\eqdef \\mu-L_->0$. Suppose that $w^t$ is not a stationary solution and the local functions $F_k$ are $B$-dissimilar, i.e. $B(w^t)\\leq B$. If $\\mu$, $K$, and $\\gamma$ in Algorithm \\ref{alg:FEDPROX} are chosen such that\n\\medmuskip=1mu\n\\thinmuskip=1mu\n\\thickmuskip=1mu\n\\begin{align*}\n&\\rho = \\left(\\frac{1}{\\mu} - \\frac{\\gamma B}{\\mu}-\\frac{B(1+\\gamma)\\sqrt{2}}{\\bar{\\mu}\\sqrt{K}} - \\frac{LB(1+\\gamma)}{\\bar{\\mu}\\mu} \\right.\\nonumber \\\\& \\left.- \\frac{L(1+\\gamma)^2B^2}{2\\bar{\\mu}^2} - \\frac{LB^2(1+\\gamma)^2}{\\bar{\\mu}^2 K}\\bigg({2\\sqrt{2K}+2}\\bigg) \\right)>0 ,\n\\end{align*}\n%\nthen at iteration $t$ of Algorithm \\ref{alg:FEDPROX}, we have the following expected decrease in the global objective: $$\\E{S_t}{f(w^{t+1})} \\leq f(w^{t}) - \\rho \\|\\nabla f(w^t)\\|^2,$$ where $S_t$ is the set of $K$ devices chosen at iteration $t$.\n\\end{theorem}",
+   "plain": "第 6 页六项 ρ 原样。基于局部 Hessian、平滑性、同一误差界和全局梯度非零，直接取 Taylor 上界再用边缘概率与凸性，给出原期望下降。证明未使用附录的 1/K 上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_15": {
+   "id": "A3728.claim_15",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 5",
+   "original": "\\begin{remark}\nFor $\\rho$ in Theorem \\ref{lemma: decrease_0} to be positive, we need $\\gamma B<1$ and $\\tfrac{B}{\\sqrt{K}}<1$.\nThese conditions help to quantify the trade-off between dissimilarity (B) and the algorithm parameters ($\\gamma$, $K$). \n\\end{remark}",
+   "plain": "按 Remark 5 本体检验正 ρ 的必要条件，保留两处严格不等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_17": {
+   "id": "A3728.claim_17",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6",
+   "original": "\\begin{theorem}[Convergence rate: \\fedprox]\\label{coro: conv_FEDPROX}\nGiven some $\\epsilon>0$, assume that for $B\\geq B_\\epsilon$, $\\mu$, $\\gamma$, and $K$ the assumptions of Theorem \\ref{lemma: decrease_0} hold at each iteration of \\fedprox. Moreover, $f(w^0)-f^* = \\Delta$. Then, after $T = O(\\frac{\\Delta}{\\rho \\epsilon})$ iterations of \\fedprox, we have $\\frac{1}{T}\\sum_{t=0}^{T-1}\\E{}{\\|\\nabla f(w^t)\\|^2} \\leq \\epsilon$.\n\\end{theorem}",
+   "plain": "实际 FedProx 随机迭代的每个正概率状态满足 Theorem 4，保持 Bε≤B、原六项 ρ、目标下确界和初始差。通过条件期望的塔式法则与有限望远镜求和得到 T 次迭代的期望梯度平方平均，保留取整的 T 并给出所需量级域中的统一常数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_19": {
+   "id": "A3728.claim_19",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 8",
+   "original": "\\begin{remark}[Comparison with SGD]\n\\label{rem:sgd}\nWe note that \\fedprox achieves the same asymptotic convergence guarantee as SGD: Under the bounded variance assumption, for small $\\epsilon$, if we replace $B_\\epsilon$ with its upper-bound in Corollary \\ref{coro: bounded_var_sim} and choose $\\mu$ large enough, the iteration complexity of \\fedprox when the subproblems are solved exactly and $F_k(\\cdot)$'s are convex is $O(\\frac{L\\Delta}{\\epsilon} + \\frac{L\\Delta\\sigma^2}{\\epsilon^2})$, the same as SGD \\cite{ghadimi2013stochastic}.\n\\end{remark}",
+   "plain": "凸、精确子问题、逐点方差界。正阈值 ε 足够小时选择足够大的 μ，对实际 FedProx 轨迹保持两项复杂度和全期望梯度平方。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "每轮期望漂移和方差预算另有 Lean 算术证据，尚需在实际局部精确求解的完整轨迹上接通两项迭代阶。"
+  },
+  "A3728.claim_21": {
+   "id": "A3728.claim_21",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 10",
+   "original": "\\begin{corollary}[Bounded variance equivalence]\\label{coro: bounded_var_sim}\nLet Assumption~\\ref{assumption: 1} hold.\nThen, in the case of bounded variance, i.e., $\\E{k}{\\|\\nabla F_k(w) - \\nabla f(w)\\|^2}\\leq \\sigma^2$, for any $\\epsilon>0$ it follows that $B_\\epsilon \\leq \\sqrt{1+\\frac{\\sigma^2}{\\epsilon}}$.\n\\end{corollary}",
+   "plain": "对每个正 ε，依据 Appendix A.2 的构造选一个对所有达严格阈值的 w 通用的 Bε，使其不超过 √(1+σ²/ε)。保留欧氏空间任意维度、实际局部梯度及方差界。允许更大的任意见证不属于这条结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_22": {
+   "id": "A3728.claim_22",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 11",
+   "original": "\\begin{theorem}[Non-convex \\fedprox convergence: Bounded variance]\\label{lemma: decrease_1}\nLet the assertions of Theorem \\ref{lemma: decrease_0} hold. In addition, let the iterate $w^{t}$ be such that $\\left\\|\\nabla f(w^{t})\\right\\|^{2}\\geq\\epsilon$, and let $\\E{k}{\\|\\nabla F_k(w) - \\nabla f(w)\\|^2}\\leq \\sigma^2$ hold instead of the dissimilarity condition.\nIf $\\mu$, $K$ and $\\gamma$ in Algorithm \\ref{alg:FEDPROX} are chosen such that\n\\medmuskip=0mu\n\\thinmuskip=0mu\n\\thickmuskip=0mu\n\\begin{align*}\n&\\rho = \\left(\\frac{1}{\\mu} - \\left(\\frac{\\gamma }{\\mu}+\\frac{(1+\\gamma)\\sqrt{2}}{\\bar{\\mu}\\sqrt{K}} + \\frac{L(1+\\gamma)}{\\bar{\\mu}\\mu}\\right)\\sqrt{1+\\frac{\\sigma^2}{\\epsilon}} \\right.\\nonumber \\left.- \\left(\\frac{L(1+\\gamma)^2}{2\\bar{\\mu}^2} + \\frac{L(1+\\gamma)^2}{\\bar{\\mu}^2 K}\\bigg({2\\sqrt{2K}+2}\\bigg)\\right)\\left(1+\\frac{\\sigma^2}{\\epsilon}\\right) \\right)>0, \\label{eq: rho2}\n\\end{align*}\nthen at iteration $t$ of Algorithm \\ref{alg:FEDPROX}, we have the following expected decrease in the global objective: \n$$\\E{S_t}{ f(w^{t+1})} \\leq f(w^{t}) - \\rho \\|\\nabla f(w^t)\\|^2 \\,,$$ where $S_t$ is the set of $K$ devices chosen at iteration $t$.\n\\end{theorem}",
+   "plain": "Theorem 11 的梯度平方闭阈值和逐点方差界代替局部不相似条件。保留 μ、K、γ 和六项系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_23": {
+   "id": "A3728.claim_23",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Section 5.3, variance lower bound",
+   "original": "In particular, we track the variance of gradients on each device, $E_k[\\|\\nabla F_k(w) - \\nabla f(w)\\|^2]$, which is lower bounded by $B_\\epsilon$ (see Bounded Variance Equivalence Corollary \\ref{coro: bounded_var_sim}).",
+   "plain": "第 10 页 §5.3.3 的方差下界方向照印。相同且恒为 1 的两个梯度使方差为 0，仍符合 Bε=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "refute_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_24": {
+   "id": "A3728.claim_24",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.1, local residual relation",
+   "original": "Using our notion of $\\gamma$-inexactness for each local solver (Definition~\\ref{def: inexactness}), we can define $e_k^{t+1}$ such that:\n\t{\\small\\begin{align}\n\t\t&\\nabla F_k(w_k^{t+1}) + \\mu (w_k^{t+1}-w^{t}) - e_k^{t+1} = 0,\\nonumber\\\\ &\\|e_k^{t+1}\\|\\leq \\gamma \\|\\nabla F_k(w^{t})\\| \\, .\n\t\t\\end{align}}",
+   "plain": "残差是近端梯度。按逐客户端的原残差等式、原基点和范数界读回。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_25": {
+   "id": "A3728.claim_25",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.1, expected update identity",
+   "original": "\\noindent Now let us define $\\bar{w}^{t+1} = \\E{k}{w_k^{t+1}}$. Based on this definition, we know\n\t{\\small\\begin{align}\n\t\t\\bar{w}^{t+1} - w^t = \\frac{-1}{\\mu} \\E{k}{\\nabla F_k(w_k^{t+1})} + \\frac{1}{\\mu}\\E{k}{e_k^{t+1}}.\n\t\t\\end{align}}",
+   "plain": "以相同设备权重对局部一阶等式取期望，保留负梯度项、正残差项和原 μ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_26": {
+   "id": "A3728.claim_26",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.1, distance to exact proximal minimizer",
+   "original": "\\noindent Let us define $\\bar{\\mu} = \\mu - L_->0$ and $\\hat{w}_k^{t+1} = \\arg\\min_w~h_k(w; w^{t})$. Then, due to the $\\bar{\\mu}$-strong convexity of $h_k$, we have\n\t{\\small\\begin{align}\n\t\t\\|\\hat{w}_k^{t+1}-w_k^{t+1}\\|\\leq \\frac{\\gamma}{\\bar{\\mu}}\\|\\nabla F_k(w^t)\\|.\n\t\t\\end{align}}\n\tNote that once again, due to the $\\bar{\\mu}$-strong convexity of $h_k$, we know that $\\|\\hat{w}_k^{t+1}- w^t\\|\\leq \\frac{1}{\\bar{\\mu}}\\|\\nabla F_k(w^t)\\|$. Now we can use the triangle inequality to get",
+   "plain": "同一近端目标比精确驻点与候选、精确驻点与参考点，分别用 γ/(μ−L₋) 与 1/(μ−L₋)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_27": {
+   "id": "A3728.claim_27",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.1, local displacement bound",
+   "original": "Note that once again, due to the $\\bar{\\mu}$-strong convexity of $h_k$, we know that $\\|\\hat{w}_k^{t+1}- w^t\\|\\leq \\frac{1}{\\bar{\\mu}}\\|\\nabla F_k(w^t)\\|$. Now we can use the triangle inequality to get \n\t{\\small\\begin{align}\n\t\t\\|w_k^{t+1}-w^{t}\\|\\leq \\frac{1+\\gamma}{\\bar{\\mu}}\\|\\nabla F_k(w^{t})\\|. \\label{eq: bound_0}\n\t\t\\end{align}}",
+   "plain": "从强单调性核验候选离参考点的界，保留误差系数和近端曲率正值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_28": {
+   "id": "A3728.claim_28",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.1, expected displacement bound",
+   "original": "Therefore,\n\t{\\small\\begin{align}\n\t\t&\\|\\bar{w}^{t+1}-w^{t}\\| \\leq \\E{k}{ \\|w_k^{t+1}-w^{t}\\|} \\leq \\frac{1+\\gamma}{\\bar{\\mu}}\\E{k}{\\|\\nabla F_k(w^{t})\\|}\\nonumber \\leq \\frac{1+\\gamma}{\\bar{\\mu}}\\sqrt{\\E{k}{\\|\\nabla F_k(w^{t})\\|^2}}\\leq \\frac{B(1+\\gamma)}{\\bar{\\mu}}\\|\\nabla f(w^{t})\\|,\\label{eq: bound1}\n\t\t\\end{align}}",
+   "plain": "原页逐客户端位移、范数期望、均方根和 B 处的四段链，使用同一权重。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_29": {
+   "id": "A3728.claim_29",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.1, gradient mismatch bound",
+   "original": "Now let us define $M_{t+1}$ such that {\\small$\\bar{w}^{t+1}-w^t = \\frac{-1}{\\mu} \\big( \\nabla f(w^t) + M_{t+1}\\big)$}, i.e.\n$M_{t+1} = \\E{k}{\\nabla F_k(w_k^{t+1})-\\nabla F_k(w^t)-e_k^{t+1}}$.\n\tWe can bound $\\|M_{t+1}\\|$:\n\t{\\small\\begin{align}\n\t\t\\|M_{t+1}\\| & \\leq \\E{k}{L\\|w_k^{t+1} - w_k^t\\| + \\|e_k^{t+1}\\|}\\le\\Bigg(\\frac{L(1+\\gamma)}{\\bar{\\mu}}+ \\gamma\\Bigg)\\times\\E{k}{ \\|\\nabla F_k(w^t)\\|}  \\leq \\Bigg(\\frac{L(1+\\gamma)}{\\bar{\\mu}}+ \\gamma\\Bigg)B\\|\\nabla f(w^t)\\| \\, ,\n\t\t\\end{align}}\n\twhere the last inequality is also due to bounded dissimilarity assumption.",
+   "plain": "照印保留 wₖᵗ、原残差、均值更新式及所有三段不等式。任意维度。Lean 在一维用合规的局部位移与精度证明第一段可失败，同页若用 wᵗ 取代 wₖᵗ 得到的校勘另有依据。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "refute_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_30": {
+   "id": "A3728.claim_30",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.1, smooth descent for full mean",
+   "original": "Based on the L-Lipschitz smoothness of $f$ and Taylor expansion, we have\n\t{\\small\\begin{align}\n\t\t&f(\\bar{w}^{t+1})\\leq f(w^t) + \\langle \\nabla f(w^t), \\bar{w}^{t+1}-w^t\\rangle + \\frac{L}{2}\\|\\bar{w}^{t+1}-w^t\\|^2\\nonumber\\\\\n\t\t&\\leq f(w^t) -\\frac{1}{\\mu} \\|\\nabla f(w^t)\\|^2 -\\frac{1}{\\mu} \\langle\\nabla f(w^t), M_{t+1}\\rangle \\nonumber+ \\frac{L(1+\\gamma)^2B^2}{2\\bar{\\mu}^2}\\|\\nabla f(w^t)\\|^2\n\t\t\\nonumber \\\\\n\t\t&\\leq f(w^t)-\\left(\\frac{1-\\gamma B}{\\mu} - \\frac{LB(1+\\gamma)}{\\bar{\\mu}\\mu} - \\frac{L(1+\\gamma)^2B^2}{2\\bar{\\mu}^2} \\right)\\times\\|\\nabla f(w^t)\\|^2.\\label{eq: bound3}\n\t\t\\end{align}}",
+   "plain": "将原页 Taylor 线性项、误差项 M、二次余项与最后的下降系数逐级列出。此处对象为所有设备的加权更新均值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "平滑 Taylor 项已核验，尚需把原附录中的 M 及其余两段不等式连成同一 Lean 证明。"
+  },
+  "A3728.claim_31": {
+   "id": "A3728.claim_31",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.1, local Lipschitz bound",
+   "original": "From the above inequality it follows that if we set the penalty parameter $\\mu$ large enough, we can get a decrease in the objective value of $f(\\bar{w}^{t+1})-f(w^{t})$ which is proportional to $\\|\\nabla f(w^t)\\|^2$. However, this is not the way that the algorithm works. In the algorithm, we only use $K$ devices that are chosen randomly to approximate $\\bar{w}^t$. So, in order to find the $\\E{}{ f(w^{t+1})}$, we use local Lipschitz continuity of the function $f$.\n\t{\\small\\begin{align}\n\t\tf(w^{t+1}) \\leq f(\\bar{w}^{t+1}) + L_0 \\|w^{t+1}-\\bar{w}^{t+1}\\|, \\label{eq: bound5}\n\t\t\\end{align}}\n\twhere $L_0$ is the local Lipschitz continuity constant of function $f$ and we have\n\t{\\small\\begin{align}\n\t\t&L_0\\leq \\|\\nabla f(w^{t})\\| + L\\max(\\|\\bar{w}^{t+1}-w^{t}\\|, \\|w^{t+1}-w^{t}\\|)\\nonumber \\leq\\|\\nabla f(w^{t})\\| + L(\\|\\bar{w}^{t+1}-w^{t}\\|+ \\|w^{t+1}-w^{t}\\|).\n\t\t\\end{align}}",
+   "plain": "保留线段两端和参考点，从局部 Lipschitz 常数到最大值上界、两范数和上界的原链。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚需沿连接参考更新与抽样更新的整条线段，用精确 Lipschitz 梯度和均值值定理建立这个局部常数。"
+  },
+  "A3728.claim_32": {
+   "id": "A3728.claim_32",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.1, expected loss comparison",
+   "original": "Therefore, if we take expectation with respect to the choice of devices in round $t$ we need to bound\n\t{\\small\\begin{align}\n\t\t\\E{S_t}{f(w^{t+1})} \\leq f(\\bar{w}^{t+1}) + Q_{t},\\label{eq: bound2}\n\t\t\\end{align}}\n\twhere $Q_t = \\E{S_t}{L_0 \\|w^{t+1}-\\bar{w}^{t+1}\\|}$. Note that the expectation is taken over the random choice of devices to update.\n\t{\\small\\begin{align}\n\t\tQ_t &\\leq \\bE_{S_t}\\bigg[\\bigg(\\|\\nabla f(w^{t})\\| + L(\\|\\bar{w}^{t+1}-w^{t}\\|+ \\|w^{t+1}-w^{t}\\|)\\bigg)\\times\\|w^{t+1}-\\bar{w}^{t+1}\\|\\bigg] \\nonumber\\\\\n\t\t&\\leq \\bigg(\\|\\nabla f(w^{t})\\| + L\\|\\bar{w}^{t+1}-w^{t}\\|\\bigg)\\E{S_t}{ \\|w^{t+1}-\\bar{w}^{t+1}\\|}+ L\\E{S_t}{\\|w^{t+1}-w^{t}\\|\\cdot\\|w^{t+1}-\\bar{w}^{t+1}\\|}\\nonumber\\\\\n\t\t&\\leq \\bigg(\\|\\nabla f(w^{t})\\| + 2L\\|\\bar{w}^{t+1}-w^{t}\\|\\bigg)\\E{S_t}{ \\|w^{t+1}-\\bar{w}^{t+1}\\|}+ L\\E{S_t}{\\|w^{t+1}-\\bar{w}^{t+1}\\|^2} \\label{eq: S_t}\n\t\t\\end{align}}",
+   "plain": "以参考点的梯度范数 G 和两类位移界读回第 13 页的 Q 定义、期望目标和两个矩项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_33": {
+   "id": "A3728.claim_33",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.1, first moment bound",
+   "original": "From \\eqref{eq: bound1}, we have that $\\|\\bar{w}^{t+1}-w^{t}\\|\\leq \\frac{B(1+\\gamma)}{\\bar{\\mu}} \\|\\nabla f(w^{t})\\|$. Moreover,\n\t{\\small\\begin{align}\n\t\t\\E{S_t}{\\|w^{t+1}-\\bar{w}^{t+1}\\|}\\leq \\sqrt{\\E{S_t}{\\|w^{t+1}-\\bar{w}^{t+1}\\|^2}}\n\t\t\\end{align}}",
+   "plain": "原页对选样偏移的第一矩和二阶矩平方根比较，非均匀权重同样适用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_34": {
+   "id": "A3728.claim_34",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.1, subsampling variance bound",
+   "original": "and\n\t{\\small\\begin{align}\n\t\t&\\E{S_t}{\\|w^{t+1}-\\bar{w}^{t+1}\\|^2}\\leq \\frac{1}{K}\\E{k}{\\|w_k^{t+1}-\\bar{w}^{t+1}\\|^2}\\nonumber\\\\\n\t\t&\\leq\\frac{2}{K}\\E{k}{\\|w_k^{t+1}-w^{t}\\|^2}, ~~~\\text{(as $\\bar{w}^{t+1} = \\E{k}{w_k^{t+1}}$)}\\nonumber\\\\\n\t\t& \\leq \\frac{2}{K}\\frac{(1+\\gamma)^2}{\\bar{\\mu}^2}\\E{k}{\\|\\nabla F_k(w^t)\\|^2} ~~~~\\text{(from \\eqref{eq: bound_0})}\\nonumber\\\\\n\t\t& \\leq \\frac{2B^2}{K}\\frac{(1+\\gamma)^2}{\\bar{\\mu}^2}\\|\\nabla f(w^t)\\|^2,\n\t\t\\end{align}}\n\twhere the first inequality is a result of $K$ devices being chosen randomly to get $w^t$ and the last inequality is due to bounded dissimilarity assumption.",
+   "plain": "保留完整四段范数平方链、任意向量维度和真实无重复随机设备子集的联合律。原文只确定与设备权重相符的边缘。反例用各组两台设备同正同负的整组抽样，满足归一化边缘，证伪首段的 1/K。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "refute_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_35": {
+   "id": "A3728.claim_35",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.1, expected loss penalty coefficient",
+   "original": "If we replace these bounds in \\eqref{eq: S_t} we get\n\t{\\small\\begin{align}\n\t\tQ_t\\leq \\Bigg(\\frac{B(1+\\gamma)\\sqrt{2}}{\\bar{\\mu}\\sqrt{K}}+ \\frac{LB^2(1+\\gamma)^2}{\\bar{\\mu}^2 K}\\bigg({2\\sqrt{2K}+2}\\bigg)\\Bigg)\\|\\nabla f(w^{t})\\|^2 \\label{eq: bound4}\n\t\t\\end{align}}\n\tCombining \\eqref{eq: bound3}, \\eqref{eq: bound2}, \\eqref{eq: bound5} and \\eqref{eq: bound4} and using the notation $\\alpha = \\frac{1}{\\mu}$ we get\n\t{\\small\\begin{align*}\n\t\t&\\E{S_t}{f(w^{t+1})} \\leq f(w^{t}) - \\Bigg(\\frac{1}{\\mu} - \\frac{\\gamma B}{\\mu}-\\frac{B(1+\\gamma)\\sqrt{2}}{\\bar{\\mu}\\sqrt{K}} - \\frac{LB(1+\\gamma)}{\\bar{\\mu}\\mu}\\nonumber\\\\& - \\frac{L(1+\\gamma)^2B^2}{2\\bar{\\mu}^2} - \\frac{LB^2(1+\\gamma)^2}{\\bar{\\mu}^2 K}\\bigg({2\\sqrt{2K}+2}\\bigg) \\Bigg)\\|\\nabla f(w^t)\\|^2. \n\t\t\\end{align*}}",
+   "plain": "按印版仅核对由前面诸界推出的 Q 系数。第二矩输入保留为前提，其采样推导独立由附录上一项核验。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_36": {
+   "id": "A3728.claim_36",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.2, gradient variance identity",
+   "original": "\\paragraph{Proof.} We have,\n\\begin{align*}\n   &E_k[\\|\\nabla F_k(w) - \\nabla f(w)\\|^2]=E_k[\\|\\nabla F_k(w)\\|^{2}] - \\|\\nabla f(w)\\|^2\\leq \\sigma^2\\nonumber\\\\\n    &\\Rightarrow E_k[\\|\\nabla F_k(w)\\|^{2}] \\le \\sigma^2+\\|\\nabla f(w)\\|^2\\nonumber\\\\\n   &\\Rightarrow B_{\\epsilon}=\\sqrt{\\frac{E_k[\\|\\nabla F_k(w)\\|^{2}]}{\\|\\nabla f(w)\\|^2}} \\le \\sqrt{1+\\frac{\\sigma^2}{\\epsilon}}.\n\\end{align*}",
+   "plain": "按 A.2 展开中心化平方，并用加权均值的两处交叉项归并。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_38": {
+   "id": "A3728.claim_38",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix A.3, telescoped iteration complexity",
+   "original": "Note that the expectation in \\eqref{eq:final_step} is a conditional expectation conditioned on the previous iterate. Taking expectation of both sides, and telescoping, we have that the number of iterations to at least generate one solution with squared norm of gradient less than $\\epsilon$ is $O(\\frac{LB^2\\Delta}{\\epsilon})$.",
+   "plain": "第 15 页末句只核验由上一式所需统一正量级下降率推出的望远镜结论，保留实际凸 FedProx 精确轨迹、μ 可选、严格梯度阈值、有限迭代阶及正概率命中。上一式使用未定近似能否推出统一下降率，已在 T37 原样保留并逐条解释。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_51": {
+   "id": "A3728.claim_51",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Table 1",
+   "original": "\\begin{table}[h]\n\t\\begin{center}\n\t    \\vspace{-2mm}\n\t\t\\caption{Statistics of four real federated datasets.}\n\t\t\\vspace{0.15in}\n\t\t\\label{table: data}\n\t\t\\begin{tabular}{ lllll } \n\t\t\t\\toprule\n\t\t\t\\textbf{Dataset} & \\textbf{Devices} & \\textbf{Samples} & \n\t\t\t\\multicolumn{2}{l}{\\textbf{Samples/device}} \\\\\n\t\t\t\\cmidrule(l){4-5}\n\t\t\t& &  & mean & stdev \\\\\n\t\t\t\\hline\n\t\t\tMNIST & 1,000 & 69,035 & 69 & 106  \\\\\n\t\t\tFEMNIST  & 200 & 18,345 & 92 & 159 \\\\\n\t\t\tShakespeare & 143 & 517,106 & 3,616 & 6,808 \\\\\n\t\t\tSent140 & 772 &  40,783 & 53 & 32 \\\\\n\t\t\t\\bottomrule\n\t\t\\end{tabular}\n\t\\end{center}\n\t\\vspace{-2mm}",
+   "plain": "第 8 页逐格对应四个数据集的原印值。由总量复核四个显示均值的舍入一致性。标准差保留原表列值，缺逐设备日志作原样重算。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_54": {
+   "id": "A3728.claim_54",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 3",
+   "original": "\\caption{Effectiveness of setting $\\mu$ adaptively based on the current model performance. We increase $\\mu$ by 0.1 whenever the loss increases and decreases it by 0.1 whenever the loss decreases for 5 consecutive rounds. We initialize $\\mu$ to 1 for Synthetic IID (in order to be adversarial to our methods), and initialize $\\mu$ to 0 for Synthetic (1,1).",
+   "plain": "仅忠实陈述图 3 的初值与两条变化规则。loss 上升增加 1/10，连续五轮严格下降降低 1/10。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_54",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_58": {
+   "id": "A3728.claim_58",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 7, stopping protocol for FedAvg and FedProx",
+   "original": "In Figure \\ref{fig:accuracy_full_e20}, we show the testing accuracy associated with the experiments described in Figure \\ref{fig:loss_all_e20}. We calculate the accuracy improvement numbers by identifying the accuracies of \\fedprox and \\fedavg when they have either converged, started to diverge, or run sufficient number of rounds (e.g., 1000 rounds), whichever comes earlier. We consider the methods to converge when the loss difference in two consecutive rounds $|f_t-f_{t-1}|$ is smaller than 0.0001, and consider the methods to diverge when we see $f_{t}-f_{t-10}$ greater than 1.",
+   "plain": "第 20 页 Figure 7 正文停止规则明确标记 FedAvg、FedProx，对两者各自选择相邻损失差低于阈值、十轮差大于阈值或预选上限中最早事件，再以测试准确率作差。五组实验的 22 个百分点经验结果在 T50 另行处理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_58",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_62": {
+   "id": "A3728.claim_62",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 11",
+   "original": "\\caption{Full results of choosing $\\mu$ adaptively on all the synthetic datasets. We increase $\\mu$ by 0.1 whenever the loss increases and decreases it by 0.1 whenever the loss decreases for 5 consecutive rounds. We initialize $\\mu$ to 1 for the IID data (Synthetic-IID) (in order to be adversarial to our methods), and initialize it to 0 for the other three non-IID datasets.",
+   "plain": "图 11 的 IID 初值 1，其他三组为 0。两个严格触发规则对四组均适用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_62",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_64": {
+   "id": "A3728.claim_64",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix C.1, synthetic data parameters",
+   "original": "\\item\\textbf{Synthetic:} We set $(\\alpha, \\beta)$=(0,0), (0.5,0.5) and (1,1) respectively to generate three non-identical distributed datasets (Figure \\ref{fig: synthetic_statistical}). In the IID data (Figure \\ref{fig: iid}), we set the same $W, b \\sim \\mathcal{N}(0,1)$ on all devices and $X_k$ to follow the same distribution $\\mathcal{N}(v, \\Sigma)$ where each element in the mean vector $v$ is zero and $\\Sigma$ is diagonal with $\\Sigma_{j,j}=j^{-1.2}$. For all synthetic datasets, there are $30$ devices in total and",
+   "plain": "核验 30 台、60 维、10 类、三个 α β 数据组、IID 平均为零和对角指标 j 的边界。W、b 采用共同配置，样本数量分布的未指定信息逐项说明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_64",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_65": {
+   "id": "A3728.claim_65",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix C.2, implementation parameters",
+   "original": "\\end{itemize}\n\n\\subsection{Implementation Details}\n\\label{app:implementation}\n(\\textbf{Implementation}) In order to draw a fair comparison with \\fedavg, we use SGD as a local solver for \\fedprox, and adopt a slightly different device sampling scheme than that in Algorithms~\\ref{alg:FEDAVG} and~\\ref{alg:FEDPROX}: sampling devices uniformly and averaging updates with weights proportional to the number of local data points (as originally proposed in~\\citet{mcmahan2016FedAvg}). While this sampling scheme is not supported by our analysis, we observe similar relative behavior of \\fedprox vs. \\fedavg whether or not it is employed (Figure \\ref{fig: compare_sampling}). Interestingly, we also observe that the sampling scheme proposed herein results in more stable performance for both methods. This suggests an added benefit of the proposed framework.\n\n(\\textbf{Machines}) We simulate the federated learning setup (1 server and $N$ devices) on a commodity machine with 2 Intel$^\\text{\\textregistered}$ Xeon$^\\text{\\textregistered}$ E5-2650 v4 CPUs and 8 NVidia$^\\text{\\textregistered}$ 1080Ti GPUs. \n\n\n(\\textbf{Hyperparameters}) We randomly split the data on each local device into an 80\\% training set and a 20\\% testing set. We fix the number of selected devices per round to be 10 for all experiments on all datasets. \nWe also do a grid search on the learning rate based on \\fedavg. We do not decay the learning rate through all rounds. For all synthetic data experiments, the learning rate is 0.01. For MNIST, FEMNIST, Shakespeare, and Sent140, we use the learning rates of 0.03, 0.003, 0.8, and 0.3. We use a batch size of 10 for all experiments.\n\n(\\textbf{Libraries}) All code is implemented in Tensorflow Version 1.10.1~\\cite{tensorflow2015-whitepaper}. Please see \\href{https://github.com/litian96/FedProx}{github.com/litian96/FedProx}  for full details.",
+   "plain": "附录 C.2 的算法设置、设备数、划分比例、全部学习率、批大小、软硬件参数逐项对应。兼核划分比例和及学习率为正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_65",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3728.claim_66": {
+   "id": "A3728.claim_66",
+   "form": "A3728",
+   "paper": "1812.06127",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix C.3.4, uniform work for sampling comparison",
+   "original": "We show the training loss, testing accuracy, and dissimilarity measurement of \\fedprox on a set of synthetic data using two different device sampling schemes in Figure \\ref{fig: compare_sampling}. Since our goal is to compare these two sampling schemes, we let each device perform the uniform amount of work ($E=20$) for both methods.",
+   "plain": "附录 C.3.4 把两组采样实验的 E 都固定为 20。图 12 的训练效果比较单核。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3728,
+    "at": "2026-12-14T13:09:06Z",
+    "module": "Audit.A3728",
+    "name": "prove_claim_66",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
   }
  }
 }
