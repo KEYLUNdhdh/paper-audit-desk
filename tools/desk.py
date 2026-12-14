@@ -594,7 +594,8 @@ def mine_rows(lean, leases, user):
                 row['next'] = 'python3 desk.py mine --json'
                 waiting.append(row)
             elif not conf:
-                row['message'] = ('两版证不出等价，模型也没判出是哪一版读错了，等人来看' if d else
+                row['message'] = (('两版证不出等价，第二版重写过一次还是证不出，等人来看' if c.get('second_redone') else
+                                   '两版证不出等价，模型也没判出是哪一版读错了，等审计台 AI 重写第二版或等人来看') if d else
                                   '等审计台 AI 写第二版并证明等价' if (c.get('ai_second') or {}).get('tries', 0) < 3
                                   else '审计台 AI 写不出第二版，等别人独立再写一份')
                 waiting.append(row)

@@ -579,9 +579,39 @@ def add_ai_equiv(s, c, sid, e, write, last):
     return notes
 
 
+def redo_second(s, c, write):
+    """删掉审计台 AI 写的第二版，之后的巡检重新盲写一次（每条只重写一次，记在 second_redone）。"""
+    sid = second_id(c['id'])
+    if write:
+        path = lean_check.module_path(f'Audit.{sid}')
+        if path.exists():
+            path.unlink()
+    s['forms'].pop(sid, None)
+    s['claims'].pop(f'{sid}.claim_1', None)
+    for k in ('ai_equiv', 'ai_differ', 'differ'):
+        c.pop(k, None)
+    c['ai_second'] = dict(tries=0)
+    c['second_redone'] = ci.now()
+
+
+def redo_unclear(s, write=False):
+    """以前判成「说不清」就停住、第二版没重写过的：按现在的规则删掉第二版重写一次（不用再问模型）。"""
+    notes = []
+    for c in active_second_claims(s):   # 被新版覆盖的旧提交不会再写第二版：不动，免得删了却不重写
+        d = c.get('differ') or {}
+        sid = second_id(c['id'])
+        if d.get('outcome') != 'unclear' or c.get('second_redone') or c.get('equiv') or sid not in s['forms']:
+            continue
+        issue = (c.get('result') or {}).get('issue') or s['forms'][c['form']].get('issue')
+        redo_second(s, c, write)
+        notes.append(progress(issue, c['id'], f'审计台 AI 写的第二版 `{sid}.claim_1` 和 `{c["id"]}` 一直证不出等价，两家模型对照原文也没有一致地指出是哪一版读错了。'
+                                             '已删掉第二版，之后的巡检会重新盲写一次。'))
+    return notes
+
+
 def apply_differ(s, c, v, n, write):
-    """等价试满后两家模型对照原文的判断（ai_desk.differ）。两次都说第二版读错了：删掉第二版重写一次（只重写一次）；
-    两次都说原来的形式化读错了：记下来、通知提交者，这条不会被确认；其他（意见不一、说其实等价）留给人看。"""
+    """等价试满后两家模型对照原文的判断（ai_desk.differ）。两次都说原来的形式化读错了：记下来、通知提交者，这条不会被确认；
+    其他（第二版读错了、意见不一、说其实等价）删掉第二版重写一次（只重写一次）；重写过还是说不清，才留给人看。"""
     notes, sid = [], second_id(c['id'])
     info = c.setdefault('ai_differ', dict(tries=0))
     info['tries'] += n
@@ -594,22 +624,16 @@ def apply_differ(s, c, v, n, write):
     agree = len(vs) >= 2 and not any(x.get('equivalent') for x in vs)
     says = {x.get('matches') for x in vs}
     gist = '；'.join(dict.fromkeys(str(x.get('difference') or x.get('why') or '')[:300] for x in vs if x.get('difference') or x.get('why')))
+    why = ('都认为两版其实说的是同一件事，但 Lean 证不出等价' if len(vs) >= 2 and all(x.get('equivalent') for x in vs) else
+           '都认为是第二版读错了原文' if agree and says == {'first'} else '没有一致地指出是哪一版读错了')
     b, issue = f'{sid}.claim_1', (c.get('result') or {}).get('issue') or s['forms'][c['form']].get('issue')
-    if agree and says == {'first'} and not c.get('second_redone'):
-        if write:
-            path = lean_check.module_path(f'Audit.{sid}')
-            if path.exists():
-                path.unlink()
-        s['forms'].pop(sid, None)
-        s['claims'].pop(b, None)
-        for k in ('ai_equiv', 'ai_differ'):
-            c.pop(k, None)
-        c['ai_second'] = dict(tries=0)
-        c['second_redone'] = ci.now()
-        notes.append(progress(issue, c['id'], f'审计台 AI 写的第二版 `{b}` 和 `{c["id"]}` 一直证不出等价。两家模型分别对照原文，都认为是第二版读错了原文'
-                                             f'（{gist[:400]}）。已删掉第二版，之后的巡检会重新盲写一次。'))
-        return notes
     outcome = 'original' if agree and says == {'second'} else 'unclear'
+    if outcome == 'unclear' and not c.get('second_redone'):
+        # 第二版读错了、意见不一、说不清：都先重写一次第二版（以前只有两家都说第二版错才重写，说不清的一直停着没人看）
+        redo_second(s, c, write)
+        notes.append(progress(issue, c['id'], f'审计台 AI 写的第二版 `{b}` 和 `{c["id"]}` 一直证不出等价。两家模型分别对照原文，{why}'
+                                             + (f'（{gist[:400]}）' if gist else '') + '。已删掉第二版，之后的巡检会重新盲写一次。'))
+        return notes
     c['differ'] = dict(outcome=outcome, verdicts=vs, at=ci.now())
     if outcome == 'original':
         f = s['forms'][c['form']]
@@ -620,7 +644,7 @@ def apply_differ(s, c, v, n, write):
                       result_tag('ai-differ', 'original', claims={c['id']: c['status']}, why={c['id']: gist[:500]},
                                  next='python3 desk.py mine --json', message='照 why 改好后重新 formalise')))
     else:
-        notes.append(progress(issue, c['id'], f'`{c["id"]}` 和审计台 AI 盲写的第二版 `{b}` 证不出等价，两家模型对照原文也没有一致地指出是哪一版读错了'
+        notes.append(progress(issue, c['id'], f'`{c["id"]}` 和审计台 AI 重写过的第二版 `{b}` 还是证不出等价。两家模型对照原文，{why}'
                                              + (f'（{gist[:400]}）' if gist else '') + '。这条停在「未确认」，等人来看。'))
     return notes
 
@@ -865,7 +889,7 @@ def apply_ai(s, v, write=False):
     if kind == 'differ':
         return notes + apply_differ(s, c, v, n, write)
     if kind == 'judge' and (v.get('rejudge') or (v.get('error') and c.get('judge'))):
-        return notes + apply_rejudge(c, v, n)
+        return notes + apply_rejudge(s, c, v, n)
     if kind == 'judge':
         c['judge_tries'] = c.get('judge_tries', 0) + n
         if v.get('error'):
@@ -874,7 +898,7 @@ def apply_ai(s, v, write=False):
         if not confirmed(c, s) or c.get('judge'):
             return notes
         c.pop('judge_error', None)
-        j = {k: v.get(k) for k in ('severity', 'agree', 'reasons', 'scale', 'version', 'recompute', 'fact')}
+        j = {k: v.get(k) for k in ('severity', 'agree', 'tiebreak', 'reasons', 'scale', 'version', 'recompute', 'fact')}
         j['at'] = ci.now()
         j['passed'] = bool((j.get('recompute') or {}).get('ok') and (j.get('version') or {}).get('ok'))
         if j['passed']:
@@ -884,7 +908,7 @@ def apply_ai(s, v, write=False):
             c['severity'] = j['severity']
         ver = j.get('version') or {}
         if j['passed']:
-            msg = (f'`{c["id"]}` 通过了自动关卡：定性为{c["severity"]}' + ('' if j.get('agree') else '（两次判断不一致，按较轻的记）') +
+            msg = (f'`{c["id"]}` 通过了自动关卡：定性为{c["severity"]}' + ('' if j.get('agree') else '（前两次判断不一致，第三家模型看过两边理由后再判，三票取中间那档）') +
                    f'；arXiv 最新版 {ver.get("latest")} 没有改这条；按论文定义写的 Python 重算确认了反例。'
                    f'已公示，进了问题页。有异议请开 `misformal {c["id"]}`，这条会先撤下，等审计台 AI 复核。')
         elif ver.get('corrected_in'):
@@ -902,34 +926,61 @@ SEVERITY_NOTE = {'笔误': '作者本意成立，只是写错了符号、下标�
                  '实质性': '主定理本身或它的证明所依赖的结论不成立'}
 
 
+def rejudge_key(c):
+    """重新定性用哪个次数字段：两档改三档用 rejudge_tries，按较轻记的补判用 split_tries（两件事各有完整的重试次数）。"""
+    return 'rejudge_tries' if ((c.get('judge') or {}).get('scale') or 2) < 3 and c.get('severity', '实质性') == '实质性' else 'split_tries'
+
+
+def needs_rejudge(c):
+    """要重新定性的（只重判定性，版本和重算沿用原结果）。维护者亲自定性过的不动。
+    - 三档定性（2026-12-14）上线前按两档判成实质性的；
+    - 以前两次定性不一致、直接按较轻的记、没有第三次判断的（三档两档都算）。"""
+    j = c.get('judge') or {}
+    if not j or c.get('severity_by') == 'maintainer':
+        return False
+    two_level_sub = (j.get('scale') or 2) < 3 and c.get('severity', '实质性') == '实质性'
+    milder_split = j.get('agree') is False and not j.get('tiebreak')
+    return two_level_sub or milder_split
+
+
 def rejudge_todo(s, tries=3):
-    """三档定性（2026-12-14）上线前按两档判成实质性的问题：按三档重新定性一次（只重判定性，版本和重算沿用原结果）。
-    维护者亲自定性过的不动。"""
     return [c for c in s['claims'].values()
-            if c.get('judge') and (c['judge'].get('scale') or 2) < 3 and c.get('severity', '实质性') == '实质性'
-            and c.get('severity_by') != 'maintainer' and confirmed(c, s)
-            and (c.get('rejudge_tries', 0) < tries or transient(c.get('rejudge_error')))]
+            if needs_rejudge(c) and confirmed(c, s) and (c.get('judge') or {}).get('passed')
+            and (c.get(rejudge_key(c), 0) < tries or transient(c.get('rejudge_error')))]
 
 
-def apply_rejudge(c, v, n):
-    """记下按三档重新定性的结果。原来两档的定性留在 judge.two_level 里；定性变了就在证伪 issue 里说一声。"""
-    c['rejudge_tries'] = c.get('rejudge_tries', 0) + n
+def apply_rejudge(s, c, v, n):
+    """记下重新定性的结果。原来两档的定性留在 judge.two_level 里，原来按较轻记的留在 judge.milder_split 里；
+    定性变了就在证伪 issue 里说一声。公示时间不变。
+    写回前按最新状态再查一次（和 #3726 同一思路）：取票期间这条被作废、不再是 Lean 确认，就不改定性、不发评论，也不扣次数。"""
+    if not v.get('error') and (c['status'] == 'retired' or not confirmed(c, s)):
+        return []
+    key = rejudge_key(c)
+    c[key] = c.get(key, 0) + n
     j = c['judge']
     if v.get('error'):
         c['rejudge_error'] = str(v['error'])[:300]
         return []
-    if not v.get('rejudge') or (j.get('scale') or 2) >= 3 or v.get('severity') not in SEVERITIES:
+    if not v.get('rejudge') or not needs_rejudge(c) or v.get('severity') not in SEVERITIES:
         return []
     c.pop('rejudge_error', None)
-    j['two_level'] = {k: j.get(k) for k in ('severity', 'agree', 'reasons')}
-    j.update(severity=v['severity'], agree=bool(v.get('agree')), reasons=v.get('reasons'), scale=3, rejudged_at=ci.now())
+    two_level = (j.get('scale') or 2) < 3
+    key = 'two_level' if two_level else 'milder_split'
+    j[key] = {k: j.get(k) for k in ('severity', 'agree', 'reasons')}
+    j.update(severity=v['severity'], agree=bool(v.get('agree')), tiebreak=bool(v.get('tiebreak')), reasons=v.get('reasons'),
+             scale=3, rejudged_at=ci.now())
     old = c.get('severity', '实质性')
     if c.get('severity_by') == 'maintainer' or v['severity'] == old:
         return []
     c['severity'] = v['severity']
+    head = ('按三档（笔误 / 轻微 / 实质性）重新定性' if two_level else
+            '重新定性（之前两次判断不一致，直接按较轻的记了）')
     return [(c['result']['issue'],
-             f'`{c["id"]}` 按三档（笔误 / 轻微 / 实质性）重新定性：由{old}改为**{c["severity"]}**（{SEVERITY_NOTE[c["severity"]]}）'
-             + ('' if j['agree'] else '，两次判断不一致，按较轻的记') + '。积分按笔误那档算。'
+             f'`{c["id"]}` {head}：由{old}改为**{c["severity"]}**（{SEVERITY_NOTE[c["severity"]]}）'
+             + ('' if j['agree'] else
+                f'，这次两次判断{"又" if not two_level or j[key].get("agree") is False else ""}不一致，第三家模型看过两边理由、对照原文再判，三票取中间那档')
+             + '。'
+             + ('积分改按笔误那档算。' if old == '实质性' else '积分按笔误那档算。' if c['severity'] == '轻微' else '') +
              f'觉得判错了，可以开 `[异议] ` issue。')]
 
 
@@ -1250,6 +1301,7 @@ def ai_record(out):
     s, notes = state(), []
     for r in all_results:
         notes += apply_ai(s, r, write=True)
+    notes += redo_unclear(s, write=True)
     notes += notify(s)
     ci.save(STATE, s)
     if all_results:   # 每轮巡检的用量，给维护者算额度（data/ai_usage.json，最近 1000 轮）

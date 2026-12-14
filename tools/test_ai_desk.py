@@ -417,11 +417,26 @@ class OneShot(base.FlowBase):
         lean_desk.sync(lean_desk.state())
         self.assertEqual(ci.load('findings.json', []), [])
 
-    def test_disagreeing_severity_takes_the_milder_one(self):
+    def test_disagreeing_severity_asks_a_third_time(self):
+        """两次定性不一致：第三次看过两边的理由再判，三票取中间那档（以前按较轻的记）。"""
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
-        self.sweep(Model(review={'claim_2': REVIEW_OK}, severity=('substantive', 'misprint')))
+        model = Model(review={'claim_2': REVIEW_OK}, severity=('substantive', 'misprint', 'substantive'))
+        _, notes = self.sweep(model)
         c = self.claim('A10.claim_2')
-        self.assertEqual((c['severity'], c['judge']['agree']), ('笔误', False))
+        self.assertEqual((c['severity'], c['judge']['agree'], c['judge']['tiebreak']), ('实质性', False, True))
+        self.assertEqual([v['severity'] for v in c['judge']['reasons']], ['实质性', '笔误', '实质性'])
+        third = next(p for p in model.prompts if 'Two reviewers classified' in p)
+        self.assertIn('Reviewer A: substantive', third)
+        self.assertIn('Reviewer B: misprint', third)
+        self.assertIn('Proof uses n<3.', third)                  # 看得到前两次的理由
+        self.assertTrue(any('三票取中间那档' in n['text'] for n in notes))
+
+    def test_agreeing_severity_does_not_ask_a_third_time(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        model = Model(review={'claim_2': REVIEW_OK}, severity=('minor', 'minor'))
+        self.sweep(model)
+        self.assertFalse(any('Two reviewers classified' in p for p in model.prompts))
+        self.assertFalse(self.claim('A10.claim_2')['judge']['tiebreak'])
 
     def test_minor_does_not_count_as_found_problem(self):
         """轻微（作者本意不成立，但不影响主定理）：不算「找到问题」，和笔误一样单列、按笔误那档计分。"""
@@ -440,11 +455,53 @@ class OneShot(base.FlowBase):
         got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(s))
         self.assertEqual(got, [('alice', 'problem_misprint', 5)])
 
-    def test_substantive_vs_minor_disagreement_takes_minor(self):
+    def test_three_way_split_takes_the_middle(self):
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
-        self.sweep(Model(review={'claim_2': REVIEW_OK}, severity=('substantive', 'minor')))
+        self.sweep(Model(review={'claim_2': REVIEW_OK}, severity=('substantive', 'misprint', 'minor')))
         c = self.claim('A10.claim_2')
         self.assertEqual((c['severity'], c['judge']['agree']), ('轻微', False))
+        self.assertEqual([ai_desk.middle(x) for x in (['笔误', '实质性', '笔误'], ['实质性', '轻微', '实质性'], ['笔误', '实质性', '轻微'])],
+                         ['笔误', '实质性', '轻微'])
+
+    def test_old_milder_split_is_rejudged_once(self):
+        """以前两次不一致、直接按较轻记的：重新定性一次（带第三票），公示时间、版本和重算不变，定性变了说一声。"""
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}, severity=('substantive', 'misprint', 'misprint')))
+        s = lean_desk.state()                                    # 改成以前的记法：不一致、按较轻记、没有第三票
+        c = s['claims']['A10.claim_2']
+        c['judge']['reasons'] = c['judge']['reasons'][:2]
+        c['judge'].pop('tiebreak')
+        ci.save(lean_desk.STATE, s)
+        before = dict(c['judge'])
+        self.assertEqual([x['id'] for x in lean_desk.rejudge_todo(s)], ['A10.claim_2'])
+        model = Model(severity=('substantive', 'misprint', 'substantive'))
+        res, notes = self.sweep(model, lane='fast')
+        self.assertEqual([r['kind'] for r in res['results']], ['judge'])
+        self.assertFalse(any(p.startswith('Write a self-contained Python') for p in model.prompts))   # 不重算
+        c = self.claim('A10.claim_2')
+        j = c['judge']
+        self.assertEqual((c['severity'], j['severity'], j['tiebreak']), ('实质性', '实质性', True))
+        self.assertEqual(j['milder_split']['severity'], '笔误')
+        for k in ('passed', 'publish_at', 'version', 'recompute', 'fact'):
+            self.assertEqual(j[k], before[k])
+        self.assertTrue(any('由笔误改为**实质性**' in n['text'] and '按较轻的记' in n['text'] for n in notes))
+        self.assertEqual(lean_desk.rejudge_todo(lean_desk.state()), [])   # 只重判一次
+
+    def test_rejudge_result_is_dropped_if_claim_was_retired_meanwhile(self):
+        """补判结果在路上时这条被作废：写回时按最新状态再查，不改定性、不发评论、不扣次数。"""
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}, severity=('substantive', 'misprint', 'misprint')))
+        s = lean_desk.state()
+        c = s['claims']['A10.claim_2']
+        c['judge']['reasons'] = c['judge']['reasons'][:2]
+        c['judge'].pop('tiebreak')
+        self.assertEqual([x['id'] for x in lean_desk.rejudge_todo(s)], ['A10.claim_2'])
+        before = (c['severity'], dict(c['judge']), c.get(lean_desk.rejudge_key(c), 0))
+        c['status'] = 'retired'                                   # 取票期间被 misformal 作废
+        notes = lean_desk.apply_rejudge(s, c, dict(kind='judge', claim=c['id'], rejudge=True, severity='实质性',
+                                                    agree=True, reasons=[]), 1)
+        self.assertEqual(notes, [])
+        self.assertEqual((c['severity'], c['judge'], c.get(lean_desk.rejudge_key(c), 0)), before)
 
     def test_unknown_severity_answer_is_misprint(self):
         self.assertEqual([ai_desk.severity_of(x) for x in ('Substantive', 'minor', 'misprint', '', None, 'major')],
@@ -516,13 +573,20 @@ class OneShot(base.FlowBase):
         for i in range(3):                                       # 之后 3 轮只重试等价，不重写第二版
             res, notes = self.sweep(Model(), check_sol=no)
             self.assertEqual([r.get('existing') for r in res['results']][:1], [True])
-        self.assertEqual(self.claim('A10.claim_2')['ai_equiv']['tries'], 3)
         self.assertTrue(any('未确认' in n['text'] for n in notes))
         self.assertTrue(all(n.get('key') == 'A10.claim_2' for n in notes if 'A10s2' in n['text']))   # 第二版进度写正文，不发评论
         self.assertEqual([r['kind'] for r in res['results']], ['second', 'differ'])   # 第 3 次也没证出：同一轮接着问两版哪里不同
-        self.assertEqual(self.claim('A10.claim_2')['differ']['outcome'], 'unclear')   # 两次都没说清是哪一版
+        # 两次都没说清是哪一版：不停住，删掉第二版重写一次
+        self.assertTrue(self.claim('A10.claim_2').get('second_redone'))
+        self.assertNotIn('A10s2', lean_desk.state()['forms'])
+        self.assertTrue(any('没有一致地指出' in n['text'] and '已删掉第二版' in n['text'] for n in notes))
+        for i in range(4):                                       # 重写的第二版也证不出等价
+            res, notes = self.sweep(Model(), check_sol=no)
+        self.assertEqual([r['kind'] for r in res['results']], ['second', 'differ'])
+        self.assertEqual(self.claim('A10.claim_2')['differ']['outcome'], 'unclear')   # 重写过还说不清：留给人
         self.assertTrue(any('等人来看' in n['text'] for n in notes))
         self.assertEqual(self.claim('A10.claim_2')['ai_equiv']['errors'], ['unsolved goals'])   # 卡在哪留着
+        self.assertEqual(self.claim('A10.claim_2')['ai_equiv']['tries'], 3)
         res, _ = self.sweep(Model(), check_sol=no)
         self.assertEqual(res['results'], [])                     # 判过了，不再试
         # 等价只由审计台 AI 做：人交 equiv 会被退回，这条仍未确认，也不计分
@@ -538,6 +602,53 @@ class OneShot(base.FlowBase):
         for i in range(2):
             self.sweep(Model(), check_sol=no)
         return no
+
+    def test_old_unclear_differ_rewrites_second(self):
+        """以前判成说不清就停住、第二版没重写过的：下一轮记录时直接删掉第二版重写，不再问模型。"""
+        no = self._stuck()
+        self.sweep(Model(), check_sol=no)                        # 说不清 → 重写；再造回以前的记法
+        s = lean_desk.state()
+        c = s['claims']['A10.claim_2']
+        self.assertTrue(c.pop('second_redone'))
+        c['differ'] = dict(outcome='unclear', verdicts=[], at='x')
+        s['forms']['A10s2'] = dict(id='A10s2', second_of='A10.claim_2')
+        ci.save(lean_desk.STATE, s)
+        res, notes = self.sweep(Model(differ=dict(equivalent=True)), check_sol=no)
+        c = self.claim('A10.claim_2')
+        self.assertTrue(c.get('second_redone'))
+        self.assertNotIn('differ', c)
+        self.assertTrue(any('已删掉第二版' in n['text'] for n in notes))
+        self.assertEqual(lean_desk.redo_unclear(lean_desk.state()), [])   # 只重写一次
+
+    def test_old_unclear_differ_of_superseded_claim_is_left_alone(self):
+        """被新版覆盖的旧提交不会再排第二版：说不清的记录和第二版都不动，免得删了却永远不重写。"""
+        no = self._stuck()
+        self.sweep(Model(), check_sol=no)
+        s = lean_desk.state()
+        c = s['claims']['A10.claim_2']
+        c.pop('second_redone')
+        c['differ'] = dict(outcome='unclear', verdicts=[], at='x')
+        s['forms']['A10s2'] = dict(id='A10s2', second_of='A10.claim_2')
+        with mock.patch.object(lean_desk, 'active_second_claims', return_value=[]):
+            self.assertEqual(lean_desk.redo_unclear(s), [])
+        self.assertEqual(c['differ']['outcome'], 'unclear')
+        self.assertIn('A10s2', s['forms'])
+
+    def test_third_severity_vote_excludes_both_earlier_families(self):
+        fam = {'zen': 'meta', 'or': 'alibaba', 'peer': 'zai', 'step': 'stepfun', 'strong': 'alibaba'}
+        got = []
+        with mock.patch.object(ai_desk, '_free_rotation', return_value=['zen', 'or']), \
+                mock.patch.object(ai_desk, 'configured', side_effect=lambda p: p in ('peer', 'step', 'strong')), \
+                mock.patch.object(ai_desk, 'model_family', side_effect=lambda p, m=None: fam.get(p, p)), \
+                mock.patch.object(ai_desk, '_call_order', side_effect=lambda order, prompt, **kw: got.append(order) or 'x'):
+            ai_desk.second_opinion('p', [dict(provider='step', model='step-5'), dict(provider='zen', model='muse')])
+            ai_desk.second_opinion('p', dict(provider='step', model='step-5'))   # 单票照旧
+        self.assertEqual(got, [['or', 'peer', 'strong'], ['zen', 'or', 'peer', 'strong']])
+        with mock.patch.object(ai_desk, '_free_rotation', return_value=['zen']), \
+                mock.patch.object(ai_desk, 'configured', side_effect=lambda p: p == 'step'), \
+                mock.patch.object(ai_desk, 'model_family', side_effect=lambda p, m=None: fam.get(p, p)):
+            with self.assertRaisesRegex(RuntimeError, '缺少第二家独立模型渠道'):   # 没有第三家：留到下一轮，不退回同家
+                ai_desk.second_opinion('p', [dict(provider='step'), dict(provider='zen')])
 
     def test_differ_original_misread_notifies_formaliser(self):
         no = self._stuck()
