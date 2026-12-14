@@ -109,6 +109,25 @@ class Submit(unittest.TestCase):
         (self.dir / name).write_text(text, encoding='utf-8')
         return str(self.dir / name)
 
+    def test_config_model_is_used_but_not_remembered(self):
+        """codex 配置里的默认模型：在名单里就用，不写进本机记忆（改了配置下次跟着变）；名单外的不写进公开 issue。"""
+        proof = self.file('p.lean', 'import Mathlib\n\ntheorem solution : True := trivial\n')
+        codex = self.dir / 'codex'
+        codex.mkdir()
+        cfg = codex / 'config.toml'
+        env = clean_env(CODEX_SANDBOX='seatbelt', CODEX_HOME=str(codex))
+        with mock.patch.dict(desk.os.environ, env), mock.patch.object(desk.os, 'unlink'):
+            for model in ('gpt-6.2-sol', 'gpt-6.3-astra'):   # 改配置后提交，记的是新模型
+                cfg.write_text(f'model = "{model}"\n', encoding='utf-8')
+                title, body = self.run_main('refute', 'A12.claim_3', proof)
+                tag = body.read_text(encoding='utf-8')
+                self.assertIn(f'"model": "{model}"', tag)
+                self.assertIn('"model_signal": "codex-config"', tag)
+            self.assertEqual(desk.remembered(), {})
+            cfg.write_text('model = "acme-internal-ft"\n', encoding='utf-8')
+            title, body = self.run_main('stuck', 'A12.claim_3', '缺 Mathlib 里的某条测度论定理，证不下去')
+            self.assertNotIn('acme-internal-ft', body.read_text(encoding='utf-8'))
+
     def test_lean_submission_without_model_is_sent_back(self):
         proof = self.file('p.lean', 'import Mathlib\n\ntheorem solution : True := trivial\n')
         env = clean_env()
@@ -169,7 +188,9 @@ class Submit(unittest.TestCase):
             r = json.loads(buf.getvalue())
             self.assertIn(r['status'], ('need_model', 'unknown_model'))
             self.assertTrue(r['next'].startswith('python3 desk.py refute A12.claim_3'), r['next'])
-            self.assertIn('--model', r['next'])
+            # 模型只有 Agent 自己知道：留占位让它填，不替它填 unknown（照跑 next 就跳过了报模型，见模型榜「未报」）
+            self.assertTrue(r['next'].endswith('--model <模型 id>'), r['next'])
+            self.assertNotIn('unknown', r['next'])
             if model != 'unknown':
                 self.assertIn(model, r['message'])
 

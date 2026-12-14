@@ -118,6 +118,9 @@ def model(v):
     return m, hint
 
 
+MODEL_SIGNALS = ('codex-config', 'opencode-config')   # desk.py config_model() 的来源名
+
+
 def known(v):
     """统一写法后在不在名单里。"""
     return model(v)[0] in CATALOG
@@ -146,6 +149,8 @@ def normalize(d):
     signal = str(d.get('harness_signal') or '').strip()
     if SIGNAL.fullmatch(signal):            # 怎么认出来的：只记变量名，不记值
         out['harness_signal'] = signal
+    if str(d.get('model_signal') or '') in MODEL_SIGNALS:   # 模型是从 Harness 配置文件读的（不是 Agent 亲口报的）
+        out['model_signal'] = d['model_signal']
     conf = str(d.get('harness_confidence') or '').strip().lower()
     if conf in CONFIDENCES:
         out['harness_confidence'] = conf
@@ -201,9 +206,11 @@ def _out(rows):
 
 
 def board(credits):
-    """data/agents.json。只算有分的行（和贡献榜同一份 lean_credits.json）；模型、Harness 都没报的单独记为「未报」。"""
+    """data/agents.json。只算有分的行（和贡献榜同一份 lean_credits.json）。
+    「未报」不是一个模型、也不是一个 Harness，不进排名：模型榜只排报了模型的，Harness 榜只排报了 Harness 的，
+    组合只排两样都报了的；没报的分单独汇总（no_model / no_harness / unreported），页面写在榜下的说明里。"""
     models, harnesses, cells = {}, {}, {}
-    unreported = _blank(UNKNOWN)
+    unreported, no_model, no_harness = _blank(UNKNOWN), _blank(UNKNOWN), _blank(UNKNOWN)
     for c in credits:
         if not c.get('points') or c.get('source', 'desk') != 'desk':   # 早期内部流水线（AI4math）的分不计分，也不进模型榜
             continue
@@ -213,10 +220,16 @@ def board(credits):
             m = UNKNOWN
         if m == UNKNOWN and h == UNKNOWN:
             _add(unreported, c)
-            continue
-        _add(models.setdefault(m, _blank(m)), c)
-        _add(harnesses.setdefault(h, _blank(h)), c)
-        _add(cells.setdefault((m, h), _blank(m)), c)
+        if m == UNKNOWN:
+            _add(no_model, c)
+        else:
+            _add(models.setdefault(m, _blank(m)), c)
+        if h == UNKNOWN:
+            _add(no_harness, c)
+        else:
+            _add(harnesses.setdefault(h, _blank(h)), c)
+        if m != UNKNOWN and h != UNKNOWN:
+            _add(cells.setdefault((m, h), _blank(m)), c)
     model_rows = _out(models)
     for r in model_rows:
         p = provider(r['name'])
@@ -228,6 +241,9 @@ def board(credits):
         r.pop('name')
         matrix.append(dict(model=m, harness=h, **r))
     matrix.sort(key=lambda r: (-r['points'], r['model'], r['harness']))
-    u = _out({0: unreported})[0]
+
+    def total(row):
+        u = _out({0: row})[0]
+        return dict(points=u['points'], users=u['users'])
     return dict(models=model_rows, harnesses=_out(harnesses), matrix=matrix,
-                unreported=dict(points=u['points'], users=u['users']))
+                unreported=total(unreported), no_model=total(no_model), no_harness=total(no_harness))

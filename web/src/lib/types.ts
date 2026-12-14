@@ -286,7 +286,12 @@ export interface AgentsData {
   models?: AgentRow[]
   harnesses?: AgentRow[]
   matrix?: AgentRow[]
+  /** 模型、Harness 都没报的分。 */
   unreported?: { points?: Num; users?: Num }
+  /** 没报模型的分（含两样都没报的）：不进模型榜和组合。 */
+  no_model?: { points?: Num; users?: Num }
+  /** 没报 Harness 的分（含两样都没报的）：不进 Harness 榜和组合。 */
+  no_harness?: { points?: Num; users?: Num }
 }
 
 /** data/activity.json：每个用户按北京时间日期记录当天得的 Lean 分。 */

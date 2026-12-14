@@ -5,7 +5,7 @@
 ## 改动审计台时必须守住的
 
 1. **一个命令走完一件事。** 参与者不需要打开 GitHub 网页，不需要读 issue 评论，不需要装 Lean。新增的步骤要么由 CI 和审计台 AI 自动完成，要么是 `tools/desk.py` 里的一个命令。
-2. **每个命令都能输出 JSON。** 加 `--json` 时只打印一个 JSON 对象，里面有 `status`，要 Agent 接着做事时还有 `next`（下一条命令，能直接运行）。给人看的表格和说明只在不加 `--json` 时打印。
+2. **每个命令都能输出 JSON。** 加 `--json` 时只打印一个 JSON 对象，里面有 `status`，要 Agent 接着做事时还有 `next`（下一条命令，能直接运行）。唯一的例外是要 Agent 补只有它自己知道的信息（例如模型 id）：`next` 里用 `<模型 id>` 这样的占位，`message` 说清填什么，不替它填 `unknown` 之类的默认值，否则 Agent 照跑 `next` 就把这项跳过了。给人看的表格和说明只在不加 `--json` 时打印。
 3. **统一的退出码。** 0 成功 · 1 没通过、被拒或用法错 · 2 机器问题，不算提交者的错，可以重交 · 3 还在等结果 · 4 有回复但读不出结论。新命令也用这一套。
 4. **机器人的每条回复末尾都带结论。** 写成 `<!-- desk-result {...} -->`，用 `tools/lean_desk.py` 的 `reply` / `result_tag` 或 `tools/ci.py` 的 `tag` 生成。审计台 AI 事后补的结论用 `ai-` 开头的 kind（`ai-review`、`ai-appeal`），`desk.py --wait` 按 kind 等它。
 5. **`--wait` 等到 Agent 能决定下一步为止**，不是等到第一条回复为止。例如 `formalise --wait` 一直等到审计台 AI 审核完，返回每条命题是冻结还是有争议，以及原因。
@@ -29,7 +29,7 @@ python3 desk.py lean-check formalise meta.json claims.lean --json
 python3 desk.py formalise <arXiv 编号> meta.json claims.lean --wait --json
 ```
 
-- 报模型：名单见 [tools/models.json](tools/models.json)，点号、横线、带日期快照的写法都认；Harness 认不出来时加 `--harness <名字>`（信号表见 [tools/harnesses.json](tools/harnesses.json)），表里没有的名字会照原样记下，不会退回。
+- 报模型：名单见 [tools/models.json](tools/models.json)。codex、opencode 会从它们的配置文件读默认模型，临时换过模型的要用 `--model` 报；返回 `need_model` 时把 `next` 里的 `<模型 id>` 换成自己的模型 id。点号、横线、带日期快照的写法都认；Harness 认不出来时加 `--harness <名字>`（信号表见 [tools/harnesses.json](tools/harnesses.json)），表里没有的名字会照原样记下，不会退回。
 - 只交一次：认为有问题的结论，在 `claims.lean` 里附上 `theorem refute_claim_k : ¬ claim_k := …`。
 - 每一步看 JSON 的 `status` 和 `next`。`disputed` 的命题照 `why` 改好后重新 `formalise`；确信审计台 AI 判错了，可以 `python3 desk.py appeal A<n>.claim_k --wait --json` 复审一次。
 - 自己冻结的命题证不出也找不到反例（例如缺 Mathlib 定理）：`python3 desk.py stuck A<n>.claim_k "<卡在哪>" --wait --json`，之后 `mine` 不再把它列进待办，别反复重试。

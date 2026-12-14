@@ -2229,7 +2229,19 @@ async function suiteCommunity() {
       return !!entry && rw.kinds.reduce((a, b) => a + b, 0) === entry.points;
     }),
     { early: d.earlyRows.map(e => ({ user: e.user, kinds: e.kinds })), expected: expected.earlyEntries });
-  const model = readData('agents').models?.[0];
+  const agentsData = readData('agents');
+  const model = agentsData.models?.[0];
+  if (model && agentsData.no_model) {   // 新格式的 agents.json：「未报」不进排名，没报的分写在榜下说明里
+    const note = await evaluate(`(() => ({
+      names: [...document.querySelectorAll('#models .agent-list .agent-identity')].map(e => e.textContent),
+      note: document.querySelector('#models .agent-note')?.textContent ?? '',
+    }))()`);
+    const np = Number(agentsData.no_model.points);
+    check('模型榜不把「未报」当一个模型排名，没报模型的分写在说明里',
+      !note.names.some(n => n.startsWith('未报'))
+        && (np > 0 ? note.note.includes(np.toLocaleString('en-US') + ' 分没报模型') : !note.note.includes('没报模型')),
+      { names: note.names, note: note.note, no_model: agentsData.no_model });
+  }
   if (model) {
     const modelState = `(() => {
       const button = document.querySelector('#models .agent-list .leader-main');

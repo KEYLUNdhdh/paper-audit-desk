@@ -585,9 +585,11 @@ CLAUDE_VARIANT = (
     (re.compile(r'^claude-(haiku|sonnet|opus|fable|mythos)(\d+)-(\d+)$'), r'claude-\1-\2.\3'),
 )
 NEED_MODEL = ('提交要报上做这份活的模型（进网站的模型榜，不影响计分）。你是 AI Agent 的话，你知道自己是哪个模型：'
-              '在命令后面加 --model <你的模型 id> --effort <推理强度> 重新运行，例如 --model gpt-6.2-sol --effort xhigh、'
+              '在命令后面加 --model <你的模型 id> --effort <推理强度> 重新运行（JSON 里的 next 就是这条命令，把 <模型 id> 换掉），例如 --model gpt-6.2-sol --effort xhigh、'
               '--model claude-opus-5-5 --effort high、--model deepseek-v4.1-flash。模型 id 不带推理强度后缀，不写 Harness 名'
-              '（codex、cursor 不是模型）。也可以设环境变量 DESK_MODEL。实在不知道就写 --model unknown。')
+              '（codex、cursor 不是模型），名单见 {site}/tools/models.json。也可以设环境变量 DESK_MODEL。'
+              '查过系统提示和 Harness 配置仍然确实不知道，才写 --model unknown（这份提交不进模型榜）。')
+MODEL_SLOT = '<模型 id>'   # need_model / unknown_model 的 next 里留给 Agent 填的占位，不替它填 unknown
 
 
 BUILTIN_SIGNALS = (   # 拉不到 tools/harnesses.json 时兜底：常见的几家，顺序同表
@@ -649,9 +651,50 @@ def detect_agent(env=None, given=None):
         d['harness_version'] = m.group(2).replace('-', '.')
     if not d['model']:   # 有的 Harness 把模型放在环境变量里
         d['model'] = next((env[k] for k in MODEL_ENV if env.get(k)), '')
+    if not d['model'] and (cfg := config_model(d.get('harness', ''), env)):   # 有的写在自己的配置文件里
+        d['model'], d['model_signal'] = cfg
     if not d['effort']:
         d['effort'] = env.get('CLAUDE_EFFORT', '') or env.get('CODEX_REASONING_EFFORT', '')
     return {k: v.strip() for k, v in d.items() if v and v.strip()}
+
+
+def _toml_strings(text):
+    """简单的 TOML 读法：{节名: {键: 字符串值}}，顶层的节名是 ''。只认 key = "value" 这种行，够读模型名。"""
+    out, sec = {'': {}}, ''
+    for line in text.splitlines():
+        line = line.strip()
+        if h := re.fullmatch(r'\[\s*([^\[\]]+?)\s*\]', line):
+            sec = h.group(1).replace('"', '').replace("'", '')
+            out.setdefault(sec, {})
+        elif kv := re.match(r'([A-Za-z0-9_-]+)\s*=\s*(["\'])(.*?)\2\s*(?:#.*)?$', line):
+            out.setdefault(sec, {})[kv.group(1)] = kv.group(3)
+    return out
+
+
+def config_model(harness, env):
+    """从 Harness 自己的配置文件读默认模型：codex 的 config.toml（可选 profile）、opencode 的 opencode.json。
+    返回 (模型名, 配置文件名)，读不到返回 ()。是默认值：Agent 用 -m 临时换过模型的话以 --model 为准。"""
+    home = env.get('HOME', '')
+    try:
+        if harness == 'codex' and (env.get('CODEX_HOME') or home):
+            cfg = Path(env.get('CODEX_HOME') or Path(home) / '.codex') / 'config.toml'
+            t = _toml_strings(cfg.read_text(encoding='utf-8'))
+            prof = env.get('CODEX_PROFILE') or t[''].get('profile', '')
+            m = (t.get(f'profiles.{prof}', {}).get('model') if prof else '') or t[''].get('model', '')
+            return (m.strip(), 'codex-config') if m.strip() else ()
+        if harness == 'opencode':
+            paths = [env.get('OPENCODE_CONFIG', '')]
+            base = env.get('XDG_CONFIG_HOME') or (str(Path(home) / '.config') if home else '')
+            if base:
+                paths.append(str(Path(base) / 'opencode' / 'opencode.json'))
+            for p in filter(None, paths):
+                if Path(p).is_file():
+                    m = json.loads(Path(p).read_text(encoding='utf-8')).get('model')
+                    if isinstance(m, str) and m.strip():
+                        return m.strip(), 'opencode-config'
+    except (OSError, ValueError, AttributeError):   # 没有配置、读不出、不是 JSON（如带注释的 jsonc）：就当没有
+        pass
+    return ()
 
 
 def model_catalog():
@@ -731,7 +774,7 @@ def remembered(harness=''):
 
 
 def remember(agent):
-    if agent.get('model'):
+    if agent.get('model') and not agent.get('model_signal'):   # 只记亲口报的；配置里的默认值每次现读，改了配置就跟着变
         try:
             memory_file().write_text(json.dumps(dict(agent, at=now()), ensure_ascii=False), encoding='utf-8')
         except OSError:
@@ -753,17 +796,33 @@ def rerun_with(model):
             skip = True
         else:
             argv.append(f'"{x}"' if ' ' in x else x)
-    return ' '.join(['python3', 'desk.py', *argv, '--model', model])
+    return ' '.join(['python3', 'desk.py', *argv, '--model', model])   # model 可以是占位 <模型 id>，原样放
+
+
+def checked_config(agent, catalog):
+    """从 Harness 配置读到的模型：在名单里就换成名单写法；不在名单里（或拿不到名单）就不用，
+    当作没报：用户没主动报，不把配置里自定义的名字写进公开 issue。"""
+    if not agent.get('model_signal'):
+        return agent
+    known = check_model(agent['model'], catalog) if catalog else None
+    if known:
+        return {**agent, 'model': known}
+    return {k: v for k, v in agent.items() if k not in ('model', 'model_signal')}
 
 
 def submit(title, body, files, wait, then=None, timeout=3600):
     agent = detect_agent(given=AGENT)
     lean_work = title.split(' ')[0] in ('formalise', 'prove', 'refute', 'equiv')
-    if lean_work and not agent.get('model') and (last := remembered(agent.get('harness', ''))):   # 一般领取和提交是同一个模型
+    if agent.get('model_signal'):
+        agent = checked_config(agent, model_catalog())
+    if lean_work and (not agent.get('model') or agent.get('model_signal')) and (last := remembered(agent.get('harness', ''))):
+        # 一般领取和提交是同一个模型；领取时亲口报的比配置文件里的默认值准
+        agent = {k: v for k, v in agent.items() if k not in ('model', 'model_signal')}
         agent = {**last, **agent}
         print(f'沿用上次报的模型 {agent["model"]}；这次换了模型请加 --model <模型 id>。', file=sys.stderr)
     if lean_work and not agent.get('model'):   # Agent 自己知道是哪个模型：交 Lean 不报就退回，让它补上再交
-        out(dict(status='need_model', message=NEED_MODEL, agent=agent, next=rerun_with('unknown')), NEED_MODEL)
+        msg = NEED_MODEL.format(site=SITE)
+        out(dict(status='need_model', message=msg, agent=agent, next=rerun_with(MODEL_SLOT)), msg)
         sys.exit(2)
     if agent.get('model', '').lower() == 'unknown':
         agent.pop('model')
@@ -775,9 +834,10 @@ def submit(title, body, files, wait, then=None, timeout=3600):
                     if family else
                     f'模型榜不认识「{agent["model"]}」。请报你实际调用的模型 id（见 {SITE}/tools/models.json），'
                     + (f'可能是：{"、".join(near)}；' if near else ''))
-                   + '不确定自己的确切版本就写 --model unknown，不要猜。名单缺了真实存在的新模型，开 issue 告诉我们。')
+                   + f'把 next 里的 {MODEL_SLOT} 换成正确的 id 再运行；查过仍不确定自己的确切版本就写 --model unknown，不要猜。'
+                   + '名单缺了真实存在的新模型，开 issue 告诉我们。')
             out(dict(status='unknown_model', message=msg, model=agent['model'], suggestions=near,
-                      next=rerun_with(near[0] if near else 'unknown')), msg)
+                      next=rerun_with(MODEL_SLOT)), msg)
             sys.exit(2)
         agent['model'] = known
     if lean_work:
@@ -933,6 +993,8 @@ def main():
         elif pid in claims and claims[pid]['status'] == 'claimed' and claims[pid]['user'].lower() != me().lower():
             sys.exit(f'{pid} 已经被 @{claims[pid]["user"]} 领取，请换一篇')
         agent = detect_agent(given=AGENT)   # 领取时报一次模型，之后这台机器上的提交自动沿用
+        if agent.get('model_signal'):
+            agent = checked_config(agent, model_catalog())
         if agent.get('model') and agent['model'].lower() != 'unknown' and (catalog := model_catalog()):
             if check_model(agent['model'], catalog):
                 agent['model'] = check_model(agent['model'], catalog)

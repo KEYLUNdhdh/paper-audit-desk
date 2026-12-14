@@ -161,19 +161,27 @@ class BoardTests(unittest.TestCase):
             dict(user='erin', kind='audit', points=0, agent=a('x', 'codex')),     # 没分的不进榜
             dict(user='erin', kind='prove', points=99, source='AI4math'),      # 早期内部流水线：不进榜
             dict(user='fred', kind='audit', points=7, agent=a('claude-opus-6', U)),   # 编的模型名：未报
+            dict(user='gina', kind='audit', points=40, agent=a(U, 'codex')),          # 只报了 Harness：不进模型榜
+            dict(user='hank', kind='audit', points=2, agent=a('gpt-6.2-sol', U)),     # 只报了模型：不进 Harness 榜
         ]
         b = agents.board(credits)
         top = b['models'][0]
         self.assertEqual((top['name'], top['provider'], top['points'], top['audit'], top['problem'], top['main'], top['users']),
-                         ('gpt-6.2-sol', 'OpenAI', 33, 1, 1, 1, 2))
-        self.assertEqual(top['efforts'], {'xhigh': 30, 'medium': 3})
+                         ('gpt-6.2-sol', 'OpenAI', 35, 2, 1, 1, 3))
+        self.assertEqual(top['efforts'], {'xhigh': 30, 'medium': 3, U: 2})
+        self.assertNotIn(U, [r['name'] for r in b['models']])           # 「未报」不是模型，不进排名（40 分也不行）
+        self.assertNotIn(U, [r['name'] for r in b['harnesses']])
         self.assertEqual(b['models'][1]['provider'], 'Anthropic')
         self.assertNotIn('efforts', b['models'][1])     # 全是 unknown 就不列
-        self.assertEqual([h['name'] for h in b['harnesses']], ['codex', 'claude-code', 'cursor'])
+        self.assertEqual([(h['name'], h['points']) for h in b['harnesses']], [('codex', 70), ('claude-code', 5), ('cursor', 3)])
         self.assertEqual([(c['model'], c['harness'], c['points']) for c in b['matrix']],
                          [('gpt-6.2-sol', 'codex', 30), ('claude-opus-5-5', 'claude-code', 5), ('gpt-6.2-sol', 'cursor', 3)])
-        self.assertEqual(b['unreported'], dict(points=12, users=2))
-        self.assertEqual(sum(m['points'] for m in b['models']) + b['unreported']['points'], 50)   # 与贡献榜同一份明细
+        self.assertEqual(b['unreported'], dict(points=12, users=2))                 # 两样都没报
+        self.assertEqual(b['no_model'], dict(points=52, users=3))                   # 没报模型（含两样都没报）
+        self.assertEqual(b['no_harness'], dict(points=14, users=3))
+        total = 92                                                                   # 与贡献榜同一份明细
+        self.assertEqual(sum(m['points'] for m in b['models']) + b['no_model']['points'], total)
+        self.assertEqual(sum(h['points'] for h in b['harnesses']) + b['no_harness']['points'], total)
         json.dumps(b)   # 能写成 JSON（没有 set 漏出来）
 
 
@@ -239,6 +247,28 @@ class DeskClientTests(unittest.TestCase):
         self.assertEqual(desk.detect_agent(env, dict(model='x', effort='high'))['effort'], 'high')
         self.assertEqual(desk.detect_agent({'CODEX_SANDBOX': 'seatbelt'})['harness'], 'codex')
         self.assertEqual(desk.detect_agent({}), {})
+
+    def test_model_from_harness_config(self):
+        """codex、opencode 不设模型的环境变量，模型写在自己的配置文件里。"""
+        with tempfile.TemporaryDirectory() as home:
+            codex = Path(home) / '.codex'
+            codex.mkdir()
+            (codex / 'config.toml').write_text('model = "gpt-6.2-sol"  # 默认\nprofile = "deep"\n\n'
+                                               '[profiles.deep]\nmodel = "gpt-6.3-astra"\n', encoding='utf-8')
+            env = {'HOME': home, 'CODEX_SANDBOX': 'seatbelt'}
+            got = desk.detect_agent(env)
+            self.assertEqual((got['model'], got['model_signal']), ('gpt-6.3-astra', 'codex-config'))   # profile 优先
+            self.assertEqual(desk.detect_agent({**env, 'CODEX_PROFILE': 'none'})['model'], 'gpt-6.2-sol')
+            self.assertEqual(desk.detect_agent({**env, 'DESK_MODEL': 'x'})['model'], 'x')             # 参数和 DESK_* 优先
+            self.assertNotIn('model', desk.detect_agent({'HOME': home, 'OPENCODE': '1'}))           # Harness 对不上不读
+            oc = Path(home) / '.config' / 'opencode'
+            oc.mkdir(parents=True)
+            (oc / 'opencode.json').write_text('{"model": "openrouter/qwen3.8-flash"}', encoding='utf-8')
+            self.assertEqual(desk.detect_agent({'HOME': home, 'OPENCODE': '1'})['model'], 'openrouter/qwen3.8-flash')
+            (oc / 'opencode.json').write_text('{// 带注释的读不出就当没有\n}', encoding='utf-8')
+            self.assertNotIn('model', desk.detect_agent({'HOME': home, 'OPENCODE': '1'}))
+        self.assertEqual(agents.normalize(dict(model='gpt-6.2-sol', model_signal='codex-config'))['model_signal'], 'codex-config')
+        self.assertNotIn('model_signal', agents.normalize(dict(model='gpt-6.2-sol', model_signal='$(rm)')))
 
     def test_signal_table_order_beats_generic_env(self):
         # Amp 也设 CLAUDECODE：表里 amp 在前，所以认 amp 而不是 claude-code

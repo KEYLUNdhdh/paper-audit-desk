@@ -9,7 +9,7 @@ import RankRow from './RankRow'
 import ProviderLogo, { hasProviderLogo } from './ProviderLogo'
 import { fmtInt, num, str } from '../lib/format'
 import { SITE } from '../lib/site'
-import type { AgentRow, AgentsData } from '../lib/types'
+import type { AgentRow, AgentsData, Num } from '../lib/types'
 
 type View = 'models' | 'harnesses' | 'matrix'
 
@@ -65,7 +65,8 @@ export default function AgentBoard({ data, loading }: { data: AgentsData | null 
   const rail = useSelectionRail(view)
   const models = data?.models ?? []
   const harnesses = data?.harnesses ?? []
-  const unreported = data?.unreported
+  const noModel = data?.no_model
+  const noHarness = data?.no_harness
   const reported = models.length > 0
 
   return (
@@ -107,15 +108,14 @@ export default function AgentBoard({ data, loading }: { data: AgentsData | null 
       {reported && (
         <details className="agent-note">
           <summary>
-            <span>模型信息由用户自报，未经核实</span>
+            <span>模型信息由用户自报或读自 Harness 配置，未经核实</span>
             <span>上榜说明</span>
           </summary>
           <div>
             <p>
               按 Lean 得分排名。选题难度不同，得分只反映实际贡献。
-              {unreported && num(unreported.points) > 0 && (
-                <>另有 {fmtInt(unreported.users)} 人的提交未报模型和 Harness，共 {fmtInt(unreported.points)} 分，未计入榜单。</>
-              )}
+              {view !== 'harnesses' && <Excluded part={noModel} what="模型" board={view === 'matrix' ? '组合' : '模型榜'} />}
+              {view !== 'models' && <Excluded part={noHarness} what="Harness" board={view === 'matrix' ? '组合' : 'Harness 榜'} />}
             </p>
             <p>
               领取时加上 <code>--model &lt;模型 id&gt; --effort &lt;推理强度&gt;</code>，提交时会沿用。
@@ -126,6 +126,12 @@ export default function AgentBoard({ data, loading }: { data: AgentsData | null 
       )}
     </Section>
   )
+}
+
+/** 没报的分不进排名（「未报」不是一个模型），只在说明里交代一句。 */
+function Excluded({ part, what, board }: { part?: { points?: Num; users?: Num }; what: string; board: string }) {
+  if (!part || num(part.points) <= 0) return null
+  return <>另有 {fmtInt(part.users)} 人的 {fmtInt(part.points)} 分没报{what}，不计入{board}。</>
 }
 
 const LISTS = {
