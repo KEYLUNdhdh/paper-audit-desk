@@ -77122,6 +77122,37 @@
     "harness_claimed": "workbuddy"
    },
    "package": true
+  },
+  "A3616": {
+   "id": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "issue": 3616,
+   "at": "2026-12-14T08:21:19Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "原文引自外部文献 [Dougherty8]：若 $C$ 是 $R_k=\\mathbb{F}_2[u_1,\\dots,u_k]/\\langle u_i^2,u_iu_j-u_ju_i\\rangle$ 上的自对偶码，则 Gray 像 $\\phi_k(C)\\subseteq\\mathbb{F}_2^{2^k}$ 自对偶（此外原文结论漏写了码长因子 $n$，应为 $\\mathbb{F}_2^{2^k n}$）。Mathlib 中既没有环族 $R_k$ 与递归 Gray 映射 $\\phi_k$ 的定义，也没有 Frobenius 环上编码与 Gray 像理论，无法直接陈述。"
+    },
+    {
+     "label": "Theorem 5.1",
+     "why": "原文（$G=C_s\\times D_{2k}$ 情形）：若 $v$ 在旋转子群上恰有一个系数为 1 且 $|C_v|=|R|^{n/2}$，则 $C_v$ 是 isodual 且对任意重量枚举式形式自对偶。按印刷版无法形式化：第一，原文给出的群元素枚举列表本身写坏了——$(h,1)$ 与 $(h^{s-1},1)$ 重复出现，而 $(1,a),(h,a),\\dots,(h^{s-1},a)$ 全部缺失，矩阵 $\\sigma(v)$ 的分块顺序未良定义；第二，矩阵 $B$ 的元素被写成 $(h^k, A_{i,j})$（落在群环 $RC_s$ 而非环 $R$ 中），且条件写为 $\\alpha_{(h^i,)a^0b^j}$；第三，结论量化「对任意重量枚举式形式自对偶」，Mathlib 中没有一般重量枚举式与形式自对偶的定义。"
+    },
+    {
+     "label": "Theorem 6.2",
+     "why": "原文：在 Theorem 6.1 的假设下若 $|C(v)|=|R|^{n/2}$，则 $C(v)$ 对任意重量枚举式都是形式自对偶码（formally self-dual code with respect to any weight enumerator）。结论对「任意重量枚举式」（Hamming、Lee、完全重量枚举式等非形式开放类）作全称量化，Mathlib 中没有一般重量枚举式及形式自对偶码的定义，无法在 Lean 中忠实写出该量词。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "unknown",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -502864,6 +502895,456 @@
      "harness_version": "unknown",
      "effort": "high",
      "harness_claimed": "workbuddy"
+    }
+   }
+  },
+  "A3616.claim_1": {
+   "id": "A3616.claim_1",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 2.1",
+   "original": "Let $R$ be a finite commutative Frobenius ring and $G$ a finite group of order $n$. Let $v \\in RG$ and $C(v)$ the corresponding code in $R^n$. Let $I(v)$ be the set of elements of $RG$ such that $\\sum \\alpha_i g_i \\in I(V)$ if and only if $(\\alpha_1,\\alpha_2,\\dots, \\alpha_n) \\in C(v)$. Then $I(v)$ is a left ideal in $RG$.",
+   "plain": "设 $R$ 为有限交换 Frobenius 环（按论文第 1.1 节等价刻画为有限交换自内射环 `[CommRing R] [Fintype R] [Module.Injective R R]`），$G$ 为有限群，$v\\in R[G]$。则所有系数向量落在 $C(v)$ 里的群环元素集合 $I(v)$ 构成 $R[G]$ 的左理想（`Submodule (MonoidAlgebra R G) (MonoidAlgebra R G)`）。已附完整证明 `prove_claim_1`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_2": {
+   "id": "A3616.claim_2",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Corollary 2.2",
+   "original": "Let $R$ be a finite commutative Frobenius ring and $G$ a finite group of order $n$. Let $v \\in RG$ and $C(v)$ the corresponding code in $R^n$. Then the automorphism group of $C(v)$ has a subgroup isomorphic to $G$.",
+   "plain": "设 $R$ 为有限交换 Frobenius 环、$G$ 为有限群、$v\\in R[G]$。则 $C(v)$ 的自同构群 `grCodeAut (grCode v)`（保持 $C(v)$ 不变的坐标置换群）含有与 $G$ 同构的子群 $H$（由左乘置换 $h\\mapsto (j\\mapsto h j)$ 给出）。已附完整证明 `prove_claim_2`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_3": {
+   "id": "A3616.claim_3",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Corollary 2.3",
+   "original": "The putative $[72,36,16]$ code cannot be of the form $C(v)$ for any $v\\in \\mathbb{F}_2G$ for any group $G$.",
+   "plain": "对任意有限群 $G$ 与任意 $v\\in\\mathbb{F}_2[G]$，码 $C(v)$ 不可能是二元 Type II $[72,36,16]$ 码（长 72、维数 36、自对偶、双偶且最小 Hamming 重量为 16，`grIsTypeIICode (grCode v) 72 36 16`）。※ 未证（open）：证明依赖五篇外部文献对假设 $[72,36,16]$ Type II 码自同构群阶的分类结论（$|\\mathrm{Aut}(C)|=5$ 或整除 $24$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "由 Corollary 2.2（claim_2）已证 $|G|=72$ 必整除 $|\\mathrm{Aut}(C(v))|$，因此只需证任何二元 $[72,36,16]$ Type II 码的自同构群阶只能为 5 或整除 24；但该分类定理依赖 Bouyuklieva (2002)、Bouyuklieva-O'Brien-Willems (2006)、O'Brien-Willems (2011)、Nebe (2012)、Yankov (2012) 等五篇依赖大量群表示与计算机搜索的外部论文，Mathlib 中均无对应前置定理。反例方面，该 $[72,36,16]$ 码本身是否存在仍是编码论著名公开问题，且我们已在 Corollary 4.4（claim_15）中完全证明了 $G=D_{72}$ 反循环情形无反例。"
+  },
+  "A3616.claim_4": {
+   "id": "A3616.claim_4",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 2.4",
+   "original": "Let $R$ be a finite commutative Frobenius ring and let $G$ be a group of order $n$. Then the map $\\sigma: RG \\rightarrow M_n(R)$ is an injective ring homomorphism.",
+   "plain": "设 $R$ 为有限交换 Frobenius 环、$G$ 为有限群，则映射 $\\sigma: R[G]\\to M_G(R)$，$(\\sigma v)_{a,b}=v_{a^{-1}b}$，是单射环同态。已附完整证明 `prove_claim_4`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_5": {
+   "id": "A3616.claim_5",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Lemma 2.5",
+   "original": "Let $R$ be a finite commutative Frobenius ring and let $G$ be a group of order $n$. For an element $v \\in RG$, we have that $\\sigma(v)^T = \\sigma(v^T)$.",
+   "plain": "设 $R$ 为有限交换 Frobenius 环、$G$ 为有限群、$v\\in R[G]$，则 $\\sigma(v)^{\\mathsf T}=\\sigma(v^{\\mathsf T})$，其中 $(v^{\\mathsf T})_g=v_{g^{-1}}$。已附完整证明 `prove_claim_5`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_6": {
+   "id": "A3616.claim_6",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Lemma 2.6",
+   "original": "Let $R$ be a finite commutative Frobenius ring and let $G$ be a group of order $n$. If $v=v^T$ and $v^2=0$ then $C_v$ is a self-orthogonal code.",
+   "plain": "设 $R$ 为有限交换 Frobenius 环、$G$ 为有限群、$v\\in R[G]$。若 $v=v^{\\mathsf T}$ 且 $v^2=0$，则 $C(v)$ 自正交（$C(v)\\le C(v)^\\perp$）。已附完整证明 `prove_claim_6`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_7": {
+   "id": "A3616.claim_7",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 2.7",
+   "original": "Let $R$ be a finite commutative Frobenius ring and let $G$ be a group of order $n$ and let $v \\in RG$. If $v=v^T$, $v^2=0$ and $|C_v| = |R|^{\\frac{n}{2}}$ then $C_v$ is a self-dual code.",
+   "plain": "设 $R$ 为有限交换 Frobenius 环（`[CommRing R] [Fintype R] [Module.Injective R R]`）、$G$ 为有限群、$v\\in R[G]$。若 $v=v^{\\mathsf T}$、$v^2=0$ 且 $|C(v)|=|R|^{|G|/2}$（按原文逐字写作实数幂等式），则 $C(v)$ 自对偶（$C(v)=C(v)^\\perp$）。已附完整证明 `prove_claim_7`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_8": {
+   "id": "A3616.claim_8",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Lemma 2.8",
+   "original": "Let $R$ be a finite commutative Frobenius ring and let $G$ be a group of order $n$. If $v = \\sum \\alpha_i g_i$ and $w = \\alpha_i g_ih$ for some $h \\in G$ then $C_v$ and $C_w$ are equivalent codes.",
+   "plain": "【已证伪（按印刷版字面）】原文印刷版在 $w = \\alpha_i g_i h$ 处漏掉了求和号 $\\sum$，字面上 $w$ 只是单个单项式 $\\alpha_i g_i h$（取群元 $g=g_i$ 对应系数 `v.coeff g`，即 `MonoidAlgebra.single (g * h) (v.coeff g)`）而非 $v\\cdot h$。按字面形式化后可轻易证伪：取 $R=\\mathbb{F}_2$、$G=C_2=\\{1,x\\}$、$v=1+x$、$g=1$、$h=1$，则 $w=1$，$C(w)=\\mathbb{F}_2^2$ 含 $(1,0)$，而 $C(v)=\\{(0,0),(1,1)\\}$ 所有码字两坐标相等，故两码不可能置换等价（`refute_claim_8`）。作者本意 $w=\\sum \\alpha_i g_i h = v\\cdot h$ 见 `claim_9`（Lemma 2.8 (intended)）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_9": {
+   "id": "A3616.claim_9",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Lemma 2.8 (intended)",
+   "original": "Let $R$ be a finite commutative Frobenius ring and let $G$ be a group of order $n$. If $v = \\sum \\alpha_i g_i$ and $w = \\sum \\alpha_i g_i h$ for some $h \\in G$ then $C_v$ and $C_w$ are equivalent codes.",
+   "plain": "Lemma 2.8 的作者本意版本：补上漏印的求和号，取 $w=\\sum \\alpha_i g_i h = v\\cdot h$（`v * MonoidAlgebra.single h 1`），则 $C(v)$ 与 $C(w)$ 置换等价（坐标置换 $j\\mapsto j h^{-1}$）。已附完整证明 `prove_claim_9`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_10": {
+   "id": "A3616.claim_10",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 3.1",
+   "original": "The $[24, 12, 8]$ Type II code can be constructed in $\\mathbb{F}_2 G$ precisely for the following groups of order $24$: $S_4$, $D_{24}$, $C_3 \\times D_8$, $C_2 \\times A_4$ and $(C_6\\times C_2) \\rtimes C_2$.",
+   "plain": "对任意 24 阶有限群 $G$，存在 $v\\in\\mathbb{F}_2[G]$ 使得 $C(v)$ 为二元 Type II $[24,12,8]$ 码，当且仅当 $G$ 同构于 $S_4$、`DihedralGroup 12`（$D_{24}$）、$C_3\\times D_8$、$C_2\\times A_4$ 或 `grGroup24_8`（即论文第 590 行给出表示的 $(C_6\\times C_2)\\rtimes C_2 \\cong C_3\\rtimes D_8$，GAP `SmallGroup(24,8)`）。※ 未证（open）：需先在 Lean 中完成全部 15 个 24 阶群的同构分类并对 10 个不可构造群穷举排除。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "我们在 Python 中已对全部 15 个 24 阶群穷举验证了该定理（5 个正例群均存在 $[24,12,8]$ 主理想，其余 10 个群包括 $SL(2,3)$ 与 $C_2^2\\times D_6$ 均不存在，故无反例）；但在 Lean 中给出完整证明需要先形式化 24 阶有限群的完整同构分类（Mathlib 无此分类定理），并对 10 个反例群逐一在内核中排除全部 $\\mathbb{F}_2[G]$ 主理想，超出当前单文件可行的形式化规模。"
+  },
+  "A3616.claim_11": {
+   "id": "A3616.claim_11",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Lemma 4.1",
+   "original": "Let $R$ be a finite commutative Frobenius ring of characteristic 2. Let $C$ be the code generated by a matrix $M$ of the form $\\begin{pmatrix} I_k & B \\\\ B & I_k \\end{pmatrix}$, where $B$ is a symmetric $k$ by $k$ matrix. If the free rank of $C$ is $k$ then $C$ is self-dual.",
+   "plain": "设 $R$ 为特征 2 的有限交换 Frobenius 环（`[CommRing R] [Fintype R] [Module.Injective R R] [CharP R 2]`），$B\\in M_k(R)$ 对称（$B^{\\mathsf T}=B$），$C$ 由分块矩阵 $\\begin{pmatrix}I_k & B\\\\B & I_k\\end{pmatrix}$（`Matrix.fromBlocks 1 B B 1`）的行生成。若 $C$ 的自由秩为 $k$（即 $C\\simeq_R R^k$，`Nonempty (↥C ≃ₗ[R] (Fin k → R))`；注意由于 $C$ 已包含自由子模 $D=\\langle(I_k\\mid B)\\rangle\\simeq R^k$，这与 $|C|=|R|^k$ 严格等价），则 $C$ 自对偶。已附完整证明 `prove_claim_11`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_12": {
+   "id": "A3616.claim_12",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 4.2",
+   "original": "Let $R$ be a finite commutative Frobenius ring of characteristic 2 and let $v \\in RD_n$ with $v = \\sum \\alpha_i h_i$ where only one $\\alpha_{a^0 b^i}$ is 1 and the rest are 0. If $C_v$ has free rank $k$, then $C_v$ is a self-dual code.",
+   "plain": "设 $R$ 为特征 2 的有限交换 Frobenius 环（`[CommRing R] [Fintype R] [Module.Injective R R] [CharP R 2]`），$D_{2k}$ 为 $2k$ 阶二面体群（`DihedralGroup k`，`[NeZero k]`），$v\\in R[D_{2k}]$ 在旋转子群 $\\{r(a)\\}$ 上恰有一个系数为 1、其余为 0；若 $C(v)$ 的自由秩为 $k$（`Nonempty (↥(grCode v) ≃ₗ[R] (Fin k → R))`），则 $C(v)$ 自对偶。通过右乘 $r(-a)$ 化归到 $a=0$ 再调用 Lemma 4.1 已附完整证明 `prove_claim_12`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_13": {
+   "id": "A3616.claim_13",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Remark after Theorem 4.2",
+   "original": "To show the importance of the strengthening of this result, consider the element $v=1 +ab \\in \\mathbb{F}_2D_{2k}$ where $k$ is greater than 2. Then $(1e_{D_{2k}} +ab)^2 \\neq 0$ but $C_v$ is a self-dual code.",
+   "plain": "【已证伪】原文断言 $k>2$ 时 $v=1+ab\\in\\mathbb{F}_2 D_{2k}$ 满足 $v^2\\neq 0$ 且 $C_v$ 自对偶。但 $ab$ 是二面体群中的反射（$(ab)^2=1$），特征 2 下 $(1+ab)^2=1+2ab+(ab)^2=1+1=0$，第一个合取项为假。取 $k=3$（`DihedralGroup 3`，$a=\\mathrm{sr}\\,0$、$b=r\\,1$）直接证伪：`refute_claim_13`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_14": {
+   "id": "A3616.claim_14",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 4.3",
+   "original": "Let $C$ be a binary self-dual code generated by $(I_{\\frac{n}{2}} | A)$ where $A$ is a reverse circulant matrix then $C = C(v)$ for some $v \\in \\mathbb{F}_2D_{2k}$.",
+   "plain": "设 $A\\in M_k(\\mathbb{F}_2)$ 为反循环矩阵（$A_{a,b}=c(a+b)$），$C$ 是由 $(I_k\\mid A)$（即 `grBlock k A` 的前 $k$ 行 `Sum.inl a`）生成的二元自对偶码，则存在 $v\\in\\mathbb{F}_2[D_{2k}]$ 使 $C$ 与 $C(v)$ 在原文索引 `grDihedralIndex k` 下相等。通过证明 $(A\\mid I_k)$ 的行落在 $C^\\perp=C$ 中并显式构造 $v=1+\\sum c_j\\,\\mathrm{sr}\\,j$ 已附完整证明 `prove_claim_14`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_15": {
+   "id": "A3616.claim_15",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Corollary 4.4",
+   "original": "The putative $[72,36,16]$ Type~II code cannot be produced by $(I_{\\frac{n}{2}} | A)$ where $A$ is a reverse circulant matrix.",
+   "plain": "对任意 $36\\times 36$ 二元反循环矩阵 $A$，由 $(I_{36}\\mid A)$ 生成的码不可能是二元 Type II $[72,36,16]$ 码。我们给出了不依赖任何外部文献的完全初等自包含证明：将反循环首行 $c\\in\\mathbb{F}_2^{36}$ 按模 18 折叠得正交向量 $c_{18}\\in\\mathbb{F}_2^{18}$（使 $[72,36,16]$ 的最小距离 16 压成 $[36,18]$ 折叠码的最小距离 $\\ge 8$），再按模 9 折叠得正交向量 $r\\in\\mathbb{F}_2^9$；内核验证全部 $2^9$ 情形表明 $r$ 必为重 1（直接给出重 4 码字矛盾）或 $r_0=(1,1,0,1,1,0,1,0,0)$ 的移位/反转轨道，平移反转归约到 $r=r_0$ 后内核验证全部 $2^9$ 提升 $q$ 均存在重 $\\le 6$ 码字，矛盾。已附完整证明 `prove_claim_15`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3616.claim_16": {
+   "id": "A3616.claim_16",
+   "form": "A3616",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 6.1",
+   "original": "Let $R$ be a Frobenius ring of characteristic 2 and let $v\\in RC_n$ with $v = \\sum \\alpha_i h_i$ where only one $\\alpha_{2i} =1$ and the rest of $\\alpha_{2i}$ are 0. If $v_{2k-i} = v_i$ for odd $i$ and $|C| = |R|^k$ then $C(v)$ is a self-dual code.",
+   "plain": "设 $R$ 为特征 2 的有限交换 Frobenius 环（`[CommRing R] [Fintype R] [Module.Injective R R] [CharP R 2]`，按论文第 1.1、1.2 节全局约定环有限交换），$C_{2k}$ 为 $2k$ 阶循环群（`Multiplicative (ZMod (2 * k))`），$v\\in R[C_{2k}]$ 在偶数幂 `grCycEv k` 上恰有一个系数为 1、其余为 0，在奇数幂 `grCycOd k` 上满足 $v_{2k-i}=v_i$（即 `v.coeff (grCycOd k a) = v.coeff ((grCycOd k a)⁻¹)`），且 $|C(v)|=|R|^k$，则 $C(v)$ 自对偶。我们证明了特征 2 与 $|C(v)|=|R|^k$ 强制 $2$ 在 $\\mathbb{Z}/k\\mathbb{Z}$ 可逆且 $4a=0$，从而唯一非零偶数位必为 $a=0$，再由分块正交性得 $C(v)=C(v)^\\perp$。已附完整证明 `prove_claim_16`。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3616,
+    "at": "2026-12-14T08:21:19Z",
+    "module": "Audit.A3616",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
     }
    }
   }
