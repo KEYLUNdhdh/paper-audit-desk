@@ -67388,6 +67388,29 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A3471": {
+   "id": "A3471",
+   "paper": "1901.08573",
+   "user": "shittass",
+   "issue": 3471,
+   "at": "2026-12-14T02:03:36Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Lemma C.3",
+     "why": "Lemma C.3（引用 Zhang 2002 Corollary 1）在论文中未给出函数族 L(w, X, Y) 的类型与参数空间，也未定义经验 ℓ_∞ 覆盖数 N_∞(L, γ_i, x_{1:n})（尤其 L 依赖 (w, X, Y) 而 N_∞ 仅以 x_{1:n} 为参数）；此外原文写的是 'for all η > 0' 而结论中出现未绑定的自由变量 δ（明显笔误），且递减序列 γ_1 > γ_2 > ... 未要求趋于 0，导致对任意 γ 不一定存在满足 γ_i ≤ γ 的最小下标 i，因此无法在不擅自补写外部定义与修改印刷版变量的前提下忠实形式化。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -412109,6 +412132,276 @@
      "effort": "high",
      "harness_signal": "AI_AGENT",
      "harness_confidence": "high"
+    }
+   }
+  },
+  "A3471.claim_1": {
+   "id": "A3471.claim_1",
+   "form": "A3471",
+   "paper": "1901.08573",
+   "user": "shittass",
+   "label": "Lemma 2.1",
+   "original": "Under Assumption 1, the function $\\psi$ has the following properties: $\\psi$ is non-decreasing, continuous, convex on $[0,1]$ and $\\psi(0) = 0$.",
+   "plain": "对任意非负且满足分类校准条件（Assumption 1：对任意 η ∈ [0,1] 且 η ≠ 1/2，有 H(η) < H^-(η)）的替代损失函数 φ : ℝ → ℝ，其 ψ 变换 ψ = ψ̃**（其中 ψ̃(θ) = H^-((1+θ)/2) - H((1+θ)/2)，双共轭定义在 [0,1] 上）在 [0,1] 上单调不减、连续、凸，且满足 ψ(0) = 0。注：与 Bartlett et al. (2006) 一致，替代损失默认非负以避免下确界无下界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:03:36Z",
+    "module": "Audit.A3471",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3471.claim_2": {
+   "id": "A3471.claim_2",
+   "form": "A3471",
+   "paper": "1901.08573",
+   "user": "shittass",
+   "label": "Theorem 3.1",
+   "original": "Let $\\mathcal{R}_\\phi(f):=\\mathbb{E}\\phi(f(\\mathbf{X})Y)$ and $\\mathcal{R}_\\phi^*:=\\min_f \\mathcal{R}_\\phi(f)$. Under Assumption 1, for any non-negative loss function $\\phi$ such that $\\phi(0)\\ge 1$, any measurable $f:\\mathcal{X}\\rightarrow \\mathbb{R}$, any probability distribution on $\\mathcal{X}\\times\\{\\pm 1\\}$, and any $\\lambda>0$, we have $\\mathcal{R}_{\\mathrm{rob}}(f)-\\mathcal{R}_{\\mathrm{nat}}^* \\le \\psi^{-1}(\\mathcal{R}_\\phi(f)-\\mathcal{R}_\\phi^*)+\\Pr[\\mathbf{X}\\in\\mathbb{B}(\\mathrm{DB}(f),\\epsilon),f(\\mathbf{X})Y>0] \\le \\psi^{-1}(\\mathcal{R}_\\phi(f)-\\mathcal{R}_\\phi^*)+\\mathbb{E} \\max_{\\mathbf{X}'\\in\\mathbb{B}(\\mathbf{X},\\epsilon)}\\phi(f(\\mathbf{X}')f(\\mathbf{X})/\\lambda)$.",
+   "plain": "按印刷版逐字形式化 Theorem 3.1：对任意维度 d > 0、实例空间 X ⊆ ℝ^d、扰动半径 ε ≥ 0、非负且满足 φ(0) ≥ 1 及分类校准条件的损失函数 φ、X × {-1, 1} 上的概率分布 μ、可测函数 f : ℝ^d → ℝ（边界邻域可测、损失可积）以及 λ > 0（内层上确界有上界且可积），都有两重不等式成立。印刷版存在两处实质性缺陷：(1) 未假设 φ 单调不增（或对 z ≤ 0 有 φ(z) ≥ 1），取连续有界且满足 lim_{x→+∞} φ(x)=0 的分类校准损失 φ_C2（在 z ≤ -1 处取值 1/2 < 1）及处处非零的 f(0)=1, f(x)=-1 (x≠0)，第二重不等式（及首尾不等式）失败（1 > 1/2），refute_claim_2 由此给出严格证伪；(2) 因 R_nat(f) = E 1{f(X)Y ≤ 0} 在 f ≡ 0、η ≡ 1/2 时给出 R_nat = 1 而 R_nat* = 1/2，第一重不等式即使对 hinge/exponential/logistic 损失也失效。作者本意见 claim_3 (intended)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:03:36Z",
+    "module": "Audit.A3471",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3471.claim_3": {
+   "id": "A3471.claim_3",
+   "form": "A3471",
+   "paper": "1901.08573",
+   "user": "shittass",
+   "label": "Theorem 3.1 (intended)",
+   "original": "Theorem 3.1 with intended hypotheses that $\\phi$ is non-increasing and 0-1 risks use $\\operatorname{sign}(f(\\mathbf{X})) \\ne Y$ (matching Bartlett et al. 2006 at $f=0$).",
+   "plain": "Theorem 3.1 的作者本意版本：补充 φ 单调不增（Antitone φ），并将自然/鲁棒/边界风险中的 0-1 误差按 sign(f(X)) ≠ Y（sign(0)=+1）定义（与 Bartlett et al. 2006 及论文第 2.1 节一致）。在此条件下，通过 Radon-Nikodym 条件期望分解、Jensen 不等式及边界指示函数上界，定理两重不等式对所有分布和可测预测器完全成立（已由 prove_claim_3 证明）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:03:36Z",
+    "module": "Audit.A3471",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3471.claim_4": {
+   "id": "A3471.claim_4",
+   "form": "A3471",
+   "paper": "1901.08573",
+   "user": "shittass",
+   "label": "Theorem 3.2",
+   "original": "Suppose that $|\\mathcal{X}|\\ge 2$. Under Assumption 1, for any non-negative loss function $\\phi$ such that $\\phi(x)\\rightarrow 0$ as $x\\rightarrow +\\infty$, any $\\xi>0$, and any $\\theta\\in[0,1]$, there exists a probability distribution on $\\mathcal{X}\\times \\{\\pm 1\\}$, a function $f:\\mathbb{R}^d\\rightarrow\\mathbb{R}$, and a regularization parameter $\\lambda>0$ such that $\\mathcal{R}_{\\mathrm{rob}}(f)-\\mathcal{R}_{\\mathrm{nat}}^*=\\theta$ and $\\psi\\Big(\\theta-\\mathbb{E} \\max_{\\mathbf{X}'\\in\\mathbb{B}(\\mathbf{X},\\epsilon)}\\phi(f(\\mathbf{X}')f(\\mathbf{X})/\\lambda)\\Big)\\le \\mathcal{R}_\\phi(f)-\\mathcal{R}_\\phi^*\\le \\psi\\left(\\theta-\\mathbb{E} \\max_{\\mathbf{X}'\\in\\mathbb{B}(\\mathbf{X},\\epsilon)}\\phi(f(\\mathbf{X}')f(\\mathbf{X})/\\lambda)\\right)+\\xi$.",
+   "plain": "按印刷版逐字形式化 Theorem 3.2：设 |X| ≥ 2，对任意非负、满足 Assumption 1 且 lim_{x→+∞} φ(x)=0 的损失 φ、任意 ξ > 0 及 θ ∈ [0,1]，存在 X × {-1,1} 上的概率分布 μ、可测函数 f 和 λ > 0 使得 R_rob(f) - R_nat* = θ 且 ψ(θ - E max φ) ≤ R_φ(f) - R_φ* ≤ ψ(θ - E max φ) + ξ。印刷版存在实质性错误：附录 B.2 证明假定总可选取严格负的 f(x) < 0 逼近 H^-(η)，但未假设 φ 在 0 处连续；取单调不增的分类校准损失 φ_C4(α) = 0 (α>0), 1/2 (α=0), 1 (α<0)，取 X = {0, 10 e_0}（|X|=2）、ε = 1、θ = 1、ξ = 1/8，则任意分布、f、λ 均有 θ - E max φ ∈ [1/2, 1] ⊂ [0,1] 且超额风险与 ψ(θ - E max φ) 之差恒 ≥ 1/4 > 1/8，已由 refute_claim_4 严格证伪。作者本意见 claim_5 (intended)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:03:36Z",
+    "module": "Audit.A3471",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3471.claim_5": {
+   "id": "A3471.claim_5",
+   "form": "A3471",
+   "paper": "1901.08573",
+   "user": "shittass",
+   "label": "Theorem 3.2 (intended)",
+   "original": "Theorem 3.2 with intended hypotheses that $\\phi$ is continuous at $0$ and $\\theta \\in (0, 1]$ (so $\\theta - \\mathbb{E}\\max \\phi \\in [0, 1]$).",
+   "plain": "Theorem 3.2 的作者本意版本：补充 φ 在 0 处连续（保证可用严格负值 α < 0 逼近 H^-(η)）以及 θ ∈ (0, 1]（保证当 λ 充分小时 θ - E max φ 落在 ψ 的定义域 [0, 1] 内）。通过一维双共轭的 Carathéodory 两点凸组合逼近与四点离散分布构造，结论完全成立（已由 prove_claim_5 证明）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:03:36Z",
+    "module": "Audit.A3471",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3471.claim_6": {
+   "id": "A3471.claim_6",
+   "form": "A3471",
+   "paper": "1901.08573",
+   "user": "shittass",
+   "label": "Theorem C.1",
+   "original": "Let $\\mu$ be an absolutely continuous log-concave probability measure on $\\mathbb{R}$ with even density function and let $\\mu^{\\otimes d}$ be the products of $\\mu$ with dimension $d$. Denote by $d\\mu=e^{-M(x)}$, where $M:\\mathbb{R}\\rightarrow[0,\\infty]$ is convex. Assume that $M(0)=0$. If $\\sqrt{M(x)}$ is a convex function, then for every integer $d$ and any classifier $f$ with $\\Pr[\\operatorname{sign}(f(\\mathbf{X}))=+1]=1/2$, we have $\\liminf_{\\epsilon\\rightarrow+0}\\frac{\\Pr_{\\mathbf{X}\\sim \\mu^{\\otimes d}}[\\mathbf{X}\\in\\mathbb{B}(\\mathrm{DB}(f),\\epsilon)]}{\\epsilon}\\ge c$ for an absolute constant $c>0$. Furthermore, among all such probability measures and classifiers, the linear classifier over products of Gaussian measure with mean $0$ and variance $1/(2\\pi)$ achieves the lower bound.",
+   "plain": "对任意满足偶密度 dμ = e^{-M(x)}dx、M(0)=0、M 凸且 √M 凸的 ℝ 上概率测度 μ、任意正整数维度 d > 0 及任意满足 μ^{⊗d}(sign(f(X))=+1) = 1/2 的可测分类器 f，在欧氏范数下边界邻域测度除以 ε 的下极限 ≥ 绝对常数 c > 0（实际为 c = 2），且均值 0 方差 1/(2π) 的高斯乘积测度配合线性分类器 f_0(x)=x_0 达到该下界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理在数学上成立（绝对常数 c = 2），论文中通过直接引用 Lemma C.2（Barthe 2001, Theorem 9 乘积对数凹测度等周不等式）得出。证明卡在 Mathlib v4.36.0 缺少高斯等周不等式（Borell-Sudakov-Tsirelson）、Ehrhard/Bobkov 不等式以及 Barthe (2001) 的高维最优传输/对称重排理论；反例方面已核验 d=1,2 下的高斯分布 N(0,1/(2π))、[-1/2,1/2] 均匀分布及 e^{-(c_p|x|)^p} (p≥2) 分布与线性和球面分类器，均满足下极限 ≥ 2 且高斯半空间恰为 2。"
+  },
+  "A3471.claim_7": {
+   "id": "A3471.claim_7",
+   "form": "A3471",
+   "paper": "1901.08573",
+   "user": "shittass",
+   "label": "Lemma C.2",
+   "original": "Let $\\mu$ be an absolutely continuous log-concave probability measure on $\\mathbb{R}$ with even density function. Denote by $d\\mu=e^{-M(x)}$, where $M:\\mathbb{R}\\rightarrow[0,\\infty]$ is convex. Assume that $M(0)=0$. If $\\sqrt{M(x)}$ is a convex function, then for every integer $d$, we have $I_{\\mu^{\\otimes d}}\\ge I_{\\gamma^{\\otimes d}}$, where $\\gamma$ is the Gaussian measure with mean $0$ and variance $1/(2\\pi)$. In particular, among sets of measure $1/2$ for $\\mu^{\\otimes d}$, the halfspace $[0,\\infty)\\times \\mathbb{R}^{d-1}$ is solution to the isoperimetric problem (4).",
+   "plain": "引用 Barthe (2001) Theorem 9：对任意满足偶密度 dμ = e^{-M(x)}dx、M(0)=0、M 凸且 √M 凸的 ℝ 上概率测度 μ 及任意正整数维度 d > 0，其乘积测度 μ^{⊗d} 在测度 1/2 处的等周函数不小于高斯乘积测度 γ^{⊗d}（γ = N(0, 1/(2π))）的等周函数，且半空间 {x : x_0 ≥ 0} 达到该等周问题的下确界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该引理即 Barthe (2001, JFA) Theorem 9，在数学上成立（对所有满足条件的 μ 有 I_{μ^{⊗d}} = I_{γ^{⊗d}} = 1）。证明卡在 Mathlib v4.36.0 缺少高斯等周不等式、Bobkov 函数等周不等式及 Barthe 1D-to-dD 最优传输/张量化理论；反例方面已检验高斯分布、均匀分布（正方形内半空间与四分之一圆盘）及 |x|^p (p≥2) 对数凹分布，均满足边界测度 ≥ 1 且半空间恰好达到 1。"
+  },
+  "A3471.claim_8": {
+   "id": "A3471.claim_8",
+   "form": "A3471",
+   "paper": "1901.08573",
+   "user": "shittass",
+   "label": "Lemma C.4",
+   "original": "If $\\|\\mathbf{x}\\|_p\\le b$ and $\\|\\mathbf{w}\\|_q\\le a$, where $2\\le p<\\infty$ and $1/p+1/q=1$, then $\\forall\\gamma>0$, $\\log_2 \\mathcal{N}_\\infty(\\mathcal{L},\\gamma,n)\\le 36(p-1)\\frac{a^2b^2}{\\gamma^2}\\log_2[2\\lceil 4ab/\\gamma+2\\rceil+1]$.",
+   "plain": "按印刷版逐字形式化 Lemma C.4（引用 Zhang 2002 Theorem 4）：对任意 d, n > 0、2 ≤ p < ∞、1/p + 1/q = 1、a, b, γ > 0 及任意满足 ‖x_i‖_p ≤ b 的 n 个样本点 x_1,...,x_n ∈ ℝ^d，线性函数类 {w : ‖w‖_q ≤ a} 在样本上的 ℓ_∞ 覆盖数 N_∞(L, γ, n) 有限且满足 log_2 N_∞ ≤ 36(p-1)(a^2 b^2 / γ^2) log_2(2⌈4ab/γ + 2⌉ + 1)。印刷版漏掉了 Zhang (2002) Theorem 4 对数内的因子 n（原定理为 log_2[2⌈4ab/γ + 2⌉ n + 1]），导致右侧与 n 无关；取 p = q = 2, a = b = 1, γ = 1/3, d = n = 2^1621 与标准正交基向量，由抽屉原理得 N_∞ ≥ 2^1621 从而 log_2 N_∞ ≥ 1621 > 1620 > 右侧，已由 refute_claim_8 严格证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:03:36Z",
+    "module": "Audit.A3471",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3471.claim_9": {
+   "id": "A3471.claim_9",
+   "form": "A3471",
+   "paper": "1901.08573",
+   "user": "shittass",
+   "label": "Theorem C.5",
+   "original": "Suppose that the data is 2-norm bounded by $\\|\\mathbf{x}\\|_2\\le b$. Consider the family $\\Gamma$ of linear classifier $\\mathbf{w}$ with $\\|\\mathbf{w}\\|_2=1$. Let $\\mathcal{R}_{\\mathrm{rob}}(\\mathbf{w}):=\\mathbb{E}_{(\\mathbf{X},Y)\\sim\\mathcal{D}}\\mathbf{1}[\\exists \\mathbf{X}^{\\mathrm{rob}}\\in\\mathbb{B}_2(\\mathbf{X},\\epsilon) \\text{ such that } Y\\mathbf{w}^T\\mathbf{X}^{\\mathrm{rob}}\\le 0]$. Then with probability at least $1-\\delta$ over $n$ random samples $(\\mathbf{x}_i,y_i)\\sim\\mathcal{D}$, for all margin width $\\gamma>0$ and $\\mathbf{w}\\in\\Gamma$, we have $\\mathcal{R}_{\\mathrm{rob}}(\\mathbf{w})\\le \\frac{1}{n}\\sum_{i=1}^n\\mathbf{1}(\\exists\\mathbf{x}_i^{\\mathrm{rob}}\\in\\mathbb{B}(\\mathbf{x}_i,\\epsilon)\\text{ s.t. }y_i\\mathbf{w}^T\\mathbf{x}_i^{\\mathrm{rob}}\\le2\\gamma)+\\sqrt{\\frac{C}{n}\\left(\\frac{b^2}{\\gamma^2}\\ln n+\\ln\\frac{1}{\\delta}\\right)}$.",
+   "plain": "按印刷版逐字形式化 Theorem C.5：存在绝对常数 C ∈ ℝ，使得对任意维度 d > 0、样本数 n > 0、范数上界 b > 0、扰动半径 ε ≥ 0、置信参数 δ ∈ (0,1) 及支撑在 {‖x‖_2 ≤ b} × {±1} 的概率分布 μ，在 n 个独立同分布样本上以至少 1 - δ 的概率对所有 γ > 0 与 ‖w‖_2 = 1 成立该鲁棒泛化界。印刷版遗漏了 n ≥ 2 的条件：当 n = 1 时 ln n = ln 1 = 0 使复杂度项退化为 √(C ln(1/δ))（与 b, γ 无关），对任意 C ∈ ℝ 取 d = 1, n = 1, b = 1, ε = 1/4, γ = 1/4、分布 X = e_0 且 Y 均匀取 ±1，并取 δ = exp(-1/(16C))（若 C > 0）或 δ = 1/2（若 C ≤ 0），则每个样本下均存在 w 使真实鲁棒风险为 1/2 而右端 ≤ 1/4，事件概率为 0 < 1 - δ，已由 refute_claim_9 严格证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:03:36Z",
+    "module": "Audit.A3471",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3471.claim_10": {
+   "id": "A3471.claim_10",
+   "form": "A3471",
+   "paper": "1901.08573",
+   "user": "shittass",
+   "label": "Lemma C.6",
+   "original": "For any classifier $f$, we have $\\mathcal{R}_{\\mathrm{rob}}(f)-\\mathcal{R}_{\\mathrm{nat}}^*=\\mathbb{E}[\\mathbf{1}\\{\\operatorname{sign}(f(\\mathbf{X}))\\not=\\operatorname{sign}(f^*(\\mathbf{X})),\\mathbf{X}\\in\\mathbb{B}(\\mathrm{DB}(f),\\epsilon)^\\perp\\}|2\\eta(\\mathbf{X})-1|]+\\Pr[\\mathbf{X}\\in \\mathbb{B}(\\mathrm{DB}(f),\\epsilon),\\operatorname{sign}(f^*(\\mathbf{X}))=Y]$.",
+   "plain": "对任意维度 d > 0、实例空间 X ⊆ ℝ^d、扰动半径 ε ≥ 0、X × {-1, 1} 上的概率分布 μ（记 η(x) = Pr(Y=1|X=x) 为 Radon-Nikodym 条件概率，f*(x) = 2η(x)-1 为贝叶斯最优决策函数）以及任意可测分类器 f（边界邻域可测），精确成立鲁棒超额风险分解等式：R_rob(f) - R_nat* = E[1{sign(f(X)) ≠ sign(f*(X)), X ∉ B(DB(f),ε)} |2η(X)-1|] + Pr[X ∈ B(DB(f),ε), sign(f*(X))=Y]（已由 prove_claim_10 证明）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3471,
+    "at": "2026-12-14T02:03:36Z",
+    "module": "Audit.A3471",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
     }
    }
   }
