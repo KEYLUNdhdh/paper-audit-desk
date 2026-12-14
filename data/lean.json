@@ -69166,6 +69166,24 @@
     "effort": "xhigh"
    },
    "package": true
+  },
+  "A3492": {
+   "id": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "issue": 3492,
+   "at": "2026-12-14T03:08:57Z",
+   "version": "v4",
+   "skipped": [],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -424781,6 +424799,516 @@
      "harness": "antigravity",
      "harness_version": "unknown",
      "effort": "xhigh"
+    }
+   }
+  },
+  "A3492.claim_1": {
+   "id": "A3492.claim_1",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Proposition 3.1",
+   "original": "Consider the caching problem $\\Pi$ with $n$ requests and cache size $k$, the prediction model $\\mathcal{H}$ that predicts the next arrival of a requested element and the absolute loss function $\\ell_1$. The competitive ratio of $\\epsilon$-assisted algorithm $\\mathcal{B}$ is $\\textsc{cr}_{\\mathcal{B},\\ell_1}(\\epsilon)=\\Omega(\\epsilon)$.",
+   "plain": "对于带绝对误差 $\\ell_1$ 的缓存问题，盲目遵循预测最远下一次到达时间的 Bélády 算法 $\\mathcal{B}$ 在 $\\epsilon$-准确预测器下的竞争比为 $\\Omega(\\epsilon)$：存在常数 $c>0$ 和阈值 $\\epsilon_0$，对任意 $\\epsilon \\ge \\epsilon_0$ 均存在缓存大小 $k \\ge 1$、请求序列 $\\sigma$（$\\mathrm{OPT}>0$）和预测器 $h$ 满足 $\\eta_{\\ell_1}(h,\\sigma) \\le \\epsilon \\cdot \\mathrm{OPT}$，使得 $\\mathcal{B}$ 的任意合法轨迹代价均至少为 $c \\epsilon \\cdot \\mathrm{OPT}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_2": {
+   "id": "A3492.claim_2",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Proposition 3.2",
+   "original": "Consider the caching problem $\\Pi$ with $n$ requests and cache size $k$, the prediction model $\\mathcal{H}$ that predicts the next arrival of a requested element and the absolute loss function $\\ell_1$. The competitive ratio of $\\epsilon$-assisted algorithm $\\mathcal{W}$ is $\\textsc{cr}_{\\mathcal{W},\\ell_1}(\\epsilon)=\\Omega(\\epsilon)$.",
+   "plain": "对于带绝对误差 $\\ell_1$ 的缓存问题，优先淘汰已过预测时间的过期元素（否则按 Bélády 规则淘汰）的算法 $\\mathcal{W}$ 在 $\\epsilon$-准确预测器下的竞争比为 $\\Omega(\\epsilon)$：存在常数 $c>0$ 和阈值 $\\epsilon_0$，对任意 $\\epsilon \\ge \\epsilon_0$ 均存在缓存大小 $k \\ge 1$、请求序列 $\\sigma$（$\\mathrm{OPT}>0$）和预测器 $h$ 满足 $\\eta_{\\ell_1}(h,\\sigma) \\le \\epsilon \\cdot \\mathrm{OPT}$，使得 $\\mathcal{W}$ 的任意合法轨迹代价均至少为 $c \\epsilon \\cdot \\mathrm{OPT}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_3": {
+   "id": "A3492.claim_3",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Claim 1",
+   "original": "Let $Q$ be the number of clean elements. Then the optimal algorithm suffers at least $Q/2$ cache misses.",
+   "plain": "对任意缓存大小 $k \\ge 1$、初始缓存 $C_0$（$|C_0| \\le k$）和请求序列 $\\sigma$，记阶段划分中清洁（clean）元素的总数为 $Q$，则离线最优算法 $\\mathrm{OPT}$ 至少产生 $Q/2$ 次缓存未命中。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_4": {
+   "id": "A3492.claim_4",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Claim 2",
+   "original": "Let $Q$ be the number of clean elements. Then the expected number of cache misses of the marker algorithm is $Q\\cdot H_k$.",
+   "plain": "按印刷版字面表述：设清洁元素总数为 $Q$，则随机标记算法（Marker）的期望缓存未命中次数严格等于 $Q \\cdot H_k$。原文漏写了“至多（at most）”，该等式不成立（例如 $k=2, C_0=\\emptyset, \\sigma=[0,1,2]$ 时，Marker 期望未命中为 $3$，而 $Q H_2 = 3 \\cdot \\frac{3}{2} = \\frac{9}{2}$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_5": {
+   "id": "A3492.claim_5",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Lemma 3.1",
+   "original": "For absolute loss, $\\ell_1(A,B) = \\sum_i |a_i - b_i|$, the spread of $\\ell_1$ is $S_{\\ell_1}(m) \\leq \\sqrt{5m}$. For squared loss, $\\ell_2(A, B) = \\sum_i (a_i - b_i)^2$, the spread of $\\ell_2$ is $S_{\\ell_2}(m) \\leq \\sqrt[3]{14m}$.",
+   "plain": "按印刷版字面表述：对正整数 $m \\ge 1$（原文 Definition 3.1 声明 $S_\\ell : \\mathbb{N}^+ \\to \\mathbb{R}^+$），绝对损失的 spread 满足 $S_{\\ell_1}(m) \\le \\sqrt{5m}$，平方损失的 spread 满足 $S_{\\ell_2}(m) \\le (14m)^{1/3}$。该结论在 $m=1$ 时即不成立：对任意严格递增整数 $a_0 < a_1$ 和非增实数 $b_0 \\ge b_1$，当 $a=(0,1), b=(1/2, 1/2)$ 时 $\\ell_1=1$、$\\ell_2=1/2 < 1$，且当 $a=(0,1), b=(0,0)$ 时 $\\ell_1=1$；事实上 $S_{\\ell_1}(1)=3 > \\sqrt{5}$ 且 $S_{\\ell_2}(1)=3 > 14^{1/3}$（反例中即便对 $\\ell_1$ 取 $a=(0,1), b=(1/2,1/2)$ 得到 $T=2$ 满足 $\\ell_1 \\ge 1$ 而 $T=3$ 对 $\\ell_2$ 给出 $S_{\\ell_2}(1) = 3 > 14^{1/3}$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_6": {
+   "id": "A3492.claim_6",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Theorem 3.3",
+   "original": "Consider the caching problem $\\Pi$ with $n$ requests and cache size $k$, the prediction model $\\mathcal{H}$ that predicts the next arrival of a requested element and any loss function $\\ell$ with spread bounded by $S_\\ell$ for some function $S_\\ell$ that is concave in its argument. Then the competitive ratio of $\\epsilon$-assisted Predictive Marker PM is bounded by $\\textsc{cr}_{\\mathrm{PM},\\ell}(\\epsilon) \\le 2 \\cdot \\min(1 + 2 S_\\ell(\\epsilon), 2 H_k)$.",
+   "plain": "对任意缓存大小 $k \\ge 1$、任意非负忠实且 spread 有定义的损失函数 $\\ell$、任意在 $[0,\\infty)$ 上凹且控制 $S_\\ell(m) \\ge \\mathrm{spread}_\\ell(m)$ 的上界函数 $S_\\ell$、任意 Bélády 决胜规则及任意 $\\epsilon \\ge 0$ 与 $\\epsilon$-准确预测器 $h$（$\\mathrm{OPT}>0$），Predictive Marker 算法（阈值 $\\theta = H_k$）的期望缓存未命中不超过 $2 \\cdot \\min(1 + 2 S_\\ell(\\epsilon), 2 H_k) \\cdot \\mathrm{OPT}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_7": {
+   "id": "A3492.claim_7",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Lemma 3.2",
+   "original": "Using algorithm SM, in expectation at most $H_k$ special elements cause cache misses per phase.",
+   "plain": "对于特殊标记算法 SM（每次从所有未标记元素中均匀随机淘汰；当某个特殊元素因未命中而导致淘汰时，被淘汰元素继承“特殊”标签），在单个包含至多 $k$ 个不同元素的阶段中，无论前半段如何按任意策略指定特殊元素，特殊元素产生的期望缓存未命中次数不超过 $H_k$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_8": {
+   "id": "A3492.claim_8",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Lemma 3.3",
+   "original": "For any loss metric $\\ell$, any phase $r$, the expected length of any chain is at most $1+\\mathcal{S}_{\\ell}(\\eta_{r,c})$ where $\\eta_{r,c}$ is the cumulative error of the predictor on the elements in the chain and $\\mathcal{S}_{\\ell}$ is the spread of the loss metric.",
+   "plain": "按印刷版字面表述：对任意损失度量 $\\ell$ 和任意阶段 $r$，Predictive Marker（$\\theta = H_k$）中任意清洁链的期望长度不超过 $1 + S_\\ell(\\eta_{r,c})$，其中 $\\eta_{r,c}$ 为该链上的累积预测误差。印刷版未限定“仅考虑切换为随机淘汰之前的纯 Bélády 链段”，因此不成立：取 $k=6$ 与分类损失 $\\ell_c$，当链长超过 $H_6 = 49/20 = 2.45$ 并在第 3 步切换为随机淘汰后，其期望链长为 $49/12 \\approx 4.083 > 4 = 1 + S_{\\ell_c}(2) \\ge 1 + S_{\\ell_c}(\\eta_{r,c})$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_9": {
+   "id": "A3492.claim_9",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Lemma 3.4",
+   "original": "For any loss metric $\\ell$, any phase $r$, the expected length of any chain is at most $\\min(1+2\\mathcal{S}_{\\ell}(\\eta_{r,c}), 2\\log k)$ where $\\eta_{r,c}$ is the cumulative error of the predictor on the elements in the chain and $\\mathcal{S}_{\\ell}$ is the spread of the loss metric.",
+   "plain": "按印刷版字面表述：对任意损失度量 $\\ell$ 和阶段 $r$，Predictive Marker 中任意清洁链的期望长度不超过 $\\min(1 + 2 S_\\ell(\\eta_{r,c}), 2 \\log k)$。印刷版将调和数 $H_k$ 误写为自然对数 $\\log k$（在证明正文和主定理中用的是 $H_k$），导致命题在 $k=2$ 时不成立：此时单条链期望长度可达 $2 > 2 \\ln 2 \\approx 1.386$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_10": {
+   "id": "A3492.claim_10",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Corollary 1",
+   "original": "The competitive ratio of $\\epsilon$-assisted Predictive Marker with respect to the absolute loss metric $\\ell_1$ is bounded by $\\textsc{cr}_{\\mathcal{PM},\\ell_1}(\\epsilon) \\le \\min(2 + 2 \\cdot \\sqrt{5\\epsilon}, 4 H_k)$.",
+   "plain": "对于绝对损失 $\\ell_1$，对任意缓存大小 $k \\ge 1$、任意 Bélády 决胜规则、任意 $\\epsilon \\ge 0$ 及 $\\epsilon$-准确预测器 $h$（$\\mathrm{OPT}>0$），Predictive Marker 的期望缓存未命中不超过 $\\min(2 + 2\\sqrt{5\\epsilon}, 4 H_k) \\cdot \\mathrm{OPT}$。（尽管原文引用的 Lemma 3.1 在 $m=1$ 有缺陷，但推论本身直接通过单链精确上界可无条件证出。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_11": {
+   "id": "A3492.claim_11",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Corollary 2",
+   "original": "The competitive ratio of $\\epsilon$-assisted Predictive Marker with respect to the absolute loss metric $\\ell_2$ is bounded by $\\textsc{cr}_{\\mathcal{PM},\\ell_1}(\\epsilon) \\le \\min(2 + 2 \\cdot \\sqrt[3]{14\\epsilon}, 4 H_k)$.",
+   "plain": "按印刷版字面表述（复制粘贴笔误，文字写“absolute loss metric $\\ell_2$”且公式直接写 $\\textsc{cr}_{\\mathcal{PM},\\ell_1}(\\epsilon) \\le \\min(2 + 2\\sqrt[3]{14\\epsilon}, 4 H_k)$）：声称在绝对损失 $\\ell_1$ 下 Predictive Marker 的竞争比不超过 $\\min(2 + 2(14\\epsilon)^{1/3}, 4 H_k)$。该命题对 $\\ell_1$ 不成立：取充分大的 $k$ 使 $H_k \\ge 202$ 并构造 $R = k^2$ 个周期阶段，使 PM 在每个阶段按确定性 Bélády 规则产生 $201$ 次未命中而 $\\mathrm{OPT} \\in [(k+R)/2, k+R]$，总 $\\ell_1$ 误差满足 $\\epsilon = 40604$，此时上界 $\\le 2 + 2 \\cdot 83 = 168$ 而实际竞争比 $> 170$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_12": {
+   "id": "A3492.claim_12",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Theorem 3.4",
+   "original": "Any deterministic $\\epsilon$-assisted marking algorithm $\\mathcal{A}$, that only uses the predictor in tie-breaking among unmarked elements in a deterministic fashion, has a competitive ratio of $\\textsc{cr}_{\\mathcal{A},\\ell}(\\epsilon)=\\Omega(\\min(\\mathcal{S}_{\\ell}(\\epsilon),k))$.",
+   "plain": "按印刷版字面表述：对任意损失度量 $\\ell$ 及任意仅在未标记元素中以确定性方式利用预测器进行淘汰的确定性标记算法 $\\mathcal{A}$，其在 $\\epsilon$-准确预测器下的竞争比为 $\\Omega(\\min(S_\\ell(\\epsilon), k))$。由于原文未对 $\\ell$ 施加平移不变性假设，该结论甚至对标准度量 $\\ell(x,y) = |(x + 2^x) - (y + 2^y)|$（满足非负、忠实、对称、三角不等式且 spread 有限）也不成立：取 $\\epsilon = 2^{\\lfloor k/2 \\rfloor}$ 时正整数序列即给出 $S_\\ell(\\epsilon) \\ge \\lfloor k/4 \\rfloor$，而确定性 Bélády 标记算法在任意输入序列上的竞争比均不超过 $3$（因为热身结束后每次淘汰均发生在时刻 $t \\ge k$，任意逆序对的误差至少为 $2^k$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_13": {
+   "id": "A3492.claim_13",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Theorem 3.5",
+   "original": "Consider any loss function $\\ell$ with spread bounded by $S_\\ell$ for some function $S_\\ell$ that is concave in its argument. Then the competitive ratio of $\\epsilon$-assisted in expectation Predictive Marker PM is bounded by $\\textsc{cr}_{PM,\\ell}(\\epsilon) \\le 2 \\cdot \\min(1 + 2 S_\\ell(\\epsilon), 2 H_k)$.",
+   "plain": "对任意缓存大小 $k \\ge 1$、非负忠实且 spread 有定义的损失函数 $\\ell$、在 $[0,\\infty)$ 上凹且满足 $\\mathrm{spread}_\\ell(m) \\le S_\\ell(m)$ 的上界函数 $S_\\ell$，以及任意有限支撑随机预测器（如论文证明所述）满足期望误差 $\\mathbb{E}[\\eta_\\ell(h,\\sigma)] \\le \\epsilon \\cdot \\mathrm{OPT}$，Predictive Marker 的总期望缓存未命中不超过 $2 \\cdot \\min(1 + 2 S_\\ell(\\epsilon), 2 H_k) \\cdot \\mathrm{OPT}$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_14": {
+   "id": "A3492.claim_14",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Theorem 4.1",
+   "original": "Suppose that, for $\\gamma>0$, the algorithm uses $\\gamma H_k$ as switching point (line 18 in Algorithm 1); denote this algorithm by $\\mathcal{PM}(\\gamma)$. Let a loss function $\\ell$ with spread bounded by $S_\\ell$ for some function $S_\\ell$ that is concave in its argument. Then the competitive ratio of $\\epsilon$-assisted $\\mathcal{PM}(\\gamma)$ is bounded by $\\textsc{cr}_{\\mathcal{PM}(\\gamma),\\ell}(\\epsilon) \\le 2 \\cdot \\min(1 + \\frac{1+\\gamma}{\\gamma} S_\\ell(\\epsilon), \\gamma H_k, k)$.",
+   "plain": "按印刷版字面表述：当切换阈值设为 $\\gamma H_k$（$\\gamma > 0$）时，算法 $\\mathcal{PM}(\\gamma)$ 的竞争比不超过 $2 \\cdot \\min(1 + \\frac{1+\\gamma}{\\gamma} S_\\ell(\\epsilon), \\gamma H_k, k)$。印刷版中间项漏写了切换后随机淘汰贡献的 $H_k$ 及清洁元素本身的 $1$（应为 $1 + (1+\\gamma) H_k$），导致当 $\\gamma$ 很小时界小于 $1$：例如取 $k=1, \\gamma=1/4, \\sigma=[0]$ 与完美预测器，$\\mathcal{PM}(1/4)$ 与 $\\mathrm{OPT}$ 代价均为 $1$，但右端至多为 $2 \\cdot (1/4) \\cdot H_1 = 1/2 < 1$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_15": {
+   "id": "A3492.claim_15",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Theorem 4.2",
+   "original": "Consider a loss function $\\ell$ with spread $S_\\ell$. If $S_\\ell$ is concave, the competitive ratio of Predictive Marker PM at sequence $\\sigma$ when assisted by a predictor $h$ is at most $\\textsc{cr}_{\\mathcal{PM},\\ell} \\le \\frac{\\sum_r \\textsc{cl}(r,\\sigma)\\cdot \\min(1+2S_\\ell(\\eta_{\\ell,r}(h,\\sigma)), 2H_k)}{\\sum_r \\textsc{cl}(r,\\sigma)}$.",
+   "plain": "按印刷版字面表述：若 $S_\\ell$ 凹，Predictive Marker 在序列 $\\sigma$ 和预测器 $h$ 上的竞争比不超过各阶段以清洁元素数 $\\textsc{cl}(r,\\sigma)$ 加权平均的 $\\min(1 + 2 S_\\ell(\\eta_{\\ell,r}(h,\\sigma)), 2 H_k)$。印刷版遗漏了由 Claim 1（$Q \\le 2 \\cdot \\mathrm{OPT}$）带来的系数 $2$，因此甚至在完美预测器下也不成立：取 $k=3$、分类损失 $\\ell_c$、序列 $\\sigma=[0,1,2,3,0,4,2,3,4]$ 与完美预测器，PM 确定性产生 $6$ 次未命中而 $\\mathrm{OPT} \\le 5$，竞争比 $\\ge 6/5 > 1$，但右端（每阶段误差为 $0$ 且 $S_\\ell(0)=0$）等于 $1$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_16": {
+   "id": "A3492.claim_16",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Theorem 4.3",
+   "original": "For the caching problem, let $A$ be an $\\alpha$-robust algorithm and $B$ a $\\gamma$-competitive algorithm. We can then create a black-box algorithm $ALG$ that is both $9\\alpha$-robust and $9\\gamma$-competitive.",
+   "plain": "对缓存问题，给定任意 $\\alpha$-鲁棒在线算法 $A$ 和任意 $\\gamma$-竞争在线算法 $B$，存在黑盒组合在线算法 $\\mathrm{ALG}$（通过倍增阈值交替模拟 $A$ 与 $B$ 并在 $A, B$ 的当前缓存间切换），同时满足 $9\\alpha$-鲁棒且 $9\\gamma$-竞争。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3492.claim_17": {
+   "id": "A3492.claim_17",
+   "form": "A3492",
+   "paper": "1802.05399",
+   "user": "shittass",
+   "label": "Lemma A.1",
+   "original": "For odd $T=2n+1$, one pair $(A_T,B_T)$ minimizing either absolute or squared loss subject to the constraints of the spread definition is $A_{2n+1}=(0\\dots 2n)$ and $B_T=(n\\dots n)$.",
+   "plain": "对任意奇数 $T = 2n+1$，在 spread 定义的约束（$A_T$ 为严格递增整数序列，$B_T$ 为非增实数序列）下，$A_{2n+1} = (0, 1, \\dots, 2n)$ 与常值序列 $B_T = (n, n, \\dots, n)$ 同时极小化绝对损失 $\\ell_1$ 和平方损失 $\\ell_2$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3492,
+    "at": "2026-12-14T03:08:57Z",
+    "module": "Audit.A3492",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
     }
    }
   }
