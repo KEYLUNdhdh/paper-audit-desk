@@ -110,7 +110,25 @@ def say(text, quiet=False):
     (ROOT / 'comment.quiet').unlink(missing_ok=True)
     if quiet:
         (ROOT / 'comment.quiet').write_text('', encoding='utf-8')
-    print(text)
+    try:
+        print(text)
+    except UnicodeEncodeError:
+        # Windows consoles may start with a legacy code page (for example GBK).
+        # Replies contain mathematical symbols that those encodings cannot print.
+        # Switch the stream to UTF-8 when possible, while keeping redirected and
+        # test streams that do not implement reconfigure() usable.
+        out = sys.stdout
+        reconfigure = getattr(out, 'reconfigure', None)
+        if callable(reconfigure):
+            try:
+                reconfigure(encoding='utf-8', errors='strict')
+                print(text)
+                return
+            except (UnicodeEncodeError, OSError, ValueError):
+                pass
+        encoding = getattr(out, 'encoding', None) or 'utf-8'
+        safe = text.encode(encoding, errors='backslashreplace').decode(encoding)
+        print(safe)
 
 
 def now():

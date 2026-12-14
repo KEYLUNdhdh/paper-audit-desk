@@ -1,5 +1,5 @@
 """审核规则的单元测试：python3 -m unittest tools/test_ci.py"""
-import json, os, sys, tempfile, unittest
+import io, json, os, sys, tempfile, unittest
 from unittest import mock
 from pathlib import Path
 
@@ -122,6 +122,20 @@ class Rules(unittest.TestCase):
                          [('Theorem 1', '轻微', ['a', 'b'], [1, 2], 'lean_confirmed'), ('Lemma 2', '笔误', ['a', 'b'], [1, 2], 'queued'),
                           ('Lemma 3', '笔误', ['a', 'b'], [1, 2], 'claim_holds'), ('Lemma 4', '笔误', ['a', 'b'], [1, 2], 'queued')])
         self.assertEqual(q[0]['lean']['names'], ['A1.claim_1', 'A2.claim_1'])
+
+
+class Output(unittest.TestCase):
+    def test_say_reconfigures_legacy_stdout_for_math_symbols(self):
+        # Windows often starts Python with a code-page encoded stdout.  A real
+        # TextIOWrapper makes sure this exercises the same reconfigure() path.
+        raw = io.BytesIO()
+        stream = io.TextIOWrapper(raw, encoding='ascii')
+        with tempfile.TemporaryDirectory() as root:
+            with mock.patch.object(ci, 'ROOT', Path(root)), mock.patch.object(sys, 'stdout', stream):
+                ci.say('Lean 反例：¬ claim_1')
+                stream.flush()
+        self.assertIn('¬ claim_1', raw.getvalue().decode('utf-8'))
+        stream.detach()
 
 
 class LeadsReopen(unittest.TestCase):
