@@ -1,16 +1,20 @@
-import subprocess, unittest
+import io, subprocess, unittest
+from contextlib import redirect_stderr, redirect_stdout
 
 import issue_notes as N
 
 
 class Fake:
     """假的 gh：记下调用，issue view 返回给定正文。"""
-    def __init__(self, bodies=None, fail_view=()):
+    def __init__(self, bodies=None, fail_view=(), fail_comment=()):
         self.bodies, self.fail_view, self.calls = dict(bodies or {}), set(fail_view), []
+        self.fail_comment = set(fail_comment)
 
     def __call__(self, *args, input=None):
         self.calls.append((args, input))
         n = int(args[2])
+        if args[:2] == ('issue', 'comment') and n in self.fail_comment:
+            return subprocess.CompletedProcess(args, 124, '', 'timeout')
         if args[:2] == ('issue', 'view'):
             if n in self.fail_view:
                 return subprocess.CompletedProcess(args, 1, '', 'boom')
@@ -24,6 +28,24 @@ class Fake:
 
 
 class TestIssueNotes(unittest.TestCase):
+    def test_failed_comment_is_not_counted_and_later_notes_are_sent(self):
+        gh = Fake({9: '原文'}, fail_comment={7})
+        notes = [dict(issue=7, text='审核结果'), dict(issue=8, text='复审结果'),
+                 dict(issue=9, key='A9.claim_1', text='已写第二版')]
+        err = io.StringIO()
+        with redirect_stderr(err):
+            self.assertEqual(N.send(notes, run=gh), (1, 1))
+        self.assertIn('#7', err.getvalue())
+        self.assertIn('124', err.getvalue())
+        self.assertEqual(gh.kinds().count(('issue', 'comment')), 2)
+        self.assertIn('已写第二版', gh.bodies[9])
+
+    def test_failed_comment_fails_batch_but_optional_progress_does_not(self):
+        notes = [dict(issue=7, text='审核结果'), dict(issue=8, key='A8.claim_1', text='进度')]
+        with redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            self.assertEqual(N.report(notes, run=Fake(fail_comment={7})), 1)
+            self.assertEqual(N.report(notes, run=Fake(fail_view={8})), 0)
+
     def test_progress_goes_to_body_not_comments(self):
         gh = Fake({7: '原文说明'})
         notes = [dict(issue=7, text='第二版写好了', key='A7.claim_1'),
