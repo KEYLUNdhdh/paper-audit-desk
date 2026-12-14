@@ -79818,6 +79818,75 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3664": {
+   "id": "A3664",
+   "paper": "2109.14793",
+   "user": "Zinczinc67",
+   "issue": 3664,
+   "at": "2026-12-14T09:58:23Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Conjecture 1.1",
+     "why": "这是关于广义 m 边形数加权和 p_m(l1)+2p_m(l2)+4p_m(l3)+8p_m(l4)=n 对所有 n∈N 可解的公开猜想（Sun 猜想），论文本身只证明对充分大的 n 成立，并未证明全部 n；它是猜想而非已证结论，其真值仍未知，无法给出成立证明或反例，故不写成可判定命题。"
+    },
+    {
+     "label": "Lemma 2.1",
+     "why": "断言 theta 生成函数 Theta_{r,M,alpha} 是权 k 模形式（属于 M_k(Gamma,chi)，Gamma_1(N) 子群与 Dirichlet 特征）；Mathlib 无模形式空间 M_k(Gamma,chi)、congruence 子群与相应 slash 算子作用的定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma 2.2",
+     "why": "关于满足权 k 模性的函数 f 在算子 |_k gamma 作用下满足 f|_k gamma = chi(d) f 的变换律；依赖模形式 slash 算子与 Dirichlet 特征，Mathlib 无相应定义。"
+    },
+    {
+     "label": "Lemma 2.3",
+     "why": "关于平移不变函数 f 在参数 d=gcd(M1,M2)、mu_j=M_j/d 下的恒等式，用于 Gauss 和计算；原文公式依赖 Gauss 和与模形式相关记号，Mathlib 无相应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma 2.4",
+     "why": "对 cusp 形 f∈S_2(Gamma_{N,L},chi) 的 Fourier 系数 b(n) 给出不等式界 |b(n)|，证明依赖 cusp 形的 Petersson 范数与 Fourier 系数理论；Mathlib 无模形式与 Fourier 系数定义。"
+    },
+    {
+     "label": "Lemma 2.5",
+     "why": "给出 norm ||f_{r,M,alpha}||^2 用有限和表达的显式公式（涉及 phi 函数、除子和、gcd、pi、D_alpha），对象是 cusp 形的 Petersson 范数；Mathlib 无模形式范数及其分解，无法忠实形式化。"
+    },
+    {
+     "label": "Lemma 2.6",
+     "why": "这是对广义二次 Gauss 和 G(a,b;c)=sum_{l mod c} exp(2*pi*i(a*l^2+b*l)/c) 的 5 条精确求值公式，逐条依赖：复数主平方根 sqrt(c) 在 C 中的选取（epsilon_c=1 或 i 由 c mod 4 决定）、Jacobi 符号 (a/c)、模逆 [4a]_c，以及 2 的幂次情形下 (1+i)、(-2^r/a) 等分情形常数。Mathlib 虽有抽象 GaussSum（有限环上 MulChar 与 AddChar 的和，在 Mathlib/NumberTheory/GaussSum.lean）与 jacobiSym、Complex.sqrt，但没有把这些原语桥接到论文印刷版逐字公式的定理：例如没有抽象 gaussSum 的二次特征特例等于 epsilon_c*sqrt(c)*(a/c)*exp(...) 的复数闭式，也没有模逆 [a]_b 进入指数项的具体恒等式。要在 Mathlib 中从零重建这些闭式等价于重写论文第 2.3 节及其引用的 Berndt-Evans-Williams 结果，超出单次形式化范围，故不能忠实证明也不能找反例。"
+    },
+    {
+     "label": "Lemma 2.7",
+     "why": "给出 G(2^ell*h*M^2, 2^(ell+1)*h*r*M; k) 乘 exp(2*pi*i*2^ell*h*r^2/k) 的显式分情形值，含 g0=gcd(M0,k0)、g1=gcd(g0,k0/g0)、delta=min(ell+2rho,kappa) 等 2-adic 量与多个 Jacobi 符号、复数平方根、模逆 [k0/g0] 的组合。Mathlib 的抽象 gaussSum 理论没有这种针对 2-adic 分解逐情形的闭式求值定理，把复指数有限和化简到该印刷公式需要整套局部 Gauss 和计算的桥接，Mathlib 无现成对应，无法忠实写出或证明。"
+    },
+    {
+     "label": "Lemma 3.1",
+     "why": "给出 theta 函数在每个 cusp h/k 处的极限 -lim_{z->0+} z^2*Theta_{r,M,alpha}(h/k + i*z/k) 的精确等式，右端是 exp 与 Gauss 和 G(h*alpha_j*M^2, 2*h*r*alpha_j*M; k) 的乘积再除以 4*k^2*M^4*prod sqrt(alpha_j)。Theta 是 q-级数 sum_n s(n) q^n（q=exp(2*pi*i*tau)），其在 cusp 的这类极限计算依赖 Poisson 求和与模形式 cusp 增长理论；Mathlib 没有 theta 级数在 cusp 处极限的现成定理，也没有把这个极限与有限 Gauss 和相乘形式相连的桥接，无法忠实写出并证明。"
+    },
+    {
+     "label": "Corollary 3.2",
+     "why": "在 g1≠1 或 rho<min(mu,kappa-ell-mu)-1 条件下给出上述 cusp 极限为 0，否则给出分情形的显式值（含 2^(2kappa-4mu-5)/M0^4*g0^2*exp(...) 等圆分域元素）。它把 Lemma 3.1 与 Lemma 2.7 的 2-adic 求值代入而来，依赖同一套 Mathlib 缺失的 theta cusp 极限理论与局部 Gauss 和闭式，无法忠实写出或证明。"
+    },
+    {
+     "label": "Lemma 3.3",
+     "why": "关于非全纯权二 Eisenstein 级数 E_2 经 S_{M1,m} 与 V_{M2} 作用后在 cusp 处的极限等于有限和 (1/(M1^3 M2^2)) sum_{j mod M1} gcd(...)^2 * zeta_{M1}^{-jm}；依赖非全纯 Eisenstein 级数、slash 算子 S 与 V、以及 zeta 根，Mathlib 无相应定义。"
+    },
+    {
+     "label": "Proposition 4.1",
+     "why": "列出 E_{r,M,(1,2,4,8)} 对 7 个 m 值的 Eisenstein 级数显式恒等式（如 E_{13,22} = -1/63360 E_2|S_{88,71}），涉及模形式 slash 算子、Eisenstein 级数 E_2 与算子 S、V；Mathlib 无这些对象。"
+    },
+    {
+     "label": "Corollary 4.2",
+     "why": "给出 Fourier 系数 a_{r,M,(1,2,4,8)}(n) 的同余类下界（如 m=13 时 n≡71 mod 88 推出 a>=n/2640），这些系数属于 Eisenstein 级数分量；Mathlib 无模形式 Fourier 系数定义，无法忠实写出。"
+    }
+   ],
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -543484,6 +543553,49 @@
      "effort": "max"
     }
    }
+  },
+  "A3664.claim_1": {
+   "id": "A3664.claim_1",
+   "form": "A3664",
+   "paper": "2109.14793",
+   "user": "Zinczinc67",
+   "label": "Lemma 5.1",
+   "original": "Let n be a given nonnegative integer. If the equation x1^2 + 2 x2^2 + 4 x3^2 + 8 x4^2 = n is solvable with x_j ≡ 12 (mod 20), then the equation x1^2 + 2 x2^2 + 4 x3^2 + 8 x4^2 = 256 n is also solvable with x_j ≡ 12 (mod 20).",
+   "plain": "对任意自然数 n，若存在整数 x1,x2,x3,x4 满足 x1^2+2x2^2+4x3^2+8x4^2=n 且每个 xj 对 20 取模余 12，则把每个 xj 换成 16*xj：平方和整体放大 256 倍（因为 16^2=256），而 16*12=192 ≡ 12 (mod 20)（192-12=180=9*20），故 256n 也有同样同余条件的解。这是论文第 5 节唯一不依赖模形式而纯初等的编号结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3664,
+    "at": "2026-12-14T09:58:23Z",
+    "module": "Audit.A3664",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3664.claim_2": {
+   "id": "A3664.claim_2",
+   "form": "A3664",
+   "paper": "2109.14793",
+   "user": "Zinczinc67",
+   "label": "Theorem 1.2",
+   "original": "For m in {7,9,10,11,12,13,14}, there exists an explicit constant C_m (defined in Table finalbounds) such that (1) is solvable with l in Z^4 for every n in N_{>= C_m}, with the restriction that n not = 4 (mod 16) if m = 12.",
+   "plain": "定理 1.2（印刷版 Theorem thm:Sun1248sufflarge）。对 m∈{7,9,10,11,12,13,14}，存在表中给出的显式常数 C_m，使广义多边形数方程 p_m(l1)+2p_m(l2)+4p_m(l3)+8p_m(l4)=n 对每个整数 n≥C_m 有 Z^4 解；m=12 时额外要求 n≢4 mod 16。采用印刷版\"存在显式常数\"的存在量词读法：表中 C_m 以科学计数法近似给出（如 C_13≈5.19×10^88），故命题写成 exists C，不硬编造精确整数。多边形数 p_m(l)=((m-2)l^2-(m-4)l)/2 在有理数上定义以避开整数除法的 junk 陷阱，l 嵌入 Z；解仍要求在 Z^4。模条件用 Int.ModEq (n:Z) ≡ 4 [ZMOD 16] 表达其否定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明依赖把 theta 级数分解为 Eisenstein 级数与 cusp 形后对 Fourier 系数作模形式估计（论文第 2、3、4 节，Corollary 4.2 的 a(n)>=n/2640 等下界）；Mathlib 没有 Eisenstein 级数 E_2|S|V 与这些 cusp 形 Fourier 系数下界，也没有相应的模形式维数/零点论证，按论文的证明路线在 Mathlib 中无法复现。反例方面：C_m 之后的 n 论文已计算验证无反例，且该结论是论文主定理，未搜到反例；小范围穷举（受 C_m≈10^80 量级所限无法直接遍历）也未发现可证伪点。故记为 open。"
   }
  }
 }
