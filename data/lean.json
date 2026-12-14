@@ -74034,6 +74034,51 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3568": {
+   "id": "A3568",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "issue": 3568,
+   "at": "2026-12-14T06:19:17Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "原文：$C$ 是 $R_k$ 上的自对偶码则 $\\phi_k(C)\\subseteq\\mathbb F_2^{2^k}$ 自对偶。Lean 里写不出来：Mathlib 既没有 $R_k=\\mathbb F_2[u_1,\\dots,u_k]/(u_i^2,u_iu_j-u_ju_i)$ 与 Gray 映射 $\\phi_k$ 的定义，也没有 Frobenius 环上的编码理论（对偶码、Lee 重量、MacWilliams 恒等式），而这个命题的陈述本身以这些概念为前提。"
+    },
+    {
+     "label": "Corollary 2.3",
+     "why": "原文：putative $[72,36,16]$ 码不可能形如 $C(v)$。Lean 里写不出来：证明依赖论文引用的外部分类定理（该码自同构群阶为 5 或整除 24，[Bouyuklieva],[Nebe, O'Brien, Willems]），并且『putative $[72,36,16]$ 码』是一个尚未确定存在性的假设对象，Mathlib 里没有它的定义，也没有这些外部分类结果。"
+    },
+    {
+     "label": "Theorem 3.1",
+     "why": "原文：$[24,12,8]$ Type II 码『正好』能由 $S_4,D_{24},C_3\\times D_8,C_2\\times A_4,(C_6\\times C_2)\\ltimes C_2$ 构造。Lean 里写不出来：这是一个有限穷举计算结果（对 6 个群环枚举所有 $v$，原文用 GAP），『正好』是计算机穷举意义上的断言；Mathlib 中既没有这些群的群环理想的枚举，也没有可以把『穷举已覆盖全部情形』表达出来的引理。"
+    },
+    {
+     "label": "Lemma 4.1",
+     "why": "原文：设 $C$ 长 $2k$、生成矩阵为 $\\begin{pmatrix}I_k&B\\\\B&I_k\\end{pmatrix}$（$B$ 对称），若 $C$ 的自由秩为 $k$ 则 $C$ 自对偶。Lean 里写不出来（按字面）：『自由秩（free rank）』在原文中未定义；当 $C$ 作为 Frobenius 环上的模不是自由模时它没有典范定义（原文证明里又把它当作 $|C|=|R|^k$ 使用，见 $|D|>|C|$ 那段推理）。按『自由秩 $k$』=$|C|=|R|^k$ 的读法可以写，但那是加了自己的解释，所以留作 skipped 而不是悄悄改写。"
+    },
+    {
+     "label": "Corollary 4.4",
+     "why": "原文：putative $[72,36,16]$ 不能由 $(I_{n/2}\\mid A)$（$A$ 反循环）生成。Lean 里写不出来：它是 Corollary 2.3 的直接推论，而 2.3 依赖上面同样的外部分类定理与『putative 码』这一未定义对象。"
+    },
+    {
+     "label": "Theorem 5.1",
+     "why": "原文（$C_s\\times D_{2k}$ 情形）：若 $v$ 在旋转子群上恰有一个系数为 1 且 $|C_v|=|R|^{n/2}$，则 $C_v$ 是 isodual 的。Lean 里写不出来（按字面）：原文给出的群元素枚举本身就写坏了——枚举 $\\{(1,1),\\dots,(1,b^{k-1}),(h,1),\\dots\\}$ 里 $(h,1)$ 出现两次（第二段又出现一次），而 $(1,a),(h,a),\\dots,(h^{s-1},a)$ 全部漏掉，因此元素列表既非 $G$ 的枚举也不是 $2ks$ 个元素，$\\sigma(v)$ 无法确定；此外该定理把 $B$ 的元素写成 $(h^k,A_{ij})$（即矩阵元素在 $RC_s$ 里而不是 $R$ 里），与『$R$ 上长 $2ks$ 的码』不一致；该定理的 \\label 也与定理 4.2 重复。"
+    },
+    {
+     "label": "Theorem 6.2",
+     "why": "原文：在定理 6.1 的假设下，$|C(v)|=|R|^{n/2}$ 则 $C(v)$ 对任意重量枚举式形式自对偶（formally self-dual）。Lean 里写不出来（按字面）：结论是全称量化『任意重量枚举式』，而 Mathlib 没有重量枚举式（weight enumerator）、没有 MacWilliams 恒等式、也没有 formally self-dual 码的定义，所以『对任意重量枚举式』这个量词无法在 Lean 中写出。"
+    }
+   ],
+   "agent": {
+    "model": "deepseek-v4.1-flash",
+    "harness": "pi",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -470754,6 +470799,275 @@
    "reports": [],
    "result": null,
    "open": "已把陈述写进 Lean（claim_6，用 Filter.Tendsto 序列形式），但没证完。卡点：(1) 需要先证 p_j = (s_j/q_j − 1/n_j)/(1 − 1/n_j) → c（分母 1 − 1/n_j → 1，代数化简已想清楚但没写成 Tendsto 组合）；(2) 需要 (1−p_j)^{n_j+1} → 0，靠 p_j → c ∈ (0,1) 得到 eventually p_j ≥ c/2，再 squeeze 到 (1−c/2)^{n_j+1} → 0，这里要用 Filter.Eventually 与 tendsto_pow_atTop_nhds_zero_of_lt_one 拼装；(3) 最后把 R_c 拆成 (1−p)^{n+1}/(n p²) + ((n−1)/n)(1−p)/p − (1−p)²/(n p²) 三项分别求极限再相加，还要处理 R_u = q(1−s/q) 与 n s/q 的相对化。我试过直接 field_simp / nlinarith 与若干 squeeze 写法，多参数 eventually 估计没在时间内整理干净，故留 open。"
+  },
+  "A3568.claim_1": {
+   "id": "A3568.claim_1",
+   "form": "A3568",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 2.1",
+   "original": "Let $R$ be a finite commutative Frobenius ring, $G$ a group of order $n$, and $v\\in R_n$. The set of elements in $RG$, whose coefficient vectors are in $C(v)$, forms a left ideal in $RG$.",
+   "plain": "设 $R$ 为交换环、$G$ 有限群、$v\\in R[G]$。则所有系数向量落在 $C(v)$ 里的群环元素构成 $R[G]$ 的左理想。读法：$C(v)$ 取 $\\sigma(v)$ 的行空间，系数向量取元素的自然系数向量；结论写成 `grCoeffLin w ∈ grCode v → grCoeffLin (a*w) ∈ grCode v`。$R$ 只用到交换性（Frobenius 性在本命题里没有用到）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3568,
+    "at": "2026-12-14T06:19:17Z",
+    "module": "Audit.A3568",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3568.claim_2": {
+   "id": "A3568.claim_2",
+   "form": "A3568",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Corollary 2.2",
+   "original": "The automorphism group of $C(v)$ contains a subgroup isomorphic to $G$.",
+   "plain": "$C(v)$ 的自同构群含有与 $G$ 同构的子群。读法：对每个 $h\\in G$，坐标置换 $j\\mapsto h^{-1}j$ 保持 $C(v)$ 不变，且 $h\\mapsto$ 该置换是单射（因此 $G$ 嵌入 $\\mathrm{Aut}(C(v))$）。两条一起写成合取。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3568,
+    "at": "2026-12-14T06:19:17Z",
+    "module": "Audit.A3568",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3568.claim_3": {
+   "id": "A3568.claim_3",
+   "form": "A3568",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 2.4",
+   "original": "$\\sigma: R_n \\rightarrow M_n(R)$, as defined in (2), is an injective ring homomorphism.",
+   "plain": "$\\sigma: R[G]\\to M_G(R)$，$(\\sigma v)_{ij}=\\alpha_{g_i^{-1}g_j}$，是单射环同态。读法：存在单射环同态 $f$ 且 $f$ 逐点等于 `grSigma`（它就是由 $g\\mapsto$ 右乘置换矩阵诱导的 $R$-代数同态）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3568,
+    "at": "2026-12-14T06:19:17Z",
+    "module": "Audit.A3568",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3568.claim_4": {
+   "id": "A3568.claim_4",
+   "form": "A3568",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Lemma 2.5",
+   "original": "Let $v\\in R_n$ then $\\sigma(v)^T = \\sigma(v^T)$.",
+   "plain": "$\\sigma(v)^{\\mathsf T}=\\sigma(v^{\\mathsf T})$，其中 $v^{\\mathsf T}=\\sum_i \\alpha_i g_i^{-1}$。读法：`grTrans v` 的系数由 $g\\mapsto v.\\mathrm{coeff}\\,g^{-1}$ 给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3568,
+    "at": "2026-12-14T06:19:17Z",
+    "module": "Audit.A3568",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3568.claim_5": {
+   "id": "A3568.claim_5",
+   "form": "A3568",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Lemma 2.6",
+   "original": "Let $R$ be a finite commutative Frobenius ring and let $G$ be a group of order $n$. If $v = v^T$ and $v^2=0$ then $C_v$ is a self-orthogonal code.",
+   "plain": "若 $v=v^{\\mathsf T}$ 且 $v^2=0$，则 $C(v)$ 自正交。读法：自正交即 $C(v)\\le C(v)^\\perp$（$C(v)^\\perp$ 用标准内积定义）。该结论对任意交换环成立，无需 Frobenius 与特征 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3568,
+    "at": "2026-12-14T06:19:17Z",
+    "module": "Audit.A3568",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3568.claim_6": {
+   "id": "A3568.claim_6",
+   "form": "A3568",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 2.7",
+   "original": "Let $v\\in R_n$ with $v = v^T$ and $v^2=0$. If $|C_v|=|R|^{n/2}$ then $C_v$ is a self-dual code.",
+   "plain": "在 claim_5 的假设下再加 $|C(v)|=|R|^{n/2}$，则 $C(v)$ 自对偶（$C=C^\\perp$）。读法：$n=|G|$，$|C_v|=|R|^{n/2}$ 直接写成 $\\mathbb R$ 上的等式 $(\\mathrm{card}\\,C_v)=(\\mathrm{card}\\,R)^{(\\mathrm{card}\\,G)/2}$（与原文逐字对应）。这里需要 $R$ 有限（`Fintype R`），与原文「有限 Frobenius 环」一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3568,
+    "at": "2026-12-14T06:19:17Z",
+    "module": "Audit.A3568",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3568.claim_7": {
+   "id": "A3568.claim_7",
+   "form": "A3568",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Lemma 2.8",
+   "original": "Let $v\\in R_n$ and let $w = \\sum \\alpha_i g_i h\\in R_n$ where $h\\in G$ (the same group). Then $C(v)$ and $C(w)$ are equivalent codes.",
+   "plain": "取 $w=\\sum_i \\alpha_i (g_i h)=(\\sum_i\\alpha_i g_i)\\cdot h$（原文漏印求和号，按 $w=v\\cdot h$ 读），则 $C(v)$ 与 $C(w)$ 是置换等价码。读法：等价 = 存在双射坐标置换把其中一个码映到另一个；这里置换是 $j\\mapsto jh$。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3568,
+    "at": "2026-12-14T06:19:17Z",
+    "module": "Audit.A3568",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3568.claim_8": {
+   "id": "A3568.claim_8",
+   "form": "A3568",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 4.2",
+   "original": "Let $R$ be a finite commutative Frobenius ring of characteristic 2 and let $v \\in RD_n$ with $v = \\sum \\alpha_i h_i$ where only one $\\alpha_{a^0b^i}$ is $1$ and the rest are $0$. If $C_v$ has free rank $k$ then $C_v$ is a self-dual code.",
+   "plain": "$R$ 为特征 2 的有限交换 Frobenius 环，$v\\in R D_{2k}$ 在循环子群 $\\langle b\\rangle$ 上恰有一个系数为 1、其余为 0；若 $C_v$ 的自由秩为 $k$，则 $C_v$ 自对偶。读法：$D_n$ 即阶为 $n=2k$ 的二面体群，取 `DihedralGroup k`；自由秩为 $k$ 写成 $|C_v|=|R|^k$（有限自由模 $R^k$ 的基数）。※ 未证（open）：需要先证 $\\sigma(v)$ 置换等价于 $\\begin{pmatrix}I&B\\\\B&I\\end{pmatrix}$（$B$ 对称），这一步需要把 $D_{2k}$ 的两种元素按原文顺序排成两块并逐项计算，我没有做完。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需要把 D_{2k} 的两种元素按原文顺序排成上下两块，逐项算出 sigma(v) 置换等价于 [[I,B],[B,I]] 且 B 对称，再套用 [[I,B],[B,I]] 的自对偶性；我卡在逐项分块计算与 |C|=|R|^k 的基数推导，没有完成，也没找到反例。"
+  },
+  "A3568.claim_9": {
+   "id": "A3568.claim_9",
+   "form": "A3568",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Remark after Theorem 4.2",
+   "original": "To show the importance of the strengthening of this result, consider the element $v=1+ab \\in \\mathbb{F}_2 D_{2k}$ where $k$ is greater than 2. Then $(1e_{D_{2k}} +ab)^2 \\neq 0$ but $C_v$ is a self-dual code.",
+   "plain": "【已证伪】原文断言：$k>2$ 时 $v=1+ab\\in\\mathbb F_2D_{2k}$ 满足 $v^2\\neq 0$ 且 $C_v$ 自对偶。但 $ab$ 是反演（$(ab)^2=1$），特征 2 下 $(1+ab)^2=1+(ab)^2=1+1=0$，故 $v^2=0$，第一个合取项是错的。取 $k=3$（`DihedralGroup 3`，$a=\\mathrm{sr}\\,0,b=r\\,1$）即得反例：`refute_claim_9`。这正是原文该段想说明「定理 4.2 强于引理 2.6」的理由失效之处——该例其实满足引理 2.6 的 $v^2=0$，不能作为「去掉 $v^2=0$ 仍有必要」的例证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "shittass",
+    "issue": 3568,
+    "at": "2026-12-14T06:19:17Z",
+    "module": "Audit.A3568",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "deepseek-v4.1-flash",
+     "harness": "pi",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3568.claim_10": {
+   "id": "A3568.claim_10",
+   "form": "A3568",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 4.3",
+   "original": "Let $C$ be a binary self-dual code generated by $(I_{n/2} | A)$ where $A$ is a reverse circulant matrix then $C = C(v)$ for some $v \\in \\mathbb{F}_2 D_{2k}$.",
+   "plain": "若 $C$ 是由 $(I_{n/2}\\mid A)$（$A$ 反循环）生成的二元自对偶码，则存在 $v\\in\\mathbb F_2D_{2k}$ 使 $C=C(v)$。读法：坐标按 $\\{b^u\\}\\cup\\{ab^u\\}$ 编号，即 `grBlock` 的 $\\mathbb Z/k\\oplus\\mathbb Z/k$ 索引，与 $D_{2k}$ 的元素用 `DihedralIndex`（$inl\\,u\\mapsto r\\,u$，$inr\\,u\\mapsto \\mathrm{sr}\\,u$）对应；结论写成两码在坐标置换下相同。※ 未证（open）：还需要证明 $C^\\perp$ 由 $(A^{\\mathsf T}\\mid I)$ 生成（自对偶 + 行间正交），以及逐项计算 $\\sigma(v)$ 的四个分块；我没有做完。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需要证明自对偶码 C=row(I|A) 的对偶由 (A^T|I) 生成（行间正交 + 基数），再把 sigma(v)（v=1+sum c_i ab^i）的四个分块逐项算出等于 [[I,A],[A,I]]；我卡在这两步的坐标置换与基数推导，没有完成，也没找到反例。"
+  },
+  "A3568.claim_11": {
+   "id": "A3568.claim_11",
+   "form": "A3568",
+   "paper": "1604.07863",
+   "user": "shittass",
+   "label": "Theorem 6.1",
+   "original": "Let $R$ be a Frobenius ring of characteristic 2 and let $v\\in RC_n$ with $v = \\sum \\alpha_i h_i$ where only one $\\alpha_{2i}=1$ and the rest of $\\alpha_{2i}$ are 0. If $v_{2k-i} = v_i$ for odd $i$ and $|C|=|R|^k$ then $C(v)$ is a self-dual code.",
+   "plain": "$C_n$ 为 $n=2k$ 阶循环群，$v$ 在偶数次幂 $h^{2i}$ 上恰有一个系数为 1、其余为 0，且奇数次幂处满足 $\\alpha_{2k-i}=\\alpha_i$（即 $v_{i^{-1}}=v_i$，我写成 `v.coeff (grCycOd k a) = v.coeff ((grCycOd k a)⁻¹)`）；若 $|C(v)|=|R|^k$ 则 $C(v)$ 自对偶。循环群取 `Multiplicative (ZMod (2*k))`。※ 未证（open）：需要把 $\\sigma(v)$ 按原文顺序 $$$g_i=h_{2(i-1)},\\ g_{k+j}=h_{2(j-1)+1}$$ 化成 $\\begin{pmatrix}I&B\\\\B&I\\end{pmatrix}$ 并证明该排序下 $B$ 的对称性，这部分没有做完。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需要按原文顺序 g_i=h_{2(i-1)}、g_{k+j}=h_{2(j-1)+1} 把 sigma(v) 化成 [[I,B],[B,I]] 并证明该顺序下 B 对称，再结合 |C|=|R|^k；我卡在循环群排序下的逐项计算，没有完成，也没找到反例。"
   }
  }
 }
