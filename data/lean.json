@@ -89246,6 +89246,39 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A3637.claim_31"
+  },
+  "A3818": {
+   "id": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "issue": 3818,
+   "at": "2026-12-14T23:29:26Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "§VII 量子隧穿抑制速率",
+     "why": "正文只给出未加扰动的稳定子和式，未指定产生跃迁的扰动、耦合强度、时间或热动力学及要界定的跃迁量。若把通量或能级分裂任取其一并加入哈密顿量，会改变指数抑制断言的对象和量词。"
+    },
+    {
+     "label": "§VII 部分平面算子的能量与外边界长度",
+     "why": "对任意站点子集，文中同时使用堆叠的外边界点、距边界一格的激发及外边界长度，图只给局部立方角。未规定带孔、周期绕行与多重邻近点时，长度数哪一组棱或顶点及其重数。选择一种会改变原印精确下界，保留可逐角验证的图 9 原命题。"
+    },
+    {
+     "label": "附录 D 二维周期码的整体等价与折叠结论",
+     "why": "原文给出局部生成元图及单双行量子位分组，但没有定义奇周期下 doubly-folded toric code 的全局识别、边界粘合与等价所允许的映射。单凭局部阵列不能确定该整体结论，直接换成普通两个环面码会更改奇周期项。"
+    },
+    {
+     "label": "附录 E 改进表示法的空间与加法上界",
+     "why": "原文给出渐近次数和通过隧道证明排序的描述，未指定消元时已填入的非零项如何存储、更新和复用，亦未写改进方法的实际循环或计数规则。指定任意稀疏消元算法作对象会改变 O(L⁴) 空间与 O(L⁵) 加法的适用对象。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -667119,6 +667152,716 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3818.claim_1": {
+   "id": "A3818.claim_1",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 1",
+   "original": "\\begin{lem}\n Given a commutation relation $\\omega$ of Pauli operators, all realizations $P$ of $\\omega$ using minimum number of qubits are equivalent up to symplectic transformations.\n\\label{lem:unique_realization_of_commutation_relation}\n\\end{lem}",
+   "plain": "印版定义最小量子位的实现。由最小性推出满射，再在公共核的商上构造等价辛映射，保留所有列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_2": {
+   "id": "A3818.claim_2",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1",
+   "original": "\\begin{theorem}\nLet $d$ be the code distance of Code 0,1,2,3, or 4 defined on the periodic finite lattice $\\mathbb{Z}_L^3$. Then $ d \\geq L $.\n\\label{thm:macroscopic_code_distance}\n\\end{theorem}",
+   "plain": "对印版 Code 0–4，在任意正周期长度 L 及三个方向均为 ZMod L 的格点上，任何对易且不属于稳定子空间的算子，其位点权至少为 L。擦除论证尚未全量验证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "对印版 Code 0–4，在任意正周期长度 L 及三个方向均为 ZMod L 的格点上，任何对易且不属于稳定子空间的算子，其位点权至少为 L。擦除论证尚未全量验证。"
+  },
+  "A3818.claim_3": {
+   "id": "A3818.claim_3",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2",
+   "original": "\\begin{lem}\nLet $\\mathcal{C}(L)$ be a translation-invariant local stabilizer code of interaction range $r > 1$ (\\ie, each generator is contained in an $r^D$ hypercube) defined on a lattice $(\\mathbb{Z}_L)^D$ with periodic boundary conditions, where $D$ is the dimension. Let $d=d(L)$ be the code distance of $\\mathcal{C}(L)$. If there exists $L_0$ such that $d(L_0) < L_0 / (r-1)$, then there exists a finite logical operator in the infinite lattice that is not a product of finitely many stabilizer generators.\n\\label{lem:trivial_finite_lop_vs_d}\n\\end{lem}",
+   "plain": "对维数 D、立方支持边长 r>1 的平移不变生成元，保留周期体非平凡逻辑算子权重 d 与 d(r−1)<L；结论是在无限格点存在有限支撑、超出有限生成稳定子的逻辑算子。通用提升论证待证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "对维数 D、立方支持边长 r>1 的平移不变生成元，保留周期体非平凡逻辑算子权重 d 与 d(r−1)<L；结论是在无限格点存在有限支撑、超出有限生成稳定子的逻辑算子。通用提升论证待证。"
+  },
+  "A3818.claim_4": {
+   "id": "A3818.claim_4",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2",
+   "original": "\\begin{theorem}\nCode 1, 2, 3, and 4 are free of string logical operators.\n\\label{thm:Code1234are_free_of_strings}\n\\end{theorem}",
+   "plain": "印版 Code 1–4。对每个正整数宽度 w，找一个统一的最大长度上界，量化全部整数格点上的有限 Pauli 算子和两立方锚。等价要求差在有限生成稳定子空间，非平凡要求任何等价合法线段都连通。四类完整变形链尚未验证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "印版 Code 1–4。对每个正整数宽度 w，找一个统一的最大长度上界，量化全部整数格点上的有限 Pauli 算子和两立方锚。等价要求差在有限生成稳定子空间，非平凡要求任何等价合法线段都连通。四类完整变形链尚未验证。"
+  },
+  "A3818.claim_5": {
+   "id": "A3818.claim_5",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3",
+   "original": "\\begin{lem}\nSuppose a set $\\{ a_{i,j} \\}_{i,j}$ of vectors over the binary field $\\mathbb{F}_2$ satisfies\n\\[\n a_{i,j+1} = M a_{i,j} + b( a_{i-1,j+1} , a_{i-1,j} ),\n\\]\nwhere $M^2 = M$. If $\\{ a_{i-1,j} \\}_{j \\geq 1}$ is eventually periodic with quasi-period $t$ and offset $n_0$, then so is $\\{ a_{i,j} \\}_{j \\geq 1}$ with quasi-period $2t$ and offset $n_0 + t$.\n\\label{lem:doubling-quasi-period}\n\\end{lem}",
+   "plain": "任意二元域向量空间，M 幂等。逐字保留下行先前相邻两列和固定 b，正序号与两个精确偏移，并用 2t 步迭代相消。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_6": {
+   "id": "A3818.claim_6",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 4",
+   "original": "\\begin{lem}\nSuppose a set $\\{ a_{i,j} \\}_{i,j}$ of vectors over the binary field $\\mathbb{F}_2$ satisfies\n\\[\n  a_{i,j+1} = N a_{i,j} + b( a_{i-1,j+1} , a_{i-1,j} ).\n\\]\nwhere $N^2 = I$. If $\\{ a_{i-1,j} \\}_{j \\geq 1}$ is eventually periodic with quasi-period $t$ and offset $n_0$, then so is $\\{ a_{i,j} \\}_{j \\geq 1}$ with quasi-period $4t$ and offset $n_0$.\n\\label{lem:double-doubled-quasi-period}\n\\end{lem}",
+   "plain": "任意二元域向量空间，N²=I。保留相邻输入、正序号、4t 新准周期及不增加偏移的结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_7": {
+   "id": "A3818.claim_7",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 1",
+   "original": "\\begin{remark}\nThe period divides any quasi-period. Note also that if two sequences $f_1$ and $f_2$ have different periods $t_1, t_2$ and offsets $n_1,n_2$ respectively, there exists $n' \\leq \\max ( n_1, n_2 ) + \\mathrm{lcm} ( t_1, t_2 )$ such that $f_1(n') \\neq f_2(n')$.\n\\label{rem:properties_quasi_period}\n\\end{remark}",
+   "plain": "最小在某个尾部成立的正准周期整除所有准周期。两条不同周期的序列在指定最大偏移加两周期最小公倍数之前出现严格正序号差异。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_8": {
+   "id": "A3818.claim_8",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Table I",
+   "original": "There are equivalence relations on the set of codes. If two stabilizer codes are related by a symmetry transformation of the unit cube, they are essentially the same. If one can be transformed into the other by a basis change on each site, we also regard them as the same codes. Renaming of stabilizer generators obviously gives equivalent codes. Up to these equivalences, we report that there are 1 non-CSS and 17 CSS \\emph{cubic codes} listed in Table~\\ref{tb:list_codes}. The conditions of the cubic codes are summarized below.\n\\begin{description}\n \\item[Condition 1] There are one or two qubits per site in the infinite simple cubic lattice $\\mathbb{Z}^3$.\n \\item[Condition 2] The stabilizer group $\\mathcal{S}$ is translation-invariant and is generated by two types of operators acting on eight corners of a cube. For non-CSS code, the two are related by spatial inversion, \\ie, $\\alpha'_1 = \\alpha_2$. See Fig.~\\ref{fig:general_generator}. The product of all corner operators of a CSS code is the identity.\n \\item[Condition 3] If $ E \\in \\mathcal{S}^\\perp $ is a single site operator, then $E$ is the identity up to phase.\n \\item[Condition 4] If $ l \\in \\mathcal{S}^\\perp $ has period one in $l_\\infty$-metric, \\ie, $\\supp(l)$ is along one of 3 coordinate axes, 6 face-diagonals, or 4 body-diagonals, then $l$ is the identity up to phase.\n\\end{description}\nIn the next section, we will study the conditions systematically.\n\n\\begin{table}\n\\centering\n\\newcommand{\\writegenerator}[8]{$#1$ & $#2$ & $#3$ & $#4$ & $#5$ & $#6$ & $#7$ & $#8$}\n \\begin{tabular}{c|cccccccc}\n\\hline\n\\hline\n & \\multicolumn{8}{c}{Corner operators $\\alpha$} \\\\\n & \\writegenerator{A}{B}{C}{D}{A'}{B'}{C'}{D'} \\\\\n\\hline\n\\hline\n$0^\\dagger$ & \\writegenerator{XX}{ZI}{ZY}{XY} {ZZ}{II}{XZ}{ZX} \\\\\n\\hline\n$1^\\star$   & \\writegenerator{ZI}{ZZ}{IZ}{ZI} {IZ}{II}{ZI}{IZ} \\\\ % 63436097021 (12)\n$2^\\star$   & \\writegenerator{IZ}{ZZ}{ZI}{ZI} {ZI}{ZZ}{IZ}{ZI} \\\\ % 27371999163 (10)\n$3^\\star$   & \\writegenerator{IZ}{ZZ}{ZZ}{ZI} {ZZ}{II}{IZ}{IZ} \\\\ % 63350897386 (11)\n$4^\\star$   & \\writegenerator{IZ}{ZZ}{ZI}{ZI} {IZ}{II}{IZ}{ZI} \\\\ % 8947946925 (3)\n$5$         & \\writegenerator{ZI}{ZZ}{II}{ZZ} {ZI}{II}{IZ}{IZ} \\\\ % 8998991926 (4)\n$6$         & \\writegenerator{ZI}{II}{ZI}{ZZ} {IZ}{ZZ}{II}{IZ} \\\\ % 26911856056 (5)\n$7$         & \\writegenerator{ZI}{ZZ}{ZI}{IZ} {IZ}{II}{II}{ZZ} \\\\ % 26928918868 (7)\n$8$         & \\writegenerator{ZI}{ZI}{IZ}{ZZ} {IZ}{II}{IZ}{ZI} \\\\ % 27065170785 (9)\n$9$         & \\writegenerator{ZI}{IZ}{ZZ}{ZZ} {IZ}{ZZ}{II}{IZ} \\\\ % 63436116221 (13)\n$10$        & \\writegenerator{ZI}{IZ}{ZI}{ZZ} {IZ}{ZZ}{ZI}{ZI} \\\\ % 63810993646 (15)\n$11^\\dagger$& \\writegenerator{ZI}{ZZ}{II}{IZ} {ZI}{II}{IZ}{ZZ} \\\\ % 8590047862 (1)\n$12^\\dagger$& \\writegenerator{ZI}{IZ}{ZZ}{ZZ} {ZI}{II}{II}{IZ} \\\\ % 8675307637 (2)\n$13^\\dagger$& \\writegenerator{ZI}{ZZ}{IZ}{ZI} {IZ}{II}{II}{ZZ} \\\\ % 26928783733 (6)\n$14^\\dagger$& \\writegenerator{ZI}{IZ}{ZZ}{ZZ} {IZ}{II}{ZZ}{IZ} \\\\ % 26928945783 (8)\n$15^\\dagger$& \\writegenerator{ZI}{IZ}{II}{ZZ} {IZ}{ZZ}{II}{ZI} \\\\ % 63623426284 (14)\n$16^\\dagger$& \\writegenerator{ZI}{ZI}{II}{IZ} {IZ}{ZZ}{II}{ZZ} \\\\ % 64168718424 (16)\n$17^\\dagger$& \\writegenerator{ZI}{ZZ}{IZ}{ZI} {IZ}{ZI}{ZI}{ZZ} \\\\ % 136450453503 (17)\n\\hline\n\\hline\n\n\\end{tabular}\n\\caption{Complete list of cubic codes. The corners of the unit cube are labeled as in Fig.\\ref{fig:general_generator}. The second generator of non-CSS Code 0 is given by the spatial inversion about body-center. The rest are all CSS codes, for which $X$-type generator is uniquely determined by eq.~\\eqref{eq:generator_inversion_symmetry}. The codes marked with $\\star$ do \\emph{not} have string logical operators, while those with $\\dagger$ do. See Theorem~\\ref{thm:Code1234are_free_of_strings} and Appendix~\\ref{section:codes_w_string_logical_operators} }\n\\label{tb:list_codes}",
+   "plain": "原表 18 行以及 Figure 1 角标逐一录入。全平移对易、单点与周期一约束有单独验证，完整的量子位一排除、三维立方对称及站点辛等价下的分类完备性待证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "原表 18 行以及 Figure 1 角标逐一录入。全平移对易、单点与周期一约束有单独验证，完整的量子位一排除、三维立方对称及站点辛等价下的分类完备性待证。"
+  },
+  "A3818.claim_9": {
+   "id": "A3818.claim_9",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Table II",
+   "original": " q_n(L) =  \n  \\begin{cases}\n   1 & \\text{if $n$ divides $L$}, \\\\\n   0 & \\text{otherwise}.\n  \\end{cases}\n\\]\nThe formulae for $k$ are given in Table~\\ref{tb:k_vs_L}.\n\n\\begin{table}\n\\centering\n\\begin{tabular}{c|c}\n\\hline\nCode & $k(L)$ \\\\\n\\hline\n0 & $L + 3 \\cdot 2^r \\left( q_2 + 2 q_7 + 8 q_9 + 48 q_{63} + 64 q_{65} + 18 q_{171} \\right)$ \\\\\n1 & $2 \\left[ 1 - 2 q_2 + 2^{r+1} \\left( q_2 + 12 q_{15} + 60 q_{63} \\right) \\right]$ \\\\\n2 & $2^{r+1} \\left( 1 + 6 q_7 + 6 q_{21} + 30 q_{31} + 60 q_{63} + 126 q_{127} \\right)$ \\\\\n3 & $\\begin{matrix} 2^{r+1} ( 1 + 8 q_{15} + 6 q_{21} + 40 q_{31} + 42 q_{63} \\\\ + 16 q_{85} + 112 q_{127} )\\end{matrix}$ \\\\\n4 & $2^{r+1} \\left( 1 + 2 q_3 + 8 q_{15} + 40 q_{31} + 48 q_{63} + 112 q_{127} \\right)$ \\\\\n\\hline\n\\end{tabular}\n\\caption{Exact empirical formulae for the number $k$ of encoded qubits in periodic finite lattice $\\mathbb{Z}_L^3$ as a function of $L$ ($2 \\leq L \\leq 200$). Here, $q_n=q_n(L)$ is the divisibility function, and $r=r(L)$ is the largest integer such that $2^r$ divides $L$.}\n\\label{tb:k_vs_L}\n\\end{table}",
+   "plain": "按原表五行以及判整除 q 和 2-进指数 r，保留 2 至 200 这个闭区间与逻辑量子位数的稳定子秩定义，整个区间未在 Lean 中核验。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "按原表五行以及判整除 q 和 2-进指数 r，保留 2 至 200 这个闭区间与逻辑量子位数的稳定子秩定义，整个区间未在 Lean 中核验。"
+  },
+  "A3818.claim_10": {
+   "id": "A3818.claim_10",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Table III",
+   "original": "\\begin{table}\n\\centering\n\\begin{tabular}{c|c|c}\n\\hline\nCode & Lower bound & Upper bound \\\\\n\\hline\n0 & $L + 6 q_2 $ & $12L -12$ ($4L$ if $ 7 \\nmid L $) \\\\\n1,2,3,4 & 2 & 4L \\\\\n\\hline\n\\end{tabular}\n\\caption{Lower and Upper bound on the number of encoded qubits in periodic finite lattice $\\mathbb{Z}_L^3$. Here, $q_n=q_n(L)$ is the divisibility function.}\n\\label{tb:lower_upper_bound_k}\n\\end{table}",
+   "plain": "保留 Code 0 不同 7 整除分支及额外偶数项，并逐号保留 Code 1–4 的上下界。Lean 已证 Code 0 的 L+6q₂、CSS 的 k≥2 及 L=1 边界；任意 L 的上界仍需核对隧道外生成元独立性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留 Code 0 不同 7 整除分支及额外偶数项，并逐号保留 Code 1–4 的上下界。Lean 已证 Code 0 的 L+6q₂、CSS 的 k≥2 及 L=1 边界；任意 L 的上界仍需核对隧道外生成元独立性。"
+  },
+  "A3818.claim_11": {
+   "id": "A3818.claim_11",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Table IV",
+   "original": "\\begin{table}\n\\begin{tabular}{c|c|c}\n\\hline\nCode & string logical operator & complement ($L=5$) \\\\\n\\hline\n11 & $ZZ[\\hat{z}]_{(000)} ZI[\\hat{z}]_{(100)}$ & $XI[\\hat{y}]_{(000)} IX[\\hat{y}]_{(100)}$ \\\\\n12 & $IZ[\\hat{z}]_{(000)} ZI[\\hat{z}]_{(010)}$ & $XI[\\hat{x}]_{(000)} XX[\\hat{x}]_{(010)}$ \\\\\n13 & $ZZ[\\hat{z}]_{(000)} IZ[\\hat{z}]_{(010)}$ & $\\sigma^{[010]}_{IX}(000)$ \\\\\n14 & $IX[\\hat{z}]_{(000)} XI[\\hat{z}]_{(010)}$ & $\\sigma^{[001]}_{IZ}(000)$ \\\\\n15 & $ZI[\\hat{y}]_{(000)} ZZ[\\hat{y}]_{(100)}$ & $IX[\\hat{z}]_{(000)} XI[\\hat{z}]_{(100)}$ \\\\\n16 & $ZZ[101]_{(000)} IZ[101]_{(100)}$         & $IX[110]_{(000)} XI[110]_{(100)}$ \\\\\n17 & $ZZ[\\hat{x}]_{(000)} IZ[\\hat{x}]_{(001)}$ & $ \\sigma^{[001]}_{IX}(000)$ \\\\\n\\hline\n\\end{tabular}\n\\caption{Nontrivial string logical operators. $E[v]_p$ denotes the Pauli operator such that $E$ is repeated along $v$ passing through $p$, and $\\sigma^v_E(p)$ denotes the Pauli operator such that $E$ is repeated on the plane containing $p$ perpendicular to $v$.}\n\\label{tb:string_logical_operators}\n\\end{table}",
+   "plain": "按原表七行阵列全部主串及 L=5 补算子，证毕所有平移无限格对易、无限非有限稳定子、有限两算子均对易且反对易配对为一，故非平凡。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_12": {
+   "id": "A3818.claim_12",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Appendix B periodic strand notation example",
+   "original": "In Table~\\ref{tb:string_logical_operators} we list nontrivial logical operators supported on strands for the cubic codes marked with $\\dagger$ in Table~\\ref{tb:list_codes}. Recall that $E[v]_p$ denotes the Pauli operator $\\cdots \\otimes E \\otimes E \\otimes \\cdots$ on the line along the vector $v$ passing through $p$. For example, $ZI[0,0,1]_{(3,0,0)} ZZ[0,0,1]_{(2,0,0)}$ represents (when $L=5$)\n\\[\n \\begin{matrix}\nII & II & ZI & ZZ & II \\\\\nII & II & ZI & ZZ & II \\\\\nII & II & ZI & ZZ & II \\\\\nII & II & ZI & ZZ & II \\\\\nII & II & ZI & ZZ & II .",
+   "plain": "保持 L=5 及印版 x 向左的坐标，按实际两条 z 直线得到印出的每行五个 Pauli 项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_13": {
+   "id": "A3818.claim_13",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Code 0 three basic infinite string logical operators",
+   "original": "There exist string logical operators for Code 0. By three-fold symmetry, these string logical operators form a triple. Using the notation in Table~\\ref{tb:string_logical_operators}, they are\n\\begin{eqnarray*}\n%\\lefteqn{\\theta^Z_{p} = }\\\\\n\\theta^Z_{p} =\n & ZZ[1,0,-1]_{p+\\hat{z}} XI[1,0,-1]_{p} ZZ[1,0,-1]_{p-\\hat{z}} , \\\\\n\\theta^X_{p} = \n & ZX[-1,1,0]_{p+\\hat{x}} XI[-1,1,0]_{p} ZX[-1,1,0]_{p-\\hat{x}} , \\\\\n\\theta^Y_{p} = \n & ZY[0,-1,1]_{p+\\hat{y}} XI[0,-1,1]_{p} ZY[0,-1,1]_{p-\\hat{y}} ,\n\\end{eqnarray*}\nwhere $\\hat{z},\\hat{x},\\hat{y}$ are directional unit vectors. We call them \\emph{basic string logical operators} for Code 0, or basic strings for short.",
+   "plain": "原印三个有取向、中心及两端 Pauli 符号的基本串。保留任意起点 p∈ℤ³，证全部局部生成元对易且无限非零支撑不能由有限局部稳定子生成。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_14": {
+   "id": "A3818.claim_14",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 12 relation lattice of Code 0",
+   "original": "The relation we consider first has its own lattice structure $R_1$ with a basis $ \\{ (1,0,-1),(0,1,-1) \\}$, the unit cell of which consists of $Q_0$ and $Q_0^P$ such that $Q_0^P$ is at $(0,0,1)$ relative to $Q_0$. In other words, Fig.~\\ref{fig:relation_lattice_code_0} is repeated according to $(1,0,-1),(0,1,-1)$. ",
+   "plain": "图 12 基向量的整数张成为坐标和零平面。第二体反演生成元相对在上方一格，证所有高度的局部 Pauli 向量逐点相消。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_15": {
+   "id": "A3818.claim_15",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Code 0 printed Pauli basis",
+   "original": "the basis for $\\mathcal{P}_2$ as $\\{ XX,XZ,ZX,ZZ \\}$",
+   "plain": "按原印 XX、XZ、ZX、ZZ 排序，照录基底结论。Lean 以四个系数全 1 得非平凡零组合，故去相位向量不线性无关。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_16": {
+   "id": "A3818.claim_16",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Code 0 printed symplectic matrix equation",
+   "original": "One directly checks that $S$ preserves the symplectic form of the abelianized $\\mathcal{P}_2$\n\\[\n\\lambda=\n \\begin{pmatrix}\n  0 & 1 & 0 & 0 \\\\ \n  1 & 0 & 0 & 0 \\\\\n  0 & 0 & 0 & 1 \\\\\n  0 & 0 & 1 & 0\n \\end{pmatrix},\n\\]\n\\ie, $S^T \\lambda S = \\lambda$. This is an example of Lemma~\\ref{lem:unique_realization_of_commutation_relation}. A direct consequence of the three-fold symmetry is that logical operators always appear as a triple.",
+   "plain": "对印出的两个二元 4×4 矩阵核对 SᵀλS=λ，原错误基底及拟修基底另行作证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_17": {
+   "id": "A3818.claim_17",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Code 0 rotation covariance",
+   "original": "We remark that there is a three-fold symmetry for the generators of Code 0. (Fig.~\\ref{fig:generator_Code_01234}) If we rotate $Q_0$ by $120^\\circ$ about $(1,1,1)$-axis, and then apply the transformation $?X \\to ?Y \\to ?Z \\to ?X$, we see that $Q_0$ is invariant.",
+   "plain": "按 Fig. 1 坐标，对两个 Code 0 生成元验证绕 (1,1,1) 的三重旋转和第二量子位 X→Y→Z→X 共同作用的原印等变性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_18": {
+   "id": "A3818.claim_18",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "§I 原印 Pauli 群平方命题",
+   "original": "\\]\nwhich is the code space. $\\mathcal{C}$ is nonzero because $-I \\notin \\mathcal{S}$. A CSS code is defined by a stabilizer group, each element of which can be written as a product of $X$- and $Z$- type stabilizer elements. The Pauli group has a nice property that any pair of elements is either commuting or anti-commuting, and that every element squares to identity. If we abelianize the Pauli group $\\mathcal{P}_n$ by ignoring all phase factors~\\cite{CalderbankRainsShorEtAl1997Quantum}, we obtain $2n$-dimensional vector space over the binary field equipped with a symplectic bilinear form $\\lambda$; $\\lambda(a,b) = 1$ if $a$ and $b$ anti-commute, and $\\lambda(a,b)=0$ if they commute. The product of two Pauli operators is expressed by the addition of the two corresponding vectors. The identity operator is the zero vector.\n",
+   "plain": "保留下一个句子才消去相位的印版顺序。全 Pauli 群一量子位的元素 iI 平方为 −I，因此字面断言不成立。去相位的版本有不同语义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_19": {
+   "id": "A3818.claim_19",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "§III 最少量子位数和交换矩阵的偶秩",
+   "original": "Given a set $\\{ g_1, \\ldots, g_n \\} \\subseteq \\mathcal{P}_m$ of $n$ Pauli operators acting on $m$ qubits, we can express their commutation relations in an $n \\times n$ skew-symmetric (and, at the same time, symmetric) matrix $\\omega$ over the binary field.\n\\[\n\\omega_{ij} = g_i^T \\lambda g_j\n\\]\nIf we express $g_i$'s in the columns of a $2m \\times n$ matrix $P$, then obviously\n\\[\n  P^T \\lambda P = \\omega .\n\\]\nSince $\\omega$ is skew-symmetric, $r \\equiv \\rank(\\omega)$ is even. Note that the rank of $\\lambda$ is $2m$. Since $ r \\leq \\min \\{ \\rank(P), \\rank(\\lambda) \\} $, we see that $r/2$ is the minimum possible number of qubits on which Pauli operators of $P$ act. Conversely,",
+   "plain": "对全量二域交替矩阵给出无条件存在的最小量子位实现，证明秩为偶数且最小量子位恰为秩的一半。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_20": {
+   "id": "A3818.claim_20",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "§III CSS 立方码的空间反演式 (8)",
+   "original": "\\end{equation}\n\nWe point out that it is a property of $\\omega$ whether or not the product of all corner operators yield the identity by Lemma~\\ref{lem:unique_realization_of_commutation_relation}. We have shown that the triviality of the single site operator (Condition 3) implies that any cubic code is a minimal realization of its commutation relation matrix $\\omega$. Therefore, any two cubic codes with the same $\\omega$ are related by a symplectic transformation, which is, in particular, an invertible linear map. The product of all the corner operators of one code is zero (\\ie, the identity), if and only if the product of all the corner operators of the other is zero.\n\nWe thus completed the translation of the conditions for cubic codes into those for the commutation relation matrix of the corner operators. An advantage of this approach is that we are classifying the codes up to symplectic transformation on sites. Moreover, the cases $m=1$ and $m=2$ are treated simultaneously.\n\nThere are $2^{n_\\mathrm{CSS}}$ $\\omega$'s of CSS codes that are consistent with the condition that the generators define a stabilizer codes, and $2^{n_\\mathrm{non-CSS}}$ $\\omega$'s of non-CSS codes, where $ n_\\mathrm{CSS} = 8\\cdot8 - 27 = 37 $ and $ n_\\mathrm{non-CSS} = {_8 C _2} - 13 = 15 $. After exhaustive search, we found no instance of $\\omega$ satisfying the conditions when $m=1$. Up to the symmetry group of the unit cube and renaming of generators for CSS codes ($\\omega' \\leftrightarrow \\omega'^T$), we finally obtain Table~\\ref{tb:list_codes}. Hereafter, we will call each code by Code 0, Code 1, etc., according to Table~\\ref{tb:list_codes}.\n\nThe generators of CSS cubic codes show additional symmetries that we did not impose. Namely, $Z$-type generators and $X$-type generators are related by spatial inversion. Recall that $\\alpha_X, \\alpha_Z, \\alpha'_X, \\alpha'_Z$ ($\\alpha = A,B,C,D$) denote the corner operators, each of which is a 2-qubit operator. Since they are purely $Z$- or $X$-type, we express them by 2-component binary column vectors. For example, $A_Z = ZI = (1 \\ 0 )^T$ of Code 1. We observe the following rule:\n\\begin{align}\n \\alpha'_X &= \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} \\alpha_Z , &\n \\alpha_X  &= \\begin{pmatrix} 0 & 1 \\\\ 1 & 0 \\end{pmatrix} \\alpha'_Z\n\\label{eq:generator_inversion_symmetry}\n\\end{align}\nfor all $\\alpha = A,B,C,D$. Because of this rule, there is a duality between $X$- and $Z$-type logical operators. That is, given the fixed origin of the lattice, for every $X$-type logical operator $O$, there exists a unique $Z$-type logical operator obtained by the spatial inversion about the origin followed by the symplectic transformation on each site defined by eq.\\eqref{eq:generator_inversion_symmetry}. Hence we will consider only $X$-type logical operators and $Z$-type stabilizer generators for CSS cubic codes.\n\n",
+   "plain": "对 Table I 每个 CSS 行及每对体对角相对顶点，X 型生成元与对应 Z 型生成元经体反演、量子位交换和 Pauli 型交换所得原矩阵相配。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_21": {
+   "id": "A3818.claim_21",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "§V 重叠锚给出的 φ(w) 下界",
+   "original": "\\begin{defn}\nLet $\\Omega_1, \\Omega_2 \\subset \\Lambda$ be congruent cubes consisting of $w^3$ sites, and $O$ be a finite Pauli operator. A triple $\\zeta=(O,\\Omega_1,\\Omega_2)$ is a \\emph{logical string segment} if every stabilizer generator that acts trivially (by identity) on both $ \\Omega_1$ and $\\Omega_2 $, commutes with $O$. We call $\\Omega_{1,2}$ the \\emph{anchors} of $\\zeta$. The \\emph{directional vector} of $\\zeta$ is the relative position of $\\Omega_1$ to $\\Omega_2$. The \\emph{length} of $\\zeta$ is the $l_1$-length of the directional vector, and the \\emph{width} is $w$.\n\\end{defn}\n\nSince $\\Omega_1$ and $\\Omega_2$ are congruent, the directional vector of a logical string segment is well-defined. If the directional vector is $(a,b,c)$, its $l_1$-length is $|a|+|b|+|c|$. As an example, a string operator of 2D toric code that creates a pair of vortex excitations is a logical string segment with anchors being the plaquettes carrying the vortex. Note that $O$ may not commute with all stabilizers that acts trivially on the anchors. For $O$ with $\\supp(O)$ contained in the anchors is obviously a logical string segment. We need to exclude such a trivial case.\n\n\\begin{defn}\nA logical string segment $\\zeta=(O,\\Omega_1,\\Omega_2)$ is \\emph{connected} if there exist two sites $p_1 \\in \\Omega_1, p_2 \\in \\Omega_2$ that can be joined by a path in $\\supp(O) \\cup \\{p_1,p_2\\}$, where $\\supp(O)$ is the set of sites on which $O$ acts nontrivially. Two logical string segments $(O,\\Omega_1,\\Omega_2), (O',\\Omega_1,\\Omega_2)$ are \\emph{equivalent} if $O'$ is obtained from $O$ by multiplying finitely many stabilizer generators. $\\zeta$ is \\emph{nontrivial} if every equivalent logical string segment is connected.\n\\end{defn}\n\nFor finite $w$, define $ \\phi(w) $ to be the \\emph{maximum length of all nontrivial logical string segments of width $w$}. $\\phi$ is a non-decreasing function on the set of positive integers. Obvious from the definition is that $\\phi(w) \\geq 3(w-1)$ for any stabilizer code in 3D since any logical string segment with overlapping anchors is always connected, and hence nontrivial. We allow $\\phi(w)$ to assume infinite value. For example, $\\phi$ becomes infinite at small values of $w$ for 2D toric code~\\cite{Kitaev2003Fault-tolerant}, 3D toric code~\\cite{CastelnovoChamon2008Topological}, and Chamon model~\\cite{Chamon2005Quantum,BravyiLeemhuisTerhal2010Topological}. String logical operator is defined as a logical operator in the infinite lattice containing an arbitrarily long nontrivial logical string segment.\n\n\\begin{defn}\nA translation-invariant stabilizer code defined by a set of local stabilizer generators, \nis \\emph{free of string logical operators} if the maximum length $\\phi(w)$ of nontrivial logical string segment is finite for all finite $w$.",
+   "plain": "取宽 w 的锚偏移 (w−1,w−1,w−1)，交点令每个等价合法线段都连通，并验证零支持算子合法。长度下界是 3(w−1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_22": {
+   "id": "A3818.claim_22",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "§V Code 1 的 φ₁ 定量上界",
+   "original": "\\end{align*}\nThe edge $e$ is a consistent sequence of such pairs. Going to the right (increasing $y$-coordinate), $II$ must be followed by $II$, $XI$ by $II$, $IX$ by $XI$ which must be followed by $II$, and $XX$ by $XI$ which must be followed by $II$. That is, $e$ is the identity except possibly 2 sites near the left anchor! We say such a constraint is \\emph{confusing} whose solution is eventually $II$. We can repeat the argument on the next `line' $e'$ that has 1 smaller $x$-coordinate than $e$, to deduce that $e'$ is the identity except possibly 4 sites. Inductively, we conclude that $R_z$ is the identity except possibly a small `triangle' adjacent to the left anchor. See the bottom left figure of Fig.~\\ref{fig:deformation_flat_ss_y_code_1}\n\nWe do the same calculation for $R_x$ with constraints given by $ IZ-ZI $ and $ II - IZ $ from the bottom face of $Q_1^Z$. The algebra is the same. Summarizing, we have shown that if $l > w + 2( 2w-1) = 5w -2$, then $\\zeta^{(1)}_y$ is equivalent to a disconnected one. Note that Code 1 has three-fold rotational symmetry $\\hat{x} \\to \\hat{y} \\to \\hat {z} \\to \\hat{x}$. Therefore, the maximum length $\\phi_1(w)$ of nontrivial logical string segment of Code 1 satisfies\n\\[\n \\phi_1(w) \\leq 15w - 6 < \\infty ,\n\\]\nwhich completes the proof of Theorem~\\ref{thm:Code1234are_free_of_strings} for Code 1.\n",
+   "plain": "对任意正整数宽 w 和完整非平凡段，保留原印 15w−6 上界。有限角模式已录，通用擦除链和跨三方向长度加法仍待证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "对任意正整数宽 w 和完整非平凡段，保留原印 15w−6 上界。有限角模式已录，通用擦除链和跨三方向长度加法仍待证。"
+  },
+  "A3818.claim_23": {
+   "id": "A3818.claim_23",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "§V Code 2 的 φ₂ 定量上界",
+   "original": "\\]\nwhere $i > w$. We may regard that both $(i-2)$-th and $(i-1)$-th rows have the same quasi-period and the same offset. Hence, we can apply Lemma~\\ref{lem:double-doubled-quasi-period} to the rows in $R_z$.\n\nWe have reached $e_2$ starting from $e_1$. Since $e_1$ has period 1, and each following row has quasi-period some power of 2, $e_2$ must have quasi-period $2^{w-2} \\times 4^{w} = 2^{3w-2}$ with offset $2^{w-2}-1$. The true period 3 of $e_2$ must divide $2^{3w-2}$, which is a contradiction. By Remark~\\ref{rem:properties_quasi_period}, we conclude that the length of a nontrivial logical string segment $\\zeta^{(2)}_y$ is $ \\leq w + (2^{w-2}-1) + 3 \\cdot 2^{3w-2}$. Since the length of $\\zeta^{(2)}_z$ is $\\leq 3w$, the maximum length $\\phi_2(w)$ of nontrivial logical string segments of Code 2 satisfies\n\\[\n\\phi_2(w) \\leq 5w + 2^{3w+1} < \\infty,\n\\]\nwhich completes the proof of Theorem~\\ref{thm:Code1234are_free_of_strings} for Code 2.",
+   "plain": "对任意正整数宽 w，保留原印 5w+2^(3w+1) 上界。递推准周期已证，关联任意合法线段的全部边界约束仍待证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "对任意正整数宽 w，保留原印 5w+2^(3w+1) 上界。递推准周期已证，关联任意合法线段的全部边界约束仍待证。"
+  },
+  "A3818.claim_24": {
+   "id": "A3818.claim_24",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "§VI Code 1 两个平面逻辑算子",
+   "original": "\\subsection{Plane logical operators}\n\nTheorem~\\ref{thm:Code1234are_free_of_strings} says, in particular, that Code 1, 2, 3, 4 do not have any nontrivial logical operators that is supported on a thin strand $\\{1,\\ldots,w\\} \\times \\{1,\\ldots,w\\} \\times \\mathbb{Z}_L$ where $ w = O(1) $. Bravyi and Terhal~\\cite{BravyiTerhal2008no-go} showed that any local stabilizer code must have nontrivial logical operator supported on a thin \\emph{slab} $\\{1,\\ldots,w\\} \\times \\mathbb{Z}_L^2$, where $w$ is the interaction range. Indeed, cubic codes have logical operators on $(w=1)$-slab, \\ie, \\emph{plane logical operators}. We consider the simplest plane logical operators that are repetition of a single site operator (two qubit operator).\nFor a single site (two qubit) operator $E$, we define\n\\[\n \\sigma^{[a,b,c]}_{E} = \\bigotimes_{(a,b,c)\\text{-plane}} E \n\\]\nto be the tensor product of $E$ over the plane orthogonal to $(a,b,c)$.\n$\\sigma_E^{\\hat{x}}$ is logical if and only if\n\\begin{align*}\n \\lambda(E,A_Z) + \\lambda(E,B_Z) + \\lambda(E,C_Z) + \\lambda(E,D_Z) &= 0 ,\\\\\n \\lambda(E,A'_Z) + \\lambda(E,B'_Z) + \\lambda(E,C'_Z) + \\lambda(E,D'_Z) &= 0 .\n\\end{align*}\nwhich is equivalent to $ \\lambda( E, A_Z B_Z C_Z D_Z ) = 0 $ and $ \\lambda( E, A'_Z B'_Z C'_Z D'_Z ) = 0 $.\n(The two are in fact equivalent because one of our conditions defining cubic codes requires that the product of all eight corner operators be $II$.)\nWe see that $\\sigma^{[100]}_{IX}$ is a logical operator of Code 1, and so is $\\sigma^{[1,-1,0]}_{ZZ}$. Moreover, if the linear lattice size $L$ is odd, they anti-commute, and hence are both nontrivial. In this way, one can easily find logical operators of form $\\sigma^{[abc]}_{E}$. We make it clear that the plain logical operators found in this way do not generate all the logical operators. Empirically, for some special lattice size, \\emph{e.g.} $L=8,15,63$, there are many more logical operators that cannot be described by the plane logical operators.\n",
+   "plain": "复现法向 [100] 上 IX 及法向 [1,−1,0] 上 ZZ，以所有周期 L 的局部综合征核验对易。L 奇数时交线的 L 个站点各贡献一，两个算子反对易，因而均不在稳定子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_25": {
+   "id": "A3818.claim_25",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "图 9 Code 1 单站点 X 型综合征",
+   "original": "We claim that the energy of any partial implementation of $\\sigma_{IX}^{[100]}$ is proportional to its boundary length. A partial implementation of a logical operator is a Pauli operator that is a restriction of the logical operator on a subset of sites. It has excitations, if any, only along the boundary. Note that a syndrome caused by a Pauli operator is the sum of syndromes caused by Pauli operators of weight one, each of which is expressed as a cube in the dual lattice as shown in Fig.~\\ref{fig:syndrome_cube}. The syndrome corresponding to the partial implementation of $\\sigma_{IX}^{[100]}$ is expressed as a stack of $IX$-cubes. An outer boundary point of the stack is either a vertex of one syndrome cube, a point where two cubes meet, or a point where three cubes meet. In any case, one can easily verify that there exists a filled dot \\ie, an excitation within distance one from the boundary point. Therefore, the number of excitations (the energy) of any partial implementation of $\\sigma_{IX}^{[100]}$ is at least the length of the outer boundary. One checks that the same holds for plane logical operators $\\sigma_{XI}^{[110]}$ and $\\sigma_{XX}^{[1,-1,0]}$.\n\n\\begin{figure}\n\\centering\n\\includegraphics[width=0.3\\textwidth]{8-syndcube-code1.png}\n\\caption{Syndrome cubes of Code 1 caused by a Pauli operator of weight one. Filled dots indicate excited $Q_1^Z$. See also Fig.~\\ref{fig:generator_Code_01234}}\n\\label{fig:syndrome_cube}",
+   "plain": "按图中两个单量子位 X 错误和 Z 型检查生成元，对两种量子位逐一从原印立方角计算，每个产生四个 Z 综合征。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_28": {
+   "id": "A3818.claim_28",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "§VI 简单平面算子不能生成所有逻辑算子",
+   "original": "We see that $\\sigma^{[100]}_{IX}$ is a logical operator of Code 1, and so is $\\sigma^{[1,-1,0]}_{ZZ}$. Moreover, if the linear lattice size $L$ is odd, they anti-commute, and hence are both nontrivial. In this way, one can easily find logical operators of form $\\sigma^{[abc]}_{E}$. We make it clear that the plain logical operators found in this way do not generate all the logical operators. Empirically, for some special lattice size, \\emph{e.g.} $L=8,15,63$, there are many more logical operators that cannot be described by the plane logical operators.\n",
+   "plain": "以实际有限格点逻辑中心化子和稳定子等价表示经验主张，保留原印例子的 L=8、15、63 及单站点 Pauli 在一个平面上重复。尚未核验这些格点的商空间。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "以实际有限格点逻辑中心化子和稳定子等价表示经验主张，保留原印例子的 L=8、15、63 及单站点 Pauli 在一个平面上重复。尚未核验这些格点的商空间。"
+  },
+  "A3818.claim_29": {
+   "id": "A3818.claim_29",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "附录 A Code 3 纵轴和宽度的定量关系",
+   "original": "\\end{figure}\n\nFig.~\\ref{fig:reduction_flat_ss_code_34} shows that every logical string segment of Code 3 and 4 is equivalent to a union of logical string segments whose directional vectors are parallel to the coordinate axes. Code 3 has two-fold symmetry $\\hat{x} \\leftrightarrow \\hat{y}$, and therefore it is enough to consider $\\zeta^{(3)}_z$ along $z$-axis and $\\zeta^{(3)}_y$ along $y$-axis. $\\zeta^{(3)}_z$ can be further deformed by $IZ-ZZ$(read downward) of $Q_3^Z$. See Fig.~\\ref{fig:deformation_flat_ss_zy_code_3}. We consider the constraints $IZ-II, IZ-ZZ$ given by $Q_3^Z$ on the external edge. They are confusing because we have to obtain a consistent solution on the edge using\n\\begin{align*}\n II &- II &  XI &- II \\\\\n II &- XX &  XI &- XX .\n\\end{align*}\nTherefore, a nontrivial $\\zeta^{(3)}_z$ has length $\\leq w+(2w-1)$. $\\zeta^{(3)}_y$ is deformed using $ZZ-ZI$(read rightward) of $Q_3^Z$ as depicted in Fig.~\\ref{fig:deformation_flat_ss_zy_code_3}. One edge is confused, and we are left with a rectangle normal to $z$-axis. $e_1$ is constrained by $IZ-IZ$ and $II-ZZ$. A possible neighboring pair is one of $II-II$, $XI-II$, $IX-XX$, and $XX-XX$. Thus, any nontrivial $e_1$ is eventually $\\cdots - XX - \\cdots$ of period 1. $e_2$ is constrained by $IZ-ZZ$ and $ZZ-ZI$. A possible neighboring pari is one of $II-II$, $XI-XX$, $IX-XI$, and $XX-IX$. A nontrivial $e_2$ is $\\cdots-XI-XX-IX-XI-\\cdots$ of period 3. In between $e_1$ and $e_2$, we have\n\\begin{center}\n\\begin{tabular}{c}",
+   "plain": "保留两个横坐标相同、正整数宽 w 和全部非平凡 Code 3 线段。只闭合到纵轴上任意非平凡线段达到的上界 w+2w−1，完整清除过程仍待证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留两个横坐标相同、正整数宽 w 和全部非平凡 Code 3 线段。只闭合到纵轴上任意非平凡线段达到的上界 w+2w−1，完整清除过程仍待证。"
+  },
+  "A3818.claim_32": {
+   "id": "A3818.claim_32",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Number of relations equals encoded qubit count",
+   "original": "Since there are equal number of stabilizer generators and physical qubits, $k$ is equal to the number of independent algebraic relations of generators.",
+   "plain": "对任意正周期长度及表 I 代码，生成元综合线性映射的值域就是周期稳定子，核是生成元的全部代数关系。秩零度恒等式给出逻辑量子位数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_33": {
+   "id": "A3818.claim_33",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Universal periodic lower bound k ≥ 2",
+   "original": "It is obvious from the definition of cubic codes that $k \\geq 2$ since the product of all generators is the identity in any periodic lattice.",
+   "plain": "原句量化任何周期格点。取 Code 0、L=1，两个反演角生成元均折叠为同一非平凡 XI，生成元秩一，两个物理量子位只编码一个。Table II 单列的 L≥2 不移入此处。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "refute_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3818.claim_34": {
+   "id": "A3818.claim_34",
+   "form": "A3818",
+   "paper": "1101.1962",
+   "user": "wanghaoyu-hue",
+   "label": "Even encoded-qubit count in CSS codes",
+   "original": "In addition, $k$ is always an even number for CSS cubic codes because of the duality between $X$- and $Z$-type generators.",
+   "plain": "对所有 CSS 表行和正周期长度，以反演与站点换位在 X/Z 核之间构造一一对应；两个等维核之和给出偶数个逻辑量子位。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3818,
+    "at": "2026-12-14T23:29:26Z",
+    "module": "Audit.A3818",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
   }
  }
 }
