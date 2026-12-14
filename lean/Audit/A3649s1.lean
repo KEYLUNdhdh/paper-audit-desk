@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
-namespace Audit.A3649s5
+namespace Audit.A3649s1
 
 def isClique {n : Nat} (adj : Fin n → Fin n → Prop) (S : Finset (Fin n)) : Prop :=
   ∀ u ∈ S, ∀ v ∈ S, u ≠ v → adj u v
@@ -31,4 +31,4 @@ def claim_1 : Prop :=
     adjG ≠ turanAdj r n →
     ksCount adjG s < ksCount (turanAdj r n) s
 
-end Audit.A3649s5
+end Audit.A3649s1

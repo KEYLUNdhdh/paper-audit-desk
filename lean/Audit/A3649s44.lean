@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
-namespace Audit.A3649s47
+namespace Audit.A3649s44
 
 def claim_1 : Prop :=
   ∀ (n : ℕ) (k l : ℕ) (V : Finset ℕ)
@@ -16,4 +16,4 @@ def claim_1 : Prop :=
     ((u ∈ Γ v) → (Γ u ∩ Γ v).card = k) ∧
     ((u ∉ Γ v) → (Γ u ∩ Γ v).card = l))
 
-end Audit.A3649s47
+end Audit.A3649s44
