@@ -71337,6 +71337,43 @@
    "version": "v2",
    "skipped": [],
    "second_of": "A3491.claim_4"
+  },
+  "A3523": {
+   "id": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "issue": 3523,
+   "at": "2026-12-14T04:15:38Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Lemma 2.1",
+     "why": "多重性 m⟨λ⟩≤C n^t 中的 m⟨λ⟩ 来自式 (multiplo) 的共道分解：λ 为 multipartition、χ_λ 为不可约 S_n 特征，Mathlib 无 Specht 模、S_{n_1}×⋯×S_{ns} 不可约特征与共道重数的定义（Young symmetrizer/特征内积基建缺失），无法忠实写出 m⟨λ⟩。其证明的定量核心即维数界 dim L_n≤C n^t（式 run2）已在 claim_17 立条并证明，hook 条件 H(k,l) 的引用（[GL] Corollary 1）亦为外部结果。"
+    },
+    {
+     "label": "Remark 1.4",
+     "why": "命题1.3 内部的归一化说明：偶尔多加一个变元即可设多项式值 1⊗e_{1,1}。这是构造证明中的 wlog 步骤陈述而非独立量化结论，claim_4 前件的求值形式（π_{g^l}⊗e_{1,r}）与 claim_3 的 1⊗e_{i,j} 求值已吸收其用途；作为独立编号条无可编码的量词形命题（变元数与求值点均依构造上下文）。"
+    },
+    {
+     "label": "Remark 1.6",
+     "why": "解释性注记：C_i 循环时 Regev 多项式求值中平凡单位元交换（commuting trivial units）的一句话说明，服务于命题1.5 构造段（f_i 的求值形 π_{b'_i}⊗1_{p_i×p_i}），本身不含独立于构造的量化命题；构造整体已在 claim_5 编码。"
+    },
+    {
+     "label": "Remark 1.8",
+     "why": "注记称循环群 g_{k0}^{-1}Hg_{k0}∩S 的上同调消失、可用群元代替代表元。Mathlib 的 group cohomology 对平凡作用的乘法系数（Fˣ）与循环群周期性消失定理缺失，H²(C,Fˣ)=0 无法写出/证明；该注记仅在命题1.5 证明内把扭曲系数换成通常群元，claim_5 的 (a) 目标 FC_i 按未扭曲模型编码已吸收该读法。"
+    },
+    {
+     "label": "External cited results in proofs",
+     "why": "文中证明引用的外部结果逐项列名，均非本文编号结论且 Mathlib 无对应基建：[quinn] Theorem 1.6 与 [passman] Theorem 18.13（A_S 半单）、[GL] Corollary 1（hook 界）、[GZbook] Theorem 3.7.5 与 4.8.2（V* 为 variety 与相对自由代数）、[AB] Theorem 1.1（有限维表示性）、[for] Formanek 的 Regev 多项式存在性、[CR]/[taft] 的 Wedderburn-Malcev 分解用法。其中 BSZ 呈现即 Theorem 1.1 本身（claim_1 open）。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -443505,6 +443542,516 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3523.claim_1": {
+   "id": "A3523.claim_1",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Theorem 1.1",
+   "original": "Let $A$ be a finite dimensional $G$-graded simple algebra. Then there exists a subgroup $H$ of $G$, a $2$-cocycle $\\alpha :H\\times H\\rightarrow F^{*}$ (action trivial), an integer $r$ and an $r$-tuple $(g_1,\\ldots,g_r)\\in G^r$ such that $A$ is $G$-graded isomorphic to $\\Lambda=F^{\\alpha}H\\otimes M_r(F)$ where $\\Lambda_g=\\mathrm{span}_F\\{\\pi_h\\otimes e_{i,j}\\mid g=g_i^{-1}hg_j\\}$. (引文 [4])",
+   "plain": "编码：F 为特征零代数闭域、G 有限群、A 为 F 代数（FiniteDimensional、Nontrivial），S:G→Submodule F A 满足 IsGradedDecomp（内部直和+乘法相容+1∈S_1）与 IsGradedSimple（无非平凡分级理想）。呈现数据 (H,α:H→H→Fˣ,r,gs,e) 中 e:A≃ₗ[F](H×Fin r×Fin r→F) 用坐标基 (h,i,j) 表示 π_h⊗e_{i,j}；modelComp gs γ 为次数公式 g_i^{-1}hg_j=γ 的基元张成（照 Λ_g 公式）；modelMul α 为扭曲卷积坐标公式 (π_a⊗e_{i,k})(π_b⊗e_{k,j})=α(a,b)π_{ab}⊗e_{i,j}（k 不合时为零，由求和公式体现）；HasPresentation 要求 e 保乘法、双向保分级（x∈S_γ↔e x∈modelComp γ）、α 满足二上循环等式。特别句拆为 claim_2 照印刷版单独立条。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：本文该定理是引文（[4] Bahturin-Sehgal-Zaicev），原文未给证明；有限维 G-分级单代数的呈现分类（扭曲群代数张量矩阵代数、初等分级 tuple）是深层结构定理，Mathlib 无 G-分级单代数与扭曲群代数呈现理论。已试方向：把结论逐字编码为模型坐标（modelComp/modelMul/二上循环），并核模型在 r=1、H 平凡、G 平凡等退化情形与印刷公式一致；未找到反例方向（特别句的问题见 claim_2），但存在性本身无形式化证明路线，故记 open。"
+  },
+  "A3523.claim_2": {
+   "id": "A3523.claim_2",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Theorem 1.1 (particular sentence)",
+   "original": "In particular the idempotents $1\\otimes e_{i,j}$ as well as the identity element of $A$ are homogeneous of degree $e\\in G$.（Theorem 1.1 末句，照印刷版）",
+   "plain": "照印刷版编码（不顺手补 i=j）：对任意域 F、有限群 G、子群 H、r、gs 与一切 i,j，坐标基元 Pi.single (1,i,j) 1 ∈ modelComp gs 1（次数 e=1 分量）。该句按 Λ_g 公式当且仅当 g_i^{-1}g_j=e 时成立，印刷版断言对一切 i,j 成立并称之为 idempotents（i≠j 时 e_{i,j} 本身亦非幂等元），反例见 refute_claim_2（G=Multiplicative (ZMod 2)、H=⊥、r=2、g_0≠g_1 时 1⊗e_{0,1} 不在次数 e 分量）。意图应为对角元 1⊗e_{i,i}，定性待终审，lean 侧只按印刷版证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_3": {
+   "id": "A3523.claim_3",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Theorem 1.2",
+   "original": "Let $F$ be an algebraically closed field of characteristic zero and $A$ a finite dimensional $G$-graded simple algebra over $F$. For any $t\\ge1$, there exist integers $2t\\le t_1,\\ldots,t_s\\le 2t|G|$ and a $G$-graded polynomial $f_t$ such that (1) $f_t$ is not an identity of $A$; in particular it has an evaluation in $A$ of the form $1\\otimes e_{i,j}$; (2) $|Y|$ depends only on $|G|$ and $\\dim A$, not on $t$; (3) for every $j$ and $g\\in G$, $|X^j_g|=\\dim A_g$; (4) $f_t$ is alternating on each $X^j_g$.",
+   "plain": "编码：多项式用 Perm(Fin N)→F 系数表示多重线性多项式（每个单项式恰含每个变元一次，由表示构造保证），evalPoly 按变元顺序乘积求值。量词照印刷：存在与 t 无关的 Y 界 Yb（条2），对一切 t≥1 存在 t_g∈[2t,2t|G|]、变元分型 (deg,copy,isY)、系数 c 使：Y 变元计数 ≤Yb；每个 (g,j<tg g) 的 X 集计数恰为 finrank(S g)（条3，j 以 0..tg-1 编码 1..t_g）；altEval 为条4（交换赋值变号）；条1 的非恒等与求值形式合并为：存在固定呈现 (H,α,r,gs,e)（置于 ∀t 之外）与分级赋值 a 使 evalPoly c a = e.symm(Pi.single (1,i,j) 1)（该值非零即非恒等）。copy 编号与 Y 变元的 deg 仍记录但不计入 X 计数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：构造走命题1.3 的循环子群路线（前件 claim_4 本身 open）：各页 Regev 多项式（Formanek [for]，Mathlib 无 Regev 中心多项式）、桥接变量 φ_S 的求值、把不同 f^s_i 同次数变量交错的步骤（原文仅概述）均未形式化；且呈现存在性依赖 claim_1（open）。已试方向：t=1、G 平凡（A=F）时交错集与求值形式可直接验证；模型坐标下 1⊗e_{i,j} 求值目标有定义。未发现反例，但一般构造卡在 Regev 多项式与桥接求值，记 open。"
+  },
+  "A3523.claim_4": {
+   "id": "A3523.claim_4",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proposition 1.3",
+   "original": "It is sufficient to construct, for any integer $t\\ge1$, a $G$-graded polynomial (non identity of $A$) $f_{t,g}(X_S;Y_S)$ (variables for the cyclic subgroup $S=\\langle g\\rangle$, $d$ its order) with (1) $|Y_S|\\le r-1$; (2) $|X^i_{g^j}|=\\dim A_{g^j}$ for $1\\le i\\le2t$, $0\\le j\\le d-1$; (3) alternating on each $X^i_{g^j}$; (4) admits a non-zero $G$-graded evaluation of the form $\\pi_{g^l}\\otimes e_{1,r}$.",
+   "plain": "编码为归约蕴含：固定呈现数据（HasPresentation），若对一切 g:G、t≥1 都有 CyclicConcl（同 claim_3 的变元/交错编码，计数取 g^j 的分量维数、Y 计数以 card+1≤r 编码印刷的 ≤r-1（r≥1 时等价）避免自然数减法），则结论如 claim_3（存在一致 Yb 与 MultiAltConcl）。读法说明：π_{g^l}⊗e_{1,r} 按字面需 g^l∈H 的代表元 h（(h:G)=g^l），编码为存在这样的 h 与基元坐标 (h,ifirst,jlast)，其中 ifirst/jlast 为 tuple 的首末指标（原文 1、r 的 1-based 写法）；若呈现下无此代表元，前件对该 g 无实例，此歧义在 plain 点明、不另改印刷版。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：证明给出的乘积构造 f_t=∏_{g∈G} f_{t,g} 在本文 Perm 系数多项式编码下需把不同变元集的多项式拼接（系数置换拼接、交错性保持、Y_{S} 基数求和 ≤|G|(r-1)）并桥接求值到 1⊗e_{1,1}，拼接引理未形式化；前件各循环子群多项式本身的构造（页 Regev 多项式）亦 open。另 π_{g^l}⊗e_{1,r} 的读法见 plain（需 g^l∈H 的代表元）使前件在某些呈现下可能空洞，此歧义亦未消解。已试方向：核对乘积路线在变元不交时交错与求值逐项相容；未找到反例，记 open。"
+  },
+  "A3523.claim_5": {
+   "id": "A3523.claim_5",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proposition 1.5",
+   "original": "With the above notation: (a) For every $i$, $B_i\\cong FC_i\\otimes M_{p_i}(F)$ where $C_i=H^{g_{j_i}}\\cap S$; (b) $B_i=\\mathrm{span}\\{\\pi_h\\otimes e_{u,v}\\in A_S\\mid \\text{block bounds}\\}$, in particular $p_1+\\cdots+p_l=r$; (c) $B_i=B_{i,1}\\oplus\\cdots\\oplus B_{i,c_i}$ (pages) where $B_{i,k}=\\mathrm{span}\\{\\pi_{h_{u,v}}\\otimes e_{u,v}\\in A_S\\mid u,v\\in\\text{block}\\}$ and weights of distinct pages are disjoint.",
+   "plain": "编码：S 在本条指循环子群 ⟨g⟩（与分级族记号区分，文中以 Subgroup.zpowers g 出现）。块 block 为 Fin r 的分划（两两不交、并为全集、基数和=r），每块由 RelSim H ⟨g⟩ gs 的等价类刻画（rep 代表元）；B_i 用 blockSpan（块内次数在 ⟨g⟩ 中的基元经 e.symm 输运的张成，照 (b) 公式），断言各块两两不交且上确界为 A_S=⨆_{j<orderOf g} S(g^j)。(a) 的 C_i 编码为共轭子群 Subgroup.map (MulAut.conj (gs rep)⁻¹) H ⊓ zpowers g（照 H^{g_{j_i}}∩S），同构 e2 目标为未扭曲模型 (C×Fin p×Fin p→F)（F C_i 无扭曲，依 Remark 1.8 的 cohomology 消失读法）、乘法用 modelMul (α=1) 且分级经 modelComp w（w 为陪集代表元 tuple）刻画；乘法保持以条件式写（x*y∈B_i 时 e2 保持乘积），因 B_i 子代数闭包性是 (b) 张成的一部分不在此预设。(c) 页按次数 γ∈⟨g⟩ 分组为 pageSpan（每页一个次数），断言块等于各页上确界且不同页权重（weightSet）不交；原文每页取每对 (u,v) 一个选定 h_{u,v}，按次数分组满足 (c) 的页分解与权重不交性质，此读法在 plain 点明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：(a) 的同构 φ_k 构造在原文明言细节略去（Details are omitted），需由 Lemma 1.7 的陪集代表元 w 与块分解拼装 FC_i⊗M_{p_i} 的 S-分级同构，Mathlib 无分级单分解机器；(c) 页的取法（每对 (u,v) 选 h_{u,v}）与权重不交的组装亦未形式化。Lemma 1.7 本身已证（claim_6），但由它到 (a)(b)(c) 的组装步骤（等价类 Ω、A_S 的 S-简单分解引用 [quinn]/[passman] 外部定理）卡住。已试方向：模型坐标下块与页的张成定义自洽、权重由次数决定；未见与印刷结论冲突的迹象，记 open。"
+  },
+  "A3523.claim_6": {
+   "id": "A3523.claim_6",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Lemma 1.7",
+   "original": "For every $i,j,k_0\\in\\Omega_k$, $|g_i^{-1}Hg_j\\cap S|=|g_{k_0}^{-1}Hg_{k_0}\\cap S|$. Furthermore, the sets $g_i^{-1}Hg_j\\cap S$ are $g_{k_0}^{-1}Hg_{k_0}\\cap S$-cosets in $S$.",
+   "plain": "编码：G 有限群、H,S 子群且 ↥S 为循环群（原文 S=⟨g⟩，此处只用循环性）、τ 为 tuple。RelSim τ a b 为 ∃h∈H 使 τ_a^{-1}hτ_b∈S（即 a,b 同属一个 Ω 类，原文等价关系由此获得）。基数以 Nat.card 子类型计；陪集按印刷：存在 s0∈S∩(τ_i^{-1}Hτ_j 形) 使该集合逐点等于 {u*s0 | u∈S 且 u 为 τ_{k0}^{-1}Hτ_{k0} 形}。证明：双向单射（左右乘固定元素）得基数相等；U_i=τ_i^{-1}Hτ_{i}∩S 与 U_{k0} 作为循环群 S 的子群基数相等故相等（辅助引理 aux_unique_subgroup_eq_of_card_eq，循环群中同阶子群唯一，由生成元的幂给出），再由 x=(x*s0^{-1})*s0 与齐次形闭合得陪集。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_7": {
+   "id": "A3523.claim_7",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Theorem 2.2",
+   "original": "Let $B$ be a finite dimensional $G\\times\\mathbb{Z}_2$-graded algebra over an algebraically closed field of characteristic zero. Then there exist constants $C_1>0,C_2,k_1,k_2$ such that $C_1n^{k_1}p^n\\le c^G_n(E(B))\\le C_2n^{k_2}p^n$, where $p=p(B)$ is the integer defined in (d) (max dim D over admissible D).",
+   "plain": "编码：B2 为 G×Multiplicative(ZMod 2) 分级（IsGradedDecomp）；分解数据 Bs（加法直和）与 J 由 DirectSum.IsInternal (Option 家族) 给出，各 Bs 分量为非零分级单子代数（分级理想相对条件）、J 为分级理想且逐点等于 Ring.jacobson B（Jacobson 根的刻画）。pInv Bs J 按 (d) 编码：对全部单射指标列、交错插入 J 的乘积非零者（admProdNe，列表乘积编码 D_1 J D_2⋯J D_h）取维数最大值（Finset.sup，空集为 0）。codimEnv B2 n 为 Grassmann 包络余维数：包络赋值取 Finset ℕ→₀B 的有限支元素、各坐标落在相应 (G,Z2) 分量（奇偶性由单项式基数决定）、乘法 envMul 为符号卷积，余维数为各分级型商空间维数之和。界断言对 n≥1（余维数定义域）；k1,k2 按证明用法读作自然数指数（印刷只说 constants）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：上界走 Lemma 2.1 的多重性多项式界（该条因 Mathlib 无 Specht/共道重数进 skipped），下界走 Theorem 1.2（claim_3 open）；p(B) 的可容许子代数刻画、Grassmann 包络余维数与 B 侧恒等式的识别（引 [GZbook] Theorem 4.8.2 与 [GL] 第5节 tilde 映射）均未形式化，原文亦只述改动要点（changes 一句）而把 GL 的 abelian 证明引为模板。已试方向：解析步（由双边界得根极限）已证（claim_18）；退化情形 k=0（B 无可容许块，p=0）时上界迫使余维数为 0 的一致性已核。记 open。"
+  },
+  "A3523.claim_8": {
+   "id": "A3523.claim_8",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Theorem 2.3",
+   "original": "Let $G$ be a finite group and $A$ a $G$-graded PI-algebra over any field $F$ of characteristic zero. Then $exp^G(A)=\\lim_{n\\to\\infty}\\sqrt[n]{c^G_n(A)}$ exists and is an integer.",
+   "plain": "编码：F 任意特征零域（不要求代数闭）、A 不要求有限维（余维数只用 n 次多线性商空间）。PI 假设按特征零标准约化编码为存在非零多重线性普通恒等式（∃N,c≠0,∀a,evalPoly c a=0）；原文 PI 指非平凡普通多项式恒等式，特征零时可多重线性化，此读法在 plain 点明。结论为 ∃m:ℕ, (codimG S n)^(1/n)→(m:ℝ)（Real.rpow nth root）。codimG 为 sum over 分级型 codimPattern（商维数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：归结于 Theorem 2.2（claim_7 open）加基扩的余维不变性（原文一句带过：graded codimensions do not change by extension of the base field，未引文证明）与包络代数 B 的存在（引 [AB] 表示性定理）。解析步（双边界→根极限）已证（claim_18），但 var^G(A)=var^G(E(B)) 时两边余维数相等（恒等空间相同则商维数相同）在本文包络编码下的识别、以及任意域（非代数闭）到代数闭扩的余维不变性均未形式化。已试方向：c_n 恒为零（零代数，PI 平凡）时极限 0 为整数与结论相容；记 open。"
+  },
+  "A3523.claim_9": {
+   "id": "A3523.claim_9",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: alternating coefficients give alternating evaluation",
+   "original": "Proof step（Theorem 1.2 条4 的求值面）：系数交错 ⇒ 求值交错。",
+   "plain": "altCoeff c T（左乘对换变号）经 evalPoly_comp_perm 重标记得 altEval 语义：交换赋值变号。已 prove，是 claim_3/claim_4 中 altEval 编码的桥。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_10": {
+   "id": "A3523.claim_10",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: alternating polynomial vanishes on repeated values",
+   "original": "Proof step：交错多项式在交错集内两变元同值时求值为 0（交错多项式的标准推论，Lemma 2.1 证明及构造中隐用）。",
+   "plain": "由 claim_9 且赋值在对换下不变，得 x=-x，特征零下 2•x=0⇒x=0。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_11": {
+   "id": "A3523.claim_11",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: monomial evaluation",
+   "original": "Proof step：单项（δ 系数置换）多项式的求值公式。",
+   "plain": "Pi.single π0 1 的求值只剩 π0 一项，为有序乘积。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_12": {
+   "id": "A3523.claim_12",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: evaluation linearity in coefficients",
+   "original": "Proof step：evalPoly 对系数线性的直接计算（idSub 子空间结构的基础）。",
+   "plain": "加法与标量乘法的求值分配律逐项求和验证。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_13": {
+   "id": "A3523.claim_13",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: codimension at most n!",
+   "original": "Proof step：codimPattern ≤ N!（商维数不超过系数空间维数，单项式计数）。",
+   "plain": "Submodule.finrank_quotient_add_finrank + finrank_pi + card_perm。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_14": {
+   "id": "A3523.claim_14",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: codimension depends only on fibre counts",
+   "original": "Proof step：式 (coG) 的基础——codimPattern 只依赖分级型各分量计数，与变元标号无关（sec.2 分解 P_n^G 为各型直和处）。",
+   "plain": "置换 σ 给出系数空间的线性等价（左乘 σ），把 idSub(deg) 的像送到 idSub(deg∘σ)（evalPoly_comp_perm），商维数不变。已 prove。注：式 (coG) 本身的多项式系数计数公式未单独立条（需纤维计数与 multinomial 拼装），codimG 按定义即各型之和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_15": {
+   "id": "A3523.claim_15",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: binomial bound in (run2)",
+   "original": "Proof step：式 (run2) 中的 binom((k+l)sm+n,n)≤(n+(k+l)sm)^{(k+l)sm}。",
+   "plain": "choose_symm 把 choose(N+n,n) 化为 choose(N+n,N) 再用 choose_le_pow。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_16": {
+   "id": "A3523.claim_16",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: polynomial domination",
+   "original": "Proof step：(n+K)^K≤(K+1)^K n^K（n≥1）的多项式支配，式 (run2) 末步 C n^t 型。",
+   "plain": "K+n≤(K+1)n（n≥1）取幂再整理。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_17": {
+   "id": "A3523.claim_17",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: dimension bound (run2)",
+   "original": "Proof step：式 (run2)：dim L_n≤dim T_n≤m·binom((k+l)sm+n,n)≤C n^t 的数值核心（m 与变量数抽象为参数）。",
+   "plain": "claim_15 与 claim_16 合并。已 prove。此为 Lemma 2.1 证明中维数估计的算术部分；多重性本身进 skipped（见下）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_18": {
+   "id": "A3523.claim_18",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: from two-sided bounds to root limit",
+   "original": "Proof step：由 C1 n^{k1} p^n≤c_n≤C2 n^{k2} p^n（0≤p）得 c_n^{1/n}→p（Theorem 2.2 到 Theorem 2.3 的解析步）。",
+   "plain": "(n^k)^{1/n}→1 与 C^{1/n}→1（log n/n→0），(p^n)^{1/n}=p，乘积与挤压定理。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_19": {
+   "id": "A3523.claim_19",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: Grassmann envelope monomial multiplication",
+   "original": "Proof step：Grassmann 包络单项式乘法：不交时为符号单项式、相交时为零（包络构造的运算面）。",
+   "plain": "envMul 定义在单点 finsupp 上展开（Finsupp.sum_single_index）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_20": {
+   "id": "A3523.claim_20",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: graded components over a multiplicative set span a subalgebra",
+   "original": "Proof step：A_S=⊕_{i=0}^{d-1}A_{g^i} 是子代数（sec.1 中 A_S 的地位；此处一般化为乘法封闭次数集的张成）。",
+   "plain": "对上确界双重 iSup_induction：分量乘积落在 γδ 分量且 γδ∈T。需 DecidableEq G（内部直和判定实例）。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3523.claim_21": {
+   "id": "A3523.claim_21",
+   "form": "A3523",
+   "paper": "1204.3159",
+   "user": "ff66ccff",
+   "label": "Proof step: distinct graded components intersect trivially",
+   "original": "Proof step：内部直和下不同分量交为零（分级约定的相容性）。",
+   "plain": "IsInternal.submodule_iSupIndep 给出 Disjoint 与其余分量上确界，收缩到单个分量。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3523,
+    "at": "2026-12-14T04:15:38Z",
+    "module": "Audit.A3523",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
