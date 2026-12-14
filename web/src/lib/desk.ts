@@ -20,11 +20,12 @@ export interface Tag {
 
 export function statusTag(claims: Record<string, Claim>, id: string): Tag {
   const c = claims[id]
-  if (!c) return { label: '可领取', tone: 'mineral' }
+  // 旧档案只有领取记录，无法据此推断整篇归属或接力资格。
+  if (!c) return { label: '暂无领取记录', tone: 'neutral' }
   if (c.status === 'claimed') return { label: '@' + str(c.user) + ' 在做', tone: 'amber' }
-  if (c.status === 'check') return { label: '待交叉复核，可领取', tone: 'amber' }
+  if (c.status === 'check') return { label: '待交叉复核', tone: 'amber' }
   if (c.status === 'done' && (c.leads || []).length) {
-    return { label: (c.leads || []).length + ' 条历史线索待形式化，可领取', tone: 'amber' }
+    return { label: (c.leads || []).length + ' 条历史线索待形式化', tone: 'amber' }
   }
   return { label: '已审完', tone: 'neutral' }
 }

@@ -125,10 +125,14 @@ def later(days):
     return (datetime.now(timezone.utc) + timedelta(days=days)).strftime('%Y-%m-%dT%H:%M:%SZ')
 
 
+def ownership_form(f):
+    return not f.get('all_skipped') and not f.get('second_of') and f.get('user') != 'desk-ai'
+
+
 def paper_owner(lean, pid):
     """论文归第一个交了形式化（写出了命题）的参与者：之后只有他能再交形式化。全部跳过的、审计台 AI 的第二版不算。"""
     forms = [f for f in (lean.get('forms') or {}).values()
-             if f.get('paper') == pid and not f.get('all_skipped') and not f.get('second_of') and f.get('user') != 'desk-ai']
+             if f.get('paper') == pid and ownership_form(f)]
     return min(forms, key=lambda f: f.get('issue') or 0)['user'] if forms else None
 
 
@@ -569,7 +573,9 @@ def add():
     if sum(p.get('user', '').lower() == it['user'].lower() and p.get('at', '')[:10] == today for p in props) >= MAX_ADDS_PER_DAY:
         return rej(f'你今天（UTC）已经推荐了 {MAX_ADDS_PER_DAY} 篇，明天再推荐。', 'limit')
     if any(t['id'] == pid for t in load('tasks.json', [])):
-        return rej(f'`{pid}` 已经在待领池里了，谢谢！可以直接领取它。', 'duplicate')
+        check = f'python3 desk.py tasks --search {pid} --json'
+        return say(add_tag(f'`{pid}` 已在论文池。用 `{check}` 查看当前可领取或可接力的任务。',
+                           'rejected', paper=pid, reason='duplicate', next=check))
     if any(p['id'] == pid and p.get('status') == 'pending' for p in props):
         return rej(f'`{pid}` 已经有人推荐，正在等审计台 AI 判断。', 'duplicate')
     if any(p['id'] == pid for p in load('papers.json', [])) or any(s['paper'] == pid for s in load('submissions.json', [])):

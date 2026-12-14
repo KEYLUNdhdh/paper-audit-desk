@@ -2126,9 +2126,10 @@ async function suiteJoin() {
   };
   const bad = await recMsg('not-an-id');
   const inPool = await recMsg(expected.firstTaskId);
-  check('推荐表单即时校验：乱填提示看不出编号，待领池里的论文提示已在待领池，两种都不能提交',
+  check('推荐表单即时校验：乱填提示看不出编号，已入池的论文提示查询当前任务，两种都不能提交',
     bad.msg.includes('看不出 arXiv 编号') && bad.disabled === true
-      && inPool.msg.includes('已经在待领池里') && inPool.disabled === true,
+      && inPool.msg.includes('已经在论文池里') && inPool.msg.includes('tasks --search')
+      && !inPool.msg.includes('可以直接领取') && inPool.disabled === true,
     { bad, inPool, id: expected.firstTaskId });
   await evaluate(searchFill('#recommend form input', ''));
 
@@ -3030,7 +3031,7 @@ function buildExpected() {
   const isOpenTask = id => { const c = claims[id]; return !c || c.status === 'check' || (c.status === 'done' && (c.leads || []).length > 0); };
   const poolStateOf = t => {
     if (auditedSet.has(t.id)) return 'audited';
-    if (claims[t.id] && claims[t.id].status === 'claimed') return 'doing';
+    if (overview.unreviewed_owners?.[t.id] || claims[t.id]?.status === 'claimed') return 'doing';
     const skipped = Array.isArray(t.skip_reports) ? t.skip_reports.length > 0 : isTrue(t.skip_reports);
     if (isOpenTask(t.id) && !skipped) return 'open';
     return 'other';

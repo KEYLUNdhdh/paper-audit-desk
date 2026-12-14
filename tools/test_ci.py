@@ -199,7 +199,10 @@ class Add(unittest.TestCase):
         self.assertTrue((ci.ROOT / 'comment.quiet').exists())
 
     def test_rejections_carry_reason(self):
-        self.assertIn('"reason": "duplicate"', self.add('add 2501.00001'))
+        duplicate = self.add('add 2501.00001')
+        self.assertIn('"reason": "duplicate"', duplicate)
+        self.assertNotIn('可以直接领取', duplicate)
+        self.assertIn('python3 desk.py tasks --search 2501.00001 --json', duplicate)
         self.assertIn('"reason": "audited"', self.add('add 2501.00002'))
         with mock.patch.object(ci, 'in_deepmind', return_value=True):
             self.assertIn('"reason": "deepmind"', self.add('add 2501.00003'))

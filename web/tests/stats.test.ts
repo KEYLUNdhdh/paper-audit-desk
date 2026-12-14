@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest'
+import { statusTag } from '../src/lib/desk'
+import { matrixGroups } from '../src/lib/matrix'
 import { bountyEntries } from '../src/lib/bounty'
 import { auditedPapers, confirmedPapers, earlyPapers, overviewSets, participants, poolStats, problemStages, reviewedClaims } from '../src/lib/stats'
 import type { Claim, LeanClaim, LeanData, Task } from '../src/lib/types'
@@ -38,6 +40,21 @@ const early = earlyPapers([{ paper: 'p9', source: 'ai4math' }, { paper: 'p1', so
 const sets = overviewSets(ov, early)
 
 describe('stats 口径', () => {
+  it('交完形式化释放领取后仍有归属，不进入可领取分组和赏金榜', () => {
+    const rows = [task('pending'), task('fresh'), task('p1')]
+    const active = overviewSets({ ...ov, unreviewed_owners: { pending: 'alice' } })
+    const counts = poolStats(rows, {}, active)
+    expect(counts).toMatchObject({ audited: 1, doing: 1, open: 1, other: 0 })
+    expect(counts.doingUsers.nt).toEqual(['alice'])
+    expect(matrixGroups(rows, {}, active.audited, [], active.unreviewedOwners).status[2].indices).toEqual([1])
+    expect(bountyEntries(rows, {}, active.audited, active.unreviewedOwners).map(r => r.id)).toEqual(['fresh'])
+  })
+
+  it('档案里的空记录、线索和交叉复核不能单独证明整篇可领', () => {
+    for (const id of ['p1', 'p5', 'p6']) expect(statusTag(claims, id).label).not.toContain('可领取')
+    expect(statusTag(claims, 'p2').label).toContain('Bob')
+  })
+
   it('已审只认通过审核的人写命题，第二版不算', () => {
     expect(reviewedClaims(lean).map((c) => c.id).sort()).toEqual(['a', 'b'])
     expect([...auditedPapers(lean)]).toEqual(['p1'])

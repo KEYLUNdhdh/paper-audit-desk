@@ -1486,7 +1486,13 @@ def overview(s, old):
     # 笔误和轻微问题只看能公示的，和 findings() 同一口径；有实质性问题在等关卡的论文不算「只有笔误或轻微问题」
     misprint = {c['paper'] for c in human
                 if c.get('severity', '实质性') != '实质性' and ci.published(c, s['claims'])}
-    new = dict(audited=sorted({c['paper'] for c in reviewed}), statements=len(reviewed),
+    # 正式提交后领取记录已释放。只传尚未计入已审的归属，首页无需下载 lean.json。
+    audited = {c['paper'] for c in reviewed}
+    owners = {}
+    for f in sorted((s.get('forms') or {}).values(), key=lambda f: f.get('issue') or 0):
+        if f.get('paper') and f['paper'] not in audited and ci.ownership_form(f):
+            owners.setdefault(f['paper'], f['user'])
+    new = dict(audited=sorted(audited), unreviewed_owners=owners, statements=len(reviewed),
                confirmed=sorted({c['paper'] for c in confirmed}), confirmed_claims=len(confirmed),
                found=[dict(paper=p, stage=stage[p]) for p in sorted(stage)], misprints=len(misprint - set(stage)))
     if 'open_tasks' in old:

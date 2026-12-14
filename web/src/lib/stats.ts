@@ -5,8 +5,8 @@ import { isLeanDone, isOpen } from './desk'
 /**
  * 全站统计只从这里算，各页不要自己再数一遍。口径：
  * - 已审：至少一条人写的 Lean 命题审核通过（冻结、证明成立或证伪）的论文。
- * - 进行中：有人领着（claimed），还没有通过审核的 Lean。
- * - 可领取：desk.py 允许领（isOpen），没标「暂时没法形式化」，也还没有通过审核的 Lean。
+ * - 进行中：有人领着或已有正式归属，还没有通过审核的 Lean。
+ * - 可领取：尚无正式归属、领取记录允许（isOpen）且没标「暂时没法形式化」。
  * - 其他：旧流程审过、还没有 Lean 的，或标了「暂时没法形式化」的。
  * - 找到问题：Lean 证伪、第二版等价、没人异议、定性是实质性（笔误和轻微问题不算，和积分里的「找到问题」同一口径），
  *   按走到哪一步分已公示 / 等 AI 复核（过了自动关卡就公示，没有公示期）；早期结果（AI4math，findings.json 里 source 不是 desk）算进已公示，early 单独给出它的篇数。
@@ -40,6 +40,7 @@ export const confirmedPapers = (lean?: LeanData | null): Set<string> =>
 
 export interface PaperSets {
   audited: Set<string>
+  unreviewedOwners: Map<string, string>
   /** 找到问题的论文：本台流程 found（各阶段）加早期结果。 */
   problems: Set<string>
 }
@@ -58,6 +59,7 @@ export const earlyPapers = (findings?: Finding[] | null): string[] =>
 
 export const overviewSets = (ov?: Overview | null, early: string[] = []): PaperSets => ({
   audited: new Set((ov?.audited || []).map(String)),
+  unreviewedOwners: new Map(Object.entries(ov?.unreviewed_owners || {})),
   problems: new Set([...(ov?.found || []).map((f) => String(f.paper)), ...early]),
 })
 
@@ -70,9 +72,10 @@ export function problemStages(ov?: Overview | null, early: string[] = []): Probl
   return { published: found.length - pending + e, pending, early: e, total: found.length + e }
 }
 
-export function poolState(task: Task, claims: Record<string, Claim>, audited: Set<string>): PoolState {
+export function poolState(task: Task, claims: Record<string, Claim>, audited: Set<string>,
+                          unreviewedOwners?: ReadonlyMap<string, string>): PoolState {
   if (audited.has(task.id)) return 'audited'
-  if (claims[task.id]?.status === 'claimed') return 'doing'
+  if (unreviewedOwners?.has(task.id) || claims[task.id]?.status === 'claimed') return 'doing'
   // tasks.json 存报告数组，旧快照也可能只有布尔标记。
   const reports = task.skip_reports
   const skipped = Array.isArray(reports) ? reports.length > 0 : bool(reports)
@@ -94,23 +97,23 @@ const zero = (): PoolCounts => ({ total: 0, audited: 0, doing: 0, open: 0, other
 
 export interface PoolStats extends PoolCounts {
   byTopic: Record<string, PoolCounts>
-  /** 按方向列出正在领题的人（去重、按名字排序）。 */
+  /** 按方向列出正在领题或已有归属待审的人（去重、按名字排序）。 */
   doingUsers: Record<string, string[]>
 }
 
 export function poolStats(tasks: Task[], claims: Record<string, Claim>, sets: PaperSets): PoolStats {
-  const { audited, problems: bad } = sets
+  const { audited, unreviewedOwners, problems: bad } = sets
   const all: PoolStats = { ...zero(), byTopic: {}, doingUsers: {} }
   for (const task of tasks) {
     const topic = str(task.topic)
     const row = (all.byTopic[topic] ||= zero())
-    const state = poolState(task, claims, audited)
+    const state = poolState(task, claims, audited, unreviewedOwners)
     for (const r of [all, row]) {
       r.total += 1
       r[state] += 1
       if (bad.has(task.id)) r.problems += 1
     }
-    const user = str(claims[task.id]?.user)
+    const user = str(claims[task.id]?.status === 'claimed' ? claims[task.id].user : unreviewedOwners.get(task.id))
     if (state === 'doing' && user) {
       const list = (all.doingUsers[topic] ||= [])
       if (!list.some((u) => term(u) === term(user))) list.push(user)

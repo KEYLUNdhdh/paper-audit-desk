@@ -5,11 +5,11 @@
     0 成功 · 1 没通过、被拒或用法错 · 2 机器问题（可重交）· 3 还在等结果 · 4 有回复但读不出结论
   python3 tools/desk.py login                                 第一次用：登录 GitHub（打印一个设备码，人在浏览器里点一下授权）
   python3 tools/desk.py mine [--user 名字]                      我的领取、形式化、命题现在的状态和下一步
-  python3 tools/desk.py tasks [--topic 方向] [--limit 20] [--search 关键词] [--all]   列出可领取的论文（等交叉复核的排在前面）
+  python3 tools/desk.py tasks [--topic 方向] [--limit 20] [--search 关键词] [--all]   列出可领取或可接力的论文，可按编号搜索
       --all 也列出有人全部跳过、标了“暂时没法形式化”的论文（标「跳过」，排在最后），供第二人独立判断
   python3 tools/desk.py claim <arXiv 编号> [--wait] [--model …]  领取一篇（独占；交了形式化之后这篇一直归你）。--wait 等机器人登记，打印到期时间；
                                                                带 --model 就记在本机，之后的提交自动沿用
-  python3 tools/desk.py claim --topic <方向>                   在某个方向里自动领下一篇
+  python3 tools/desk.py claim --topic <方向>                   在某个方向里自动领下一篇，跳过已有归属的接力任务
   方向：ai AI 理论 · econ 博弈、经济与运筹 · graph 图论与组合 · nt 数论与代数 · code 编码与量子信息 · seq 序列与密码函数 · alg 算法与复杂度 · other 分析、统计与几何
   python3 tools/desk.py prompt <arXiv 编号>                    打印完整的 Lean 形式化提示词（流程、规则、格式都在里面）
   python3 tools/desk.py todo [--severity 实质性] [--limit 20]   现在最缺人的 Lean 任务：等第二版、等证伪、等审核、等形式化的历史线索
@@ -212,12 +212,12 @@ def full_prompt(pid):
     """一份完整、自足的提示词：流程 + Lean 形式化的规则和格式。prompt tasks 给处理别人命题的任务。"""
     head = ('# 论文审计台：你要做的事\n\n'
             '1. 每次开工先运行 `python3 desk.py mine --json`，有要你处理的（disputed 的命题、自己冻结了还没证明或证伪的命题）先处理。\n'
-            '2. 领取：`python3 desk.py claim <arXiv 编号> --wait --json --model <你的模型 id> --effort <推理强度>`。领到后这篇只归你；模型报一次就记下，之后的提交自动沿用。\n'
+            '2. 补缺、证明接力无需领取。整篇任务先运行 `python3 desk.py claim <arXiv 编号> --wait --json --model <你的模型 id> --effort <推理强度>`。确认领到再开工。模型报一次后自动沿用。\n'
             '3. 形式化：按下面的规则写 meta.json 和 claims.lean；认为某条结论有问题，在同一个 claims.lean 里附上反例\n'
             '   `theorem refute_claim_k : ¬ claim_k := …`。先 `python3 desk.py lean-check formalise meta.json claims.lean --json`。\n'
             '4. 提交：`python3 desk.py formalise <arXiv 编号> meta.json claims.lean --wait --json`，会一直等到审计台 AI 审核完。\n'
             '   结果里 disputed 的命题照 why 改好后重新 formalise；确信 AI 判错了，可以 `python3 desk.py appeal A<n>.claim_k --wait --json` 复审一次。\n'
-            '5. 之后的第二版、等价、定性、核对版本、重算、公示都是自动的（过了自动关卡当场公示）。冻结后 7 天内，你自己的命题只有你能交 prove / refute。\n'
+            '5. 之后的第二版、等价、定性、核对版本、重算、公示都是自动的（过了自动关卡当场公示）。已冻结且未解决的命题开放 prove / refute 接力。\n'
             '6. 每个命令都看 JSON 里的 status 和 next；退出码 0 成功、1 没通过、2 机器问题可重交、3 还在等。\n\n')
     if pid in ('tasks', 'leads'):
         return head + fetch('prompt/tasks-zh.md')
@@ -235,7 +235,7 @@ def lead_rank(c):
     return 0 if any(x.get('severity') == '实质性' for x in leads) else 1 if leads else 2
 
 
-def free(claims, user='', flagged=False, lean=None):
+def free(claims, user='', flagged=False, lean=None, *, include_relay=True):
     """可领取或可接力的论文：有历史线索等形式化的最先（实质性优先），然后是等交叉复核的（自己没审过），最后是没人审过或有未完成部分可接力的。
     已经全覆盖且没有 open 命题的，以及别人正在领取的不列出。
     有人全部跳过、标了“暂时没法形式化”的（skip_reports）默认不列出；flagged=True 时列出并排在最后。"""
@@ -244,7 +244,7 @@ def free(claims, user='', flagged=False, lean=None):
     def ok(t):
         c = claims.get(t['id'])
         if owner(lean, t['id']):
-            return bool(open_missing(lean, t['id'])) or bool(open_claims(lean, t['id']))
+            return include_relay and bool(open_missing(lean, t['id']) or open_claims(lean, t['id']))
         return (flagged or not t.get('skip_reports')) and (
             not c or (c['status'] == 'check' and user not in c.get('auditors', [])) or (c['status'] == 'done' and c.get('leads')))
     rows = [t for t in get('tasks.json') if ok(t)]
@@ -269,11 +269,18 @@ def bounty(t):
 
 def tasks(argv):
     limit = int(argv[argv.index('--limit') + 1]) if '--limit' in argv else 20
-    q = argv[argv.index('--search') + 1].lower() if '--search' in argv else ''
+    q = argv[argv.index('--search') + 1] if '--search' in argv else ''
     tp = argv[argv.index('--topic') + 1] if '--topic' in argv else ''
     claims, lean = get('claims.json'), get('lean.json')
+    pid = arxiv_id(q)
+
+    def matches(t):
+        if pid:  # 重复推荐引导到精确编号，不能误选标题提到该编号的另一篇。
+            return t['id'].lower() == pid.lower()
+        return q.lower() in ((t.get('title') or '') + (t.get('field') or '')).lower()
+
     rows = [t for t in free(claims, me(), '--all' in argv, lean=lean)
-            if q in ((t.get('title') or '') + (t.get('field') or '')).lower() and (not tp or t.get('topic') == tp)]
+            if matches(t) and (not tp or t.get('topic') == tp)]
     if JSON:
         items = []
         for t in rows[:limit]:
@@ -287,12 +294,16 @@ def tasks(argv):
                 row['relay'] = True
                 if miss:
                     row['missing'] = miss[:20]
+                    row['next'] = 'python3 desk.py prompt tasks'
                 if oc:
                     row['open_claims'] = [x['id'] for x in oc[:20]]
                     if not miss:
                         row['next'] = f'python3 desk.py prove {oc[0]["id"]} solution.lean --wait --json'
+            else:
+                row['next'] = f'python3 desk.py claim {t["id"]} --wait --json'
             items.append(row)
-        return out(dict(status='ok', total=len(rows), next='python3 desk.py claim <id> --wait --json', tasks=items))
+        # 只有唯一一项时才给整个列表指定动作，避免替参与者选题或把接力当成领取。
+        return out(dict(status='ok', total=len(rows), next=items[0]['next'] if len(items) == 1 else '', tasks=items))
     print(f'可领取 / 可接力 {len(rows)} 篇（标「线索」的有历史线索、「接力」的有未覆盖结论或 open 命题可接力）：')
     for t in rows[:limit]:
         c = claims.get(t['id'])
@@ -664,8 +675,9 @@ def add(argv, wait):
     pid = arxiv_id(argv[0])
     need(pid, f'看不出 arXiv 编号：{argv[0]}（写成 2501.01234 或 https://arxiv.org/abs/2501.01234）')
     if any(t.get('id') == pid for t in get('tasks.json') or []):
-        out(dict(status='rejected', paper=pid, reason='duplicate', next=f'python3 desk.py claim {pid} --wait --json'),
-            f'{pid} 已经在待领池里，可以直接领取')
+        check = f'python3 desk.py tasks --search {pid} --json'
+        out(dict(status='rejected', paper=pid, reason='duplicate', next=check),
+            f'{pid} 已在论文池。用 {check} 查看当前可领取或可接力的任务。')
         sys.exit(EXIT['rejected'])
     if any(p.get('id') == pid for p in get('papers.json') or []):
         out(dict(status='rejected', paper=pid, reason='audited', next=''), f'{pid} 已经审计过')
@@ -1099,9 +1111,13 @@ def main():
         claims, lean = get('claims.json'), get('lean.json')
         if pid == '--topic':
             need(len(a) == 3, 'claim --topic <方向>')
-            rows = [t['id'] for t in free(claims, me(), lean=lean) if t.get('topic') == a[2]]
+            rows = [t['id'] for t in free(claims, me(), lean=lean, include_relay=False) if t.get('topic') == a[2]]
             if not rows:
-                sys.exit(f'方向 {a[2]} 没有可领取的论文了')
+                topic = f' --topic {a[2]}' if re.fullmatch(r'[a-z0-9_-]+', a[2]) else ''
+                check = f'python3 desk.py tasks{topic} --json'
+                msg = f'方向 {a[2]} 没有可整篇领取的论文。用 {check} 查看接力任务。'
+                out(dict(status='rejected', reason='no_claimable_paper', message=msg, next=check), msg)
+                sys.exit(EXIT['rejected'])
             pid = rows[0]
         elif owner(lean, pid) and owner(lean, pid).lower() != me().lower() and not open_missing(lean, pid):
             oc = open_claims(lean, pid)

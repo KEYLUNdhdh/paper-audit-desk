@@ -44,7 +44,8 @@ export function searchPool(tasks: Task[], group: MatrixGroup | undefined, query:
 }
 
 /** 保留每篇论文在 tasks 里的下标，切换分组时同一方格移到新位置。 */
-export function matrixGroups(tasks: Task[], claims: Record<string, Claim>, audited: Set<string>, dirs: Direction[]) {
+export function matrixGroups(tasks: Task[], claims: Record<string, Claim>, audited: Set<string>, dirs: Direction[],
+                             unreviewedOwners?: ReadonlyMap<string, string>) {
   const names = new Map(dirs.map(d => [d.id, d.name || d.id]))
   const groups = (labels: string[], labelFor: (t: Task) => string): MatrixGroup[] => {
     const buckets = new Map(labels.map(label => [label, [] as number[]]))
@@ -55,7 +56,7 @@ export function matrixGroups(tasks: Task[], claims: Record<string, Claim>, audit
     })
     return Array.from(buckets, ([label, indices]) => ({ label, indices }))
   }
-  const status = groups(Object.values(states), task => states[poolState(task, claims, audited)])
+  const status = groups(Object.values(states), task => states[poolState(task, claims, audited, unreviewedOwners)])
   return {
     all: status,
     status,

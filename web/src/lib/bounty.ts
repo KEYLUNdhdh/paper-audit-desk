@@ -37,10 +37,11 @@ export function directionName(directions: Direction[], topic?: string): string {
  * 排序：只按引用数降序（知名论文优先）；历史线索只在行尾标出，不再提前。
  * 数据有 2000+ 条，调用方必须 useMemo 包住。
  */
-export function bountyEntries(tasks: Task[], claims: Record<string, Claim>, audited: Set<string> = new Set()): BountyEntry[] {
+export function bountyEntries(tasks: Task[], claims: Record<string, Claim>, audited: Set<string> = new Set(),
+                              unreviewedOwners?: ReadonlyMap<string, string>): BountyEntry[] {
   const out: BountyEntry[] = []
   for (const task of tasks) {
-    if (poolState(task, claims, audited) !== 'open') continue
+    if (poolState(task, claims, audited, unreviewedOwners) !== 'open') continue
     const citations = num(task.citations)
     out.push({
       task,

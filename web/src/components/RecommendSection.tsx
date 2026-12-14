@@ -18,7 +18,7 @@ const FLOW: Array<{ title: string; text: string }> = [
 
 const CHECK_TEXT: Record<string, string> = {
   bad: '看不出 arXiv 编号：写成 2501.01234，或粘贴 arXiv 链接。',
-  task: '这篇已经在待领池里了，可以直接领取。',
+  task: '这篇已经在论文池里了。请用 desk.py tasks --search 加上论文编号，查看可领取或可接力的任务。',
   audited: '这篇已经审过，结果在「论文」页。',
   pending: '这篇已经有人推荐，正在等审计台 AI 判断。',
 }

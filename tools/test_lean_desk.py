@@ -395,6 +395,23 @@ class Flow(FlowBase):
 
 
 class Overview(unittest.TestCase):
+    def test_unreviewed_owners_exclude_skips_second_versions_and_reviewed_papers(self):
+        forms = dict(A1=dict(paper='pending', user='alice', issue=1),
+                     A2=dict(paper='pending', user='bob', issue=2),
+                     A3=dict(paper='skip', user='alice', all_skipped=True),
+                     A4=dict(paper='second', user='bob', second_of='A1.claim_1'),
+                     A5=dict(paper='ai', user='desk-ai'),
+                     A6=dict(paper='reviewed', user='alice'),
+                     A7=dict(paper='disputed', user='bob'))
+        claims = {p: dict(paper=p, status=s) for p, s in
+                  [('pending', 'pending'), ('reviewed', 'frozen'), ('disputed', 'disputed')]}
+        ov = lean_desk.overview(dict(forms=forms, claims=claims), {})
+        self.assertEqual(ov['audited'], ['reviewed'])
+        self.assertEqual(ov['unreviewed_owners'], {'pending': 'alice', 'disputed': 'bob'})
+        claims['pending']['status'] = 'frozen'
+        self.assertEqual(lean_desk.overview(dict(forms=forms, claims=claims), ov)['unreviewed_owners'],
+                         {'disputed': 'bob'})
+
     """首页读数：口径和 web/src/lib/stats.ts 一致；内容不变就不改 updated。"""
     def test_counts_reviewed_and_published_only(self):
         claims = {

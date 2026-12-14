@@ -93,6 +93,7 @@ export default function Results() {
           tasks={tasks}
           claims={claims}
           audited={sets.audited}
+          unreviewedOwners={sets.unreviewedOwners}
           directions={dirs}
           title="可领取 · 赏金榜"
           loading={!ready}
@@ -112,7 +113,7 @@ export default function Results() {
               {inArchive ? (
                 <button type="button" onClick={() => openArchive(paper)}>看它在旧流程档案里的报告 →</button>
               ) : (
-                sets.audited.has(paper) || claims[paper]?.status === 'claimed'
+                sets.audited.has(paper) || sets.unreviewedOwners.has(paper) || claims[paper]?.status === 'claimed'
                   ? <Link className="link-quiet" to="/join">查看参与说明 →</Link>
                   : <Link className="link-quiet" to="/results?section=bounty">去赏金榜领题 →</Link>
               )}
