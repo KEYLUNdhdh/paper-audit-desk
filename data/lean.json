@@ -57598,8 +57598,8 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 2,
-    "error": "Invalid \\escape: line 2 column 183 (char 272)"
+    "tries": 3,
+    "error": "Invalid \\escape: line 5 column 51 (char 674)"
    }
   },
   "A3370": {
@@ -76686,7 +76686,25 @@
     "harness_signal": "ANTIGRAVITY_AGENT",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2",
+     "Proposition 3",
+     "Lemma 4",
+     "Lemma 5",
+     "Theorem 6",
+     "Corollary 7",
+     "Corollary 8"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-14T08:27:45Z"
+   }
   },
   "A3610": {
    "id": "A3610",
@@ -76709,7 +76727,27 @@
     "harness_signal": "CODEX_THREAD_ID",
     "harness_confidence": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 1.2",
+     "Lemma 1.3",
+     "Theorem 1.4",
+     "Theorem 1.5",
+     "Theorem 1.6",
+     "Corollary 1.7",
+     "Lemma 2.1",
+     "Lemma 2.2",
+     "Lemma 3.1",
+     "Theorem 5.1"
+    ],
+    "missing": [],
+    "main": "Theorem 1.4",
+    "at": "2026-12-14T08:27:45Z"
+   }
   },
   "A3612": {
    "id": "A3612",
@@ -76725,7 +76763,24 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.2",
+     "Proposition 2.1",
+     "Proposition 2.2",
+     "Proposition 2.3",
+     "Proposition 2.4",
+     "Proposition 2.5",
+     "Lemma 3.1"
+    ],
+    "missing": [],
+    "main": "Theorem 1.2",
+    "at": "2026-12-14T08:27:45Z"
+   }
   },
   "A3609": {
    "id": "A3609",
@@ -76750,7 +76805,19 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-14T08:27:45Z"
+   }
   },
   "A3613": {
    "id": "A3613",
@@ -76771,7 +76838,19 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 2",
+     "Corollary 3"
+    ],
+    "missing": [],
+    "main": "Theorem 2",
+    "at": "2026-12-14T08:27:45Z"
+   }
   },
   "A3528s16": {
    "id": "A3528s16",
@@ -272557,7 +272636,7 @@
     }
    },
    "frozen_at": "2026-12-13T13:32:46Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -272565,8 +272644,39 @@
     "tries": 1,
     "errors": []
    },
-   "judge_tries": 0,
-   "judge_error": "缺少第二家独立模型渠道（第一票用了 strong/qwen4-max），留到下一轮重试：已到本轮时长上限"
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Corollary 4.4 (label cgrid, the signed grid P_m^{(r1)}×P_n^{(r2)}) prints the Laplacian as 4I_{mn} − (A(P_n^{(r2)})+J_{m;11}+J_{m;mm})⊗I_n − I_m⊗(A(P_n^{(r2)})+J_{n;11}+J_{n;nn}); the first Kronecker factor must be A(P_m^{(r1)}), as its accompanying J_{m;11}+J_{m;mm} corner terms and the corollary's own proof ('the Laplacian follows from Theorem tlap and Lemma c1') show. The Lean refutation (refute_claim_25) only falsifies this displayed matrix identity, testing entry ((0,0),(1,0)) for m=n=2 with +P_2 and −P_2; correcting the index n→m, r_2→r_1 makes it a true statement, and the corollary's balance, spectrum, energy, Laplacian-spectrum and Laplacian-energy formulas (which the formalisation checks elsewhere) are unaffected. The main theorem, Theorem 3.1 (tadj, NEPS adjacency matrix/eigenval",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "In Corollary 4.4, the printed formula for the Laplacian of the grid $P_m^{(r_1)} \\times P_n^{(r_2)}$ erroneously repeats $A(P_n^{(r_2)})$ in the first tensor factor where $A(P_m^{(r_1)})$ was intended (along with a sign slip on the average-degree correction in $E_L$). The authors' proof explicitly derives the expression from Theorem 3.7 and Lemma 4.2, under which the intended statement is correct. The paper's main theorem (Theorem 3.1) is in Section 3, does not rely on Corollary 4.4, and is unaffected.",
+      "provider": "opencode",
+      "model": "gemini-3.8-flash"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Instance: m=2, n=2, r1=0, r2=1\nP_m^{(r1)} adjacency (edge +1):\n A1 =\n  [0, 1]\n  [1, 0]\nP_n^{(r2)} adjacency (edge -1):\n A2 =\n  [0, -1]\n  [-1, 0]\nActual adjacency A(P_m x P_n) = A1 kron I + I kron A2:\n  [0, -1, 1, 0]\n  [-1, 0, 0, 1]\n  [1, 0, 0, -1]\n  [0, 1, -1, 0]\nActual Laplacian L = D - A:\n  [2, 1, -1, 0]\n  [1, 2, 0, -1]\n  [-1, 0, 2, 1]\n  [0, -1, 1, 2]\nPrinted Laplacian from Corollary 4.4 (literal formula):\n  [2, 1, 1, 0]\n  [1, 2, 0, 1]\n  [1, 0, 2, 1]\n  [0, 1, 1, 2]\nEntry ((0,0),(1,0)): printed formula gives 1, actual Laplacian gives -1 (actual adjacency there is 1, so L = -A = -1).\nNumber of differing entries: 4; first differences (row, col, printed, actual): [((0, 0), (1, 0), Fraction(1, 1), Fraction(-1, 1)), ((0, 1), (1, 1), Fraction(1, 1), Fraction(-1, 1)), ((1, 0), (0, 0), Fraction(1, 1), Fraction(-1, 1)), ((1, 1), (0, 1), Fraction(1, 1), Fraction(-1, 1))]\nThe printed Laplacian formula fails on this instance: the (0,0)-(1,0) entry should be 1 by the printed formula but is -1 in the actual Cartesian-product Laplacian.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"Check Corollary 4.4 (cgrid) of arXiv:1010.3884v1 on the Lean refutation instance:\nm=n=2, r1=0, r2=1, following the printed Laplacian formula literally.\nAll matrix entries are exact integers (Fraction).\"\"\"\n\nfrom fractions import Fraction\n\nZERO = Fraction(0)\nONE = Fraction(1)\n\ndef mat(rows):\n    return [[Fraction(x) for x in row] for row in rows]\n\ndef zero_mat(n, m=None):\n    m = n if m is None else m\n    return [[ZERO for _ in range(m)] for _ in range(n)]\n\ndef identity(n):\n    M = zero_mat(n)\n    for i in range(n):\n        M[i][i] = ONE\n    return M\n\ndef add(A, B):\n    return [[A[i][j] + B[i][j] for j in range(len(A[0]))] for i in range(len(A))]\n\ndef sub(A, B):\n    return [[A[i][j] - B[i][j] for j in range(len(A[0]))] for i in range(len(A))]\n\ndef scal(c, A):\n    c = Fraction(c)\n    return [[c * A[i][j] for j in range(len(A[0]))] for i in range(len(A))]\n\ndef kron(A, B):\n    # index ((i,k),(j,l)) -> A[i][j] * B[k][l], lexicographic order\n    out = []\n    for i in range(len(A)):\n        for k in range(len(B)):\n            row = []\n            for j in range(len(A[0])):\n                for l in range(len(B[0])):\n                    row.append(A[i][j] * B[k][l])\n            out.append(row)\n    return out\n\ndef signed_path(n, r):\n    \"\"\"\n    P_n^{(r)}: path on vertices 0..n-1, |i-j|=1 edges.\n    Use the first r edges negative, the rest positive.\n    For n=2 this gives r=0: +1, r=1: -1, exactly the Lean instance\n    sgK2Path (all +) and sgK2Minus (-sgK2).\n    r is the number of negative edges.\n    \"\"\"\n    A = zero_mat(n)\n    neg = 0\n    for i in range(n - 1):\n        s = -1 if neg < r else 1\n        if s == -1:\n            neg += 1\n        A[i][i + 1] = Fraction(s)\n        A[i + 1][i] = Fraction(s)\n    assert neg == r\n    return A\n\ndef Jmat(n, a, b):\n    # 1-based positions as in the paper\n    M = zero_mat(n)\n    M[a - 1][b - 1] = ONE\n    return M\n\ndef ends(n):\n    # J_{n;11} + J_{n;nn}; for n=2 this is I_2 (sgEnds in Lean)\n    return add(Jmat(n, 1, 1), Jmat(n, n, n))\n\ndef cartesian_adj(A, B):\n    # A (on m vertices) x B (on n vertices): A kron I_n + I_m kron B\n    m = len(A); n = len(B)\n    return add(kron(A, identity(n)), kron(identity(m), B))\n\ndef laplacian_from_adj(A):\n    N = len(A)\n    L = zero_mat(N)\n    for i in range(N):\n        deg = sum(abs(A[i][j]) for j in range(N))\n        for j in range(N):\n            L[i][j] = (deg if i == j else ZERO) - A[i][j]\n    return L\n\ndef printed_laplacian(m, r1, r2):\n    # Literal printed formula in Corollary 4.4:\n    # 4 I_{mn}\n    #   - (A(P_n^{(r2)}) + J_{m;11} + J_{m;mm}) kron I_n\n    #   - I_m kron (A(P_n^{(r2)}) + J_{n;11} + J_{n;nn})\n    # Note: as printed the first Kronecker factor also uses P_n^{(r2)}\n    # (and J_{m;;} of size m; here m=n=2 so it is well-formed).\n    n = None\n    # n is determined by r2-bound in the call below via explicit sizes:\n    raise AssertionError(\"use printed_laplacian_sized\")\n\ndef printed_laplacian_sized(m, n, r1, r2):\n    A_n_r2 = signed_path(n, r2)   # as printed: P_n^{(r2)} in BOTH terms\n    term1_factor = add(A_n_r2, ends(m)) if m == n else None\n    # In this instance m=n=2, so A(P_n) is 2x2 and can be added to J_m.\n    if term1_factor is None:\n        raise ValueError(\"printed formula ill-sized here\")\n    term1 = kron(term1_factor, identity(n))\n    term2_factor = add(A_n_r2, ends(n))\n    term2 = kron(identity(m), term2_factor)\n    return sub(sub(scal(4, identity(m * n)), term1), term2)\n\ndef show(M, name):\n    print(name)\n    for row in M:\n        print(\"  [\" + \", \".join(str(x) for x in row) + \"]\")\n\ndef main():\n    m = n = 2\n    r1 = 0\n    r2 = 1\n    print(f\"Instance: m={m}, n={n}, r1={r1}, r2={r2}\")\n    print(\"P_m^{(r1)} adjacency (edge +1):\")\n    A1 = signed_path(m, r1); show(A1, \" A1 =\")\n    print(\"P_n^{(r2)} adjacency (edge -1):\")\n    A2 = signed_path(n, r2); show(A2, \" A2 =\")\n\n    # Actual Cartesian product, vertices in order (0,0),(0,1),(1,0),(1,1)\n    verts = [(i, j) for i in range(m) for j in range(n)]\n    idx = {v: k for k, v in enumerate(verts)}\n    G = cartesian_adj(A1, A2)\n    show(G, \"Actual adjacency A(P_m x P_n) = A1 kron I + I kron A2:\")\n    L_true = laplacian_from_adj(G)\n    show(L_true, \"Actual Laplacian L = D - A:\")\n\n    L_print = printed_laplacian_sized(m, n, r1, r2)\n    show(L_print, \"Printed Laplacian from Corollary 4.4 (literal formula):\")\n\n    a = idx[(0, 0)]; b = idx[(1, 0)]  # the entry used in the Lean refutation\n    actual = L_true[a][b]\n    printed = L_print[a][b]\n    print(f\"Entry ((0,0),(1,0)): printed formula gives {printed}, \"\n          f\"actual Laplacian gives {actual} \"\n          f\"(actual adjacency there is {G[a][b]}, so L = -A = {actual}).\")\n    differs = [ (verts[i], verts[j], L_print[i][j], L_true[i][j])\n                for i in range(m*n) for j in range(m*n)\n                if L_print[i][j] != L_true[i][j] ]\n    print(f\"Number of differing entries: {len(differs)}; first differences \"\n          f\"(row, col, printed, actual): {differs[:4]}\")\n    if printed != actual:\n        print(\"The printed Laplacian formula fails on this instance: \"\n              \"the (0,0)-(1,0) entry should be 1 by the printed formula \"\n              \"but is -1 in the actual Cartesian-product Laplacian.\")\n        print(\"CONFIRMED\")\n    else:\n        print(\"No discrepancy found on this entry.\")\n        print(\"NOT CONFIRMED\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-14T08:27:45Z",
+    "passed": true,
+    "publish_at": "2026-12-14T08:27:45Z"
+   }
   },
   "A3222.claim_26": {
    "id": "A3222.claim_26",
@@ -501012,11 +501122,35 @@
    "label": "Proposition 3（任意分布式算法平均运行时间的下界 1/n）",
    "original": "The average runtime of any distributed algorithm, in a distributed computing cluster with n workers, is lower bounded by 1/n.",
    "plain": "按论文 Sec. III.A–D 忠实形式化：在 n ≥ 1 个工作节点的同构集群中，coded distributed algorithm 把任务拆成 1 ≤ l ≤ n 个子任务，并由非空、元素非空的极小可解码集合族 I ⊆ P(Fin n) 刻画（Definition 1）；整体运行时间为 T_overall = min_{s ∈ I} max_{j ∈ s} T_j（式 (2)，overallRuntime）。在任意概率空间 (Ω, P) 上，各节点耗时 T_j 独立同分布，服从缩放后的 shifted-exponential 母分布 Pr(T_j ≤ t) = F(lt)，其中 F(u) = 1 - e^{-μ(u-1)} (u ≥ 1), 0 (u < 1)（式 (6)，shiftedExpCDF，μ > 0）。证明不假设 T_j ≥ 1/l 或可积性，而是由 shifted-exponential 分布的 CDF 严格推出 T_j ≥ 1/l a.s. 与指数尾可积性，再得期望运行时间 E[T_overall] = ∫ T_overall dP ≥ 1/n。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3608,
+     "verdict": "ok",
+     "note": "Faithfully formalises Proposition 3: 'The average runtime of any distributed algorithm, in a distributed computing cluster with $n$ workers, is lower bounded by $\\frac{1}{n}$.' It correctly models the minimal decodable sets $\\mathcal{I}$ from Definition 1 and the shifted-exponential runtime distribution from Section III-D.",
+     "readback": "For any number of workers $n \\ge 1$, subtask scaling $1 \\le l \\le n$, straggling parameter $\\mu > 0$, any non-empty antichain $\\mathcal{I}$ of non-empty worker subsets, and any mutually independent worker runtimes $T_j$ with shifted-exponential CDF $F(lt) = 1 - e^{-\\mu(lt-1)}$ for $lt \\ge 1$, the expected overall runtime $\\mathbb{E}[\\min_{s \\in \\mathcal{I}} \\max_{j \\in s} T_j]$ is lower bounded by $1/n$.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3608,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3608",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -501032,7 +501166,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3608.claim_2": {
    "id": "A3608.claim_2",
@@ -501042,11 +501177,35 @@
    "label": "Lemma 4（repetition code 的最优 k）",
    "original": "If μ ≥ 1, the average runtime of an n/k-Repetition-coded distributed algorithm, in a distributed computing cluster with n workers, is minimized by setting k = n, i.e., not replicating tasks. If μ = 1/v for some integer v > 1, the average runtime is minimized by setting k = μn, and the corresponding minimum average runtime is 1/(nμ)(1 + log(nμ)) = 1/(nμ)(1 + log n − log v).",
    "plain": "按论文印出的闭式 E[T_rep] = (1/k)(1 + (k/(nμ))H_k) 并用论文自己的近似 H_k ≃ log k、H_{n/k} ≃ log(n/k)，得到 repAvg n μ k = (1/k)(1 + k/(nμ)·log k)。原文对 k 是连续求导的（k 视为 (0,n] 上的实数），Lean 同样对实数 k 陈述：μ ≥ 1 时 k=n 最小；μ = 1/v（整数 v>1）时 k=μn 最小且最小值 = 1/(nμ)(1+log(nμ))。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3608,
+     "verdict": "ok",
+     "note": "Matches Lemma 4: 'If $\\mu \\geq 1$, the average runtime of an $\\frac{n}{k}$-Repetition-coded distributed algorithm... is minimized by setting $k = n$... If $\\mu = \\frac{1}{v}$ for some integer $v > 1$, the average runtime is minimized by setting $k = \\mu n$, and the corresponding minimum average runtime is $\\frac{1}{n\\mu}\\left(1 + \\log(n\\mu)\\right)$.'",
+     "readback": "For $n \\ge 1$ and $\\mu \\ge 1$, the repetition code average runtime function repAvg $n$ $\\mu$ $k$ is minimised on $k \\in (0, n]$ at $k = n$; and for any integers $v \\ge 2$ and $n \\ge 2$, with $\\mu = 1/v$, the function repAvg $n$ $(1/v)$ $k$ is minimised on $k \\in (0, n]$ at $k = n/v$, where it attains the value $\\frac{1}{n(1/v)}(1 + \\log(n(1/v)))$.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3608,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3608",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -501062,7 +501221,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3608.claim_3": {
    "id": "A3608.claim_3",
@@ -501072,11 +501232,35 @@
    "label": "Lemma 5（MDS code 的最优 k 与最优运行时间，Lambert W）",
    "original": "The average runtime of an (n,k)-MDS-coded distributed algorithm, in a distributed computing cluster with n workers, can be minimized by setting k = k* where k* = [1 + 1/W_{−1}(−e^{−μ−1})]n ... Thus, T* := min_k E[T^MDS] = −W_{−1}(−e^{−μ−1})/(μn) := γ*(μ)/n.",
    "plain": "脚注定义 W_{−1}(x) 是 t·e^t = x 且 t ≤ −1 的唯一解。Mathlib 没有 Lambert W，所以不新造特殊函数，而把 w = W_{−1}(−e^{−μ−1}) 作为满足 w ≤ −1 ∧ w·e^w = −e^{−(μ+1)}（即脚注的定义式）的参数，断言：在 k* = (1 + 1/w)·n 处取到最小，且 T* = −w/(μn)。这与原文的断言逐字对应，且对每个满足定义式的 w 都成立（不需要唯一性）。mdsAvg n μ k = (1/k)(1 + (1/μ)log(n/(n−k))) 即论文的 E[T^MDS] 闭式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3608,
+     "verdict": "ok",
+     "note": "Matches Lemma 5: 'The average runtime of an $(n,k)$-MDS-coded distributed algorithm... can be minimized by setting $k = k^\\star$ where $k^{\\star} = \\left[1 + \\frac{1}{W_{-1}(-e^{-\\mu-1})} \\right] n$... Thus, $T^\\star \\defeq \\min_{k}~\\EE[T^\\text{MDS-coded}_\\text{overall}] = \\frac{-W_{-1}(-e^{-\\mu-1})}{\\mu n}$.'",
+     "readback": "For $n \\ge 2$, $\\mu > 0$, and any $w \\le -1$ satisfying $w e^w = -e^{-(\\mu+1)}$ (representing the lower branch of the Lambert W function $W_{-1}(-e^{-\\mu-1})$), the MDS average runtime mdsAvg $n$ $\\mu$ $k$ is minimised over $0 < k < n$ at $k^\\star = (1 + 1/w)n$, and achieves the minimum value $-w / (\\mu n)$.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3608,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3608",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -501092,7 +501276,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3608.claim_4": {
    "id": "A3608.claim_4",
@@ -501102,11 +501287,35 @@
    "label": "Theorem 6（Coded Shuffling Rate 的闭式）",
    "original": "Coded shuffling achieves communication rate R_c = q/(np)^2 ((1−p)^{n+1} + (n−1)p(1−p) − (1−p)^2) (in number of data rows transmitted per iteration from the master node), which is significantly smaller than R_u in (1).  [where p = (s − q/n)/(q − q/n)]",
    "plain": "p 用原文的定义 p = (s−q/n)/(q−q/n)（pOf n s q）。方案给出的率是证明里的 (7)：R_c = Σ_{i=2}^n C(n,i)(q/n)((i−1)/n)p^{i−2}(1−p)^{n−(i−1)}（Lean 定义 codedRate），定理断言它等于 (8) 的闭式（Lean 定义 codedRateClosed）。故写：∀ n s q, 2 ≤ n → p ≠ 0 → codedRate = codedRateClosed。p = 0 时两边都是 0/0，原文本身也是取极限处理（见 Corollary 7），所以这条按 p ≠ 0 陈述。句末“significantly smaller than R_u”是定性描述，没有可写出的精确命题。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3608,
+     "verdict": "ok",
+     "note": "Accurately formalises Theorem 6, connecting the sum-form rate (17) derived in the proof to the closed-form expression (14).",
+     "readback": "For any $n \\ge 2$ and cache/dataset parameters $s, q$ such that $p = pOf(n, s, q) \\neq 0$, the coded transmission rate summation $\\sum_{i=2}^n \\binom{n}{i} \\frac{q}{n} \\frac{i-1}{n} p^{i-2} (1-p)^{n - (i-1)}$ equals the closed form $\\frac{q}{(np)^2} ((1-p)^{n+1} + (n-1)p(1-p) - (1-p)^2)$.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3608,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3608",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -501122,7 +501331,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3608.claim_5": {
    "id": "A3608.claim_5",
@@ -501132,11 +501342,35 @@
    "label": "Corollary 7（s = q/n 时 R_c = R_u/2）",
    "original": "Consider the case that the cache sizes are just enough to store the data required for processing; that is s = q/n. Then, R_c = ½ R_u. Thus, one gets a factor 2 reduction gain in communication rate by exploiting coded caching.",
    "plain": "s = q/n 时 p = 0，(8) 式成为 0/0，原文正文正是用 lim_{p→0} R_c 算出 q(1−s/q)/(1+ns/q) = R_u/2。Lean 用方案本身的率 (7)（codedRate，在 p = 0 处仍有定义：只有 i = 2 这一项 p^0 = 1 存活，其余 i ≥ 3 的 p^{i−2} = 0）直接计算，得到 q(n−1)/(2n)，与 R_u/2 = q(1−s/q)/2 相同。因为 (7) 与 (8) 对 p ≠ 0 恒等（claim_4），这条正是原文取极限得到的同一个数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3608,
+     "verdict": "ok",
+     "note": "Matches Corollary 7: 'Consider the case that the cache sizes are just enough to store the data required for processing; that is $s = q/n$. Then, $R_c = \\frac 12 R_u$.' At $p = 0$, the sum evaluates to $\\frac{n-1}{2n} q$, which matches $R_u / 2$ exactly.",
+     "readback": "For $n \\ge 2$, $q \\ge 1$, and cache size $s = q/n$ (so $p = 0$), the coded transmission rate equals half the uncoded rate $R_u / 2 = \\frac{1}{2} q (1 - s/q)$.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3608,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3608",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -501152,7 +501386,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3608.claim_6": {
    "id": "A3608.claim_6",
@@ -501162,11 +501397,35 @@
    "label": "Corollary 8（大规模 regime 下 R_c = R_u/(ns/q)，通信率按 Θ(n) 缩减）",
    "original": "Consider the regime of interest where n, s, and q get large, and s/q → c > 0 and n/q → 0. Then, R_c → q(1 − s/q)·1/(ns/q) = R_u/(ns/q). Thus, using coding, the communication rate is reduced by Θ(n).",
    "plain": "多参数渐近，Lean 里写成序列形式：n_j → ∞（ℕ 值且 n_j ≥ 2）、s_j → ∞、q_j → ∞（q_j > 0）、n_j/q_j → 0、1/n_j ≤ s_j/q_j ≤ 1（原文全局约定 q/n ≤ s ≤ q）、且 s_j/q_j → c > 0。结论采用 Mathlib 标准渐近等价 Asymptotics.IsEquivalent Filter.atTop，即 R_c(n_j, q_j, p_j) ~ R_u(q_j, s_j) / (n_j s_j / q_j)（亦即 R_c - R_u/(n s/q) = o(R_u/(n s/q))）：当 s_j < q_j 时等价于比值趋于 1（且直接导出 Θ(n) 缩减），当退化情形 s_j = q_j（含 c = 1）时两边均为 0 而避免 0/0 垃圾值，同时也不落入 R_c - R_u/(n s/q) → 0 在 q = n^4 时不成立的误读。现已在 prove_claim_6 中完整证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3608,
+     "verdict": "ok",
+     "note": "Faithfully formalises Corollary 8: 'Consider the regime of interest where $n$, $s$, and $q$ get large, and $s/ q \\to c > 0$ and $n / q \\to 0$. Then, $R_{c} \\to q(1 - \\frac sq)\\frac{1}{ns/q} = \\frac{R_u}{ns/q}$.' Using Mathlib's `Asymptotics.IsEquivalent` is the mathematically standard reading of this limit relation.",
+     "readback": "For sequences $n_j, s_j, q_j \\to \\infty$ with $n_j / q_j \\to 0$, $1/n_j \\le s_j/q_j \\le 1$, and $s_j / q_j \\to c > 0$, the closed-form coded rate $R_c$ is asymptotically equivalent to $R_u / (n (s/q))$.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "shittass",
+    "issue": 3608,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3608",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "unknown",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "shittass",
@@ -501182,7 +501441,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3610.claim_1": {
    "id": "A3610.claim_1",
@@ -501192,11 +501452,35 @@
    "label": "Lemma 1.2",
    "original": "θ_{S,S′} ≤ δ_{S+S′} ≤ θ_{S,S′} + max(δ_S,δ_{S′}).",
    "plain": "按定义 1.1，对任意有限列族及正整数 S、S′，要求 S+S′ 不超过列数。用欧氏空间上的线性映射表示实矩阵，系数在所选集合以外补零。Delta 和 Theta 用 IsLeast 指定满足限制等距、限制正交不等式的最小非负常数。前半用两组向量的和、差极化，后半把至多 S+S′ 个指标分成两组，分别控制对角项与交叉项。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3610,
+     "verdict": "ok",
+     "note": "The paper states: \"We have $\\theta_{S,S'} \\leq \\delta_{S+S'} \\leq \\theta_{S,S'} + \\max(\\delta_S,\\delta_{S'})$ for all $S$, $S'$.\" The Lean proposition faithfully encodes the restricted isometry and orthogonality constants via IsLeast and includes the domain conditions 1 ≤ s, 1 ≤ t, and s + t ≤ m from Definition 1.1.",
+     "readback": "For all natural numbers m, p, s, t with 1 ≤ s, 1 ≤ t, s + t ≤ m, any linear map F : Vec m →ₗ[ℝ] Vec p, and real numbers a, b, c, u that are respectively the least constants for RIP F s, RIP F t, RIP F (s+t), and ROP F s t, we have u ≤ c and c ≤ u + max a b.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3610,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3610",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -501212,7 +501496,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3610.claim_2": {
    "id": "A3610.claim_2",
@@ -501222,11 +501507,35 @@
    "label": "Lemma 1.3",
    "original": "S ≥ 1, δ_{2S} < 1, |T| ≤ S, f = F_T c. Then the set T and the coefficients (c_j)_{j ∈ T} can be reconstructed uniquely.",
    "plain": "按引理证明中的稀疏表示约定，T 是零延拓系数向量的非零支撑。对全部至多 S 稀疏向量，包括零向量，证明相同观测唯一决定整个系数向量及其非零支撑。由两组指标之并的大小至多 2S，对两向量之差应用限制等距下界。若把 T 读作允许包含零系数的任意输入下标集，二阶单位阵配两个不同单元素集和零系数会给出相同观测，不能从中恢复任意补入的指标。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3610,
+     "verdict": "ok",
+     "note": "The paper states: \"Suppose that $S \\geq 1$ is such that $\\delta_{2S} < 1$, and let $T \\subset J$ be such that $|T| \\leq S$. Let $f := F_T \\, c$ for some arbitrary $|T|$-dimensional vector $c$. Then the set $T$ and the coefficients $(c_j)_{j \\in T}$ can be reconstructed uniquely from knowledge of the vector $f$ and the $v_j$'s.\" The Lean statement captures uniqueness of both the support and the vector among all s-sparse vectors mapping to the same image under F, matching the paper's statement and proof.",
+     "readback": "For all natural numbers m, p, s with 1 ≤ s and 2*s ≤ m, any linear map F : Vec m →ₗ[ℝ] Vec p, and d < 1 where d is the s-restricted isometry constant of order 2*s (Delta F (2*s) d), if x, y : Vec m are both s-sparse and satisfy F x = F y, then x and y have the same support {i | x i ≠ 0} = {i | y i ≠ 0} and x = y.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3610,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3610",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -501242,7 +501551,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3610.claim_3": {
    "id": "A3610.claim_3",
@@ -501252,11 +501562,35 @@
    "label": "Theorem 1.4",
    "original": "S ≥ 1, δ_S + θ_S + θ_{S,2S} < 1, supp(c) ⊆ T, |T| ≤ S, f = Fc.  (P₁) min ‖d‖₁ subject to Fd=f has unique minimizer c.",
    "plain": "θ_S 按第 2 节的写法取 θ_{S,S}。所有常数都按定义 1.1 的指标范围量化，因而 3S≤m。在严格不等式下，任意至多 S 稀疏的实向量 c 都是自身观测下唯一的 ℓ₁ 极小解。对任意可行且异于 c 的向量要求范数严格更大。证明对符号向量应用引理 2.2，由对偶配对的等号条件消去集合外的坐标，再用限制等距性。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3610,
+     "verdict": "ok",
+     "note": "The paper states: \"Suppose that $S \\geq 1$ is such that $\\delta_S + \\theta_S + \\theta_{S,2S} < 1$, and let $c$ be a real vector supported on a set $T \\subset J$ obeying $|T| \\leq S$. Put $f := F c$. Then $c$ is the unique minimizer to $(P_1) \\quad \\min \\|d\\|_{\\ell_1} \\quad F d = f$.\" The Lean proposition interprets $\\theta_S$ as $\\theta_{S,S}$ and includes the implicit index bound 3*s ≤ m needed for $\\theta_{S,2S}$ to be defined.",
+     "readback": "For all natural numbers m, p, s with 1 ≤ s and 3*s ≤ m, any linear map F : Vec m →ₗ[ℝ] Vec p, and real numbers d, b, a satisfying Delta F s d, Theta F s s b, Theta F s (2*s) a, and d + b + a < 1, every s-sparse vector c : Vec m is the unique minimizer of the l1-norm among all vectors y : Vec m with F y = F c.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3610,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3610",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -501272,7 +501606,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3610.claim_4": {
    "id": "A3610.claim_4",
@@ -501282,11 +501617,35 @@
    "label": "Theorem 1.5",
    "original": "FA=0, S ≥ 1, δ_S + θ_S + θ_{S,2S} < 1, y=Af+e, ‖e‖₀≤S.  (P′₁) min_{g∈ℝⁿ} ‖y−Ag‖₁ has unique minimizer f.",
    "plain": "保留第 1.1 节的 m>n 和编码矩阵 A 满列秩约定，后者由线性映射单射表示。F 只需满足 FA=0 和定理 1.4 的常数条件。任意输入 f 和至多 S 稀疏的误差 e 产生观测 y。若 g≠f，则 y−Ag 是与 e 不同且 F 像相同的可行向量，故其 ℓ₁ 范数严格更大。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3610,
+     "verdict": "ok",
+     "note": "The paper states: \"Suppose $F$ is such that $F A = 0$ and let $S \\geq 1$ be a number obeying the hypothesis of Theorem 1.4. Set $y = A f + e$, where $e$ is a real vector supported on a set of size at most $S$. Then $f$ is the unique minimizer to $(P'_1) \\quad \\min_{g \\in \\R^n} \\|y - A g\\|_{\\ell_1}$.\" The Lean formalisation includes the paper's standing assumptions from Section 1.1 that $m > n$ and that $A$ has full rank (is injective).",
+     "readback": "For all natural numbers m, n, p, s with n < m, 1 ≤ s, 3*s ≤ m, any injective linear map A : Vec n →ₗ[ℝ] Vec m, any linear map F : Vec m →ₗ[ℝ] Vec p with F.comp A = 0, and real numbers d, b, a satisfying Delta F s d, Theta F s s b, Theta F s (2*s) a, and d + b + a < 1, for any f : Vec n and s-sparse e : Vec m, setting y := A f + e, we have lOne (y - A f) < lOne (y - A g) for all g ≠ f.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3610,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3610",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -501302,7 +501661,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3610.claim_5": {
    "id": "A3610.claim_5",
@@ -501312,11 +501672,35 @@
    "label": "Lemma 2.1",
    "original": "δ_S<1, |T|≤S, supp(c)⊆T. ∃ w∈H, F_T* w=c_T, ‖w‖≤K(δ_S)‖c‖, ∃ E⊆J∖T, |E|≤S′, |⟨w,v_j⟩|≤θ_{S,S′}‖c‖/((1−δ_S)√S′) (j∉T∪E), (∑_{j∈E}|⟨w,v_j⟩|²)^(1/2)≤θ_S‖c‖/(1−δ_S).",
    "plain": "H 是列张成空间。两个正指标 S、S′ 只受出现的常数定义域限制。原文在例外集合外用 θ_{S,S′}，在例外集合上的二范数界用 θ_S，即 θ_{S,S}。证明中的对应估计却用 θ_{S,S′}。按印刷版取 S=1、S′=3，四列为 e₁,e₁,e₁,e₂，首列系数为 1。δ₁=0、θ₁,₁=1、θ₁,₃=√2。另两条重复列必须同时属于 E，故 E 上的二范数至少 √2，超过 1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3610,
+     "verdict": "ok",
+     "note": "The paper states: \"Let $S,S' \\geq 1$ be such that $\\delta_S < 1$, and $c$ be a real vector supported on $T \\subset J$ such that $|T| \\leq S$. Then there exists a vector $w \\in H$ such that $\\langle w, v_j \\rangle_H = c_j$ for all $j \\in T$. Furthermore, there is an 'exceptional set' $E \\subset J$ which is disjoint from $T$, of size at most $|E| \\leq S'$, and with the properties $|\\langle w, v_j \\rangle| \\leq \\frac{\\theta_{S,S'}}{(1-\\delta_S)\\sqrt{S'}} \\cdot \\|c\\|$ for all $j \\not\\in T \\cup E$ and $(\\sum_{j \\in E} |\\langle w, v_j \\rangle|^2)^{1/2} \\leq \\frac{\\theta_S}{1-\\delta_S} \\cdot \\|c\\|$. In addition, $\\|w\\|_H \\leq K \\cdot \\|c\\|$ for some constant $K > 0$ only depending upon $\\delta_S$.\" The Lean proposition faithfully reproduces the printed bounds, including $\\theta_S$ in the $E$-sum bound and the dependence of $K$ solely on $\\delta_S$.",
+     "readback": "There exists a function K : ℝ → ℝ such that for all m, p, s, t with 1 ≤ s, 1 ≤ t, 2*s ≤ m, s + t ≤ m, any linear map F : Vec m →ₗ[ℝ] Vec p, and d, a, b with Delta F s d, Theta F s s a, Theta F s t b, and d < 1, we have 0 < K d and for every T of size at most s and c supported on T, there exists w in the range of F with ⟪w, column F j⟫ = c j on T, ‖w‖ ≤ K d * ‖c‖, and an exceptional set E disjoint from T of size at most t on whose complement |⟪w, column F j⟫| ≤ b / ((1-d) * √t) * ‖c‖ and on which √(∑ j ∈ E, |⟪w, column F j⟫|^2) ≤ a / (1-d) * ‖c‖.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "Zinczinc67",
+    "issue": 3610,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3610",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "Zinczinc67",
@@ -501332,7 +501716,9 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z",
+   "severity": "实质性"
   },
   "A3610.claim_6": {
    "id": "A3610.claim_6",
@@ -501342,11 +501728,35 @@
    "label": "Lemma 2.2",
    "original": "S≥1, δ_S+θ_{S,2S}<1, supp(c)⊆T, |T|≤S. ∃ w∈H, F_T* w=c_T, |⟨w,v_j⟩|≤θ_S‖c‖/((1−δ_S−θ_{S,2S})√S) (j∉T).",
    "plain": "任意支撑在 T 上的实向量 c 都有列空间中的对偶向量，集合内逐坐标精确匹配，集合外满足原式的非严格上界。原文迭代引用了引理 2.1，后者的印刷版存在下标问题。这里另证同一结论，先把零空间向量在 T 外按绝对值分块，控制两块及其余项，再用 Hahn–Banach 延拓及列空间上的 Riesz 表示得到 w。未把引理 2.1 当成假设。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3610,
+     "verdict": "ok",
+     "note": "The paper states: \"Let $S \\geq 1$ be such that $\\delta_S + \\theta_{S,2S} < 1$, and $c$ be a real vector supported on $T \\subset J$ obeying $|T| \\leq S$. Then there exists a vector $w \\in H$ such that $\\langle w, v_j \\rangle_H = c_j$ for all $j \\in T$. Furthermore, $w$ obeys $|\\langle w, v_j \\rangle| \\leq \\frac{\\theta_S}{(1 - \\delta_S - \\theta_{S,2S})\\sqrt{S}} \\cdot \\|c\\|$ for all $j \\not\\in T$.\" The Lean proposition matches all quantifiers, hypotheses, and bounds.",
+     "readback": "For all m, p, s with 1 ≤ s and 3*s ≤ m, any linear map F : Vec m →ₗ[ℝ] Vec p, and real numbers d, b, a satisfying Delta F s d, Theta F s s b, Theta F s (2*s) a, and d + a < 1, for any T of cardinality at most s and any c : Vec m supported on T, there exists w in the range of F such that ⟪w, column F j⟫ = c j for all j ∈ T and |⟪w, column F j⟫| ≤ b / ((1 - d - a) * √s) * ‖c‖ for all j ∉ T.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3610,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3610",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "xhigh",
+     "harness_signal": "CODEX_THREAD_ID",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -501362,7 +501772,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3610.claim_7": {
    "id": "A3610.claim_7",
@@ -501372,12 +501783,22 @@
    "label": "Lemma 3.1",
    "original": "r=S/m, H(r)=−r log r−(1−r)log(1−r), f(r)=√(m/p)(√r+√(2H(r))).  ∀ ε>0, Pr(1+δ_S > [1+(1+ε)f(r)]²) ≤ 2 exp(−m H(r) ε/2).",
    "plain": "对 p 行 m 列的矩阵按条目取独立 N(0,1/p) 的乘积概率测度，1≤S<m 保证熵函数在定义域内。事件按限制等距不等式在给定阈值失效来写，与最小常数严格超过阈值等价。保留引理陈述的有限维数量词。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3610,
+     "verdict": "ok",
+     "note": "Faithfully follows the printed lemma: \"For each \\epsilon> 0, the restricted isometry constant \\delta_S of a p by m Gaussian matrix F obeys \\P(1 + \\delta_S > [1 + (1 + \\epsilon) f(r)]^2) \\le 2 \\cdot e^{-m H(r) \\cdot \\epsilon/2}.\"",
+     "readback": "For all integers m, p, s with 1 ≤ p and 1 ≤ s < m, and every real ε > 0, letting r = s / m, the measure under the i.i.d. Gaussian distribution with variance 1/p of the set of p × m matrices failing to satisfy the s-restricted isometry property with constant (1 + (1 + ε) f(r))² − 1 is at most 2 * exp(−m * H(r) * ε / 2), where f(r) = √(m/p) * (√r + √(2 H(r))) and H(r) is the Shannon entropy function.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "原证明的极端奇异值集中界带有 o(1) 修正，且最后要求 m、p 充分大。尚缺能直接推出印刷版全部维数概率界的非渐近双尾估计。在 S=1 时按独立列平方范数的卡方分布，数值核算 m=2 至 64、p=2 至 64 的偶数及 ε∈{0.01,0.1,0.25,0.5,1,2,3,5}，共 16128 组，未见反例。"
+   "open": "原证明的极端奇异值集中界带有 o(1) 修正，且最后要求 m、p 充分大。尚缺能直接推出印刷版全部维数概率界的非渐近双尾估计。在 S=1 时按独立列平方范数的卡方分布，数值核算 m=2 至 64、p=2 至 64 的偶数及 ε∈{0.01,0.1,0.25,0.5,1,2,3,5}，共 16128 组，未见反例。",
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3610.claim_8": {
    "id": "A3610.claim_8",
@@ -501387,8 +501808,17 @@
    "label": "Theorem 5.1",
    "original": "|α|_{(k)}≤B k^(−s), s≥1.  α♯∈argmin{‖z‖₁ : Fz=Fα}.  S≤K, δ_S+2θ_S+θ_{S,2S}<1, λ=K/S  ⟹  sup_{α∈ℱ_s(B)} ‖α−α♯‖₂ ≤ C (K/λ)^(−(s−1/2)).",
    "plain": "原文未明说 C 的全部依赖关系。按一致误差率读作每个固定信号类的 C 可依赖 s、B，对维数和满足条件的矩阵一致。排序用从 1 起的秩，对类内所有信号及各自的极小解表述上界。保留 s=1 端点。反例取 s=B=S=1，m=4N+1，K=3N+1。每组四列的第一坐标为 1/5，其余非零坐标取该组三维正四面体的顶点，另设首列为首个标准基向量。δ₁=θ₁,₁=21/100、θ₁,₂=21√2/100，均固定。第 i 组四个系数同为 1/(4i)，首项为零，观测却与首项为 H_N/5 的单稀疏向量相同，H_N 是调和和。由定理 1.4，后者是唯一极小解，误差无界。若 C 允许任意依赖维数，这一反例不适用。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3610,
+     "verdict": "problem",
+     "note": "In Theorem 5.1, the matrix F and parameters S ≤ K are introduced first (\"Let F be the measurement matrix... Let S ≤ K such that δ_S + 2θ_S + θ_{S,2S} < 1... Then α^# obeys sup_{α ∈ ℱ_s(B)} ‖α - α^#‖ ≤ C · (K/λ)^{-(s-1/2)}\"). Lean places `∃ C > 0` before `∀ (m K S) (F) ...`, making C an absolute constant uniform over all matrices F regardless of how close δ_S + 2θ_S + θ_{S,2S} is to 1, whereas the dual certificate and reconstruction bound diverge as the margin 1 − (δ_S + 2θ_S + θ_{S,2S}) tends to 0.",
+     "readback": "For all real s ≥ 1 and B ≥ 0, there exists a constant C > 0 such that for all integers m, K, S and every linear map F : ℝᵐ → ℝᴷ, if 1 ≤ S ≤ K, 3S ≤ m, and F has restricted isometry/orthogonality constants satisfying δ_S + 2 θ_{S,S} + θ_{S,2S} < 1, then for every compressible signal x ∈ ℱ_s(B) and every ℓ₁-minimizer z subject to F z = F x, ‖x - z‖ ≤ C * (K / (K/S))^{-(s - 1/2)}.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -501407,7 +501837,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T08:27:45Z"
   },
   "A3610.claim_9": {
    "id": "A3610.claim_9",
@@ -501417,8 +501848,17 @@
    "label": "Theorem 1.6",
    "original": "p ≤ m, Fᵢⱼ independent N(0,1/p), r = S/m < r*(p,m). The condition of Theorem 1.4 holds with overwhelming probability (exponential decay in m).",
    "plain": "采用 A3573.claim_9 已冻结的读法。第 3 节用 ρ_{p/m}(r) < 1 表示阈值条件，指数常数 c>0 对所有 m、p、S 一致。固定任意候选 c，取整数 q>5/c、m=pq、S=1。随 p 增大，ρ 趋于零。若首元素落在 [2,3]，第一列范数至少为 2，故定理 1.4 的条件失效。当 p≥8，这一事件的概率至少为 exp(−5p)，大于 exp(−cm)。原文未明说 c 的所有依赖关系。若允许 c 依赖长宽比 p/m，反例不适用。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3610,
+     "verdict": "problem",
+     "note": "Theorem 1.6 states: \"Then the condition of Theorem 1.4 holds with overwhelming probability provided that r = S/m is small enough so that r < r^*(p,m)... (By 'with overwhelming probability,' we mean with probability decaying exponentially in m.)\" The paper gives an asymptotic statement where the decay rate depends on r and p/m. Lean introduces an absolute `∃ c > 0` holding uniformly over all m, p, S (even p = 1 and r → 0, where exponential decay in m fails), which the translator itself noted in the skip reason for Corollary 1.7 (\"定理 1.6 没有指定指数速率的量词\").",
+     "readback": "There exists an absolute constant c > 0 such that for all integers m, p, S with 1 ≤ p ≤ m, 1 ≤ S, and 3S ≤ m, if r = S/m satisfies ρ_{p/m}(r) < 1, then the probability that a p × m Gaussian matrix with entry variance 1/p fails to satisfy δ_S + θ_{S,S} + θ_{S,2S} < 1 is bounded by exp(−c * m).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -501437,7 +501877,8 @@
      "harness_signal": "CODEX_THREAD_ID",
      "harness_confidence": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_1": {
    "id": "A3612.claim_1",
@@ -501447,12 +501888,22 @@
    "label": "Theorem 1.2",
    "original": "Fix a real number ε > 0 and let r = r(n) be a natural number such that 2 ≤ r(n) = o(n^{1/3}). Then as n → ∞, P(α(K_p(n,r)) = \\binom{n-1}{r-1}) → 1 if p ≥ (1+ε)p_c(n,r), and → 0 if p ≤ (1−ε)p_c(n,r). Furthermore, when p ≥ (1+ε)p_c, with high probability, the only independent sets of size \\binom{n-1}{r-1} in K_p(n,r) are the trivial ones, namely, stars.",
    "plain": "把 Theorem 1.2 写成：对任意 ε>0、r:ℕ→ℕ 满足最终 2≤r(n) 且 r(n)=o(n^{1/3})、p(n)∈[0,1]：若最终 p≥(1+ε)p_c，则 P(α(K_p(n,r))=N)→1；若最终 p≤(1−ε)p_c，则 P(α(K_p(n,r))=N)→0；且若最终 p≥(1+ε)p_c，则「独立数=N 且所有最大独立集都是星」的概率→1。其中 N=C(n−1,r−1)，p_c=((r+1)log n − r log r)/N，α 是随机子图的独立数（全部按原文定义在 Lean 里显式写出）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "Faithfully formalises Theorem 1.2, including the sharp threshold for the independence number and the structural uniqueness of stars above the threshold. Paper statement: 'Fix a real number $\\eps>0$ and let $r=r(n)$ be a natural number such that $2 \\le r(n) = o(n^{1/3})$. Then as $n \\to \\infty$, $\\P(\\alpha(K_p(n,r)) = \\binom{n-1}{r-1}) \\to 1$ if $p \\ge (1+\\eps)p_c(n,r)$ and $0$ if $p \\le (1-\\eps)p_c(n,r)$. Furthermore, when $p \\ge (1+\\eps)p_c$, with high probability, the only independent sets of size $\\binom{n-1}{r-1}$ in $K_p(n,r)$ are the trivial ones, namely, stars.'",
+     "readback": "For every ε > 0, every sequence r(n) of natural numbers eventually at least 2 with r(n) = o(n^(1/3)), and every sequence p(n) in [0, 1]: if p(n) >= (1 + ε) p_c(n, r(n)) eventually, then the probability that the independence number of K_p(n, r) equals (n-1).choose(r-1) tends to 1, and the probability that all maximum independent sets of that size are stars tends to 1; if p(n) <= (1 - ε) p_c(n, r(n)) eventually, then the probability that the independence number equals (n-1).choose(r-1) tends to 0.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证不出：Theorem 1.2 的完整证明分上下界两半（本文 §3、§4），依赖 K_p(n,r) 上一阶矩、二阶矩的指数级渐近估计，其中 §3 的 Case 3 又依赖 Lemma 3.1 的整体渐近界；Mathlib 没有随机 Kneser 图及其独立数的概率模型，我也没有在 Lean 中严格化 p_c 的指数估计。反例无从试起：这是 n→∞ 的渐近概率陈述，有限 n 没有确定真值。"
+   "open": "证不出：Theorem 1.2 的完整证明分上下界两半（本文 §3、§4），依赖 K_p(n,r) 上一阶矩、二阶矩的指数级渐近估计，其中 §3 的 Case 3 又依赖 Lemma 3.1 的整体渐近界；Mathlib 没有随机 Kneser 图及其独立数的概率模型，我也没有在 Lean 中严格化 p_c 的指数估计。反例无从试起：这是 n→∞ 的渐近概率陈述，有限 n 没有确定真值。",
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_2": {
    "id": "A3612.claim_2",
@@ -501462,11 +501913,33 @@
    "label": "Proposition 2.1",
    "original": "For any A ⊂ [n]^(r), e(A) ≥ \\binom{|A|}{2} − \\sum_{x∈[n]} \\binom{|A_x|}{2}.",
    "plain": "对任意 n,r 与 A⊂[n]^(r)：A 在 Kneser 图 K(n,r) 中的诱导边数 e(A) 不少于 C(|A|,2) 减去各星内配对数之和。为避免 ℕ 减法截断，Lean 里写成等价形式 C(|A|,2) ≤ e(A) + Σ_x C(|A_x|,2)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "Proposition 2.1 printed states 'For any A subset [n]^{(r)}, e(A) >= binom{|A|}{2} - sum_{x in [n]} binom{|A_x|}{2}.' The Lean rearranges this over the naturals as binom{|A|}{2} <= e(A)+sum_x binom{|A_x|}{2}, with e(A) counted as disjoint pairs, which is the same inequality without truncated subtraction.",
+     "readback": "For all n, r and all A contained in the family of r-subsets of Fin n, the number of unordered pairs in A is at most the number of disjoint unordered pairs in A plus the sum over x of the number of unordered pairs in A both containing x.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3612,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3612",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -501480,7 +501953,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_3": {
    "id": "A3612.claim_3",
@@ -501490,11 +501964,33 @@
    "label": "Proposition 2.2",
    "original": "For all n ∈ N, \\sqrt{2πn}(n/e)^n ≤ n! ≤ e^{1/12n}\\sqrt{2πn}(n/e)^n.",
    "plain": "Stirling 双侧界。读法说明：本文 N 含 0，但 n=0 时右端含 e^{1/0}，在 Lean 约定下右端为 0 而 0!=1，印刷式不成立；故按通常读法取 n≥1（0<n）写出。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "Proposition 2.2 printed states 'For all n in N, sqrt{2pi n}(n/e)^n <= n! <= e^{1/12n} sqrt{2pi n}(n/e)^n.' The Lean's 0<n is the paper's implicit positive-domain convention for these expressions (division by n and sqrt(2 pi n)), and both bounds and constants match as printed.",
+     "readback": "For every positive natural n, sqrt(2 pi n)(n/e)^n is at most n! and n! is at most e^{1/(12n)} sqrt(2 pi n)(n/e)^n, as real numbers.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3612,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3612",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -501508,7 +502004,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_4": {
    "id": "A3612.claim_4",
@@ -501518,11 +502015,33 @@
    "label": "Proposition 2.3 (printed)",
    "original": "For all n, r ∈ N, \\left(\\frac{n}{r}\\right)^r ≤ \\binom{n}{r} ≤ \\frac{n^r}{r!} ≤ \\left(\\frac{en}{r}\\right)^r.",
    "plain": "照印刷版的字面量词，只取 r≥1（r=0 时印刷式 n/r 无定义、Lean 里靠 n/0=0 与 0^0=1 的默认值才成立，故排除并在命题里保留 r>n 的情形；n 不限）。论文只在 r≤n 下使用 C(n,r)，但印刷版没有这个限制：r>n≥1 时左边 (n/r)^r>0 而 C(n,r)=0，第一条不等式不成立 → 附反例证伪（refute_claim_4，n=1,r=2）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "The printed proposition states 'For all n, r in N, (n/r)^r <= binom{n}{r} <= n^r/r! <= (en/r)^r.' The Lean reproduces this chain exactly as printed, including its missing r<=n restriction; the only added condition r>=1 is the domain on which n/r and r! in the printed formulas are meaningful.",
+     "readback": "For all n and r with r>=1, (n/r)^r <= binom{n}{r} <= n^r/r! <= (e n/r)^r, as real numbers.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3612,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3612",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "ff66ccff",
@@ -501536,7 +502055,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z",
+   "severity": "实质性"
   },
   "A3612.claim_6": {
    "id": "A3612.claim_6",
@@ -501546,11 +502067,33 @@
    "label": "Proposition 2.4",
    "original": "For every x ∈ R such that |x| ≤ 1/2, e^{x−x^2} ≤ 1 + x ≤ e^x.",
    "plain": "对任意实数 x，|x|≤1/2 时 e^{x−x²} ≤ 1+x ≤ eˣ。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "Faithfully formalizes Proposition 2.4: \"For every $x\\in \\R$ such that $|x| \\le 1/2$, $e^{x - x^2} \\le 1 + x \\le e^x$.\"",
+     "readback": "For every real number x satisfying |x| ≤ 1 / 2, exp(x - x^2) ≤ 1 + x and 1 + x ≤ exp(x).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3612,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3612",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -501564,7 +502107,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_7": {
    "id": "A3612.claim_7",
@@ -501574,11 +502118,33 @@
    "label": "Proposition 2.5",
    "original": "If r = r(n) = o(n^{1/2}), then N − M = o(N). Furthermore, if r = o(n^{1/3}), then N − M = o(N/r).",
    "plain": "N=C(n−1,r−1)，M=C(n−r−1,r−1)。若 r=o(n^{1/2}) 则 N−M=o(N)；若 r=o(n^{1/3}) 则 N−M=o(N/r)。Lean 里用 Asymptotics.IsLittleO 表达。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "Faithfully formalizes Proposition 2.5: \"If $r = r(n) = o(n^{1/2})$, then $\\NN - \\MM = o(\\NN)$. Furthermore, if $r = o(n^{1/3})$, then $\\NN - \\MM = o(\\NN/r)$\", with $\\NN = \\binom{n-1}{r-1}$ and $\\MM = \\binom{n-r-1}{r-1}$ as defined in Section 2.1.",
+     "readback": "For every sequence rseq : ℕ → ℕ, if rseq(n) = o(n^(1/2)) as n → ∞, then (n-1).choose(rseq(n)-1) - (n-rseq(n)-1).choose(rseq(n)-1) = o((n-1).choose(rseq(n)-1)), and if furthermore rseq(n) = o(n^(1/3)), then the same difference is o(((n-1).choose(rseq(n)-1)) / rseq(n)).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3612,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3612",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -501592,7 +502158,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_8": {
    "id": "A3612.claim_8",
@@ -501602,8 +502169,17 @@
    "label": "Proof step: total probability equals one",
    "original": "Let K_p(n, r) denote the random subgraph of K(n, r) obtained by retaining each edge of K(n, r) independently with probability p.（故对边集按 p 加权求和归一化）",
    "plain": "对任意有限边集 E 与 p∈[0,1]，Σ_{S⊆E} p^{|S|}(1−p)^{|E|−|S|}=1（二项式定理，含 p=0、1 的边界）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "problem",
+     "note": "This identity is not stated anywhere in the paper as a lemma or proposition. In Section 1, the paper only states: \"Let $K_p(n,r)$ denote the random subgraph of $K(n,r)$ obtained by retaining each edge of $K(n,r)$ independently with probability $p$.\"",
+     "readback": "For any type α with decidable equality, any finite set E of α, and any real number p, the sum over all subsets S ⊆ E of p^(card S) * (1 - p)^(card E - card S) equals 1.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -501620,7 +502196,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_9": {
    "id": "A3612.claim_9",
@@ -501630,8 +502207,17 @@
    "label": "Proof step: Markov counting bound",
    "original": "P(X_i > 0) ≤ E[X_i]（§3 证明中对非负计数变量 X_i 用 Markov 不等式）",
    "plain": "对非负权 w 与 ℕ 值函数 Y：Σ_{S∈U, Y(S)>0} w(S) ≤ Σ_{S∈U} w(S)·Y(S)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "problem",
+     "note": "This discrete counting inequality is not stated in the paper. The paper simply invokes standard probability in Section 3: \"By Markov's inequality, we know that $\\P(Y>0) \\le \\E[Y]$ and it follows that $Y$ is zero with high probability.\"",
+     "readback": "For any type β, any non-negative weight function w : β → ℝ, any function Y : β → ℕ, and any finite set U ⊆ β, the sum of w(S) over S ∈ U with Y(S) > 0 is at most the sum of w(S) * Y(S) over S ∈ U.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -501648,7 +502234,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_10": {
    "id": "A3612.claim_10",
@@ -501658,11 +502245,33 @@
    "label": "Proof step: star sets disjoint from a given set",
    "original": "M = \\binom{n-r-1}{r-1} for the number of sets of S_x disjoint from A.",
    "plain": "对 x∉A、|A|=r：{B∈[n]^(r): x∈B 且 B∩A=∅} 恰有 C(n−r−1,r−1) 个。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "Corresponds to the calculation of M in Section 2.1: 'given $x\\in [n]$ and a set $A \\in \\nr$ not containing $x$, we shall write $\\MM = \\binom{n-r-1}{r-1}$ for the number of sets of $\\C{S}_x$ disjoint from $A$.' The Lean proposition formalises this combinatorial count accurately.",
+     "readback": "For any natural numbers n and r with r > 0, any element x of Fin n, and any r-element subset A of Fin n not containing x, the number of r-element subsets B of Fin n containing x and disjoint from A is equal to (n - r - 1).choose(r - 1).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3612,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3612",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -501676,7 +502285,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_11": {
    "id": "A3612.claim_11",
@@ -501686,11 +502296,33 @@
    "label": "Proof step: telescoping identity in proof of Proposition 2.5",
    "original": "N − M = \\sum_{i=1}^{r} \\left(\\binom{n-i}{r-1} − \\binom{n-i-1}{r-1}\\right) = \\sum_{i=1}^{r} \\binom{n-i-1}{r-2}.",
    "plain": "r≥2、r+1≤n 时 Σ_{j=0}^{r−1} C(n−j−2, r−2) = C(n−1,r−1) − C(n−r−1,r−1)，在 ℤ 中写以免 ℕ 截断。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "Formalises the telescoping sum in the proof of Proposition 2.5: '$\\NN - \\MM = \\sum_{i = 1}^r \\binom{n-i-1}{r-2}$'. Under the change of index j = i - 1, the range and terms match precisely.",
+     "readback": "For all natural numbers n and r with 2 <= r and r + 1 <= n, the sum over j from 0 to r - 1 of (n - j - 2).choose(r - 2) equals (n - 1).choose(r - 1) - (n - r - 1).choose(r - 1) as integers.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3612,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3612",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -501704,7 +502336,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_12": {
    "id": "A3612.claim_12",
@@ -501714,11 +502347,33 @@
    "label": "Proof step: finite bound for N-M in proof of Proposition 2.5",
    "original": "N − M ≤ r\\binom{n-2}{r-2}.",
    "plain": "同一假设下 N−M ≤ r·C(n−2,r−2)（在 ℤ 中）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "Matches the inequality in the proof of Proposition 2.5: '$\\NN - \\MM \\le r\\binom{n-2}{r-2}$'.",
+     "readback": "For all natural numbers n and r with 2 <= r and r + 1 <= n, (n - 1).choose(r - 1) - (n - r - 1).choose(r - 1) is at most r * (n - 2).choose(r - 2) as integers.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3612,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3612",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -501732,7 +502387,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_13": {
    "id": "A3612.claim_13",
@@ -501742,11 +502398,33 @@
    "label": "Proof step: binomial absorption identity",
    "original": "(n−1)\\binom{n-2}{r-2} = (r−1)\\binom{n−1}{r−1}.",
    "plain": "2≤r≤n 时 (n−1)·C(n−2,r−2) = (r−1)·C(n−1,r−1)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "Matches the algebraic step in the proof of Proposition 2.5: '$r\\binom{n-2}{r-2} = \\frac{r(r-1)}{n-1} \\NN$' cleared of denominators.",
+     "readback": "For all natural numbers n and r with 2 <= r <= n, (n - 1) * (n - 2).choose(r - 2) = (r - 1) * (n - 1).choose(r - 1).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3612,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3612",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -501760,7 +502438,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_14": {
    "id": "A3612.claim_14",
@@ -501770,11 +502449,33 @@
    "label": "Proof step: factorial lower bound (r/e)^r <= r!",
    "original": "\\left(\\frac{r}{e}\\right)^r ≤ r!（由 Proposition 2.2 的下界得）",
    "plain": "对 r≥1，(r/e)^r ≤ r!。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "Formalises the standard lower bound (r/e)^r <= r! implied by Stirling's approximation (Proposition 2.2) and the binomial estimates (Proposition 2.3).",
+     "readback": "For all natural numbers r >= 1, (r / e)^r <= r! as real numbers.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3612,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3612",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -501788,7 +502489,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_15": {
    "id": "A3612.claim_15",
@@ -501798,11 +502500,33 @@
    "label": "Proof step: sum of squares outside D (Lemma 3.1 core)",
    "original": "Since \\sum_x α_x = r, it follows (by convexity) that \\sum_{x∈[n]\\setminus D} α_x^2 is at most r(\\log n)^{-2}.",
    "plain": "一般形式：非负 α、有限 D 与 β 满足 x∉D 时 α x ≤ β，则 Σ_{x∉D} α_x² ≤ β·Σ_{x∉D} α_x。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "The paper argues that since sum alpha_x=r, 'sum_{x in [n] \\setminus D} alpha_x^2 is at most r(log{n})^{-2}'. The Lean isolates exactly the pointwise step alpha_x^2 <= beta*alpha_x for nonnegative alpha_x <= beta and sums it outside D, with no altered bound or index set.",
+     "readback": "For every n, every nonnegative real function alpha on Fin n, every finset D and every real beta, if alpha x is at most beta for all x outside D, then the sum of alpha x squared outside D is at most beta times the sum of alpha x outside D.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3612,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3612",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -501816,7 +502540,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_16": {
    "id": "A3612.claim_16",
@@ -501826,11 +502551,33 @@
    "label": "Proof step: double counting sum_x |A_x| = r|A| (Lemma 3.1 core)",
    "original": "For a family A ⊂ [n]^(r) and each x ∈ [n], define α_x = |A_x|/N. Note that \\sum_{x=1}^{n} α_x = r.",
    "plain": "若 A 中每个集合大小都是 r，则 Σ_x |A_x| = r·|A|。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "In Lemma 3.1's proof the paper states 'Since sum_{x=1}^n alpha_x = r', where alpha_x=|A_x|/NN for an N-set family. This is the same double-counting identity as sum_x |A_x|=r|A|, correctly generalised to arbitrary |A| in the Lean step.",
+     "readback": "For every n and r and every finite family A of finsets of Fin n whose members all have cardinality r, the sum over x of the number of members of A containing x equals r times the cardinality of A.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3612,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3612",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "ff66ccff",
@@ -501844,7 +502591,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3612.claim_17": {
    "id": "A3612.claim_17",
@@ -501854,12 +502602,22 @@
    "label": "Lemma 3.1",
    "original": "Fix D = D_A and the values of |A_x| for x ∈ D. Subject to these restrictions, the expected number of families A ⊂ [n]^(r) of maximum degree at most (1 −ε/2)N/(r+1) which induce independent sets in K_p(n, r) is at most (r/n)^(3/10+o(1))N.",
    "plain": "读法（精确的 Lean 定义见 claim_17 之前的 DA、expectedIndepCount）：ε∈(0,1/2)，r(n) 最终满足 2≤r 且 r≤log n，p=(1+ε)p_c(n,r)，N=C(n−1,r−1)，K_p(n,r) 为每条边独立保留概率 p 的随机子图。对每个满足 |A|=N、最大度 ≤(1−ε/2)N/(r+1) 的 A，固定 D=D_A={x: |A_x|/N≥(log n)^{-2}} 与 x∈D 的 |A_x|；expectedIndepCount 对 K_p 中「最大度受限、诱导独立、|A'|=N、D_{A'}=D 且 D 上星度与 A 相同」的族求期望个数，结论是至多 (r/n)^{(3/10+o(1))N}。o(1) 按上界读法精确化为：对每个 δ>0，最终 ≤(r/n)^{(3/10−δ)N}。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3612,
+     "verdict": "ok",
+     "note": "The paper's Lemma 3.1 says: 'Fix D=D_A and the values of |A_x| for x in D. Subject to these restrictions, the expected number of families A ... of maximum degree at most (1-eps/2)N/(r+1) ... is at most (r/n)^{(3/10+o(1))N}.' The Lean encodes the o(1) as the delta-eventually bound with exponent 3/10-delta (equivalently 3/10-o(1) for a base below 1), uses p=(1+eps)p_c from the upper-bound proof, and defines D_A by alpha_x>=(log n)^{-2} as printed.",
+     "readback": "For fixed epsilon between 0 and 1/2 and any sequence r(n) eventually satisfying 2<=r(n)<=log n and 2<=n, for every delta>0, eventually for every r(n)-uniform family A of size binom{n-1}{r(n)-1} with maximum degree at most (1-epsilon/2)N/(r(n)+1), the expected number of such independent families in K_p(n,r(n)) with p=(1+epsilon)p_c, with D=D_A and the same values |A_x| on D, is at most (r(n)/n)^{(3/10-delta)N}.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证不出：卡在论文第 3 节的数值估计。论文先证 E ≤ [r^{(1+o(1))r/2−6/5}/n^{(1+o(1))(r+1)/2−6/5}]^N，再用 (r+1)/2−6/5 ≥ 3/10 与 r≤n 得到结论；其中 ∏ 上每项 <1 依赖凸函数 f(α)=α((r+1)log n−r log r)/2−log α+log(r/n) 在端点 (log n)^{-2} 与 (1−ε/2)/(r+1) 都 <0，论文只写「both conditions hold for all sufficiently large n」，没有给出显式下界，无法在 Lean 里完成。另缺：Mathlib 没有 K_p(n,r) 独立族的概率模型与一阶矩估计。反例试过：这是期望值的渐近上界，有限 n 没有确定真值，无法用暴力反例；小 n 时 p 可能超过 1，命题本身只在渐近意义下有意义。"
+   "open": "证不出：卡在论文第 3 节的数值估计。论文先证 E ≤ [r^{(1+o(1))r/2−6/5}/n^{(1+o(1))(r+1)/2−6/5}]^N，再用 (r+1)/2−6/5 ≥ 3/10 与 r≤n 得到结论；其中 ∏ 上每项 <1 依赖凸函数 f(α)=α((r+1)log n−r log r)/2−log α+log(r/n) 在端点 (log n)^{-2} 与 (1−ε/2)/(r+1) 都 <0，论文只写「both conditions hold for all sufficiently large n」，没有给出显式下界，无法在 Lean 里完成。另缺：Mathlib 没有 K_p(n,r) 独立族的概率模型与一阶矩估计。反例试过：这是期望值的渐近上界，有限 n 没有确定真值，无法用暴力反例；小 n 时 p 可能超过 1，命题本身只在渐近意义下有意义。",
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_1": {
    "id": "A3609.claim_1",
@@ -501869,11 +502627,33 @@
    "label": "Trace identity preceding (4), p. 2",
    "original": "On the other hand, for every $A\\in M_{m,n},$ $\\left( m,n\\geq2\\right) ,$ we have $\\sigma_{1}^{2}\\left( A\\right) +\\sigma_{2}^{2}\\left( A\\right) +...=tr\\left( AA^{\\ast}\\right) ,$ and so",
    "plain": "任意至少两行两列的复矩阵，全部奇异值的平方和等于 AA* 的迹。sv A i 对应第 i+1 个奇异值，按 AA* 的有序谱取非负平方根，超出行数的项补零。trSq 取实部，迹本身是非负实数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Matches the printed statement: \"for every A in M_{m,n}, (m,n >= 2), we have sigma_1^2(A) + sigma_2^2(A) + ... = tr(AA^*).\" Since M_{m,n} denotes complex m x n matrices and AA^* is Hermitian positive semidefinite, its trace is real and equals the sum of all m eigenvalues of AA^*, i.e., the sum of squares of the singular values.",
+     "readback": "For all natural numbers m >= 2 and n >= 2 and every m x n complex matrix A, the sum of the squares of the first m singular values of A equals the real part of trace(A * A^H).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -501887,7 +502667,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_2": {
    "id": "A3609.claim_2",
@@ -501897,8 +502678,17 @@
    "label": "Tail identity and inequality preceding (4), p. 2",
    "original": "A\\in M_{m,n}(\\mathbb C),\\ m,n\\ge2.\\quad tr\\left( AA^{\\ast}\\right) -\\sigma_{1}^{2}\\left( A\\right) =\\sigma_{2} ^{2}+...+\\sigma_{m}^{2}\\leq\\sigma_{2}\\left( A\\right) \\left( \\mathcal{E} \\left( A\\right) -\\sigma_{1}\\left( A\\right) \\right) .",
    "plain": "删去首项后，余下奇异值的平方和等于迹减首项平方，且不超过第二奇异值乘余下奇异值的和。此处不做除法，秩小于二也成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "problem",
+     "note": "Printed: \"for every $A\\in M_{m,n},$ $(m,n\\geq2)$ ... $tr(AA^{\\ast})-\\sigma_{1}^{2}(A)=\\sigma_{2}^{2}+...+\\sigma_{m}^{2}\\leq\\sigma_{2}(A)(\\mathcal{E}(A)-\\sigma_{1}(A))$\", with the paper's global convention \"$\\sigma_{1}(A)\\geq\\sigma_{2}(A)\\geq...$\". The identity part is order-independent and the index range 1..m−1 (m ≥ 2, so no truncated subtraction) is right, but the file never reverses Mathlib's `IsHermitian.eigenvalues₀`, which lists eigenvalues in increasing order; hence `sv A 0` is the smallest and `sv A 1` the second smallest singular value, not σ₁ and σ₂. With that reading the inequality is not the printed one and is in fact false (A = diag(3,2,1): 14 − 1 = 13 ≤ 2·(6 − 1) = 10 fails). I am not fully certain of Mathlib's ordering convention, so per the desk rule I report this as a problem rather than pass it.",
+     "readback": "For all naturals m,n ≥ 2 and every complex m×n matrix A, tr(AA*) minus the square of sv A 0 equals the sum of squares of sv A 1,…,sv A (m−1), and this quantity is at most sv A 1 times (the sum of sv A 0,…,sv A (m−1) minus sv A 0), where sv A i is the square root of the i-th entry of Mathlib's eigenvalue list of AA*.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -501915,7 +502705,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_3": {
    "id": "A3609.claim_3",
@@ -501925,8 +502716,17 @@
    "label": "Inequality (4) and abstract, pp. 1–2",
    "original": "A\\in M_{m,n}(\\mathbb C),\\ m,n\\ge2.\\quad Thus, if $A$ is a nonconstant matrix, then \\mathcal{E}\\left( A\\right) \\geq\\sigma_{1}\\left( A\\right) +\\frac{tr\\left( AA^{\\ast}\\right) -\\sigma_{1}^{2}\\left( A\\right) }{\\sigma_{2}\\left( A\\right) }.",
    "plain": "对任意至少二行二列的非恒定复矩阵，按普通实数除法，在第二奇异值非零的定义域上验证印刷下界。非恒定本身不保证分母非零。辅助引理 rank_one_domain 和 singular_tail_zero 说明退化时分子分母均为零、能量等于首奇异值，不给零除赋予数值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "problem",
+     "note": "The paper states: \"Thus, if A is a nonconstant matrix, then \\mathcal{E}(A) ≥ \\sigma_1(A) + (tr(AA^*) - \\sigma_1^2(A))/\\sigma_2(A).\" The Lean proposition adds an extra hypothesis `sv A 1 ≠ 0` (σ₂(A) ≠ 0) that is not present in the printed paper; indeed, a nonconstant rank-1 matrix has σ₂(A) = 0, so the Lean statement weakens the printed claim by excluding such matrices.",
+     "readback": "For all natural numbers m, n ≥ 2 and every m × n complex matrix A that is not constant and satisfies σ₂(A) ≠ 0, the energy of A is at least σ₁(A) + (tr(AA*) − σ₁(A)²) / σ₂(A).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -501943,7 +502743,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_4": {
    "id": "A3609.claim_4",
@@ -501953,11 +502754,33 @@
    "label": "Hermitian singular values, pp. 1–2",
    "original": "Note that if $A\\in M_{n,n}$ is a Hermitian matrix with eigenvalues $\\mu_{1}\\left( A\\right) \\geq...\\geq\\mu_{n}\\left( A\\right) $, then the singular values of $A$ are the moduli of $\\mu_{i}\\left( A\\right) $ taken in descending order.",
    "plain": "对每个厄米矩阵，按降序列出的奇异值是其特征值绝对值的重排，保留重数。多重集相等处理重根和零特征值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "The paper states: \"Note that if A ∈ M_{n,n} is a Hermitian matrix with eigenvalues μ_1(A) ≥ ... ≥ μ_n(A), then the singular values of A are the moduli of μ_i(A) taken in descending order.\" Together with `Antitone (sv A)`, equality of multisets on `Fin n` faithfully captures that the singular values are the moduli of the eigenvalues in descending order.",
+     "readback": "For every natural number n and every n × n complex Hermitian matrix A, the singular values sv A : ℕ → ℝ are antitone, and the multiset of singular values (sv A i for i : Fin n) equals the multiset of absolute values of the eigenvalues of A.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -501971,7 +502794,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_5": {
    "id": "A3609.claim_5",
@@ -501981,11 +502805,33 @@
    "label": "Proof of Theorem 1, Rayleigh estimate, p. 3",
    "original": "Letting $\\mathbf{i}$ to be the all ones $m$-vector, Rayleigh's principle implies that $\\sigma_{1}^{2}\\left( A\\right) m\\geq\\left\\langle AA^{\\ast}\\mathbf{i},\\mathbf{i}\\right\\rangle ;$ hence, after some algebra, $\\sigma_{1}\\left( A\\right) \\geq\\left\\Vert A\\right\\Vert _{1}/\\sqrt{mn}.$",
    "plain": "对任意非负矩阵验证全一向量的 Rayleigh 估计，再用列和的柯西不等式推出首奇异值至少为矩阵元绝对值总和除以根号 mn。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "The paper states: \"Letting i to be the all ones m-vector, Rayleigh's principle implies that σ_1^2(A)m ≥ ⟨AA*i, i⟩; hence, after some algebra, σ_1(A) ≥ ‖A‖_1 / √(mn).\" Both inequalities, the positivity condition m > 0, and the nonnegativity of A match the printed proof step.",
+     "readback": "For all natural numbers m, n with 0 < m ≤ n and every m × n real nonnegative matrix A, letting x be the all-ones vector of length m, we have ⟨x, (AA*)x⟩ ≤ σ₁(A)² · m and ‖A‖₁ / √(mn) ≤ σ₁(A).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -501999,7 +502845,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_6": {
    "id": "A3609.claim_6",
@@ -502009,11 +502856,33 @@
    "label": "Proof of Theorem 1, trace estimate, p. 3",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad tr\\left( AA^{\\ast}\\right) =\\sum_{j=1}^{n}\\sum_{k=1}^{m}\\left\\vert a_{kj}\\right\\vert ^{2}=\\sum_{j=1}^{n}\\sum_{k=1}^{m}a_{kj}^{2}\\leq\\alpha \\sum_{j=1}^{n}\\sum_{k=1}^{m}a_{kj}=\\alpha\\left\\Vert A\\right\\Vert _{1},",
    "plain": "AA* 的迹等于全体矩阵元绝对值的平方和，也等于矩阵元平方和，进而不超过最大元乘矩阵元之和，即最大元乘文中的逐项一范数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "The paper states: \"tr(AA*) = \\sum_{j=1}^{n}\\sum_{k=1}^{m}|a_{kj}|^{2}=\\sum_{j=1}^{n}\\sum_{k=1}^{m}a_{kj}^{2}\\leq\\alpha\\sum_{j=1}^{n}\\sum_{k=1}^{m}a_{kj}=\\alpha\\|A\\|_{1}\". The Lean statement reproduces these equalities and the inequality under the theorem's nonnegativity and maximum-entry hypotheses; for a nonnegative matrix the entry sum is the mass.",
+     "readback": "For all positive m with m≤n, every real m×n nonnegative matrix A whose maximum entry is a, the real trace of AA* equals the sum of the squared absolute entries, this equals the sum of squared entries, that sum is at most a times the sum of entries, and a times that entry sum equals a times the mass defined as the sum of absolute entries.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502027,7 +502896,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_7": {
    "id": "A3609.claim_7",
@@ -502037,11 +502907,33 @@
    "label": "Proof of Theorem 1, AM–QM, p. 3",
    "original": "0<m\\le n,\\ A\\ge0.\\quad \\mathcal{E}\\left( A\\right) -\\sigma_{1}\\left( A\\right) \\leq\\sqrt{\\left( m-1\\right) \\sum_{i=2}^{n}\\sigma_{i}^{2}\\left( A\\right) }=\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -\\sigma_{1}^{2}\\left( A\\right) \\right) }.",
    "plain": "按印刷版把求和上限保留为 n。对 m 行 n 列矩阵，AA* 给出 m 个奇异值，补零到 n 后其和与平方和不变。均方根界里的因子仍为 m−1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "The paper states: \"\\mathcal{E}(A)-\\sigma_{1}(A)\\leq\\sqrt{(m-1)\\sum_{i=2}^{n}\\sigma_{i}^{2}(A)}=\\sqrt{(m-1)(tr(AA*)-\\sigma_{1}^{2}(A))}\". The Lean range from i+1 for i<n−1 reproduces the printed upper index n in one-based terms; singular values beyond the m nonzero ones are zero in the Lean convention, so the trace identity in the second equality is the printed one.",
+     "readback": "For all positive m with m≤n and every real nonnegative m×n matrix A, the energy minus the first singular value is at most the square root of (m−1) times the sum of squares of singular values with indices 1 through n−1 in zero-based indexing, and that quantity equals the square root of (m−1) times the trace of AA* minus the square of the first singular value.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502055,7 +502947,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_8": {
    "id": "A3609.claim_8",
@@ -502065,11 +502958,33 @@
    "label": "Proof of Theorem 1, decreasing function, p. 3",
    "original": "The function $x\\rightarrow x+\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -x^{2}\\right) }$ is decreasing if $\\sqrt{tr\\left( AA^{\\ast}\\right) /m}\\leq x\\leq\\sqrt{tr\\left( AA^{\\ast}\\right) };$",
    "plain": "记 T 为非负迹值。函数 x 加根号下 (m−1)(T−x²) 在从 √(T/m) 到 √T 的闭区间上严格递减。单点区间也包含在内。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "The paper states: \"The function x\\rightarrow x+\\sqrt{(m-1)(tr(AA*)-x^{2})} is decreasing if \\sqrt{tr(AA*)/m}\\leq x\\leq\\sqrt{tr(AA*)}\". Replacing tr(AA*) by the quantified nonnegative T gives exactly the displayed interval and strict decrease where the interval has two distinct points; the degenerate cases are vacuous for StrictAntiOn.",
+     "readback": "For every positive integer m and every nonnegative real T, the function x↦x+√((m−1)(T−x²)) is strictly antitone on the closed interval from √(T/m) to √T.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502083,7 +502998,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_9": {
    "id": "A3609.claim_9",
@@ -502093,11 +503009,33 @@
    "label": "Proof of Theorem 1, lower endpoint, p. 3",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1\\ge n\\alpha.\\quad we find that $\\sqrt{tr\\left( AA^{\\ast}\\right) /m}\\leq\\left\\Vert A\\right\\Vert _{1}/\\sqrt{mn}$",
    "plain": "在元素和至少为 nα 的前提下，元素和除以根号 mn 已进入递减区间的左端点或其右侧。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "The paper states: \"we find that \\sqrt{tr(AA*)/m}\\leq\\|A\\|_{1}/\\sqrt{mn}\", in the context of Theorem 1's hypothesis \\|A\\|_{1}\\geq n\\alpha. For the nonnegative matrices in the theorem the Lean mass is \\|A\\|_{1}, the denominator is positive because 0<m≤n, and no boundary case is altered.",
+     "readback": "For all positive m with m≤n, every real nonnegative m×n matrix A with maximum entry a, and assuming n·a is at most the sum of absolute entries of A, the square root of tr(AA*) divided by m is at most the entry mass divided by √(mn).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502111,7 +503049,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_10": {
    "id": "A3609.claim_10",
@@ -502121,11 +503060,33 @@
    "label": "Theorem 1, inequality (2), p. 2",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1\\ge n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\frac{\\left\\Vert A\\right\\Vert _{1}}{\\sqrt {mn}}+\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -\\frac{\\left\\Vert A\\right\\Vert _{1}^{2}}{mn}\\right) }.",
    "plain": "对任意正维数 m≤n 的非负实矩阵，α 为实际最大元素。若逐项一范数至少为 nα，则能量不超过所示的含迹上界。按正文处理 m=1，也包括零矩阵和阈值取等。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Matches Theorem 1: \"If m <= n, A is an m x n nonnegative matrix with maximum entry alpha, and ||A||_1 >= n alpha, then E(A) <= ||A||_1 / sqrt(mn) + sqrt((m - 1)(tr(AA^*) - ||A||_1^2 / (mn))).\" Requiring 0 < m ensures the matrix is nonempty so a maximum entry exists and avoids division by zero.",
+     "readback": "For all natural numbers 0 < m <= n, every nonnegative m x n real matrix A with maximum entry a, and ||A||_1 >= n * a, the energy of A is at most ||A||_1 / sqrt(m * n) + sqrt((m - 1) * (tr(A * A^H) - ||A||_1^2 / (m * n))).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502139,7 +503100,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_11": {
    "id": "A3609.claim_11",
@@ -502149,11 +503111,33 @@
    "label": "Remark (1), p. 4",
    "original": "\\textbf{Remarks} \\emph{(1)} The bound (2) may be refined using more sophisticated lower bounds on $\\sigma_{1}\\left( A\\right) $.",
    "plain": "在定理 1 前提下，任意介于原下界与首奇异值之间的更佳下界 x 都可代入同一递减函数。所得值仍控制能量，且不会变差。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Faithfully formalizes Remark (1): \"The bound (2) may be refined using more sophisticated lower bounds on sigma_1(A).\" Any lower bound x on sigma_1(A) = sv A 0 that is at least ||A||_1 / sqrt(mn) produces a valid upper bound on E(A) that is at least as sharp as (2).",
+     "readback": "For all 0 < m <= n, every nonnegative m x n real matrix A with maximum entry a and ||A||_1 >= n * a, and any real number x between ||A||_1 / sqrt(m * n) and sigma_1(A), the energy of A is at most envelope m (tr(A * A^H)) x, which in turn is at most envelope m (tr(A * A^H)) (||A||_1 / sqrt(m * n)).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502167,7 +503151,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_12": {
    "id": "A3609.claim_12",
@@ -502177,11 +503162,33 @@
    "label": "Proof of Theorem 2, dense case, p. 4",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1\\ge n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\frac{\\left\\Vert A\\right\\Vert _{1}}{\\sqrt {mn}}+\\sqrt{\\left( m-1\\right) \\left( \\alpha\\left\\Vert A\\right\\Vert _{1}-\\frac{\\left\\Vert A\\right\\Vert _{1}^{2}}{mn}\\right) }.",
    "plain": "在稠密分支，将定理 1 的迹替换为 α 乘元素和，得到只依赖维数、最大元和元素和的上界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Matches the dense case in the proof of Theorem 2: \"If ||A||_1 >= n alpha, then Theorem 1 and tr(AA^*) <= alpha ||A||_1 imply that E(A) <= ||A||_1 / sqrt(mn) + sqrt((m - 1)(alpha ||A||_1 - ||A||_1^2 / (mn))).\"",
+     "readback": "For all 0 < m <= n and every nonnegative m x n real matrix A with maximum entry a satisfying ||A||_1 >= n * a, the energy of A is at most ||A||_1 / sqrt(m * n) + sqrt((m - 1) * (a * ||A||_1 - ||A||_1^2 / (m * n))).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502195,7 +503202,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_13": {
    "id": "A3609.claim_13",
@@ -502205,11 +503213,33 @@
    "label": "Proof of Theorem 2, maximum of the right-hand side, p. 4",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1\\ge n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\frac{\\left\\Vert A\\right\\Vert _{1}}{\\sqrt {mn}}+\\sqrt{\\left( m-1\\right) \\left( \\alpha\\left\\Vert A\\right\\Vert _{1}-\\frac{\\left\\Vert A\\right\\Vert _{1}^{2}}{mn}\\right) }. The right-hand side is maximal for $\\left\\Vert A\\right\\Vert _{1}=\\left( m+\\sqrt{m}\\right) \\alpha n/2$",
    "plain": "把上界视为元素和 s 在闭区间 [nα,mnα] 上的函数。证明原文给出的点 (m+√m)αn/2 属于该区间，函数在那里取到式 (3) 右端，且支配区间中所有取值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Matches the proof of Theorem 2: \"The right-hand side is maximal for ||A||_1 = (m + sqrt(m)) alpha n / 2 and inequality (3) follows.\" Both the maximality over [na, mna] and the equality with the right-hand side of (3) are accurately captured.",
+     "readback": "For all 0 < m <= n and a >= 0, the point ((m + sqrt(m)) * a * n) / 2 lies in [n * a, a * m * n], the function linBound m n a evaluated at this point equals a * ((m + sqrt(m)) * sqrt(n)) / 2, and for all s in [n * a, a * m * n], linBound m n a s is at most its value at this point.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502223,7 +503253,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_14": {
    "id": "A3609.claim_14",
@@ -502233,11 +503264,33 @@
    "label": "Abstract, two-step upper bound, p. 1",
    "original": "2\\le m\\le n,\\ A\\ge0,\\ \\alpha=\\max a_{ij},\\ \\|A\\|_1\\ge n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\frac{\\left\\Vert A\\right\\Vert _{1}}{\\sqrt {mn}}+\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -\\frac{\\left\\Vert A\\right\\Vert _{1}^{2}}{mn}\\right) }\\leq\\alpha\\frac{\\sqrt {n}\\left( m+\\sqrt{m}\\right) }{2}.",
    "plain": "按摘要给出的 m≥2 同时验证整个上界链，尤其是含实际迹的中间表达式不超过绝对上界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Matches the abstract's two-step inequality: \"Let 2 <= m <= n, A be an m x n nonnegative matrix with maximum entry alpha, and ||A||_1 >= n alpha. ... we prove that E(A) <= ||A||_1 / sqrt(mn) + sqrt((m - 1)(tr(AA^*) - ||A||_1^2 / (mn))) <= alpha * sqrt(n) * (m + sqrt(m)) / 2.\"",
+     "readback": "For all natural numbers 2 <= m <= n and every nonnegative m x n real matrix A with maximum entry a satisfying ||A||_1 >= n * a, letting B = ||A||_1 / sqrt(m * n) + sqrt((m - 1) * (tr(A * A^H) - ||A||_1^2 / (m * n))), we have E(A) <= B and B <= a * ((m + sqrt(m)) * sqrt(n)) / 2.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502251,7 +503304,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_15": {
    "id": "A3609.claim_15",
@@ -502261,11 +503315,33 @@
    "label": "Proof of Theorem 2, sparse case, p. 4",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1<n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\sqrt{mtr\\left( AA^{\\ast}\\right) }\\leq \\sqrt{m\\alpha\\left\\Vert A\\right\\Vert _{1}}\\leq\\sqrt{mn}\\alpha\\leq\\alpha \\frac{\\left( m+\\sqrt{m}\\right) \\sqrt{n}}{2},",
    "plain": "元素和严格小于 nα 时依次证明四段不等式，包括全谱均方根估计、迹估计和最后两个显式比较。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "The paper writes: \"If $\\left\\Vert A\\right\\Vert _{1}<n\\alpha,$ we see that $\\mathcal{E}(A)\\leq\\sqrt{m tr(AA^{\\ast})}\\leq\\sqrt{m\\alpha\\left\\Vert A\\right\\Vert _{1}}\\leq\\sqrt{mn}\\alpha\\leq\\alpha\\frac{(m+\\sqrt{m})\\sqrt{n}}{2}$\". The Lean keeps the strict sparse-case hypothesis mass A < n·a, the nonnegativity and attained-maximum hypotheses of Theorem 2, and every link of the chain with the same non-strict signs and the same constants. The extra 0 < m is implicit (a maximum entry must exist) and is exactly what makes the last step √m ≤ m valid; all sqrt arguments are nonnegative, so no junk values arise.",
+     "readback": "For all naturals m,n with 0 < m and m ≤ n, every real m×n matrix A with all entries ≥ 0 whose maximum entry is a (a bounds all entries and is attained), and with entry-sum ‖A‖₁ strictly less than n·a, the four-step chain holds: E(A) ≤ √(m·tr(AA*)), √(m·tr(AA*)) ≤ √(m·a·‖A‖₁), √(m·a·‖A‖₁) ≤ √(mn)·a, and √(mn)·a ≤ a(m+√m)√n/2, where E is the sum of the m singular values.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502279,7 +503355,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_16": {
    "id": "A3609.claim_16",
@@ -502289,11 +503366,33 @@
    "label": "Theorem 2, inequality (3), p. 2",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\mathcal{E}\\left( A\\right) \\leq\\alpha\\frac{\\left( m+\\sqrt{m}\\right) \\sqrt{n}}{2}.",
    "plain": "对所有正维数 m≤n 的非负矩阵，能量至多为 α(m+√m)√n/2。本条不要求元素和达到稠密阈值，α 为矩阵实际最大元。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Printed: \"If $m\\leq n$ and $A$ is an $m\\times n$ nonnegative matrix with maximum entry $\\alpha,$ then, $\\mathcal{E}(A)\\leq\\alpha\\frac{(m+\\sqrt{m})\\sqrt{n}}{2}$\". The Lean has exactly these hypotheses (nonnegativity, m ≤ n, maximum entry realised) and exactly this right-hand side; restricting to ℝ is forced by nonnegativity, and 0 < m is implicit in the existence of a maximum entry. No ‖A‖₁ ≥ nα hypothesis is added, correctly matching Theorem 2 rather than Theorem 1.",
+     "readback": "For all naturals m,n with 0 < m and m ≤ n, every real m×n matrix A with nonnegative entries and maximum entry a (a is an upper bound for all entries and is attained by some entry) has energy — the sum of its m singular values — at most a·((m+√m)·√n)/2.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502307,7 +503406,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_17": {
    "id": "A3609.claim_17",
@@ -502317,11 +503417,33 @@
    "label": "Koolen–Moulton inequalities (1), p. 2",
    "original": "G\\text{ of order }n\\text{ and size } m\\ge n/2.\\quad \\mathcal{E}\\left( G\\right) \\leq2m/n+\\sqrt{\\left( n-1\\right) \\left( 2m-\\left( 2m/n\\right) ^{2}\\right) }\\leq\\left( n/2\\right) \\left( 1+\\sqrt{n}\\right) .",
    "plain": "原文引用的结果。对 n 个顶点、m 条边的任意有限简单图，在 2m≥n 时验证两个不等式。能量取邻接矩阵的能量，m 是无向边数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Printed: \"sharp inequalities for a graph $G$ of order $n$ and size $m\\geq n/2,$ $\\mathcal{E}(G)\\leq 2m/n+\\sqrt{(n-1)(2m-(2m/n)^{2})}\\leq(n/2)(1+\\sqrt{n})$\". The Lean uses edgeFinset.card as the size, the non-strict hypothesis n/2 ≤ m, and both non-strict inequalities with identical constants; n > 0 only excludes the meaningless n = 0 division. Since AA* = A² for a real symmetric adjacency matrix, the sum of the sv's is indeed the graph energy, and the radical is nonnegative because 2m ≤ n(n−1).",
+     "readback": "For every n > 0, every simple graph G on Fin n and every natural m equal to the number of edges of G with n/2 ≤ m (as reals), the energy of the real adjacency matrix (sum of its singular values, i.e. of the absolute eigenvalues) is at most B = 2m/n + √((n−1)(2m − (2m/n)²)), and B is at most (n/2)(1+√n).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502335,7 +503457,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_18": {
    "id": "A3609.claim_18",
@@ -502345,11 +503468,33 @@
    "label": "Random graph model and independence, p. 3",
    "original": "the adjacency matrix of a graph, this inequality is tight up to a factor of $2$ for almost all graphs. To see this, recall that the adjacency matrix $A\\left( n,1/2\\right) $ of the random graph $G\\left( n,1/2\\right) $ is a symmetric matrix with zero diagonal, whose entries $a_{ij}$ are independent random variables",
    "plain": "在严格上三角的所有布尔赋值上取均匀分布。邻接阵对称、对角元为零。用任意逐坐标实函数的乘积期望分解表述上三角独立性和各边等概率，graphEquiv 给出到所有标号图的双射。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Printed: \"the adjacency matrix $A(n,1/2)$ of the random graph $G(n,1/2)$ is a symmetric matrix with zero diagonal, whose entries $a_{ij}$ are independent random variables\" for 1 ≤ i < j ≤ n. The Lean builds exactly G(n,1/2) (one fair coin per unordered pair, symmetric adjacency, zero diagonal) and encodes independence plus the 1/2 marginals by the product-expectation factorisation over all upper-triangular pairs. The toss space is finite, so every f is measurable and integrable and no hidden side condition is needed; the statement is true and matches the printed model.",
+     "readback": "For every n, every toss configuration w of independent fair bits indexed by the upper-triangular pairs gives a symmetric real adjacency matrix with zero diagonal, and for every family of functions f indexed by those pairs, the expectation over the uniform toss space of the product ∏_e f_e(a_e) equals ∏_e (f_e(1)+f_e(0))/2, i.e. the upper-triangular entries are independent Bernoulli(1/2) variables.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502363,7 +503508,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_19": {
    "id": "A3609.claim_19",
@@ -502373,11 +503519,33 @@
    "label": "Bernoulli first moment and variance as printed, p. 3",
    "original": "A=A(n,1/2),\\quad 1\\le i<j\\le n.\\quad E(a_{ij})=1/2,\\quad Var(a_{ij}^{2})=1/4=\\sigma^2.",
    "plain": "原文写的是矩阵元平方的方差。用有限均匀期望验证均值 1/2 和该方差 1/4，对所有严格上三角坐标成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Printed: \"whose entries $a_{ij}$ are independent random variables with $E(a_{ij})=1/2,$ $Var(a_{ij}^{2})=1/4=\\sigma^{2}$ ... for all $1\\leq i<j\\leq n$\". The Lean deliberately keeps the printed square inside the variance (Var(a²), not the silently corrected Var(a)), and this is also numerically true because a ∈ {0,1} gives a² = a, so both the mean 1/2 and the value 1/4 hold. The quantifier range i < j over Fin n matches 1 ≤ i < j ≤ n, and no division or truncation pitfalls occur.",
+     "readback": "For every n and all i < j in Fin n, the expectation of the (i,j) adjacency entry over the uniform toss space is 1/2, and the variance of the square of that entry, computed as 𝔼[(a² − 𝔼[a²])²], equals 1/4.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502391,7 +503559,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_20": {
    "id": "A3609.claim_20",
@@ -502401,11 +503570,33 @@
    "label": "Even moments as printed, p. 3",
    "original": "A=A(n,1/2),\\quad 1\\le i<j\\le n.\\quad E(a_{ij}^{2k})=1/4^{k}\\quad(k\\ge1).",
    "plain": "原文 aᵢⱼ 是零一邻接矩阵元，偶次幂内未减去均值。保留全部 n、i、j、k 的量词。取两个顶点和 k=1，平方的均值为 1/2，右边为 1/4。中心化后是另一条式子。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "The paper prints \"E(a_{ij}^{2k}) = 1/4^{k} for all 1≤i<j≤n, k≥1\", and the Lean keeps exactly that right-hand side (1/(4:ℝ)^k), the same index range i<j and the same k≥1. The toss model gives independent 0/1 entries with mean 1/2, matching \"E(a_{ij})=1/2\", so the true even moment is 1/2 and the printed 1/4^k is an evident misprint; the Lean deliberately does NOT correct it, which is what the as-printed rule requires. No division or truncated subtraction is involved (4^k > 0), and the statement is non-vacuous for n ≥ 2.",
+     "readback": "For every natural number n, every pair of vertices i < j in Fin n, and every natural k with 1 ≤ k, the uniform average over all Boolean edge-toss configurations w on the ordered pairs of Fin n of the (i,j) adjacency entry raised to the power 2k equals 1/4^k.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "refute_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -502419,7 +503610,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z",
+   "severity": "实质性"
   },
   "A3609.claim_21": {
    "id": "A3609.claim_21",
@@ -502429,11 +503622,33 @@
    "label": "Füredi–Komlós consequence, p. 3",
    "original": "with probability tending to 1, \\sigma_{1}\\left( G\\left( n,1/2\\right) \\right) & =\\left( 1/2+o\\left( 1\\right) \\right) n,\\text{ }\\\\ \\sigma_{2}\\left( G\\left( n,1/2\\right) \\right) & <\\left( 2\\sigma +o\\left( 1\\right) \\right) n^{1/2}=\\left( 1+o\\left( 1\\right) \\right) n^{1/2}.",
    "plain": "第一奇异值除以 n 依概率趋于 1/2。对每个正 ε，第二奇异值严格小于 (1+ε)√n 的概率趋于一。此处 2σ=1。typical 按每个 n 的失败比例趋于零定义。证明用随机符号矩阵高阶矩和秩一扰动。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Printed: \"σ_1(G(n,1/2)) = (1/2+o(1))n\" and \"σ_2(G(n,1/2)) < (2σ+o(1))n^{1/2} = (1+o(1))n^{1/2}\" with σ² = 1/4, so 2σ = 1 and the Lean's (1+ε)√n is the printed constant. The o(1) is rendered in the standard way (limit in probability for σ_1/n, and ∀ε>0 eventually for the strict upper bound on σ_2), and the strict '<' is preserved. The filter 'typical' is proper (miss of ∅ is 1), so the assertion is not vacuous; the n = 0 junk quotient is irrelevant since the filter is eventually along atTop in n.",
+     "readback": "Along the 'probability tending to 1' filter on pairs (n, toss), the largest singular value of the random adjacency matrix divided by n converges to 1/2, and separately for every real ε > 0 it eventually holds (with probability tending to 1) that the second largest singular value is strictly less than (1+ε)·√n.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502447,7 +503662,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_22": {
    "id": "A3609.claim_22",
@@ -502457,11 +503673,33 @@
    "label": "Random graph upper and lower estimates from (1) and (4), p. 3",
    "original": "\\left( 1/2+o\\left( 1\\right) \\right) n^{3/2}>\\mathcal{E}\\left( G\\right) >\\left( 1/2+o\\left( 1\\right) \\right) n+\\frac{\\left( 1/4+o\\left( 1\\right) \\right) n^{2}}{\\left( 1+o\\left( 1\\right) \\right) n^{1/2} }=\\left( 1/4+o\\left( 1\\right) \\right) n^{3/2} for almost all graphs G.",
    "plain": "对任意正 ε，以趋于一的概率，能量小于 (1/2+ε)n√n，大于把下界分母放大为 (1+ε)√n 后的值，后者又大于 (1/4−ε)n√n。保留中间式分子和首奇异值的精确值，二者的渐近式分别由 residual_limit、top_limit 给出。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Printed: \"(1/2+o(1))n^{3/2} > E(G) > (1/2+o(1))n + ((1/4+o(1))n²)/((1+o(1))n^{1/2}) = (1/4+o(1))n^{3/2} for almost all graphs G\". The Lean keeps both strict inequalities and instantiates the o(1)'s with ±ε in the direction each bound needs; the middle term uses the exact σ_1 and tr(AA*)−σ_1², which are precisely the quantities the paper writes as (1/2+o(1))n and (1/4+o(1))n², and (1+ε)√n for the σ_2 estimate, so the chain is the same statement made rigorous. Denominators are (1+ε)√n with ε>0 and the filter is eventually in n, so no 0-division default is used.",
+     "readback": "For every real ε > 0, with probability tending to 1 the random graph's energy is strictly below (1/2+ε)n^{3/2}, and (1/4−ε)n^{3/2} is strictly below σ_1 + (tr(AA*)−σ_1²)/((1+ε)√n), which in turn is strictly below the energy.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502475,7 +503713,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_23": {
    "id": "A3609.claim_23",
@@ -502485,11 +503724,33 @@
    "label": "Semicircle integral evaluation, p. 3",
    "original": "\\frac{2}{\\pi}\\int_{-1}^{1}|x|\\sqrt{1-x^2}\\,dx=\\frac4{3\\pi}.",
    "plain": "直接计算区间积分并验证半圆密度一阶绝对矩的精确常数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "The paper writes \"n(2/π ∫_{-1}^{1}|x|√(1−x²)dx + o(1)) = (4/(3π)+o(1))n\", whose constant part is exactly this identity. The integral is 2/3, so (2/π)(2/3) = 4/(3π); the integrand, the symmetric limits −1..1 and the factor 2/π are all reproduced, with no quantifiers or hypotheses to distort. π ≠ 0, so no junk division occurs.",
+     "readback": "The number (2/π) times the interval integral of |x|·√(1−x²) from −1 to 1 equals 4/(3π).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502503,7 +503764,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_24": {
    "id": "A3609.claim_24",
@@ -502513,11 +503775,33 @@
    "label": "Wigner semicircle implication for A(n,1/2), p. 3",
    "original": "\\mathcal{E}\\left( A\\left( n,1/2\\right) \\right) n^{-1/2}=n\\left( \\frac {2}{\\pi}\\int_{-1}^{1}\\left\\vert x\\right\\vert \\sqrt{1-x^{2}}dx+o\\left( 1\\right) \\right) =\\left( \\frac{4}{3\\pi}+o\\left( 1\\right) \\right) n,",
    "plain": "能量先除以 √n 再除以 n，依概率趋向所示积分值，亦即能量除以 n√n 趋向 4/(3π)。通过矩收敛、高概率谱界、半圆积分和多项式一致逼近证明，保留从中心化矩阵到邻接阵的误差项。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Printed: \"E(A(n,1/2))n^{-1/2} = n(2/π ∫_{-1}^{1}|x|√(1-x²)dx + o(1)) = (4/(3π)+o(1))n\". Dividing by n turns this into E·n^{-3/2} → (2/π)∫ and E/n^{3/2} → 4/(3π), which is exactly the two conjuncts (energy/√n/n and energy/(n·√n)). The o(1) is read as convergence in probability, consistent with the surrounding 'with probability tending to 1' statements; the n = 0 quotients are irrelevant because the filter is eventually along atTop.",
+     "readback": "Along the probability-tending-to-1 filter, the random adjacency energy divided by √n and then by n converges to (2/π)∫_{-1}^{1}|x|√(1−x²)dx, and the energy divided by n·√n converges to 4/(3π).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502531,7 +503815,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_25": {
    "id": "A3609.claim_25",
@@ -502541,11 +503826,33 @@
    "label": "Almost-all-graphs energy asymptotic, abstract and p. 3",
    "original": "\\mathcal{E}\\left( G\\right) =\\left( \\frac{4}{3\\pi}+o\\left( 1\\right) \\right) n^{3/2} for almost all graphs G.",
    "plain": "在全部 n 顶点标号简单图上，对任意正 ε，使归一化能量和 4/(3π) 相差小于 ε 的图所占比例趋于一。graphFrac 直接用两个图集的基数计算比例。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "Abstract and p. 3 both print \"E(G) = (4/(3π)+o(1))n^{3/2} for almost all graphs G\", and 'for all ε>0 the proportion of graphs within ε of the constant tends to 1' is the standard faithful rendering of that asymptotic for almost all graphs. The constant 4/(3π), the normalisation n^{3/2} = n·√n and the strict '<ε' are unchanged; the 0<n guard only removes the n=0 division default and does not affect the atTop limit, and the denominator Fintype.card (SimpleGraph (Fin n)) is always positive. Energy sums all n singular values, so it is independent of the ordering convention.",
+     "readback": "For every real ε > 0, the fraction of all labelled simple graphs on the vertex set Fin n whose energy satisfies |E(G)/n^{3/2} − 4/(3π)| < ε (with the harmless extra guard n > 0) tends to 1 as n → ∞.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502559,7 +503866,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_26": {
    "id": "A3609.claim_26",
@@ -502569,11 +503877,33 @@
    "label": "Factor of two for almost all graphs, p. 3",
    "original": "If $A$ is the adjacency matrix of a graph, this inequality is tight up to a factor of $2$ for almost all graphs. \\mathcal{E}\\left( A\\right) \\geq\\sigma_{1}\\left( A\\right) +\\frac{tr\\left( AA^{\\ast}\\right) -\\sigma_{1}^{2}\\left( A\\right) }{\\sigma_{2}\\left( A\\right) }.",
    "plain": "所有标号简单图中，第二奇异值严格为正、式 (4) 的右端不超过能量、且能量不超过右端两倍的图所占比例趋于一。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "The paper states: \"If A is the adjacency matrix of a graph, this inequality is tight up to a factor of 2 for almost all graphs.\" Interpreting tightness up to a factor of 2 as L ≤ E(G) ≤ 2L with σ₂(A) > 0 for a fraction of n-vertex graphs tending to 1 faithfully formalises this statement.",
+     "readback": "As n → ∞, the fraction of simple graphs G on Fin n whose adjacency matrix A satisfies σ₂(A) > 0 and L ≤ E(G) ≤ 2L (where L is the lower bound σ₁(A) + (tr(AA*) − σ₁(A)²) / σ₂(A) from (4)) converges to 1.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502587,7 +503917,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_29": {
    "id": "A3609.claim_29",
@@ -502597,11 +503928,33 @@
    "label": "Koolen–Moulton conjecture quoted in the introduction, p. 2",
    "original": "Moreover, Koolen and Moulton conjectured that for every $\\varepsilon>0$, for almost all $n\\geq1,$ there exists a graph $G$ with $\\mathcal{E}\\left( G\\right) \\geq\\left( 1-\\varepsilon\\right) \\left( n/2\\right) \\left( 1+\\sqrt{n}\\right) $.",
    "plain": "这是引言转述的猜想。按所有充分大的整数 n 解读。对每个正 ε，所有充分大的阶数都存在图达到给定的相对下界。补充证明用对称 Hadamard 矩阵的乘积构造和添孤立点。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "The paper states: \"Moreover, Koolen and Moulton conjectured that for every ε > 0, for almost all n ≥ 1, there exists a graph G with E(G) ≥ (1 - ε)(n/2)(1 + √n).\" Using `∀ᶠ n in atTop` for \"almost all n ≥ 1\" and `SimpleGraph (Fin n)` matches the printed conjecture.",
+     "readback": "For every real ε > 0, for all sufficiently large natural numbers n, there exists a simple graph G on Fin n such that (1 − ε)(n / 2)(1 + √n) ≤ E(G).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502615,7 +503968,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3609.claim_30": {
    "id": "A3609.claim_30",
@@ -502625,11 +503979,33 @@
    "label": "Sharpness of the two bounds in (1), p. 2",
    "original": "the following sharp inequalities for a graph $G$ of order $n$ and size $m\\geq n/2$, \\mathcal{E}\\left( G\\right) \\leq2m/n+\\sqrt{\\left( n-1\\right) \\left( 2m-\\left( 2m/n\\right) ^{2}\\right) }\\leq\\left( n/2\\right) \\left( 1+\\sqrt{n}\\right) .",
    "plain": "把 sharp 读为两道乘法界在任意大的阶数范围内均无法用一致的小于一的因子改进。对每个下限 N，在所有阶 n≥N、n>0 且边数至少 n/2 的图上，两处最佳统一常数均为 1。辅助引理 sharp_tail 给出每个正误差下、所有充分大阶数上的渐近逼近，单个取等例不用于证明最优性。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3609,
+     "verdict": "ok",
+     "note": "The paper states: \"In particular, Koolen and Moulton [KoMo01] proved the following sharp inequalities for a graph G of order n and size m ≥ n/2, E(G) ≤ 2m/n + √((n-1)(2m-(2m/n)^2)) ≤ (n/2)(1+√n).\" Expressing sharpness of both inequalities via `IsLeast ... 1` uniformly over all tails N ≤ n faithfully captures the printed claim.",
+     "readback": "For every natural number N, 1 is the least real constant c such that E(G) ≤ c · kmMiddle n m holds for all n ≥ max(1, N) and all simple graphs G on Fin n with m ≥ n/2 edges, and likewise 1 is the least real constant c such that kmMiddle n m ≤ c · kmUpper n holds over the same range.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3609,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3609",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502643,7 +504019,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_1": {
    "id": "A3613.claim_1",
@@ -502653,11 +504030,33 @@
    "label": "Lemma (unnumbered, Section 2, pp. 2–3)",
    "original": "For any graph $G$ (not necessarily regular), there exists a size-preserving bijection between $\\c I(G) \\x \\c I(G)$ and $\\c J(G)$.",
    "plain": "任意有限简单无向图。每个子集以顶点到 Bool 的示性函数表示。PairI 表示两个独立集的有序对，PairJ 还原 J 的两个条件，即两集之间没有边，且并集的诱导子图可二染色。证明给出保留两集基数之和的双射。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Paper: \"For any graph G (not necessarily regular), there exists a size-preserving bijection between $\\c I(G) \\x \\c I(G)$ and $\\c J(G)$.\" Apart/Stable/BipOn/joinSet reproduce 'independent from', 'independent', and 'G[A∪B] bipartite' exactly, and size2 = |A|+|B| matches the paper's definition of size (not |A∪B|). Finiteness is the paper's global convention (\"Let G be a (simple, finite, undirected) graph\"), so the Fintype restriction is faithful; no regularity is assumed, as printed.",
+     "readback": "For every finite type V and every simple graph G on V, there is a bijection (an Equiv of subtypes) between the set of pairs (A,B) of vertex-subsets that are each independent in G and the set of pairs (A,B) with A independent from B and G[A∪B] bipartite, and this bijection preserves the size |A|+|B| (computed as the sum of the two indicator-cardinalities).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502671,7 +504070,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_2": {
    "id": "A3613.claim_2",
@@ -502681,11 +504081,33 @@
    "label": "Section 2, involution on K(G), p. 3",
    "original": "Let $\\c K(G)$ be the set of pairs $(A, B)$ of subsets of $V(G)$ such that $G[A\\cup B]$ is bipartite. Note that $\\c I(G) \\x \\c I(G) \\subset K(G)$ and $\\c J(G) \\subset \\c K(G)$. We construct a size-preserving involution of $\\c K(G)$ as follows. For any $(A, B) \\in \\c K$, let $W_1 \\cup W_2$ be the chosen bipartition of $W = A \\cup B$. Then let the involution send $(A, B)$ to \\[ ((A \\cap W_1) \\cup (B \\cap W_2), (A \\cap W_2) \\cup (B \\cap W_1)). It is easy to check that this is a size-preserving involution of $\\c K(G)$ that maps $\\c I(G) \\x \\c I(G)$ to $\\c J(G)$ and vice-versa.",
    "plain": "按并集固定一份二染色。在第二色上交换两个集的成员资格。证明 I×I 属于 K，此映射在 K 上封闭、自逆、保大小，且将 I×I 与 J 互换。J 包含于 K 已写在定义里。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "The proof states \"It is easy to check that this is a size-preserving involution of $\\c K(G)$ that maps $\\c I(G) \\x \\c I(G)$ to $\\c J(G)$ and vice-versa\", preceded by \"$\\c I(G) \\x \\c I(G) \\subset K(G)$\". The Lean's Apart/Stable/BipOn/PairJ match the printed definitions of \"independent from\", 𝒥 (apart plus bipartite union) and 𝒦 (bipartite union), size is |A|+|B| as defined, and the colouring is chosen once per union set so the double swap really returns p. Exchanging the roles of W_1 and W_2 in flipOn is only a relabelling of the chosen bipartition, not a change of the printed statement.",
+     "readback": "For every finite graph G (no regularity assumed) and every pair p = (A,B) of vertex-subset indicators: if both A and B are independent then G[A∪B] is bipartite; and whenever G[A∪B] is bipartite, the swap map built from the chosen 2-colouring of A∪B produces a pair whose union is still bipartite, is an involution (applying it twice returns p), preserves |A|+|B|, and satisfies both equivalences: (A,B) ∈ ℐ×ℐ iff swap(A,B) ∈ 𝒥, and (A,B) ∈ 𝒥 iff swap(A,B) ∈ ℐ×ℐ.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502699,7 +504121,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_3": {
    "id": "A3613.claim_3",
@@ -502709,11 +504132,33 @@
    "label": "Section 2, bipartite double cover, p. 3",
    "original": "This is the bipartite graph with vertices $(v, i)$, where $v \\in V(G)$ and $i \\in \\{0, 1\\}$, and an edge between $(v, 0)$ and $(w, 1)$ whenever $vw$ is an edge in $G$. Then, independent sets in $G \\x K_2$ correspond to pairs $(A,B)$ of subsets of $V(G)$ such that $A$ is independent from $B$. When $G$ is a $d$-regular graph, so is $G \\x K_2$.",
    "plain": "用两个 V 的不交和表示两层，每条原边产生两条跨层边。顶点数翻倍、二部性和正则度保持分别核查。任意子集都拆成一对集合，独立的充要条件是这一对之间没有边，大小相加。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "The paper defines G × K_2 as the bipartite graph with vertices (v, i) for v ∈ V(G), i ∈ {0,1} and edges between (v, 0) and (w, 1) whenever vw ∈ E(G), noting: \"Then, independent sets in G × K_2 correspond to pairs (A,B) of subsets of V(G) such that A is independent from B\" and \"When G is a d-regular graph, so is G × K_2.\" The Lean claim faithfully captures all of these properties including vertex count and size preservation.",
+     "readback": "For any finite type V and simple graph G on V, the bipartite double cover cover G has bipartition lr V V, has 2 * |V| vertices, is d-regular whenever G is d-regular, and admits a bijection e between subsets of V ⊕ V and pairs of subsets of V such that a subset f is independent in cover G iff (e f).1 is apart from (e f).2 in G, and |f| = |(e f).1| + |(e f).2|.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502727,7 +504172,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_4": {
    "id": "A3613.claim_4",
@@ -502737,11 +504183,33 @@
    "label": "Equation (4), p. 3",
    "original": "\\lambda\\ge0,\\quad P(\\lambda, G \\x K_2) = \\hspace{-1em} \\sum_{I \\in \\c I(G \\x K_2)} \\hspace{-1em} \\lambda^{\\abs{I}} = \\hspace{-1.5em} \\sum_{\\substack{A, B \\subset V(G) \\\\ A \\text{ indep.~from } B}} \\hspace{-1.5em} \\lambda^{\\abs{A} + \\abs{B}} \\geq \\hspace{-1em} \\sum_{(A,B) \\in \\c J(G)} \\hspace{-1em} \\lambda^{\\abs{A} + \\abs{B}} = \\hspace{-1em} \\sum_{A, B \\in \\c I(G)} \\hspace{-1em} \\lambda^{\\abs{A} + \\abs{B}} = P(\\lambda, G)^2,",
    "plain": "任意有限图及非负活动。poly 是所有独立集的权重和，psum 以两集合的大小之和为指数。完整保留式中两端、每个中间求和及其相邻的等号或不等号，按引理用同一对合换元。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "The paper states in (4): \"Hence for any λ ≥ 0, P(λ, G × K_2) = ∑_{I ∈ I(G × K_2)} λ^{|I|} = ∑_{A,B ⊂ V(G), A indep. from B} λ^{|A|+|B|} ≥ ∑_{(A,B) ∈ J(G)} λ^{|A|+|B|} = ∑_{A,B ∈ I(G)} λ^{|A|+|B|} = P(λ, G)^2.\" Every equality and inequality in the chain matches the Lean proposition.",
+     "readback": "For any finite type V, simple graph G on V, and real z ≥ 0, the independence polynomial of cover G at z equals the weighted sum over pairs (A, B) with A independent from B, which is at least the weighted sum over PairJ G, which equals the weighted sum over PairI G, which equals P(z, G)^2, and hence P(z, G)^2 ≤ P(z, cover G).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502755,7 +504223,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_6": {
    "id": "A3613.claim_6",
@@ -502765,11 +504234,33 @@
    "label": "Equation (10), p. 4",
    "original": "It was shown in \\cite{GT} that for any $d$-regular, $N$-vertex bipartite $G$, any graph $H$, and any system $\\Lambda$ of positive activities on $V(H)$, we have, generalizing \\eqref{eq:hom} \\begin{equation} \\label{eq:hom-weighted} Z^\\Lambda(G, H) \\leq \\(Z^\\Lambda(K_{d,d}, H)\\)^{N/2d}. \\end{equation}",
    "plain": "任意有限 d 正则二部简单图，d 正。H 为允许自环的有限无向图，a 是任意正活动。Z 对所有映射求和，非同态的贡献是零，同态贡献为各顶点活动之积。证明从双加权式令两侧权重相同得到。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "The paper states: \"It was shown in [GT] that for any d-regular, N-vertex bipartite G, any graph H, and any system Λ of positive activities on V(H), we have, generalizing (9), Z^Λ(G, H) ≤ (Z^Λ(K_{d,d}, H))^{N/2d}.\" Requiring 0 < d avoids division by zero in N/(2d), and H is not required to be loopless, matching \"possibly with self-loops\".",
+     "readback": "For any finite types V and C, bipartite simple graph G on V, d > 0 such that G is d-regular, symmetric relation H on C (possibly with self-loops), and positive activity function a : C → ℝ, Z^a(G, H) ≤ Z^a(K_{d,d}, H)^{|V| / (2d)}.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502783,7 +504274,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_7": {
    "id": "A3613.claim_7",
@@ -502793,11 +504285,33 @@
    "label": "Equation (9), p. 4",
    "original": "Galvin and Tetali \\cite{GT} generalized Kahn's result and showed that for any $d$-regular, $N$-vertex bipartite graph $G$, and any graph $H$ (possibly with self-loops), \\begin{equation} \\label{eq:hom} \\abs{\\Hom(G, H)} \\leq \\abs{\\Hom(K_{d,d}, H)}^{N/2d}, \\end{equation}",
    "plain": "任意有限 d 正则二部简单图与允许自环的有限无向目标图，d 正。homCount 是保持邻接的映射总数，由式 (10) 的活动全为 1 得出。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "The paper states: \"for any $d$-regular, $N$-vertex bipartite graph $G$, and any graph $H$ (possibly with self-loops), $\\abs{\\Hom(G, H)} \\leq \\abs{\\Hom(K_{d,d}, H)}^{N/2d}$\". The Lean proposition faithfully formalises this inequality with `IsHom`, `homCount`, `completeB d` for $K_{d,d}$, and a symmetric relation `H : C → C → Prop` allowing self-loops, while requiring `0 < d` to avoid division by zero in `|V| / (2*d)`.",
+     "readback": "For all finite types V and C, every bipartite simple graph G on V, every positive natural number d such that G is d-regular, and every symmetric binary relation H on C (representing a finite graph possibly with self-loops), the number of graph homomorphisms from G to H is at most the number of graph homomorphisms from K_{d,d} to H raised to the power |V| / (2d).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502811,7 +504325,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_8": {
    "id": "A3613.claim_8",
@@ -502821,11 +504336,33 @@
    "label": "Section 3, independent sets as homomorphisms, p. 4",
    "original": "Graph homomorphisms generalize the notion of independent sets, since we can take $H$ to be the graph $K_2$ with a self-loop adjoined to one vertex.",
    "plain": "目标有两个相邻顶点，只有 false 带自环。顶点取 true 代表被选中。逐映射给出同态与独立集的充要条件，并证明两个计数相同。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "The paper states: \"Graph homomorphisms generalize the notion of independent sets, since we can take $H$ to be the graph $K_2$ with a self-loop adjoined to one vertex.\" The Lean relation `hard x y := (x = true → y = true → False)` on `Bool` is precisely $K_2$ with a self-loop at `false`, and `claim_8` accurately captures both the bijection (`IsHom G hard x ↔ Stable G x`) and the resulting equality of counts (`homCount G hard = nIS G`).",
+     "readback": "For every finite type V and every simple graph G on V, a Boolean-valued function x on V is a graph homomorphism from G to the two-vertex graph `hard` (which has a self-loop at `false` and an edge between `false` and `true`) if and only if x is an independent set of G, and the number of such homomorphisms equals the number of independent sets of G.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502839,7 +504376,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_9": {
    "id": "A3613.claim_9",
@@ -502849,11 +504387,33 @@
    "label": "Equation (7), with the Galvin–Tetali relaxation, p. 3",
    "original": "For instance, Kahn \\cite{Kahn2} later showed that for an $N$-vertex, $d$-regular bipartite graph $G$ with vertex bipartition $\\c O \\cup \\c E$, we have \\begin{equation} \\label{eq:biweighted} \\sum_{I \\in \\c I(G)} \\mu^{\\abs{I \\cap \\c O}} \\lambda^{\\abs{I \\cap \\c E}} \\leq \\( (1 + \\mu)^d + (1 + \\lambda)^d - 1\\)^{N/2d} \\end{equation} for all $\\lambda, \\mu \\geq 1$. This was later relaxed to $\\lambda, \\mu \\geq 0$ by Galvin and Tetali \\cite{GT}, who studied the general problem of counting weighted graph homomorphisms, again using entropy methods.",
    "plain": "任意二分的正度数 d 正则二部图。O 是 false 一侧，E 是 true 一侧。阶数 N 为顶点总数，μ 和 λ 都可取 0，包含文中先列出的均至少为 1 的版本。由双加权同态界代入独立集目标图。在有限和中零的零次幂按空积取 1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "The paper states equation (7) for an $N$-vertex, $d$-regular bipartite graph $G$ with bipartition $\\c O \\cup \\c E$ as \"$\\sum_{I \\in \\c I(G)} \\mu^{\\abs{I \\cap \\c O}} \\lambda^{\\abs{I \\cap \\c E}} \\leq ((1 + \\mu)^d + (1 + \\lambda)^d - 1)^{N/2d}$\" and notes: \"This was later relaxed to $\\lambda, \\mu \\geq 0$ by Galvin and Tetali\". The Lean proposition `claim_9` accurately encodes the bipartition via `c : V → Bool`, the part sizes via `sideSize`, and the relaxed nonnegativity hypotheses `0 ≤ μ` and `0 ≤ z`, with `0 < d` preventing division by zero.",
+     "readback": "For every finite type V, every simple graph G on V with a bipartition c : V → Bool, every positive natural number d such that G is d-regular, and all nonnegative real numbers μ and z, the bi-weighted independence polynomial summing μ^{|I ∩ c⁻¹(false)|} z^{|I ∩ c⁻¹(true)|} over all independent sets I of G is at most ((1 + μ)^d + (1 + z)^d - 1)^{|V| / (2d)}.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502867,7 +504427,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_10": {
    "id": "A3613.claim_10",
@@ -502877,11 +504438,33 @@
    "label": "Equation (3), bipartite case, p. 2",
    "original": "In particular, a generalization of Conjecture \\ref{conj:Kahn} was obtained for $N$-vertex, $d$-regular bipartite $G$: \\begin{equation} \\label{eq:hardcore} P(\\lambda, G) \\leq \\(2 (1+\\lambda)^d - 1 \\)^{N/2d} \\end{equation} for all $\\lambda \\geq 0$",
    "plain": "所有有限 d 正则二部图，d 正，所有 λ≥0。两侧取相同活动，得到独立多项式的上界。并图等号情形另见 claim_15。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Paper: \"a generalization of Conjecture \\ref{conj:Kahn} was obtained for $N$-vertex, $d$-regular bipartite $G$: $P(\\lambda, G) \\leq (2 (1+\\lambda)^d - 1)^{N/2d}$ for all $\\lambda \\geq 0$\". The Lean keeps the bipartite hypothesis, the non-strict λ ≥ 0, and the exponent N/2d as a real quotient; d > 0 is only added to keep N/2d meaningful (the printed exponent is undefined at d = 0). The base is ≥ 1 so real rpow has no junk-value issue, and z = 0 gives 0^0 = 1 for the empty set, matching λ^{|I|}.",
+     "readback": "For every finite vertex type V, every simple graph G on V that admits a proper 2-colouring (i.e. is bipartite), every natural d with 0 < d such that every vertex has degree d, and every real z ≥ 0, the independence polynomial ∑_{A⊆V independent} z^{|A|} is at most (2(1+z)^d − 1) raised to the real power |V|/(2d).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502895,7 +504478,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_11": {
    "id": "A3613.claim_11",
@@ -502905,11 +504489,33 @@
    "label": "Equation (5), p. 3",
    "original": "When $G$ is a $d$-regular graph, so is $G \\x K_2$. P(\\lambda, G \\x K_2) \\leq P(\\lambda, K_{d,d} )^{N/d}.",
    "plain": "任意有限正度数正则图的二部双覆盖，使用原图的 N，指数为 N/d。K_{d,d} 的独立多项式保留为原文同一对象。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Paper: \"$P(\\lambda, G \\x K_2) \\leq P(\\lambda, K_{d,d} )^{N/d}$\" (eq. (2) in the source, printed as (5)). cover G is exactly the described double cover and completeB d is K_{d,d}; the exponent is N/d with N = |V(G)|, not |V(G×K_2)|/(2d) mis-substituted, and both agree with the printed N/d. d > 0 again only guards the division.",
+     "readback": "For every finite V, every d-regular simple graph G on V with d > 0, and every real z ≥ 0, the independence polynomial of the bipartite double cover G×K_2 (vertices V⊕V, edges (v,0)–(w,1) iff vw ∈ E(G)) is at most the independence polynomial of K_{d,d} raised to the real power |V|/d.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502923,7 +504529,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_12": {
    "id": "A3613.claim_12",
@@ -502933,11 +504540,33 @@
    "label": "Theorem 2, p. 2",
    "original": "For any $N$-vertex, $d$-regular graph $G$, and any $\\lambda \\geq 0$, \\[ P(\\lambda, G) \\leq P\\(\\lambda, K_{d,d} \\)^{N/2d} = \\(2 (1+\\lambda)^d - 1 \\)^{N/2d}. \\]",
    "plain": "原图不假定二部。d≥1 是文中分母 2d 的定义域，允许任意有限顶点数，不假定 2d 整除 N。对所有 λ≥0 先用式 (4) 和 (5) 夹住平方，再开方。另证明 K_{d,d} 的独立多项式等于 2(1+λ)^d−1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Paper: \"For any $N$-vertex, $d$-regular graph $G$, and any $\\lambda \\geq 0$, $P(\\lambda, G) \\leq P(\\lambda, K_{d,d})^{N/2d} = (2 (1+\\lambda)^d - 1)^{N/2d}$.\" The Lean states both the inequality and the chained equality, with no bipartite assumption, exactly as printed; poly (completeB d) z really is 2(1+z)^d − 1, so the equality conjunct is the printed identity and not a silent strengthening.",
+     "readback": "For every finite V, every d-regular simple graph G on V with d > 0 and every real z ≥ 0, P(z,G) ≤ P(z,K_{d,d})^{|V|/(2d)} and, moreover, P(z,K_{d,d})^{|V|/(2d)} equals (2(1+z)^d − 1)^{|V|/(2d)}.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502951,7 +504580,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_13": {
    "id": "A3613.claim_13",
@@ -502961,11 +504591,33 @@
    "label": "Conjecture 1 (Alon and Kahn), equation (2), and Corollary 3, p. 2",
    "original": "i(G) \\leq i\\(K_{d,d}\\)^{N/2d} = \\(2^{d+1} - 1 \\)^{N/2d} For any $N$-vertex, $d$-regular graph $G$, \\[ i(G) \\leq i\\(K_{d,d}\\)^{N/2d} = \\(2^{d+1} - 1 \\)^{N/2d}. \\]",
    "plain": "猜想 1 与推论 3 是同一结论。对所有 d 正的有限正则图在定理 2 中置 λ=1，独立集总数包含空集，给出与完全二部图计数的比较和显式值。二部情形及 d≤5 的特殊情形均包含在内。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Paper: \"For any $N$-vertex, $d$-regular graph $G$, $i(G) \\leq i(K_{d,d})^{N/2d} = (2^{d+1} - 1)^{N/2d}$.\" nIS counts all Bool-indicator functions that are Stable, i.e. all independent sets including ∅, and i(K_{d,d}) = 2^{d+1}−1 is left as a stated equality rather than assumed. The statement is for all d > 0 and all finite regular graphs, not a finite check, and the exponent is the real N/2d.",
+     "readback": "For every finite V, every d-regular simple graph G on V with d > 0, the number of independent sets of G (as a real number) is at most i(K_{d,d})^{|V|/(2d)}, and i(K_{d,d})^{|V|/(2d)} equals (2^{d+1} − 1)^{|V|/(2d)}.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -502979,7 +504631,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_14": {
    "id": "A3613.claim_14",
@@ -502989,11 +504642,33 @@
    "label": "Section 3, disjoint-union identity preceding (8), p. 4",
    "original": "For a nonnegative integer $t$, let $t \\cdot G$ denote a disjoint union of $t$ copies of $G$. Then $P(\\lambda, t \\cdot G) = P(\\lambda, G)^t$.",
    "plain": "任意非负整数 t 和任意有限图 G，用 Fin t × V 作顶点集，仅同一份内保留原边。逐份分解同态，再特化到硬核模型。作为多项式恒等式对任意实数 λ 成立，也包括 t=0。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Paper: \"For a nonnegative integer $t$, let $t \\cdot G$ denote a disjoint union of $t$ copies of $G$. Then $P(\\lambda, t \\cdot G) = P(\\lambda, G)^t$.\" copies t G is precisely that disjoint union and t ranges over all of ℕ, including t = 0 where both sides are 1 (empty vertex type, z^0 = 1). Stating it for all real z rather than only z ≥ 0 is harmless since it is a polynomial identity valid for every λ.",
+     "readback": "For every finite V, every simple graph G on V, every natural number t and every real z, the independence polynomial of the disjoint union of t copies of G (vertices Fin t × V, edges only within a copy) equals P(z,G)^t.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503007,7 +504682,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_15": {
    "id": "A3613.claim_15",
@@ -503017,11 +504693,33 @@
    "label": "Sharpness in the abstract and following (2) and (3), pp. 1–2",
    "original": "Alon speculated that perhaps $i(G)$ is maximized (for $N$ divisible by $2d$) when $G$ is a disjoint union of $N/2d$ complete $d$-regular bipartite graphs $K_{d,d}$. where equality is once again attained when $G$ is a disjoint union of $K_{d,d}$'s.",
    "plain": "对所有 d≥1、t≥0，t 份 K_{d,d} 的不交并是 2dt 个顶点的 d 正则二部图，非负活动下的加权上界、独立集数上界同时取等。任意满足 2d 整除 N 的非负整数 N 均有这一形式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "The abstract says the bound \"is sharp for a disjoint union of complete $d$-regular bipartite graphs\" and after (3): \"where equality is once again attained when $G$ is a disjoint union of $K_{d,d}$'s.\" The Lean verifies exactly these equalities for t·K_{d,d}, with N = 2dt so the real exponent 2dt/(2d) is t; d > 0 keeps the division legitimate and the bases 2(1+λ)^d − 1 ≥ 1 and 2^{d+1} − 1 ≥ 1 keep rpow well behaved. Both the weighted (3) and unweighted (2) sharpness statements are covered, with the correct per-copy values 2(1+λ)^d − 1 and 2^{d+1} − 1.",
+     "readback": "For every natural d ≥ 1 and every t, the disjoint union of t copies of K_{d,d} (built as the cross graph on Fin d ⊕ Fin d) is d-regular, is bipartite with the left/right colouring, has exactly 2dt vertices, and for every real λ ≥ 0 its independence polynomial equals (2(1+λ)^d − 1)^{2dt/(2d)} = (2(1+λ)^d − 1)^t, while its number of independent sets equals (2^{d+1} − 1)^{2dt/(2d)} = (2^{d+1} − 1)^t.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503035,7 +504733,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_16": {
    "id": "A3613.claim_16",
@@ -503045,11 +504744,33 @@
    "label": "Sufficiency of equation (8), p. 4",
    "original": "So it would suffice to prove that \\begin{equation} \\label{eq:expand} P(\\lambda, d \\cdot G) \\leq P\\( \\lambda, \\frac{N}{2} \\cdot K_{d,d} \\). \\end{equation}",
    "plain": "如原文仅主张充分性。二部 d 正则图，d 为正，活动非负。若式 (8) 的多份图比较成立，就推出单图的定理 2 上界。以 2m=N 明确副本数。引理 bip_even 保证这样的 m 存在，另外的等价性推导只作辅助。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "The paper writes \"So it would suffice to prove that $P(\\lambda, d \\cdot G) \\leq P(\\lambda, \\frac{N}{2} \\cdot K_{d,d})$\" (equation (8)), in the discussion of the bipartite case. The Lean premise is exactly (8) with m = N/2 copies (2m = N is imposed, matching the printed N/2), and the conclusion is the bipartite case of Theorem 2; the deduction P^d ≤ Q^m ⇒ P ≤ Q^{m/d} is legitimate since P(λ,G) ≥ 1 and Q ≥ 1 for λ ≥ 0, d ≥ 1. The bipartite hypothesis matches the surrounding context (\"a combinatorial proof of the bipartite case\").",
+     "readback": "For any finite bipartite graph G that is d-regular with d ≥ 1, any real λ ≥ 0, and any m with 2m = |V(G)|, if the independence polynomial of d disjoint copies of G at λ is at most that of m disjoint copies of K_{d,d}, then P(λ,G) ≤ P(λ,K_{d,d})^{|V(G)|/(2d)}.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503063,7 +504784,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_17": {
    "id": "A3613.claim_17",
@@ -503073,11 +504795,33 @@
    "label": "Granville conjecture as quoted in the introduction, pp. 1–2",
    "original": "Granville conjectured that $i(G) \\leq 2^{(1/2 + o(1))N}$ for $N$-vertex, $d$-regular graphs $G$, where $o(1) \\to 0$ as $d \\to \\infty$.",
    "plain": "存在一个随 d 趋于无穷而趋于 0 的误差函数，对所有正 d 和全部有限 d 正则图统一成立。由精确上界推出。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Printed: \"A.~Granville conjectured that $i(G) \\leq 2^{(1/2 + o(1))N}$ for $N$-vertex, $d$-regular graphs $G$, where $o(1) \\to 0$ as $d \\to \\infty$.\" The o(1) is faithfully rendered as a single function of d with Tendsto atTop (𝓝 0), chosen before the graph quantifiers, so the bound is uniform over all N-vertex d-regular graphs; d > 0 is the implicit regime and the statement is satisfiable (Alon's bound implies it).",
+     "readback": "There exists a function ε : ℕ → ℝ tending to 0 as its argument tends to infinity such that for every finite graph G on N vertices that is d-regular with d ≥ 1, the number of independent sets of G is at most 2^{(1/2 + ε(d))·N}.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503091,7 +504835,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_18": {
    "id": "A3613.claim_18",
@@ -503101,11 +504846,33 @@
    "label": "Alon bound, equation (1), p. 2",
    "original": "i(G) \\leq 2^{(1/2 + O(d^{-0.1}))N}",
    "plain": "大 O 上界写作存在绝对正常数 K，对每个正 d 和所有有限 d 正则图同时有指数 (1/2+K d^(-1/10))N。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Equation (1) reads \"$i(G) \\leq 2^{(1/2 + O(d^{-0.1}))N}$\". The O(d^{-0.1}) is rendered in the standard upper-bound way as K·d^{-1/10} with a single positive K, and −1/10 = −0.1 is the printed exponent; the inequality direction and the factor N in the exponent are unchanged. Since d ≥ 1 the real power d^{−0.1} is a genuine value (no 0^{negative} junk), and the claim is satisfiable.",
+     "readback": "There is a positive real constant K such that for every finite d-regular graph G with d ≥ 1 on N vertices, i(G) ≤ 2^{(1/2 + K·d^{−1/10})·N}.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503119,7 +504886,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_19": {
    "id": "A3613.claim_19",
@@ -503129,11 +504897,33 @@
    "label": "Galvin bound quoted after (2), p. 2",
    "original": "The best previous bound, given recently by Galvin \\cite{Galvin}, is \\[ i(G) \\leq \\exp_2 \\(\\frac{N}{2} \\( 1 + \\frac{1}{d} + \\frac{O(1)}{d} \\sqrt{\\frac{\\log d}{d}}\\) \\). \\]",
    "plain": "保留指数中的 N/2、1+1/d 及对数平方根修正。O(1) 用统一正常数表达，log 用自然对数，固定对数底的倍数可吸收进常数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Printed: \"$i(G) \\leq \\exp_2 (\\frac{N}{2} ( 1 + \\frac{1}{d} + \\frac{O(1)}{d} \\sqrt{\\frac{\\log d}{d}}))$\". The Lean reproduces the N/2 prefactor, the 1 + 1/d terms and the (O(1)/d)√(log d/d) term with a single positive constant, using natural log as in the paper's expansion. d ≥ 1 makes ln d ≥ 0 and the divisions legitimate (d = 1 gives ln 1 = 0, an honest value, not a junk default), and the bound holds for all d ≥ 1, so it is not vacuous.",
+     "readback": "There is a positive real constant K such that for every finite d-regular graph G with d ≥ 1 on N vertices, i(G) ≤ 2^{(N/2)(1 + 1/d + (K/d)·√(ln d / d))}.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503147,7 +504937,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_20": {
    "id": "A3613.claim_20",
@@ -503157,11 +504948,33 @@
    "label": "Asymptotic expansion following (2), p. 2",
    "original": "For comparison, the bound in \\eqref{eq:Kahn-conj}, which is tight whenever $N$ is divisible by $2d$, has the asymptotic expansion \\[ \\(2^{d+1} - 1 \\)^{N/2d} = \\exp_2 \\(\\frac{N}{2} \\( 1 + \\frac 1 d - \\frac{1+o(1)}{(2\\ln 2) d 2^d} \\) \\), \\] where $o(1) \\to 0$ as $d \\to \\infty$.",
    "plain": "给出仅依赖 d 的误差 ε，证明其随 d 趋于无穷而趋于 0，且替代印刷式中的 o(1) 后对所有正 d 和自然数 N 精确相等。常数项保留 2 ln 2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Matches the printed asymptotic expansion: \"(2^{d+1} - 1)^{N/2d} = \\exp_2 (\\frac{N}{2} (1 + \\frac 1 d - \\frac{1+o(1)}{(2\\ln 2) d 2^d})), where o(1) \\to 0 as d \\to \\infty.\"",
+     "readback": "There exists a sequence ε : ℕ → ℝ tending to 0 as d → ∞ such that for all natural numbers d and N with d > 0, (2^(d+1) - 1)^(N / (2d)) equals 2^((N / 2) * (1 + 1/d - (1 + ε(d)) / ((2 ln 2) * d * 2^d))).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503175,7 +504988,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_21": {
    "id": "A3613.claim_21",
@@ -503185,11 +504999,33 @@
    "label": "Conjectured extension of (10) to non-bipartite graphs, p. 4",
    "original": "It was conjectured that \\eqref{eq:hom-weighted} holds also when $G$ is non-bipartite. Z^\\Lambda(G, H) \\leq \\(Z^\\Lambda(K_{d,d}, H)\\)^{N/2d}.",
    "plain": "原文在讨论部分转述的猜想，并非本文定理。G 非二部、正度数正则。H 是任意有限无向目标图，可含自环，活动全正。反例取三角形为源，H 由两个仅带自环的顶点组成，活动均为 1。两个连通源图各只有两种常值同态，2 大于 2 的 3/4 次幂。此反例不涉及定理 2 或二部情形的式 (10)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Matches the paper's conjectured extension of (10): \"It was shown in [GT] that for any d-regular, N-vertex bipartite G, any graph H, and any system \\Lambda of positive activities on V(H), we have, generalizing (9), Z^\\Lambda(G, H) \\leq (Z^\\Lambda(K_{d,d}, H))^{N/2d}. ... It was conjectured that (10) holds also when G is non-bipartite.\"",
+     "readback": "For all finite types V and C, every non-bipartite d-regular simple graph G on V with d > 0, every symmetric relation H on C, and every positive activity function a : C → ℝ, we have Z^a(G, H) ≤ Z^a(K_{d,d}, H)^(|V| / (2d)).",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "refute_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -503203,7 +505039,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z",
+   "severity": "实质性"
   },
   "A3613.claim_22": {
    "id": "A3613.claim_22",
@@ -503213,11 +505051,33 @@
    "label": "Section 3, no weight-preserving injection in general, pp. 4–5",
    "original": "For example, take $G = H = K_3$. Then there are $36$ elements in $\\Hom(2 \\cdot K_3, K_3)$ with weight $\\lambda_1^2\\lambda_2^2\\lambda_3^2$ whereas there are only $24$ elements in $\\Hom(K_3 \\x K_2, H)$ with that weight.",
    "plain": "把权重作为形式单项式，保权即保留每种颜色出现的次数。两个三角形的全部 36 个三染色都各色使用两次，双覆盖中仅 24 个符合该单项式，故不存在保权单射。权重展开为按颜色计数的乘积也在文件中证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Matches the printed counterexample: \"For example, take G = H = K_3. Then there are 36 elements in Hom(2 · K_3, K_3) with weight \\lambda_1^2\\lambda_2^2\\lambda_3^2 whereas there are only 24 elements in Hom(K_3 × K_2, H) with that weight,\" which refutes the existence of a weight-preserving injection in general.",
+     "readback": "There are 36 proper 3-colorings of 2 · K_3 with each color appearing twice, 24 proper 3-colorings of K_3 × K_2 with each color appearing twice, and there is no color-multiplicity-preserving injection from the proper 3-colorings of 2 · K_3 to those of K_3 × K_2.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503231,7 +505091,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_23": {
    "id": "A3613.claim_23",
@@ -503241,11 +505102,33 @@
    "label": "Section 3, last assertion for all ℓ ≥ 5, p. 5",
    "original": "However, the silver lining is that there does exist a weight-preserving injection from $\\Hom(2\\ell \\cdot K_3, K_3)$ to $\\Hom(\\ell \\cdot K_3 \\x K_2, K_3)$ for all $\\ell \\geq 5$.",
    "plain": "对每个整数 ℓ≥5，从 2ℓ 个三角形的三染色到 ℓ 个三角形双覆盖的三染色存在保权单射。追踪各色次数相对每份两次的偏差。用中心与六个相邻偏差构成的递推给出目标纤维的下界，证明从 5 开始不小于 36^ℓ。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Matches the paper's final assertion: \"However, the silver lining is that there does exist a weight-preserving injection from Hom(2\\ell · K_3, K_3) to Hom(\\ell · K_3 × K_2, K_3) for all \\ell \\geq 5.\"",
+     "readback": "For every natural number ℓ ≥ 5, there exists an injection e from proper 3-colorings of 2ℓ · K_3 to proper 3-colorings of ℓ · (K_3 × K_2) such that for every coloring f, f and e(f) have the same color multiplicities and the same weight ∏ a(f(i)) for all positive activity functions a : Fin 3 → ℝ.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503259,7 +505142,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_24": {
    "id": "A3613.claim_24",
@@ -503269,11 +505153,33 @@
    "label": "Biweighted coefficient counterexample after (8), p. 4",
    "original": "We note that the term-by-term conjecture is false for the bi-weighted version in the sense of \\eqref{eq:biweighted}. Indeed, for the 2-regular bipartite graph $G = K_3 \\x K_2$, there exists two independent sets in $2 \\cdot G$ with 3 vertices on each side of the bipartition, but there do not exist such independent sets in $3 \\cdot K_{2,2}$.",
    "plain": "对 G=K₃×K₂ 验证正则度和二部性。两份 G 中左右各选 3 个顶点的独立集恰有两个，三份 K_{2,2} 中没有。由此否定双加权的逐项推广。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Matches the printed counterexample: \"Indeed, for the 2-regular bipartite graph G = K_3 × K_2, there exists two independent sets in 2 · G with 3 vertices on each side of the bipartition, but there do not exist such independent sets in 3 · K_{2,2}.\"",
+     "readback": "K_3 × K_2 is 2-regular and bipartite; 2 · (K_3 × K_2) has 2 independent sets with 3 vertices on each side of the bipartition while 3 · K_{2,2} has 0 such independent sets; consequently, the term-by-term biweighted inequality between d · G and (|V|/2) · K_{d,d} fails in general.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503287,7 +505193,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_25": {
    "id": "A3613.claim_25",
@@ -503297,11 +505204,33 @@
    "label": "Remark following (6), Galvin reduction, p. 3",
    "original": "Galvin \\cite{GalvinPC} noted that the proof presented here can also be used to reduce \\eqref{eq:edge-weighted} to the bipartite case. i(G) \\leq \\prod_{uv \\in E(G)} \\(2^{d(u)} + 2^{d(v)} - 1\\)^{1/d(u)d(v)},",
    "plain": "任意没有孤立点的有限图。证明双覆盖二部且仍无孤立点，式 (6) 的右端在双覆盖上等于原图右端的平方。因此只需对双覆盖证明不等式。edgeProduct 通过顶点的有限编号每条无向边只乘一次。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "Matches Galvin's reduction in the Remark following (6): \"Galvin [GalvinPC] noted that the proof presented here can also be used to reduce (6) to the bipartite case.\"",
+     "readback": "For any finite simple graph G with no isolated vertices, its bipartite double cover G × K_2 is bipartite and has no isolated vertices, the edge product ∏_{uv ∈ E(G × K_2)} (2^{d(u)} + 2^{d(v)} - 1)^{1/(d(u)d(v))} equals the square of that for G, and Kahn's bound (6) for G × K_2 implies (6) for G.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503315,7 +505244,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_26": {
    "id": "A3613.claim_26",
@@ -503325,11 +505255,33 @@
    "label": "Remark, Kahn conjecture, equation (6), p. 3",
    "original": "Kahn \\cite{Kahn} also conjectured that, for any graph $G$ without isolated vertices \\begin{equation} \\label{eq:edge-weighted} i(G) \\leq \\prod_{uv \\in E(G)} \\(2^{d(u)} + 2^{d(v)} - 1\\)^{1/d(u)d(v)}, \\end{equation} where $E(G)$ denotes the set of edges of $G$ and $d(v)$ the degree of vertex $v$.",
    "plain": "此处是引述的猜想。无孤立点，不要求正则，每条无向边因子为 (2^du+2^dv−1) 的 1/(du·dv) 次幂。补充证明按原文先作双覆盖，再按度数从小到大对一侧逐个使用 Hölder 不等式，并用对数凸性控制不同的指数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "The paper states: \"Kahn [Kahn] also conjectured that, for any graph G without isolated vertices, i(G) ≤ ∏_{uv ∈ E(G)} (2^{d(u)} + 2^{d(v)} - 1)^{1/d(u)d(v)}.\" Using an equivalence to Fin |V| to orient each edge once accurately represents the product over E(G), and positive degrees prevent division by zero.",
+     "readback": "For any finite type V and simple graph G on V with no isolated vertices (deg G i > 0 for all i), the number of independent sets nIS G is at most the product over all unordered edges {i, j} of G of (2^{deg i} + 2^{deg j} - 1)^{1 / (deg i * deg j)}.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503343,7 +505295,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_27": {
    "id": "A3613.claim_27",
@@ -503353,11 +505306,33 @@
    "label": "Remark following (6), maximum degree at most five, p. 3",
    "original": "Recently Galvin and the author \\cite{GZ} showed that \\eqref{eq:edge-weighted} is true if the maximum degree of $G$ is at most 5. i(G) \\leq \\prod_{uv \\in E(G)} \\(2^{d(u)} + 2^{d(v)} - 1\\)^{1/d(u)d(v)},",
    "plain": "沿用式 (6) 没有孤立点的前提，所有顶点的度数至多 5。用上面的一般证明推出原文引用的有界度版本。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "The paper states: \"Recently Galvin and the author [GZ] showed that (6) is true if the maximum degree of G is at most 5.\" Since (6) assumes no isolated vertices, keeping both (∀ i, 0 < deg G i) and (∀ i, deg G i ≤ 5) matches the printed remark.",
+     "readback": "For any finite type V and simple graph G on V with no isolated vertices and every vertex having degree at most 5, the number of independent sets nIS G is at most the edge product edgeProduct G.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3613,
+    "at": "2026-12-14T08:27:45Z",
+    "module": "Audit.A3613",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -503371,7 +505346,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3613.claim_28": {
    "id": "A3613.claim_28",
@@ -503381,12 +505357,22 @@
    "label": "Unnumbered term-by-term conjecture after (8), p. 4",
    "original": "We conjecture that \\eqref{eq:expand} is true term-by-term, that is, for every $k$, the number of the independent sets of size $k$ in $d \\cdot G$ is at most that of $\\frac{N}{2} \\cdot K_{d,d}$. P(\\lambda, d \\cdot G) \\leq P\\( \\lambda, \\frac{N}{2} \\cdot K_{d,d} \\).",
    "plain": "原文在二部情形讨论的单变量逐项猜想。任意正 d、任意有限 d 正则二部图及任意自然数 k，比较 d 份 G 与 N/2 份 K_{d,d} 的大小恰为 k 的独立集数。这里不固定左右各自的选取数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3613,
+     "verdict": "ok",
+     "note": "The paper conjectures for d-regular bipartite G: \"for every k, the number of the independent sets of size k in d · G is at most that of (N/2) · K_{d,d}.\" Since G is d-regular bipartite with d > 0, |V| is necessarily even, so natural-number division Fintype.card V / 2 is exact.",
+     "readback": "For any finite type V, bipartite simple graph G on V, and d > 0 such that G is d-regular, for every natural number k, the number of independent sets of size k in the disjoint union of d copies of G is at most the number of independent sets of size k in the disjoint union of |V| / 2 copies of K_{d,d}.",
+     "at": "2026-12-14T08:27:45Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "已证明式 (8) 对任意非负活动成立，并按大小分解多项式。Hölder 对实数值的比较不能逐项传递，独立控制左右次数的单射还被原文的 (3,3) 反例排除。按行列置换覆盖每侧 1 至 9 个顶点的正则二部邻接矩阵，另抽查每侧 10 至 17 个顶点，共 1017823 组矩阵逐项用整数比较，未见反例。缺少所有阶数保总大小的计数比较。"
+   "open": "已证明式 (8) 对任意非负活动成立，并按大小分解多项式。Hölder 对实数值的比较不能逐项传递，独立控制左右次数的单射还被原文的 (3,3) 反例排除。按行列置换覆盖每侧 1 至 9 个顶点的正则二部邻接矩阵，另抽查每侧 10 至 17 个顶点，共 1017823 组矩阵逐项用整数比较，未见反例。缺少所有阶数保总大小的计数比较。",
+   "frozen_at": "2026-12-14T08:27:45Z"
   },
   "A3528s16.claim_1": {
    "id": "A3528s16.claim_1",
