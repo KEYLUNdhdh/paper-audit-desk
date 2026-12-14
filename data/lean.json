@@ -79279,6 +79279,55 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A3659": {
+   "id": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "issue": 3659,
+   "at": "2026-12-14T09:27:17Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Oracle comparison and worst case optimality",
+     "why": "第3页把误差 e 与 A_T₀ 的行空间比较。A_T₀ 的行向量有 |T₀| 个坐标，e 有 n 个，论文附近的最小二乘式也未提供两空间的同一化。不能把行空间直接读成列空间。两处约等都没有给出容许常数或 e 与投影的相对量。最小二乘显式误差已在 T7 验证，另留列空间读法草稿。原结论的两侧比较无法按印版忠实闭合。"
+    },
+    {
+     "label": "Generic optimality and improvement in the noiseless setting",
+     "why": "第4页把幂律尾界称作对 generic 信号没有本质上更好的估计，并将无噪声结果与早期工作逐项比较。generic 未指定概率、拓扑或可排除集合，比较中的更宽范围、较优常数没有对齐同一噪声模型和基。原文的全称无噪声恢复和幂律上界在 T4、T5、T9、T10 核对。不能用一个人为选的幂律序列代替 generic。"
+    },
+    {
+     "label": "Sparse ten-run exact noiseless recovery",
+     "why": "第10页报告十个已抽样信号各自在无噪声时精确恢复。表1是六个非零噪声下的平均误差，图2只展示一条原始曲线和带噪恢复。随稿 EPS 不含十个样本各自的观测矩阵、零噪声优化解或最优性证书。无法忠实指认并核查所报告的全部十项等式。"
+    },
+    {
+     "label": "Approximation scale and noise comparison",
+     "why": "第10页说小 σ 时近似项支配，又称低信噪比下约为 1.5 倍。表2只给 σ、容限及平均误差，没有每次的 ‖Ax‖、实际扰动或划分低信噪比的阈值。不能以最低 σ 列替作低信噪比。由式 (18) 重算 50 项尾范数约 .473，和 .47 相符，表中最大 σ 的比较另在 T57 验证。"
+    },
+    {
+     "label": "Empirical exact recovery capacity of the scrambled ensemble",
+     "why": "第10–11页对扰动 Fourier 给约 n/5 的经验容量，没有确定 n/5 附近的容差、采用的频率抽样和置换的全部种子、信号族或成功比例。不能把描述升级成每个置换、每个支撑的恢复定理。其变换分解另在 T42 验证。"
+    },
+    {
+     "label": "Visual artifacts before and after TV",
+     "why": "第12页用肉眼评估 TV 前后的高频伪影及图像观感。TeX 和 EPS 能恢复三个栅格及图例。实测的是系数误差，原文未给高频能量窗口、伪影检测指标或视觉阈值。不能把 TV 误差较低改成无伪影的普遍判据。配对数值比较另在 T60 验证。"
+    },
+    {
+     "label": "Figure 4",
+     "why": "第14页三个 EPS 可据图例辨认为无噪声观测和两种噪声。MATLAB 输出是缩放、舍入并合并像素的路径，三幅图每条约 1.7 万个路径点，不能还原 25000 个精确样本。没有无噪声数组及逐次噪声，无法从印图计算准确的两项范数比；4.5 和 4.3 按题注保留作记录。"
+    },
+    {
+     "label": "Tractability and empirical improvement",
+     "why": "第14页说内点法可以有效求 SOCP 并据此说方法可处理，未给数值精度、输入编码、复杂度度量或最坏情况。引用的内点法在满足特定数据和停止条件时给复杂度，不能在此补成论文未给的统一求解定理。SOCP 等价已证于 T52、T53，成对有限误差 T60 单列。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -534942,6 +534991,1397 @@
      "effort": "high",
      "harness_signal": "AI_AGENT",
      "harness_confidence": "high"
+    }
+   }
+  },
+  "A3659.claim_1": {
+   "id": "A3659.claim_1",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 1 · p.3 · StableRecovery.tex lines 184-198",
+   "original": "\\begin{theorem}\n\\label{th:stable}\nLet $S$ be such that $\\delta_{3S} + 3 \\delta_{4S} < 2$.  Then for any\nsignal $x_0$ supported on $T_0$ with $|T_0|\\leq S$ and any\nperturbation $e$ with $\\|e\\|_{\\ell_2} \\leq \\epsilon$, the solution\n$x^\\sharp$ to $(P_2)$ obeys\n\\begin{equation}\n\\label{eq:lqerror}\n\\|x^\\sharp - x_0 \\|_{\\ell_2} \\leq C_S\\cdot\\epsilon,\n\\end{equation}\nwhere the constant $C_S$ may only depend on $\\delta_{4S}$.  For\nreasonable values of $\\delta_{4S}$, $C_S$ is well behaved; e.g. $C_S\n\\approx 8.82$ for $\\delta_{4S} = 1/5$ and $C_S \\approx 10.47$ for\n$\\delta_{4S} = 1/4$.\n\\end{theorem}",
+   "plain": "按最小限制等距常数定义，对任意满足 δ₃S+3δ₄S<2 的设计、至多 S 支撑的信号、范数不超过 ε 的扰动和任何 P₂ 最优解，误差至多 C(δ₄S)ε。Lean 的统一见证 C=32 由缩放稀疏内积控制给出，印版数值示例另见 T55。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_2": {
+   "id": "A3659.claim_2",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2 · p.4 · StableRecovery.tex lines 241-256",
+   "original": "\\begin{theorem}\n\\label{th:stable2}\nSuppose that $x_0$ is an arbitrary vector in $\\R^\\ncol$ and let $x_{0,S}$\nbe the truncated vector corresponding to the $S$ largest values of\n$x_0$ (in absolute value). Under the hypothesis of Theorem\n\\ref{th:stable}, the solution $x^\\sharp$ to $(P_2)$ obeys\n\\begin{equation}\n\\label{eq:lqerror2}\n\\|x^\\sharp - x_0\\|_{\\ell_2} \\leq C_{1,S}\n\\cdot \\epsilon + C_{2,S} \\cdot\n\\frac{\\|x_0 - x_{0,S}\\|_{\\ell_1}}{\\sqrt{S}}.\n\\end{equation}\nFor reasonable values of $\\delta_{4S}$ the constants in\n\\eqref{eq:lqerror} are well behaved; e.g. $C_{1,S} \\approx 12.04$ and\n$C_{1,S} \\approx 8.77$ for $\\delta_{4S} = 1/5$.\n\\end{theorem}",
+   "plain": "任意实信号和任意平局截断的 S 个最大绝对值坐标。P₂ 误差至多 C₁ε+C₂‖x−x_S‖₁/√S。统一常数 32 和 34 经 Lean 证明。两个印刷 C₁ 数值另计 T56。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_3": {
+   "id": "A3659.claim_3",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "LP representation of (P1) · p.2 · StableRecovery.tex lines 118-127",
+   "original": "impossible.  However, it turns out that one can actually recover $x_0$\nexactly by solving the convex program\\footnote{$(P_1)$ can even be\n  recast as a linear program \\cite{chen99at}.}\n\\begin{equation}\n\\label{eq:P1}\n(P_1)\\quad\\quad \\min~\\|x\\|_{\\ell_1} \\quad\\text{subject to}\\quad Ax=y,\n\\end{equation}\nprovided that the matrix $A \\in \\R^{\\nrow \\times \\ncol}$ obeys a\n{\\em uniform uncertainty principle}.",
+   "plain": "精确观测约束下把绝对值目标写成线性规划的逐坐标上界，逐一比较全部可行 x 与辅助变量的最优性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_4": {
+   "id": "A3659.claim_4",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Exact recovery under (3) · p.2 · StableRecovery.tex lines 143-152",
+   "original": "columns with cardinality less than $S$ approximately behaves like an\northonormal system.\nIt was shown (also in \\cite{candes04de}) that if $S$ verifies\n\\begin{equation}\n\\label{eq:d3s}\n\\delta_S + \\delta_{2S} + \\delta_{3S} < 1,\n\\end{equation}\nthen solving $(P_1)$ recovers {\\em any} sparse signal $x_0$ with\nsupport size obeying $|T_0|\\leq S$.",
+   "plain": "在 δ_S+δ₂S+δ₃S<1 下，至多 S 支撑原信号为 P₁ 的唯一解。原信号可行，并证明任何最优解等于原信号。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_5": {
+   "id": "A3659.claim_5",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Noiseless consequence of Theorem 1 · p.3 · StableRecovery.tex lines 199-203",
+   "original": "It is interesting to note that for $S$ obeying the condition of the\ntheorem, the reconstruction from noiseless data is exact. It is quite\npossible that for some matrices $A$, this condition tolerates larger\nvalues of $S$ than $\\eqref{eq:d3s}$.",
+   "plain": "在主定理的限制等距条件下，ε=0 的 P₂ 与等式约束 P₁ 等价，稀疏原信号是唯一解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_6": {
+   "id": "A3659.claim_6",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Rectangular singular value comment · p.3 · StableRecovery.tex lines 204-209",
+   "original": "We would like to offer two comments. First, the matrix $A$ is\nrectangular with many more columns than rows.  As such, most of its\nsingular values are zero.  As emphasized earlier, the fact that the\nseverely ill-posed matrix inversion keeps the perturbation from\n``blowing up'' is rather remarkable and perhaps unexpected.",
+   "plain": "把奇异值按输入维数补全为 A* A 的平方根谱。零的重数至少 m−n，且 m>2n 时超过一半。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_7": {
+   "id": "A3659.claim_7",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Oracle least squares, on and off support · p.3 · StableRecovery.tex lines 210-229",
+   "original": "Second, no recovery method can perform fundamentally better for\narbitrary perturbations of size $\\epsilon$. To see why this is true,\nsuppose one had available an {\\em oracle} letting us know, in advance,\nthe support $T_0$ of $x_0$. With this additional information, the\nproblem is well-posed and one could reconstruct $x_0$ by the method of\nLeast-Squares for example,\n\\[\n\\hat{x} = \\begin{cases} (A_{T_0}^*A_{T_0})^{-1} A_{T_0}^* y & \\mbox{on } T_0\\\\\n0 & \\mbox{elsewhere.} \\end{cases}\n\\]\nIn the absence of any other information, one could easily argue that\nno method would exhibit a fundamentally better performance. Now of\ncourse, $\\hat x - x_0 = 0$ on the complement of $T_0$ while on $T_0$\n\\[\n\\hat x - x_0 = (A_{T_0}^*A_{T_0})^{-1} A_{T_0}^* e,\n\\]\nand since by hypothesis, the eigenvalues of $A_{T_0}^* A_{T_0}$ are\nwell-behaved\\footnote{Observe the role played by the singular values\n  of $A_{T_0}$ in the analysis of the oracle error.}\n\\[",
+   "plain": "对已知支撑子矩阵 B，RIP 的正下界使 B*B 可逆。估计限制在支撑上，系数误差为 (B*B)⁻¹B*e，支撑外两向量为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_9": {
+   "id": "A3659.claim_9",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Power law, normalized l1 tail · p.4 · StableRecovery.tex lines 261-276",
+   "original": "We now specialize this result to a commonly discussed model in\nmathematical signal processing, namely, the class of {\\em\n  compressible} signals. We say that $x_0$ is compressible if its\nentries obey a power law\n\\begin{equation}\n\\label{eq:powerlaw}\n|x_0|_{(k)} \\leq C_r\\cdot k^{-r},\n\\end{equation}\nwhere $|x_0|_{(k)}$ is the $k$th largest value of $x_0$ ($|x_0|_{(1)}\n\\geq |x_0|_{(2)} \\geq \\ldots \\geq |x_0|_{(\\ncol)}$), $r > 1$, and\n$C_r$ is a constant which depends only on $r$.  Such a model is\nappropriate for the wavelet coefficients of a piecewise smooth signal,\nfor example.  If $x_0$ obeys \\eqref{eq:powerlaw}, then\n\\[\n\\frac{\\|x_0 - x_{0,S}\\|_{\\ell_1}}{\\sqrt{S}} \\le C'_r \\cdot S^{-r+1/2}.\n\\]",
+   "plain": "对绝对值排序满足 Ck^(−r) 的全部有限序列，r>1 时截断后归一化一范数尾不超过 C/(r−1) 乘 S^(1/2−r)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_10": {
+   "id": "A3659.claim_10",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Power law, l2 tail · p.4 · StableRecovery.tex lines 276-282",
+   "original": "\\]\nObserve now that in this case\n\\[\n\\|x_0 - x_{0,S}\\|_{\\ell_2} \\le C''_r \\cdot S^{-r+1/2},\n\\]\nand for generic elements obeying \\eqref{eq:powerlaw}, there are no\nfundamentally better estimates available. Hence, we see that with",
+   "plain": "同一排序幂律 r>1 下，前 S 项以外的二范数至多某个只由 C、r 决定的常数乘 S^(1/2−r)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_12": {
+   "id": "A3659.claim_12",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Gaussian measurements · p.4 · StableRecovery.tex lines 308-316",
+   "original": "\\item {\\em Random matrices with i.i.d.~entries}. Suppose the entries\n  of $A$ are i.i.d.~Gaussian with mean zero and variance $1/\\nrow$,\n  then \\cite{szarek91co,candes04ne,donoho04fo} show that the condition\n  for Theorem~\\ref{th:stable} holds with overwhelming probability when\n\\[\nS\\leq C\\cdot \\nrow/\\log(\\ncol/\\nrow).\n\\]\nIn fact, \\cite{candes04de} gives numerical values for the constant $C$\nas a function of the ratio $\\nrow/\\ncol$. The same conclusion applies",
+   "plain": "对固定比例上界 ρ<1 的欠定尺寸，独立高斯条目的均值为零、方差 1/n。每个失败概率多项式指数有对应 C 和维数阈值，S 不超过 Cn/log(m/n) 时满足主定理 RIP。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "高斯独立采样的概率下界尚无 Lean 证书，已有生成模型与限制等距目标。须将集中界与对所有稀疏支撑的网论证统一。"
+  },
+  "A3659.claim_13": {
+   "id": "A3659.claim_13",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Binary measurements · p.5 · StableRecovery.tex lines 308-318",
+   "original": "\\item {\\em Random matrices with i.i.d.~entries}. Suppose the entries\n  of $A$ are i.i.d.~Gaussian with mean zero and variance $1/\\nrow$,\n  then \\cite{szarek91co,candes04ne,donoho04fo} show that the condition\n  for Theorem~\\ref{th:stable} holds with overwhelming probability when\n\\[\nS\\leq C\\cdot \\nrow/\\log(\\ncol/\\nrow).\n\\]\nIn fact, \\cite{candes04de} gives numerical values for the constant $C$\nas a function of the ratio $\\nrow/\\ncol$. The same conclusion applies\nto binary matrices with independent entries taking values $\\pm\n1/\\sqrt{\\nrow}$ with equal probability.",
+   "plain": "独立等概率取 ±1/√n 的条目，在同一欠定尺寸范围和 S≤Cn/log(m/n) 下满足主定理 RIP 的概率下界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已核对二点分布、列数比及限制等距目标，尚未在 Lean 中证明这组有限矩阵的统一失败概率界。"
+  },
+  "A3659.claim_14": {
+   "id": "A3659.claim_14",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Subsampled Fourier ensemble and complex extension · p.5 · StableRecovery.tex lines 332-349",
+   "original": "\\item {\\em Fourier ensemble.} Suppose now that $A$ is obtained by\n  selecting $\\nrow$ rows from the $\\ncol \\times \\ncol$ discrete\n  Fourier transform and renormalizing the columns so that they are\n  unit-normed.  If the rows are selected at random, the condition for\n  Theorem~\\ref{th:stable} holds with overwhelming probability for\n  $S\\leq C\\cdot \\nrow/(\\log \\ncol)^6$ \\cite{candes04ne}. (For\n  simplicity, we have assumed that $A$ takes on real-valued entries\n  although our theory clearly accommodates complex-valued matrices so\n  that our discussion holds for both complex and real-valued Fourier\n  transforms.)\n  This case is of special interest as reconstructing a digital signal",
+   "plain": "从单位 Fourier 表均匀选择恰 n 个不同的行，并按该次抽样逐列归一化。保留复 Fourier 与取正弦余弦的实正交系统，允许常数依赖所需失败指数，阈值 S≤Cn/(log m)^6。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "保留固定样本量和实复两种 Fourier 构造。引用定理的抽样规则及归一化版本还需在 Lean 中证明可推得该形式。"
+  },
+  "A3659.claim_15": {
+   "id": "A3659.claim_15",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "General orthogonal ensemble, (8) · p.5 · StableRecovery.tex lines 355-368",
+   "original": "\\item {\\em General orthogonal measurement ensembles.}  Suppose $A$ is\n  obtained by selecting $\\nrow$ rows from an $\\ncol$ by $\\ncol$\n  orthonormal matrix $U$ and renormalizing the columns so that they\n  are unit-normed.  Then \\cite{candes04ne} shows that if the rows are\n  selected at random, the condition for Theorem~\\ref{th:stable} holds\n  with overwhelming probability provided\n  \\begin{equation}\n    \\label{eq:cond-incoherence}\n    S\\leq C \\cdot \\frac{1}{\\mu^2} \\cdot \\frac{\\nrow}{(\\log \\ncol)^6},\n  \\end{equation}\n  where $\\mu := \\sqrt{m} \\, \\max_{i,j} |U_{i,j}|$. Observe that for\n  the Fourier matrix, $\\mu = 1$, and thus\n  \\eqref{eq:cond-incoherence} is an extension of the Fourier ensemble.",
+   "plain": "一般实或复正交矩阵 U，按所选列范数重标。对每个给定失败指数，给出一致的常数，使 S≤C μ⁻² n/(log m)^6 时满足主定理条件，μ=√m max|Uᵢⱼ|。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已写下统一列归一、相干度及抽样参数。尚缺从引用的抽样定理和相干度推到有限子集概率界的 Lean 证明。"
+  },
+  "A3659.claim_16": {
+   "id": "A3659.claim_16",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Fourier coherence · p.5 · StableRecovery.tex lines 365-368",
+   "original": "  where $\\mu := \\sqrt{m} \\, \\max_{i,j} |U_{i,j}|$. Observe that for\n  the Fourier matrix, $\\mu = 1$, and thus\n  \\eqref{eq:cond-incoherence} is an extension of the Fourier ensemble.",
+   "plain": "复单位 Fourier 表每个元素的模是 1/√m，故互相干度恰为 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_17": {
+   "id": "A3659.claim_17",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Change of basis and mutual coherence · p.5 · StableRecovery.tex lines 369-390",
+   "original": "  This fact is of significant practical relevance because in many\n  situations, signals of interest may not be sparse in the time domain\n  but rather may be (approximately) decomposed as a sparse\n  superposition of waveforms in a fixed orthonormal basis $\\Psi$;\n  e.g. in a nice wavelet basis. Suppose that we use as test signals a\n  set of $\\nrow$ vectors taken from a second orthonormal basis\n  $\\Phi$. We then solve $(P_1)$ in the coefficient domain\n\\[\n(P_1^\\prime)\\quad\\quad \\min~\\|\\alpha\\|_{\\ell_1} \\quad\\text{subject to}\n\\quad A \\alpha = y,\n\\]\nwhere $A$ is obtained by extracting $\\nrow$ rows from the orthonormal\nmatrix $U = \\Phi \\Psi^*$. The recovery condition then depends on the\n{\\em mutual coherence} $\\mu$ between the measurement basis $\\Phi$ and\nthe sparsity basis $\\Psi$ which measures the similarity between $\\Phi$\nand $\\Psi$; $\\mu(\\Phi,\\Psi) = \\sqrt{m}\\, \\max~|\\<\\phi_k,\\psi_j\\>|$,\n$\\phi_k\\in\\Phi$, $\\psi_j\\in\\Psi$.",
+   "plain": "含两套实正交基，U=ΦΨᵀ 正交。选行后将 Ψ 坐标送入 U，可恢复所选的 Φ 测量。逐项核对 U 与两基的互内积及其乘 √m 的归一化。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_18": {
+   "id": "A3659.claim_18",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Tube constraint (9) · p.6 · StableRecovery.tex lines 469-479",
+   "original": "\\item {\\em Tube constraint.}  First, $Ax^\\sharp$ is within\n  $2\\epsilon$ of the ``noise free'' observations $Ax_0$ thanks to the\n  triangle inequality\n\\begin{equation}\n\\label{eq:tube}\n\\|Ax^\\sharp - Ax_0\\|_{\\ell_2} \\leq\n\\|Ax^\\sharp - y\\|_{\\ell_2} + \\|Ax_0 - y\\|_{\\ell_2} \\leq 2\\epsilon.\n\\end{equation}\nGeometrically, this says that $x^\\sharp$ is known to be in a cylinder\naround the $\\nrow$-dimensional plane $A x_0$.",
+   "plain": "以 y=A x+e，以 h 表示 P₂ 最优解减真信号。两个可行点到 y 的范数之和至多 2ε，按三角不等式控制 ‖Ah‖。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_19": {
+   "id": "A3659.claim_19",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Cone constraint (10) · p.6 · StableRecovery.tex lines 480-494",
+   "original": "\\item {\\em Cone constraint.}  Since $x_0$ is feasible, we must have\n  $\\|x^\\sharp\\|_{\\ell_1} \\leq \\|x_0\\|_{\\ell_1}$.  Decompose $x^\\sharp$\n  as $x^\\sharp = x_0 + h$.  As observed in \\cite{donoho01un}\n\\[\n\\|x_0\\|_{\\ell_1} - \\|h_{T_0}\\|_{\\ell_1} + \\|h_{T^c_0}\\|_{\\ell_1} \\leq\n\\|x_0 + h\\|_{\\ell_1} \\leq \\|x_0\\|_{\\ell_1},\n\\]\nwhere $T_0$ is the support of $x_0$, and $h_{T_0}(t) = h(t)$ for $t\\in\nT_0$ and zero elsewhere (similarly for $h_{T^c_0}$). Hence, $h$ obeys\nthe cone constraint\n\\begin{equation}\n\\label{eq:conecond}\n\\|h_{T^c_0}\\|_{\\ell_1} \\leq  \\|h_{T_0}\\|_{\\ell_1}\n\\end{equation}\nwhich expresses the geometric idea that $h$ must lie in the cone of",
+   "plain": "在 T₀ 上用逆三角不等式，补集真信号为零。整式不增加一范数，得补集的 h 一范数至多 T₀ 上的值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_20": {
+   "id": "A3659.claim_20",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 1 · p.7 · StableRecovery.tex lines 507-517",
+   "original": "\\begin{figure}\n  \\centering\n\\includegraphics[scale = .55]{Figs/slab_ball}\n\\caption{\\small\\sl Geometry in $\\R^2$.  Here, the point $x_0$ is a\n  vertex of the $\\ell_1$ ball and the shaded area represents the set\n  of points obeying both the tube and the cone constraints. By showing\n  that every vector in the cone of descent at $x_0$ is approximately\n  orthogonal to the nullspace of $A$, we will ensure that $x^\\sharp$\n  is not too far from $x_0$.}\n\\label{fig:geom}\n\\end{figure}",
+   "plain": "图1二维 ℓ₁ 球的顶点在正纵轴，证明顶点的中点判据。阴影按题注记为管与向下锥的交。由下降方向的增益控制推出阴影半径界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_21": {
+   "id": "A3659.claim_21",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Order statistic bound · p.7 · StableRecovery.tex lines 520-533",
+   "original": "We begin by dividing $T^c_0$ into subsets of size $M$ (we will choose\n$M$ later) and enumerate $T^c_0$ as $n_1,n_2,\\ldots,n_{N-|T_0|}$ in\ndecreasing order of magnitude of $h_{T^c_0}$.  Set $T_j = \\{n_\\ell,\n(j-1)M+1 \\leq \\ell \\leq jM\\}$.  That is, $T_1$ contains the indices\nof the $M$ largest coefficients of $h_{T^c_0}$, $T_2$ contains the\nindices of the next $M$ largest coefficients, and so on.\nWith this decomposition, the $\\ell_2$-norm of $h$ is concentrated on\n$T_{01} = T_0\\cup T_1$.  Indeed, the $k$th largest value of\n$h_{T^c_0}$ obeys\n\\[\n|h_{T^c_0}|_{(k)} ~\\leq ~\\|h_{T^c_0}\\|_{\\ell_1}/k\n\\]\nand, therefore,",
+   "plain": "按补集绝对值从大到小排序，第 k 大项至多补集一范数除以 k。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_22": {
+   "id": "A3659.claim_22",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Tail energy bound · p.7 · StableRecovery.tex lines 520-542",
+   "original": "We begin by dividing $T^c_0$ into subsets of size $M$ (we will choose\n$M$ later) and enumerate $T^c_0$ as $n_1,n_2,\\ldots,n_{N-|T_0|}$ in\ndecreasing order of magnitude of $h_{T^c_0}$.  Set $T_j = \\{n_\\ell,\n(j-1)M+1 \\leq \\ell \\leq jM\\}$.  That is, $T_1$ contains the indices\nof the $M$ largest coefficients of $h_{T^c_0}$, $T_2$ contains the\nindices of the next $M$ largest coefficients, and so on.\nWith this decomposition, the $\\ell_2$-norm of $h$ is concentrated on\n$T_{01} = T_0\\cup T_1$.  Indeed, the $k$th largest value of\n$h_{T^c_0}$ obeys\n\\[\n|h_{T^c_0}|_{(k)} ~\\leq ~\\|h_{T^c_0}\\|_{\\ell_1}/k\n\\]\nand, therefore,\n\\[\n\\|h_{T^c_{01}}\\|^2_{\\ell_2} ~\\leq ~ \\|h_{T^c_0}\\|^2_{\\ell_1}\n\\sum_{k=M+1}^\\ncol 1/k^2 ~\\leq ~\\|h_{T^c_0}\\|^2_{\\ell_1}/M.\n\\]\nFurther, the $\\ell_1$-cone constraint gives\n\\[\n\\|h_{T^c_{01}}\\|^2_{\\ell_2} ~\\leq ~\\|h_{T_0}\\|^2_{\\ell_1}/M ~\\leq\n~\\|h_{T_0}\\|^2_{\\ell_2}\\cdot|T_0|/M\n\\]",
+   "plain": "H 为 T₀ 和第一补集块。依次证明 H 外的平方尾估计、平方倒数和不超过 1/M、以及锥条件和 Cauchy–Schwarz 产生的上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_23": {
+   "id": "A3659.claim_23",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (11) · p.8 · StableRecovery.tex lines 539-549",
+   "original": "\\[\n\\|h_{T^c_{01}}\\|^2_{\\ell_2} ~\\leq ~\\|h_{T_0}\\|^2_{\\ell_1}/M ~\\leq\n~\\|h_{T_0}\\|^2_{\\ell_2}\\cdot|T_0|/M\n\\]\nand thus\n\\begin{equation}\n\\label{eq:hnorm}\n\\|h\\|^2_{\\ell_2} ~= ~\\|h_{T_{01}}\\|^2_{\\ell_2} +\n\\|h_{T^c_{01}}\\|^2_{\\ell_2} ~\\leq ~\n(1+|T_0|/M)\\cdot \\|h_{T_{01}}\\|^2_{\\ell_2}.\n\\end{equation}",
+   "plain": "T₀₁ 与其补集正交分解平方范数，由尾估计得到 ‖h‖²≤(1+|T₀|/M)‖h_T₀₁‖²。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_24": {
+   "id": "A3659.claim_24",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Restricted isometry block lower estimate · p.8 · StableRecovery.tex lines 551-561",
+   "original": "Observe now that\n\\begin{eqnarray*}\n\\|Ah\\|_{\\ell_2}  = \\|A_{T_{01}}h_{T_{01}} + \\sum_{j\\geq 2} A_{T_j}h_{T_j} \\|_{\\ell_2}\n & \\ge &\n\\|A_{T_{01}}h_{T_{01}}\\|_{\\ell_2} - \\|\\sum_{j\\geq 2} A_{T_j}h_{T_j} \\|_{\\ell_2} \\\\\n & \\geq & \\|A_{T_{01}}h_{T_{01}}\\|_{\\ell_2} - \\sum_{j\\geq 2} \\|A_{T_j}h_{T_j}\\|_{\\ell_2} \\\\\n & \\geq & \\sqrt{1-\\delta_{M+|T_0|}}\\,\\|h_{T_{01}}\\|_{\\ell_2} -\n \\sqrt{1+\\delta_M}\\, \\sum_{j\\geq 2} \\|h_{T_j}\\|_{\\ell_2}.\n\\end{eqnarray*}\nSet $\\rho = |T_0|/M$. As we shall see later,\n\\begin{equation}",
+   "plain": "将 Ah 分成 A h_T₀₁ 和各尾块之和，逐次用反三角、块和的上界和限制等距平方根估计。|D10–D11，T₀₁ 至多 M+|T₀",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_25": {
+   "id": "A3659.claim_25",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (12) · p.8 · StableRecovery.tex lines 562-566",
+   "original": "\\label{eq:sumnorm}\n\\sum_{j\\geq 2} \\|h_{T_j}\\|_{\\ell_2} \\le  \\sqrt{\\rho}\\cdot \\|h_{T_0}\\|_{\\ell_2}\n\\end{equation}\nwhich gives\n\\begin{equation}",
+   "plain": "全部 j≥2 尾块的二范数之和，以 √(|T₀|/M)‖h_T₀‖ 控制。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_26": {
+   "id": "A3659.claim_26",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (13) · p.8 · StableRecovery.tex lines 567-572",
+   "original": "  \\label{eq:Ct0}\n\\|Ah\\|_{\\ell_2} \\ge C_{|T_0|,M} \\cdot \\|h_{T_{01}}\\|_{\\ell_2}, \\quad\nC_{|T_0|,M} := \\sqrt{1-\\delta_{M+|T_0|}} -\n\\sqrt{\\rho}\\, \\sqrt{1+\\delta_M}.\n\\end{equation}\nIt then follows from \\eqref{eq:hnorm} and $\\|Ah\\|_{\\ell_2} \\leq",
+   "plain": "按式 (13) 以 C=√(1−δ_{M+|T₀|})−√ρ√(1+δ_M) 给下界 ‖Ah‖≥C‖h_T₀₁‖。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_27": {
+   "id": "A3659.claim_27",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (14) · p.8 · StableRecovery.tex lines 572-582",
+   "original": "It then follows from \\eqref{eq:hnorm} and $\\|Ah\\|_{\\ell_2} \\leq\n2\\epsilon$ that\n\\begin{equation}\n\\label{eq:good}\n\\|h\\|_{\\ell_2} \\le \\sqrt{1+ \\rho} \\cdot \\|h_{T_{01}}\\|_{\\ell_2} \\le\n\\frac{\\sqrt{1+ \\rho}}{C_{|T_0|, M}} \\cdot \\|A h\\|_{\\ell_2} \\le\n\\frac{2\\sqrt{1+ \\rho}}{C_{|T_0|, M}} \\cdot \\epsilon,\n\\end{equation}\nprovided that the denominator is of course positive.\nWe may specialize \\eqref{eq:good} and take $M = 3|T_0|$. The",
+   "plain": "C>0 时承接 (11)、(13) 与管约束，保留 (14) 的三段二范数不等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_28": {
+   "id": "A3659.claim_28",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Positivity for triple size and half-RIP sufficient condition · p.8 · StableRecovery.tex lines 582-589",
+   "original": "We may specialize \\eqref{eq:good} and take $M = 3|T_0|$. The\ndenominator is positive if $\\delta_{3|T_0|} + 3 \\delta_{4|T_0|} < 2$ (this is\ntrue if $\\delta_{4|T_0|} < 1/2$, say) which proves the theorem.  Note\nthat if $\\delta_{4S}$ is a little smaller, the constant in\n\\eqref{eq:lqerror} is not large. For $\\delta_{4S}\\leq 1/5$, $C_S\n\\approx 8.82$, while for $\\delta_{4S}\\leq 1/4$, $C_S \\approx 10.47$ as\nclaimed.",
+   "plain": "δ₄S<1/2 足以满足 δ₃S+3δ₄S<2，满足后一条件时 M=3S 的根式差严格为正。|第8页取 M=3|T₀",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_29": {
+   "id": "A3659.claim_29",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Next-block pointwise and energy estimates · p.8 · StableRecovery.tex lines 590-605",
+   "original": "It remains to argue about \\eqref{eq:sumnorm}.  Observe that by\nconstruction, the magnitude of each coefficient in $T_{j+1}$ is less\nthan the average of the magnitudes in $T_j$:\n\\[\n|h_{T_{j+1}}(t)| ~\\leq \\|h_{T_j}\\|_{\\ell_1}/M.\n\\]\nThen\n\\[\n\\|h_{T_{j+1}}\\|^2_{\\ell_2} ~ \\leq ~ \\|h_{T_j}\\|^2_{\\ell_1}/M\n\\]\nand \\eqref{eq:sumnorm} follows from\n\\[\n\\sum_{j\\geq 2} \\|h_{T_j}\\|_{\\ell_2} ~ \\leq ~ \\sum_{j\\geq 1}\n\\|h_{T_j}\\|_{\\ell_1}/\\sqrt{M} ~\\leq ~ \\|h_{T_0}\\|_{\\ell_1}/\\sqrt{M}\n\\leq \\sqrt{|T_0|/M}\\cdot\\|h_{T_0}\\|_{\\ell_2}.\n\\]",
+   "plain": "任意相邻降序块，后一块每项绝对值不大于上一块一范数除以 M，其平方和不超过上一块一范数的平方除以 M。求和再用整体锥界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_30": {
+   "id": "A3659.claim_30",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (15) · p.9 · StableRecovery.tex lines 613-627",
+   "original": "decreasing order of magnitude. The cone constraint \\eqref{eq:conecond}\nmay not hold but a variation does. Indeed, $x = x_0 + h$ is\nfeasible and, therefore,\n\\[\n\\|x_{0,T_0}\\|_{\\ell_1} - \\|h_{T_0}\\|_{\\ell_1} -\n\\|x_{0,T_0^c}\\|_{\\ell_1} + \\|h_{T_0^c}\\|_{\\ell_1} \\le \\|x_{0,T_0} +\nh_{T_0}\\|_{\\ell_1} + \\|x_{0,T_0^c} + h_{T_0^c}\\|_{\\ell_1} \\le\n\\|x_0\\|_{\\ell_1},\n\\]\nwhich gives\n\\begin{equation}\n\\label{eq:conecond2}\n\\|h_{T^c_0}\\|_{\\ell_1} \\leq \\|h_{T_0}\\|_{\\ell_1} + 2\n\\|x_{0,T_0^c}\\|_{\\ell_1}.\n\\end{equation}",
+   "plain": "非稀疏信号的 T₀ 选最大 S 项，任意最优解通过分别应用两侧逆三角，给出补集的一范数锥界，含系数 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_31": {
+   "id": "A3659.claim_31",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (16) · p.9 · StableRecovery.tex lines 629-644",
+   "original": "The rest of the argument now proceeds essentially as before. First,\n$h$ is in the some sense concentrated on $T_{01} = T_0 \\cup T_1$ since\nwith the same notations\n\\[\n\\|h_{T^c_{01}}\\|_{\\ell_2} \\le \\frac{\\|h_{T_0}\\|_{\\ell_1} + 2\n\\|x_{0,T_0^c}\\|_{\\ell_1}}{\\sqrt{M}} \\le \\sqrt{\\rho} \\cdot\n\\left(\\|h_{T_0}\\|_{\\ell_2} +\n\\frac{2 \\|x_{0,T_0^c}\\|_{\\ell_1}}{\\sqrt{|T_0|}}\\right),\n\\]\nwhich in turn implies\n\\begin{equation}\n  \\label{eq:h2}\n\\|h\\|_{\\ell_2} \\le (1 + \\sqrt{\\rho}) \\|h_{T_{01}}\\|_{\\ell_2}\n+ 2 \\sqrt{\\rho} \\cdot \\eta, \\quad \\eta :=\n\\|x_{0,T_0^c}\\|_{\\ell_1}/\\sqrt{|T_0|}.\n\\end{equation}",
+   "plain": "以 η=‖x_T₀ᶜ‖₁/√|T₀|、ρ=|T₀|/M，建立尾范数估计和 (16) 中全误差界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_32": {
+   "id": "A3659.claim_32",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "General block sum using T01 complement · p.9 · StableRecovery.tex lines 645-652",
+   "original": "Better estimates via Pythagoras' formula are of course possible (see\n\\eqref{eq:hnorm}) but we ignore such refinements in order to keep the\nargument as simple as possible.  Second, the same reasoning as before\ngives\n$$ \\sum_{j \\ge 2} \\|h_{T_j}\\|_{\\ell_2} \\le\n\\frac{\\|h_{T_{01}^c}\\|_{\\ell_1}}{\\sqrt{M}} \\le \\sqrt{\\rho} \\cdot\n(\\|h_{T_0}\\|_{\\ell_2} + 2 \\eta)\n$$",
+   "plain": "第9页印式把第一项上界的支撑写作 T₀₁ 的补集，并接第二不等式。Lean 用 5 维单位观测的实际可行 P₂ 最优解反证第一式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "refute_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_33": {
+   "id": "A3659.claim_33",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Lower estimate and T01 bound in the nonsparse case · p.9 · StableRecovery.tex lines 647-666",
+   "original": "argument as simple as possible.  Second, the same reasoning as before\ngives\n$$ \\sum_{j \\ge 2} \\|h_{T_j}\\|_{\\ell_2} \\le\n\\frac{\\|h_{T_{01}^c}\\|_{\\ell_1}}{\\sqrt{M}} \\le \\sqrt{\\rho} \\cdot\n(\\|h_{T_0}\\|_{\\ell_2} + 2 \\eta)\n$$\nand thus\n\\[\n\\|Ah\\|_{\\ell_2} \\ge C_{|T_0|,M} \\cdot \\|h_{T_{01}}\\|_{\\ell_2} -\n2\\sqrt{\\rho}\\, \\sqrt{1+\\delta_M} \\cdot \\eta,\n\\]\nwhere $C_{|T_0|,M}$ is the same as in \\eqref{eq:Ct0}.  Since $\\|A h\\|\n\\le 2\\epsilon$, we again conclude that\n\\[\n\\|h_{T_{01}}\\|_{\\ell_2} \\le \\frac{2}{C_{|T_0|,M}} \\cdot (\\epsilon +\n\\sqrt{\\rho}\\, \\sqrt{1+\\delta_M} \\, \\eta),\n\\]\n(note that the constant in front of the $\\epsilon$ factor is the same\nas in the truly sparse case) and the claim \\eqref{eq:lqerror2} follows\nfrom \\eqref{eq:h2}. Specializing the bound to $M = 3 |T_0|$ and",
+   "plain": "在非稀疏锥下保留 C‖h_T₀₁‖−2√ρ√(1+δ_M)η 的下界。C>0 后由管约束得到 (13) 对应的带噪上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_34": {
+   "id": "A3659.claim_34",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Numerical specialization under delta S · p.9 · StableRecovery.tex lines 664-669",
+   "original": "(note that the constant in front of the $\\epsilon$ factor is the same\nas in the truly sparse case) and the claim \\eqref{eq:lqerror2} follows\nfrom \\eqref{eq:h2}. Specializing the bound to $M = 3 |T_0|$ and\nassuming that $\\delta_S \\le 1/5$ gives the numerical values reported\nin the statement of the theorem.",
+   "plain": "仅假定印版 δ_S≤1/5 并保留主定理条件时，M=3S 的推导不一定给出印刷约 12.04。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "refute_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_35": {
+   "id": "A3659.claim_35",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Scaled chi-square law, moments and stated concentration · p.10 · StableRecovery.tex lines 681-695",
+   "original": "length $1024$ signal was measured with the same $300\\times 1024$\nGaussian measurement ensemble.  The measurements were then corrupted\nby additive white Gaussian noise: $y_k = \\<x_0,a_k\\> + e_k$ with\n$e_k\\sim \\mathcal{N}(0,\\sigma^2)$ for various noise levels $\\sigma$.\nThe squared norm of the error $\\|e\\|^2_{\\ell_2}$ is a chi-square\nrandom variable with mean $\\sigma^2 \\nrow$ and standard deviation\n$\\sigma^2 \\sqrt{2\\nrow}$; owing to well known concentration\ninequalities, the probability that $\\|e\\|^2_{\\ell_2}$ exceeds its mean\nplus two or three standard deviations is small. We then solve $(P_2)$\nwith\n\\begin{equation}\n\\label{eq:epsilon}\n\\epsilon^2 = \\sigma^2(\\nrow + \\lambda \\sqrt{2\\nrow})\n\\end{equation}\nand select $\\lambda = 2$ although other choices are of course",
+   "plain": "各噪声坐标独立高斯、方差 σ²。平方范数的分布为 σ² 乘标准卡方，均值 nσ²、标准差 σ²√(2n)，两至三个标准差以概率界表达。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已定义标准高斯乘积和卡方缩放。矩计算和两至三个标准差的概率界尚缺 Lean 完整证明。"
+  },
+  "A3659.claim_37": {
+   "id": "A3659.claim_37",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Sparse experiment, factor below two · p.10 · StableRecovery.tex lines 698-709",
+   "original": "Table~\\ref{tab:sparse} charts the results for sparse signals with $50$\nnonzero components.  Ten signals were generated by choosing $50$\nindices uniformly at random, and then selecting either $-1$ or $1$ at\neach location with equal probability.  An example of such a signal is\nshown in Figure~\\ref{fig:pics}(a).  Previous experiments\n\\cite{candes04ro} have demonstrated that we were empirically able to\nrecover such signals perfectly from $300$ noiseless Gaussian\nmeasurements, which is indeed the case for each of the $10$ signals\nconsidered here.  The average value of the recovery error (taken over\nthe $10$ signals) is recorded in the bottom row of\nTable~\\ref{tab:sparse}.  In this situation, the constant in\n\\eqref{eq:lqerror} appears to be less than $2$.",
+   "plain": "逐列核对表1的十次平均恢复误差除以相应噪声容限均小于 2，作为论文经验观察的有限范围。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_38": {
+   "id": "A3659.claim_38",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Normalization of (18) · p.10 · StableRecovery.tex lines 711-720",
+   "original": "Table~\\ref{tab:compress} charts the results for $10$ compressible signals whose components are all non-zero, but decay as in \\eqref{eq:powerlaw}.  The signals were generated by taking a fixed sequence\n\\begin{equation}\n\\label{eq:csignals}\nx_{\\mathrm{sort}}(t) = (5.819)\\cdot t^{-10/9},\n\\end{equation}\nrandomly permuting it, and multiplying by a random sign sequence (the\nconstant in \\eqref{eq:csignals} was chosen so that the norm of the\ncompressible signals is the same --- $\\sqrt{50}$ --- as the sparse\nsignals in the previous set of experiments).  An example of such a\nsignal is shown in Figure~\\ref{fig:pics}(c).  Again, $10$ such signals",
+   "plain": "将 (18) 中 5.819 读为三位小数。存在一个落在舍入区间的系数，使全 1024 项在任意排列和符号变换下的二范数为 √50。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_40": {
+   "id": "A3659.claim_40",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Boats dimension and double storage · p.10 · StableRecovery.tex lines 732-741",
+   "original": "Finally, we apply our recovery procedure to realistic imagery.\nPhotograph-like images, such as the $256\\times 256$ pixel {\\em Boats}\nimage shown in Figure~\\ref{fig:image_example}(a), have wavelet\ncoefficient sequences that are compressible (see \\cite{devore92im}).\nThe image is a $65536$ dimensional vector, making the standard\nGaussian ensemble too unwieldy\\footnote{Storing a double precision\n  $25000\\times65536$ matrix would use around $13.1$ gigabytes of\n  memory, about the capacity of three standard DVDs.}.  Instead, we\nmake $25000$ measurements of the image using a {\\em scrambled} real\nFourier ensemble; that is, the test functions $a_k(t)$ are real-valued",
+   "plain": "Boats 图像 256×256 给 65536 维，25000×65536 的双精度数组按每项 8 字节约 13.1 十进制 GB，超过两张单层 4.7 GB DVD 且三张足够。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_42": {
+   "id": "A3659.claim_42",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Scrambled Fourier applications by FFT and its adjoint · p.11 · StableRecovery.tex lines 742-753",
+   "original": "sines and cosines (with randomly selected frequencies) which are\ntemporally scrambled by randomly permuting the $\\ncol$ time points. In\nother words, this ensemble is obtained from the (real-valued) Fourier\nensemble by a random permutation of the columns.  For our purposes here, the\ntest functions behave like a Gaussian ensemble in the sense that from\n$\\nrow$ measurements, one can recover signals with about $\\nrow/5$\nnonzero components exactly from noiseless data.\nThere is a computational advantage as well,\nsince we can apply $A$ and its adjoint\n$A^T$ to an arbitrary vector by means of an $m$ point FFT.  To recover\nthe wavelet coefficients of the object, we simply solve\n\\[",
+   "plain": "对任意输入，实 Fourier 采样与列置换后的 A 可用一次 m 点正向变换加取实部或负虚部实现。转置用零填充频域、一次反号变换和逆置换。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_43": {
+   "id": "A3659.claim_43",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "White noise size and choice of radius · p.11 · StableRecovery.tex lines 760-772",
+   "original": "We will attempt to recover the image from measurements perturbed in\ntwo different manners.  First, as in the 1D experiments, the\nmeasurements were corrupted by additive white Gaussian noise with\n$\\sigma=5\\cdot10^{-4}$ so that $\\sigma \\cdot \\sqrt{\\nrow} = .0791$.\nAs shown in Figure~\\ref{fig:measurements}, the noise level is significant; the signal-to-noise ratio is $\\|Ax_0 \\|_{\\ell_2}/\\|e\\|_{\\ell_2} = 4.5$.\nWith $\\epsilon=.0798$ as in \\eqref{eq:epsilon},\nthe recovery error is $\\|\\alpha^\\sharp-\\alpha_0\\|_{\\ell_2}=0.1303$\n(the original image has unit norm).\nFor comparison, the $5000$ term nonlinear approximation\nerror for the image is $\\|\\alpha_{0,5000} - \\alpha_0\\|_{\\ell_2} =\n0.050$.  Hence the recovery error is very close to the sum of the\napproximation error and the size of the perturbation.",
+   "plain": "σ=5·10⁻⁴、n=25000，σ√n 与式 (17) 的 λ=2 半径分别显示成 .0791 和 .0798。白噪声列的 ε 和恢复误差照表3核对。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_44": {
+   "id": "A3659.claim_44",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Round-off model moments, concentration and radius · p.11 · StableRecovery.tex lines 773-805",
+   "original": "Another type of perturbation of practical interest is {\\em round-off}\nor {\\em quantization} error.  In general, the measurements cannot be\ntaken with arbitrary precision, either because of limitations inherent\nto the measuring device, or that we wish to communicate them using\nsome small number of bits.  Unlike additive white Gaussian noise,\nround-off error is deterministic and signal dependent---a situation\nour methodology deals with easily.\nThe round-off error experiment was conducted as follows.  Using the\nsame scrambled Fourier ensemble, we take $25000$ measurements of {\\em\n  Boats}, and round (quantize) them to one digit (we restrict the\nvalues of the measurements to be one of ten preset values, equally\nspaced).  The measurement error is shown in Figure~\\ref{fig:measurements}(c), and the signal-to-noise ratio is $\\|Ax_0\\|_{\\ell_2}/\\|e\\|_{\\ell_2} = 4.3$.\nTo choose $\\epsilon$, we use a rough model for the size of the perturbation.\nTo a first approximation, the round-off error for each measurement behaves like a uniformly distributed random variable on $(-q/2,q/2)$, where\n $q$ is the distance between quantization levels.\nUnder this assumption, the size of the perturbation $\\|e\\|^2_{\\ell_2}$ would behave like a sum of squares of uniform random variables\n\\[\nY = \\sum_{k=1}^{\\nrow} X_k^2, \\qquad\nX_k\\sim\\mathrm{Uniform}\\left(-\\frac{q}{2},~\\frac{q}{2}\\right).\n\\]\nHere,\n$\\operatorname{mean}(Y) = \\nrow q^2/12$ and $\\operatorname{std}(Y) =\n\\sqrt{\\nrow} q^2/[6\\sqrt{5}]$.   Again, $Y$ is no larger\nthan $\\operatorname{mean}(Y) + \\lambda \\operatorname{std}(Y)$ with\nhigh probability, and we select\n\\[\n\\epsilon^2 =  \\nrow q^2/12 + \\lambda \\sqrt{\\nrow} q^2/[6\\sqrt{5}],\n\\]\nwhere as before, $\\lambda = 2$.  The results are summarized in the second\ncolumn of Table~\\ref{tab:image_results}.\nAs in the previous case, the recovery error is very close to the sum of the approximation and measurement errors.  Also note that despite the crude nature of the perturbation model, an accurate value of $\\epsilon$ is chosen.",
+   "plain": "按第11页各边缘为 Uniform(−q/2,q/2) 的字面前提校验 Y 的均值和标准差。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "refute_claim_44",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_46": {
+   "id": "A3659.claim_46",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Table 1 · p.12 · StableRecovery.tex lines 839-856",
+   "original": "\\begin{table}\n  \\caption{\\small\\sl Recovery results for sparse 1D signals.\n    Gaussian white noise of variance\n    $\\sigma^2$ was added to each of the $\\nrow=300$ measurements,\n    and $(P_2)$ was solved with\n    $\\epsilon$ chosen such that $\\|e\\|_2 \\leq \\epsilon$ with high probability\n    (see \\eqref{eq:epsilon}).\n  }\n\\vspace{3mm}\n\\centerline{\n\\begin{tabular}{|c||c|c|c|c|c|c|} \\hline\n$\\sigma$ &  0.01    &    0.02   &   0.05   &   0.1   &     0.2   &    0.5 \\\\\\hline\n$\\epsilon$ & 0.19 & 0.37 & 0.93 & 1.87 & 3.74 & 9.34\\\\\\hline\\hline\n$\\|x^\\sharp - x_0\\|_2$ & 0.25  &  0.49  &  1.33  &  2.55  &  4.67 &   6.61 \\\\\\hline\n\\end{tabular}\n}\n\\label{tab:sparse}\n\\end{table}",
+   "plain": "第12页表1六个 σ、六个 ε 及六个恢复误差均按原行列顺序编码为精确有理数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_47": {
+   "id": "A3659.claim_47",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Table 2 · p.12 · StableRecovery.tex lines 860-873",
+   "original": "\\begin{table}\n\\caption{\\small\\sl Recovery results for compressible 1D signals.\nGaussian white noise of variance $\\sigma^2$ was added to each measurement, and $(P_2)$ was solved with $\\epsilon$ as in \\eqref{eq:epsilon}.\n}\n\\vspace{3mm}\n\\centerline{\n\\begin{tabular}{|c||c|c|c|c|c|c|} \\hline\n$\\sigma$ &  0.01    &    0.02   &   0.05   &   0.1   &     0.2   &    0.5 \\\\\\hline\n$\\epsilon$ & 0.19 & 0.37 & 0.93 & 1.87 & 3.74 & 9.34\\\\\\hline\\hline\n$\\|x^\\sharp - x_0\\|_2$ & 0.69 & 0.76 & 1.03 & 1.36 & 2.03 & 3.20 \\\\\\hline\n\\end{tabular}\n}\n\\label{tab:compress}\n\\end{table}",
+   "plain": "第12页表2六个 σ、六个 ε 及六个压缩信号恢复误差均按印版。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_48": {
+   "id": "A3659.claim_48",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Table 3 · p.12 · StableRecovery.tex lines 877-898",
+   "original": "\\begin{table}\n  \\caption{\\small\\sl Image recovery results.\n    Measurements of the {\\em Boats}\n    image were corrupted in two different ways:\n    by adding white noise (left column) with $\\sigma = 5\\cdot10^{-4}$\n    and by rounding off\n    to one digit (right column).  In each case, the image was recovered in two\n    different ways: by solving $(P_2^\\prime)$ (third row) and\n    solving $(TV)$ (fourth row).  The $(TV)$ images are shown in\n    Figure~\\ref{fig:image_example}.}\n\\vspace{3mm}\n\\centerline{\n\\begin{tabular}{|c||c|c|} \\hline\n & White noise & Round-off \\\\\\hline\\hline\n$\\|e\\|_{\\ell_2}$ & 0.0789 & 0.0824 \\\\\\hline\n$\\epsilon$ & 0.0798 & 0.0827 \\\\\\hline\\hline\n$\\|\\alpha^\\sharp - \\alpha_0\\|_{\\ell_2}$ & 0.1303 & 0.1323 \\\\\\hline\n$\\|\\alpha^\\sharp_{TV} - \\alpha_0\\|_{\\ell_2}$ & 0.0837 & 0.0843 \\\\\\hline\n\\end{tabular}\n}\n\\label{tab:image_results}\n\\end{table}",
+   "plain": "第12页表3白噪声在左、舍入在右，分别核对观测噪声、容限、波列误差和 TV 误差共八格。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_48",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_49": {
+   "id": "A3659.claim_49",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 2 · p.13 · StableRecovery.tex lines 902-922",
+   "original": "\\begin{figure}\n\\centerline{\n\\begin{tabular}{cc}\n\\includegraphics[width=2.5in]{Figs/sparse_original} &\n\\includegraphics[width=2.5in]{Figs/sparse_recovered} \\\\\n(a) & (b) \\\\\n\\includegraphics[width=2.5in]{Figs/compress_original} &\n\\includegraphics[width=2.5in]{Figs/compress_recovered} \\\\\n(c) & (d)\n\\end{tabular}\n}\n\\caption{\\small\\sl (a) Example of a sparse signal used in the 1D experiments.  There are $50$ non-zero coefficients taking values $\\pm 1$.\n(b) Sparse signal recovered from noisy measurements with $\\sigma = 0.05$.\n(c) Example of a compressible signal used in the 1D experiments.\n(d) Compressible signal recovered from noisy measurements with $\\sigma=0.05$.\n}\n\\label{fig:pics}\n\\end{figure}",
+   "plain": "图2从左上开始是稀疏原始、稀疏重建、压缩原始、压缩重建。原始曲线 1024 点中有且仅有 50 个非零，取 ±1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_49",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_50": {
+   "id": "A3659.claim_50",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Figure 3 · p.13 · StableRecovery.tex lines 926-941",
+   "original": "\\begin{figure}\n\\centerline{\n\\begin{tabular}{ccc}\n\\includegraphics[width=2in]{Figs/boats_original} &\n\\includegraphics[width=2in]{Figs/boats_ntv} &\n\\includegraphics[width=2in]{Figs/boats_qtv} \\\\\n(a) & (b) & (c)\n\\end{tabular}\n}\n\\caption{\\small\\sl (a) Original $256\\times 256$ {\\em Boats} image.\n(b) Recovery via $(TV)$ from $\\nrow=25000$ measurements corrupted with Gaussian noise.\n(c) Recovery via $(TV)$ from $\\nrow=25000$ measurements corrupted by round-off error.\nIn both cases, the reconstruction error is less than the sum of the nonlinear approximation and measurement errors.\n}\n\\label{fig:image_example}\n\\end{figure}",
+   "plain": "图3三个栅格均为 256×256。原图、白噪声 TV、舍入 TV 的图例和 25000 次测量由题注给定。每列 TV 误差严格小于 0.050 与实测噪声的和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_50",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_52": {
+   "id": "A3659.claim_52",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "SOCP for (P2) · p.14 · StableRecovery.tex lines 965-978",
+   "original": "The convex programs $(P_2)$ and $(TV)$ are simple instances of a class\nof problems known as second-order cone programs (SOCP's).  As an\nexample, one can recast $(TV)$ as\n\\begin{equation}\n  \\label{eq:socp-tv1}\n  \\min \\sum_{i,j} u_{i,j} \\qquad \\text{subject to} \\qquad\n  -u_{i,j} \\le \\|G_{i,j} x\\|_{\\ell_2} \\le u_{i,j}, \\,\\,\n\\|Ax - b\\|_{\\ell_2} \\le \\epsilon,\n\\end{equation}\nwhere $G_{i,j} x = (x_{i+1,j}-x_{i,j}, x_{i,j+1}-x_{i,j})$\n\\cite{GoldfarbYin}. SOCP's can nowadays be solved efficiently by\ninterior-point methods \\cite{boyd04co} and, hence, our approach is\ncomputationally tractable.",
+   "plain": "P₂ 的范数约束及一范数目标用二阶锥约束和逐坐标线性上界转换，最优性在投影和所选最佳上界间双向保持。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_52",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_53": {
+   "id": "A3659.claim_53",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Equation (19), TV epigraph and residual · p.14 · StableRecovery.tex lines 965-978",
+   "original": "The convex programs $(P_2)$ and $(TV)$ are simple instances of a class\nof problems known as second-order cone programs (SOCP's).  As an\nexample, one can recast $(TV)$ as\n\\begin{equation}\n  \\label{eq:socp-tv1}\n  \\min \\sum_{i,j} u_{i,j} \\qquad \\text{subject to} \\qquad\n  -u_{i,j} \\le \\|G_{i,j} x\\|_{\\ell_2} \\le u_{i,j}, \\,\\,\n\\|Ax - b\\|_{\\ell_2} \\le \\epsilon,\n\\end{equation}\nwhere $G_{i,j} x = (x_{i+1,j}-x_{i,j}, x_{i,j+1}-x_{i,j})$\n\\cite{GoldfarbYin}. SOCP's can nowadays be solved efficiently by\ninterior-point methods \\cite{boyd04co} and, hence, our approach is\ncomputationally tractable.",
+   "plain": "有限像素邻接对定义 G，保留式 (19) 的 −u≤‖Gx‖₂≤u、目标总和以及残差右端 b。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_53",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_55": {
+   "id": "A3659.claim_55",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Numerical constants for Theorem 1 · p.8 · StableRecovery.tex lines 582-589",
+   "original": "We may specialize \\eqref{eq:good} and take $M = 3|T_0|$. The\ndenominator is positive if $\\delta_{3|T_0|} + 3 \\delta_{4|T_0|} < 2$ (this is\ntrue if $\\delta_{4|T_0|} < 1/2$, say) which proves the theorem.  Note\nthat if $\\delta_{4S}$ is a little smaller, the constant in\n\\eqref{eq:lqerror} is not large. For $\\delta_{4S}\\leq 1/5$, $C_S\n\\approx 8.82$, while for $\\delta_{4S}\\leq 1/4$, $C_S \\approx 10.47$ as\nclaimed.",
+   "plain": "在 ρ=1/3 时校验正分母与两个 δ₄S 上界对应的最坏数值常数，结果分别舍入为 8.82 和 10.47。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_55",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_56": {
+   "id": "A3659.claim_56",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Repeated C1 values in Theorem 2 · p.4 · StableRecovery.tex lines 250-256",
+   "original": "\\cdot \\epsilon + C_{2,S} \\cdot\n\\frac{\\|x_0 - x_{0,S}\\|_{\\ell_1}}{\\sqrt{S}}.\n\\end{equation}\nFor reasonable values of $\\delta_{4S}$ the constants in\n\\eqref{eq:lqerror} are well behaved; e.g. $C_{1,S} \\approx 12.04$ and\n$C_{1,S} \\approx 8.77$ for $\\delta_{4S} = 1/5$.\n\\end{theorem}",
+   "plain": "第4页印版要求同一个 C₁ 同时约为 12.04 与 8.77。两个两位小数舍入区间不交。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "refute_claim_56",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_57": {
+   "id": "A3659.claim_57",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "High-noise comparison with epsilon · p.10 · StableRecovery.tex lines 727-731",
+   "original": "approximation errors of these compressible signals is around $0.47$;\nat low signal-to-noise ratios our recovery error is about $1.5$ times\nthis quantity.  As the noise power gets large, the recovery error\nbecomes less than $\\epsilon$, just as in the sparse case.",
+   "plain": "在两张 1D 表格的最大印刷 σ=0.5 列，平均恢复误差均小于 ε。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_57",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_58": {
+   "id": "A3659.claim_58",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Wavelet error compared with the sum · p.11 · StableRecovery.tex lines 760-805",
+   "original": "We will attempt to recover the image from measurements perturbed in\ntwo different manners.  First, as in the 1D experiments, the\nmeasurements were corrupted by additive white Gaussian noise with\n$\\sigma=5\\cdot10^{-4}$ so that $\\sigma \\cdot \\sqrt{\\nrow} = .0791$.\nAs shown in Figure~\\ref{fig:measurements}, the noise level is significant; the signal-to-noise ratio is $\\|Ax_0 \\|_{\\ell_2}/\\|e\\|_{\\ell_2} = 4.5$.\nWith $\\epsilon=.0798$ as in \\eqref{eq:epsilon},\nthe recovery error is $\\|\\alpha^\\sharp-\\alpha_0\\|_{\\ell_2}=0.1303$\n(the original image has unit norm).\nFor comparison, the $5000$ term nonlinear approximation\nerror for the image is $\\|\\alpha_{0,5000} - \\alpha_0\\|_{\\ell_2} =\n0.050$.  Hence the recovery error is very close to the sum of the\napproximation error and the size of the perturbation.\nAnother type of perturbation of practical interest is {\\em round-off}\nor {\\em quantization} error.  In general, the measurements cannot be\ntaken with arbitrary precision, either because of limitations inherent\nto the measuring device, or that we wish to communicate them using\nsome small number of bits.  Unlike additive white Gaussian noise,\nround-off error is deterministic and signal dependent---a situation\nour methodology deals with easily.\nThe round-off error experiment was conducted as follows.  Using the\nsame scrambled Fourier ensemble, we take $25000$ measurements of {\\em\n  Boats}, and round (quantize) them to one digit (we restrict the\nvalues of the measurements to be one of ten preset values, equally\nspaced).  The measurement error is shown in Figure~\\ref{fig:measurements}(c), and the signal-to-noise ratio is $\\|Ax_0\\|_{\\ell_2}/\\|e\\|_{\\ell_2} = 4.3$.\nTo choose $\\epsilon$, we use a rough model for the size of the perturbation.\nTo a first approximation, the round-off error for each measurement behaves like a uniformly distributed random variable on $(-q/2,q/2)$, where\n $q$ is the distance between quantization levels.\nUnder this assumption, the size of the perturbation $\\|e\\|^2_{\\ell_2}$ would behave like a sum of squares of uniform random variables\n\\[\nY = \\sum_{k=1}^{\\nrow} X_k^2, \\qquad\nX_k\\sim\\mathrm{Uniform}\\left(-\\frac{q}{2},~\\frac{q}{2}\\right).\n\\]\nHere,\n$\\operatorname{mean}(Y) = \\nrow q^2/12$ and $\\operatorname{std}(Y) =\n\\sqrt{\\nrow} q^2/[6\\sqrt{5}]$.   Again, $Y$ is no larger\nthan $\\operatorname{mean}(Y) + \\lambda \\operatorname{std}(Y)$ with\nhigh probability, and we select\n\\[\n\\epsilon^2 =  \\nrow q^2/12 + \\lambda \\sqrt{\\nrow} q^2/[6\\sqrt{5}],\n\\]\nwhere as before, $\\lambda = 2$.  The results are summarized in the second\ncolumn of Table~\\ref{tab:image_results}.\nAs in the previous case, the recovery error is very close to the sum of the approximation and measurement errors.  Also note that despite the crude nature of the perturbation model, an accurate value of $\\epsilon$ is chosen.",
+   "plain": "从原表核对加性高斯与量化的波列恢复误差，离 5000 项近似误差 0.050 加上实测噪声的绝对差分别为 .0014 和 .0001。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_58",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_59": {
+   "id": "A3659.claim_59",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Threshold accuracy for the round-off column · p.11 · StableRecovery.tex lines 773-805",
+   "original": "Another type of perturbation of practical interest is {\\em round-off}\nor {\\em quantization} error.  In general, the measurements cannot be\ntaken with arbitrary precision, either because of limitations inherent\nto the measuring device, or that we wish to communicate them using\nsome small number of bits.  Unlike additive white Gaussian noise,\nround-off error is deterministic and signal dependent---a situation\nour methodology deals with easily.\nThe round-off error experiment was conducted as follows.  Using the\nsame scrambled Fourier ensemble, we take $25000$ measurements of {\\em\n  Boats}, and round (quantize) them to one digit (we restrict the\nvalues of the measurements to be one of ten preset values, equally\nspaced).  The measurement error is shown in Figure~\\ref{fig:measurements}(c), and the signal-to-noise ratio is $\\|Ax_0\\|_{\\ell_2}/\\|e\\|_{\\ell_2} = 4.3$.\nTo choose $\\epsilon$, we use a rough model for the size of the perturbation.\nTo a first approximation, the round-off error for each measurement behaves like a uniformly distributed random variable on $(-q/2,q/2)$, where\n $q$ is the distance between quantization levels.\nUnder this assumption, the size of the perturbation $\\|e\\|^2_{\\ell_2}$ would behave like a sum of squares of uniform random variables\n\\[\nY = \\sum_{k=1}^{\\nrow} X_k^2, \\qquad\nX_k\\sim\\mathrm{Uniform}\\left(-\\frac{q}{2},~\\frac{q}{2}\\right).\n\\]\nHere,\n$\\operatorname{mean}(Y) = \\nrow q^2/12$ and $\\operatorname{std}(Y) =\n\\sqrt{\\nrow} q^2/[6\\sqrt{5}]$.   Again, $Y$ is no larger\nthan $\\operatorname{mean}(Y) + \\lambda \\operatorname{std}(Y)$ with\nhigh probability, and we select\n\\[\n\\epsilon^2 =  \\nrow q^2/12 + \\lambda \\sqrt{\\nrow} q^2/[6\\sqrt{5}],\n\\]\nwhere as before, $\\lambda = 2$.  The results are summarized in the second\ncolumn of Table~\\ref{tab:image_results}.\nAs in the previous case, the recovery error is very close to the sum of the approximation and measurement errors.  Also note that despite the crude nature of the perturbation model, an accurate value of $\\epsilon$ is chosen.",
+   "plain": "量化实验的容限 .0827 覆盖印刷的实测扰动 .0824，多出 .0003。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_59",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3659.claim_60": {
+   "id": "A3659.claim_60",
+   "form": "A3659",
+   "paper": "math/0503066",
+   "user": "wanghaoyu-hue",
+   "label": "Smaller TV error in both experiments · p.12 · StableRecovery.tex lines 823-836",
+   "original": "photograph-like images.  Instead of looking for an image with a sparse\nwavelet transform that explains the observations, program $(TV)$\nsearches for an image with a sparse gradient (i.e. without spurious\nhigh frequency oscillations).  In fact, it is shown in\n\\cite{candes04ro} that just as signals which are exactly sparse can be\nrecovered perfectly from a small number of measurements by solving\n$(P_2)$ with $\\epsilon = 0$, signals with gradients which are exactly\nsparse can be recovered by solving $(TV)$ (again with $\\epsilon=0$).\nFigure~\\ref{fig:image_example}(b) and (c) and the fourth row of\nTable~\\ref{tab:image_results} show the $(TV)$ recovery results.  The\nreconstructions have smaller error and do not contain visually displeasing\nartifacts.",
+   "plain": "两个实验各自使用相同观测数据，表3中的 TV 误差分别小于相同列波列 P₂′ 的误差。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3659,
+    "at": "2026-12-14T09:27:17Z",
+    "module": "Audit.A3659",
+    "name": "prove_claim_60",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
     }
    }
   }
