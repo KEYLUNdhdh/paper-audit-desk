@@ -1156,23 +1156,6 @@
   "at": "2026-12-14T08:11:52Z"
  },
  {
-  "paper": "math/9906097",
-  "sev": "笔误",
-  "title": "Lemma 2.1 proof, printed tensor-power inequality after (9) (printed range 0 <= i <= n)",
-  "text": "逐字保留印刷版的不等号。原文 (7) 只收集 (x_0,...,x_n) ∈ X^{n+1}，但条件写成 `for all 0 <= i <= n`；同一条引理只对 1 <= i <= n 定义 f_i，且 i=0 需要 x_{-1}，它不在被收集的元组里。Lean 把 x_{-1} 作为链的额外首坐标 v_0（v : Fin (n+2) -> X，v_{i+1}=x_i），条件对 i=0..n 写成 f_i(v_i)=f_i(v_{i+1})，即 f_i(x_{i-1})=f_i(x_i)，没有丢掉 i=0；被计数的集合仍只收集 x_0..x_n，即该链集合到 (n+1) 个坐标的投影（存在 x_{-1} 使条件成立）。f_0: X -> A_0 也作为参数（原文量词要求，但未定义）；A_0 只作靶，不要求正。这个投影集合等于只保留 1..n 相邻条件的链集合（取 x_{-1}=x_0 即可），所以 (7) 的计数和分母 prod_{i=1}^n #A_i 不变。分母里的 A_1..A_n 要求正，以使商有定义。取 n=1 且 X、A_0、A_1 都为单元素集，任意正 M 的左右两边恒为 1 和 1/2，故反例也适用于原文所说的大 M。改正方向后的张量化已用于 Lemma 2.1 的证明。",
-  "checks": {
-   "lean": true,
-   "python": true,
-   "version": true,
-   "human": false,
-   "author": false
-  },
-  "source": "desk",
-  "ref": "A3277.claim_1",
-  "issue": 3277,
-  "at": "2026-12-14T07:54:05Z"
- },
- {
   "paper": "1606.00134",
   "sev": "轻微",
   "title": "Proposition 4.10",
