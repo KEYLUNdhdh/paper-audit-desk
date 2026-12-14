@@ -585,15 +585,26 @@ def body_result(n):
     return dict(json.loads(m.group(1)), issue=n, url=it.get('url'), text=RESULT.sub('', tail).strip())
 
 
+def paginated_comments(text):
+    """gh api --paginate 会连续输出多个 JSON 数组。按页解码，保留评论正文里的 ][。"""
+    decoder = json.JSONDecoder()
+    pos = 0
+    while pos < len(text):
+        if text[pos].isspace():
+            pos += 1
+            continue
+        page, pos = decoder.raw_decode(text, pos)
+        yield from page
+
+
 def result(n, kind=None):
     """机器人对 issue n 的结论：出错、被拒在机器人评论里，成功的在 issue 正文末尾；都没有就是 pending。
     kind：只要这一类的结论（例如审计台 AI 之后补的 ai-review），没有就是 pending。"""
     out = subprocess.run(['gh', 'api', '--paginate', f'repos/{REPO}/issues/{n}/comments'], capture_output=True, text=True)
     if out.returncode:
         sys.exit(out.stderr.strip() or 'gh 失败：先运行 python3 desk.py login')
-    comments = json.loads(re.sub(r'\]\s*\[', ',', out.stdout.strip()) or '[]')
     found = last = None
-    for c in comments:
+    for c in paginated_comments(out.stdout):
         if (c.get('user') or {}).get('login') != BOT:   # 只信机器人，别人在评论里写的不算
             continue
         last = c

@@ -100,6 +100,14 @@ class Status(unittest.TestCase):
         out = comments(('alice', 'a')) + '\n' + comments(('github-actions[bot]', '<!-- desk-result {"status": "rejected"} -->'))
         self.assertEqual(self.check(out)[1]['status'], 'rejected')
 
+    def test_pagination_preserves_brackets_in_text_and_errors(self):
+        body = '见 [说明][ref]\n<!-- desk-result {"status": "fail", "errors": ["a[i][j] 和 [x] [y]"]} -->'
+        page = comments(('github-actions[bot]', body))
+        for output in (page, comments(('alice', 'a')) + page, '[]\n' + page + '\n[]'):
+            with self.subTest(output=output):
+                code, r = self.check(output)
+                self.assertEqual((code, r['text'], r['errors']), (1, '见 [说明][ref]', ['a[i][j] 和 [x] [y]']))
+
 
 class Submit(unittest.TestCase):
     def run_main(self, *argv):
