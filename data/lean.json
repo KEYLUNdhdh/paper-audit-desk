@@ -73506,6 +73506,47 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3559": {
+   "id": "A3559",
+   "paper": "1608.06504",
+   "user": "lizaixi01",
+   "issue": 3559,
+   "at": "2026-12-14T06:05:56Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Section II, Eqs. (2)-(3) (General GL(N|M) Schur-Weyl duality and general hook-length multiplicity)",
+     "why": "原文第 II 节直接引用标准 Schur-Weyl 对偶理论说明 (ℂ^{N|M})^{⊗ L} 分解为 GL(N|M) 不可约表示直和且重数由一般钩长公式给出；Mathlib v4.36.0 缺少超李群 GL(N|M) 表示论及超 Schur-Weyl 对偶库，而本文具体使用的 SU(2) 两行杨图钩长重数公式已在 claim_4 中完整证明。"
+    },
+    {
+     "label": "Section III (Quotient/remainder Mathematica algorithm and L=12 timing table)",
+     "why": "原文第 III 节介绍的是在 Mathematica 中利用多项式商/余式构造代数方程组的计算算法流程以及 L=12 SU(2) 链单核耗时表，属于数值与符号计算性能基准，而非纯数学定理。"
+    },
+    {
+     "label": "Section IV.B, Eqs. (12)-(13) (Review of GL(N|M) Q-system, Bäcklund transforms, and Kac-Dynkin Bethe equations)",
+     "why": "原文第 IV.B 节是对文献 [Kazakov:2007fy, Kazakov:2015efa, Reshetikhin:1987bz] 中超对称 Q-系统与 Kac-Dynkin 路径 Bethe 方程的综述性介绍（含式 (13) 将 Q_{Aα|Jβ} 误印为 Q_{Aαβ|J} 及正文 N-M-1 笔误），并非本文提出的新定理。"
+    },
+    {
+     "label": "Section IV.D (Completeness conjecture)",
+     "why": "原文第 IV.D 节明确将其表述为尚未证明的猜想（conjecture that solutions of (5) are in bijection with irreducible multiplets of spin chains），且需要量子自旋链转移矩阵/表示论谱分解背景，不在本文已证结论范围内。"
+    },
+    {
+     "label": "Section IV.D (Minimality conjecture for symmetric fat hook N_min|N_min)",
+     "why": "原文第 IV.D 节明确声明该最小方程集命题仅为猜想且作者未能给出一般证明（We conjecture that one needs to require only polynomiality of Q_{a,s} with 0 <= a,s <= N_min ... However we are not able to present a clean proof）。"
+    },
+    {
+     "label": "Appendix A (Mathematica implementation subtleties for L=12, M=5,6 and Eq. (A3) factorisation note)",
+     "why": "附录 A 后半部分讨论的是 Mathematica 求解 M=6 时未识别重复解及 M=5 时通过因式分解加速求解的软件实现细节（另注：针对 L=12，式 (A3) 误写成了 x^6-y^6 的因式分解而非 x^{12}-y^{12}，但多项式分解式 x^6-y^6=(x-y)(x+y)(x^2-xy+y^2)(x^2+xy+y^2) 本身恒成立），其余数学结论（重数公式与动量量子化条件）已分别在 claim_4 与 claim_5 中形式化并证明。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -467619,6 +467660,146 @@
      "harness": "pi",
      "harness_version": "unknown",
      "effort": "high"
+    }
+   }
+  },
+  "A3559.claim_1": {
+   "id": "A3559.claim_1",
+   "form": "A3559",
+   "paper": "1608.06504",
+   "user": "lizaixi01",
+   "label": "Polynomiality lemma (Section IV.C / Appendix B)",
+   "original": "Polynomiality lemma. Let Q_{a,s} be polynomials for any (a,s) on the Young diagram and Q_{a,s}=1 on its boundary. Then all Q-functions of the GL(N|M) Q-system are polynomials if (N,M) is a point on the boundary of the diagram.",
+   "plain": "多项式性引理（主引理）：设 λ 为任意有限杨图，ℏ ≠ 0，Q 为覆盖 λ 的有理 GL(Ñ|M̃) Q-系统（满足玻色与费米 QQ 关系，且在杨图所有顶点 (a,s) 上特异 Q-函数 ℚ_{a,s} 为多项式、在杨图右上边界上 ℚ_{a,s}=1）；则对杨图边界上任意点 (N,M)，GL(N|M) Q-系统的全部 2^{N+M} 个 Q-函数 Q_{A|J}（A ⊆ {0,…,N-1}，J ⊆ {0,…,M-1}）均为多项式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3559,
+    "at": "2026-12-14T06:05:56Z",
+    "module": "Audit.A3559",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3559.claim_2": {
+   "id": "A3559.claim_2",
+   "form": "A3559",
+   "paper": "1608.06504",
+   "user": "lizaixi01",
+   "label": "Section IV.A, Eqs. (8)-(9) (Baxter polynomiality vs. printed remainder condition)",
+   "original": "Instead of Bethe equations, it is often better to use the Baxter equation (u^+)^L Q^{--} + (u^-)^L Q^{++} ∝ T Q. One demands that T is a polynomial in u. The demand can be implemented, in style of section III, as conditions on the coefficients c^{(k)}: 0 = Remainder[(u^{++})^L Q^- + (u^{--})^L Q^+, Q].",
+   "plain": "按原文第 IV.A 节式 (8)-(9) 字面所述：对任意链长 L ≥ 1、ℏ ≠ 0 与次数 ≥ 1 的首一多项式 ℚ，Baxter 方程 (u^+)^L ℚ^{--} + (u^-)^L ℚ^{++} = T ℚ 存在多项式解 T，等价于余式条件 Remainder[(u^{++})^L ℚ^- + (u^{--})^L ℚ^+, ℚ] = 0。（注：原文式 (9) 将 u 与 ℚ 的平移步数写反，按字面不成立；已由 L=4, ℏ=i, ℚ(u)=u-1/2 的物理单磁振子态证伪。）",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3559,
+    "at": "2026-12-14T06:05:56Z",
+    "module": "Audit.A3559",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3559.claim_3": {
+   "id": "A3559.claim_3",
+   "form": "A3559",
+   "paper": "1608.06504",
+   "user": "lizaixi01",
+   "label": "Section IV.A, Eq. (10) (Wronskian Q-system implies polynomial T in Baxter equation)",
+   "original": "The Wronskian determinant of the two solutions is u^L ∝ Q^+ Q̃^- - Q^- Q̃^+, whereas T can be found as T ∝ Q^{++} Q̃^{--} - Q^{--} Q̃^{++}. The solution Q̃ is not guaranteed to be a polynomial but it should be a polynomial for all physical cases. This requirement automatically implies that T is a polynomial.",
+   "plain": "对任意链长 L、非零常数 c 与多项式 ℚ, Q̃，若 Wronskian 关系 c u^L = ℚ^+ Q̃^- - ℚ^- Q̃^+ 成立，则多项式 T = c^{-1}(ℚ^{++} Q̃^{--} - ℚ^{--} Q̃^{++}) 自动满足 Baxter 方程 (u^+)^L ℚ^{--} + (u^-)^L ℚ^{++} = T ℚ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3559,
+    "at": "2026-12-14T06:05:56Z",
+    "module": "Audit.A3559",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3559.claim_4": {
+   "id": "A3559.claim_4",
+   "form": "A3559",
+   "paper": "1608.06504",
+   "user": "lizaixi01",
+   "label": "Appendix A / Section II, Eq. (3) (Hook-length multiplicity for SU(2) 2-row diagram)",
+   "original": "Our goal is to find all M-magnon solutions of length L=12 SU(2) spin chain. There should be C(L,M) - C(L,M-1) of them. The corresponding Young diagram is given by the partition (λ_1, λ_2) = (L-M, M).",
+   "plain": "对任意 L, M ∈ ℕ（1 ≤ M 且 2M ≤ L），两行杨图 λ = (L-M, M) 的钩长公式重数 d_λ = L! / ∏_{(a,s) ∈ λ} l_{a,s} 恰好等于 C(L, M) - C(L, M-1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3559,
+    "at": "2026-12-14T06:05:56Z",
+    "module": "Audit.A3559",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3559.claim_5": {
+   "id": "A3559.claim_5",
+   "form": "A3559",
+   "paper": "1608.06504",
+   "user": "lizaixi01",
+   "label": "Appendix A (Momentum quantisation condition from Q-system)",
+   "original": "To solve the M=5 case, we had to supplement the system of equations with the momentum quantisation condition which reads, on the level of Q-functions, Q(ℏ/2)^L - Q(-ℏ/2)^L = 0. Note that it follows from (5), but adding it explicitly as an extra equation helps.",
+   "plain": "对任意 L ≥ 1、2M ≤ L、ℏ ≠ 0，在 SU(2) 两行杨图 λ = (L-M, M) 上满足边界条件 ℚ_{0,0}=u^L 且在边界上为 1 的任意非退化有理 Q-系统中，Baxter 多项式 ℚ = ℚ_{1,0} 必然满足动量量子化条件 ℚ(ℏ/2)^L - ℚ(-ℏ/2)^L = 0（含重根与例外解情形）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3559,
+    "at": "2026-12-14T06:05:56Z",
+    "module": "Audit.A3559",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
     }
    }
   }
