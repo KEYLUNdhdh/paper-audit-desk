@@ -93,6 +93,26 @@ describe('buildAiTodo', () => {
     expect(l.remaining).toBe(800)
   })
 
+  it('reserves hunt slots by paper for the main theorem and earlier attempts', () => {
+    const form = { id: 'A10', paper: 'p', user: 'alice', coverage: { main: 'Theorem 7', results: ['Theorem 7'] } }
+    const claims = Array.from({ length: 8 }, (_, i) => ({
+      id: `A10.claim_${i + 1}`, form: form.id, paper: 'p', user: 'alice', status: 'frozen', label: `Thm. ${i + 1}`,
+    }))
+    Object.assign(claims[0], { ai_hunt: { holds: true } })
+    Object.assign(claims[1], { ai_hunt: { tries: 3 } })
+    Object.assign(claims[2], { status: 'refuted', result: { user: 'desk-ai' } })
+    Object.assign(claims[7], { ai_hunt: { tries: 1 } })
+    const data = {
+      forms: { A10: form },
+      claims: { ...Object.fromEntries(claims.map((c) => [c.id, c])), 'A11.claim_1': { id: 'A11.claim_1', form: 'A11', paper: 'q', status: 'frozen' } },
+    }
+    const hunt = buildAiTodo(data, usage).stages.find((s) => s.key === 'hunt')!
+    expect(hunt.items.map((i) => i.id).sort()).toEqual(['A10.claim_7', 'A10.claim_8', 'A11.claim_1'])
+    expect(hunt.gaveUp).toBe(1)
+    expect(hunt.holds).toBe(1)
+    expect(hunt.rounds).toBe(3)
+  })
+
   it('folds appeals into review and differ into second', () => {
     const extra = structuredClone(lean) as unknown as { forms: Record<string, object>; claims: Record<string, object> }
     // 申诉：共用审核配额，排在审核后面
@@ -107,6 +127,17 @@ describe('buildAiTodo', () => {
     expect(b.second.items.map((i) => [i.id, i.tag])).toEqual([['A1.claim_1', undefined], ['A5.claim_1', '判两版不同']])
     expect(b.second.sub).toEqual({ label: '两版不同、判谁读错', count: 1, limit: 3 })
     expect(b.second.rounds).toBe(1)
+    expect(b.second.gaveUp).toBe(0)
+  })
+
+  it('counts an exhausted comparison only once in the second-version stage', () => {
+    const extra = structuredClone(lean) as unknown as { claims: Record<string, Record<string, unknown>> }
+    const claim = extra.claims['A1.claim_1']
+    claim.ai_equiv = { tries: 3 }
+    claim.ai_differ = { tries: 3 }
+    const stage = buildAiTodo(extra as unknown as LeanData, usage).stages.find((s) => s.key === 'second')!
+    expect(stage.items.map((item) => item.id)).toEqual(['A5.claim_1'])
+    expect(stage.gaveUp).toBe(1)
   })
 
   it('queues misformalisation reports oldest first', () => {
