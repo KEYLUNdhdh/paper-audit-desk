@@ -75143,7 +75143,19 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-14T07:44:56Z"
+   }
   },
   "A3588": {
    "id": "A3588",
@@ -75302,7 +75314,37 @@
     "effort": "high",
     "harness_claimed": "workbuddy"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.2",
+     "Lemma 2.1",
+     "Lemma 2.2",
+     "Lemma 2.3",
+     "Lemma 2.4",
+     "Lemma 2.5",
+     "Lemma 2.6",
+     "Lemma 2.7",
+     "Lemma 3.1",
+     "Corollary 3.2",
+     "Lemma 3.3",
+     "Proposition 4.1",
+     "Corollary 4.2",
+     "Lemma 5.1"
+    ],
+    "missing": [
+     "Lemma 2.3",
+     "Lemma 2.6",
+     "Lemma 2.7",
+     "Lemma 3.1",
+     "Corollary 3.2"
+    ],
+    "main": "Theorem 1.2",
+    "at": "2026-12-14T07:44:56Z"
+   }
   },
   "A3592": {
    "id": "A3592",
@@ -75774,7 +75816,39 @@
     "harness_version": "unknown",
     "effort": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 1",
+     "Lemma 2",
+     "Proposition 1",
+     "Lemma 3",
+     "Lemma 4",
+     "Proposition 2",
+     "Lemma 5",
+     "Proposition 3",
+     "Lemma 6",
+     "Lemma 7",
+     "Lemma 8",
+     "Proposition 4",
+     "Proposition 5"
+    ],
+    "missing": [
+     "Lemma 4",
+     "Proposition 1",
+     "Proposition 2",
+     "Proposition 3",
+     "Lemma 6",
+     "Lemma 8",
+     "Proposition 4",
+     "Proposition 5"
+    ],
+    "main": "",
+    "at": "2026-12-14T07:44:56Z"
+   }
   },
   "A3594": {
    "id": "A3594",
@@ -481311,11 +481385,33 @@
    "label": "Trace identity preceding (4), p. 2",
    "original": "On the other hand, for every $A\\in M_{m,n},$ $\\left( m,n\\geq2\\right) ,$ we have $\\sigma_{1}^{2}\\left( A\\right) +\\sigma_{2}^{2}\\left( A\\right) +...=tr\\left( AA^{\\ast}\\right) ,$ and so",
    "plain": "任意至少两行两列的复矩阵，全部奇异值的平方和等于 AA* 的迹。sv A i 对应第 i+1 个奇异值，按 AA* 的有序谱取非负平方根，超出行数的项补零。trSq 取实部，迹本身是非负实数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "The paper says \"for every $A\\in M_{m,n},$ $\\left( m,n\\geq2\\right) ,$ we have $\\sigma_{1}^{2}\\left( A\\right) +\\sigma_{2}^{2}\\left( A\\right) +...=tr\\left( AA^{\\ast}\\right)$\". The Lean keeps the printed side conditions m,n ≥ 2 and the complex entry field M_{m,n}. Summing over range m is correct because A·Aᴴ is m×m and any further singular values are zero, and the ordering of the eigenvalues is irrelevant for a sum of squares; trSq takes the real part, which is the trace itself for the Hermitian matrix A·Aᴴ.",
+     "readback": "For all natural numbers m and n with 2 ≤ m and 2 ≤ n, and for every complex m×n matrix A, the sum of the squares of the m singular values sv A i (each defined as the square root of an eigenvalue of A·Aᴴ, and 0 for indices ≥ m) equals the real part of the trace of A·Aᴴ.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481329,7 +481425,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_2": {
    "id": "A3587.claim_2",
@@ -481339,11 +481436,33 @@
    "label": "Tail identity and inequality preceding (4), p. 2",
    "original": "A\\in M_{m,n}(\\mathbb C),\\ m,n\\ge2.\\quad tr\\left( AA^{\\ast}\\right) -\\sigma_{1}^{2}\\left( A\\right) =\\sigma_{2} ^{2}+...+\\sigma_{m}^{2}\\leq\\sigma_{2}\\left( A\\right) \\left( \\mathcal{E} \\left( A\\right) -\\sigma_{1}\\left( A\\right) \\right) .",
    "plain": "删去首项后，余下奇异值的平方和等于迹减首项平方，且不超过第二奇异值乘余下奇异值的和。此处不做除法，秩小于二也成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Paper: \"for every $A\\in M_{m,n},$ $\\left( m,n\\geq2\\right)$ … $tr(AA^{\\ast})-\\sigma_{1}^{2}(A)=\\sigma_{2}^{2}+...+\\sigma_{m}^{2}\\leq\\sigma_{2}(A)(\\mathcal{E}(A)-\\sigma_{1}(A))$\". The Lean quantifiers (all m,n ≥ 2, all complex A, no m ≤ n restriction), the index range 2…m, and the non-strict inequality match exactly; m ≥ 2 makes the truncated subtraction m−1 and the index sv A 1 legitimate. The energy is summed over the m singular values of AA* rather than the paper's loosely written \"σ_1+…+σ_n\", but the extra terms are zero, so the value is unchanged and the paper's own display ends at σ_m.",
+     "readback": "For every pair of naturals m, n with 2 ≤ m and 2 ≤ n and every complex m×n matrix A, if σ_1 ≥ … ≥ σ_m denote the singular values (sv A 0, …, sv A (m-1), i.e. square roots of the eigenvalues of AA* in decreasing order) and trSq A = Re tr(AA*), then trSq A − σ_1² equals the sum of σ_i² for i = 2,…,m (Lean: ∑ i in range (m−1), sv A (i+1)²), and moreover trSq A − σ_1² ≤ σ_2 · (E(A) − σ_1), where E(A) is the sum of the m singular values.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481357,7 +481476,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_3": {
    "id": "A3587.claim_3",
@@ -481367,8 +481487,17 @@
    "label": "Inequality (4) and abstract, pp. 1–2",
    "original": "A\\in M_{m,n}(\\mathbb C),\\ m,n\\ge2.\\quad Thus, if $A$ is a nonconstant matrix, then \\mathcal{E}\\left( A\\right) \\geq\\sigma_{1}\\left( A\\right) +\\frac{tr\\left( AA^{\\ast}\\right) -\\sigma_{1}^{2}\\left( A\\right) }{\\sigma_{2}\\left( A\\right) }.",
    "plain": "按印刷版对所有非恒定复矩阵断言该实数下界有定义且成立。非恒定指至少有两个不同的矩阵元。显式写出分母非零，以保留普通实数除法的定义域，避免零除默认值。反例为二阶对角阵 diag(1,0)，第二奇异值为零。问题限于定义域，分母非零时的不等式另由 lower_bound 证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "problem",
+     "note": "The paper prints \"Thus, if $A$ is a nonconstant matrix, then \\mathcal{E}(A) \\geq \\sigma_{1}(A) + (tr(AA^{\\ast}) - \\sigma_{1}^{2}(A))/\\sigma_{2}(A)$\", with the range \"for every $A\\in M_{m,n},$ $(m,n\\geq2)$\". The Lean turns the implicit nondegeneracy of the quotient into an asserted conclusion σ₂ ≠ 0 for every nonconstant A, which is false: A = [[1,2],[2,4]] is nonconstant of rank one, so σ₂ = 0. Thus the Lean proposition is strictly stronger than (and not equivalent to) the printed inequality; the degenerate case must be handled as a hypothesis or left as printed, not asserted away.",
+     "readback": "For all naturals m, n with m ≥ 2 and n ≥ 2 and every complex m×n matrix A that is nonconstant (some two entries differ), the second singular value σ₂(A) is nonzero and σ₁(A) + (tr(AA*) − σ₁(A)²)/σ₂(A) ≤ E(A), where E(A) is the sum of the m singular values of A.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -481385,7 +481514,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_4": {
    "id": "A3587.claim_4",
@@ -481395,11 +481525,33 @@
    "label": "Hermitian singular values, pp. 1–2",
    "original": "Note that if $A\\in M_{n,n}$ is a Hermitian matrix with eigenvalues $\\mu_{1}\\left( A\\right) \\geq...\\geq\\mu_{n}\\left( A\\right) $, then the singular values of $A$ are the moduli of $\\mu_{i}\\left( A\\right) $ taken in descending order.",
    "plain": "对每个厄米矩阵，按降序列出的奇异值是其特征值绝对值的重排，保留重数。多重集相等处理重根和零特征值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "The paper states: 'if $A\\in M_{n,n}$ is a Hermitian matrix with eigenvalues $\\mu_{1}\\left(  A\\right)  \\geq...\\geq\\mu_{n}\\left(  A\\right)  $, then the singular values of $A$ are the moduli of $\\mu_{i}\\left(  A\\right)  $ taken in descending order.' The Lean combines Antitone with equality of the unordered multisets, which is exactly the descending rearrangement of the eigenvalue moduli.",
+     "readback": "For every natural n and every Hermitian complex n-by-n matrix A, the singular-value sequence sv A is antitone on natural indices, and the multiset of its first n values equals the multiset of absolute values of the eigenvalues of A.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481413,7 +481565,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_5": {
    "id": "A3587.claim_5",
@@ -481423,11 +481576,33 @@
    "label": "Proof of Theorem 1, Rayleigh estimate, p. 3",
    "original": "Letting $\\mathbf{i}$ to be the all ones $m$-vector, Rayleigh's principle implies that $\\sigma_{1}^{2}\\left( A\\right) m\\geq\\left\\langle AA^{\\ast}\\mathbf{i},\\mathbf{i}\\right\\rangle ;$ hence, after some algebra, $\\sigma_{1}\\left( A\\right) \\geq\\left\\Vert A\\right\\Vert _{1}/\\sqrt{mn}.$",
    "plain": "对任意非负矩阵验证全一向量的 Rayleigh 估计，再用列和的柯西不等式推出首奇异值至少为矩阵元绝对值总和除以根号 mn。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "The paper states: 'Rayleigh's principle implies that $\\sigma_{1}^{2}\\left(  A\\right)  m\\geq\\left\\langle AA^{\\ast}\\mathbf{i},\\mathbf{i}\\right\\rangle ;$ hence, after some algebra, $\\sigma_{1}\\left(  A\\right)  \\geq\\left\\Vert A\\right\\Vert _{1}/\\sqrt{mn}.$' The Lean uses the same all-ones vector, the same right-hand factor m, and mass as the sum of absolute entries, which for nonnegative A is the printed 1-norm.",
+     "readback": "For all positive m at most n and every entrywise nonnegative real m-by-n matrix A, the all-ones vector x satisfies x dot ((AA^H) times x) at most m times the square of the largest singular value, and the entrywise 1-norm mass of A divided by sqrt(mn) is at most the largest singular value.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481441,7 +481616,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_6": {
    "id": "A3587.claim_6",
@@ -481451,11 +481627,33 @@
    "label": "Proof of Theorem 1, trace estimate, p. 3",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad tr\\left( AA^{\\ast}\\right) =\\sum_{j=1}^{n}\\sum_{k=1}^{m}\\left\\vert a_{kj}\\right\\vert ^{2}=\\sum_{j=1}^{n}\\sum_{k=1}^{m}a_{kj}^{2}\\leq\\alpha \\sum_{j=1}^{n}\\sum_{k=1}^{m}a_{kj}=\\alpha\\left\\Vert A\\right\\Vert _{1},",
    "plain": "AA* 的迹等于全体矩阵元绝对值的平方和，也等于矩阵元平方和，进而不超过最大元乘矩阵元之和，即最大元乘文中的逐项一范数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "The paper states: '$tr\\left(  AA^{\\ast}\\right)  =\\sum_{j=1}^{n}\\sum_{k=1}^{m}\\left\\vert a_{kj}\\right\\vert ^{2}=\\sum_{j=1}^{n}\\sum_{k=1}^{m}a_{kj}^{2}\\leq\\alpha\\sum_{j=1}^{n}\\sum_{k=1}^{m}a_{kj}=\\alpha\\left\\Vert A\\right\\Vert _{1}$.' The Lean matches the double sums, the squared-entry form under nonnegativity, the bound by a times the entry sum, and TopEntry captures alpha as the attained maximum entry.",
+     "readback": "For all positive m at most n, every nonnegative real m-by-n matrix A, and every real a that is an attained entrywise maximum of A, tr(AA^H) equals the sum of squared absolute entries, equals the sum of squared entries, is at most a times the sum of the entries, and that last expression equals a times mass(A).",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481469,7 +481667,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_7": {
    "id": "A3587.claim_7",
@@ -481479,11 +481678,33 @@
    "label": "Proof of Theorem 1, AM–QM, p. 3",
    "original": "0<m\\le n,\\ A\\ge0.\\quad \\mathcal{E}\\left( A\\right) -\\sigma_{1}\\left( A\\right) \\leq\\sqrt{\\left( m-1\\right) \\sum_{i=2}^{n}\\sigma_{i}^{2}\\left( A\\right) }=\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -\\sigma_{1}^{2}\\left( A\\right) \\right) }.",
    "plain": "按印刷版把求和上限保留为 n。对 m 行 n 列矩阵，AA* 给出 m 个奇异值，补零到 n 后其和与平方和不变。均方根界里的因子仍为 m−1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "The paper states: '$\\mathcal{E}\\left(  A\\right)  -\\sigma_{1}\\left(  A\\right)  \\leq\\sqrt{\\left( m-1\\right)  \\sum_{i=2}^{n}\\sigma_{i}^{2}\\left(  A\\right)  }=\\sqrt{\\left( m-1\\right)  \\left(  tr\\left(  AA^{\\ast}\\right)  -\\sigma_{1}^{2}\\left(  A\\right)  \\right)  }.$' The Lean prints the same sum indexed from the second singular value through the nth; sv is zero from index m onward, so this is term-for-term the printed expression under m at most n, with no silent index correction.",
+     "readback": "For all positive m at most n and every nonnegative real m-by-n matrix A, the energy minus the largest singular value is at most sqrt((m-1) times the sum of squares of sv A 1 through sv A (n-1)), and that square-root expression equals sqrt((m-1) times (trSq A minus the square of the largest singular value)).",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481497,7 +481718,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_8": {
    "id": "A3587.claim_8",
@@ -481507,11 +481729,33 @@
    "label": "Proof of Theorem 1, decreasing function, p. 3",
    "original": "The function $x\\rightarrow x+\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -x^{2}\\right) }$ is decreasing if $\\sqrt{tr\\left( AA^{\\ast}\\right) /m}\\leq x\\leq\\sqrt{tr\\left( AA^{\\ast}\\right) };$",
    "plain": "记 T 为非负迹值。函数 x 加根号下 (m−1)(T−x²) 在从 √(T/m) 到 √T 的闭区间上严格递减。单点区间也包含在内。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "The paper states: 'The function $x\\rightarrow x+\\sqrt{\\left(  m-1\\right)  \\left(  tr\\left(  AA^{\\ast}\\right)  -x^{2}\\right)  }$ is decreasing if $\\sqrt{tr\\left(  AA^{\\ast}\\right)  /m}\\leq x\\leq\\sqrt{tr\\left(  AA^{\\ast}\\right)  }.$' The Lean replaces tr(AA*) by an arbitrary nonnegative T and places the function strictly antitone on exactly that closed interval; the m=1 interval is a singleton, so no spurious monotonicity is asserted there.",
+     "readback": "For every positive natural m and every nonnegative real T, the function x plus sqrt(((m:real)-1)(T-x^2)) is strictly antitone on the closed interval from sqrt(T/m) to sqrt(T).",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481525,7 +481769,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_9": {
    "id": "A3587.claim_9",
@@ -481535,11 +481780,33 @@
    "label": "Proof of Theorem 1, lower endpoint, p. 3",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1\\ge n\\alpha.\\quad we find that $\\sqrt{tr\\left( AA^{\\ast}\\right) /m}\\leq\\left\\Vert A\\right\\Vert _{1}/\\sqrt{mn}$",
    "plain": "在元素和至少为 nα 的前提下，元素和除以根号 mn 已进入递减区间的左端点或其右侧。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "The paper states, using the trace estimate and the standing hypothesis: 'we find that $\\sqrt{tr\\left(  AA^{\\ast}\\right)  /m}\\leq\\left\\Vert A\\right\\Vert _{1}/\\sqrt{mn}$.' Theorem 1 supplies that hypothesis as '$\\left\\Vert A\\right\\Vert _{1}\\geq n\\alpha$', which the Lean carries as (n:real)*a at most mass A, together with nonnegativity and TopEntry for alpha.",
+     "readback": "For all positive m at most n, every nonnegative real m-by-n matrix A, and every attained maximum entry a of A satisfying n*a at most mass(A), sqrt(trSq(A)/m) is at most mass(A)/sqrt(mn).",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481553,7 +481820,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_10": {
    "id": "A3587.claim_10",
@@ -481563,11 +481831,33 @@
    "label": "Theorem 1, inequality (2), p. 2",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1\\ge n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\frac{\\left\\Vert A\\right\\Vert _{1}}{\\sqrt {mn}}+\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -\\frac{\\left\\Vert A\\right\\Vert _{1}^{2}}{mn}\\right) }.",
    "plain": "对任意正维数 m≤n 的非负实矩阵，α 为实际最大元素。若逐项一范数至少为 nα，则能量不超过所示的含迹上界。按正文处理 m=1，也包括零矩阵和阈值取等。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Printed: \"If $m\\leq n,$ $A$ is an $m\\times n$ nonnegative matrix with maximum entry $\\alpha,$ and $\\left\\Vert A\\right\\Vert _{1}\\geq n\\alpha,$ then\" inequality (2). The Lean reproduces exactly this hypothesis list and both terms of (2), with ‖A‖₁ read as the entrywise sum of moduli (the reading forced by the proof's tr(AA*) ≤ α‖A‖₁ = αΣa_kj). The extra 0 < m is harmless: for m = 0 the hypothesis TopEntry (existence of an entry equal to a) is unsatisfiable, so nothing is lost; m,n ≥ 1 keeps √(mn) > 0 and the radicand nonnegative since nα ≤ ‖A‖₁ ≤ mnα.",
+     "readback": "For all naturals m, n with 0 < m and m ≤ n, every real m×n matrix A with all entries nonnegative, and every real a that is its maximum entry (all entries ≤ a and at least one entry equal to a), if n·a ≤ ‖A‖₁ (the sum of absolute values of all entries), then the energy (sum of the singular values) is at most ‖A‖₁/√(mn) + √((m−1)(tr(AAᵀ) − ‖A‖₁²/(mn))).",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481581,7 +481871,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_11": {
    "id": "A3587.claim_11",
@@ -481591,11 +481882,33 @@
    "label": "Remark (1), p. 4",
    "original": "\\textbf{Remarks} \\emph{(1)} The bound (2) may be refined using more sophisticated lower bounds on $\\sigma_{1}\\left( A\\right) $.",
    "plain": "在定理 1 前提下，任意介于原下界与首奇异值之间的更佳下界 x 都可代入同一递减函数。所得值仍控制能量，且不会变差。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Remark (1) prints only \"The bound (\\ref{upb}) may be refined using more sophisticated lower bounds on $\\sigma_{1}\\left( A\\right)$\", and the Lean is the precise form of exactly that: any better lower bound x on σ₁ gives a valid and no-larger bound. Both conjuncts follow from the printed AM–QM step E − σ₁ ≤ √((m−1)(tr − σ₁²)) together with the printed monotonicity \"The function $x\\rightarrow x+\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -x^{2}\\right) }$ is decreasing if $\\sqrt{tr(AA^{\\ast})/m}\\leq x\\leq\\sqrt{tr(AA^{\\ast})}$\", since the hypotheses give √(tr/m) ≤ ‖A‖₁/√(mn) ≤ x ≤ σ₁ ≤ √tr, so no square root of a negative number occurs. The hypotheses of Theorem 1 are all retained and are satisfiable (e.g. A = αI).",
+     "readback": "For all naturals m, n with 0 < m ≤ n, every nonnegative real m×n matrix A with maximum entry a and n·a ≤ ‖A‖₁, and every real x with ‖A‖₁/√(mn) ≤ x ≤ sv A 0 (the first singular value, i.e. σ₁(A)), the energy is at most x + √((m−1)(tr(AAᵀ) − x²)), and this quantity is at most the same expression evaluated at x = ‖A‖₁/√(mn).",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481609,7 +481922,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_12": {
    "id": "A3587.claim_12",
@@ -481619,11 +481933,33 @@
    "label": "Proof of Theorem 2, dense case, p. 4",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1\\ge n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\frac{\\left\\Vert A\\right\\Vert _{1}}{\\sqrt {mn}}+\\sqrt{\\left( m-1\\right) \\left( \\alpha\\left\\Vert A\\right\\Vert _{1}-\\frac{\\left\\Vert A\\right\\Vert _{1}^{2}}{mn}\\right) }.",
    "plain": "在稠密分支，将定理 1 的迹替换为 α 乘元素和，得到只依赖维数、最大元和元素和的上界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "The proof prints \"If $\\left\\Vert A\\right\\Vert _{1}\\geq n\\alpha,$ then Theorem \\ref{tupb} and $tr\\left( AA^{\\ast}\\right) \\leq\\alpha\\left\\Vert A\\right\\Vert _{1}$ imply that\" the displayed bound, which linBound m n a (mass A) reproduces term for term. The dense-case condition ‖A‖₁ ≥ nα is present as (n:ℝ)*a ≤ mass A, and tr(AA*) ≤ α‖A‖₁ is derivable from nonnegativity plus maximality of a, so it need not be assumed. All denominators are positive and the radicand is nonnegative because nα ≤ ‖A‖₁ ≤ mnα.",
+     "readback": "For all naturals m, n with 0 < m ≤ n, every nonnegative real m×n matrix A with maximum entry a satisfying n·a ≤ ‖A‖₁, the energy is at most ‖A‖₁/√(mn) + √((m−1)(a·‖A‖₁ − ‖A‖₁²/(mn))), i.e. the Theorem-1 bound with tr(AA*) replaced by α‖A‖₁.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481637,7 +481973,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_13": {
    "id": "A3587.claim_13",
@@ -481647,11 +481984,33 @@
    "label": "Proof of Theorem 2, maximum of the right-hand side, p. 4",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1\\ge n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\frac{\\left\\Vert A\\right\\Vert _{1}}{\\sqrt {mn}}+\\sqrt{\\left( m-1\\right) \\left( \\alpha\\left\\Vert A\\right\\Vert _{1}-\\frac{\\left\\Vert A\\right\\Vert _{1}^{2}}{mn}\\right) }. The right-hand side is maximal for $\\left\\Vert A\\right\\Vert _{1}=\\left( m+\\sqrt{m}\\right) \\alpha n/2$",
    "plain": "把上界视为元素和 s 在闭区间 [nα,mnα] 上的函数。证明原文给出的点 (m+√m)αn/2 属于该区间，函数在那里取到式 (3) 右端，且支配区间中所有取值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Printed: \"The right-hand side is maximal for $\\left\\Vert A\\right\\Vert _{1}=\\left( m+\\sqrt{m}\\right) \\alpha n/2$ and inequality (\\ref{aupb}) follows.\" The Lean's optimum is literally (m+√m)αn/2 and absBound is α(m+√m)√n/2, matching (3). Restricting s to [nα, mnα] is exactly the dense-case range (‖A‖₁ ≥ nα, and ‖A‖₁ ≤ mnα automatically); I checked s* ∈ [nα, mnα] for m ≥ 1, α ≥ 0, that linBound at s* equals α(m+√m)√n/2, and that concavity of s ↦ s/√(mn)+√((m−1)(αs−s²/(mn))) makes s* the maximiser, including the degenerate cases m = 1 and α = 0.",
+     "readback": "For all naturals m, n with 0 < m ≤ n and every real a ≥ 0, the value s* = (m+√m)·a·n/2 lies in the closed interval [n·a, a·m·n], the function linBound a at s* equals a(m+√m)√n/2, and for every s in that interval linBound a s ≤ linBound a s*, so s* maximises the dense-case right-hand side there.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481665,7 +482024,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_14": {
    "id": "A3587.claim_14",
@@ -481675,11 +482035,33 @@
    "label": "Abstract, two-step upper bound, p. 1",
    "original": "2\\le m\\le n,\\ A\\ge0,\\ \\alpha=\\max a_{ij},\\ \\|A\\|_1\\ge n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\frac{\\left\\Vert A\\right\\Vert _{1}}{\\sqrt {mn}}+\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -\\frac{\\left\\Vert A\\right\\Vert _{1}^{2}}{mn}\\right) }\\leq\\alpha\\frac{\\sqrt {n}\\left( m+\\sqrt{m}\\right) }{2}.",
    "plain": "按摘要给出的 m≥2 同时验证整个上界链，尤其是含实际迹的中间表达式不超过绝对上界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "The abstract states \"Let $2\\leq m\\leq n,$ $A$ be an $m\\times n$ nonnegative matrix with maximum entry $\\alpha$, and $\\left\\Vert A\\right\\Vert _{1}\\geq n\\alpha$\" and then the chain E(A) ≤ ‖A‖₁/√(mn)+√((m−1)(tr(AA*)−‖A‖₁²/(mn))) ≤ α√n(m+√m)/2. The Lean keeps the abstract's 2 ≤ m (not merely 0 < m), all three hypotheses, both non-strict inequalities, and the constant α(m+√m)√n/2 exactly as printed; m,n ≥ 2 keeps √(mn) > 0 and the radicands nonnegative.",
+     "readback": "For all naturals m, n with 2 ≤ m ≤ n, every nonnegative real m×n matrix A with maximum entry a and n·a ≤ ‖A‖₁, writing B = ‖A‖₁/√(mn) + √((m−1)(tr(AAᵀ) − ‖A‖₁²/(mn))), the energy is at most B and B is at most a(m+√m)√n/2.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481693,7 +482075,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_15": {
    "id": "A3587.claim_15",
@@ -481703,11 +482086,33 @@
    "label": "Proof of Theorem 2, sparse case, p. 4",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1<n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\sqrt{mtr\\left( AA^{\\ast}\\right) }\\leq \\sqrt{m\\alpha\\left\\Vert A\\right\\Vert _{1}}\\leq\\sqrt{mn}\\alpha\\leq\\alpha \\frac{\\left( m+\\sqrt{m}\\right) \\sqrt{n}}{2},",
    "plain": "元素和严格小于 nα 时依次证明四段不等式，包括全谱均方根估计、迹估计和最后两个显式比较。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Paper: \"If $\\left\\Vert A\\right\\Vert _{1}<n\\alpha,$ we see that $\\mathcal{E}(A)\\leq\\sqrt{m tr(AA^{\\ast})}\\leq\\sqrt{m\\alpha\\left\\Vert A\\right\\Vert _{1}}\\leq\\sqrt{mn}\\alpha\\leq\\alpha\\frac{(m+\\sqrt{m})\\sqrt{n}}{2}$\". Each of the four links, the strict hypothesis ‖A‖₁ < nα, and the ambient hypotheses of Theorem 2 (m ≤ n, nonnegative, maximum entry α) are reproduced; mass = ∑|a_ij| coincides with ‖A‖₁ on nonnegative matrices. The extra 0 < m is forced by the existence part of TopEntry (a maximum entry must exist), so nothing is lost, and the hypotheses are satisfiable (e.g. m=1, n=2, A=[1,0], a=1). All square-root arguments are nonnegative, no division by zero occurs.",
+     "readback": "For all naturals m, n with 0 < m and m ≤ n, every real m×n matrix A with all entries ≥ 0, and every real a that is an upper bound of all entries and is attained (maximum entry), if the sum of absolute entries mass A is strictly less than n·a, then the four-step chain E(A) ≤ √(m·tr(AA*)) ≤ √(m·a·mass A) ≤ √(mn)·a ≤ a·((m+√m)·√n)/2 holds with non-strict inequalities throughout.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481721,7 +482126,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_16": {
    "id": "A3587.claim_16",
@@ -481731,11 +482137,33 @@
    "label": "Theorem 2, inequality (3), p. 2",
    "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\mathcal{E}\\left( A\\right) \\leq\\alpha\\frac{\\left( m+\\sqrt{m}\\right) \\sqrt{n}}{2}.",
    "plain": "对所有正维数 m≤n 的非负矩阵，能量至多为 α(m+√m)√n/2。本条不要求元素和达到稠密阈值，α 为矩阵实际最大元。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Paper (Theorem 2): \"If $m\\leq n$ and $A$ is an $m\\times n$ nonnegative matrix with maximum entry $\\alpha,$ then, $\\mathcal{E}(A)\\leq\\alpha\\frac{(m+\\sqrt{m})\\sqrt{n}}{2}$\". The Lean has exactly these hypotheses — no ‖A‖₁ ≥ nα condition (that belongs to Theorem 1) and no m ≥ 2 — and the same non-strict bound with the same constant. TopEntry correctly encodes \"maximum entry\" (upper bound plus attainment), which also forces m,n > 0, so the added 0 < m is harmless; real entries are the right reading of \"nonnegative matrix\".",
+     "readback": "For all naturals m, n with 0 < m and m ≤ n, every real m×n matrix A with nonnegative entries, and every real a which bounds all entries above and is attained, the energy (sum of singular values) of A is at most a·((m+√m)·√n)/2.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481749,7 +482177,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_17": {
    "id": "A3587.claim_17",
@@ -481759,11 +482188,33 @@
    "label": "Koolen–Moulton inequalities (1), p. 2",
    "original": "G\\text{ of order }n\\text{ and size } m\\ge n/2.\\quad \\mathcal{E}\\left( G\\right) \\leq2m/n+\\sqrt{\\left( n-1\\right) \\left( 2m-\\left( 2m/n\\right) ^{2}\\right) }\\leq\\left( n/2\\right) \\left( 1+\\sqrt{n}\\right) .",
    "plain": "原文引用的结果。对 n 个顶点、m 条边的任意有限简单图，在 2m≥n 时验证两个不等式。能量取邻接矩阵的能量，m 是无向边数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Paper: \"Koolen and Moulton \\cite{KoMo01} proved the following sharp inequalities for a graph $G$ of order $n$ and size $m\\geq n/2,$ $\\mathcal{E}(G)\\leq 2m/n+\\sqrt{(n-1)(2m-(2m/n)^{2})}\\leq(n/2)(1+\\sqrt{n})$\". Size is the edge count (edgeFinset.card), the side condition m ≥ n/2 is the real inequality n/2 ≤ m, and both links of the chain are non-strict as printed. Division by n is guarded by 0 < n, and for a simple graph 2m ≤ n(n−1) so both square-root arguments are nonnegative (no Real.sqrt-of-negative junk); the hypotheses are clearly satisfiable, e.g. a single edge on two vertices.",
+     "readback": "For every natural n > 0, every simple graph G on the vertex set Fin n, and every natural m equal to the number of edges of G with (n:ℝ)/2 ≤ m, writing B = 2m/n + √((n−1)(2m − (2m/n)²)), the energy of the real adjacency matrix of G is at most B, and B ≤ (n/2)(1+√n).",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481777,7 +482228,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_18": {
    "id": "A3587.claim_18",
@@ -481787,11 +482239,33 @@
    "label": "Random graph model and independence, p. 3",
    "original": "the adjacency matrix of a graph, this inequality is tight up to a factor of $2$ for almost all graphs. To see this, recall that the adjacency matrix $A\\left( n,1/2\\right) $ of the random graph $G\\left( n,1/2\\right) $ is a symmetric matrix with zero diagonal, whose entries $a_{ij}$ are independent random variables",
    "plain": "在严格上三角的所有布尔赋值上取均匀分布。邻接阵对称、对角元为零。用任意逐坐标实函数的乘积期望分解表述上三角独立性和各边等概率，graphEquiv 给出到所有标号图的双射。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Paper: \"the adjacency matrix $A(n,1/2)$ of the random graph $G(n,1/2)$ is a symmetric matrix with zero diagonal, whose entries $a_{ij}$ are independent random variables … for all $1\\leq i<j\\leq n$\". Symmetry, zero diagonal, and independence restricted to i < j are exactly what the Lean asserts; the factorisation of expectations for arbitrary f is the standard equivalent of independence and also fixes the fair-coin marginal, matching G(n,1/2). The moment assertions of the same sentence are deliberately left to the other claims, and nothing here silently repairs the printed moment formulas; the finite discrete space makes all expectations well defined.",
+     "readback": "For every n, the coin-toss model on the ordered pairs i < j (Toss n = Up n → Bool with the uniform product measure) yields a symmetric adjacency matrix with zero diagonal for every outcome w, and for every family of functions f : Up n → ℝ → ℝ the expectation of the product over upper-triangular pairs e of f e (a_e) factors as the product of (f e 1 + f e 0)/2, i.e. the upper-triangular entries are independent fair Bernoulli(1/2) variables.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481805,7 +482279,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_19": {
    "id": "A3587.claim_19",
@@ -481815,11 +482290,33 @@
    "label": "Bernoulli first moment and variance as printed, p. 3",
    "original": "A=A(n,1/2),\\quad 1\\le i<j\\le n.\\quad E(a_{ij})=1/2,\\quad Var(a_{ij}^{2})=1/4=\\sigma^2.",
    "plain": "原文写的是矩阵元平方的方差。用有限均匀期望验证均值 1/2 和该方差 1/4，对所有严格上三角坐标成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Paper: \"whose entries $a_{ij}$ are independent random variables with $E(a_{ij})=1/2,$ $Var(a_{ij}^{2})=1/4=\\sigma^{2}$ … for all $1\\leq i<j\\leq n$\". The Lean keeps the printed misprint Var(a_ij²) (variance of the square, not of the entry) rather than silently correcting it, and expands Var(X) as E[(X − E X)²] with X = a_ij²; since a_ij ∈ {0,1} this happens to equal 1/4, so the statement is non-vacuous and true. The range i < j over Fin n is the 0-indexed version of 1 ≤ i < j ≤ n, and no junk values (no division by zero, no truncated subtraction) are involved.",
+     "readback": "For every n and all indices i < j in Fin n, the expectation of the (i,j) adjacency entry in the fair coin-toss model equals 1/2, and the expectation of (a_ij² − E[a_ij²])² — i.e. the variance of the *square* of the entry — equals 1/4.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481833,7 +482330,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_20": {
    "id": "A3587.claim_20",
@@ -481843,11 +482341,33 @@
    "label": "Even moments as printed, p. 3",
    "original": "A=A(n,1/2),\\quad 1\\le i<j\\le n.\\quad E(a_{ij}^{2k})=1/4^{k}\\quad(k\\ge1).",
    "plain": "原文 aᵢⱼ 是零一邻接矩阵元，偶次幂内未减去均值。保留全部 n、i、j、k 的量词。取两个顶点和 k=1，平方的均值为 1/2，右边为 1/4。中心化后是另一条式子。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "The paper prints \"$E\\left(  a_{ij}^{2k}\\right) =1/4^{k}$ for all $1\\leq i<j\\leq n,$ $k\\geq1$\". The Lean keeps exactly this constant, exponent 2k, the restriction i<j and k≥1, and the uniform independent fair-coin model of G(n,1/2). Note that for 0/1 adjacency entries the true value is 1/2, so the printed 1/4^k is an evident misprint (it is the moment of the centred entry); the Lean does NOT silently repair it, which is what the as-printed rule demands, even though the resulting proposition is false for the model formalised.",
+     "readback": "For every natural number n, every pair i<j of indices in Fin n, and every natural k with 1≤k, the expectation over a uniformly random toss w : Toss n (an independent fair Boolean for each ordered pair, i.e. the G(n,1/2) model) of the (2k)-th power of the (i,j) entry of the adjacency matrix of graphOf w equals 1/(4^k).",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "refute_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -481861,7 +482381,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z",
+   "severity": "实质性"
   },
   "A3587.claim_21": {
    "id": "A3587.claim_21",
@@ -481871,11 +482393,33 @@
    "label": "Füredi–Komlós consequence, p. 3",
    "original": "with probability tending to 1, \\sigma_{1}\\left( G\\left( n,1/2\\right) \\right) & =\\left( 1/2+o\\left( 1\\right) \\right) n,\\text{ }\\\\ \\sigma_{2}\\left( G\\left( n,1/2\\right) \\right) & <\\left( 2\\sigma +o\\left( 1\\right) \\right) n^{1/2}=\\left( 1+o\\left( 1\\right) \\right) n^{1/2}.",
    "plain": "第一奇异值除以 n 依概率趋于 1/2。对每个正 ε，第二奇异值严格小于 (1+ε)√n 的概率趋于一。此处 2σ=1。typical 按每个 n 的失败比例趋于零定义。证明用随机符号矩阵高阶矩和秩一扰动。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Paper: \"with probability tending to 1, $\\sigma_{1}(G(n,1/2))=(1/2+o(1))n$\" and \"$\\sigma_{2}(G(n,1/2))<(2\\sigma+o(1))n^{1/2}=(1+o(1))n^{1/2}$\". Since the paper sets σ²=1/4, 2σ=1, so the (1+ε)√n bound is the printed one; the strict '<' is preserved and σ1 is an equality-asymptotic, rendered as convergence in probability. The 'typical' filter is proper (the empty set has miss = 1 for every n), so the statement is not vacuous; the n=0 slice, where division by 0 gives 0, is irrelevant to the filter.",
+     "readback": "In the filter 'typical' on pairs (n, toss), which encodes 'with probability tending to 1 as n→∞', the largest singular value of the random adjacency matrix divided by n tends to 1/2, and for every real ε>0 it eventually holds with probability tending to 1 that the second singular value is strictly smaller than (1+ε)·√n.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481889,7 +482433,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_22": {
    "id": "A3587.claim_22",
@@ -481899,11 +482444,33 @@
    "label": "Random graph upper and lower estimates from (1) and (4), p. 3",
    "original": "\\left( 1/2+o\\left( 1\\right) \\right) n^{3/2}>\\mathcal{E}\\left( G\\right) >\\left( 1/2+o\\left( 1\\right) \\right) n+\\frac{\\left( 1/4+o\\left( 1\\right) \\right) n^{2}}{\\left( 1+o\\left( 1\\right) \\right) n^{1/2} }=\\left( 1/4+o\\left( 1\\right) \\right) n^{3/2} for almost all graphs G.",
    "plain": "对任意正 ε，以趋于一的概率，能量小于 (1/2+ε)n√n，大于把下界分母放大为 (1+ε)√n 后的值，后者又大于 (1/4−ε)n√n。保留中间式分子和首奇异值的精确值，二者的渐近式分别由 residual_limit、top_limit 给出。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Paper: \"$(1/2+o(1))n^{3/2}>\\mathcal{E}(G)>(1/2+o(1))n+\\frac{(1/4+o(1))n^{2}}{(1+o(1))n^{1/2}}=(1/4+o(1))n^{3/2}$ for almost all graphs $G$\". The Lean keeps the same chain with the same strict inequalities, writing the middle term with the exact σ1 and tr(AA*)−σ1² and replacing σ2 by its with-high-probability upper bound (1+ε)√n, which only lowers the middle term and is the natural ε-form of the printed o(1)'s. It asserts only the lower estimate (1/4−ε)n^{3/2} for the middle term rather than the printed asymptotic equality, but the sandwich on E(G) — the actual content — is exactly the printed one; n^{3/2} is n·√n and the n=0 junk slice is invisible to the filter.",
+     "readback": "For every real ε>0, with probability tending to 1 over the tosses defining G(n,1/2), three things hold simultaneously: the energy of the adjacency matrix is strictly below (1/2+ε)n^{3/2}; (1/4−ε)n^{3/2} is strictly below σ1 + (tr(AA*) − σ1²)/((1+ε)√n); and that last expression is strictly below the energy.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481917,7 +482484,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_23": {
    "id": "A3587.claim_23",
@@ -481927,11 +482495,33 @@
    "label": "Semicircle integral evaluation, p. 3",
    "original": "\\frac{2}{\\pi}\\int_{-1}^{1}|x|\\sqrt{1-x^2}\\,dx=\\frac4{3\\pi}.",
    "plain": "直接计算区间积分并验证半圆密度一阶绝对矩的精确常数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Paper: \"$n\\left(\\frac{2}{\\pi}\\int_{-1}^{1}|x|\\sqrt{1-x^{2}}dx+o(1)\\right)=\\left(\\frac{4}{3\\pi}+o(1)\\right)n$\", whose constant part is exactly the stated identity. The integrand, the symmetric limits −1..1 and the prefactor 2/π are reproduced literally; the integral is 2/3, so the identity is also numerically the printed one, with no default-value pitfalls (the integrand's square root is taken only where 1−x²≥0).",
+     "readback": "Two divided by π, multiplied by the interval integral from −1 to 1 of |x|·√(1−x²) dx, equals 4/(3π).",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481945,7 +482535,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_24": {
    "id": "A3587.claim_24",
@@ -481955,11 +482546,33 @@
    "label": "Wigner semicircle implication for A(n,1/2), p. 3",
    "original": "\\mathcal{E}\\left( A\\left( n,1/2\\right) \\right) n^{-1/2}=n\\left( \\frac {2}{\\pi}\\int_{-1}^{1}\\left\\vert x\\right\\vert \\sqrt{1-x^{2}}dx+o\\left( 1\\right) \\right) =\\left( \\frac{4}{3\\pi}+o\\left( 1\\right) \\right) n,",
    "plain": "能量先除以 √n 再除以 n，依概率趋向所示积分值，亦即能量除以 n√n 趋向 4/(3π)。通过矩收敛、高概率谱界、半圆积分和多项式一致逼近证明，保留从中心化矩阵到邻接阵的误差项。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Paper: \"$\\mathcal{E}(A(n,1/2))n^{-1/2}=n\\left(\\frac{2}{\\pi}\\int_{-1}^{1}|x|\\sqrt{1-x^{2}}dx+o(1)\\right)=\\left(\\frac{4}{3\\pi}+o(1)\\right)n$\". Dividing the printed identity by n gives exactly the first limit, and the second is the same statement with n^{3/2}=n·√n; both are convergence in probability under the proper 'typical' filter. Division by √n and n at n=0 yields Lean's 0, but that single slice cannot affect the filter limit.",
+     "readback": "In the 'probability tending to 1' filter on (n, toss), the energy of the random adjacency matrix divided by √n and then by n converges to (2/π)∫_{-1}^{1}|x|√(1−x²)dx, and separately the energy divided by n·√n converges to 4/(3π).",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -481973,7 +482586,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_25": {
    "id": "A3587.claim_25",
@@ -481983,11 +482597,33 @@
    "label": "Almost-all-graphs energy asymptotic, abstract and p. 3",
    "original": "\\mathcal{E}\\left( G\\right) =\\left( \\frac{4}{3\\pi}+o\\left( 1\\right) \\right) n^{3/2} for almost all graphs G.",
    "plain": "在全部 n 顶点标号简单图上，对任意正 ε，使归一化能量和 4/(3π) 相差小于 ε 的图所占比例趋于一。graphFrac 直接用两个图集的基数计算比例。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Paper: \"and so $\\mathcal{E}(G)=\\left(\\frac{4}{3\\pi}+o(1)\\right)n^{3/2}$ for almost all graphs $G$\" (also in the abstract). The Lean uses the uniform count over labelled graphs on n vertices, which is the same model as G(n,1/2), and the ε/limit form is the standard reading of the o(1) and 'almost all'. The 0<n guard blocks the n=0 slice where n^{3/2}=0 would make the quotient Lean's junk 0; the denominator is a positive finite count, so no division-by-zero remains.",
+     "readback": "For every real ε>0, the proportion of all simple graphs on the labelled vertex set Fin n that satisfy n>0 and |energy(A(G))/n^{3/2} − 4/(3π)| < ε tends to 1 as n→∞, the proportion being the number of such graphs divided by the total number of simple graphs on Fin n.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -482001,7 +482637,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_26": {
    "id": "A3587.claim_26",
@@ -482011,11 +482648,33 @@
    "label": "Factor of two for almost all graphs, p. 3",
    "original": "If $A$ is the adjacency matrix of a graph, this inequality is tight up to a factor of $2$ for almost all graphs. \\mathcal{E}\\left( A\\right) \\geq\\sigma_{1}\\left( A\\right) +\\frac{tr\\left( AA^{\\ast}\\right) -\\sigma_{1}^{2}\\left( A\\right) }{\\sigma_{2}\\left( A\\right) }.",
    "plain": "所有标号简单图中，第二奇异值严格为正、式 (4) 的右端不超过能量、且能量不超过右端两倍的图所占比例趋于一。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "The paper says \"If $A$ is the adjacency matrix of a graph, this inequality is tight up to a factor of $2$ for almost all graphs.\" The Lean reads 'almost all' as proportion tending to 1 over all graphs on n labelled vertices, uses the lower bound of (4) as L and states E ≤ 2L together with (4) itself, plus σ₂ > 0 which is needed for the quotient to be meaningful and holds whp. The denominator Fintype.card (SimpleGraph (Fin n)) is always positive, so no default-value trap; the o(1) chain on p. 3 (E between (1/4+o(1))n^{3/2} and (1/2+o(1))n^{3/2}) is consistent with this factor-2 reading.",
+     "readback": "For every n let f(n) be the number of simple graphs G on the labelled vertex set Fin n whose real adjacency matrix A satisfies σ₂(A) > 0, L ≤ E(A) and E(A) ≤ 2·L, where L = σ₁(A) + (tr(AA*) − σ₁(A)²)/σ₂(A), divided by the total number of simple graphs on Fin n; the claim is that f(n) → 1 as n → ∞.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -482029,7 +482688,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_27": {
    "id": "A3587.claim_27",
@@ -482039,8 +482699,17 @@
    "label": "Comparison with bipartite bounds [11], p. 2",
    "original": "Note that Theorems 1 and 2 improve on the bounds for the energy of bipartite graphs given in [11].",
    "plain": "以任意零一双邻接阵及任意顶点重标号表示二部图，两部大小 0<m≤n，总阶大于二，记 u=(m+n)/2，s 为边数。能量等于双邻接阵能量两倍。s≥u 时用首奇异值的均方根及元素和下界取较大者，所得界不超过 [11] 定理 1 的 2(s/u+√((u−1)(s−(s/u)²)))。绝对界不超过 [11] 定理 2 的 u(1+√u)，m<n 时严格改进。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "problem",
+     "note": "The whole printed content is one sentence: \"Note that Theorems \\ref{tupb} and \\ref{taupb} improve on the bounds for the energy of bipartite graphs given in \\cite{KoMo03}.\" No quantitative comparison, no intermediate quantity Y, and certainly no strict inequality for m < n is printed anywhere. Moreover the Lean's `kmBip u s = 2(s/u + √((u−1)(s−(s/u)²)))` is not inequality (1) as printed: (1) for order N = m+n = 2u and size s reads 2s/N + √((N−1)(2s − (2s/N)²)) = s/u + √((2u−1)(2s − (s/u)²)), so the index/constant structure has been rewritten. This is an invented theorem attributed to a qualitative remark.",
+     "readback": "For all naturals m, n with 0 < m, m ≤ n and m+n > 2, every 0/1 matrix A of size m×n and every identification e of Fin m ⊕ Fin n with Fin (m+n), writing s = Σ|a_ij|, u = (m+n)/2, x = max(√(s/m), s/√(mn)) and Y = 2(x + √((m−1)(s − x²))), the claim asserts: the bipartite adjacency matrix [[0,A],[Aᵀ,0]] has energy exactly 2·E(A); if u ≤ s then its energy is ≤ Y and Y ≤ 2(s/u + √((u−1)(s − (s/u)²))); its energy is ≤ (m+√m)√n; (m+√m)√n ≤ u(1+√u); and this last inequality is strict when m < n.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -482057,7 +482726,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_28": {
    "id": "A3587.claim_28",
@@ -482067,8 +482737,17 @@
    "label": "Remark (2), consequence using Friedman [5], p. 4",
    "original": "Inequality (4) and the result of Friedman [5] can be used to obtain lower bounds for the energy of \\textquotedblleft almost all\\textquotedblright\\ $d$-regular graphs.",
    "plain": "按备注的条件推论读。固定 d>2 和正 ε，沿任意顶点数趋于无穷的序列，若几乎所有 d 正则图满足 [5] 提供的非平凡绝对谱界 L=2√(d−1)+ε，则几乎所有这样的图能量至少为 d+(nd−d²)/L。只把引用的谱界作为前提，结论从式 (4) 推出。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "problem",
+     "note": "The printed text is only: \"\\emph{(2)} Inequality (\\ref{lowb}) and the result of Friedman \\cite{Fri04} can be used to obtain lower bounds for the energy of \\textquotedblleft almost all\\textquotedblright\\ $d$-regular graphs.\" It states no explicit bound, no restriction d ≥ 3, and no conditional form; the Lean manufactures the specific bound d + (nd − d²)/(2√(d−1)+ε) and assumes Friedman's conclusion as a hypothesis. In addition `regFrac` divides by the number of d-regular graphs on N k vertices, which is 0 whenever N k ≤ d or N k·d is odd, and Lean then silently returns 0 for that proportion (x/0 = 0); the statement should guard nonemptiness explicitly.",
+     "readback": "For every integer d > 2 and every real ε > 0, putting L = 2√(d−1) + ε, and for every sequence N : ℕ → ℕ tending to infinity: if the proportion of d-regular graphs on N k vertices whose second singular value is ≤ L tends to 1, then the proportion of d-regular graphs on N k vertices whose energy is at least d + (N k·d − d²)/L also tends to 1 (proportions taken inside the set of d-regular graphs on N k vertices).",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -482085,7 +482764,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_29": {
    "id": "A3587.claim_29",
@@ -482095,11 +482775,33 @@
    "label": "Koolen–Moulton conjecture quoted in the introduction, p. 2",
    "original": "Moreover, Koolen and Moulton conjectured that for every $\\varepsilon>0$, for almost all $n\\geq1,$ there exists a graph $G$ with $\\mathcal{E}\\left( G\\right) \\geq\\left( 1-\\varepsilon\\right) \\left( n/2\\right) \\left( 1+\\sqrt{n}\\right) $.",
    "plain": "这是引言转述的猜想。按所有充分大的整数 n 解读。对每个正 ε，所有充分大的阶数都存在图达到给定的相对下界。补充证明用对称 Hadamard 矩阵的乘积构造和添孤立点。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "ok",
+     "note": "Quoted paper sentence: \"Moreover, Koolen and Moulton conjectured that for every $\\varepsilon>0$, for almost all $n\\geq1,$ there exists a graph $G$ with $\\mathcal{E}\\left( G\\right) \\geq\\left( 1-\\varepsilon\\right) \\left( n/2\\right) \\left( 1+\\sqrt{n}\\right) $.\" The quantifier order (ε, then cofinitely many n, then an existential graph of order n), the non-strict ≥ and the constant (n/2)(1+√n) all match; graph energy is the sum of the singular values of the adjacency matrix, as defined in the paper. Reading 'almost all n' as `∀ᶠ n in atTop` (all sufficiently large n) is the standard reading, and n/2 is real division so no truncation occurs.",
+     "readback": "For every real ε > 0 there is N such that for all n ≥ N there exists a simple graph G on Fin n whose adjacency-matrix energy is at least (1−ε)·(n/2)·(1+√n).",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3587,
+    "at": "2026-12-14T07:44:56Z",
+    "module": "Audit.A3587",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -482113,7 +482815,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T07:44:56Z"
   },
   "A3587.claim_30": {
    "id": "A3587.claim_30",
@@ -482123,8 +482826,17 @@
    "label": "Sharpness of the two bounds in (1), p. 2",
    "original": "the following sharp inequalities for a graph $G$ of order $n$ and size $m\\geq n/2$, \\mathcal{E}\\left( G\\right) \\leq2m/n+\\sqrt{\\left( n-1\\right) \\left( 2m-\\left( 2m/n\\right) ^{2}\\right) }\\leq\\left( n/2\\right) \\left( 1+\\sqrt{n}\\right) .",
    "plain": "这两道上界均可取到。证明存在同一个图满足适用条件，且两个比较同时取等。取等的具体例子只出现在证明中。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3587,
+     "verdict": "problem",
+     "note": "The printed sentence is \"Koolen and Moulton \\cite{KoMo01} proved the following sharp inequalities for a graph $G$ of order $n$ and size $m\\geq n/2$\", i.e. a statement about the whole family of bounds indexed by n and m. The Lean replaces this by a single existential n and a single graph realising both equalities at once (K4 already does it), which is far weaker than sharpness of the family and is not what 'sharp' asserts here; the accompanying conjecture in the same paragraph (only (1−ε)(n/2)(1+√n) for almost all n) shows the intended sharpness is asymptotic in n, not one exceptional order. Nothing in the paper claims one graph attains both bounds simultaneously.",
+     "readback": "There exist a natural number n > 0 and a simple graph G on Fin n with size m = |E(G)| ≥ n/2 such that its energy equals 2m/n + √((n−1)(2m − (2m/n)²)) and this quantity equals (n/2)(1+√n), i.e. one single graph attains equality in both inequalities of (1) simultaneously.",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -482141,7 +482853,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3588.claim_1": {
    "id": "A3588.claim_1",
@@ -486195,8 +486908,17 @@
    "label": "Lemma 5.1",
    "original": "Let n be a given nonnegative integer. If the equation x1^2 + 2 x2^2 + 4 x3^2 + 8 x4^2 = n is solvable with x_j ≡ 12 (mod 20), then the equation x1^2 + 2 x2^2 + 4 x3^2 + 8 x4^2 = 256 n is also solvable with x_j ≡ 12 (mod 20).",
    "plain": "对任意自然数 n，若存在整数 x1,x2,x3,x4 满足 x1^2+2x2^2+4x3^2+8x4^2=n 且每个 xj 对 20 取模余 12，则把每个 xj 换成 16*xj：平方和整体放大 256 倍（因为 16^2=256），而 16*12=192 ≡ 12 (mod 20)（192-12=180=9*20），故 256n 也有同样同余条件的解。这是论文第 5 节唯一不依赖模形式而纯初等的编号结论。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3590,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 2.3、Lemma 2.6、Lemma 2.7、Lemma 3.1、Corollary 3.2）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -486214,7 +486936,8 @@
      "effort": "high",
      "harness_claimed": "workbuddy"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3590.claim_2": {
    "id": "A3590.claim_2",
@@ -486224,12 +486947,22 @@
    "label": "Theorem 1.2",
    "original": "For m in {7,9,10,11,12,13,14}, there exists an explicit constant C_m (defined in Table 2) such that p_m(l1)+2p_m(l2)+4p_m(l3)+8p_m(l4)=n is solvable with l in Z^4 for every n in N_{>=C_m}, with the restriction that n not congruent to 4 mod 16 if m=12. Here p_m(l) = ((m-2)l^2-(m-4)l)/2.",
    "plain": "严格按印刷版写 Theorem 1.2：m 取七个值；C_m 用 Table 2 中第三列的十进制数精确译成自然数，分别为 4.8*10^80、1.5*10^84、5.33*10^85、4.93*10^86、5.31*10^87、5.19*10^88、2.13*10^89；对所有 n>=C_m 存在四个整数 l1..l4 使加权广义 m 边形数之和等于 n；仅当 m=12 时额外要求 n mod 16 不等于 4。p_m 用有理数公式逐字写出，避免整数除法默认值陷阱。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3590,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 2.3、Lemma 2.6、Lemma 2.7、Lemma 3.1、Corollary 3.2）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证明卡在论文第 4 节的模形式部分：需要把 theta 级数分解为 Eisenstein 级数与 cusp 形，并验证 Table 2 中对七个 m 的 Fourier 系数下界和由此得到的阈值 C_m；Mathlib 没有对应的模形式、Petersson 范数与 Fourier 系数下界定理。已按印刷版阈值写成对所有 m 和所有 n 的一般命题，并用小规模整数枚举检查有限 n，未发现反例，但无法证明无限范围。"
+   "open": "证明卡在论文第 4 节的模形式部分：需要把 theta 级数分解为 Eisenstein 级数与 cusp 形，并验证 Table 2 中对七个 m 的 Fourier 系数下界和由此得到的阈值 C_m；Mathlib 没有对应的模形式、Petersson 范数与 Fourier 系数下界定理。已按印刷版阈值写成对所有 m 和所有 n 的一般命题，并用小规模整数枚举检查有限 n，未发现反例，但无法证明无限范围。",
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3590.claim_3": {
    "id": "A3590.claim_3",
@@ -486239,8 +486972,17 @@
    "label": "Lemma 5.1",
    "original": "Let n be a given nonnegative integer. If the equation x1^2 + 2 x2^2 + 4 x3^2 + 8 x4^2 = n is solvable with x_j ≡ 12 (mod 20), then the equation x1^2 + 2 x2^2 + 4 x3^2 + 8 x4^2 = 256 n is also solvable with x_j ≡ 12 (mod 20).",
    "plain": "与 claim_1 相同的 Lemma 5.1 独立副本：16*12 ≡ 12 (mod 20)，把四个解同时乘以 16，平方和放大 256 倍且同余条件保持。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3590,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 2.3、Lemma 2.6、Lemma 2.7、Lemma 3.1、Corollary 3.2）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -486258,7 +487000,8 @@
      "effort": "high",
      "harness_claimed": "workbuddy"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3592.claim_1": {
    "id": "A3592.claim_1",
@@ -488688,8 +489431,17 @@
    "label": "Lemma 1 (a)",
    "original": "Let $X$ be a nonempty closed convex set in $\\R^n$. Then for any $x\\in\\R^n$: $(P_X[x]-x)'\\,(x-y)\\le -\\|P_X[x]-x\\|^2$ for all $y\\in X$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -488706,7 +489458,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_2": {
    "id": "A3593.claim_2",
@@ -488716,8 +489469,17 @@
    "label": "Lemma 1 (b)",
    "original": "Let $X$ be a nonempty closed convex set in $\\R^n$. Then for any $x\\in\\R^n$: $\\|P_X[x]-y\\|^2\\le \\|x-y\\|^2 - \\|P_X[x]-x\\|^2$ for all $y\\in X$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -488734,7 +489496,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_3": {
    "id": "A3593.claim_3",
@@ -488744,8 +489507,17 @@
    "label": "Lemma 2 (a)",
    "original": "Let $X_i\\subseteq\\R^n$, $i=1,\\ldots,m$, be nonempty closed convex sets satisfying Assumption 1 (interior point: $\\{z\\mid\\|z-\\bar x\\|\\le\\delta\\}\\subset X=\\cap_i X_i$). Let $x^i\\in X_i$ be arbitrary, $\\hat x={1\\over m}\\sum_{i=1}^m x^i$, and $s={\\e\\over \\e+\\delta}\\bar x+{\\delta\\over\\e+\\delta}\\hat x$ with $\\e=\\sum_{j=1}^m\\dist(\\hat x,X_j)$. (a) The vector $s$ belongs to $X=\\cap_{i=1}^m X_i$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -488762,7 +489534,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_4": {
    "id": "A3593.claim_4",
@@ -488772,8 +489545,17 @@
    "label": "Lemma 2 (b)",
    "original": "Under the hypotheses of Lemma 2: $\\|\\hat x-s\\|\\le {1\\over\\delta m}\\Big(\\sum_{j=1}^m\\|x^j-\\bar x\\|\\Big)\\Big(\\sum_{j=1}^m\\dist(\\hat x,X_j)\\Big)$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -488790,7 +489572,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_5": {
    "id": "A3593.claim_5",
@@ -488800,8 +489583,17 @@
    "label": "Lemma 2 (b), particular consequence",
    "original": "Under the hypotheses of Lemma 2, as a particular consequence of (b): $\\dist(\\hat x,X)\\le {1\\over\\delta m}\\Big(\\sum_{j=1}^m\\|x^j-\\bar x\\|\\Big)\\Big(\\sum_{j=1}^m\\dist(\\hat x,X_j)\\Big)$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -488818,7 +489610,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_6": {
    "id": "A3593.claim_6",
@@ -488828,8 +489621,17 @@
    "label": "Lemma 5",
    "original": "Let $Y$ be a nonempty closed convex set in $\\R^n$. Let $\\{u(k)\\}\\subseteq\\R^n$ be a sequence converging to some $\\tilde y\\in Y$, and such that $\\|u(k+1)-y\\|\\le\\|u(k)-y\\|$ for all $y\\in Y$ and all $k$. Then $\\|u(k)-\\tilde y\\|\\le 2\\,\\dist(u(k),Y)$ for all $k\\ge0$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -488846,7 +489648,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_7": {
    "id": "A3593.claim_7",
@@ -488856,8 +489659,17 @@
    "label": "Lemma 7 (first part)",
    "original": "Let $0<\\beta<1$ and let $\\{\\gamma_k\\}$ be a positive scalar sequence with $\\lim_{k\\to\\infty}\\gamma_k=0$. Then $\\lim_{k\\to\\infty}\\sum_{\\ell=0}^k\\beta^{k-\\ell}\\gamma_\\ell=0$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -488874,7 +489686,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_8": {
    "id": "A3593.claim_8",
@@ -488884,8 +489697,17 @@
    "label": "Lemma 7 (second part)",
    "original": "Let $0<\\beta<1$ and let $\\{\\gamma_k\\}$ be a positive scalar sequence. If $\\sum_k\\gamma_k<\\infty$, then $\\sum_k\\sum_{\\ell=0}^k\\beta^{k-\\ell}\\gamma_\\ell<\\infty$ (i.e. the sequence $k\\mapsto\\sum_{\\ell=0}^k\\beta^{k-\\ell}\\gamma_\\ell$ is summable).",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -488902,7 +489724,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_9": {
    "id": "A3593.claim_9",
@@ -488912,8 +489735,17 @@
    "label": "Lemma 3 (a)(i)",
    "original": "Let $X=\\cap_{i=1}^m X_i$ be nonempty and let Doubly Stochasticity hold. Let $x^i(k)$, $w^i(k)$, $e^i(k)$ be defined by $w^i(k)=\\sum_{j=1}^m a^i_j(k)x^j(k)$, $x^i(k+1)=P_{X_i}[w^i(k)]$, $e^i(k)=x^i(k+1)-w^i(k)$. Then for all $x\\in X$, all $k$ and all $i$: $\\|x^i(k+1)-x\\|^2\\le\\|w^i(k)-x\\|^2-\\|e^i(k)\\|^2$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）；这条本身也有问题：The printed lemma states: \"Let the intersection set $X=\\cap_{i=1}^m X_i$ be nonempty, and let Doubly Stochasticity assumption hold (cf. Assumption \\ref{doubstoc}).\" The Lean carries no weight hypotheses at all — neither a ≥ 0, Σ_j a^i_j(k)=1, nor Σ_i a^i_j(k)=1 — so it asserts the inequality for com",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -488930,7 +489762,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_10": {
    "id": "A3593.claim_10",
@@ -488940,8 +489773,17 @@
    "label": "Lemma 3 (a)(ii)",
    "original": "Under the hypotheses of Lemma 3 (a), for all $x\\in X$ and all $k$: $\\sum_{i=1}^m\\|w^i(k)-x\\|^2\\le\\sum_{i=1}^m\\|x^i(k)-x\\|^2$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -488958,7 +489800,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_11": {
    "id": "A3593.claim_11",
@@ -488968,8 +489811,17 @@
    "label": "Lemma 3 (a)(iii)",
    "original": "Under the hypotheses of Lemma 3 (a), for all $x\\in X$ and all $k$: $\\sum_{i=1}^m\\|w^i(k)-x\\|\\le\\sum_{i=1}^m\\|x^i(k)-x\\|$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -488986,7 +489838,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_12": {
    "id": "A3593.claim_12",
@@ -488996,8 +489849,17 @@
    "label": "Lemma 3 (b)",
    "original": "Under the hypotheses of Lemma 3, for all $x\\in X$ the sequences $\\{\\sum_{i=1}^m\\|w^i(k)-x\\|^2\\}$ and $\\{\\sum_{i=1}^m\\|x^i(k)-x\\|^2\\}$ are monotonically nonincreasing with $k$, i.e. $\\sum_i\\|x^i(k+1)-x\\|^2\\le\\sum_i\\|x^i(k)-x\\|^2$ and $\\sum_i\\|w^i(k+1)-x\\|^2\\le\\sum_i\\|w^i(k)-x\\|^2$ for all $k$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -489014,7 +489876,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_13": {
    "id": "A3593.claim_13",
@@ -489024,8 +489887,17 @@
    "label": "Lemma 3 (c)",
    "original": "Under the hypotheses of Lemma 3, for all $x\\in X$ the sequences $\\{\\sum_{i=1}^m\\|w^i(k)-x\\|\\}$ and $\\{\\sum_{i=1}^m\\|x^i(k)-x\\|\\}$ are monotonically nonincreasing with $k$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -489042,7 +489914,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3593.claim_14": {
    "id": "A3593.claim_14",
@@ -489052,8 +489925,17 @@
    "label": "Lemma 3 (d)",
    "original": "Under the hypotheses of Lemma 3: the errors satisfy $\\lim_{k\\to\\infty}e^i(k)=0$ for all $i$.",
    "plain": "",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3593,
+     "verdict": "problem",
+     "note": "覆盖不全，整份退回（漏了 Lemma 4、Proposition 1、Proposition 2、Proposition 3、Lemma 6、Lemma 8、Proposition 4、Proposition 5）",
+     "readback": "",
+     "at": "2026-12-14T07:44:56Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -489070,7 +489952,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "notified": "2026-12-14T07:44:56Z"
   },
   "A3594.claim_1": {
    "id": "A3594.claim_1",
