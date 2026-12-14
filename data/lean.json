@@ -82407,6 +82407,143 @@
    "version": "v3",
    "skipped": [],
    "second_of": "A3526.claim_43"
+  },
+  "A3686": {
+   "id": "A3686",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "issue": 3686,
+   "at": "2026-12-14T11:15:27Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Theorem 1 (thm:fedavg, FedAvg convergence rates)",
+     "why": "结论给出 FedAvg 输出的期望误差上界Õ(...)与 O(...)，分强凸/一般凸/非凸三种情形，依赖 FedAvg 算法迭代、β-光滑与异质性假设 (asm:heterogeneity)、随机梯度方差 σ²、客户端数 N/S、步长 η_l/η_g。Mathlib 没有 FedAvg 算法、β-光滑/μ-强凸的函数类、随机梯度方差假设与 Õ/O 复杂度记号的定义，无法忠实陈述。"
+    },
+    {
+     "label": "Theorem 2 (thm:lowerbound, FedAvg lower bound)",
+     "why": "结论：对任意 G,μ>0 存在满足强凸与异质性假设的函数使 FedAvg 误差 ≥ Ω(G²/(μR²))。依赖 FedAvg 迭代、强凸函数族、异质性假设与 Ω 下界记号，Mathlib 均无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Theorem 3 (thm:convergence, SCAFFOLD convergence rates)",
+     "why": "结论给出 SCAFFOLD (COVFEFE) 输出的期望误差上界，含 σ²/(μKSε)+β/μ+N/S 等项，依赖 SCAFFOLD 算法、控制变量 c^r/c_i^r、β-光滑与强凸假设、客户端采样与 Õ/O 记号，Mathlib 无这些对象，无法忠实陈述。"
+    },
+    {
+     "label": "Theorem 4 (thm:interpolation, SCAFFOLD with Hessian similarity)",
+     "why": "结论：β-光滑二次函数且 Hessian 相似度 δ 有界时 SCAFFOLD 的误差上界含 (β+δK)/(μK) 等项。依赖 Hessian 相似性假设 (asm:hessian-similarity)、二次函数、SCAFFOLD 迭代与复杂度记号，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (linear convergence rate, lem:constant)",
+     "why": "关于非负序列 d_r 的线性收敛递推界，含 w_r=(1-μη)^(1-r)、W_R、η≤η_max≤1/μ、R≥1/(2η_max μ) 及常数 c，给出 min{d_0, ...} 型上界。Mathlib 没有该递推框架与复杂度记号，且涉及的带负指数权重与所证具体不等式无现成结论，无法照印刷版忠实写出。"
+    },
+    {
+     "label": "Lemma (sub-linear convergence rate, lemma:general)",
+     "why": "无法在 Mathlib 中忠实写出，原因是印刷版符号不一致且无默认约定可用：该引理前提只给定 'c >= 0' 一个参数，但 Ψ_R 的定义与结论右端却使用 c1、c2 两个从未定义的系数，原文也没有任何全局记号把 c 定义为 c1 或 c2；照印刷版写就无法确定 c1、c2 的类型与量化（是实数？是否等于 c？），补定义等于改写原文。此外前提 η_max >= 0 允许 η_max = 0，而步长取 η <= η_max，Ψ_R 中 d_{r-1}/η 在 η=0 时是除零（Real 的 /0=0 junk value），原文未排除该退化情形，照写会落入 junk_values 陷阱。两处都是印刷版自身的问题，不能靠补前提或换记号规避。"
+    },
+    {
+     "label": "Lemma (separating mean and variance, lem:independent)",
+     "why": "无法忠实写出：该引理用简写的条件期望记号 E[Xi | Xi-1, ..., X1] 来定义鞅差序列（第二条），并在整个引理中对取值 R^d 的随机向量写期望 E[.]；论文从未指定概率空间 (Ω, F, P)、可测性假设，也没有把 '给定前 i-1 个变量的条件期望' 形式化为某个 σ-代数滤流。Mathlib 的 MeasureTheory.condexp 必须给定具体的 measure space、可测函数与子 σ-代数（或 filtration），把论文的简写 E[.|...] 换成 condexp 需要补上原文完全没有的测度论结构，属于换了意思；在没指定概率空间时连随机向量期望 E[||sum Xi||^2] 都无法落到一个确定的 Mathlib 类型上。"
+    },
+    {
+     "label": "Lemma (perturbed strong convexity, lem:magic)",
+     "why": "无法忠实写出：该引理的前提是 h 为 'β-smooth and μ-strongly convex'，并使用梯度记号 ∇h(x) 与内积 <∇h(x), z-y>。Mathlib 没有 β-光滑（L-smooth）函数类的现成谓词，也没有把 β-光滑 + μ-强凸与梯度不等式 <∇h(x),z-x> >= h(z)-h(x)-(β/2)||z-x||^2 相连的定理；论文把 ∇h 当作可自由求值的梯度向量，而在 Mathlib 中梯度须写成 fderiv/gradient 并附加 Fréchet 可微前提，照印刷版写无法编译，补可微前提即改写原文。缺 β-光滑谓词与梯度不等式桥接这两个具体对象，不能忠实陈述。"
+    },
+    {
+     "label": "Lemma (contractive mapping, lem:contractive)",
+     "why": "无法忠实写出：该引理同样依赖 β-光滑、μ-强凸函数 h 及其梯度 ∇h，结论 ||x-η∇h(x)-y+η∇h(y)||^2 <= (1-μη)||x-y||^2。Mathlib 没有 β-光滑/μ-强凸函数类谓词，也没有'光滑强凸函数的梯度步是压缩映射'的现成定理；∇h 在 Mathlib 需写成 fderiv/gradient 并补可微性前提，原文记号未含这些前提。缺少具体的光滑性谓词与梯度收缩桥接定理，不能忠实写出。"
+    },
+    {
+     "label": "Theorem (FedAvg full, thm:fedavg-full)",
+     "why": "FedAvg 收敛率的完整版本，依赖 FedAvg 算法、异质性假设、步长与复杂度记号，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (one round progress, lem:fedavg-progress)",
+     "why": "FedAvg 单轮进展不等式，含客户端更新与漂移量，依赖 FedAvg 迭代定义与光滑/强凸假设，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (bounded drift, lem:fedavg-error-bound)",
+     "why": "FedAvg 客户端漂移上界，依赖 FedAvg 迭代与异质性界 G,B，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Theorem (lower bound full)",
+     "why": "下界定理完整版本：存在强凸函数使 FedAvg 误差 ≥ Ω(min{f(x0)-f*,G²/(μR²)})，依赖一维构造函数族、FedAvg 与 Ω 记号，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (tedious computations, lem:tedious-computations)",
+     "why": "无法忠实写出：该引理结论 x^r >= c·min(x0, G/(μR)) 中的常数 c 在原文只写成'存在某个 c>0'，始终没有给出 c 的显式表达式或刻画其依赖的变量，导致 ∃c 的量词位置与其允许依赖的参数（是否依赖 r、R、μ、G、x0？）在印刷版中无法确定；Mathlib 命题必须固定量词顺序，补任何一个依赖选择都是换了意思。同时该引理的递推式 x^r >= x^{r-1}(1-2μη_r)^K + (η_r G/2)sum(...) 中 R 与 r 混用、步长上界 η_r<=1/μ 的量化范围未写清，无法在不改写的前提下确定忠实的形式化。"
+    },
+    {
+     "label": "Theorem (SCAFFOLD full, thm:convergence-full)",
+     "why": "SCAFFOLD 收敛率完整版本，依赖控制变量、客户端采样、光滑/强凸假设与复杂度记号，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (server variance sample, lem:server-variance-sample)",
+     "why": "SCAFFOLD 服务端方差上界，依赖客户端采样随机变量、条件期望与方差假设 (asm:variance)，Mathlib 无对应定义与定理，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (control error sample, lem:control-error-sample)",
+     "why": "SCAFFOLD 控制变量误差界，依赖控制变量 c^r/c_i^r 与采样、方差假设，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (drift bound sampling, lem:drift-bound-sampling)",
+     "why": "带客户端采样的漂移上界，依赖 SCAFFOLD 迭代、采样与异质性界，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (progress sample, lem:progress-sample)",
+     "why": "带采样的单轮进展不等式，依赖 SCAFFOLD 迭代与采样方差分解，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (non-convex variance sample, lem:non-convex-variance-sample)",
+     "why": "非凸情形的采样方差界，依赖非凸光滑函数类与采样方差假设，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (non-convex control error sample, lem:non-convex-control-error-sample)",
+     "why": "非凸情形的控制变量误差界，依赖非凸 SCAFFOLD 迭代与控制变量，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (non-convex drift bound sampling, lem:nonconvex-drift-bound-sampling)",
+     "why": "非凸情形带采样的漂移界，依赖非凸 SCAFFOLD 迭代与异质性界，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (non-convex progress sample, lem:non-convex-progress-sample)",
+     "why": "非凸情形带采样的单轮进展不等式，依赖非凸 SCAFFOLD 迭代与方差分解，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Theorem (interpolation full, thm:interpolation-full)",
+     "why": "Hessian 相似情形下 SCAFFOLD 收敛率完整版本，依赖 Hessian 相似性假设、二次函数、SCAFFOLD 迭代与复杂度记号，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (average variance, lem:avg-variance)",
+     "why": "对二次函数与方差假设，E_{r-1}||∇f(x_k^r)||² ≤ (1/N)Σ||∇f(E[x_i,k^r])||²+(1/N²)ΣE||∇f(y_i,k^r)||²，依赖二次函数、条件期望、SCAFFOLD 迭代 (eqn:covfefe) 与梯度，Mathlib 无对应定义与定理，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (averaging value, lem:averaging-value)",
+     "why": "对 δ-general-convex f 的平均值下界不等式，依赖 δ-一般凸性、条件期望与 SCAFFOLD 平均迭代定义，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (interpolation drift, lem:interp-drift)",
+     "why": "插值情形下 SCAFFOLD 客户端漂移界，依赖 Hessian 相似性、二次函数与 SCAFFOLD 迭代，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (interpolation variance, lem:interp-variance)",
+     "why": "插值情形的方差界，依赖 Hessian 相似性、二次函数、条件期望与 SCAFFOLD 迭代，Mathlib 无对应对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (interpolation one step, lem:interp-onestep)",
+     "why": "插值情形单步进展不等式，依赖 Hessian 相似性、二次函数与 SCAFFOLD 迭代，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (interpolation one round, lem:interp-one-round)",
+     "why": "插值情形单轮进展不等式，依赖 Hessian 相似性、二次函数与 SCAFFOLD 迭代，Mathlib 无对应对象，无法忠实写出。"
+    }
+   ],
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -560481,6 +560618,34 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3686.claim_1": {
+   "id": "A3686.claim_1",
+   "form": "A3686",
+   "paper": "1910.06378",
+   "user": "Zinczinc67",
+   "label": "Lemma (relaxed triangle inequality, appendix lem:norm-sum)",
+   "original": "Let {v_1,...,v_tau} be tau vectors in R^d. Then: (1) ||v_i + v_j||^2 <= (1+a)||v_i||^2 + (1+1/a)||v_j||^2 for any a>0, and (2) ||sum_{i=1}^tau v_i||^2 <= tau * sum_{i=1}^tau ||v_i||^2.",
+   "plain": "对任意维度 d 与个数 τ，取 τ 个 R^d 向量：第一条，任意 a>0 时两向量之和的范数平方不超过 (1+a)||vi||^2+(1+1/a)||vj||^2；第二条，τ 个向量之和的范数平方不超过 τ 乘以各自范数平方之和。照印刷版两条都写，d 与 τ 均量化。证明用恒等式 ||sqrt(a)v - (1/sqrt(a))w||^2>=0 与 Cauchy-Schwarz。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3686,
+    "at": "2026-12-14T11:15:27Z",
+    "module": "Audit.A3686",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
   }
  }
 }
