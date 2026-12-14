@@ -588,12 +588,27 @@
   "year": 2026,
   "field": "math.NT",
   "topic": "nt",
-  "abstract": "In 2013, Zhi-Wei Sun conjectured that for every finite field F_q of order q &gt; 7, there exist circular permutations (a_1,...,a_{q-1}) and (b_1,...,b_{q-1}) of F_q^* such that a_i a_{i+1} - 1 (respectively, b_i b_{i+1} + 1) is a primitive element of F_q for every 1 &lt;= i &lt;= q - 1 (indices modulo q - 1). Recently, Luo and She (arXiv:2610.06289, 2026) resolved the analogous problem with constant term a_0 = 0 for all q &gt; 4, while for a_0 != 0 they established existence only for q &gt; 18,888,871. We prove the two cases with shifts -1 and +1 for all finite fields F_q with q &gt; 7. Our analytic advance combines the sharp vertex-cut formulation of the Chvatal-Erdos theorem, the exact minimum degree delta(G) &gt;= phi(q-1)-1, a variance-sharpened Jacobi-sum Expander Mixing Lemma, Cohen-Huczynska-Trudgian lower sieves, and e-free upper sieves on both I x (F_q^* \\ I) and A x (A U S) into a unified four-inequality double-squeeze criterion. This collapses the unconditional analytic threshold from q &gt; 18,888,871 down to q &gt;= 8,100, and a certified integer-arithmetic range check over 7 &lt; q &lt; 8,100 leaves only 44 exceptional prime powers (largest q = 4,621, a 4,087x reduction). Sign transport (b_k = sqrt(-1) a_k for q = 1 (mod 4), and characteristic 2 for q = 16), explicit algebraic constructions for F_16 and F_27, and explicit Hamiltonian cycles for the remaining 42 prime and quadratic-extension fields complete the proof. Every step of both proofs has been independently machine-checked in Lean 4.33.1 with zero sorry, zero native_decide, and only the standard axioms {propext, Classical.choice, Quot.sound}.",
   "note": "值得核对的结论：对每个阶 q>7 的有限域，存在 F_q^* 的圆排列 (a_1,...,a_{q-1}) 使每个 a_i a_{i+1}-1 都是 F_q 的本原元（+1 情形同样）；有限域、本原元、圆排列都是有限对象，结论是明确的有限存在性命题。",
   "user": "Zinczinc67",
   "issue": 3286,
   "at": "2026-12-13T13:15:12Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "主结论是有限域上明确的存在性定理，有限域、单位群、本原元（IsPrimitiveRoot）与用 ZMod (q-1) 索引的双射（圆排列）在 Mathlib 中均已有定义，命题可自包含写出，不依赖缺失的大块前置理论。",
+  "claim": "对每个阶 q>7 的有限域 F_q，存在 F_q^* 的圆排列 (a_1,…,a_{q-1})（以及另一圆排列 (b_1,…,b_{q-1})），使得所有相邻乘积 a_i·a_{i+1}-1（相应地 b_i·b_{i+1}+1，下标模 q-1）都是 F_q 的本原元。",
+  "mathlib": [
+   "IsPrimitiveRoot",
+   "IsPrimitiveRoot.isUnit",
+   "ZMod",
+   "Equiv.Perm",
+   "Fintype.card",
+   "Nat.Prime",
+   "Nat.totient",
+   "GaloisField",
+   "IsCyclic",
+   "FiniteField.pow_card"
+  ],
+  "decided_at": "2026-12-14T07:54:05Z"
  },
  {
   "id": "2406.18870",

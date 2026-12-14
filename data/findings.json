@@ -732,7 +732,7 @@
  },
  {
   "paper": "1304.4134",
-  "sev": "实质性",
+  "sev": "笔误",
   "title": "Section 4.2, Out[8] recurrence for A₋₃",
   "text": "直接在 n=0 对 A₋₃(0)、A₋₃(1)、A₋₃(2) 作有理数求和，照印递推两边不相等。",
   "checks": {
@@ -763,6 +763,142 @@
   "ref": "A1674.claim_1",
   "issue": 2091,
   "at": "2026-12-18T07:46:05Z"
+ },
+ {
+  "paper": "math/9906097",
+  "sev": "笔误",
+  "title": "Lemma 2.1 proof, printed tensor-power inequality after (9) (printed range 0 <= i <= n)",
+  "text": "逐字保留印刷版的不等号。原文 (7) 只收集 (x_0,...,x_n) ∈ X^{n+1}，但条件写成 `for all 0 <= i <= n`；同一条引理只对 1 <= i <= n 定义 f_i，且 i=0 需要 x_{-1}，它不在被收集的元组里。Lean 把 x_{-1} 作为链的额外首坐标 v_0（v : Fin (n+2) -> X，v_{i+1}=x_i），条件对 i=0..n 写成 f_i(v_i)=f_i(v_{i+1})，即 f_i(x_{i-1})=f_i(x_i)，没有丢掉 i=0；被计数的集合仍只收集 x_0..x_n，即该链集合到 (n+1) 个坐标的投影（存在 x_{-1} 使条件成立）。f_0: X -> A_0 也作为参数（原文量词要求，但未定义）；A_0 只作靶，不要求正。这个投影集合等于只保留 1..n 相邻条件的链集合（取 x_{-1}=x_0 即可），所以 (7) 的计数和分母 prod_{i=1}^n #A_i 不变。分母里的 A_1..A_n 要求正，以使商有定义。取 n=1 且 X、A_0、A_1 都为单元素集，任意正 M 的左右两边恒为 1 和 1/2，故反例也适用于原文所说的大 M。改正方向后的张量化已用于 Lemma 2.1 的证明。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3277.claim_1",
+  "issue": 3277,
+  "at": "2026-12-14T07:54:05Z"
+ },
+ {
+  "paper": "1606.00134",
+  "sev": "轻微",
+  "title": "Proposition 4.10",
+  "text": "1≤r≤q+1，n=(q−1)r 或 (q−1)r+1。q>2，gcd(r,q)=1。保留递推原有三支，缺失位置没有另设数值。存在固定非零乘子和互异节点，h(0)=0。每个 1≤k≤n 存在正整数 i，(i−1)(q−1)<k≤i(q−1)。k=(i−1)(q−1) 时 h 不变，(i−1)(q−1)+1<k≤q(i−1)+i+1 时减一，q(i−1)+i+1<k≤i(q−1) 时加一。q=4，r=1，n=k=3。分块条件强制 i=1，末支要求 h(3)=h(2)+1。Vandermonde 满秩使 h(3)=0，矛盾。反证不依赖缺失的首步，也适用于再要求乘子互异的读法。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A2992.claim_17",
+  "issue": 2992,
+  "at": "2026-12-14T07:54:05Z"
+ },
+ {
+  "paper": "1609.04714",
+  "sev": "笔误",
+  "title": "Claim 5 proof, printed X_j identities",
+  "text": "把关于 X_j 的三个算式按所写定义独立核对，前提取论证中 F₂ 自身的条件，使用有符号整数差。n=7、r=3、F₂={2,3,7}∈K 时 X_n=−3。印刷式不具备作者需要的性质。这里没有另加已经与单射性矛盾的碰撞假设。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3081.claim_31",
+  "issue": 3081,
+  "at": "2026-12-14T07:54:05Z"
+ },
+ {
+  "paper": "2501.01178",
+  "sev": "笔误",
+  "title": "Theorem 4 proof, N=3n+2 complex equality chain",
+  "text": "保留三道连等中的原根次序，逐项与左端相等。n=1 时中间一行交换了 ω 与 ω²，不能与左端相等。首末两项另外有一般证明。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3306.claim_40",
+  "issue": 3306,
+  "at": "2026-12-14T07:54:05Z"
+ },
+ {
+  "paper": "2409.03189",
+  "sev": "轻微",
+  "title": "Lemma 12",
+  "text": "照印刷版（第 3 节开头写 Let n be a positive odd integer，即 n > 0 且为奇数）：给出 {0, -a} 内解数 N₁(a,b) 与 {0, -a} 外 b=0 时解数 N₂(a,0) 的公式。注：n = 1 时 d₁ = (3¹-1)/2 - 1 = 0，多项式在 x = 0 处 0⁰ = 1 使 f_u(0) = u ≠ 0，故 n = 1 时对 N₁ 不成立（见 claim_24 对应摘要与 Theorem 1 的 n ≥ 3 本意）。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3391.claim_12",
+  "issue": 3391,
+  "at": "2026-12-14T07:54:05Z"
+ },
+ {
+  "paper": "2206.14613",
+  "sev": "轻微",
+  "title": "Corollary 1",
+  "text": "按印刷版忠实形式化：对任意正整数 $m, k$ 且 $\\gcd(k, 2^m + 1) = 1$、任意 $2^{2m}$ 元域 $F$ 以及 $F$ 中任意 3 次本原单位根 $w$（`IsPrimitiveRoot w 3`），均有 $\\delta_F(1, w) = \\delta_F(1, w^2) = 0$。该推论作为印刷版存在实质性遗漏条件（漏掉了「$m$ 为奇数」），存在无穷族反例：对所有 $m \\equiv 2 \\pmod 4$（例如 $m = 2, k = 1, F = \\mathbb{F}_{16}$），由于 $w \\in \\mathbb{F}_{2^m}$ 且 $\\mathrm{Tr}_1^m(w^{-(q+1)}) = \\mathrm{Tr}_1^m(w) = 1$，实际上有 $\\delta_F(1, w) = \\delta_F(1, w^2) = 2 \\neq 0$。已附具体反例（$m = 2, k = 1, F = \\mathrm{GaloisField}\\, 2\\, 4$）refute_claim_5。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3394.claim_5",
+  "issue": 3394,
+  "at": "2026-12-14T07:54:05Z"
+ },
+ {
+  "paper": "1802.05399",
+  "sev": "笔误",
+  "title": "Claim 2",
+  "text": "按印刷版字面表述：设清洁元素总数为 $Q$，则随机标记算法（Marker）的期望缓存未命中次数严格等于 $Q \\cdot H_k$。原文漏写了“至多（at most）”，该等式不成立（例如 $k=2, C_0=\\emptyset, \\sigma=[0,1,2]$ 时，Marker 期望未命中为 $3$，而 $Q H_2 = 3 \\cdot \\frac{3}{2} = \\frac{9}{2}$）。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3492.claim_4",
+  "issue": 3492,
+  "at": "2026-12-14T07:54:05Z"
+ },
+ {
+  "paper": "1911.05883",
+  "sev": "轻微",
+  "title": "Theorem 4.1 (4)",
+  "text": "按 increasing 的非严格读法，用像集等式表达满射到 (1,∞)。取 m=n=1、ρ=2，函数恒为 1，故合取不成立。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3308.claim_15",
+  "issue": 3308,
+  "at": "2026-12-14T07:17:07Z"
  },
  {
   "paper": "0708.2456",
