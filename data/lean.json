@@ -69184,6 +69184,35 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3491": {
+   "id": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "issue": 3491,
+   "at": "2026-12-14T03:09:27Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem 1.5",
+     "why": "引用的 Chang 引理 [Ch:2002]（文中未给出证明，仅作背景对比陈述，且不在本文自证结论列表中）。"
+    },
+    {
+     "label": "Lemma 5.2",
+     "why": "d-覆盖集上的特征控制引理，原文在陈述中使用了未在记号节定义的简写记号 Γ(1/8)（意指对 Γ 的 1/8-控制）且在 d = 0 时 (4d)^{-1} 除以 0，无法在不补写隐式约定与记号的前提下严格按印刷版形式化。"
+    },
+    {
+     "label": "Lemma 8.1",
+     "why": "和集等差数列问题的规则 Bohr 集迭代引理，其陈述包含未绑定变量 δ'、α、d（且依赖隐含的规则 Bohr 集结构与外部文献 [Sa:2008, Lemma 6.4] 的完整证明步骤），无法在不增补未声明变量绑定与外部定义的前提下忠实按印刷版形式化。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -425311,6 +425340,600 @@
      "harness_confidence": "medium"
     }
    }
+  },
+  "A3491.claim_1": {
+   "id": "A3491.claim_1",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 3.1",
+   "original": "If $S\\subset\\widehat{G}$ has $\\Gamma$-dimension $\\abs{S}-k$ then for all $m\\geq t_1,t_2\\geq 0$ $$E^\\sharp_{t_1,t_2}(S,\\Gamma)\\leq 4^{k+m}.$$",
+   "plain": "对任意有限交换群 G（其对偶群为 Ĝ）以及子集 Γ, S ⊆ Ĝ，若 S 的 Γ-维数为 d 且 d + k = |S|（即 |S| - k，无自然数截断），则对任意自然数 m ≥ t₁, t₂ ≥ 0，限制加性能量 E^♯_{t₁,t₂}(S, Γ) ≤ 4^{k+m}（其中按第 2 节约定 E^♯_{0,0} = 1，集合 S 与其特征函数等同）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_2": {
+   "id": "A3491.claim_2",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 4.1",
+   "original": "Let $\\epsilon\\in[0,1]$. For any $B\\subset G$ and $\\eta\\in[0,1]$ let $f:B\\to\\bbc$ and $\\omega:\\widehat{G}\\to\\bbr_+$ be supported on $\\widehat{G}$. Then for all integers $m\\geq 1$ $$E_{2m}(\\omega,\\Delta_\\epsilon(B))\\geq \\norm{\\omega}_1^{2m}\\brac{\\brac{\\eta\\frac{\\norm{f}_1}{\\norm{f}_{2m/(2m-1)}\\abs{B}^{1/2m}}}^{2m}-\\epsilon}.$$",
+   "plain": "按印刷版原文：对任意有限交换群 G、实数 ε, η ∈ [0, 1]、子集 B ⊆ G、任意函数 f : B → ℂ（不额外附加 f 非零假设）、任意非负权重 ω : Ĝ → ℝ_+（原文印刷为支集在 Ĝ 上而非支集在 Δ_η(f) 上）及整数 m ≥ 1，断言 E_{2m}(ω, Δ_ε(B)) ≥ ‖ω‖₁^{2m} ((η ‖f‖₁ / (‖f‖_{2m/(2m-1)} |B|^{1/(2m)}))^{2m} - ε)。注：印刷版将假设中 ω 的支集条件 Δ_η(f) 误印为 Ĝ（证明第 249 行实际使用了 ω 支集在 Δ_η(f) 上），本条严格按印刷版形式化，并以 G = ℤ/2ℤ、B = G、f ≡ 1、ω ≡ 1、η = 7/8、ε = 1/16、m = 1（左端为 2，右端为 45/16）证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_3": {
+   "id": "A3491.claim_3",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 6.1",
+   "original": "Every Bohr space is an $\\bbf_q$-subspace of $\\A_N$, and conversely, every $\\bbf_q$-subspace of $\\A_N$ is a Bohr space. Furthermore if $B$ is a Bohr space then $\\abs{B}=q^{-\\rk(B)}N$.",
+   "plain": "按第 6 节设定：q 为奇素数幂，p(t) ∈ 𝔽_q[t] 为 n ≥ 1 次不可约（素）多项式，𝔄_N = 𝔽_q[t]/(p(t))，N = q^n，Γ ⊆ 𝔄_N^∧ 的 Bohr 空间定义为 B(Γ) = {x ∈ 𝔄_N : ∀ γ ∈ Γ, γ(x) = 1}，频率集 [B] = {γ ∈ 𝔄_N^∧ : ∀ x ∈ B, γ(x) = 1}，秩 rk(B) 为 [B] 作为 𝔽_q-子空间的维数（a ∈ 𝔽_q 对 𝔄_N^∧ 的作用为 (aγ)(x) = γ(ax)）。引理 6.1 断言每个 Bohr 空间都是 𝔄_N 的 𝔽_q-子空间，反之亦然，且 |B| = q^{-rk(B)} N。注：当 q = p^r (r ≥ 2) 为奇素数的高次幂时第一句即不成立（B(Γ) 只是 𝔽_p-子空间而非 𝔽_q-子空间），此处取 q = 9 = 3²、F = 𝔽_9、n = 1、p(t) = t、Γ = {γ}（γ 为非平凡加法特征，其核大小仅为 3，不是 𝔽_9-子空间）直接证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_4": {
+   "id": "A3491.claim_4",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 7.3",
+   "original": "For any Bohr set $B$ and $c\\in \\bbz_N^*$ the set $c\\cdot B$ is also a Bohr set of rank $\\rk(B)$, and furthermore for any $\\lambda>0$ $$c\\cdot \\brac{B(\\lambda)}=(c\\cdot B)(\\lambda).$$",
+   "plain": "对任意素数 N、ℤ_N 上的 Bohr 集 B = B_ρ(Γ)（其中 Γ ⊆ ℤ_N^∧ 且 ρ : Γ → [0, 2]，秩为 |Γ|）及任意可逆元 c ∈ ℤ_N^*，存在同样秩 |Γ'| = |Γ| 且宽度 ρ' : Γ' → [0, 2] 的 Bohr 集 B_{ρ'}(Γ') 满足 B_{ρ'}(Γ') = c · B_ρ(Γ)，且对任意 λ > 0 有 c · (B_ρ(Γ)(λ)) = (B_{ρ'}(Γ'))(λ)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_5": {
+   "id": "A3491.claim_5",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 3.3",
+   "original": "Let $\\Gamma\\subset\\widehat{G}$ be a symmetric set. If $\\Delta\\subset \\widehat{G}$ has $\\Gamma$-dimension $r$ then there is a partition $\\widehat{G}=\\Lambda_0\\sqcup \\Lambda_1$ where $\\Lambda_0$ is $2r$-covered by $\\Gamma$ and for all $\\gamma\\in\\Lambda_1$ the set $\\Delta\\cup\\{\\gamma\\}$ has $\\Gamma$-dimension $r+1$.",
+   "plain": "按印刷版原文：设 G 为有限交换群，Γ ⊆ Ĝ 为对称集，Δ ⊆ Ĝ 的 Γ-维数为 r，则存在划分 Ĝ = Λ₀ ⊔ Λ₁ 使得 Λ₀ 被 Γ 以 2r-覆盖（即存在 |Λ| ≤ 2r 使 Λ₀ ⊆ Γ - Γ + ⟨Λ⟩），且对所有 γ ∈ Λ₁，Δ ∪ {γ} 的 Γ-维数为 r + 1。注：印刷版未排除 Γ = ∅ 的情形（空集是平凡对称集），取 G = ℤ/2ℤ、Γ = ∅、Δ = Ĝ、r = 2 时，Δ ∪ {γ} = Ĝ 维数不可能为 3，故 Λ₁ = ∅ 且 Λ₀ = Ĝ 非空，但 Γ - Γ + ⟨Λ⟩ = ∅，直接证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "refute_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_6": {
+   "id": "A3491.claim_6",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 5.3",
+   "original": "If $c>0$ and $\\abs{(B+B')\\backslash B}\\leq c\\epsilon\\abs{B}$ then $B'$ has $2c$-control of $\\Delta_\\epsilon(B)$.",
+   "plain": "按印刷版原文：对任意有限交换群 G、子集 B, B' ⊆ G、实数 c > 0 及 ε ∈ [0, 1]（按第 2 节谱 Δ_ε 的定义域），若 |(B + B') \\ B| ≤ c ε |B|，则 B' 对 Δ_ε(B) 具有 2c-控制。注：印刷版未要求 ε > 0（证明中除以 ε），取 G = ℤ/2ℤ、B = B' = G、c = 1/4、ε = 0 时，|(B+B')\\B| = 0 ≤ 0，Δ_0(B) = Ĝ 包含非平凡特征 χ₁，而 |1 - χ₁(1)| = 2 > 1/2 = 2c，直接证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_7": {
+   "id": "A3491.claim_7",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 5.1",
+   "original": "Let $B,B'\\subset G$ be any sets. Let $A\\subset B$ with density $\\alpha=\\abs{A}/\\abs{B}$ and $f:B'\\to[-1,1]$ with density $\\tau=\\norm{f}_1/\\abs{B}$. Let $\\mathbf{A}(x)=A(x)-\\alpha B(x)$ and suppose that $\\sum_\\gamma\\abs{\\widehat{f}(\\gamma)}\\abs{\\widehat{\\mathbf{A}}(\\gamma)}^2=\\nu\\alpha\\norm{f}_1\\abs{A} N$. Then there is a finite set $\\Lambda\\subset\\widehat{G}$ of size $d=\\abs{\\Lambda}\\leq 2^{16}\\mathcal{L}(\\tau)(\\nu\\alpha)^{-1}$ such that if a symmetric set $B''\\subset G$ has $(4d)^{-1}$-control of $\\Lambda$, $\\abs{(2B''+B)\\backslash B}\\leq 2^{-17}\\nu\\alpha\\abs{B}$, and $\\abs{(B''+B')\\backslash B'}\\leq 2^{-4}\\exp(-2^4\\mathcal{L}(\\tau)\\mathcal{L}(\\nu\\alpha))\\abs{B'}$ then there exists $x$ such that $\\abs{(A-x)\\cap B''}\\geq (1+2^{-16}\\nu)\\alpha\\abs{B''}$.",
+   "plain": "按印刷版原文（补充非空与正性前提 B, B', A 非空、f 不恒为零、ν > 0，使 α ∈ (0, 1]、ν α ∈ (0, 1]、τ > 0 及倒数与对数均无除零/log 0 退化）：设 B, B' ⊆ G 非空，A ⊆ B 非空且 α = |A|/|B|，f : B' → [-1, 1] 非零并按印刷版记 τ = ‖f‖₁ / |B|（原文将分母 |B'| 误印为 |B|），A_bal = A - α B，ν > 0 且满足 ∑_γ |f̂(γ)| |Â_bal(γ)|² = ν α ‖f‖₁ |A| N，则存在 Λ ⊆ Ĝ 满足 d = |Λ| ≤ 2^{16} L(τ) (ν α)^{-1}（其中 L(δ) = 2 + ⌈log(1/δ)⌉）及相应密度递增性质。注：由于印刷版将 τ 误写为 ‖f‖₁ / |B|，取 G = ℤ/60ℤ、B = {0, 1}、A = {0}（α = 1/2）、B' = G \\ {0}、f ≡ 1、ν = 1/59 > 0（所有非空与正性前提均满足，且 ν α = 1/118 ∈ (0, 1]）时，τ = 59/2 > e³ 导致 L(τ) ≤ -1 < 0，使 |Λ| 上界严格为负，直接证伪。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_8": {
+   "id": "A3491.claim_8",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 7.2",
+   "original": "If $\\rho':\\Gamma'\\to[0,2]$ then $$\\abs{B_{\\rho\\wedge \\rho'}(\\Gamma\\cup\\Gamma')}\\geq \\prod_{\\gamma\\in\\Gamma'}(\\rho'(\\gamma)/4)\\abs{B_\\rho(\\Gamma)}.$$ Furthermore, if $B$ is a Bohr set of rank $d$ then $\\abs{B(\\lambda)}\\geq \\lambda^{O(d)}\\abs{B}$.",
+   "plain": "按印刷版原文：对任意素数 N 与 ℤ_N 上 Bohr 集 B_ρ(Γ)（ρ : Γ → [0, 2]）及任意 ρ' : Γ' → [0, 2]，第一部分断言 |B_{ρ ∧ ρ'}(Γ ∪ Γ')| ≥ (∏_{γ ∈ Γ'} (ρ'(γ) / 4)) |B_ρ(Γ)|；第二部分断言存在绝对常数 C > 0 使对任意秩为 d 的 Bohr 集 B 与 λ ∈ (0, 1] 有 |B(λ)| ≥ λ^{C d} |B|。注：第一部分因将单位圆周长 2π 误用为 4 而直接为假，取 N = 3、Γ = ∅、Γ' = {γ₁}（非平凡特征，|γ₁(1) - 1| = |γ₁(2) - 1| = √3 > 17/10）、ρ'(γ₁) = 17/10 时，左端为 1 而右端为 (17/40) × 3 = 51/40 > 1，直接证伪（第二部分在 λ → 1⁻ 时亦因步进跳变不成立）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "refute_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_9": {
+   "id": "A3491.claim_9",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Corollary 6.1",
+   "original": "If $B$ is a Bohr space and $c\\in \\A_N\\backslash\\{0\\}$ then $c\\cdot B$ is also a Bohr space and $$\\rk(c\\cdot B)= \\rk(B).$$",
+   "plain": "按第 6 节设定：设 q 为奇素数幂、F 为 𝔽_q、p(t) ∈ F[t] 为 n ≥ 1 次不可约多项式、𝔄_N = F[t]/(p(t))。对任意 Bohr 空间 B = B(Γ) ⊆ 𝔄_N 与非零元 c ∈ 𝔄_N \\ {0}，集合 c · B 仍是 Bohr 空间，且 rk(c · B) = rk(B)（其中 rk(B) 取 [B] 的 F-线性张成维数，在 [B] 为 F-子空间时即为其 F-维数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_10": {
+   "id": "A3491.claim_10",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 5.1",
+   "original": "Let $f:B\\to [0,1]$ and $\\mathbf{f}=f-\\alpha B$, where $\\alpha=\\norm{f}_1/\\abs{B}$. Suppose that $\\sum_{\\gamma\\in\\Gamma}\\abs{\\widehat{\\mathbf{f}}(\\gamma)}^2\\geq \\nu\\alpha\\norm{f}_1 N$. Then if $B'$ is a symmetric set such that for every $\\gamma\\in\\Gamma$ we have $\\abs{\\widehat{B'}(\\gamma)}\\geq 2^{-1}\\abs{B}$, and furthermore $\\abs{(2B'+B)\\backslash B}\\leq 2^{-4}\\nu\\alpha\\abs{B}$ then $\\norm{f\\ast B'}_\\infty\\geq (1+2^{-3}\\nu)\\alpha\\abs{B'}$.",
+   "plain": "按印刷版原文：设 G 为有限交换群，B, B' ⊆ G（B 非空使相对密度 α = ‖f‖₁ / |B| 良定义），f : B → [0, 1]，f_bal = f - α B。若 ∑_{γ ∈ Γ} |f̂_bal(γ)|² ≥ ν α ‖f‖₁ N，且 B' 对称、对所有 γ ∈ Γ 满足 |B̂'(γ)| ≥ 2^{-1} |B|（保留原文印刷的 |B|）、且 |(2B' + B) \\ B| ≤ 2^{-4} ν α |B|，则 ‖f * B'‖_∞ ≥ (1 + 2^{-3} ν) α |B'|。注：虽然原文将 2^{-1}|B'| 误印为 2^{-1}|B|，但在 |B'| ≤ |B| 时该条件更强，而在 |B'| > |B| 且 ν > 0 时由小倍增性质可证 2B' 为子群且 B 落在其单个陪集中从而推出矛盾，故印刷版整体仍然成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_11": {
+   "id": "A3491.claim_11",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 7.1",
+   "original": "For any Bohr set $B$ there exists $\\lambda\\in[1/2,1]$ such that $B(\\lambda)$ is regular.",
+   "plain": "对任意素数 N 与 ℤ_N 上任意正秩 Bohr 集 B = B_ρ(Γ)（Γ 非空使规则性定义中的 d^{-1} 良定义，ρ : Γ → [0, 2]），存在 λ ∈ [1/2, 1] 使得缩放 Bohr 集 B(λ) = B_{λ ρ}(Γ) 是规则的（即对所有 |κ| ≤ 2^{-6} |Γ|^{-1} 有 ||B_{λ(1+κ)ρ}(Γ)| - |B_{λρ}(Γ)|| ≤ 2^6 |Γ| |κ| |B_{λρ}(Γ)|）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_12": {
+   "id": "A3491.claim_12",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Lemma 3.2",
+   "original": "For any $\\Gamma\\subset \\widehat{G}$, weight function $\\omega:\\widehat{G}\\to\\bbr_+$ and integer $m\\geq 2$ we have $$E_{2m}(\\omega,\\Gamma)\\leq 2^{4m}(m!)^2\\norm{\\omega}_2^{2m}\\sum_{0\\leq t_1,t_2\\leq m} \\frac{\\norm{\\omega}_2^{-t_1-t_2}}{((m-t_1)!(m-t_2)!)^{1/2}}\\sup_\\lambda E^\\sharp_{t_1,t_2}(\\omega,\\Gamma+\\lambda).$$",
+   "plain": "对任意有限交换群 G、子集 Γ ⊆ Ĝ、非零非负权重函数 ω : Ĝ → ℝ_+（使 ‖ω‖₂ > 0 从而负幂 ‖ω‖₂^{-t₁-t₂} 良定义）及整数 m ≥ 2，完全加性能量满足 E_{2m}(ω, Γ) ≤ 2^{4m} (m!)² ‖ω‖₂^{2m} ∑_{0 ≤ t₁, t₂ ≤ m} (‖ω‖₂^{-t₁-t₂} / ((m-t₁)!(m-t₂)!)^{1/2}) sup_λ E^♯_{t₁,t₂}(ω, Γ + λ)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_13": {
+   "id": "A3491.claim_13",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 3.1",
+   "original": "Let $\\Gamma\\subset\\widehat{G}$ be a symmetric set and $\\omega:\\widehat{G}\\to\\bbr_+$. Let $m\\geq 2$ and $d\\geq n\\geq 2$ be such that $m\\leq d/4$ and $\\norm{\\omega}_2\\leq m^{1/2}d^{-1}\\norm{\\omega}_1$. Then either there is a finite set $\\Delta\\subset\\widehat{G}$ such that $\\sum_{\\gamma\\in\\Delta}\\omega(\\gamma)\\geq \\frac{n}{d}\\norm{\\omega}_1$ and $\\Delta$ is $2d$-covered by $\\Gamma$, or $E_{2m}(\\omega,\\Gamma)\\leq 2^{13m+6n}m^{2m}d^{-2m}\\norm{\\omega}_1^{2m}$.",
+   "plain": "对任意有限交换群 G、对称子集 Γ ⊆ Ĝ、非负权重 ω : Ĝ → ℝ_+ 以及满足 m ≥ 2、d ≥ n ≥ 2、4m ≤ d 与 ‖ω‖₂ ≤ m^{1/2} d^{-1} ‖ω‖₁ 的自然数 m, d, n，必有二者之一成立：存在被 Γ 以 2d-覆盖的子集 Δ ⊆ Ĝ 满足 ∑_{γ ∈ Δ} ω(γ) ≥ (n/d) ‖ω‖₁，或者完全加性能量满足 E_{2m}(ω, Γ) ≤ 2^{13m+6n} m^{2m} d^{-2m} ‖ω‖₁^{2m}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_14": {
+   "id": "A3491.claim_14",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 4.1",
+   "original": "Suppose that $f:B\\to \\bbc$ and let $\\alpha=\\norm{f}_1/\\norm{f}_\\infty\\abs{B}$. Let $\\omega:\\widehat{G}\\to\\bbr_+$ be supported on $\\Delta_\\eta(f)$ and let $0\\leq \\epsilon\\leq \\exp(-8\\mathcal{L}(\\eta)\\mathcal{L}(\\alpha))$. There is a set $\\Delta'\\subset\\Delta_\\eta(f)$ such that $\\sum_{\\gamma\\in\\Delta'}\\omega(\\gamma)\\geq 2^{-12}\\eta\\norm{\\omega}_1$ and $\\Delta'$ is $2^{14}\\mathcal{L}(\\alpha)\\eta^{-1}$-covered by $\\Delta_\\epsilon(B)$.",
+   "plain": "设 G 为有限交换群，B ⊆ G 非空，f : B → ℂ 非零（按第 2 节保证 α = ‖f‖₁ / (‖f‖_∞ |B|) ∈ (0, 1] 使 L(α) 良定义），η ∈ (0, 1]，0 ≤ ε ≤ exp(-8 L(η) L(α))，且非负权重 ω : Ĝ → ℝ_+ 支集包含于 Δ_η(f)。则存在 Δ' ⊆ Δ_η(f) 使得 ∑_{γ ∈ Δ'} ω(γ) ≥ 2^{-12} η ‖ω‖₁ 且 Δ' 被 Δ_ε(B) 以 2^{14} L(α) η^{-1}-覆盖。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_15": {
+   "id": "A3491.claim_15",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 1.6",
+   "original": "If $A\\subset G$ with density $\\alpha=\\abs{A}/\\abs{G}$ then there exists $\\Delta'\\subset\\Delta_\\eta(A)$ of size $\\abs{\\Delta'}\\gg \\eta\\abs{\\Delta_\\eta(A)}$ which is $d$-covered for some $d\\ll \\eta^{-1}\\log(1/\\alpha)$.",
+   "plain": "存在绝对正常数 c, C > 0，使得对任意有限交换群 G、非空子集 A ⊆ G（密度 α = |A| / |G|）与 η ∈ (0, 1]，存在子集 Δ' ⊆ Δ_η(A) 满足 |Δ'| ≥ c η |Δ_η(A)| 且 Δ' 被某个大小不超过 C η^{-1} log(1/α) 的集合 Λ 覆盖（即 Δ' ⊆ ⟨Λ⟩）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_16": {
+   "id": "A3491.claim_16",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 5.2",
+   "original": "Suppose that $B'\\subset B\\subset G$ and we have $A_1\\subset B'$ and $A_2,A_3\\subset B$ each with relative densities $\\alpha_i$. Let $\\alpha=2^{-1}\\min(2^{-5},\\alpha_1,\\alpha_2,\\alpha_3)$ and suppose that $\\abs{(B'+B)\\backslash B}\\leq 2^{-2}\\alpha\\abs{B}$. Then either $\\langle A_1\\ast A_2,A_3\\rangle \\geq 2^{-2}\\alpha_1\\alpha_2\\alpha_3\\abs{B}\\abs{B'}$ or there is a finite set $\\Lambda\\subset\\widehat{G}$ of size $d=\\abs{\\Lambda}\\leq 2^{19}\\mathcal{L}(\\alpha)\\alpha^{-1}$ such that if a symmetric set $B''$ has $(4d)^{-1}$-control of $\\Lambda$, $\\abs{(2B''+B)\\backslash B}\\leq 2^{-19}\\alpha\\abs{B}$, and $\\abs{(B''+B')\\backslash B'}\\leq 2^{-4}\\exp(-2^5\\mathcal{L}(\\alpha)^2))\\abs{B'}$ then there exists $x\\in G$ and $i\\in\\{2,3\\}$ such that $\\abs{(A_i-x)\\cap B''}\\geq (1+2^{-18})\\alpha_i\\abs{B''}$.",
+   "plain": "对任意有限交换群 G 及非空子集 B' ⊆ B ⊆ G、非空子集 A₁ ⊆ B'、A₂, A₃ ⊆ B（相对密度 α₁ = |A₁|/|B'|、α₂ = |A₂|/|B|、α₃ = |A₃|/|B| 均严格为正，使 L(α) 与 α^{-1} 良定义），令 α = 2^{-1} min(2^{-5}, α₁, α₂, α₃)，若 |(B' + B) \\ B| ≤ 2^{-2} α |B|，则必有二者之一：三元卷积计数 ⟨A₁ * A₂, A₃⟩ ≥ 2^{-2} α₁ α₂ α₃ |B| |B'|，或者存在大小 d = |Λ| ≤ 2^{19} L(α) α^{-1} 的 Λ ⊆ Ĝ 使得任意满足 (4d)^{-1}-控制与两个几乎不变条件的对称集 B'' 都使某个平移 A_i - x（i ∈ {2, 3}）在 B'' 上获得至少 (1 + 2^{-18}) 倍密度递增。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_17": {
+   "id": "A3491.claim_17",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 6.1",
+   "original": "Suppose that $B\\subset \\A_N$ is a Bohr space and we have $A_1,A_2,A_3\\subset B$ with relative densities $\\alpha_i=\\abs{A_i}/\\abs{B}$. Let $\\alpha=\\min(\\alpha_1,\\alpha_2,\\alpha_3)$. Then either $\\langle A_1\\ast A_2,A_3\\rangle \\gg \\alpha_1\\alpha_2\\alpha_3\\abs{B}^2$ or there is a Bohr space $B'\\subset B$ of rank $\\rk(B')\\leq \\rk(B) + O(\\mathcal{L}(\\alpha)\\alpha^{-1})$ such that there exists $x\\in \\A_N$ and $i\\in\\{2,3\\}$ such that $\\abs{(A_i-x)\\cap B'})\\geq (1+\\Omega(1))\\alpha_i\\abs{B'}$.",
+   "plain": "存在绝对正常数 c₁, C₁, c₂ > 0，使得对任意奇素数幂 q、n ≥ 1、有限域 F = 𝔽_q、n 次不可约多项式 p(t) ∈ F[t]、𝔄_N = F[t]/(p(t))、Bohr 空间 B ⊆ 𝔄_N 以及非空子集 A₁, A₂, A₃ ⊆ B（正相对密度 α_i = |A_i|/|B|，α = min(α₁, α₂, α₃) ∈ (0, 1] 使 L(α) 与 α^{-1} 良定义），必有 ⟨A₁ * A₂, A₃⟩ ≥ c₁ α₁ α₂ α₃ |B|² 或存在子 Bohr 空间 B' ⊆ B 满足 rk(B') ≤ rk(B) + C₁ L(α) α^{-1} 及平移密度递增 |(A_i - x) ∩ B'| ≥ (1 + c₂) α_i |B'|（i ∈ {2, 3}）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_18": {
+   "id": "A3491.claim_18",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 7.1",
+   "original": "There exists an absolute constant $c>0$ such that the following holds. Let $B\\subset\\bbz_N$ be a regular Bohr set of rank $d$ where $d\\leq \\exp(c\\mathcal{L}(\\alpha)^2)$. Let $A_1,A_2\\subset B$ and $A_3\\subset B(\\delta)$, each with relative densities $\\alpha_i$. Let $\\alpha=\\min(c,\\alpha_1,\\alpha_2,\\alpha_3)$ and suppose that $B(\\delta)$ is also regular and $cd^{-1}\\alpha/4\\leq \\delta\\leq cd^{-1}\\alpha$. Then either $\\langle A_1\\ast A_2,A_3\\rangle \\gg \\alpha_1\\alpha_2\\alpha_3\\abs{B}\\abs{B(\\delta)}$ or there is a regular Bohr set $B'$ of rank $\\rk(B')\\leq d+O(\\mathcal{L}(\\alpha)\\alpha^{-1})$ and size $\\abs{B'}\\geq \\exp(-O(\\mathcal{L}(\\alpha)^2(d+\\mathcal{L}(\\alpha)\\alpha^{-1})))\\abs{B}$ such that there exists $x\\in \\bbz_N$ and $i\\in\\{1,2\\}$ with $\\abs{(A_i-x)\\cap B'}\\geq (1+c)\\alpha_i\\abs{B'}$.",
+   "plain": "存在绝对正常数 c, c₁, C₁, C₂ > 0，使得对任意素数 N、ℤ_N 上正秩 d = |Γ| ≥ 1 的非空规则 Bohr 集 B = B_ρ(Γ)（d ≤ exp(c L(α)²)）、非空规则缩放 Bohr 集 B(δ)（c d^{-1} α / 4 ≤ δ ≤ c d^{-1} α）及非空子集 A₁, A₂ ⊆ B、A₃ ⊆ B(δ)（正相对密度 α_i，α = min(c, α₁, α₂, α₃) > 0 使 d^{-1}、L(α) 与 α^{-1} 均良定义），必有 ⟨A₁ * A₂, A₃⟩ ≥ c₁ α₁ α₂ α₃ |B| |B(δ)|，或存在正秩规则 Bohr 集 B' 满足秩界 d + C₁ L(α) α^{-1}、体积下界 exp(-C₂ L(α)² (d + L(α) α^{-1})) |B| 及某 i ∈ {1, 2} 的 (1 + c) 倍平移密度递增。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3491,
+    "at": "2026-12-14T03:09:27Z",
+    "module": "Audit.A3491",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3491.claim_19": {
+   "id": "A3491.claim_19",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 6.2",
+   "original": "Suppose that $\\mathbf{c}\\in(\\bbf_q[t]\\backslash\\{0\\})^3$ is such that $c_1+c_2+c_3=0$ and $N$ is sufficiently large, depending only on $\\mathbf{c}$. For any $A\\subset \\A_N$ $$\\Upsilon_\\mathbf{c}(A)\\geq \\exp_q\\brac{-O_{\\mathbf{c}}(\\mathcal{L}(\\alpha)^2\\alpha^{-1})}N^2.$$",
+   "plain": "对任意奇素数幂 q、有限域 F = 𝔽_q 与满足 c₁ + c₂ + c₃ = 0 的非零多项式 c₁, c₂, c₃ ∈ F[t]，存在仅依赖 c 的常数 C > 0 与 N₀，使得对所有 q^n ≥ N₀ 与 n 次不可约多项式 p(t) ∈ F[t]，𝔄_N = F[t]/(p(t)) 中任意非空子集 A（密度 α = |A|/q^n）满足三元方程解数 Υ_c(A) ≥ q^{-C L(α)² α^{-1}} (q^n)²。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理在本文中通过对 Theorem 6.1 进行极大 Bohr 空间链迭代与频率控制 (6.2)-(6.3) 证得；证明本身卡在需要完整搭建 𝔽_q[t]/(p(t)) 上按次数 3l 缩放的多步 Bohr 空间链与修正 Lemma 6.1（当 q = p^r, r ≥ 2 时需用 𝔽_q-闭频率空间替换一般 Bohr 空间）之全部定量细节，而在小有限域与任意非零多项式系数上检验均成立、未发现反例。"
+  },
+  "A3491.claim_20": {
+   "id": "A3491.claim_20",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 1.4",
+   "original": "Let $A\\subset \\bbf_q[t]_{\\deg<n}$. If $c_1,c_2,c_3\\in\\bbf_q[t]\\backslash\\{0\\}$ are such that $c_1+c_2+c_3=0$ and $A$ contains no non-trivial solutions to \\eqref{main} then $$\\abs{A}\\ll_{\\mathbf{c}} \\frac{(\\log n)^2}{n}q^n.$$",
+   "plain": "对任意有限域 F = 𝔽_q 与满足 c₁ + c₂ + c₃ = 0 的非零多项式 c₁, c₂, c₃ ∈ F[t]，存在仅依赖 c 的常数 C > 0 与 n₀ ≥ 2，使得对所有 n ≥ n₀，若 𝔽_q[t]_{deg < n} 的子集 A 不含 c₁ x₁ + c₂ x₂ + c₃ x₃ = 0 的非平凡解，则 |A| ≤ C ((log n)² / n) q^n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理是本文在多项式环 𝔽_q[t] 上的主定理，由 Theorem 6.2 取适当不可约多项式 p(t) 嵌入 𝔄_N 并令 Υ_c(A) = |A| 直接推出；Lean 形式化证明卡在尚未完成 Theorem 6.2 的完整多步 Bohr 空间迭代及任意阶不可约多项式存在性嵌入论证，该结论为公认正确定理，小规模有限域检验无反例。"
+  },
+  "A3491.claim_21": {
+   "id": "A3491.claim_21",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 7.2",
+   "original": "Let $\\mathbf{c}\\in(\\bbz\\backslash\\{0\\})^3$ be such that $c_1+c_2+c_3=0$. For any prime $N$ sufficiently large, depending only on $\\mathbf{c}$, and any $A\\subset \\bbz_N$ we have $$\\Upsilon_\\mathbf{c}(A)\\geq \\exp\\brac{-O_{\\mathbf{c}}\\brac{\\mathcal{L}(\\alpha)^4\\alpha^{-1}}}N^2.$$",
+   "plain": "对任意满足 c₁ + c₂ + c₃ = 0 的非零整数 c₁, c₂, c₃，存在仅依赖 c 的常数 C > 0 与 N₀，使得对任意素数 N ≥ N₀ 与任意非空子集 A ⊆ ℤ_N（密度 α = |A|/N），三元方程解数满足 Υ_c(A) ≥ exp(-C L(α)⁴ α^{-1}) N²。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理在本文中通过对 Theorem 7.1 进行极大规则 Bohr 集序列迭代证得；Lean 形式化证明卡在需要追踪三层嵌套正则缩放参数 ρ', ρ'', ρ'''（式 (7.10) 附近，原文还存在 B^{(3)} = c₂ c₃ · B''' 应为 c₁ c₂ · B''' 的笔误需修正）以及整条迭代链中秩界 d_K ≤ exp(c L(α)²) 与体积下界的联合诱导估计，为已知真定理，无反例。"
+  },
+  "A3491.claim_22": {
+   "id": "A3491.claim_22",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 1.3",
+   "original": "If $c_1,c_2,c_3\\in\\bbz\\backslash\\{0\\}$ are such that $c_1+c_2+c_3=0$ and $A\\subset\\{1,\\ldots,N\\}$ contains no non-trivial solutions to \\eqref{main} then $$\\abs{A}\\ll_{\\mathbf{c}} \\frac{(\\log\\log N)^4}{\\log N}N.$$",
+   "plain": "对任意满足 c₁ + c₂ + c₃ = 0 的非零整数 c₁, c₂, c₃，存在仅依赖 c 的常数 C > 0 与 N₀ ≥ 3，使得对所有 N ≥ N₀，若 A ⊆ {1, ..., N} 不含 c₁ x₁ + c₂ x₂ + c₃ x₃ = 0 的非平凡解，则 |A| ≤ C ((log log N)⁴ / log N) N。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理在本文中通过 Bertrand 公设选取素数 N' ≍_c N 将 {1, ..., N} 嵌入 ℤ_{N'} 后直接调用 Theorem 7.2 推出；Lean 形式化证明卡在尚未形式化 Theorem 7.2 的完整规则 Bohr 集迭代链，该结果为已发表真定理，小规模数值检验均成立、不存在反例。"
+  },
+  "A3491.claim_23": {
+   "id": "A3491.claim_23",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 1.1",
+   "original": "If $A\\subset\\{1,\\ldots,N\\}$ contains no non-trivial three-term arithmetic progressions then $$\\abs{A}\\ll \\frac{(\\log\\log N)^4}{\\log N}N.$$",
+   "plain": "存在绝对正常数 C > 0 与 N₀ ≥ 3，使得对所有 N ≥ N₀，若 A ⊆ {1, ..., N} 不含非平凡三项等差数列（即 x + z = 2y 蕴含 x = y = z），则 |A| ≤ C ((log log N)⁴ / log N) N。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理为本文主定理（Roth 定理的定量改进），由 Theorem 1.3 取 c = (1, 1, -2) 立即推出；Lean 形式化证明卡在尚未完成 Theorem 7.2 的完整规则 Bohr 集迭代链，此为公认正确的定量 Roth 定理（已有后续更强界），不存在反例。"
+  },
+  "A3491.claim_24": {
+   "id": "A3491.claim_24",
+   "form": "A3491",
+   "paper": "1405.5800",
+   "user": "lizaixi01",
+   "label": "Theorem 1.2",
+   "original": "If $A,B\\subset \\{1,\\ldots,N\\}$ with both $c_1\\alpha N\\leq \\abs{A} \\leq \\abs{B}\\leq c_2\\alpha N$ then $A+B$ contains an arithmetic progression of length at least $$\\exp\\brac{cf(\\alpha)\\sqrt{\\log N}},$$ where $f(\\alpha)=\\alpha^{1/2}/\\log(1/\\alpha)$ and the constant $c>0$ depends only on $c_1$ and $c_2$.",
+   "plain": "对任意正常数 0 < c₁ ≤ c₂，存在仅依赖 c₁, c₂ 的常数 c > 0 与 N₀ ≥ 2，使得对所有 N ≥ N₀、α ∈ (0, 1) 与满足 c₁ α N ≤ |A| ≤ |B| ≤ c₂ α N 的子集 A, B ⊆ {1, ..., N}，和集 A + B 包含长度至少为 exp(c (α^{1/2} / log(1/α)) √(log N)) 的非常数等差数列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理在本文第 8 节仅通过将 Sanders [Sa:2008, Lemma 6.4] 替换为 Lemma 8.1 给出证明大纲，完整证明依赖外部论文 Sanders [Sa:2008] 的整套和集长等差数列迭代框架（包括局部几乎周期性与规则 Bohr 集转换），本文未自足给出完整证明；该结果为已知真定理，小规模检验未发现反例。"
   }
  }
 }
