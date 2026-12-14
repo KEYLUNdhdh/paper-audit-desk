@@ -480,3 +480,39 @@ class Add(unittest.TestCase):
                 self.assertRaises(SystemExit) as e:
             desk.add(['https://arxiv.org/abs/2501.00001v2'], wait=False)
         self.assertEqual((e.exception.code, calls), (1, []))
+
+
+class StatusMeaning(unittest.TestCase):
+    """状态码旁边要有白话：参与者看到 refuted 不知道是什么意思。"""
+
+    def test_glossary_matches_bot_replies(self):
+        import ci
+        for k, v in ci.STATUS_ZH.items():
+            self.assertEqual(desk.CLAIM_STATUS.get(k), v, k)
+
+    def test_mine_rows_carry_meaning(self):
+        data = {'claims.json': {}, 'lean_credits.json': [], 'ai_usage.json': [],
+                'lean.json': dict(forms={}, claims={
+                    'A1.claim_1': dict(id='A1.claim_1', paper='2501.00001', user='me', status='proved'),
+                    'A1.claim_2': dict(id='A1.claim_2', paper='2501.00001', user='me', status='pending')})}
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'get', lambda name: data[name]), mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
+            desk.mine('me')
+        r = json.loads(buf.getvalue())
+        rows = {x['claim']: x['meaning'] for x in r['done'] + r['waiting']}
+        self.assertEqual(rows, {'A1.claim_1': desk.CLAIM_STATUS['proved'], 'A1.claim_2': desk.CLAIM_STATUS['pending']})
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'get', lambda name: data[name]), redirect_stdout(buf):
+            desk.mine('me')
+        self.assertIn('含义：' + desk.CLAIM_STATUS['proved'], buf.getvalue())
+
+    def test_status_glosses_review_states(self):
+        body = '说明' + desk.BODY_SEP + '形式化通过\n\n<!-- desk-result {"kind": "formalise", "status": "ok", "id": "A1", "claims": ["A1.claim_14"]} -->'
+        ai = comments(('github-actions[bot]', '审核\n\n<!-- desk-result {"kind": "ai-review", "status": "ok", '
+                                              '"claims": {"A1.claim_14": "refuted"}, "why": {}, "next": "x"} -->'))
+        buf = io.StringIO()
+        with mock.patch.object(desk.subprocess, 'run', fake_run(ai, graphql=issue_body(body, 'github-actions'))), redirect_stdout(buf):
+            desk.status('42', wait=True, timeout=0, then='ai-review')
+        r = json.loads(buf.getvalue())
+        self.assertEqual(r['review'], {'A1.claim_14': 'refuted'})
+        self.assertEqual(r['meaning'], {'A1.claim_14': desk.CLAIM_STATUS['refuted']})

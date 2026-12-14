@@ -1844,3 +1844,27 @@ class ReliabilityAndFastSharding(base.FlowBase):
         self.assertEqual(seen_trial, ['backup', 'backup', 'backup_alt'])
 
 
+
+
+class ReviewReplyExplainsStatus(unittest.TestCase):
+    """参与者看到「现在 refuted」不知道什么意思（issue 群聊反馈）：回复里每个状态码后面要有白话。"""
+
+    def test_review_reply_glosses_each_status(self):
+        ok = {'verdict': 'ok', 'checklist': {k: True for k in lean_desk.CHECKLIST},
+              'readback': '我从 Lean 读回：对每个自然数 n 都成立的那句话。'}
+        attached = dict(kind='refute', user='alice', issue=5, at='2026-12-14T00:00:00Z', module='Audit.A1', name='refute_claim_1')
+        s = dict(forms={'A1': dict(id='A1', issue=5, paper='2501.00001', user='alice')},
+                 claims={'A1.claim_1': dict(id='A1.claim_1', form='A1', paper='2501.00001', label='Thm 1', user='alice',
+                                            status='pending', reviews=[], attached=attached),
+                         'A1.claim_2': dict(id='A1.claim_2', form='A1', paper='2501.00001', label='Thm 2', user='alice',
+                                            status='pending', reviews=[])})
+        notes = lean_desk.apply_ai(s, dict(kind='review', form='A1', reviews=dict(
+            claim_1=ok, claim_2={'verdict': 'problem', 'note': '原文要求 n > 1'})))
+        self.assertEqual((s['claims']['A1.claim_1']['status'], s['claims']['A1.claim_2']['status']), ('refuted', 'disputed'))
+        (issue, text), = notes
+        self.assertEqual(issue, 5)
+        self.assertIn(f'现在 refuted（{ci.STATUS_ZH["refuted"]}）', text)
+        self.assertIn(f'- disputed：{ci.STATUS_ZH["disputed"]}', text)
+        self.assertNotIn('- proved：', text)              # 图例只列这次出现的状态
+        self.assertIn('appeal', text)                     # 有 disputed 才提示复审
+        self.assertNotIn('论文错了', ci.STATUS_ZH['refuted'])   # 没确认前不能说论文错了

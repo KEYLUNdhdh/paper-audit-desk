@@ -443,7 +443,8 @@ def review_claims(s, fid, verdicts, user, issue):
                 freeze(c)
             else:
                 c['status'] = 'disputed'
-        lines.append(f'- `{name}`：{verdict}，现在 {c["status"]}' + (f'。{str(r.get("note", ""))[:300]}' if verdict == 'problem' else ''))
+        lines.append(f'- `{name}`：审核 {verdict}，现在 {c["status"]}（{ci.STATUS_ZH.get(c["status"], c["status"])}）' +
+                     (f'。{str(r.get("note", ""))[:300]}' if verdict == 'problem' else ''))
         result[cid] = c['status']
     return lines, touched, result
 
@@ -644,8 +645,8 @@ def apply_ai(s, v, write=False):
                       f'{ci.COVER_DAYS} 天内重交一份补全的形式化（写不出的在 skipped 写明原因），论文仍只归你，之后这几条开放给别人。'
                       if missing else '，全部覆盖。'))
             notes.append((f['issue'], '审计台 AI 已审核（只看原文和 Lean，不看你的说明和注释）：\n' + '\n'.join(lines) + cover +
-                          '\n\nfrozen = 已冻结；附带的证伪、证明已同时生效。disputed = 照意见改好后重新 `formalise`；'
-                          '觉得 AI 判错了，可以申请复审一次：`python3 desk.py appeal A<n>.claim_k`。' +
+                          '\n\n状态说明：\n' + '\n'.join(f'- {st}：{ci.STATUS_ZH[st]}' for st in ci.STATUS_ZH if st in result.values()) +
+                          ('\n\n觉得 AI 判错了，可以申请复审一次：`python3 desk.py appeal A<n>.claim_k`。' if why else '') +
                           result_tag('ai-review', 'ok', claims=result, why=why,
                                      coverage=round(ci.coverage(f)[0], 3), missing=ci.coverage(f)[1],
                                      next='有 disputed 的：照 why 改好后重新 formalise，或 appeal 一次' if why else

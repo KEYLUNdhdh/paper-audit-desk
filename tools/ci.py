@@ -36,6 +36,18 @@ MILD_FIRST = ['笔误', '轻微', '实质性']
 PENDING_POINTS = 1
 BOUNTY = [(100, 3), (50, 2)]  # 引用数至少这么多 → 确认问题的分数乘以这个倍数
 RECOMMEND_POINTS = 5
+# 命题状态码的白话（机器人回复里跟在状态码后面）。tools/desk.py 有同一份 CLAIM_STATUS，test_desk 核对两边一致。
+# refuted 没确认前只说「按这份 Lean 写法不成立」，不说论文错了（AUDIT_STANDARD：Lean 确认才算）。
+STATUS_ZH = {
+    'pending': '等审计台 AI 审核',
+    'disputed': '审核没通过（原因见 why），照 why 改好后重交',
+    'frozen': '审核通过，Lean 写法定下来了；还没人证明它成立，也没人推翻它',
+    'proved': '已证明成立：有 Lean 证明，按这份 Lean 写法这条结论成立',
+    'refuted': '已被推翻：有 Lean 反例，按这份 Lean 写法这条结论不成立；'
+               '还要有独立的第二版证明两版等价，并通过自动关卡（定性、核对版本、重算），才算 Lean 确认的问题',
+    'retired': '已作废，不再算数',
+    'second': '审计台 AI 照原文盲写的第二版，只用来和原版对照',
+}
 MAX_ADDS_PER_DAY = 100  # 每人每天（UTC）最多推荐几篇：只防脚本失控刷满待审区，正常推荐碰不到
 # Lean 分（L2，见 AUDIT_STANDARD.md 和 docs/LEAN_PROCESS.md）：比线索分严格，按件计。明细在 data/lean_credits.json。
 LEAN_POINTS = dict(

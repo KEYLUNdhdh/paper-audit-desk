@@ -1,7 +1,7 @@
 """论文审计台命令行（单文件，不用 clone 仓库；需要 python3 和已登录的 gh）。给 Agent 用：
 下载：curl -O https://lizaixi01.github.io/paper-audit-desk/tools/desk.py （之后每次运行会自己更新）
   每次开工先运行 python3 desk.py mine：列出你的提交现在怎样了、哪些要你处理。
-  所有命令都可以加 --json：只打印一个 JSON（status、next 告诉你下一步）。退出码：
+  所有命令都可以加 --json：只打印一个 JSON（status、next 告诉你下一步；命题状态码的白话在 meaning）。退出码：
     0 成功 · 1 没通过、被拒或用法错 · 2 机器问题（可重交）· 3 还在等结果 · 4 有回复但读不出结论
   python3 tools/desk.py login                                 第一次用：登录 GitHub（打印一个设备码，人在浏览器里点一下授权）
   python3 tools/desk.py mine [--user 名字]                      我的领取、形式化、命题现在的状态和下一步
@@ -352,6 +352,8 @@ def mine(user):
                 waiting.append(row)
         else:
             done.append(row)
+    for r in todo_items + waiting + done:
+        r['meaning'] = CLAIM_STATUS.get(r['status'], '')
     points = sum(r.get('points', 0) for r in get('lean_credits.json') if str(r.get('user', '')).lower() == u)
     auth_errs = latest_ai_auth_errors()
     data = dict(status='ok', user=user, points=points, todo=todo_items, waiting=waiting, done=done,
@@ -368,7 +370,8 @@ def mine(user):
     for title, rows in (('要你处理', todo_items), ('等结果', waiting), ('已结束', done)):
         print(f'\n{title} {len(rows)} 项：')
         for r in rows:
-            print(f"  {r.get('claim') or r.get('paper'):16} {r['status']:10} {r.get('next', '')}" + (f"\n      why：{r['why'][:200]}" if r.get('why') else ''))
+            print(f"  {r.get('claim') or r.get('paper'):16} {r['status']:10} {r.get('next', '')}" +
+                  (f"\n      含义：{r['meaning']}" if r.get('meaning') else '') + (f"\n      why：{r['why'][:200]}" if r.get('why') else ''))
     print('\n下一步：' + data['next'])
 
 
@@ -421,6 +424,24 @@ BOT = 'github-actions[bot]'
 RESULT = re.compile(r'<!-- desk-result (\{.*?\}) -->', re.S)
 BODY_SEP = '\n\n---\n\n**审计台机器人**：'   # 和 .github/actions/commit-and-reply 追加到正文的分隔一致
 EXIT = {'ok': 0, 'fail': 1, 'rejected': 1, 'fault': 2, 'pending': 3, 'unknown': 4}
+# 状态码的白话：mine、status 的输出里放在 meaning。前 8 个和 tools/ci.py 的 STATUS_ZH 一致（机器人回复用那份）。
+CLAIM_STATUS = {
+    'pending': '等审计台 AI 审核',
+    'disputed': '审核没通过（原因见 why），照 why 改好后重交',
+    'frozen': '审核通过，Lean 写法定下来了；还没人证明它成立，也没人推翻它',
+    'proved': '已证明成立：有 Lean 证明，按这份 Lean 写法这条结论成立',
+    'refuted': '已被推翻：有 Lean 反例，按这份 Lean 写法这条结论不成立；'
+               '还要有独立的第二版证明两版等价，并通过自动关卡（定性、核对版本、重算），才算 Lean 确认的问题',
+    'retired': '已作废，不再算数',
+    'second': '审计台 AI 照原文盲写的第二版，只用来和原版对照',
+    # 下面这些只出现在 mine 里
+    'claimed': '论文领到了，等你交形式化',
+    'incomplete': '形式化还缺几条结论没写',
+    'stuck': '你记过证不出，等审计台 AI 找反例',
+    'misformal_suspected': '已被推翻，但两家模型都认为是 Lean 写法和原文不符，不是论文的问题',
+    'confirmed': 'Lean 证伪，独立的第二版也证明了等价；还要通过自动关卡（定性、核对版本、重算）才算 Lean 确认的问题',
+    'published': 'Lean 确认的问题：通过了自动关卡，已公示在问题页',
+}
 
 
 def need(ok, usage):
@@ -532,6 +553,9 @@ def status(ref, wait=False, timeout=3600, then=None):
             print(json.dumps(r, ensure_ascii=False))
             return EXIT['pending']
         r.update(review=a.get('claims'), why=a.get('why') or {}, next=a.get('next') or '')
+    states = r.get('review') if isinstance(r.get('review'), dict) else r.get('claims') if isinstance(r.get('claims'), dict) else {}
+    if states:   # {命题: 状态码} 旁边给白话，不用去查 refuted 是什么意思
+        r['meaning'] = {k: CLAIM_STATUS.get(v, '') for k, v in states.items()}
     print(json.dumps(r, ensure_ascii=False))
     return EXIT.get(r['status'], 1)
 
