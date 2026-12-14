@@ -342,6 +342,39 @@ class OneShot(base.FlowBase):
         with self.assertRaises(ValueError):
             ai_desk.sweep(None, ask=Model(), lane='medium')
 
+    def test_partial_review_retries_only_unreviewed_claims_and_reports_all(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        bad = dict(verdict='problem', note='缺少前提')
+        _, notes = self.sweep(Model(review={'claim_1': bad, 'claim_2': dict(REVIEW_OK, readback='短')}), lane='fast')
+        self.assertEqual(self.claim('A10.claim_1')['status'], 'disputed')
+        self.assertEqual(self.claim('A10.claim_2')['status'], 'pending')
+        self.assertFalse(any('"ai-review"' in n['text'] for n in notes))
+        s = lean_desk.state()
+        self.assertEqual(lean_desk._ai_backlog(s)['review'], 1)
+        self.assertEqual([f['id'] for f in ai_desk.todo(s)[0]], ['A10'])
+        model = Model(review={'claim_2': REVIEW_OK})
+        _, notes = self.sweep(model, lane='fast')
+        self.assertIn('Cover every claim: claim_2.', model.prompts[0])
+        self.assertEqual(len(self.claim('A10.claim_1')['reviews']), 1)
+        self.assertEqual(self.claim('A10.claim_2')['status'], 'refuted')
+        text, = [n['text'] for n in notes if '"ai-review"' in n['text']]
+        result = json.loads(text.split('<!-- desk-result ')[1].split(' -->')[0])
+        self.assertEqual(result['claims'], {'A10.claim_1': 'disputed', 'A10.claim_2': 'refuted'})
+        self.assertEqual(result['why'], {'A10.claim_1': '缺少前提'})
+        self.assertEqual(lean_desk._ai_backlog(lean_desk.state())['review'], 0)
+
+    def test_partial_review_keeps_bounded_recovery_after_omission(self):
+        self.act('formalise 2501.00001', base.FORM, 'alice', 10)
+        self.sweep(Model(review={'claim_1': REVIEW_OK}), lane='fast')
+        s = lean_desk.state()
+        rec = s['forms']['A10']['ai_review']
+        rec.update(tries=3, error='回复里没有 JSON')
+        self.assertFalse(ai_desk.todo(s)[0])
+        self.assertEqual(lean_desk.revive_stale(s), {'review': 1})
+        self.assertEqual(len(ai_desk.todo(s)[0]), 1)
+        rec['tries'] = 3
+        self.assertEqual(lean_desk.revive_stale(s), {})
+
     def test_one_submission_reaches_publication(self):
         msg = self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
         self.assertIn('附证伪', msg)
@@ -420,7 +453,7 @@ class OneShot(base.FlowBase):
     def test_two_level_substantive_is_rejudged_on_three_levels_once(self):
         """三档上线前判成实质性的：只重新定性一次，版本和重算沿用原结果，定性变了在证伪 issue 里说明。"""
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
-        self.sweep(Model(review={'claim_2': REVIEW_OK}, severity=('substantive', 'substantive')))
+        self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}, severity=('substantive', 'substantive')))
         s = lean_desk.state()
         c = s['claims']['A10.claim_2']
         c['judge'].pop('scale')                      # 假装是两档时代的定性
@@ -477,7 +510,7 @@ class OneShot(base.FlowBase):
     def test_unproved_equivalence_is_opened_to_everyone(self):
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
         no = lambda n, goal, src, mods: dict(ok=False, errors=['unsolved goals'])
-        _, notes = self.sweep(Model(review={'claim_2': REVIEW_OK}), check_sol=no)
+        _, notes = self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), check_sol=no)
         self.assertFalse(lean_desk.confirmed(self.claim('A10.claim_2'), lean_desk.state()))
         self.assertFalse(any('A10s2' in n['text'] for n in notes))   # 中间某轮没证出不报：之后还会再试
         for i in range(3):                                       # 之后 3 轮只重试等价，不重写第二版
@@ -544,7 +577,7 @@ class OneShot(base.FlowBase):
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
         never = lambda n, src, names: dict(ok=False, errors=['type mismatch'])
         for i in range(4):
-            res, notes = self.sweep(Model(review={'claim_2': REVIEW_OK}), check=never)
+            res, notes = self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}), check=never)
         c = self.claim('A10.claim_2')
         self.assertEqual(c['ai_second']['tries'], 3)
         self.assertEqual(res['results'], [])                     # 第 4 轮不再试

@@ -2344,10 +2344,9 @@ def todo(s):
     claims = s['claims'].values()
     sup = lean_desk.superseded_forms(s)
     active_sec = lean_desk.active_second_claims(s)
+    pending = lean_desk.pending_review_forms(s)
     forms = [f for f in s['forms'].values() if f.get('user') != lean_desk.AI_USER
-             and _retryable(f.get('ai_review'))
-             and any(c['form'] == f['id'] and c['status'] == 'pending' for c in claims)
-             and not any(c['form'] == f['id'] and any(r['user'] == lean_desk.AI_USER for r in c['reviews']) for c in claims)]
+             and _retryable(f.get('ai_review')) and f['id'] in pending]
     seconds = [c for c in active_sec if (
         _retryable(c.get('ai_equiv')) if lean_desk.second_id(c['id']) in s['forms']   # 第二版有了，重试等价
         else _retryable(c.get('ai_second')))]
