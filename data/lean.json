@@ -196195,7 +196195,7 @@
    "label": "Lemma 2",
    "original": "For all $\\mathbf{a}^\\prime \\in A$, all $i\\in N_{-s}$, $p_i^{idm}($\\mathbf{a}^\\prime)$ is independent of $v_i^\\prime$.",
    "plain": "编码读法(全包统一): 买家为有限类型, init 为卖家初始告知集(卖家邻居中实际收到信息者), diff i 为买家 i 的扩散集, nb i 为其全部邻居 r_i, 剖面满足 diff i 包含于 nb i; reachSet 为从 init 出发按各买家 diff 迭代扩散至多买家数步的参与集(纸面可行剖面中能收到信息的买家); dSet i 为 i 本人与删去 i 全部出边后不可达的买家之并集, 即纸面 s_i 并 {i}(所有从卖家出发的扩散路都过 i 的等价删除判据, j=i 由左支给出); -d_i 按参与集减 dSet i 的 Finset 读; topVal S bid 为 S 上报告估值最高值, S 空时取 0(空参与时福利和为 0, 与纸面 W 定义一致, 此约定在此点明); 估值与报告均非负(纸面 v_i 非负, 报告空间同理); 偏离剖面保持他人 bid/diff 不变并重算 reachSet, 即纸面 IC 定义中的可行化变换 f 的作用(失去可达的他人自动置为 null 不参与)。VCG 的高效配置平局任意, 本包以 vcgWinner 经 Classical 选择固定某个最大报告者为赢家、vcgAlloc 为其指示函数; IR/IC 步的证明对该选择成立。IDM 编码: 纸面 C_m 是 m 的扩散临界序列(全部临界节点加 m 本人, 按 d 严格递减排序), 配置与支付公式中的后继与首位都是序列位置而非买家编号。本包以自然数索引的 seq 编码该序列: IdmSeqGood 要求长度 n 为正、末位为最高报告者 m、seq 取值恰为 {x | m ∈ dSet x} 的元素(即 m 本人与对 m 为扩散临界节点的全部买家: x 非等于 m 时 m ∈ dSet x 当且仅当删去 x 全部出边后 m 不可达, 正是纸面扩散临界节点定义与 s_x、d_x=s_x 并 {x} 的编码, C_m 即此集合按 d 递减排序且 m 本人居末; 不是 dSet m 的下游元素)、互不重复、相邻 dSet 递减; IdmWinnerIdx 的 wp 为满足分配规则(首个使该位报告等于其后继 -d 集最高报告、或 wp 为末位 m)的最小位置, 对应平局取最小下标; C_w 取 seq 的前 wp+1 位前缀; IdmPayRel 以析取关系写支付规则: 赢家付 -d_self 最高报告、seq 前段成员付相邻两项之差、其余付 0。纸面称临界序列存在唯一性不难验证但未给出证明, 本包主 IDM 命题把满足上述定义的 seq/wp/pay 作数据量化, 其存在性本身未形式化(见各 open)。 本条照印刷句形式化: 固定 init、全部扩散集与他人报告, 只把 i 的报告从 bid i 改为任意 x 非负(update), 则两剖面下满足 IDM 数据与支付关系的任一支付函数在 i 处取值相等。",
-   "status": "frozen",
+   "status": "refuted",
    "reviews": [
     {
      "user": "desk-ai",
@@ -196208,9 +196208,22 @@
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3589,
+    "at": "2026-12-14T07:03:12Z",
+    "module": "Sub.S3589",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "open": "本条按印刷全称句写(IdmPayExists 对任意满足 IDM 数据的两剖面)。纸面证明先固定买家状态(倒霉/普通/在途/赢家)再论支付两项不含 i 的报告(本包 claim_12 只证固定集合时 topVal 不变), 但改报告可改变最高报告者 m、临界序列与赢家状态: 纸面注释中有普通买家把报告提到 15 即成为赢家的例子, 其支付由 0 变为正的 -d 最高报告, 与印刷无关性结论方向冲突; Theorem 2 的证明亦单独处理报告改变状态的情形, 恰说明 Lemma 2 的证明默认了状态不变。卡点: 本包 IDM 支付是关系式(IdmPayExists)而非可计算函数, 构造一例同时满足两剖面 IdmData/IdmPayRel 且支付不同的有限反例需先实例化 IdmSeqGood 与首赢家位置并逐项验证, 本包未完成此构造, 故不附 refute、记 open。反例方向: 上述普通买家高报成赢家即候选机制, 但未在 Lean 中建成具体有限例。",
-   "frozen_at": "2026-12-13T06:34:55Z"
+   "frozen_at": "2026-12-13T06:34:55Z",
+   "severity": "实质性"
   },
   "A2888.claim_5": {
    "id": "A2888.claim_5",
