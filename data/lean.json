@@ -70019,6 +70019,39 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A3475.claim_7"
+  },
+  "A3506": {
+   "id": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "issue": 3506,
+   "at": "2026-12-14T03:45:09Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Definition: bare path (unnumbered)",
+     "why": "未编号定义（路径全顶点度恰 2），已编码进 barePathSeq 用于 claim_3，不另立条目。"
+    },
+    {
+     "label": "Tree T(n,Delta) construction (unnumbered paragraph)",
+     "why": "Theorem 2 前未编号构造，已编码为 spineTree 用于 claim_2（细节见其 plain），不另立条目。"
+    },
+    {
+     "label": "Abstract bound np ≥ C max{Delta log n, n^eps} (unnumbered)",
+     "why": "摘要未编号陈述；Theorem 1（claim_1）以 40/eps·Delta ln n+n^eps 的编号形式给出同一阈值（差常数因子），不另立条目。"
+    },
+    {
+     "label": "Lemma 2.1 (intended, n≥2)",
+     "why": "Lemma 2.1 印刷版已照印刷版立为 claim_3 并证伪（n=1 单点树无长 1 bare path）；把 0<n 改为 2≤n 的本意版是对印刷命题边界情形的修正、删去了印刷版的退化情形，不是所印命题，故不另立 claim（上一轮意图版 claim_21 已按审计台 why 删除）。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -434919,6 +434952,501 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3506.claim_1": {
+   "id": "A3506.claim_1",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "Let $T$ be a tree on $n$ vertices of maximum degree $\\Delta$. Let $0<\\epsilon<1$. If $np\\ge \\frac{40}{\\epsilon}\\Delta\\ln n+n^{\\epsilon}$, then whp $G(n,p)$ contains a copy of $T$.",
+   "plain": "编码：gnProb 为有限显式概率和——对全部对称无环布尔边函数 B 按各无序边对 (p 或 1-p) 乘积加权，正是 G(n,p) 的精确概率（有限和）。containsCopy 为单射同态把 T 边映入 B。whp 照脚注定义编码为：对任意最终满足 (Tseq 树、maxDeg、0≤p≤1、阈值条件，n^ε 为实幂） 的序列，概率→1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：证明依赖 Lemma 2.2 的贪心暴露过程（Chernoff 矩生成函数证明缺失，仅 claim_10/19 已证）、Lemma 2.3 的匹配阈值（Mathlib 无）、Lemma 2.4 的 JKV 因子定理。已试：n=6 精确含副本概率与二项尾界网格核对均无异常（numeric30a/b.log），渐近命题无有限反例迹象。"
+  },
+  "A3506.claim_2": {
+   "id": "A3506.claim_2",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Theorem 2",
+   "original": "T(n,Delta) 定义：n=(Delta-1)k-r，0≤r≤Delta-2；路 (v1..vk) 上前 k-1 点各挂 Delta-2 片叶的星、vk 挂 Delta-2-r 片叶。Theorem 2: For every eps>0 exists delta>0 such that if n^eps≤Delta≤n/ln n then G(n,p), p=delta·Delta·ln n/n, whp does not contain T(n,Delta).",
+   "plain": "编码：spineTree 按定义构造（spineK 为最小 k 使 (Δ-1)k≥n；leafBlock 按序分叶、末块 Δ-2-r 片，由叶数恒等式核对）。语句：∀ε>0 ∃δ>0，最终 n^ε≤Δ_n≤n/ln n 且 p_n=δΔ_n ln n/n 时，无副本概率→1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：支配集并界在 gnProb 模型下未拼装；圆整步 (en/k)^k≤(3Δ)^{n/Δ} 与 (1-p)^k 下界衔接、最终指数支配极限步缺失（已证 claim_17/18/20 分量）。已试：n=9 蒙特卡洛支配集必要条件（numeric30b.log）仅健全性核对，远离渐近区，无冲突迹象。"
+  },
+  "A3506.claim_3": {
+   "id": "A3506.claim_3",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Lemma 2.1",
+   "original": "Let k,l,n>0. Let T be a tree on n vertices with at most l leaves. Then T contains at least (n-(2l-2)(k+1))/(k+1) vertex disjoint bare paths of length k each.",
+   "plain": "照印刷版全称编码（不补限定）：∀k,l,n>0，叶数（degOf=1 顶点，照证明 V1 定义）≤l 时存在 m 条两两不交 bare paths（单射序列、相邻成边、全顶点度恰 2）且 (m:ℝ)≥(n-(2l-2)(k+1))/(k+1)。此印刷形式为假并已证伪：k=l=n=1 单点树叶数 0≤1、右端 1/2 要求长 1 路径而单点不可能。证明失效点：n=1 时度 0 顶点不在 V1/V2/V3 任一类，|V3|≤|V1|-2 不成立；本意限 n≥2 见 claim_21。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_4": {
+   "id": "A3506.claim_4",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Lemma 2.2",
+   "original": "Let 0<a<1. Let F be a tree on (1-a)n vertices of maximum degree Delta. If anp≥3Delta+5 ln n, then whp G(n,p) contains a copy of F.",
+   "plain": "编码：Fseq n 为 Fin (ν n) 上树，ν n 满足圆整界 |ν n−(1-a)n|≤1（论文约定略去取整号；精确等式 (ν n:ℝ)=(1-a)n 对 0<a<1 永不可实现、相邻 n 相减迫使 1-a∈ℤ，会使命题真空，故按圆整读法量化）；maxDeg=Δ_n；条件最终成立时副本概率→1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：贪心逐顶点暴露的条件概率链、二项 Chernoff 矩生成函数证明与 ≤n 步并界未拼装（已证 claim_10 指数算术、claim_19 归一化）。已试：二项尾界网格 N≤80 精确值恒 ≤ Chernoff 界（numeric30a.log，最坏比 0.165）；小规模阈值常迫使 p>1 前提为空。"
+  },
+  "A3506.claim_5": {
+   "id": "A3506.claim_5",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Lemma 2.3",
+   "original": "Let 0<d1..dk, di≤Delta, sum di=l. A={a1..ak}, B disjoint, |B|=l. G random bipartite, each pair edge with probability p independently. If p≥2Delta·ln l/l, then whp as l→∞ G contains disjoint stars Si centered ai with di vertices in B.",
+   "plain": "编码：序列形式——分配 d 满足 0<d_{n,i}≤Δ_n、和=l_n，最终 p_n≥2Δ_n ln(l_n)/l_n 时，bipProb（全部布尔边函数乘积加权和）中存在互异邻居星形族概率→1；星形即每中心有 d_{n,i} 个互异 B 邻居且跨中心互异（w i j=w i' j' 蕴含 i=i' 且 j 的下标值等于 j' 的下标值，不同叶位不得共用同一 B 顶点）；渐近按印刷版 whp as l→∞，另加 l→∞ 趋势假设（l 有界时阈值条件可满足而匹配概率不趋 1）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：辅助图完美匹配阈值 (ln l+ω(1))/l 引经典结果（Bollobás 7.3），Mathlib 无该定理；投影重构未单独立条（claim_5 直接编码星事件）。已证关键步 claim_11/12。已试：l=6,k=2,d=(3,3) 全枚举精确概率随 p 单调趋 1（numeric30b.log）；l=6 阈值 1.79>1 前提为空。"
+  },
+  "A3506.claim_6": {
+   "id": "A3506.claim_6",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Lemma 2.4",
+   "original": "Let k≥3 fixed. G~G((k+1)n0,p), S,T disjoint n0-subsets. If p≥C(ln n0/n0^{k-1})^{1/k} for large C=C(k), then whp G contains disjoint paths Pi of length k connecting si and ti.",
+   "plain": "编码：存在 C 后，对最终 S_n、T_n 单射不交、n0_n≥2 且 n0→∞（印刷版 whp 的渐近参数即 n0，极限必须随 n0→∞，不允许 n0 取有界常数列）、p_n≥C(ln n0_n/n0_n^{k-1})^{1/k}（实幂）的序列，gnProb 中不交路径族概率→1；路径为首尾 S_n i、T_n i 的 Fin(k+1) 序列、相邻边在 B 中、全体顶点互异。宿主全部图与原文 k 部图 H（只用相关边）等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "卡点：证明明言对 JKV C_k 因子定理作 tedious modification 得 k 部预设次序因子，修改未展开且 JKV 定理不在 Mathlib，全包最深缺口。已试：k=3,n0=2 相关边全枚举精确概率 p=0.5/0.8/0.95 时 0.057/0.610/0.969（numeric30b.log），呈阈值形状无反例。"
+  },
+  "A3506.claim_7": {
+   "id": "A3506.claim_7",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: degree sum of a tree",
+   "original": "2n-2 = 2|E(T)| = sum of d(v) (Lemma 2.1 proof)",
+   "plain": "树 T 的 ∑degOf = 2n-2。已 prove（边数计数加度数和公式，degOf 桥接 SimpleGraph.degree）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_8": {
+   "id": "A3506.claim_8",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: |V3| bound for n≥2",
+   "original": "|V3| ≤ |V1|-2 (Lemma 2.1 proof, valid scope n≥2)",
+   "plain": "n≥2 时 filter(3≤deg) 基数+2 ≤ filter(deg=1) 基数。已 prove（逐类计数加度数和）。n=1 时原步不成立，见 claim_3。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_9": {
+   "id": "A3506.claim_9",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: packing count",
+   "original": "total number of paths is at least (n-(2l-2)(k+1))/(k+1) (end of Lemma 2.1 proof)",
+   "plain": "单射不交路径族与未覆盖界 n≤m(k+1)+U 蕴含 (n-U)/(k+1)≤m。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_10": {
+   "id": "A3506.claim_10",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: Chernoff exponent arithmetic",
+   "original": "exp(-(anp-Delta)^2/(2anp)) < exp(-2anp/9) << 1/n (Lemma 2.2 proof)",
+   "plain": "anp≥3Δ+5 ln n 时 exp(-((anp-Δ)^2)/(2anp))≤1/n。已 prove（仅指数算术，二项尾界本身未断言）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_11": {
+   "id": "A3506.claim_11",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: p ≤ d_i p_i",
+   "original": "(1-p_i)^{d_i}=1-p, implying p_i ≥ p/d_i (Lemma 2.3 proof)",
+   "plain": "Bernoulli 不等式给出 p≤d·p_i。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_12": {
+   "id": "A3506.claim_12",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: p_i ≥ p/Delta",
+   "original": "p_i ≥ p/d_i ≥ p/Delta (Lemma 2.3 proof)",
+   "plain": "0<d≤Δ、p≥0、p≤d·p_i 蕴含 p/Δ≤p_i。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_13": {
+   "id": "A3506.claim_13",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: split p≥p/2",
+   "original": "1-p=(1-p prime)^2 (and thus p prime ≥ p/2) (Theorem 1 proof)",
+   "plain": "p∈[0,1] 时 1-√(1-p)≥p/2。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_14": {
+   "id": "A3506.claim_14",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: Case 1 threshold",
+   "original": "p/2 ≥ 2Delta·ln(delta n)/(delta n) with delta=eps/10 (Theorem 1 Case 1)",
+   "plain": "0<ε<1、np≥(40/ε)Δ ln n+n^ε 蕴含 p/2≥2Δ ln(δn)/(δn)。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_15": {
+   "id": "A3506.claim_15",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: ceil 2/eps",
+   "original": "k=ceil(2/eps), recall eps>1/k (Theorem 1 Case 2)",
+   "plain": "⌈2/ε⌉₊≥2/ε 且 1/⌈2/ε⌉₊<ε。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_16": {
+   "id": "A3506.claim_16",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: (1-x)^m ≤ exp(-mx)",
+   "original": "1-y ≤ exp(-y) power form (Theorem 2 proof)",
+   "plain": "0≤1-x 时 (1-x)^m≤exp(-mx)。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_17": {
+   "id": "A3506.claim_17",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: Theorem 2 exponent factor",
+   "original": "(1-(1-p)^k)^{n-k} ≤ exp(-(n-k)(1-p)^k) (Theorem 2 proof)",
+   "plain": "0≤p≤1 时上式成立。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_18": {
+   "id": "A3506.claim_18",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: pk ≥ delta ln n",
+   "original": "k=ceil(n/(Delta-1)), p=delta·Delta·ln n/n (Theorem 2 proof)",
+   "plain": "k≥n/(Δ-1)、Δ>1 时 p·k≥δ ln n。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_19": {
+   "id": "A3506.claim_19",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: binomial normalization",
+   "original": "Bin(N,p) probabilities sum to 1 (Lemma 2.2 proof)",
+   "plain": "∑_{t⊆Fin N} p^|t|(1-p)^{N-|t|}=1。已 prove。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3506.claim_20": {
+   "id": "A3506.claim_20",
+   "form": "A3506",
+   "paper": "1007.2326",
+   "user": "ff66ccff",
+   "label": "Proof step: choose ≤ (en/k)^k",
+   "original": "C(n,k) ≤ (en/k)^k (Theorem 2 proof)",
+   "plain": "(n.choose k:ℝ)≤(e·n/k)^k。已 prove（choose≤n^k/k! 与 Stirling 下界）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3506,
+    "at": "2026-12-14T03:45:09Z",
+    "module": "Audit.A3506",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
