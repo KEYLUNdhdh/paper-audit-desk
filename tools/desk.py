@@ -358,9 +358,14 @@ def mine(user):
         if c.get('status') == 'claimed' and c.get('user', '').lower() == u and not owner(lean, pid):
             todo_items.append(dict(paper=pid, status='claimed', since=c.get('at'),
                                    next=f'python3 desk.py prompt {pid}；写好后 python3 desk.py formalise {pid} meta.json claims.lean --wait --json'))
+    latest = {}  # 同一作者同一篇论文只给最新版的证明排第二版，和 lean_desk.active_second_claims 一致
+    disputed = {c.get('form') for c in claims.values() if c.get('status') == 'disputed'}
     for f in sorted(forms.values(), key=lambda f: f.get('issue') or 0):
         pid = f.get('paper')
-        if str(f.get('user', '')).lower() != u or (owner(lean, pid) or '').lower() != u or f.get('all_skipped'):
+        if str(f.get('user', '')).lower() != u:
+            continue
+        latest[pid] = f
+        if (owner(lean, pid) or '').lower() != u or f.get('all_skipped'):
             continue
         mine_forms = [g for g in forms.values() if g.get('paper') == pid and str(g.get('user', '')).lower() == u]
         best = max(mine_forms, key=lambda g: (coverage(g)[0], g.get('issue') or 0))
@@ -377,10 +382,15 @@ def mine(user):
         if c.get('user', '').lower() != u:
             continue
         st = c.get('status')
+        form = forms.get(c.get('form')) or {}
         row = dict(claim=c['id'], paper=c['paper'], label=c.get('label'), status=st)
         if st == 'disputed':
             ai = [r for r in c.get('reviews', []) if r.get('verdict') == 'problem']
             row['why'] = (ai[-1].get('note') if ai else '') or ''
+            if (c.get('appeal') or {}).get('status') == 'open':
+                row.update(status='appealing', issue=c['appeal'].get('issue'), next='python3 desk.py mine --json')
+                waiting.append(row)
+                continue
             row['next'] = (f'照 why 改好后重新 python3 desk.py formalise {c["paper"]} …' +
                            ('' if c.get('appeal') else f'；确信判错了：python3 desk.py appeal {c["id"]} --wait --json'))
             todo_items.append(row)
@@ -397,17 +407,25 @@ def mine(user):
         elif st == 'pending':
             row['next'] = '等审计台 AI 审核（一般一小时内）'
             waiting.append(row)
-        elif st == 'refuted':
+        elif st == 'refuted' or (st == 'proved' and form.get('package') and form is latest.get(c['paper'])):
             j = c.get('judge') or {}
             conf = any((claims.get(e['other']) or {}).get('status') not in (None, 'retired')
                        and claims[e['other']].get('user', '').lower() != u for e in c.get('equiv', []))
             reports = any(r.get('status') == 'open' for r in c.get('reports', []))
             d = c.get('differ') or {}
-            if not conf and d.get('outcome') == 'original':
+            if st == 'proved' and conf:
+                done.append(row)
+            elif not conf and d.get('outcome') == 'original':
                 why = '；'.join(str(x.get('difference') or x.get('why') or '')[:300] for x in d.get('verdicts') or [])
-                row.update(status='misformal_suspected', why=why[:500],
-                           next='两家模型都认为这条形式化和原文不符：照 why 改好后重新 formalise；觉得判错了就开 misformal 说明')
+                row.update(status='misformal_suspected', why=why[:500], next=f'python3 desk.py prompt {c["paper"]}')
                 todo_items.append(row)
+            elif st == 'proved':
+                # Lean 证明通过后，审计包还要有独立等价才能计分（lean_desk.proof_counts）。
+                row['why'] = ('两版差异还没有定论，等人核对' if d else
+                              '同一份形式化还有争议命题，第二版暂缓' if c['form'] in disputed else
+                              '还没有有效的独立第二版等价证明，暂未计分')
+                row['next'] = 'python3 desk.py mine --json'
+                waiting.append(row)
             elif not conf:
                 row['next'] = ('两版证不出等价，模型也没判出是哪一版读错了，等人来看' if d else
                                '等审计台 AI 写第二版并证明等价' if (c.get('ai_second') or {}).get('tries', 0) < 3
@@ -515,8 +533,9 @@ CLAIM_STATUS = {
     # 下面这些只出现在 mine 里
     'claimed': '论文领到了，等你交形式化',
     'incomplete': '形式化还缺几条结论没写',
+    'appealing': '复审申请已受理，等审计台 AI 回复',
     'stuck': '你记过证不出，等审计台 AI 找反例',
-    'misformal_suspected': '已被推翻，但两家模型都认为是 Lean 写法和原文不符，不是论文的问题',
+    'misformal_suspected': '两家模型都认为原来的 Lean 写法和原文不符，照 why 改好后重新 formalise；有异议可用 misformal 说明',
     'confirmed': 'Lean 证伪，独立的第二版也证明了等价；还要通过自动关卡（定性、核对版本、重算）才算 Lean 确认的问题',
     'published': 'Lean 确认的问题：通过了自动关卡，已公示在问题页',
 }

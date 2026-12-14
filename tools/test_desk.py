@@ -427,6 +427,44 @@ class Mine(unittest.TestCase):
         # 过了自动关卡就是已公示，publish_at 在未来也不再等公示期
         self.assertIn(('A1.claim_3', 'published'), [(x.get('claim'), x['status']) for x in r['done']])
 
+    def test_package_proofs_wait_for_independent_equivalence(self):
+        forms = {f'A{i}': dict(id=f'A{i}', paper=paper, user='Me', issue=i, package=i > 1)
+                 for i, paper in enumerate(['legacy', 'p', 'p', 'q'], 1)}
+        claims = {}
+
+        def add(fid, k, **kw):
+            cid = f'{fid}.claim_{k}'
+            claims[cid] = dict(id=cid, form=fid, paper=forms[fid]['paper'], user='me', status='proved', **kw)
+
+        add('A1', 1)  # 旧规则
+        add('A2', 1)  # 已被新版覆盖
+        add('A3', 1)
+        add('A3', 2, equiv=[dict(other='A3s2.claim_1')])
+        add('A3', 3, differ=dict(outcome='original', verdicts=[dict(difference='多了假设')]))
+        add('A3', 4, differ=dict(outcome='unclear'))
+        add('A3', 5, equiv=[dict(other='A3s5.claim_1')])
+        add('A4', 1)
+        claims['A3s2.claim_1'] = dict(id='A3s2.claim_1', user='desk-ai', status='second')
+        claims['A3s5.claim_1'] = dict(id='A3s5.claim_1', user='desk-ai', status='retired')
+        claims['A4.claim_2'] = dict(id='A4.claim_2', form='A4', paper='q', user='me', status='disputed',
+                                    appeal=dict(status='open', issue=99))
+        data = {'claims.json': {}, 'lean_credits.json': [], 'ai_usage.json': [],
+                'lean.json': dict(forms=forms, claims=claims)}
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'get', data.__getitem__), mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
+            desk.mine('me')
+        r = json.loads(buf.getvalue())
+        self.assertEqual([x['claim'] for x in r['done']], ['A1.claim_1', 'A2.claim_1', 'A3.claim_2'])
+        self.assertEqual([(x['claim'], x['why']) for x in r['todo']], [('A3.claim_3', '多了假设')])
+        self.assertEqual(r['next'], 'python3 desk.py prompt p')
+        waiting = {x['claim']: x for x in r['waiting']}
+        self.assertIn('第二版', waiting['A3.claim_1']['why'])
+        self.assertIn('等人', waiting['A3.claim_4']['why'])
+        self.assertIn('第二版', waiting['A3.claim_5']['why'])
+        self.assertIn('争议', waiting['A4.claim_1']['why'])
+        self.assertIn('复审', waiting['A4.claim_2']['meaning'])
+        self.assertEqual(waiting['A4.claim_2']['issue'], 99)
+
     def test_mine_surfaces_ai_auth_errors(self):
         base_data = {'lean.json': dict(claims={}, forms={}), 'claims.json': {}, 'lean_credits.json': [],
                      'ai_usage.json': [
