@@ -154,6 +154,7 @@ class LeadsReopen(unittest.TestCase):
         msg = self.claim('claim 2501.00001')
         self.assertIn('Theorem 1（参与者标注：实质性）', msg)
         self.assertIn('desk.py formalise 2501.00001', msg)
+        self.assertIn('"next": "python3 desk.py prompt 2501.00001 --json"', msg)
         self.assertNotIn('submit', msg)
         c = ci.load('claims.json', {})['2501.00001']
         self.assertEqual((c['status'], c['user'], c['lead_for']), ('claimed', 'x', [dict(label='Theorem 1', severity='实质性')]))

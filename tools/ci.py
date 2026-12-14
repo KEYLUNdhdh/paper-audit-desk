@@ -834,7 +834,8 @@ def claim():
         f'论文：https://arxiv.org/abs/{pid}{version or ""}' + (f'（照这一版 {version} 形式化，版本由审计台记下，meta.json 不用写）' if version else '') + f'\n\n{extra}'
         f'做法：`python3 desk.py prompt {pid}` 拿 Lean 形式化提示词，写好后 '
         f'`python3 desk.py formalise {pid} meta.json claims.lean --wait` 提交（规则见 docs/LEAN_PROCESS.md）。', 'ok', paper=pid, until=until, version=version,
-            next=f'python3 desk.py prompt {pid}，形式化后 python3 desk.py formalise {pid} meta.json claims.lean --wait'), quiet=True)
+            next=f'python3 desk.py prompt {pid} --json',
+            message=f'形式化后运行 python3 desk.py formalise {pid} meta.json claims.lean --wait --json'), quiet=True)
 
 
 MAX_ATTACHED = 5_000_000

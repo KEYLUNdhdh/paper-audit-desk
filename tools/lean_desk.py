@@ -449,7 +449,7 @@ def review():
     """人工审核已取消：审核全部由审计台 AI 做（review_claims 由 apply_ai 调用）。"""
     reply('审核由审计台 AI 做，参与者不用审核。觉得 AI 判错了，形式化者可以 `appeal A<n>.claim_k` 申请复审一次；'
           '觉得某条冻结的命题写错了，可以开 `misformal A<n>.claim_k`。', 'rejected', errors=['审核由审计台 AI 做'],
-          next='不用审核：领一篇论文形式化，或处理 python3 desk.py mine --json 里的待办')
+          next='python3 desk.py mine --json')
 
 
 def review_claims(s, fid, verdicts, user, issue):
@@ -617,7 +617,7 @@ def apply_differ(s, c, v, n, write):
                       ('证伪不会被确认，不进问题页，也不计分。' if c['status'] == 'refuted' else '证明不计分。') +
                       '觉得模型判错了，可以开 `misformal` 说明；同意的话照原文改好后重新 `formalise` 这篇论文。' +
                       result_tag('ai-differ', 'original', claims={c['id']: c['status']}, why={c['id']: gist[:500]},
-                                 next='照 why 改好后重新 formalise')))
+                                 next='python3 desk.py mine --json', message='照 why 改好后重新 formalise')))
     else:
         notes.append(progress(issue, c['id'], f'`{c["id"]}` 和审计台 AI 盲写的第二版 `{b}` 证不出等价，两家模型对照原文也没有一致地指出是哪一版读错了'
                                              + (f'（{gist[:400]}）' if gist else '') + '。这条停在「未确认」，等人来看。'))
@@ -645,7 +645,7 @@ def incomplete(s, f, v):
                          f'点名缺哪个定义）；下面是 AI 对已写各条的意见，重交时一起改：\n' + '\n'.join(lines) +
                          result_tag('ai-review', 'fail', incomplete=True, claims={c: 'disputed' for c in why}, why=why,
                                     coverage=round(frac, 3), missing=missing,
-                                    next='补齐漏掉的结论（或在 skipped 写明原因）后重新 formalise'))]
+                                    next='python3 desk.py mine --json', message='补齐漏掉的结论（或在 skipped 写明原因）后重新 formalise'))]
 
 
 # 401/403 是密钥失效或无权限，不归临时故障（会在 ai_usage 里单独记出来，免得静默卡死）；
@@ -714,20 +714,18 @@ def apply_ai(s, v, write=False):
                       f'覆盖全部主结论且证完至少 2/3 可拿全篇审计分，未覆盖结论已向所有人开放接力。'
                       if missing else '，全部覆盖。'))
             frozen_ids = [cid for cid, st in result.items() if st == 'frozen']
-            next_cmd = (
-                f'已冻结的命题可批量提交证明/反例：python3 desk.py solve {f["id"]} proofs.lean --wait --json；有 disputed 的照 why 改好重交或 appeal'
-                if frozen_ids and why else
-                '有 disputed 的：照 why 改好后重新 formalise，或 appeal 一次' if why else
-                f'命题已冻结，写好证明/反例后运行：python3 desk.py solve {f["id"]} proofs.lean --wait --json' if frozen_ids else
-                '合格命题已生效；想拿全篇审计分可补全未覆盖结论，或 python3 desk.py mine 看下一步' if missing else
-                '全部冻结生效；python3 desk.py mine 看下一步'
-            )
+            next_cmd = f'python3 desk.py solve {f["id"]} proofs.lean --wait --json' if frozen_ids else 'python3 desk.py mine --json'
+            message = '已冻结的命题请先写好 proofs.lean。' if frozen_ids else '合格命题已生效。'
+            if why:
+                message += '有 disputed 的照 why 改好重交，或申请复审一次。'
+            if missing:
+                message += '可补全未覆盖结论。'
             notes.append((f['issue'], '审计台 AI 已审核（只看原文和 Lean，不看你的说明和注释）：\n' + '\n'.join(lines) + cover +
                           '\n\n状态说明：\n' + '\n'.join(f'- {st}：{ci.STATUS_ZH[st]}' for st in ci.STATUS_ZH if st in result.values()) +
                           (f'\n\n已冻结待证明/证伪的命题（{len(frozen_ids)} 条）可用一条命令批量提交：`python3 desk.py solve {f["id"]} proofs.lean --wait --json`。' if frozen_ids else '') +
                           ('\n\n觉得 AI 判错了，可以申请复审一次：`python3 desk.py appeal A<n>.claim_k`。' if why else '') +
                           result_tag('ai-review', 'ok', form=f['id'], claims=result, why=why,
-                                     coverage=round(frac, 3), missing=missing, next=next_cmd)))
+                                     coverage=round(frac, 3), missing=missing, next=next_cmd, message=message)))
         return notes
     if kind == 'cover':
         f = s['forms'].get(v.get('form'))
@@ -747,7 +745,7 @@ def apply_ai(s, v, write=False):
                           f'没有写、也没在 skipped 里写明原因的：{"、".join(missing[:30])}。\n\n审完一篇 = 20 × 知名度倍数，要覆盖全部主结论。'
                           f'你可以补交一份包含这些结论的形式化，未覆盖结论也已向所有人开放接力。' +
                           result_tag('ai-cover', 'ok', id=f['id'], coverage=round(frac, 3), missing=missing,
-                                     next='补全后重新 formalise（或在 skipped 写明原因）')))
+                                     next='python3 desk.py mine --json', message='补全后重新 formalise（或在 skipped 写明原因）')))
         return notes
     if kind == 'main':   # 补标主定理（统一积分）：只记在覆盖率清点上，不回复
         f = s['forms'].get(v.get('form'))
@@ -854,12 +852,12 @@ def apply_ai(s, v, write=False):
         if ok:
             freeze(c)
             notes.append((a['issue'], f'复审结果：`{c["id"]}` 判 ok，已冻结' + ('，附带的证伪、证明已同时生效。' if c.get('result') else '。') +
-                          result_tag('ai-appeal', 'ok', claims={c['id']: c['status']})))
+                          result_tag('ai-appeal', 'ok', claims={c['id']: c['status']}, next='python3 desk.py mine --json')))
         else:
             notes.append((a['issue'], f'复审结果：`{c["id"]}` 仍判 problem，维持原判。{str(r.get("note", ""))[:300]}\n\n'
                                       f'请照意见改好后重新 `formalise`。' +
                           result_tag('ai-appeal', 'ok', claims={c['id']: 'disputed'}, why={c['id']: str(r.get('note', ''))[:500]},
-                                     next='照 why 改好后重新 formalise')))
+                                     next='python3 desk.py mine --json', message='照 why 改好后重新 formalise')))
         return notes
     if kind == 'misformal':
         return notes + apply_misformal(s, c, v)
@@ -963,7 +961,7 @@ def notify(s):
                       '你的 Agent 运行 `python3 desk.py mine --json` 也能看到这些待办。' +
                       result_tag('notice', 'disputed', claims=[c['id'] for c, _ in items],
                                  why={c['id']: str(r.get('note') or '')[:400] for c, r in items},
-                                 next='照 why 改好后重新 formalise')))
+                                 next='python3 desk.py mine --json', message='照 why 改好后重新 formalise')))
     return notes
 
 
