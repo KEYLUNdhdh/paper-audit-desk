@@ -84720,7 +84720,19 @@
     "harness_version": "unknown",
     "effort": "unknown"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2"
+    ],
+    "missing": [],
+    "main": "Theorem 1",
+    "at": "2026-12-14T14:22:32Z"
+   }
   },
   "A3713s25": {
    "id": "A3713s25",
@@ -84863,7 +84875,33 @@
     "harness_version": "unknown",
     "effort": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 3.1",
+     "Theorem 3.2",
+     "Theorem 3.3",
+     "Theorem 3.4",
+     "Theorem 3.5",
+     "Theorem 3.6",
+     "Theorem D.1",
+     "Theorem D.2",
+     "Theorem D.3",
+     "Lemma D.3.1",
+     "Theorem D.4",
+     "Lemma D.4.1"
+    ],
+    "missing": [
+     "Theorem 3.1",
+     "Theorem 3.2",
+     "Theorem 3.3"
+    ],
+    "main": "Theorem 3.2",
+    "at": "2026-12-14T14:22:32Z"
+   }
   },
   "A3526s48": {
    "id": "A3526s48",
@@ -561440,7 +561478,9 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
-   }
+   },
+   "judge_tries": 0,
+   "judge_error": "已到本轮时长上限"
   },
   "A3673.claim_20": {
    "id": "A3673.claim_20",
@@ -579860,11 +579900,33 @@
    "label": "Theorem 1 · p.3 · StableRecovery.tex lines 184-198",
    "original": "\\begin{theorem}\n\\label{th:stable}\nLet $S$ be such that $\\delta_{3S} + 3 \\delta_{4S} < 2$.  Then for any\nsignal $x_0$ supported on $T_0$ with $|T_0|\\leq S$ and any\nperturbation $e$ with $\\|e\\|_{\\ell_2} \\leq \\epsilon$, the solution\n$x^\\sharp$ to $(P_2)$ obeys\n\\begin{equation}\n\\label{eq:lqerror}\n\\|x^\\sharp - x_0 \\|_{\\ell_2} \\leq C_S\\cdot\\epsilon,\n\\end{equation}\nwhere the constant $C_S$ may only depend on $\\delta_{4S}$.  For\nreasonable values of $\\delta_{4S}$, $C_S$ is well behaved; e.g. $C_S\n\\approx 8.82$ for $\\delta_{4S} = 1/5$ and $C_S \\approx 10.47$ for\n$\\delta_{4S} = 1/4$.\n\\end{theorem}",
    "plain": "按最小限制等距常数定义，对任意满足 δ₃S+3δ₄S<2 的设计、至多 S 支撑的信号、范数不超过 ε 的扰动和任何 P₂ 最优解，误差至多 C(δ₄S)ε。Lean 的统一见证 C=32 由缩放稀疏内积控制给出，印版数值示例另见 T55。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Paper: \"Let $S$ be such that $\\delta_{3S} + 3 \\delta_{4S} < 2$. Then for any signal $x_0$ supported on $T_0$ with $|T_0|\\leq S$ and any perturbation $e$ with $\\|e\\|_{\\ell_2} \\leq \\epsilon$, the solution $x^\\sharp$ to $(P_2)$ obeys $\\|x^\\sharp-x_0\\|_{\\ell_2}\\le C_S\\cdot\\epsilon$, where the constant $C_S$ may only depend on $\\delta_{4S}$.\" The Lean reproduces the strict condition, the non-strict support and noise bounds, the minimality of δ_S via IsLeast, and places C outside all other quantifiers so it depends on δ_{4S} alone. Hypotheses are satisfiable (e.g. A an isometry gives δ ≡ 0), and the degenerate S = 0 branch is harmless because x = 0 is then feasible and forces w = 0; no division or truncated subtraction occurs.",
+     "readback": "There is a function C : ℝ → ℝ taking only strictly positive values such that for all dimensions n, m, all real linear maps A : ℝ^m → ℝ^n, all sequences δ in which δ_S is exactly the least d ≥ 0 satisfying (1-d)‖x‖² ≤ ‖A x‖² ≤ (1+d)‖x‖² for every x supported on a set of size ≤ S, every S with δ_{3S} + 3δ_{4S} < 2, every x whose support has cardinality ≤ S, every e with ‖e‖₂ ≤ ε, and every w that is feasible for ‖A w - (A x + e)‖ ≤ ε and minimizes the ℓ1 norm among all feasible vectors, one has ‖w - x‖₂ ≤ C(δ_{4S})·ε.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -579878,7 +579940,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_2": {
    "id": "A3731.claim_2",
@@ -579888,11 +579951,33 @@
    "label": "Theorem 2 · p.4 · StableRecovery.tex lines 241-256",
    "original": "\\begin{theorem}\n\\label{th:stable2}\nSuppose that $x_0$ is an arbitrary vector in $\\R^\\ncol$ and let $x_{0,S}$\nbe the truncated vector corresponding to the $S$ largest values of\n$x_0$ (in absolute value). Under the hypothesis of Theorem\n\\ref{th:stable}, the solution $x^\\sharp$ to $(P_2)$ obeys\n\\begin{equation}\n\\label{eq:lqerror2}\n\\|x^\\sharp - x_0\\|_{\\ell_2} \\leq C_{1,S}\n\\cdot \\epsilon + C_{2,S} \\cdot\n\\frac{\\|x_0 - x_{0,S}\\|_{\\ell_1}}{\\sqrt{S}}.\n\\end{equation}\nFor reasonable values of $\\delta_{4S}$ the constants in\n\\eqref{eq:lqerror} are well behaved; e.g. $C_{1,S} \\approx 12.04$ and\n$C_{1,S} \\approx 8.77$ for $\\delta_{4S} = 1/5$.\n\\end{theorem}",
    "plain": "任意实信号和任意平局截断的 S 个最大绝对值坐标。P₂ 误差至多 C₁ε+C₂‖x−x_S‖₁/√S。统一常数 32 和 34 经 Lean 证明。两个印刷 C₁ 数值另计 T56。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Printed: \"Under the hypothesis of Theorem \\ref{th:stable}, the solution $x^\\sharp$ to $(P_2)$ obeys $\\|x^\\sharp - x_0\\|_{\\ell_2} \\leq C_{1,S} \\cdot \\epsilon + C_{2,S} \\cdot \\frac{\\|x_0 - x_{0,S}\\|_{\\ell_1}}{\\sqrt{S}}$\". The Lean carries the hypothesis δ_{3S}+3δ_{4S} < 2, arbitrary x₀, the S-largest truncation (ties allowed) and the ℓ1 tail over √S; making the constants functions of δ_{4S} follows Theorem 1's stated convention and the paper's \"For reasonable values of $\\delta_{4S}$ the constants ... are well behaved\". The trailing numerical sentence with its repeated C_{1,S} (12.04 and 8.77) is not restated here but is treated by the separate 'Repeated C1 values in Theorem 2' claim, so nothing is silently corrected; 0 < S keeps √S ≠ 0.",
+     "readback": "There exist functions C₁, C₂ : ℝ → ℝ, strictly positive at every argument, such that for all n, m, S > 0, all A with δ the exact restricted isometry constants of A, δ_{3S} + 3δ_{4S} < 2, all x, all e with ‖e‖ ≤ ε, all S-element index sets T holding the S largest-magnitude entries of x, and any ℓ1 minimiser w over {z : ‖Az − (Ax+e)‖ ≤ ε}, one has ‖w − x‖ ≤ C₁(δ_{4S})·ε + C₂(δ_{4S})·‖x − x_T‖₁/√S.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -579906,7 +579991,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_3": {
    "id": "A3731.claim_3",
@@ -579916,11 +580002,33 @@
    "label": "LP representation of (P1) · p.2 · StableRecovery.tex lines 118-127",
    "original": "impossible.  However, it turns out that one can actually recover $x_0$\nexactly by solving the convex program\\footnote{$(P_1)$ can even be\n  recast as a linear program \\cite{chen99at}.}\n\\begin{equation}\n\\label{eq:P1}\n(P_1)\\quad\\quad \\min~\\|x\\|_{\\ell_1} \\quad\\text{subject to}\\quad Ax=y,\n\\end{equation}\nprovided that the matrix $A \\in \\R^{\\nrow \\times \\ncol}$ obeys a\n{\\em uniform uncertainty principle}.",
    "plain": "精确观测约束下把绝对值目标写成线性规划的逐坐标上界，逐一比较全部可行 x 与辅助变量的最优性。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The printed content is the footnote '$(P_1)$ can even be recast as a linear program \\cite{chen99at}.' attached to '(P_1) \\min \\|x\\|_{\\ell_1} subject to Ax=y'. The Lean supplies the standard epigraph LP for that footnote and asserts an exact equivalence of minimizers; both directions are valid (take u_i = |x_i| one way, and ‖x‖₁ ≤ ∑u_i ≤ ∑|z_i| the other), the constraints force u_i ≥ 0, and nothing in the printed text is altered. No division, sInf or truncated subtraction appears, and the statement is satisfiable whenever A x = y is feasible.",
+     "readback": "For every n, m, every linear A : ℝ^m → ℝ^n, y ∈ ℝ^n and x ∈ ℝ^m: x is a minimizer of (P1) (A x = y and ‖x‖₁ ≤ ‖z‖₁ for all z with A z = y) if and only if there exists u : Fin m → ℝ such that A x = y, -u_i ≤ x_i ≤ u_i for all i, and ∑ u_i ≤ ∑ v_i for every z with A z = y and every v with -v_i ≤ z_i ≤ v_i for all i, i.e. (x,u) solves the linear program min ∑ u_i subject to A x = y and |x_i| ≤ u_i.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -579934,7 +580042,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_4": {
    "id": "A3731.claim_4",
@@ -579944,11 +580053,33 @@
    "label": "Exact recovery under (3) · p.2 · StableRecovery.tex lines 143-152",
    "original": "columns with cardinality less than $S$ approximately behaves like an\northonormal system.\nIt was shown (also in \\cite{candes04de}) that if $S$ verifies\n\\begin{equation}\n\\label{eq:d3s}\n\\delta_S + \\delta_{2S} + \\delta_{3S} < 1,\n\\end{equation}\nthen solving $(P_1)$ recovers {\\em any} sparse signal $x_0$ with\nsupport size obeying $|T_0|\\leq S$.",
    "plain": "在 δ_S+δ₂S+δ₃S<1 下，至多 S 支撑原信号为 P₁ 的唯一解。原信号可行，并证明任何最优解等于原信号。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Paper: \"It was shown (also in \\cite{candes04de}) that if $S$ verifies \\delta_S + \\delta_{2S} + \\delta_{3S} < 1, then solving $(P_1)$ recovers {\\em any} sparse signal $x_0$ with support size obeying $|T_0|\\leq S$.\" The strict inequality, the indices S, 2S, 3S and the support bound |T_0| ≤ S are reproduced exactly, and srLeast matches the paper's \"smallest quantity such that\" (2) with |T| ≤ S. Reading \"recovers\" as \"x is the unique ℓ1-minimizer with A w = A x\" is faithful; hypotheses are satisfiable (e.g. an isometric A gives all δ = 0). This is a result quoted from candes04de and unnumbered, so it is not counted in coverage.",
+     "readback": "For all naturals n, m, S, every real linear map A : ℝ^m → ℝ^n, every function δ : ℕ → ℝ which for each index assigns the least nonnegative constant satisfying the two-sided restricted-isometry inequality (2) for all index sets of cardinality ≤ that index and all vectors supported there, and every x ∈ ℝ^m: if δ(S) + δ(2S) + δ(3S) < 1 and the support of x has at most S elements, then x is feasible and ℓ1-minimal for the noiseless data A x, and every ℓ1-minimizer for that data equals x.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -579962,7 +580093,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_5": {
    "id": "A3731.claim_5",
@@ -579972,11 +580104,33 @@
    "label": "Noiseless consequence of Theorem 1 · p.3 · StableRecovery.tex lines 199-203",
    "original": "It is interesting to note that for $S$ obeying the condition of the\ntheorem, the reconstruction from noiseless data is exact. It is quite\npossible that for some matrices $A$, this condition tolerates larger\nvalues of $S$ than $\\eqref{eq:d3s}$.",
    "plain": "在主定理的限制等距条件下，ε=0 的 P₂ 与等式约束 P₁ 等价，稀疏原信号是唯一解。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper says \"It is interesting to note that for $S$ obeying the condition of the theorem, the reconstruction from noiseless data is exact.\" The Lean carries exactly Theorem 1's hypothesis δ_{3S}+3δ_{4S} < 2 (strict) and |T_0| ≤ S (non-strict), with δ required to be the smallest RIP constant as in (2), and concludes uniqueness of the noiseless minimiser, which is the content of \"exact\". The hypotheses are satisfiable (srRIP's admissible set is a nonempty upward-closed closed interval, so IsLeast exists), and ε = 0 causes no division or default-value problem since only norms and ℓ1 sums appear.",
+     "readback": "For all natural n, m, S, every linear map A : ℝ^m → ℝ^n, every function δ : ℕ → ℝ that gives the least S-restricted isometry constant of A for each S, and every x ∈ ℝ^m: if δ(3S) + 3δ(4S) < 2 and x has at most S nonzero coordinates, then x is a solution of (P2) with data y = A x and ε = 0, and every solution w of that noiseless program equals x.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -579990,7 +580144,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_6": {
    "id": "A3731.claim_6",
@@ -580000,11 +580155,33 @@
    "label": "Rectangular singular value comment · p.3 · StableRecovery.tex lines 204-209",
    "original": "We would like to offer two comments. First, the matrix $A$ is\nrectangular with many more columns than rows.  As such, most of its\nsingular values are zero.  As emphasized earlier, the fact that the\nseverely ill-posed matrix inversion keeps the perturbation from\n``blowing up'' is rather remarkable and perhaps unexpected.",
    "plain": "把奇异值按输入维数补全为 A* A 的平方根谱。零的重数至少 m−n，且 m>2n 时超过一半。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper says: \"First, the matrix $A$ is rectangular with many more columns than rows. As such, most of its singular values are zero.\" The Lean renders the qualitative \"many more\" by 2n < m and \"most\" by a strict majority m < 2k, and it counts the m singular values coming from AᴴA (the domain side), which is the only reading under which the printed sentence is true; rank A ≤ n gives k ≥ m - n > m/2. Natural subtraction m - n is safe since m > 2n ≥ n, and the hypothesis is satisfiable (e.g. any wide matrix). No universal claim is restricted to finitely many sizes.",
+     "readback": "For every real n×m matrix A with 2n < m (many more columns than rows), if k denotes the number of indices i : Fin m for which the i-th domain-side singular value sqrt(eigenvalue_i(AᴴA)) equals 0, then k ≥ m - n and moreover m < 2k, i.e. strictly more than half of the m singular values counted on the column index set are zero.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580018,7 +580195,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_7": {
    "id": "A3731.claim_7",
@@ -580028,11 +580206,33 @@
    "label": "Oracle least squares, on and off support · p.3 · StableRecovery.tex lines 210-229",
    "original": "Second, no recovery method can perform fundamentally better for\narbitrary perturbations of size $\\epsilon$. To see why this is true,\nsuppose one had available an {\\em oracle} letting us know, in advance,\nthe support $T_0$ of $x_0$. With this additional information, the\nproblem is well-posed and one could reconstruct $x_0$ by the method of\nLeast-Squares for example,\n\\[\n\\hat{x} = \\begin{cases} (A_{T_0}^*A_{T_0})^{-1} A_{T_0}^* y & \\mbox{on } T_0\\\\\n0 & \\mbox{elsewhere.} \\end{cases}\n\\]\nIn the absence of any other information, one could easily argue that\nno method would exhibit a fundamentally better performance. Now of\ncourse, $\\hat x - x_0 = 0$ on the complement of $T_0$ while on $T_0$\n\\[\n\\hat x - x_0 = (A_{T_0}^*A_{T_0})^{-1} A_{T_0}^* e,\n\\]\nand since by hypothesis, the eigenvalues of $A_{T_0}^* A_{T_0}$ are\nwell-behaved\\footnote{Observe the role played by the singular values\n  of $A_{T_0}$ in the analysis of the oracle error.}\n\\[",
    "plain": "对已知支撑子矩阵 B，RIP 的正下界使 B*B 可逆。估计限制在支撑上，系数误差为 (B*B)⁻¹B*e，支撑外两向量为零。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The printed text is: \"Now of course, $\\hat x - x_0 = 0$ on the complement of $T_0$ while on $T_0$ \\[\\hat x - x_0 = (A_{T_0}^*A_{T_0})^{-1} A_{T_0}^* e\\]\". The Lean models B = A_{T_0}, x₀ as its restriction to T₀ and the zero extension as the complement, so both the on-support identity and the off-support vanishing are encoded; invertibility is derived from δ < 1 and the lower bound (\"the eigenvalues of $A_{T_0}^* A_{T_0}$ are well-behaved\"), which also rules out the junk value of a non-invertible ⁻¹. The subsequent approximate comparisons ‖x̂-x₀‖ ≈ ‖A_{T_0}*e‖ ≈ ε are not asserted here and are separately skipped.",
+     "readback": "For all n, s, k, every n×s real matrix B and every δ < 1 satisfying the lower restricted-isometry bound (1-δ)‖z‖² ≤ ‖Bz‖² for all z, and for every x₀ in ℝ^s and every e in ℝ^n, the Gram matrix BᵀB is invertible and, after extending vectors by k zero coordinates, the oracle least-squares estimate applied to y = Bx₀ + e minus x₀ equals the least-squares estimate applied to e alone (both sides being zero on the k added coordinates).",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580046,7 +580246,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_9": {
    "id": "A3731.claim_9",
@@ -580056,11 +580257,33 @@
    "label": "Power law, normalized l1 tail · p.4 · StableRecovery.tex lines 261-276",
    "original": "We now specialize this result to a commonly discussed model in\nmathematical signal processing, namely, the class of {\\em\n  compressible} signals. We say that $x_0$ is compressible if its\nentries obey a power law\n\\begin{equation}\n\\label{eq:powerlaw}\n|x_0|_{(k)} \\leq C_r\\cdot k^{-r},\n\\end{equation}\nwhere $|x_0|_{(k)}$ is the $k$th largest value of $x_0$ ($|x_0|_{(1)}\n\\geq |x_0|_{(2)} \\geq \\ldots \\geq |x_0|_{(\\ncol)}$), $r > 1$, and\n$C_r$ is a constant which depends only on $r$.  Such a model is\nappropriate for the wavelet coefficients of a piecewise smooth signal,\nfor example.  If $x_0$ obeys \\eqref{eq:powerlaw}, then\n\\[\n\\frac{\\|x_0 - x_{0,S}\\|_{\\ell_1}}{\\sqrt{S}} \\le C'_r \\cdot S^{-r+1/2}.\n\\]",
    "plain": "对绝对值排序满足 Ck^(−r) 的全部有限序列，r>1 时截断后归一化一范数尾不超过 C/(r−1) 乘 S^(1/2−r)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper states: \"If $x_0$ obeys \\eqref{eq:powerlaw}, then \\[\\frac{\\|x_0 - x_{0,S}\\|_{\\ell_1}}{\\sqrt{S}} \\le C'_r \\cdot S^{-r+1/2}.\\]\" with |x₀|_(k) ≤ C_r k^{-r}, r > 1. The Lean's a is exactly the nonincreasing sequence of absolute values, the tail from index S (0-based) is the ℓ1 error of keeping the S largest entries, and K is chosen before m, S, a, so it depends only on r and C as printed. S > 0 keeps √S and the real power S^{-r+1/2} away from 0-base junk, and C = 0 is harmless (a ≡ 0, any K > 0 works), so the statement is non-vacuous and holds for all S, m.",
+     "readback": "For every r > 1 and every C ≥ 0 there exists a constant K > 0, depending only on r and C, such that for every length m, every S with 0 < S ≤ m, and every nonnegative nonincreasing sequence a of length m with a_i ≤ C·(i+1)^{-r}, the tail sum ∑_{i=S}^{m-1} a_i divided by √S is at most K·S^{-r+1/2}.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580074,7 +580297,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_10": {
    "id": "A3731.claim_10",
@@ -580084,11 +580308,33 @@
    "label": "Power law, l2 tail · p.4 · StableRecovery.tex lines 276-282",
    "original": "\\]\nObserve now that in this case\n\\[\n\\|x_0 - x_{0,S}\\|_{\\ell_2} \\le C''_r \\cdot S^{-r+1/2},\n\\]\nand for generic elements obeying \\eqref{eq:powerlaw}, there are no\nfundamentally better estimates available. Hence, we see that with",
    "plain": "同一排序幂律 r>1 下，前 S 项以外的二范数至多某个只由 C、r 决定的常数乘 S^(1/2−r)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Paper: \"Observe now that in this case $\\|x_0 - x_{0,S}\\|_{\\ell_2} \\le C''_r \\cdot S^{-r+1/2}$\", under the power law \"$|x_0|_{(k)} \\leq C_r\\cdot k^{-r}$\" with \"$r > 1$\". Reading a as the sorted magnitudes with rank k = i+1, the tail Ico S m is exactly x_0 − x_{0,S}, and the exponent −r+1/2 and the strict r > 1 are kept as printed. The hypothesis 0 < S avoids the Real.rpow 0 (negative exponent) = 0 trap, and a_i = C(i+1)^{-r} shows the hypotheses are satisfiable.",
+     "readback": "For every real r > 1 and every C ≥ 0 there exists K > 0 such that for all m and all S with 0 < S ≤ m and every nonnegative nonincreasing sequence a_0 ≥ a_1 ≥ … ≥ a_{m-1} obeying a_i ≤ C·(i+1)^{-r} for i < m, the square root of ∑_{i=S}^{m-1} a_i² is at most K·S^{-r+1/2} (real power).",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580102,7 +580348,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_12": {
    "id": "A3731.claim_12",
@@ -580112,12 +580359,22 @@
    "label": "Gaussian measurements · p.4 · StableRecovery.tex lines 308-316",
    "original": "\\item {\\em Random matrices with i.i.d.~entries}. Suppose the entries\n  of $A$ are i.i.d.~Gaussian with mean zero and variance $1/\\nrow$,\n  then \\cite{szarek91co,candes04ne,donoho04fo} show that the condition\n  for Theorem~\\ref{th:stable} holds with overwhelming probability when\n\\[\nS\\leq C\\cdot \\nrow/\\log(\\ncol/\\nrow).\n\\]\nIn fact, \\cite{candes04de} gives numerical values for the constant $C$\nas a function of the ratio $\\nrow/\\ncol$. The same conclusion applies",
    "plain": "对固定比例上界 ρ<1 的欠定尺寸，独立高斯条目的均值为零、方差 1/n。每个失败概率多项式指数有对应 C 和维数阈值，S 不超过 Cn/log(m/n) 时满足主定理 RIP。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Paper: \"Suppose the entries of $A$ are i.i.d.~Gaussian with mean zero and variance $1/\\nrow$, then ... the condition for Theorem~\\ref{th:stable} holds with overwhelming probability when $S\\leq C\\cdot \\nrow/\\log(\\ncol/\\nrow)$\", and \"gives numerical values for the constant $C$ as a function of the ratio $\\nrow/\\ncol$\". The MGF condition pins down mean 0 and variance 1/n, the failure event is exactly ¬(δ_{3S}+3δ_{4S}<2) written with existential RIP constants (equivalent to the least ones), and letting C, D depend on η and the ratio bound ρ matches the printed dependence. n < m and n ≤ ρm keep log(m/n) > 0 and n > 0 keeps t²/(2n) honest; applying the measure to a possibly non-measurable set uses outer measure, which only strengthens the bound.",
+     "readback": "For every family of probability measures μ_n on ℝ whose moment generating function is ∫e^{tx}dμ_n = e^{t²/(2n)} for all real t (i.e. N(0,1/n)), for every η > 0 and every ratio bound ρ ∈ (0,1) there are C, D > 0 and a threshold M such that for all n, m, S with 0 < n, M ≤ m, n < m, n ≤ ρm, 0 < S ≤ m and S ≤ C·n/log(m/n), the (outer) probability under the i.i.d. entry product law that A fails to admit constants d, e with the 3S- and 4S-restricted isometry properties and d + 3e < 2 is at most D·m^{-η}.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "高斯独立采样的概率下界尚无 Lean 证书，已有生成模型与限制等距目标。须将集中界与对所有稀疏支撑的网论证统一。"
+   "open": "高斯独立采样的概率下界尚无 Lean 证书，已有生成模型与限制等距目标。须将集中界与对所有稀疏支撑的网论证统一。",
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_13": {
    "id": "A3731.claim_13",
@@ -580127,12 +580384,22 @@
    "label": "Binary measurements · p.5 · StableRecovery.tex lines 308-318",
    "original": "\\item {\\em Random matrices with i.i.d.~entries}. Suppose the entries\n  of $A$ are i.i.d.~Gaussian with mean zero and variance $1/\\nrow$,\n  then \\cite{szarek91co,candes04ne,donoho04fo} show that the condition\n  for Theorem~\\ref{th:stable} holds with overwhelming probability when\n\\[\nS\\leq C\\cdot \\nrow/\\log(\\ncol/\\nrow).\n\\]\nIn fact, \\cite{candes04de} gives numerical values for the constant $C$\nas a function of the ratio $\\nrow/\\ncol$. The same conclusion applies\nto binary matrices with independent entries taking values $\\pm\n1/\\sqrt{\\nrow}$ with equal probability.",
    "plain": "独立等概率取 ±1/√n 的条目，在同一欠定尺寸范围和 S≤Cn/log(m/n) 下满足主定理 RIP 的概率下界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Paper: \"The same conclusion applies to binary matrices with independent entries taking values $\\pm 1/\\sqrt{\\nrow}$ with equal probability.\" srBinaryEntry is exactly the fair two-point measure at ±(√n)⁻¹ and srBinaryMatrix its entrywise product, so the atoms, weights and scaling match, and 'the same conclusion' is reused verbatim through srEnIID. The only degenerate case n = 0 (where (√0)⁻¹ = 0) is never used because srEnIID demands 0 < n.",
+     "readback": "The same uniform IID statement as in claim_12 holds for the law whose entries are independent and take the values +1/√n and −1/√n each with probability 1/2: for each η > 0 and ρ ∈ (0,1) there are C, D > 0 and M such that whenever 0 < n, M ≤ m, n < m, n ≤ ρm, 0 < S ≤ m and S ≤ C·n/log(m/n), the probability that the 3S/4S restricted-isometry condition δ_{3S}+3δ_{4S}<2 fails is at most D·m^{-η}.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "已核对二点分布、列数比及限制等距目标，尚未在 Lean 中证明这组有限矩阵的统一失败概率界。"
+   "open": "已核对二点分布、列数比及限制等距目标，尚未在 Lean 中证明这组有限矩阵的统一失败概率界。",
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_14": {
    "id": "A3731.claim_14",
@@ -580142,12 +580409,22 @@
    "label": "Subsampled Fourier ensemble and complex extension · p.5 · StableRecovery.tex lines 332-349",
    "original": "\\item {\\em Fourier ensemble.} Suppose now that $A$ is obtained by\n  selecting $\\nrow$ rows from the $\\ncol \\times \\ncol$ discrete\n  Fourier transform and renormalizing the columns so that they are\n  unit-normed.  If the rows are selected at random, the condition for\n  Theorem~\\ref{th:stable} holds with overwhelming probability for\n  $S\\leq C\\cdot \\nrow/(\\log \\ncol)^6$ \\cite{candes04ne}. (For\n  simplicity, we have assumed that $A$ takes on real-valued entries\n  although our theory clearly accommodates complex-valued matrices so\n  that our discussion holds for both complex and real-valued Fourier\n  transforms.)\n  This case is of special interest as reconstructing a digital signal",
    "plain": "从单位 Fourier 表均匀选择恰 n 个不同的行，并按该次抽样逐列归一化。保留复 Fourier 与取正弦余弦的实正交系统，允许常数依赖所需失败指数，阈值 S≤Cn/(log m)^6。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Paper: \"If the rows are selected at random, the condition for Theorem~\\ref{th:stable} holds with overwhelming probability for $S\\leq C\\cdot \\nrow/(\\log \\ncol)^6$\" and \"our discussion holds for both complex and real-valued Fourier transforms.\" Counting bad n-subsets is exactly uniform random row selection, srEnSelection divides each column by its selected-row norm (the extra 1/√m in srEnDFT cancels, giving the same matrix as renormalizing the unnormalized DFT), and row-order invariance makes the ∀h clause harmless. m > 1 keeps (log m)^6 ≠ 0 and n ≤ m keeps the binomial denominator nonzero; a zero selected-column norm can only occur for genuinely degenerate selections, which are then correctly counted as failures. Unit norm plus sinusoidal rows forces the real Fourier matrix up to row order and signs, so the real clause is the printed statement, not a strengthening.",
+     "readback": "For every η > 0 there are C, D > 0 and M such that for all m > 1 with M ≤ m, all 0 < n ≤ m and 0 < S ≤ m with S ≤ C·n/(log m)^6, the fraction of n-element row subsets R of the unitary m×m DFT (entries e^{-2πi jk/m}/√m) whose column-renormalized submatrix fails δ_{3S}+3δ_{4S}<2 is at most D·m^{-η}, and likewise for every real orthonormal m×m matrix each of whose rows is a scalar multiple of a pure cosine or pure sine of an integer frequency.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "保留固定样本量和实复两种 Fourier 构造。引用定理的抽样规则及归一化版本还需在 Lean 中证明可推得该形式。"
+   "open": "保留固定样本量和实复两种 Fourier 构造。引用定理的抽样规则及归一化版本还需在 Lean 中证明可推得该形式。",
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_15": {
    "id": "A3731.claim_15",
@@ -580157,12 +580434,22 @@
    "label": "General orthogonal ensemble, (8) · p.5 · StableRecovery.tex lines 355-368",
    "original": "\\item {\\em General orthogonal measurement ensembles.}  Suppose $A$ is\n  obtained by selecting $\\nrow$ rows from an $\\ncol$ by $\\ncol$\n  orthonormal matrix $U$ and renormalizing the columns so that they\n  are unit-normed.  Then \\cite{candes04ne} shows that if the rows are\n  selected at random, the condition for Theorem~\\ref{th:stable} holds\n  with overwhelming probability provided\n  \\begin{equation}\n    \\label{eq:cond-incoherence}\n    S\\leq C \\cdot \\frac{1}{\\mu^2} \\cdot \\frac{\\nrow}{(\\log \\ncol)^6},\n  \\end{equation}\n  where $\\mu := \\sqrt{m} \\, \\max_{i,j} |U_{i,j}|$. Observe that for\n  the Fourier matrix, $\\mu = 1$, and thus\n  \\eqref{eq:cond-incoherence} is an extension of the Fourier ensemble.",
    "plain": "一般实或复正交矩阵 U，按所选列范数重标。对每个给定失败指数，给出一致的常数，使 S≤C μ⁻² n/(log m)^6 时满足主定理条件，μ=√m max|Uᵢⱼ|。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Paper: \"the condition for Theorem~\\ref{th:stable} holds with overwhelming probability provided $S\\leq C \\cdot \\frac{1}{\\mu^2} \\cdot \\frac{\\nrow}{(\\log \\ncol)^6}$, where $\\mu := \\sqrt{m} \\, \\max_{i,j} |U_{i,j}|$\". srEnCoherence is exactly √m times the largest entry modulus (for srEnDFT it gives μ = 1, as the paper remarks), C and D are chosen before U so the constant is universal, and the selection/renormalization and uniform-subset probability match the printed ensemble. m > 1 and n ≤ m avoid log 1 = 0 and an empty powersetCard denominator, and 0 < μ (automatic for orthonormal U) guards the 1/μ² division.",
+     "readback": "For every η > 0 there are C, D > 0 and M such that for every real-or-complex scalar field K, all m > 1 with M ≤ m, all 0 < n ≤ m, 0 < S ≤ m, and every orthonormal m×m matrix U over K with coherence μ = √m·max_{i,j}|U_{ij}| > 0, if S ≤ C·(1/μ²)·n/(log m)^6 then the fraction of n-element row subsets whose column-renormalized submatrix fails δ_{3S}+3δ_{4S}<2 is at most D·m^{-η}.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "已写下统一列归一、相干度及抽样参数。尚缺从引用的抽样定理和相干度推到有限子集概率界的 Lean 证明。"
+   "open": "已写下统一列归一、相干度及抽样参数。尚缺从引用的抽样定理和相干度推到有限子集概率界的 Lean 证明。",
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_16": {
    "id": "A3731.claim_16",
@@ -580172,11 +580459,33 @@
    "label": "Fourier coherence · p.5 · StableRecovery.tex lines 365-368",
    "original": "  where $\\mu := \\sqrt{m} \\, \\max_{i,j} |U_{i,j}|$. Observe that for\n  the Fourier matrix, $\\mu = 1$, and thus\n  \\eqref{eq:cond-incoherence} is an extension of the Fourier ensemble.",
    "plain": "复单位 Fourier 表每个元素的模是 1/√m，故互相干度恰为 1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper says \"where $\\mu := \\sqrt{m} \\, \\max_{i,j} |U_{i,j}|$. Observe that for the Fourier matrix, $\\mu = 1$\". The Lean builds the unitary (column-normalised) m×m DFT, whose entries all have modulus 1/√m, so √m·|U_{ij}| = 1 and IsGreatest of the value set at 1 is exactly the max statement. The guard 0 < m keeps Fin m nonempty and avoids division by 0 in the DFT and √0; the complex exponential has purely imaginary exponent so its modulus is 1.",
+     "readback": "For every natural m > 0, the set of real numbers of the form √m · |U_{ij}|, where U is the m×m DFT with entries exp(−2πi·i·j/m)/√m and i,j range over Fin m, has 1 as its greatest element (i.e. 1 is attained and bounds all such values from above).",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580190,7 +580499,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_17": {
    "id": "A3731.claim_17",
@@ -580200,11 +580510,33 @@
    "label": "Change of basis and mutual coherence · p.5 · StableRecovery.tex lines 369-390",
    "original": "  This fact is of significant practical relevance because in many\n  situations, signals of interest may not be sparse in the time domain\n  but rather may be (approximately) decomposed as a sparse\n  superposition of waveforms in a fixed orthonormal basis $\\Psi$;\n  e.g. in a nice wavelet basis. Suppose that we use as test signals a\n  set of $\\nrow$ vectors taken from a second orthonormal basis\n  $\\Phi$. We then solve $(P_1)$ in the coefficient domain\n\\[\n(P_1^\\prime)\\quad\\quad \\min~\\|\\alpha\\|_{\\ell_1} \\quad\\text{subject to}\n\\quad A \\alpha = y,\n\\]\nwhere $A$ is obtained by extracting $\\nrow$ rows from the orthonormal\nmatrix $U = \\Phi \\Psi^*$. The recovery condition then depends on the\n{\\em mutual coherence} $\\mu$ between the measurement basis $\\Phi$ and\nthe sparsity basis $\\Psi$ which measures the similarity between $\\Phi$\nand $\\Psi$; $\\mu(\\Phi,\\Psi) = \\sqrt{m}\\, \\max~|\\<\\phi_k,\\psi_j\\>|$,\n$\\phi_k\\in\\Phi$, $\\psi_j\\in\\Psi$.",
    "plain": "含两套实正交基，U=ΦΨᵀ 正交。选行后将 Ψ 坐标送入 U，可恢复所选的 Φ 测量。逐项核对 U 与两基的互内积及其乘 √m 的归一化。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper states \"where $A$ is obtained by extracting $\\nrow$ rows from the orthonormal matrix $U = \\Phi \\Psi^*$\" and \"$\\mu(\\Phi,\\Psi) = \\sqrt{m}\\, \\max~|\\<\\phi_k,\\psi_j\\>|$\". With the bases stored as rows, U_{ij} = ⟨φ_i,ψ_j⟩, so the third conjunct is exactly the printed identification of U's entries with the mutual-coherence inner products, and A(Ψx) = (Φx)|_K is the printed coefficient-domain constraint Aα = y. Orthonormality of U follows from the assumed ΨᵀΨ = I (redundant for square real matrices but harmless and satisfiable); the max in μ is handled by the companion coherence claim.",
+     "readback": "For all m, n, real m×m matrices Φ, Ψ with ΦΦᵀ = I, ΨΨᵀ = I and ΨᵀΨ = I, and any injective row-selection K : Fin n ↪ Fin m, putting U = ΦΨᵀ and A = the rows of U indexed by K, one has UUᵀ = I, for every x ∈ ℝ^m the coefficient-domain relation A(Ψx) = (Φx)∘K holds, and every entry satisfies √m|U_{ij}| = √m|∑_k Φ_{ik}Ψ_{jk}|.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580218,7 +580550,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_18": {
    "id": "A3731.claim_18",
@@ -580228,11 +580561,33 @@
    "label": "Tube constraint (9) · p.6 · StableRecovery.tex lines 469-479",
    "original": "\\item {\\em Tube constraint.}  First, $Ax^\\sharp$ is within\n  $2\\epsilon$ of the ``noise free'' observations $Ax_0$ thanks to the\n  triangle inequality\n\\begin{equation}\n\\label{eq:tube}\n\\|Ax^\\sharp - Ax_0\\|_{\\ell_2} \\leq\n\\|Ax^\\sharp - y\\|_{\\ell_2} + \\|Ax_0 - y\\|_{\\ell_2} \\leq 2\\epsilon.\n\\end{equation}\nGeometrically, this says that $x^\\sharp$ is known to be in a cylinder\naround the $\\nrow$-dimensional plane $A x_0$.",
    "plain": "以 y=A x+e，以 h 表示 P₂ 最优解减真信号。两个可行点到 y 的范数之和至多 2ε，按三角不等式控制 ‖Ah‖。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Printed: \"$\\|Ax^\\sharp - Ax_0\\|_{\\ell_2} \\leq \\|Ax^\\sharp - y\\|_{\\ell_2} + \\|Ax_0 - y\\|_{\\ell_2} \\leq 2\\epsilon$\". The Lean reproduces both links of this chain with x^sharp = x+h and y = Ax+e; feasibility gives ‖A(x+h)−y‖ ≤ ε and ‖Ax−y‖ = ‖e‖ ≤ ε, so the non-strict 2ε bound is exactly as printed. No sparsity is needed here, and the hypotheses are satisfiable (e = 0, x an ℓ1 minimiser).",
+     "readback": "For all dimensions n, m, every linear A : ℝ^m → ℝ^n, every x, h, e and ε with ‖e‖ ≤ ε and x+h a minimiser of the ℓ1 norm over {z : ‖Az − (Ax+e)‖ ≤ ε}, setting y = Ax+e one has ‖A(x+h) − Ax‖ ≤ ‖A(x+h) − y‖ + ‖Ax − y‖ and that sum is at most 2ε.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580246,7 +580601,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_19": {
    "id": "A3731.claim_19",
@@ -580256,11 +580612,33 @@
    "label": "Cone constraint (10) · p.6 · StableRecovery.tex lines 480-494",
    "original": "\\item {\\em Cone constraint.}  Since $x_0$ is feasible, we must have\n  $\\|x^\\sharp\\|_{\\ell_1} \\leq \\|x_0\\|_{\\ell_1}$.  Decompose $x^\\sharp$\n  as $x^\\sharp = x_0 + h$.  As observed in \\cite{donoho01un}\n\\[\n\\|x_0\\|_{\\ell_1} - \\|h_{T_0}\\|_{\\ell_1} + \\|h_{T^c_0}\\|_{\\ell_1} \\leq\n\\|x_0 + h\\|_{\\ell_1} \\leq \\|x_0\\|_{\\ell_1},\n\\]\nwhere $T_0$ is the support of $x_0$, and $h_{T_0}(t) = h(t)$ for $t\\in\nT_0$ and zero elsewhere (similarly for $h_{T^c_0}$). Hence, $h$ obeys\nthe cone constraint\n\\begin{equation}\n\\label{eq:conecond}\n\\|h_{T^c_0}\\|_{\\ell_1} \\leq  \\|h_{T_0}\\|_{\\ell_1}\n\\end{equation}\nwhich expresses the geometric idea that $h$ must lie in the cone of",
    "plain": "在 T₀ 上用逆三角不等式，补集真信号为零。整式不增加一范数，得补集的 h 一范数至多 T₀ 上的值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Printed: \"$\\|x_0\\|_{\\ell_1} - \\|h_{T_0}\\|_{\\ell_1} + \\|h_{T^c_0}\\|_{\\ell_1} \\leq \\|x_0 + h\\|_{\\ell_1} \\leq \\|x_0\\|_{\\ell_1}$\" and \"$\\|h_{T^c_0}\\|_{\\ell_1} \\leq \\|h_{T_0}\\|_{\\ell_1}$\", with \"where $T_0$ is the support of $x_0$\". The Lean uses srSupport x, i.e. the true support (not a largest-S set), which is what makes the first inequality valid, and the minimality hypothesis supplies ‖x+h‖₁ ≤ ‖x‖₁ since x is feasible. All sums are real-valued, so the subtraction is genuine subtraction, not truncated ℕ subtraction.",
+     "readback": "For all n, m, A, x, h, e, ε with ‖e‖ ≤ ε and x+h an ℓ1 minimiser over the ε-ball around y = Ax+e, writing T for the exact support {i : x i ≠ 0}, one has ‖x‖₁ − ‖h_T‖₁ + ‖h_{Tᶜ}‖₁ ≤ ‖x+h‖₁, ‖x+h‖₁ ≤ ‖x‖₁, and consequently ‖h_{Tᶜ}‖₁ ≤ ‖h_T‖₁.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580274,7 +580652,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_20": {
    "id": "A3731.claim_20",
@@ -580284,11 +580663,33 @@
    "label": "Figure 1 · p.7 · StableRecovery.tex lines 507-517",
    "original": "\\begin{figure}\n  \\centering\n\\includegraphics[scale = .55]{Figs/slab_ball}\n\\caption{\\small\\sl Geometry in $\\R^2$.  Here, the point $x_0$ is a\n  vertex of the $\\ell_1$ ball and the shaded area represents the set\n  of points obeying both the tube and the cone constraints. By showing\n  that every vector in the cone of descent at $x_0$ is approximately\n  orthogonal to the nullspace of $A$, we will ensure that $x^\\sharp$\n  is not too far from $x_0$.}\n\\label{fig:geom}\n\\end{figure}",
    "plain": "图1二维 ℓ₁ 球的顶点在正纵轴，证明顶点的中点判据。阴影按题注记为管与向下锥的交。由下降方向的增益控制推出阴影半径界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Caption: \"the point $x_0$ is a vertex of the $\\ell_1$ ball and the shaded area represents the set of points obeying both the tube and the cone constraints. By showing that every vector in the cone of descent at $x_0$ is approximately orthogonal to the nullspace of $A$, we will ensure that $x^\\sharp$ is not too far from $x_0$.\" The set {|x₀| ≤ a − x₁} is precisely the descent cone of the ℓ1 norm at the vertex (0,a), the tube matches ‖Ah‖ ≤ 2ε, and the final implication is the caption's approximate-orthogonality argument with the non-strict 2Cε bound. The third conjunct is only a definitional unfolding of the shaded intersection, which is what the caption asserts; a > 0 and ε ≥ 0 keep the configuration nondegenerate.",
+     "readback": "For every a > 0, every linear A : ℝ² → ℝ¹ and ε ≥ 0, with v = (0,a): v lies in the ℓ1 ball {|x₀|+|x₁| ≤ a}; whenever two points of that ball have second coordinates averaging to a, both equal v (v is an exposed vertex); membership in the intersection of the tube {‖A(x−v)‖ ≤ 2ε} and the descent cone {|x₀| ≤ a − x₁} is exactly the conjunction of those two conditions; and if some C > 0 satisfies ‖z−v‖ ≤ C‖A(z−v)‖ for all z in the descent cone, then every x in tube ∩ cone satisfies ‖x−v‖ ≤ 2Cε.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580302,7 +580703,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_21": {
    "id": "A3731.claim_21",
@@ -580312,11 +580714,33 @@
    "label": "Order statistic bound · p.7 · StableRecovery.tex lines 520-533",
    "original": "We begin by dividing $T^c_0$ into subsets of size $M$ (we will choose\n$M$ later) and enumerate $T^c_0$ as $n_1,n_2,\\ldots,n_{N-|T_0|}$ in\ndecreasing order of magnitude of $h_{T^c_0}$.  Set $T_j = \\{n_\\ell,\n(j-1)M+1 \\leq \\ell \\leq jM\\}$.  That is, $T_1$ contains the indices\nof the $M$ largest coefficients of $h_{T^c_0}$, $T_2$ contains the\nindices of the next $M$ largest coefficients, and so on.\nWith this decomposition, the $\\ell_2$-norm of $h$ is concentrated on\n$T_{01} = T_0\\cup T_1$.  Indeed, the $k$th largest value of\n$h_{T^c_0}$ obeys\n\\[\n|h_{T^c_0}|_{(k)} ~\\leq ~\\|h_{T^c_0}\\|_{\\ell_1}/k\n\\]\nand, therefore,",
    "plain": "按补集绝对值从大到小排序，第 k 大项至多补集一范数除以 k。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper says \"the $k$th largest value of $h_{T^c_0}$ obeys $|h_{T^c_0}|_{(k)} \\leq \\|h_{T^c_0}\\|_{\\ell_1}/k$\". The Lean ranking (0-based bijection onto range |Tᶜ|, decreasing magnitude) turns k into f i + 1, so the denominator is never 0 and the ℓ1-norm is exactly the sum over Tᶜ. Stated for all m, all h, all T, not just a fixed size; ties are allowed exactly as the printed non-strict ordering permits.",
+     "readback": "For every dimension m, every vector h in Euclidean m-space, every index set T and every ranking function f that is injective on Tᶜ, maps Tᶜ onto {0,...,|Tᶜ|-1} and orders the entries of h on Tᶜ by decreasing absolute value, each index i outside T satisfies |h i| ≤ (∑_{j∉T} |h j|) / (f i + 1), i.e. the k-th largest entry of h off T is at most its ℓ1-norm divided by k, with k = rank+1.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580330,7 +580754,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_22": {
    "id": "A3731.claim_22",
@@ -580340,11 +580765,33 @@
    "label": "Tail energy bound · p.7 · StableRecovery.tex lines 520-542",
    "original": "We begin by dividing $T^c_0$ into subsets of size $M$ (we will choose\n$M$ later) and enumerate $T^c_0$ as $n_1,n_2,\\ldots,n_{N-|T_0|}$ in\ndecreasing order of magnitude of $h_{T^c_0}$.  Set $T_j = \\{n_\\ell,\n(j-1)M+1 \\leq \\ell \\leq jM\\}$.  That is, $T_1$ contains the indices\nof the $M$ largest coefficients of $h_{T^c_0}$, $T_2$ contains the\nindices of the next $M$ largest coefficients, and so on.\nWith this decomposition, the $\\ell_2$-norm of $h$ is concentrated on\n$T_{01} = T_0\\cup T_1$.  Indeed, the $k$th largest value of\n$h_{T^c_0}$ obeys\n\\[\n|h_{T^c_0}|_{(k)} ~\\leq ~\\|h_{T^c_0}\\|_{\\ell_1}/k\n\\]\nand, therefore,\n\\[\n\\|h_{T^c_{01}}\\|^2_{\\ell_2} ~\\leq ~ \\|h_{T^c_0}\\|^2_{\\ell_1}\n\\sum_{k=M+1}^\\ncol 1/k^2 ~\\leq ~\\|h_{T^c_0}\\|^2_{\\ell_1}/M.\n\\]\nFurther, the $\\ell_1$-cone constraint gives\n\\[\n\\|h_{T^c_{01}}\\|^2_{\\ell_2} ~\\leq ~\\|h_{T_0}\\|^2_{\\ell_1}/M ~\\leq\n~\\|h_{T_0}\\|^2_{\\ell_2}\\cdot|T_0|/M\n\\]",
    "plain": "H 为 T₀ 和第一补集块。依次证明 H 外的平方尾估计、平方倒数和不超过 1/M、以及锥条件和 Cauchy–Schwarz 产生的上界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Printed: \"$\\|h_{T^c_{01}}\\|^2_{\\ell_2} \\leq \\|h_{T^c_0}\\|^2_{\\ell_1}\\sum_{k=M+1}^\\ncol 1/k^2 \\leq \\|h_{T^c_0}\\|^2_{\\ell_1}/M$\" and \"$\\leq \\|h_{T_0}\\|^2_{\\ell_1}/M \\leq \\|h_{T_0}\\|^2_{\\ell_2}\\cdot|T_0|/M$\". Since \\ncol = m, the Lean sum over Ico M m of 1/(k+1)² is exactly ∑_{k=M+1}^m 1/k², and srHead = T ∪ T_1 so its complement is T_{01}^c. M > 0 is assumed so the real division by M is legitimate, and the cone constraint used in the paper is present as a hypothesis.",
+     "readback": "For all m, M with 0 < M, h, T and a decreasing ranking f of h on Tᶜ, assuming the cone condition ∑_{i∉T}|h i| ≤ ∑_{i∈T}|h i|, and writing H = T ∪ (the M largest-ranked indices of Tᶜ), one has ‖h restricted off H‖² ≤ (ℓ1 of h off T)² · ∑_{k=M+1}^{m} 1/k², that quantity is ≤ (ℓ1 off T)²/M, hence ‖h off H‖² ≤ (ℓ1 on T)²/M, and finally (ℓ1 on T)²/M ≤ ‖h on T‖²·|T|/M.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580358,7 +580805,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_23": {
    "id": "A3731.claim_23",
@@ -580368,11 +580816,33 @@
    "label": "Equation (11) · p.8 · StableRecovery.tex lines 539-549",
    "original": "\\[\n\\|h_{T^c_{01}}\\|^2_{\\ell_2} ~\\leq ~\\|h_{T_0}\\|^2_{\\ell_1}/M ~\\leq\n~\\|h_{T_0}\\|^2_{\\ell_2}\\cdot|T_0|/M\n\\]\nand thus\n\\begin{equation}\n\\label{eq:hnorm}\n\\|h\\|^2_{\\ell_2} ~= ~\\|h_{T_{01}}\\|^2_{\\ell_2} +\n\\|h_{T^c_{01}}\\|^2_{\\ell_2} ~\\leq ~\n(1+|T_0|/M)\\cdot \\|h_{T_{01}}\\|^2_{\\ell_2}.\n\\end{equation}",
    "plain": "T₀₁ 与其补集正交分解平方范数，由尾估计得到 ‖h‖²≤(1+|T₀|/M)‖h_T₀₁‖²。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Equation (11) reads \"$\\|h\\|^2_{\\ell_2} = \\|h_{T_{01}}\\|^2_{\\ell_2} + \\|h_{T^c_{01}}\\|^2_{\\ell_2} \\leq (1+|T_0|/M)\\cdot \\|h_{T_{01}}\\|^2_{\\ell_2}$\". The Lean H is T ∪ (block of the M largest off-T ranks), i.e. T_{01}, the equality is the Pythagorean split for the ℓ2 EuclideanSpace norm, and ρ = |T|/M is real division with M > 0 assumed. Both the equality and the inequality of the printed line are kept.",
+     "readback": "For all m, M > 0, h, T and decreasing ranking f on Tᶜ satisfying the cone condition ℓ1(h off T) ≤ ℓ1(h on T), with H = T ∪ T_1, the squared norm of h splits as ‖h on H‖² + ‖h off H‖² and is at most (1 + |T|/M)·‖h on H‖².",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580386,7 +580856,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_24": {
    "id": "A3731.claim_24",
@@ -580396,11 +580867,33 @@
    "label": "Restricted isometry block lower estimate · p.8 · StableRecovery.tex lines 551-561",
    "original": "Observe now that\n\\begin{eqnarray*}\n\\|Ah\\|_{\\ell_2}  = \\|A_{T_{01}}h_{T_{01}} + \\sum_{j\\geq 2} A_{T_j}h_{T_j} \\|_{\\ell_2}\n & \\ge &\n\\|A_{T_{01}}h_{T_{01}}\\|_{\\ell_2} - \\|\\sum_{j\\geq 2} A_{T_j}h_{T_j} \\|_{\\ell_2} \\\\\n & \\geq & \\|A_{T_{01}}h_{T_{01}}\\|_{\\ell_2} - \\sum_{j\\geq 2} \\|A_{T_j}h_{T_j}\\|_{\\ell_2} \\\\\n & \\geq & \\sqrt{1-\\delta_{M+|T_0|}}\\,\\|h_{T_{01}}\\|_{\\ell_2} -\n \\sqrt{1+\\delta_M}\\, \\sum_{j\\geq 2} \\|h_{T_j}\\|_{\\ell_2}.\n\\end{eqnarray*}\nSet $\\rho = |T_0|/M$. As we shall see later,\n\\begin{equation}",
    "plain": "将 Ah 分成 A h_T₀₁ 和各尾块之和，逐次用反三角、块和的上界和限制等距平方根估计。|D10–D11，T₀₁ 至多 M+|T₀",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The printed chain is \"$\\|Ah\\|_{\\ell_2} = \\|A_{T_{01}}h_{T_{01}} + \\sum_{j\\geq 2} A_{T_j}h_{T_j}\\| \\geq \\|A_{T_{01}}h_{T_{01}}\\| - \\|\\sum_{j\\geq 2}A_{T_j}h_{T_j}\\| \\geq \\dots \\geq \\sqrt{1-\\delta_{M+|T_0|}}\\|h_{T_{01}}\\| - \\sqrt{1+\\delta_M}\\sum_{j\\geq 2}\\|h_{T_j}\\|$\". The Lean tail index j+1 inside srBlock reproduces exactly the blocks T_2, T_3, ..., and range m covers all nonempty blocks because M ≥ 1 and |Tᶜ| ≤ m; supports have size ≤ M+|T| and ≤ M respectively, matching the constants used. If some δ exceeds 1 then Real.sqrt (1−δ) = 0, but the inequality remains valid (and the paper's regime δ_{3S}+3δ_{4S}<2 forces δ<1), so no default value makes the claim false or vacuous.",
+     "readback": "For any linear A : ℝ^m → ℝ^n whose restricted isometry constants δ_S are the least admissible constants (nonnegative, two-sided on all supports of size ≤ S), any M > 0, h, T and decreasing ranking f on Tᶜ: with u = h restricted to T ∪ T_1, v j = h restricted to the (j+2)-th block (so j ranges over the blocks T_2, T_3, ...), r = ∑_{j<m} A(v j), one has ‖A h‖ = ‖A u + r‖, ‖A u‖ − ‖r‖ ≤ ‖A u + r‖, ‖A u‖ − ∑_j ‖A(v j)‖ ≤ ‖A u‖ − ‖r‖, and √(1−δ_{M+|T|})‖u‖ − √(1+δ_M)·∑_j ‖v j‖ ≤ ‖A u‖ − ∑_j ‖A(v j)‖.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580414,7 +580907,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_25": {
    "id": "A3731.claim_25",
@@ -580424,11 +580918,33 @@
    "label": "Equation (12) · p.8 · StableRecovery.tex lines 562-566",
    "original": "\\label{eq:sumnorm}\n\\sum_{j\\geq 2} \\|h_{T_j}\\|_{\\ell_2} \\le  \\sqrt{\\rho}\\cdot \\|h_{T_0}\\|_{\\ell_2}\n\\end{equation}\nwhich gives\n\\begin{equation}",
    "plain": "全部 j≥2 尾块的二范数之和，以 √(|T₀|/M)‖h_T₀‖ 控制。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Equation (12) states \"$\\sum_{j\\geq 2} \\|h_{T_j}\\|_{\\ell_2} \\le \\sqrt{\\rho}\\cdot \\|h_{T_0}\\|_{\\ell_2}$\" with \"Set $\\rho = |T_0|/M$\". srSum is exactly ∑_{j≥2}‖h_{T_j}‖ under the block indexing, srRho = |T|/M with M > 0 assumed, and the cone constraint (10) that the proof uses to pass from ‖h_{T_0^c}‖_1 to ‖h_{T_0}‖_1 is included as a hypothesis.",
+     "readback": "For all m, M > 0, h, T and a decreasing ranking f of h on Tᶜ obeying the cone condition ℓ1(h off T) ≤ ℓ1(h on T), the sum of the ℓ2-norms of h over the blocks T_2, T_3, ... (indexed j = 0..m−1 with a shift) is at most √(|T|/M)·‖h restricted to T‖.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580442,7 +580958,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_26": {
    "id": "A3731.claim_26",
@@ -580452,11 +580969,33 @@
    "label": "Equation (13) · p.8 · StableRecovery.tex lines 567-572",
    "original": "  \\label{eq:Ct0}\n\\|Ah\\|_{\\ell_2} \\ge C_{|T_0|,M} \\cdot \\|h_{T_{01}}\\|_{\\ell_2}, \\quad\nC_{|T_0|,M} := \\sqrt{1-\\delta_{M+|T_0|}} -\n\\sqrt{\\rho}\\, \\sqrt{1+\\delta_M}.\n\\end{equation}\nIt then follows from \\eqref{eq:hnorm} and $\\|Ah\\|_{\\ell_2} \\leq",
    "plain": "按式 (13) 以 C=√(1−δ_{M+|T₀|})−√ρ√(1+δ_M) 给下界 ‖Ah‖≥C‖h_T₀₁‖。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Equation (13) reads \"$\\|Ah\\|_{\\ell_2} \\ge C_{|T_0|,M} \\cdot \\|h_{T_{01}}\\|_{\\ell_2}, \\quad C_{|T_0|,M} := \\sqrt{1-\\delta_{M+|T_0|}} - \\sqrt{\\rho}\\, \\sqrt{1+\\delta_M}$\". srC reproduces this constant verbatim (ρ = |T|/M, M > 0 assumed) and srHead is T_{01}; the direction of the inequality matches. The cone hypothesis is present, which is what lets ‖h_{T_0}‖ be replaced by ‖h_{T_{01}}‖ via (12); degenerate δ > 1 only makes the constant nonpositive and the statement still true.",
+     "readback": "For any linear A with δ_S the least restricted isometry constants, any M > 0, h, T and decreasing ranking f on Tᶜ with ℓ1(h off T) ≤ ℓ1(h on T), one has (√(1−δ_{M+|T|}) − √(|T|/M)·√(1+δ_M))·‖h restricted to T ∪ T_1‖ ≤ ‖A h‖.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580470,7 +581009,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_27": {
    "id": "A3731.claim_27",
@@ -580480,11 +581020,33 @@
    "label": "Equation (14) · p.8 · StableRecovery.tex lines 572-582",
    "original": "It then follows from \\eqref{eq:hnorm} and $\\|Ah\\|_{\\ell_2} \\leq\n2\\epsilon$ that\n\\begin{equation}\n\\label{eq:good}\n\\|h\\|_{\\ell_2} \\le \\sqrt{1+ \\rho} \\cdot \\|h_{T_{01}}\\|_{\\ell_2} \\le\n\\frac{\\sqrt{1+ \\rho}}{C_{|T_0|, M}} \\cdot \\|A h\\|_{\\ell_2} \\le\n\\frac{2\\sqrt{1+ \\rho}}{C_{|T_0|, M}} \\cdot \\epsilon,\n\\end{equation}\nprovided that the denominator is of course positive.\nWe may specialize \\eqref{eq:good} and take $M = 3|T_0|$. The",
    "plain": "C>0 时承接 (11)、(13) 与管约束，保留 (14) 的三段二范数不等式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper prints '\\|h\\|_{\\ell_2} \\le \\sqrt{1+ \\rho} \\cdot \\|h_{T_{01}}\\|_{\\ell_2} \\le \\frac{\\sqrt{1+ \\rho}}{C_{|T_0|, M}} \\cdot \\|A h\\|_{\\ell_2} \\le \\frac{2\\sqrt{1+ \\rho}}{C_{|T_0|, M}} \\cdot \\epsilon, provided that the denominator is of course positive.' The Lean reproduces all three links with the same constants, ρ = |T_0|/M, T_{01} = T ∪ first M-block of Tᶜ, and C exactly as in (13); the positivity of C and M > 0 are explicit hypotheses, so no division by zero occurs. The cone constraint, the decreasing enumeration of Tᶜ and ‖Ah‖ ≤ 2ε (the tube constraint (9)) are all assumed, which is what the printed derivation uses.",
+     "readback": "For every n, m, M, every linear map A : ℝ^m → ℝ^n, every function δ : ℕ → ℝ which is the least S-restricted isometry constant of A for each S, every h ∈ ℝ^m, every index set T ⊆ Fin m, every ranking f that bijects Tᶜ onto {0,…,|Tᶜ|-1} in decreasing order of |h|, and every ε: if M > 0, the cone constraint ‖h_{Tᶜ}‖₁ ≤ ‖h_T‖₁ holds, ‖A h‖ ≤ 2ε, and C := √(1-δ(M+|T|)) - √(|T|/M)·√(1+δ M) > 0, then with ρ = |T|/M, a = √(1+ρ) and u = h restricted to T ∪ (the M largest entries of h on Tᶜ), one has ‖h‖ ≤ a‖u‖, a‖u‖ ≤ (a/C)‖A h‖, and (a/C)‖A h‖ ≤ (2a/C)ε.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580498,7 +581060,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_28": {
    "id": "A3731.claim_28",
@@ -580508,11 +581071,33 @@
    "label": "Positivity for triple size and half-RIP sufficient condition · p.8 · StableRecovery.tex lines 582-589",
    "original": "We may specialize \\eqref{eq:good} and take $M = 3|T_0|$. The\ndenominator is positive if $\\delta_{3|T_0|} + 3 \\delta_{4|T_0|} < 2$ (this is\ntrue if $\\delta_{4|T_0|} < 1/2$, say) which proves the theorem.  Note\nthat if $\\delta_{4S}$ is a little smaller, the constant in\n\\eqref{eq:lqerror} is not large. For $\\delta_{4S}\\leq 1/5$, $C_S\n\\approx 8.82$, while for $\\delta_{4S}\\leq 1/4$, $C_S \\approx 10.47$ as\nclaimed.",
    "plain": "δ₄S<1/2 足以满足 δ₃S+3δ₄S<2，满足后一条件时 M=3S 的根式差严格为正。|第8页取 M=3|T₀",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper says 'The denominator is positive if $\\delta_{3|T_0|} + 3 \\delta_{4|T_0|} < 2$ (this is true if $\\delta_{4|T_0|} < 1/2$, say)'. Both printed implications are kept with the same strict bounds and the same specialization M = 3|T_0|; monotonicity of the least constants (available from srLeast) gives (i), and C > 0 is algebraically equivalent to δ_{3s}+3δ_{4s} < 2. The extra hypothesis 0 < s only excludes the degenerate empty support and keeps M = 3s nonzero, so no truncated division or √ of a negative number is involved (under the hypothesis δ(4s) < 2/3).",
+     "readback": "For every n, m, s > 0, every A : ℝ^m → ℝ^n and every δ that is the least S-restricted isometry constant of A for each S, two things hold: (i) if δ(4s) < 1/2 then δ(3s) + 3δ(4s) < 2; and (ii) if δ(3s) + 3δ(4s) < 2 then, taking M = 3s, the constant C = √(1-δ(M+s)) - √(s/M)·√(1+δ M) is strictly positive.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580526,7 +581111,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_29": {
    "id": "A3731.claim_29",
@@ -580536,11 +581122,33 @@
    "label": "Next-block pointwise and energy estimates · p.8 · StableRecovery.tex lines 590-605",
    "original": "It remains to argue about \\eqref{eq:sumnorm}.  Observe that by\nconstruction, the magnitude of each coefficient in $T_{j+1}$ is less\nthan the average of the magnitudes in $T_j$:\n\\[\n|h_{T_{j+1}}(t)| ~\\leq \\|h_{T_j}\\|_{\\ell_1}/M.\n\\]\nThen\n\\[\n\\|h_{T_{j+1}}\\|^2_{\\ell_2} ~ \\leq ~ \\|h_{T_j}\\|^2_{\\ell_1}/M\n\\]\nand \\eqref{eq:sumnorm} follows from\n\\[\n\\sum_{j\\geq 2} \\|h_{T_j}\\|_{\\ell_2} ~ \\leq ~ \\sum_{j\\geq 1}\n\\|h_{T_j}\\|_{\\ell_1}/\\sqrt{M} ~\\leq ~ \\|h_{T_0}\\|_{\\ell_1}/\\sqrt{M}\n\\leq \\sqrt{|T_0|/M}\\cdot\\|h_{T_0}\\|_{\\ell_2}.\n\\]",
    "plain": "任意相邻降序块，后一块每项绝对值不大于上一块一范数除以 M，其平方和不超过上一块一范数的平方除以 M。求和再用整体锥界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper states '|h_{T_{j+1}}(t)| ~\\leq \\|h_{T_j}\\|_{\\ell_1}/M', '\\|h_{T_{j+1}}\\|^2_{\\ell_2} \\leq \\|h_{T_j}\\|^2_{\\ell_1}/M' and '\\sum_{j\\geq 2} \\|h_{T_j}\\|_{\\ell_2} \\leq \\sum_{j\\geq 1} \\|h_{T_j}\\|_{\\ell_1}/\\sqrt{M} \\leq \\|h_{T_0}\\|_{\\ell_1}/\\sqrt{M} \\leq \\sqrt{|T_0|/M}\\cdot\\|h_{T_0}\\|_{\\ell_2}'. Lean's block j is the paper's T_{j+1}, so the universally quantified j ≥ 0 reproduces exactly the paper's j ≥ 1 statements, and summing j over range m captures every nonempty block (a nonempty block index b satisfies bM < |Tᶜ| ≤ m), so the infinite-looking sums are represented exactly, not truncated. M > 0 keeps √M and the divisions legitimate, and the cone constraint is assumed as in the printed derivation.",
+     "readback": "For every m, M > 0, h ∈ ℝ^m, T ⊆ Fin m and ranking f that bijects Tᶜ onto {0,…,|Tᶜ|-1} in decreasing order of |h|, assuming the cone constraint ‖h_{Tᶜ}‖₁ ≤ ‖h_T‖₁: for every j ≥ 0 each coefficient of h on block j+1 is at most ‖h on block j‖₁/M and ‖h on block j+1‖₂² ≤ (‖h on block j‖₁)²/M; moreover the sum of the ℓ2 norms of blocks 1,2,… is at most (∑_{j} ‖h on block j‖₁)/√M, that in turn is at most ‖h_T‖₁/√M, and finally ‖h_T‖₁/√M ≤ √(|T|/M)·‖h_T‖₂.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580554,7 +581162,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_30": {
    "id": "A3731.claim_30",
@@ -580564,11 +581173,33 @@
    "label": "Equation (15) · p.9 · StableRecovery.tex lines 613-627",
    "original": "decreasing order of magnitude. The cone constraint \\eqref{eq:conecond}\nmay not hold but a variation does. Indeed, $x = x_0 + h$ is\nfeasible and, therefore,\n\\[\n\\|x_{0,T_0}\\|_{\\ell_1} - \\|h_{T_0}\\|_{\\ell_1} -\n\\|x_{0,T_0^c}\\|_{\\ell_1} + \\|h_{T_0^c}\\|_{\\ell_1} \\le \\|x_{0,T_0} +\nh_{T_0}\\|_{\\ell_1} + \\|x_{0,T_0^c} + h_{T_0^c}\\|_{\\ell_1} \\le\n\\|x_0\\|_{\\ell_1},\n\\]\nwhich gives\n\\begin{equation}\n\\label{eq:conecond2}\n\\|h_{T^c_0}\\|_{\\ell_1} \\leq \\|h_{T_0}\\|_{\\ell_1} + 2\n\\|x_{0,T_0^c}\\|_{\\ell_1}.\n\\end{equation}",
    "plain": "非稀疏信号的 T₀ 选最大 S 项，任意最优解通过分别应用两侧逆三角，给出补集的一范数锥界，含系数 2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper prints '\\|x_{0,T_0}\\|_{\\ell_1} - \\|h_{T_0}\\|_{\\ell_1} - \\|x_{0,T_0^c}\\|_{\\ell_1} + \\|h_{T_0^c}\\|_{\\ell_1} \\le \\|x_{0,T_0} + h_{T_0}\\|_{\\ell_1} + \\|x_{0,T_0^c} + h_{T_0^c}\\|_{\\ell_1} \\le \\|x_0\\|_{\\ell_1}, which gives \\|h_{T^c_0}\\|_{\\ell_1} \\leq \\|h_{T_0}\\|_{\\ell_1} + 2\\|x_{0,T_0^c}\\|_{\\ell_1}'. All three links, the signs and the factor 2 are reproduced; feasibility of x (from ‖e‖ ≤ ε) and minimality of x+h give the middle inequality, and srBest correctly encodes 'T_0 the indices of the largest |T_0| coefficients of x_0'. All quantities are real, so no natural subtraction or division pitfalls arise.",
+     "readback": "For every n, m, S, A, x, h, e, ε and T ⊆ Fin m: if ‖e‖ ≤ ε and x+h is a solution of (P2) for data A x + e and radius ε, and T is a set of S indices carrying the S largest absolute entries of x, then ‖x_T‖₁ - ‖h_T‖₁ - ‖x_{Tᶜ}‖₁ + ‖h_{Tᶜ}‖₁ ≤ ‖(x+h)_T‖₁ + ‖(x+h)_{Tᶜ}‖₁, that sum is ≤ ‖x‖₁, and consequently ‖h_{Tᶜ}‖₁ ≤ ‖h_T‖₁ + 2‖x_{Tᶜ}‖₁.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580582,7 +581213,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_31": {
    "id": "A3731.claim_31",
@@ -580592,11 +581224,33 @@
    "label": "Equation (16) · p.9 · StableRecovery.tex lines 629-644",
    "original": "The rest of the argument now proceeds essentially as before. First,\n$h$ is in the some sense concentrated on $T_{01} = T_0 \\cup T_1$ since\nwith the same notations\n\\[\n\\|h_{T^c_{01}}\\|_{\\ell_2} \\le \\frac{\\|h_{T_0}\\|_{\\ell_1} + 2\n\\|x_{0,T_0^c}\\|_{\\ell_1}}{\\sqrt{M}} \\le \\sqrt{\\rho} \\cdot\n\\left(\\|h_{T_0}\\|_{\\ell_2} +\n\\frac{2 \\|x_{0,T_0^c}\\|_{\\ell_1}}{\\sqrt{|T_0|}}\\right),\n\\]\nwhich in turn implies\n\\begin{equation}\n  \\label{eq:h2}\n\\|h\\|_{\\ell_2} \\le (1 + \\sqrt{\\rho}) \\|h_{T_{01}}\\|_{\\ell_2}\n+ 2 \\sqrt{\\rho} \\cdot \\eta, \\quad \\eta :=\n\\|x_{0,T_0^c}\\|_{\\ell_1}/\\sqrt{|T_0|}.\n\\end{equation}",
    "plain": "以 η=‖x_T₀ᶜ‖₁/√|T₀|、ρ=|T₀|/M，建立尾范数估计和 (16) 中全误差界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper prints '\\|h_{T^c_{01}}\\|_{\\ell_2} \\le \\frac{\\|h_{T_0}\\|_{\\ell_1} + 2\\|x_{0,T_0^c}\\|_{\\ell_1}}{\\sqrt{M}} \\le \\sqrt{\\rho} \\cdot (\\|h_{T_0}\\|_{\\ell_2} + \\frac{2 \\|x_{0,T_0^c}\\|_{\\ell_1}}{\\sqrt{|T_0|}})' and then '(16): \\|h\\|_{\\ell_2} \\le (1 + \\sqrt{\\rho}) \\|h_{T_{01}}\\|_{\\ell_2} + 2 \\sqrt{\\rho} \\cdot \\eta, \\eta := \\|x_{0,T_0^c}\\|_{\\ell_1}/\\sqrt{|T_0|}'. The Lean matches all constants, uses (15) rather than the strict cone constraint exactly as the general-case proof does, and assumes M > 0 and |T| > 0 so that √M and η are genuine (no x/0 or √0 degeneracy).",
+     "readback": "For every m, M > 0, x, h ∈ ℝ^m, nonempty T ⊆ Fin m and ranking f sorting Tᶜ by decreasing |h|: if ‖h_{Tᶜ}‖₁ ≤ ‖h_T‖₁ + 2‖x_{Tᶜ}‖₁ (the variant cone constraint (15)), then with H = T ∪ first M-block of Tᶜ, r = √(|T|/M) and η = ‖x_{Tᶜ}‖₁/√|T|, one has ‖h_{Hᶜ}‖₂ ≤ (‖h_T‖₁ + 2‖x_{Tᶜ}‖₁)/√M, this is ≤ r(‖h_T‖₂ + 2η), and ‖h‖₂ ≤ (1+r)‖h_H‖₂ + 2rη.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580610,7 +581264,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_32": {
    "id": "A3731.claim_32",
@@ -580620,11 +581275,33 @@
    "label": "General block sum using T01 complement · p.9 · StableRecovery.tex lines 645-652",
    "original": "Better estimates via Pythagoras' formula are of course possible (see\n\\eqref{eq:hnorm}) but we ignore such refinements in order to keep the\nargument as simple as possible.  Second, the same reasoning as before\ngives\n$$ \\sum_{j \\ge 2} \\|h_{T_j}\\|_{\\ell_2} \\le\n\\frac{\\|h_{T_{01}^c}\\|_{\\ell_1}}{\\sqrt{M}} \\le \\sqrt{\\rho} \\cdot\n(\\|h_{T_0}\\|_{\\ell_2} + 2 \\eta)\n$$",
    "plain": "第9页印式把第一项上界的支撑写作 T₀₁ 的补集，并接第二不等式。Lean 用 5 维单位观测的实际可行 P₂ 最优解反证第一式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper states: '$$\\sum_{j \\ge 2} \\|h_{T_j}\\|_{\\ell_2} \\le \\frac{\\|h_{T_{01}^c}\\|_{\\ell_1}}{\\sqrt{M}} \\le \\sqrt{\\rho} \\cdot (\\|h_{T_0}\\|_{\\ell_2} + 2 \\eta)$$'. The Lean blocks, head set, rho and eta match this display and its proof context.",
+     "readback": "For all dimensions, matrices, RIP functions, vectors, errors, sets and sorting functions satisfying the stated least-RIP, stability, trial-solution, best-set and sorting hypotheses, the sum of the norms of the blocks after the first complement block is at most the l1 norm on the complement of T01 divided by sqrt(M), and that quantity is at most sqrt(|T|/M) times the l2 norm on T plus twice eta.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "refute_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -580638,7 +581315,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z",
+   "severity": "实质性"
   },
   "A3731.claim_33": {
    "id": "A3731.claim_33",
@@ -580648,8 +581327,17 @@
    "label": "Lower estimate and T01 bound in the nonsparse case · p.9 · StableRecovery.tex lines 647-666",
    "original": "argument as simple as possible.  Second, the same reasoning as before\ngives\n$$ \\sum_{j \\ge 2} \\|h_{T_j}\\|_{\\ell_2} \\le\n\\frac{\\|h_{T_{01}^c}\\|_{\\ell_1}}{\\sqrt{M}} \\le \\sqrt{\\rho} \\cdot\n(\\|h_{T_0}\\|_{\\ell_2} + 2 \\eta)\n$$\nand thus\n\\[\n\\|Ah\\|_{\\ell_2} \\ge C_{|T_0|,M} \\cdot \\|h_{T_{01}}\\|_{\\ell_2} -\n2\\sqrt{\\rho}\\, \\sqrt{1+\\delta_M} \\cdot \\eta,\n\\]\nwhere $C_{|T_0|,M}$ is the same as in \\eqref{eq:Ct0}.  Since $\\|A h\\|\n\\le 2\\epsilon$, we again conclude that\n\\[\n\\|h_{T_{01}}\\|_{\\ell_2} \\le \\frac{2}{C_{|T_0|,M}} \\cdot (\\epsilon +\n\\sqrt{\\rho}\\, \\sqrt{1+\\delta_M} \\, \\eta),\n\\]\n(note that the constant in front of the $\\epsilon$ factor is the same\nas in the truly sparse case) and the claim \\eqref{eq:lqerror2} follows\nfrom \\eqref{eq:h2}. Specializing the bound to $M = 3 |T_0|$ and",
    "plain": "在非稀疏锥下保留 C‖h_T₀₁‖−2√ρ√(1+δ_M)η 的下界。C>0 后由管约束得到 (13) 对应的带噪上界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "problem",
+     "note": "The paper defines 'C_{|T_0|,M} := \\sqrt{1-\\delta_{M+|T_0|}} - \\sqrt{\\rho}\\, \\sqrt{1+\\delta_M}' in the proof under the theorem hypothesis 'Let $S$ be such that $\\delta_{3S} + 3 \\delta_{4S} < 2$'. Claim 33 omits any hypothesis ensuring delta_{M+|T|}<=1, so for a least RIP constant above 1 Lean's Real.sqrt of a negative number gives the junk value 0 instead of the paper's intended real expression.",
+     "readback": "For all dimensions, matrices, least RIP functions, vectors, subsets and sorting functions with positive M and nonempty T, a sorted h satisfying the cone inequality and ||Ah|| at most 2 epsilon obeys the displayed lower bound involving C, and if C is positive it also obeys the corresponding upper bound for the T01-cut of h.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -580666,7 +581354,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_34": {
    "id": "A3731.claim_34",
@@ -580676,8 +581365,17 @@
    "label": "Numerical specialization under delta S · p.9 · StableRecovery.tex lines 664-669",
    "original": "(note that the constant in front of the $\\epsilon$ factor is the same\nas in the truly sparse case) and the claim \\eqref{eq:lqerror2} follows\nfrom \\eqref{eq:h2}. Specializing the bound to $M = 3 |T_0|$ and\nassuming that $\\delta_S \\le 1/5$ gives the numerical values reported\nin the statement of the theorem.",
    "plain": "在原证明的 δ_S≤1/5 条件及被引用定理的 δ₄S=1/5 数值情形，M=3|T₀| 给出 ρ=1/3。由限制等距常数单调而以 δ₃S=1/5 取保守上界，噪声系数和尾项系数按两位小数分别为 12.04 和 8.77。单独保留仅假定 δ_S≤1/5 时的机械推导反例。v2 把两个数的下标都印成 C₁,S，原样陈述另见 claim_56；刊本将后一个改成 C₂,S。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "problem",
+     "note": "Theorem 2 as printed says: 'e.g. $C_{1,S} \\approx 12.04$ and $C_{1,S} \\approx 8.77$ for $\\delta_{4S} = 1/5$'. The Lean proposition silently assigns the second repeated C_{1,S} value to a separate tail constant, thereby correcting the printed repeated subscript rather than reproducing it as printed.",
+     "readback": "For all dimensions, matrices and least RIP functions with positive S bounded by m, the theorem condition, dS at most 1/5 and d(4S) exactly 1/5, the specialized denominator is positive, the noise and tail constants are bounded by their values at 1/5, and those endpoint constants round to 12.04 and 8.77 respectively.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -580694,7 +581392,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_35": {
    "id": "A3731.claim_35",
@@ -580704,12 +581403,22 @@
    "label": "Scaled chi-square law, moments and stated concentration · p.10 · StableRecovery.tex lines 681-695",
    "original": "length $1024$ signal was measured with the same $300\\times 1024$\nGaussian measurement ensemble.  The measurements were then corrupted\nby additive white Gaussian noise: $y_k = \\<x_0,a_k\\> + e_k$ with\n$e_k\\sim \\mathcal{N}(0,\\sigma^2)$ for various noise levels $\\sigma$.\nThe squared norm of the error $\\|e\\|^2_{\\ell_2}$ is a chi-square\nrandom variable with mean $\\sigma^2 \\nrow$ and standard deviation\n$\\sigma^2 \\sqrt{2\\nrow}$; owing to well known concentration\ninequalities, the probability that $\\|e\\|^2_{\\ell_2}$ exceeds its mean\nplus two or three standard deviations is small. We then solve $(P_2)$\nwith\n\\begin{equation}\n\\label{eq:epsilon}\n\\epsilon^2 = \\sigma^2(\\nrow + \\lambda \\sqrt{2\\nrow})\n\\end{equation}\nand select $\\lambda = 2$ although other choices are of course",
    "plain": "各噪声坐标独立高斯、方差 σ²。平方范数的分布为 σ² 乘标准卡方，均值 nσ²、标准差 σ²√(2n)，两至三个标准差以概率界表达。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "problem",
+     "note": "The paper states only that 'the probability that $\\|e\\|^2_{\\ell_2}$ exceeds its mean plus two or three standard deviations is small.' Lean replaces this vague two-or-three-sigma statement with an explicit bound 1/lambda^2 for all lambda>=2, a quantitative claim not printed in the paper.",
+     "readback": "For every positive n, every standard Gaussian entry law, and every positive sigma, the scaled sum of squared Gaussian entries has the stated scaled chi-square law, mean sigma squared n, standard deviation sigma squared sqrt(2n), and probability at most 1/lambda squared of exceeding the mean by lambda standard deviations for every lambda at least 2.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "已定义标准高斯乘积和卡方缩放。矩计算和两至三个标准差的概率界尚缺 Lean 完整证明。"
+   "open": "已定义标准高斯乘积和卡方缩放。矩计算和两至三个标准差的概率界尚缺 Lean 完整证明。",
+   "notified": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_37": {
    "id": "A3731.claim_37",
@@ -580719,11 +581428,33 @@
    "label": "Sparse experiment, factor below two · p.10 · StableRecovery.tex lines 698-709",
    "original": "Table~\\ref{tab:sparse} charts the results for sparse signals with $50$\nnonzero components.  Ten signals were generated by choosing $50$\nindices uniformly at random, and then selecting either $-1$ or $1$ at\neach location with equal probability.  An example of such a signal is\nshown in Figure~\\ref{fig:pics}(a).  Previous experiments\n\\cite{candes04ro} have demonstrated that we were empirically able to\nrecover such signals perfectly from $300$ noiseless Gaussian\nmeasurements, which is indeed the case for each of the $10$ signals\nconsidered here.  The average value of the recovery error (taken over\nthe $10$ signals) is recorded in the bottom row of\nTable~\\ref{tab:sparse}.  In this situation, the constant in\n\\eqref{eq:lqerror} appears to be less than $2$.",
    "plain": "逐列核对表1的十次平均恢复误差除以相应噪声容限均小于 2，作为论文经验观察的有限范围。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Table 1 prints epsilon values 0.19, 0.37, 0.93, 1.87, 3.74, 9.34 and errors 0.25, 0.49, 1.33, 2.55, 4.67, 6.61; the text concludes 'the constant in (lqerror) appears to be less than 2'. Each Lean inequality reproduces one column of that printed table.",
+     "readback": "For each of the six columns, the tabled sparse recovery error is strictly less than twice the corresponding tabled epsilon.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580737,7 +581468,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_38": {
    "id": "A3731.claim_38",
@@ -580747,11 +581479,33 @@
    "label": "Normalization of (18) · p.10 · StableRecovery.tex lines 711-720",
    "original": "Table~\\ref{tab:compress} charts the results for $10$ compressible signals whose components are all non-zero, but decay as in \\eqref{eq:powerlaw}.  The signals were generated by taking a fixed sequence\n\\begin{equation}\n\\label{eq:csignals}\nx_{\\mathrm{sort}}(t) = (5.819)\\cdot t^{-10/9},\n\\end{equation}\nrandomly permuting it, and multiplying by a random sign sequence (the\nconstant in \\eqref{eq:csignals} was chosen so that the norm of the\ncompressible signals is the same --- $\\sqrt{50}$ --- as the sparse\nsignals in the previous set of experiments).  An example of such a\nsignal is shown in Figure~\\ref{fig:pics}(c).  Again, $10$ such signals",
    "plain": "将 (18) 中 5.819 读为三位小数。存在一个落在舍入区间的系数，使全 1024 项在任意排列和符号变换下的二范数为 √50。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper gives '$x_{\\mathrm{sort}}(t) = (5.819)\\cdot t^{-10/9}$' and explains 'the constant in (csignals) was chosen so that the norm of the compressible signals is the same --- $\\sqrt{50}$ --- as the sparse signals'. The Lean statement encodes the printed three-decimal constant by its rounding interval and checks the exact normalization for all permutations and signs.",
+     "readback": "There is a constant c between 5.8185 inclusive and 5.8195 exclusive such that, for every permutation and every choice of signs, the square root of the sum of squares of the permuted signed terms c times (index+1)^(-10/9) over 1024 indices equals sqrt(50).",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580765,7 +581519,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_40": {
    "id": "A3731.claim_40",
@@ -580775,11 +581530,33 @@
    "label": "Boats image dimension and 13.1 GB estimate · p.10 · StableRecovery.tex lines 732-741",
    "original": "Finally, we apply our recovery procedure to realistic imagery.\nPhotograph-like images, such as the $256\\times 256$ pixel {\\em Boats}\nimage shown in Figure~\\ref{fig:image_example}(a), have wavelet\ncoefficient sequences that are compressible (see \\cite{devore92im}).\nThe image is a $65536$ dimensional vector, making the standard\nGaussian ensemble too unwieldy\\footnote{Storing a double precision\n  $25000\\times65536$ matrix would use around $13.1$ gigabytes of\n  memory",
    "plain": "256×256 的 Boats 图像有 65536 个坐标。以 8 字节双精度和十进制 GB 计算，矩阵占 13.1072 GB，按原文显示的一位小数舍入为 13.1 GB。DVD 容量比较单独记录。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Paper: \"The image is a $65536$ dimensional vector\" and the footnote \"Storing a double precision $25000\\times65536$ matrix would use around $13.1$ gigabytes of memory, about the capacity of three standard DVDs.\" 25000·65536·8 = 13,107,200,000 bytes = 13.1072 decimal GB, so the decimal-gigabyte convention is exactly the one that reproduces the printed 13.1 (2^30 would give 12.2), and the ±0.05 window is the one-decimal rounding window for \"around 13.1\". No ℕ truncation or division by zero occurs; the DVD-capacity comparison is a separate, skipped item and is not asserted here.",
+     "readback": "The natural-number identity 256·256 = 65536 holds, and with bytes := 25000·65536·8 (natural arithmetic, then cast to ℝ) the real number bytes/10^9 differs from 13.1 by strictly less than 0.05.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580793,7 +581570,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_42": {
    "id": "A3731.claim_42",
@@ -580803,11 +581581,33 @@
    "label": "Scrambled Fourier applications by FFT and its adjoint · p.11 · StableRecovery.tex lines 742-753",
    "original": "sines and cosines (with randomly selected frequencies) which are\ntemporally scrambled by randomly permuting the $\\ncol$ time points. In\nother words, this ensemble is obtained from the (real-valued) Fourier\nensemble by a random permutation of the columns.  For our purposes here, the\ntest functions behave like a Gaussian ensemble in the sense that from\n$\\nrow$ measurements, one can recover signals with about $\\nrow/5$\nnonzero components exactly from noiseless data.\nThere is a computational advantage as well,\nsince we can apply $A$ and its adjoint\n$A^T$ to an arbitrary vector by means of an $m$ point FFT.  To recover\nthe wavelet coefficients of the object, we simply solve\n\\[",
    "plain": "对任意输入，实 Fourier 采样与列置换后的 A 可用一次 m 点正向变换加取实部或负虚部实现。转置用零填充频域、一次反号变换和逆置换。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Paper: \"There is a computational advantage as well, since we can apply $A$ and its adjoint $A^T$ to an arbitrary vector by means of an $m$ point FFT.\" The Lean model (single sine or cosine per randomly chosen frequency, then a random permutation of the columns) matches the printed ensemble, and both identities are correct: Cos and Sin are symmetric, so Aᵀ = Pᵀ(Cosᵀ R_cᵀ + Sinᵀ R_sᵀ), and Re of the conjugate-kernel transform of (R_cᵀy, −R_sᵀy) is exactly that sum. Each application uses one m-point transform, which is the content of the printed sentence (no complexity constant is printed). For m = 0 the phase 2πab/m defaults to 0 but all sums are empty, so no junk value affects the statement.",
+     "readback": "For all m, n, any choice of cos/sin sense per row, any frequency selection f : Fin n → Fin m, any row amplitudes, any column permutation e, and any real vectors x on Fin m and y on Fin n: with A = (R_c·Cos + R_s·Sin)·P the permuted real Fourier sample matrix, A x equals R_c applied to the real parts plus R_s applied to the negated imaginary parts of the m-point DFT (kernel cos − i sin) of the permuted signal P x; and Aᵀ y equals Pᵀ applied to the real part of the conjugate-kernel (cos + i sin) transform of the complex vector whose real part is R_cᵀ y and whose imaginary part is −R_sᵀ y.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580821,7 +581621,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_43": {
    "id": "A3731.claim_43",
@@ -580831,11 +581632,33 @@
    "label": "White noise size and choice of radius · p.11 · StableRecovery.tex lines 760-772",
    "original": "We will attempt to recover the image from measurements perturbed in\ntwo different manners.  First, as in the 1D experiments, the\nmeasurements were corrupted by additive white Gaussian noise with\n$\\sigma=5\\cdot10^{-4}$ so that $\\sigma \\cdot \\sqrt{\\nrow} = .0791$.\nAs shown in Figure~\\ref{fig:measurements}, the noise level is significant; the signal-to-noise ratio is $\\|Ax_0 \\|_{\\ell_2}/\\|e\\|_{\\ell_2} = 4.5$.\nWith $\\epsilon=.0798$ as in \\eqref{eq:epsilon},\nthe recovery error is $\\|\\alpha^\\sharp-\\alpha_0\\|_{\\ell_2}=0.1303$\n(the original image has unit norm).\nFor comparison, the $5000$ term nonlinear approximation\nerror for the image is $\\|\\alpha_{0,5000} - \\alpha_0\\|_{\\ell_2} =\n0.050$.  Hence the recovery error is very close to the sum of the\napproximation error and the size of the perturbation.",
    "plain": "σ=5·10⁻⁴、n=25000，σ√n 与式 (17) 的 λ=2 半径分别显示成 .0791 和 .0798。白噪声列的 ε 和恢复误差照表3核对。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Paper: \"additive white Gaussian noise with $\\sigma=5\\cdot10^{-4}$ so that $\\sigma \\cdot \\sqrt{\\nrow} = .0791$\" and \"With $\\epsilon=.0798$ as in \\eqref{eq:epsilon}, the recovery error is $\\|\\alpha^\\sharp-\\alpha_0\\|_{\\ell_2}=0.1303$\". Numerically σ√25000 = 0.0790569 and σ√(25000+2√50000) = 0.0797609, both inside the stated rounding windows, and srNormalRadius uses λ = 2 exactly as the paper selects. The half-open intervals correctly encode the printed rounded values, the list indices are in range (no getD! default), and the realized ‖e‖ = 0.0789 of Table 3 is not conflated with σ√n.",
+     "readback": "With σ = 5·10⁻⁴ and n = 25000, the number σ√n lies in [0.07905, 0.07915) (i.e. rounds to .0791), the radius σ·sqrt(n + 2√(2n)) — equation (18) with λ = 2 — lies in [0.07975, 0.07985) (rounds to .0798), and the recorded image table has ε = 0.0798 in its second row, first column and recovery error 0.1303 in its third row, first column.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580849,7 +581672,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_44": {
    "id": "A3731.claim_44",
@@ -580859,11 +581683,33 @@
    "label": "Round-off model moments and radius · p.11 · StableRecovery.tex lines 786-802",
    "original": "To choose $\\epsilon$, we use a rough model for the size of the perturbation.\nTo a first approximation, the round-off error for each measurement behaves like a uniformly distributed random variable on $(-q/2,q/2)$, where \n $q$ is the distance between quantization levels. \nUnder this assumption, the size of the perturbation $\\|e\\|^2_{\\ell_2}$ would behave like a sum of squares of uniform random variables\n\\[\nY = \\sum_{k=1}^{\\nrow} X_k^2, \\qquad\nX_k\\sim\\mathrm{Uniform}\\left(-\\frac{q}{2},~\\frac{q}{2}\\right).\n\\]\nHere,\n$\\operatorname{mean}(Y) = \\nrow q^2/12$ and $\\operatorname{std}(Y) =\n\\sqrt{\\nrow} q^2/[6\\sqrt{5}]$.   Again, $Y$ is no larger\nthan $\\operatorname{mean}(Y) + \\lambda \\operatorname{std}(Y)$ with\nhigh probability, and we select \n\\[\n\\epsilon^2 =  \\nrow q^2/12 + \\lambda \\sqrt{\\nrow} q^2/[6\\sqrt{5}],\n\\]\nwhere as before, $\\lambda = 2$.  The results are summarized in the second",
    "plain": "对均匀量化噪声的独立工作模型，在任意概率空间、任意测量数 n、量化步长 q>0 下，将 Y 定义为各坐标平方之和。给出印出的均值 nq²/12、标准差 √n q²/(6√5) 和 λ=2 的非负半径，未指定数值概率的文字单列。独立假设是此次模型验证中明示补足的条件，正文只明示各个边缘；仅取边缘时的反例单独保留。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Paper: \"$\\operatorname{mean}(Y) = \\nrow q^2/12$ and $\\operatorname{std}(Y) = \\sqrt{\\nrow} q^2/[6\\sqrt{5}]$\" and \"$\\epsilon^2 = \\nrow q^2/12 + \\lambda \\sqrt{\\nrow} q^2/[6\\sqrt{5}]$, where as before, $\\lambda = 2$\". Both constants are right (E X² = q²/12, Var X² = q⁴/180, √180 = 6√5), and λ = 2 is kept as printed. The i.i.d. hypothesis makes explicit the independence implicit in the paper's uniform round-off model, the half-open interval carries the same law as (−q/2, q/2), and q > 0 prevents the (ENNReal.ofReal q)⁻¹ = 0 zero-measure trap; the variables are a.e. bounded so the variance is finite (no ⊤-to-0 junk). The existential on ε is weak but states exactly the printed formula, and the hypotheses are satisfiable by a product of uniform laws.",
+     "readback": "For any probability space (Ω, μ), any n and any q > 0, and any family X : Fin n → Ω → ℝ of measurable, μ-independent functions each with pushforward the uniform law on (−q/2, q/2], the sum Y = ∑ X_i² has integral n q²/12, the square root of its variance equals √n q²/(6√5), and there exists a nonnegative ε with ε² = n q²/12 + 2·√n q²/(6√5).",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580877,7 +581723,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_46": {
    "id": "A3731.claim_46",
@@ -580887,11 +581734,33 @@
    "label": "Table 1 · p.12 · StableRecovery.tex lines 839-856",
    "original": "\\begin{table}\n  \\caption{\\small\\sl Recovery results for sparse 1D signals.\n    Gaussian white noise of variance\n    $\\sigma^2$ was added to each of the $\\nrow=300$ measurements,\n    and $(P_2)$ was solved with\n    $\\epsilon$ chosen such that $\\|e\\|_2 \\leq \\epsilon$ with high probability\n    (see \\eqref{eq:epsilon}).\n  }\n\\vspace{3mm}\n\\centerline{\n\\begin{tabular}{|c||c|c|c|c|c|c|} \\hline\n$\\sigma$ &  0.01    &    0.02   &   0.05   &   0.1   &     0.2   &    0.5 \\\\\\hline\n$\\epsilon$ & 0.19 & 0.37 & 0.93 & 1.87 & 3.74 & 9.34\\\\\\hline\\hline\n$\\|x^\\sharp - x_0\\|_2$ & 0.25  &  0.49  &  1.33  &  2.55  &  4.67 &   6.61 \\\\\\hline\n\\end{tabular}\n}\n\\label{tab:sparse}\n\\end{table}",
    "plain": "第12页表1六个 σ、六个 ε 及六个恢复误差均按原行列顺序编码为精确有理数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "Paper Table 1 rows: \"$\\sigma$ & 0.01 & 0.02 & 0.05 & 0.1 & 0.2 & 0.5\", \"$\\epsilon$ & 0.19 & 0.37 & 0.93 & 1.87 & 3.74 & 9.34\", \"$\\|x^\\sharp - x_0\\|_2$ & 0.25 & 0.49 & 1.33 & 2.55 & 4.67 & 6.61\". Every entry, its row and its column order are transcribed exactly as rationals, with no rounding or reordering; the claim is a faithful record of the printed table and nothing more (it asserts no recovery theorem).",
+     "readback": "The stored rational list of Table 1 equals the list built from the σ row 1,2,5,10,20,50 divided by 100, the ε row 19,37,93,187,374,934 divided by 100, and the error row 25,49,133,255,467,661 divided by 100, i.e. σ = 0.01,0.02,0.05,0.1,0.2,0.5; ε = 0.19,0.37,0.93,1.87,3.74,9.34; ‖x♯−x₀‖₂ = 0.25,0.49,1.33,2.55,4.67,6.61.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580905,7 +581774,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_47": {
    "id": "A3731.claim_47",
@@ -580915,11 +581785,33 @@
    "label": "Table 2 · p.12 · StableRecovery.tex lines 860-873",
    "original": "\\begin{table}\n\\caption{\\small\\sl Recovery results for compressible 1D signals.\nGaussian white noise of variance $\\sigma^2$ was added to each measurement, and $(P_2)$ was solved with $\\epsilon$ as in \\eqref{eq:epsilon}.\n}\n\\vspace{3mm}\n\\centerline{\n\\begin{tabular}{|c||c|c|c|c|c|c|} \\hline\n$\\sigma$ &  0.01    &    0.02   &   0.05   &   0.1   &     0.2   &    0.5 \\\\\\hline\n$\\epsilon$ & 0.19 & 0.37 & 0.93 & 1.87 & 3.74 & 9.34\\\\\\hline\\hline\n$\\|x^\\sharp - x_0\\|_2$ & 0.69 & 0.76 & 1.03 & 1.36 & 2.03 & 3.20 \\\\\\hline\n\\end{tabular}\n}\n\\label{tab:compress}\n\\end{table}",
    "plain": "第12页表2六个 σ、六个 ε 及六个压缩信号恢复误差均按印版。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The printed Table 2 rows are \"$\\sigma$ & 0.01 & 0.02 & 0.05 & 0.1 & 0.2 & 0.5\", \"$\\epsilon$ & 0.19 & 0.37 & 0.93 & 1.87 & 3.74 & 9.34\" and \"$\\|x^\\sharp - x_0\\|_2$ & 0.69 & 0.76 & 1.03 & 1.36 & 2.03 & 3.20\"; every entry, including the last-row 3.20, is reproduced exactly as an exact rational. No quantifier or bound is involved, and the decimal literals are exact ℚ values, so no rounding or default-value trap arises. The proposition is a data-transcription identity (true by reduction) rather than a mathematical assertion, but it records the printed table faithfully and does not mix in Table 1's error row.",
+     "readback": "The three-row rational table srTable2 (row 1 = 0.01, 0.02, 0.05, 0.1, 0.2, 0.5; row 2 = 0.19, 0.37, 0.93, 1.87, 3.74, 9.34; row 3 = 0.69, 0.76, 1.03, 1.36, 2.03, 3.20) is asserted equal to the table rebuilt from the integer lists [1,2,5,10,20,50]/100, [19,37,93,187,374,934]/100 and [69,76,103,136,203,320]/100, i.e. a pure transcription check of the printed compressible-signal table.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580933,7 +581825,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_48": {
    "id": "A3731.claim_48",
@@ -580943,11 +581836,33 @@
    "label": "Table 3 · p.12 · StableRecovery.tex lines 877-898",
    "original": "\\begin{table}\n  \\caption{\\small\\sl Image recovery results.\n    Measurements of the {\\em Boats}\n    image were corrupted in two different ways:\n    by adding white noise (left column) with $\\sigma = 5\\cdot10^{-4}$\n    and by rounding off\n    to one digit (right column).  In each case, the image was recovered in two\n    different ways: by solving $(P_2^\\prime)$ (third row) and\n    solving $(TV)$ (fourth row).  The $(TV)$ images are shown in\n    Figure~\\ref{fig:image_example}.}\n\\vspace{3mm}\n\\centerline{\n\\begin{tabular}{|c||c|c|} \\hline\n & White noise & Round-off \\\\\\hline\\hline\n$\\|e\\|_{\\ell_2}$ & 0.0789 & 0.0824 \\\\\\hline\n$\\epsilon$ & 0.0798 & 0.0827 \\\\\\hline\\hline\n$\\|\\alpha^\\sharp - \\alpha_0\\|_{\\ell_2}$ & 0.1303 & 0.1323 \\\\\\hline\n$\\|\\alpha^\\sharp_{TV} - \\alpha_0\\|_{\\ell_2}$ & 0.0837 & 0.0843 \\\\\\hline\n\\end{tabular}\n}\n\\label{tab:image_results}\n\\end{table}",
    "plain": "第12页表3白噪声在左、舍入在右，分别核对观测噪声、容限、波列误差和 TV 误差共八格。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The printed rows are \"$\\|e\\|_{\\ell_2}$ & 0.0789 & 0.0824\", \"$\\epsilon$ & 0.0798 & 0.0827\", \"$\\|\\alpha^\\sharp - \\alpha_0\\|_{\\ell_2}$ & 0.1303 & 0.1323\" and \"$\\|\\alpha^\\sharp_{TV} - \\alpha_0\\|_{\\ell_2}$ & 0.0837 & 0.0843\"; all eight numbers and the row/column order match. The Lean keeps the table's 0.0789 rather than the prose value \".0791\" for σ√n, which is correct as-printed behaviour for a Table 3 claim. Division by the nonzero constant 10000 is exact in ℚ, so no junk values enter.",
+     "readback": "The four-by-two rational table srTable3 = [[0.0789,0.0824],[0.0798,0.0827],[0.1303,0.1323],[0.0837,0.0843]] is asserted equal to the integer table [[789,824],[798,827],[1303,1323],[837,843]] divided entrywise by 10000, i.e. the printed image-recovery table with columns 'White noise' and 'Round-off' and rows ‖e‖, ε, ℓ1-wavelet error, TV error.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_48",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580961,7 +581876,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_49": {
    "id": "A3731.claim_49",
@@ -580971,11 +581887,33 @@
    "label": "Figure 2(a) · p.13 · StableRecovery.tex line 913",
    "original": "\\caption{\\small\\sl (a) Example of a sparse signal used in the 1D experiments.  There are $50$ non-zero coefficients taking values $\\pm 1$.",
    "plain": "用 v2 源包 Figs/sparse_original.eps 的 MP 路径直接按横坐标恢复 1024 个原始纵坐标，以原图刻度 581、2502、4423 读为 +1、0、−1，检查恰有 50 个非零且所有非零为 ±1。图 2(b)、(c)、(d) 的实验身份另列。证据给出源包、EPS 摘要、各横坐标及路径端点对应。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The caption reads \"(a) Example of a sparse signal used in the 1D experiments. There are $50$ non-zero coefficients taking values $\\pm 1$.\", and the experiments use \"a length $1024$ signal\". The Lean asserts precisely length 1024, exactly 50 nonzeros and values in {−1,0,1}, with no extra or weakened condition. The integer division (2502−y)/1921 is exact on the three admissible ordinates (1921/1921 = 1, −1921/1921 = −1, 0), so the truncation pitfall is guarded by the first conjunct; the underlying EPS ordinates themselves are data I cannot re-derive from the TeX, but the proposition states exactly the caption's content.",
+     "readback": "Every entry of the hardcoded 1024-long list of figure ordinates lies in {581, 2502, 4423}; after the affine rescaling v = (2502 − y)/1921 the resulting list has length 1024, exactly 50 entries different from 0, and every entry equal to −1, 0 or 1 — i.e. the plotted example signal is a length-1024 vector with exactly 50 nonzero coefficients all equal to ±1.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_49",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580989,7 +581927,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_50": {
    "id": "A3731.claim_50",
@@ -580999,11 +581938,33 @@
    "label": "Figure 3 · p.13 · StableRecovery.tex lines 926-941",
    "original": "\\begin{figure}\n\\centerline{\n\\begin{tabular}{ccc}\n\\includegraphics[width=2in]{Figs/boats_original} &\n\\includegraphics[width=2in]{Figs/boats_ntv} &\n\\includegraphics[width=2in]{Figs/boats_qtv} \\\\\n(a) & (b) & (c)\n\\end{tabular}\n}\n\\caption{\\small\\sl (a) Original $256\\times 256$ {\\em Boats} image.\n(b) Recovery via $(TV)$ from $\\nrow=25000$ measurements corrupted with Gaussian noise.\n(c) Recovery via $(TV)$ from $\\nrow=25000$ measurements corrupted by round-off error.\nIn both cases, the reconstruction error is less than the sum of the nonlinear approximation and measurement errors.\n}\n\\label{fig:image_example}\n\\end{figure}",
    "plain": "图3三个栅格均为 256×256。原图、白噪声 TV、舍入 TV 的图例和 25000 次测量由题注给定。每列 TV 误差严格小于 0.050 与实测噪声的和。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The caption states \"(a) Original $256\\times 256$ {\\em Boats} image. ... In both cases, the reconstruction error is less than the sum of the nonlinear approximation and measurement errors.\", and the text supplies \"the $5000$ term nonlinear approximation error for the image is $\\|\\alpha_{0,5000} - \\alpha_0\\|_{\\ell_2} = 0.050$\". The Lean uses the strict '<' as printed, the TV row (not the ℓ1 row) and both columns, giving 0.0837 < 0.1289 and 0.0843 < 0.1324. All list indices (row 3, row 0, j < 2) are in range, so the getD! defaults are never used; the raster conjunct is only a transcription of the printed image size.",
+     "readback": "Each of the three recorded Boats rasters is 256 by 256 pixels, and for both columns j = 0 (white noise) and j = 1 (round-off) the TV recovery error of Table 3's fourth row (0.0837, 0.0843) is strictly less than the measurement error of the first row (0.0789, 0.0824) plus the printed 5000-term nonlinear approximation error 0.050.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_50",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -581017,7 +581978,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_52": {
    "id": "A3731.claim_52",
@@ -581027,11 +581989,33 @@
    "label": "SOCP for (P2) · p.14 · StableRecovery.tex lines 965-978",
    "original": "The convex programs $(P_2)$ and $(TV)$ are simple instances of a class\nof problems known as second-order cone programs (SOCP's).  As an\nexample, one can recast $(TV)$ as\n\\begin{equation}\n  \\label{eq:socp-tv1}\n  \\min \\sum_{i,j} u_{i,j} \\qquad \\text{subject to} \\qquad\n  -u_{i,j} \\le \\|G_{i,j} x\\|_{\\ell_2} \\le u_{i,j}, \\,\\,\n\\|Ax - b\\|_{\\ell_2} \\le \\epsilon,\n\\end{equation}\nwhere $G_{i,j} x = (x_{i+1,j}-x_{i,j}, x_{i,j+1}-x_{i,j})$\n\\cite{GoldfarbYin}. SOCP's can nowadays be solved efficiently by\ninterior-point methods \\cite{boyd04co} and, hence, our approach is\ncomputationally tractable.",
    "plain": "P₂ 的范数约束及一范数目标用二阶锥约束和逐坐标线性上界转换，最优性在投影和所选最佳上界间双向保持。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The printed sentence is \"The convex programs $(P_2)$ and $(TV)$ are simple instances of a class of problems known as second-order cone programs (SOCP's).\", with the displayed model (19) \"\\min \\sum_{i,j} u_{i,j} \\ \\text{subject to}\\ -u_{i,j} \\le \\|G_{i,j} x\\|_{\\ell_2} \\le u_{i,j},\\ \\|Ax-b\\|_{\\ell_2} \\le \\epsilon\". The Lean instantiates that same lifted shape for (P2), replacing ‖G_{i,j}x‖ by the scalar coordinate x_i, and the biconditional is exactly the equivalence of the two programs (take u_i = |x_i| one way, v_i = |z_i| the other). Non-strict bounds and the residual constraint ‖Ax−y‖ ≤ ε match (19)/(P2); both sides are simultaneously false when the feasible set is empty, so nothing is vacuous or junk-valued, and the separate claim for (19) itself handles the TV gradient form.",
+     "readback": "For every A, y, ε and x, x solves (P2) (i.e. ‖A x − y‖ ≤ ε and x has minimal ℓ1 norm among all feasible points) if and only if there exist u : Fin m → ℝ such that x is feasible, −u_i ≤ x_i ≤ u_i for every coordinate i, and for every feasible z and every v with −v_i ≤ z_i ≤ v_i one has ∑_i u_i ≤ ∑_i v_i — the epigraph/lifted conic (here linear, hence SOCP) form of (P2) with objective ∑ u.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_52",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -581045,7 +582029,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_53": {
    "id": "A3731.claim_53",
@@ -581055,11 +582040,33 @@
    "label": "Equation (19), TV epigraph and residual · p.14 · StableRecovery.tex lines 965-978",
    "original": "The convex programs $(P_2)$ and $(TV)$ are simple instances of a class\nof problems known as second-order cone programs (SOCP's).  As an\nexample, one can recast $(TV)$ as\n\\begin{equation}\n  \\label{eq:socp-tv1}\n  \\min \\sum_{i,j} u_{i,j} \\qquad \\text{subject to} \\qquad\n  -u_{i,j} \\le \\|G_{i,j} x\\|_{\\ell_2} \\le u_{i,j}, \\,\\,\n\\|Ax - b\\|_{\\ell_2} \\le \\epsilon,\n\\end{equation}\nwhere $G_{i,j} x = (x_{i+1,j}-x_{i,j}, x_{i,j+1}-x_{i,j})$\n\\cite{GoldfarbYin}. SOCP's can nowadays be solved efficiently by\ninterior-point methods \\cite{boyd04co} and, hence, our approach is\ncomputationally tractable.",
    "plain": "有限像素邻接对定义 G，保留式 (19) 的 −u≤‖Gx‖₂≤u、目标总和以及残差右端 b。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper states the reformulation as \"-u_{i,j} \\le \\|G_{i,j} x\\|_{\\ell_2} \\le u_{i,j}, \\ \\|Ax-b\\|_{\\ell_2}\\le\\epsilon\" while minimizing the sum of the u_{i,j}. The Lean uses the same residual constraint, epigraph inequalities, gradient components and finite sum. Its Euclidean norm agrees with the square-root magnitude of the two gradient components.",
+     "readback": "For all dimensions, matrices, data, bounds, finite index sets, pixel functionals and vectors, a vector minimizes the sum over the index set of gradient magnitudes subject to the residual constraint exactly when there is an epigraph vector whose components dominate the corresponding gradient norms and whose sum is minimal among all such feasible lifts.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_53",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -581073,7 +582080,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_55": {
    "id": "A3731.claim_55",
@@ -581083,11 +582091,33 @@
    "label": "Numerical constants for Theorem 1 · p.8 · StableRecovery.tex lines 582-589",
    "original": "We may specialize \\eqref{eq:good} and take $M = 3|T_0|$. The\ndenominator is positive if $\\delta_{3|T_0|} + 3 \\delta_{4|T_0|} < 2$ (this is\ntrue if $\\delta_{4|T_0|} < 1/2$, say) which proves the theorem.  Note\nthat if $\\delta_{4S}$ is a little smaller, the constant in\n\\eqref{eq:lqerror} is not large. For $\\delta_{4S}\\leq 1/5$, $C_S\n\\approx 8.82$, while for $\\delta_{4S}\\leq 1/4$, $C_S \\approx 10.47$ as\nclaimed.",
    "plain": "在 ρ=1/3 时校验正分母与两个 δ₄S 上界对应的最坏数值常数，结果分别舍入为 8.82 和 10.47。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper says the denominator is positive if \"\\delta_{3|T_0|} + 3 \\delta_{4|T_0|} < 2\" and gives \"C_S \\approx 8.82 for \\delta_{4S} = 1/5 and C_S \\approx 10.47 for \\delta_{4S} = 1/4\". The Lean denominator is the paper's sqrt(1-delta_{4S})-sqrt(rho)sqrt(1+delta_{3S}) specialized with rho=1/3, with the corresponding monotonicity and rounding bounds.",
+     "readback": "The claim asserts positivity of the sparse-case denominator under the stated RIP inequalities, monotonicity of the resulting sparse constant under those inequalities, and that the constants at delta values 1/5 and 1/4 round to 8.82 and 10.47 respectively.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_55",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -581101,7 +582131,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_56": {
    "id": "A3731.claim_56",
@@ -581111,8 +582142,17 @@
    "label": "Repeated C1 values in Theorem 2 · p.4 · StableRecovery.tex lines 250-256",
    "original": "\\cdot \\epsilon + C_{2,S} \\cdot\n\\frac{\\|x_0 - x_{0,S}\\|_{\\ell_1}}{\\sqrt{S}}.\n\\end{equation}\nFor reasonable values of $\\delta_{4S}$ the constants in\n\\eqref{eq:lqerror} are well behaved; e.g. $C_{1,S} \\approx 12.04$ and\n$C_{1,S} \\approx 8.77$ for $\\delta_{4S} = 1/5$.\n\\end{theorem}",
    "plain": "第4页印版要求同一个 C₁ 同时约为 12.04 与 8.77。两个两位小数舍入区间不交。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "problem",
+     "note": "The printed theorem says \"e.g. C_{1,S} \\approx 12.04 and C_{1,S} \\approx 8.77 for \\delta_{4S} = 1/5\", where the second repeated subscript is evidently meant to be C_{2,S}. The Lean applies srNoiseConst, the C1 epsilon coefficient, to both values, making the second rounded assertion false. It therefore does not faithfully encode the distinct C1 and C2 constants.",
+     "readback": "The claim asserts that one and the same epsilon-constant function at delta=1/5 both rounds to 12.04 and rounds to 8.77.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -581129,7 +582169,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_57": {
    "id": "A3731.claim_57",
@@ -581139,11 +582180,33 @@
    "label": "High-noise comparison with epsilon · p.10 · StableRecovery.tex lines 727-731",
    "original": "approximation errors of these compressible signals is around $0.47$;\nat low signal-to-noise ratios our recovery error is about $1.5$ times\nthis quantity.  As the noise power gets large, the recovery error\nbecomes less than $\\epsilon$, just as in the sparse case.",
    "plain": "在两张 1D 表格的最大印刷 σ=0.5 列，平均恢复误差均小于 ε。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper states \"As the noise power gets large, the recovery error becomes less than \\epsilon, just as in the sparse case.\" In the accompanying tables this high-noise instance is sigma=0.5, with errors 6.61 and 3.20 below epsilon=9.34 in the sparse and compressible experiments respectively. The Lean checks exactly those printed table entries.",
+     "readback": "At the largest listed noise level, the sparse-table recovery error 6.61 is less than epsilon 9.34, and the compressible-table recovery error 3.20 is also less than epsilon 9.34.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_57",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -581157,7 +582220,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_58": {
    "id": "A3731.claim_58",
@@ -581167,11 +582231,33 @@
    "label": "Wavelet error compared with the sum · p.11 · StableRecovery.tex lines 760-805",
    "original": "We will attempt to recover the image from measurements perturbed in\ntwo different manners.  First, as in the 1D experiments, the\nmeasurements were corrupted by additive white Gaussian noise with\n$\\sigma=5\\cdot10^{-4}$ so that $\\sigma \\cdot \\sqrt{\\nrow} = .0791$.\nAs shown in Figure~\\ref{fig:measurements}, the noise level is significant; the signal-to-noise ratio is $\\|Ax_0 \\|_{\\ell_2}/\\|e\\|_{\\ell_2} = 4.5$.\nWith $\\epsilon=.0798$ as in \\eqref{eq:epsilon},\nthe recovery error is $\\|\\alpha^\\sharp-\\alpha_0\\|_{\\ell_2}=0.1303$\n(the original image has unit norm).\nFor comparison, the $5000$ term nonlinear approximation\nerror for the image is $\\|\\alpha_{0,5000} - \\alpha_0\\|_{\\ell_2} =\n0.050$.  Hence the recovery error is very close to the sum of the\napproximation error and the size of the perturbation.\nAnother type of perturbation of practical interest is {\\em round-off}\nor {\\em quantization} error.  In general, the measurements cannot be\ntaken with arbitrary precision, either because of limitations inherent\nto the measuring device, or that we wish to communicate them using\nsome small number of bits.  Unlike additive white Gaussian noise,\nround-off error is deterministic and signal dependent---a situation\nour methodology deals with easily.\nThe round-off error experiment was conducted as follows.  Using the\nsame scrambled Fourier ensemble, we take $25000$ measurements of {\\em\n  Boats}, and round (quantize) them to one digit (we restrict the\nvalues of the measurements to be one of ten preset values, equally\nspaced).  The measurement error is shown in Figure~\\ref{fig:measurements}(c), and the signal-to-noise ratio is $\\|Ax_0\\|_{\\ell_2}/\\|e\\|_{\\ell_2} = 4.3$.\nTo choose $\\epsilon$, we use a rough model for the size of the perturbation.\nTo a first approximation, the round-off error for each measurement behaves like a uniformly distributed random variable on $(-q/2,q/2)$, where\n $q$ is the distance between quantization levels.\nUnder this assumption, the size of the perturbation $\\|e\\|^2_{\\ell_2}$ would behave like a sum of squares of uniform random variables\n\\[\nY = \\sum_{k=1}^{\\nrow} X_k^2, \\qquad\nX_k\\sim\\mathrm{Uniform}\\left(-\\frac{q}{2},~\\frac{q}{2}\\right).\n\\]\nHere,\n$\\operatorname{mean}(Y) = \\nrow q^2/12$ and $\\operatorname{std}(Y) =\n\\sqrt{\\nrow} q^2/[6\\sqrt{5}]$.   Again, $Y$ is no larger\nthan $\\operatorname{mean}(Y) + \\lambda \\operatorname{std}(Y)$ with\nhigh probability, and we select\n\\[\n\\epsilon^2 =  \\nrow q^2/12 + \\lambda \\sqrt{\\nrow} q^2/[6\\sqrt{5}],\n\\]\nwhere as before, $\\lambda = 2$.  The results are summarized in the second\ncolumn of Table~\\ref{tab:image_results}.\nAs in the previous case, the recovery error is very close to the sum of the approximation and measurement errors.  Also note that despite the crude nature of the perturbation model, an accurate value of $\\epsilon$ is chosen.",
    "plain": "从原表核对加性高斯与量化的波列恢复误差，离 5000 项近似误差 0.050 加上实测噪声的绝对差分别为 .0014 和 .0001。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "For white noise the paper gives approximation error 0.050 and says \"the recovery error is very close to the sum of the approximation error and the size of the perturbation\"; it repeats the same statement for round-off. Table 3 gives 0.1303 versus 0.0789+0.050 and 0.1323 versus 0.0824+0.050, whose absolute differences are exactly the values encoded.",
+     "readback": "The claim says the wavelet recovery error differs from measurement-error plus 0.050 by 0.0014 in the white-noise column and by 0.0001 in the round-off column.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_58",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -581185,7 +582271,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_59": {
    "id": "A3731.claim_59",
@@ -581195,11 +582282,33 @@
    "label": "Threshold accuracy for the round-off column · p.11 · StableRecovery.tex lines 773-805",
    "original": "Another type of perturbation of practical interest is {\\em round-off}\nor {\\em quantization} error.  In general, the measurements cannot be\ntaken with arbitrary precision, either because of limitations inherent\nto the measuring device, or that we wish to communicate them using\nsome small number of bits.  Unlike additive white Gaussian noise,\nround-off error is deterministic and signal dependent---a situation\nour methodology deals with easily.\nThe round-off error experiment was conducted as follows.  Using the\nsame scrambled Fourier ensemble, we take $25000$ measurements of {\\em\n  Boats}, and round (quantize) them to one digit (we restrict the\nvalues of the measurements to be one of ten preset values, equally\nspaced).  The measurement error is shown in Figure~\\ref{fig:measurements}(c), and the signal-to-noise ratio is $\\|Ax_0\\|_{\\ell_2}/\\|e\\|_{\\ell_2} = 4.3$.\nTo choose $\\epsilon$, we use a rough model for the size of the perturbation.\nTo a first approximation, the round-off error for each measurement behaves like a uniformly distributed random variable on $(-q/2,q/2)$, where\n $q$ is the distance between quantization levels.\nUnder this assumption, the size of the perturbation $\\|e\\|^2_{\\ell_2}$ would behave like a sum of squares of uniform random variables\n\\[\nY = \\sum_{k=1}^{\\nrow} X_k^2, \\qquad\nX_k\\sim\\mathrm{Uniform}\\left(-\\frac{q}{2},~\\frac{q}{2}\\right).\n\\]\nHere,\n$\\operatorname{mean}(Y) = \\nrow q^2/12$ and $\\operatorname{std}(Y) =\n\\sqrt{\\nrow} q^2/[6\\sqrt{5}]$.   Again, $Y$ is no larger\nthan $\\operatorname{mean}(Y) + \\lambda \\operatorname{std}(Y)$ with\nhigh probability, and we select\n\\[\n\\epsilon^2 =  \\nrow q^2/12 + \\lambda \\sqrt{\\nrow} q^2/[6\\sqrt{5}],\n\\]\nwhere as before, $\\lambda = 2$.  The results are summarized in the second\ncolumn of Table~\\ref{tab:image_results}.\nAs in the previous case, the recovery error is very close to the sum of the approximation and measurement errors.  Also note that despite the crude nature of the perturbation model, an accurate value of $\\epsilon$ is chosen.",
    "plain": "量化实验的容限 .0827 覆盖印刷的实测扰动 .0824，多出 .0003。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "After choosing epsilon for round-off, the paper says \"an accurate value of \\epsilon is chosen\" despite the crude perturbation model. Table 3's round-off column gives ||e||=0.0824 and epsilon=0.0827, so the encoded strict inequality and exact difference of the printed entries are correct.",
+     "readback": "In the round-off column, the printed measurement-error norm 0.0824 is below epsilon 0.0827, and their difference is exactly 0.0003.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_59",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -581213,7 +582322,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3731.claim_60": {
    "id": "A3731.claim_60",
@@ -581223,11 +582333,33 @@
    "label": "Smaller TV error in both experiments · p.12 · StableRecovery.tex lines 823-836",
    "original": "photograph-like images.  Instead of looking for an image with a sparse\nwavelet transform that explains the observations, program $(TV)$\nsearches for an image with a sparse gradient (i.e. without spurious\nhigh frequency oscillations).  In fact, it is shown in\n\\cite{candes04ro} that just as signals which are exactly sparse can be\nrecovered perfectly from a small number of measurements by solving\n$(P_2)$ with $\\epsilon = 0$, signals with gradients which are exactly\nsparse can be recovered by solving $(TV)$ (again with $\\epsilon=0$).\nFigure~\\ref{fig:image_example}(b) and (c) and the fourth row of\nTable~\\ref{tab:image_results} show the $(TV)$ recovery results.  The\nreconstructions have smaller error and do not contain visually displeasing\nartifacts.",
    "plain": "两个实验各自使用相同观测数据，表3中的 TV 误差分别小于相同列波列 P₂′ 的误差。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3731,
+     "verdict": "ok",
+     "note": "The paper states: \"Figure~\\ref{fig:image_example}(b) and (c) and the fourth row of Table~\\ref{tab:image_results} show the $(TV)$ recovery results. The reconstructions have smaller error ...\". The Lean compares exactly rows 4 and 3 of Table 3 in both columns, with the printed numbers 0.0837 < 0.1303 and 0.0843 < 0.1323, and the strict inequality matches \"smaller\". This is a statement about two specific reported experiments, so a finite check is the whole statement; all getD! indices are in range, so no default-value trap. The separate visual-artifact assertion is not claimed here.",
+     "readback": "For each of the two columns j (white noise, round-off) of the stored Table 3, the fourth-row entry (TV recovery error: 0.0837 and 0.0843) is strictly smaller than the third-row entry (wavelet (P2') recovery error: 0.1303 and 0.1323).",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3731,
+    "at": "2026-12-14T14:22:32Z",
+    "module": "Audit.A3731",
+    "name": "prove_claim_60",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -581241,7 +582373,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3713s25.claim_1": {
    "id": "A3713s25.claim_1",
@@ -581405,11 +582538,21 @@
    "label": "Theorem 3.4",
    "original": "At any iteration k, CQL expands the difference in expected Q-values under the behavior policy πβ(a|s) and μ_k, such that for large enough values of α_k, for all s: E_{a∼πβ}[Qhat^k(s,a)] − E_{a∼μ_k}[Qhat^k(s,a)] > E_{a∼πβ}[Q^k(s,a)] − E_{a∼μ_k}[Q^k(s,a)].",
    "plain": "有限表格 MDP 的字面 gap-expanding 结论，k≥1，behavior 策略固定，μ_k 与逐迭代惩罚 α_k 均可变。对每个固定过去惩罚序列 past，把“α_k 足够大”形式化为存在阈值 α₀，使任意当前惩罚 α≥α₀ 都满足严格不等式。反例取 k=1、μ_n=πβ，此时 CQL 惩罚恒为 0，Qhat^k 与 Q^k 始终相等，左右 gap 都为 0，任何 α 都不能使 0>0。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3735,
+     "verdict": "problem",
+     "note": "Printed: \"At any iteration $k$, CQL expands the difference in expected Q-values under the behavior policy $\\pi_\\beta(a|s)$ and $\\mu_k$, such that for large enough values of $\\alpha_k$, we have that $\\forall s, E_{\\pi_\\beta}[\\hat Q^k]-E_{\\mu_k}[\\hat Q^k] > E_{\\pi_\\beta}[Q^k]-E_{\\mu_k}[Q^k]$\". In the Lean the tuned coefficient α_k enters the update from iterate k−1 to k together with μ(k−1) (`α (n+1) * ((μ n − β)/β)`), whereas the gap is measured with μ k. Hence the coefficient of α in the difference of gaps is Σ_a (β−μ_k)(β−μ_{k−1})/β, which can be negative, so raising α need not expand the gap; in the paper (and its proof, Q̂^{k+1}=B^{π^k}Q̂^k−α_k(μ_k−β)/β) the same μ_k and α_k belong to the same iteration. This off-by-one in what the index k refers to changes the statement.",
+     "readback": "For all finite nonempty state/action types, any MDP M, any policy sequence π : ℕ → S → A → ℝ, any strictly positive behavior policy β, any sequence μ : ℕ → S → A → ℝ of action distributions, any initial table q0, any γ ∈ (0,1) and any k ≥ 1, and for every assignment `past` of the other tradeoff coefficients, there is a threshold α₀ such that for every α ≥ α₀ (inserted as the coefficient with index k), the CQL iterate of index k satisfies, at every state s, E_{β(·|s)}[Q̂^k] − E_{μ_k(·|s)}[Q̂^k] > E_{β(·|s)}[Q^k] − E_{μ_k(·|s)}[Q^k]; the CQL recursion builds iterate n+1 from π_n, μ_n and the coefficient α(n+1), while the exact recursion uses π_n.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "notified": "2026-12-14T14:22:32Z"
   },
   "A3735.claim_2": {
    "id": "A3735.claim_2",
@@ -581419,11 +582562,21 @@
    "label": "Theorem 3.5",
    "original": "Let Qhat^π be the fixed point of Equation (2). Then π*(a|s) := argmax_π E_{s∼ρ(s)}[Vhat^π(s)] is equivalently obtained by argmax_π { J(π,Mhat) − α/(1−γ) E_{s∼d^π_{Mhat}(s)}[D_CQL(π,πhat_β)(s)] }, where D_CQL(π,πhat_β)(s) := Σ_a π(a|s)(π(a|s)/πhat_β(a|s)−1).",
    "plain": "有限 MDP，ρ 为初始分布。CQL 的 Vhat 用改动奖励 r(s,a)−α(π(a|s)/πhat_β(a|s)−1) 的折扣回报定义；J 与 d^π 分别用同一初始分布的折扣回报和折扣占用率定义。命题断言两个目标的 argmax 集合相同。证明是折扣回报—占用率恒等式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3735,
+     "verdict": "ok",
+     "note": "Printed: \"Let $\\hat{Q}^\\pi$ be the fixed point of Equation~\\ref{eqn:modified_policy_eval}, then $\\pi^*(a|s) := \\arg\\max_{\\pi} \\mathbb{E}_{s\\sim\\rho}[\\hat{V}^\\pi(s)]$ is equivalently obtained by solving: $\\pi^* \\leftarrow \\arg\\max_\\pi J(\\pi,\\hat M) - \\alpha\\frac{1}{1-\\gamma}\\mathbb{E}_{s\\sim d^\\pi_{\\hat M}}[D_{CQL}(\\pi,\\hat\\pi_\\beta)(s)]$\". The altered-reward return in the Lean is exactly E_ρ[V̂^π] (the penalty averaged under π gives D_CQL), and (1/(1−γ))·occupancy reproduces the 1/(1−γ)-weighted occupancy expectation, so the two objectives coincide pointwise and the argmax equivalence is the printed content. Stating it for an arbitrary MDP M (instantiable at the empirical M̂ with β = π̂_β) uses nothing beyond the printed hypotheses; β>0 and γ∈(0,1) are the paper's global conventions, so no division by zero occurs.",
+     "readback": "For any finite nonempty state/action types, any MDP M, any strictly positive behavior policy family β, any initial state distribution ρ and any γ ∈ (0,1) and any real α, a policy family π* maximizes the discounted return of M with the per-state reward r^π(s) − α·Σ_a π(a|s)(π(a|s)/β(a|s) − 1) (i.e. E_{s∼ρ}[V̂^π(s)] for the CQL fixed point) if and only if it maximizes J(π,M) − α/(1−γ)·Σ_s d^π_M(s)·D_CQL(π,β)(s), where d^π_M is the normalized discounted occupancy and D_CQL(π,β)(s)=Σ_a π(a|s)(π(a|s)/β(a|s)−1).",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3735.claim_3": {
    "id": "A3735.claim_3",
@@ -581433,11 +582586,21 @@
    "label": "Theorem D.1",
    "original": "Assume Q(s,a)=w^T F(s,a), D=diag(d^{πβ}(s)πβ(a|s)), and F^T D F is invertible. Then the policy expectation of the Q-value from Equation (2) at iteration k+1 lower-bounds the corresponding tabular value if α_k ≥ max( D^T[F(F^T D F)^{-1}F^T−I]((B^π Qhat^k)(s,a)) / D^T[F(F^T D F)^{-1}F^T](D[(π(a|s)−πβ(a|s))/πβ(a|s)]), 0 ).",
    "plain": "把状态-动作对编号为有限类型 ι、特征维数编号为 κ，并保留印刷公式的矩阵乘法次序。印刷式是向量除以向量，这里按逐分量阈值读取；Qhat 使用 proof 的一阶最优条件给出的线性 CQL 更新 Qhat=A0D·(target−α(π/πβ−1))，其中 A0=F(F^TDF)^{-1}F^T（Bellman 目标为 0）。反例为 1 状态 2 动作、F=(1,2)^T、D=diag(1/2,1/2)、πβ=(1/2,1/2)、π=(3/4,1/4)、α=1：印刷分子为 0、分母为负，阈值条件满足，但 Qhat=(1/10,1/5)、Vhat=1/8>0=V。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3735,
+     "verdict": "problem",
+     "note": "Printed: \"the expected value of the policy under Q-value from Eqn~\\ref{eqn:modified_policy_eval} at iteration $k+1$ ... lower-bounds the corresponding tabular value, $\\E_{d^{\\pi_\\beta}(s)}[V^{k+1}(s)]=\\E_{d^{\\pi_\\beta}(s),\\pi(a|s)}[Q^{k+1}(s,a)]$\". The Lean's right-hand side is the same free vector `target` that is fed in as the Bellman backup $(\\mathcal{B}^\\pi\\hat{Q}^k)$, so the tabular iterate Q^{k+1} and the backup target are collapsed into one object and the printed comparison against the tabular iterate is lost. Moreover the averaging vector `weight` is an arbitrary probability vector unrelated to d^{π_β}(s)π(a|s), π and β are normalized over the joint index ι instead of being per-state conditional action distributions, and the single scalar max-threshold is replaced by a coordinatewise condition. Finally, when the denominator vanishes (e.g. π=β) Lean's x/0 = 0 makes the threshold 0, silently replacing an undefined/infinite printed threshold.",
+     "readback": "For any finite nonempty index types ι (state–action pairs) and κ (features), any feature matrix F, any diagonal matrix D with strictly positive diagonal, any probability vectors β, π, weight on ι with β strictly positive, any vector `target` and any α, if FᵀDF is invertible and α is at least max(numerator_a/denominator_a, 0) at every index a (numerator = Dᵀ[F(FᵀDF)⁻¹Fᵀ − I]·target, denominator = Dᵀ[F(FᵀDF)⁻¹Fᵀ]·D·(π/β − 1)), then Σ_a weight_a · (F(FᵀDF)⁻¹FᵀD(target − α(π/β−1)))_a ≤ Σ_a weight_a · target_a.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "notified": "2026-12-14T14:22:32Z"
   },
   "A3735.claim_4": {
    "id": "A3735.claim_4",
@@ -581447,11 +582610,21 @@
    "label": "Theorem D.3",
    "original": "For any policy π(a|s), any α>0, and for all k>0, the value of the policy under Q-function iterates from ν-CQL is guaranteed to be a lower bound on the exact value iterate only if ν(a|s)=πβ(a|s).",
    "plain": "按印刷文字的字面量词读取：先固定任意 π、α>0、k>0，若该 π 的下界保证成立，则 ν=πβ；不把它改写成“对所有 π 一致保证”的必要条件。proof 实际采用后一种 maxmin 量词，因此本条是 as-printed 字面反驳，属于可能争议。反例取零奖励吸收 MDP、πβ=(1/2,1/2)、π=ν=(1,0)、α=1、k=1。此时 ν-CQL 与真实迭代完全相同，下界保证成立，但 ν≠πβ。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3735,
+     "verdict": "problem",
+     "note": "Printed: \"For any policy $\\pi(a|s)$, any $\\alpha>0$, and for all $k>0$, the value of the policy., $\\hat{V}^{k+1}_\\nu$ ... is guaranteed to be a lower bound on the exact value iterate, $\\hat{V}^{k+1}$, only if $\\nu(a|s)=\\pi_\\beta(a|s)$\", and the proof makes the worst-case reading explicit: \"we solve the following concave-convex maxmin optimization problem, that computes a $\\nu$ for which a lower-bound is guaranteed for \\textit{all} choices of $\\mu(a|s)$\". The Lean puts π outside the implication, so a lower bound for one single π is assumed to force ν=β; with π=β the penalty vanishes in expectation for every ν, so the hypothesis holds while ν≠β, i.e. the formalized statement is a different (and false) claim. Also the printed right-hand side carries a hat ($\\hat V^{k+1}$) which the Lean silently replaces by the exact tabular iterate.",
+     "readback": "For any finite nonempty state/action types, MDP M, fixed policy families π, β, ν with β strictly positive, any initial table q0, γ ∈ (0,1), α > 0 and k > 0: if at iteration k+1 the ν-CQL iterate satisfies E_{π(·|s)}[Q̂_ν^{k+1}(s,·)] ≤ E_{π(·|s)}[Q^{k+1}(s,·)] for every state s (for this one fixed π), then ν = β.",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "notified": "2026-12-14T14:22:32Z"
   },
   "A3735.claim_5": {
    "id": "A3735.claim_5",
@@ -581461,11 +582634,21 @@
    "label": "Lemma D.3.1",
    "original": "Let Qhat^π be the fixed point of Equation (2). Then π*(a|s) := argmax_π E_{s∼ρ(s)}[Vhat^π(s)] is equivalently obtained by argmax_π { J(π,Mhat) − α/(1−γ) E_{s∼d^π_{Mhat}(s)}[D_CQL(π,πhat_β)(s)] }.",
    "plain": "与 Theorem 3.5 相同的附录重述；采用完全相同的有限 MDP、改动奖励、折扣回报和占用率定义，并给出同一恒等式证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3735,
+     "verdict": "ok",
+     "note": "Printed lemma: \"Let $\\hat{Q}^\\pi$ be the fixed point of Equation~\\ref{eqn:modified_policy_eval}, then $\\pi^*(a|s) := \\arg\\max_{\\pi}\\mathbb{E}_{s\\sim\\rho}[\\hat V^\\pi(s)]$ is equivalently obtained by solving: $\\pi^* \\leftarrow \\arg\\max_\\pi J(\\pi,\\hat M) - \\alpha\\frac{1}{1-\\gamma}\\mathbb{E}_{s\\sim d^\\pi_{\\hat M}}[D_{CQL}(\\pi,\\hat\\pi_\\beta)(s)]$\", with $D_{CQL}(\\pi,\\hat\\pi_\\beta)(s)=\\sum_a \\pi(a|s)(\\pi(a|s)/\\hat\\pi_\\beta(a|s)-1)$. This appendix lemma is word-for-word the same statement as Theorem 3.5, so reusing claim_2 is faithful; the altered-reward return and the (1/(1−γ))-weighted occupancy penalty match the printed objective exactly.",
+     "readback": "Identical proposition to claim_2: for any MDP, strictly positive behavior policy family β, initial distribution ρ, γ ∈ (0,1) and α, a policy family maximizes the return with the CQL-altered reward (equivalently E_{s∼ρ}[V̂^π(s)] for the fixed point of the modified policy-evaluation objective) if and only if it maximizes J(π,M̂) − α/(1−γ)·E_{s∼d^π_{M̂}}[D_CQL(π,β)(s)].",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3735.claim_6": {
    "id": "A3735.claim_6",
@@ -581475,11 +582658,21 @@
    "label": "Theorem 3.6",
    "original": "Let π* be obtained by optimizing Equation (5). Then J(π*,M) ≥ J(πhat_β,M)−ζ with high probability 1−δ, where ζ=2(C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)^2) E_{s∼d^{π*}_{Mhat}(s)}[√|A|/√|D(s)| · √(D_CQL(π*,πhat_β)(s)+1)] − (J(π*,Mhat)−J(πhat_β,Mhat)).",
    "plain": "有限概率空间、有限 MDP、随样本 ω 变化的经验 MDP、计数表与最优策略 π*(ω)；高概率事件用有限概率质量函数表示。集中性假设采用附录 D.3 的逐状态-动作版本，并保留定理 underbrace 的经验回报差下界。反例用两个独立 Bernoulli(p) 稀有奖励，p=1/1000，计数表取常值，事件“两条奖励均为 0”的概率为 (1−p)^2>1/2；在该事件上取 2 状态经验 MDP，π*(ω) 恒为停留策略，safe-improvement 严格不等式失败。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3735,
+     "verdict": "ok",
+     "note": "Printed: \"the policy $\\pi^*(a|s)$ is a $\\zeta$-safe policy improvement over $\\hat\\pi_\\beta$ in the actual MDP $M$, i.e., $J(\\pi^*,M) \\geq J(\\hat\\pi_\\beta,M) - \\zeta$ with high probability $1-\\delta$\", with ζ the displayed sampling term minus the underbraced $(J(\\pi^*,\\hat M)-J(\\hat\\pi_\\beta,\\hat M)) \\geq \\alpha\\frac{1}{1-\\gamma}\\E[D_{CQL}]$. The Lean reproduces both the underbraced inequality (as the first conjunct, which follows from optimality against π=β where D_CQL=0) and the ζ expression, including √|A|/√|D(s)| and √(D_CQL+1), the factor 2, and the same initial distribution ρ for M and M̂. Strict positivity of counts and of β keeps all divisions and square roots away from Lean's default values, and the high-probability event is modelled explicitly.",
+     "readback": "For any finite sample space Ω with probability weights, δ ∈ (0,1) and an event Good of probability ≥ 1−δ, any MDP M with |r| ≤ Rmax, any family of empirical MDPs M̂(ω) built from strictly positive counts, any strictly positive behavior policy family β, initial distribution ρ, γ ∈ (0,1), α > 0 and nonnegative Cr, CT, Rmax, if on Good the reward and transition concentration bounds hold and π*(ω) maximizes J(π,M̂) − α/(1−γ)E_{d^π_{M̂}}[D_CQL(π,β)], then on Good both α/(1−γ)E_{d^{π*}_{M̂}}[D_CQL(π*,β)] ≤ J(π*,M̂) − J(β,M̂) and J(π*,M) ≥ J(β,M) − ζ, with ζ = 2(Cr/(1−γ) + γRmaxCT/(1−γ)²)E_{d^{π*}_{M̂}}[√|A|/√|D(s)|·√(D_CQL(π*,β)(s)+1)] − (J(π*,M̂) − J(β,M̂)).",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-14T14:22:32Z"
   },
   "A3735.claim_7": {
    "id": "A3735.claim_7",
@@ -581489,11 +582682,21 @@
    "label": "Theorem D.4",
    "original": "Let π* be the policy obtained by optimizing Equation (26). Then J(π*,M) ≥ J(πhat_β,M) − 2(C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)^2) E_{s∼d^{π*}_{Mhat}(s)}[√|A|/√|D(s)| · √(D_CQL(π*,πhat_β)(s)+1)] + α/(1−γ) E_{s∼d^{π*}_{Mhat}(s)}[D_CQL(π*,πhat_β)(s)].",
    "plain": "附录 D.4 的陈述本身没有概率限定，因此在附录 D.3 的集中性“好事件”上取确定性版本。经验 MDP 由有限样本计数、奖励样本和下一状态样本定义。反例与 Theorem 3.6 使用同一个 2 状态、402 条样本的例子，但无需概率空间：π*  stay 在 c，真实回报 p/5，右界为 8p/15−2p√(2/3)/5>p/5。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3735,
+     "verdict": "problem",
+     "note": "The printed theorem says \"Let $\\policy^*(\\ba|\\bs)$ be the policy obtained by optimizing Equation~\\ref{eqn:policy_optimality}. Then the performance of $\\policy^*(\\ba|\\bs)$ in the actual MDP $M$ satisfies, ...\" with $D_{\\text{CQL}}(\\policy^*,\\hatbehavior)$ and $\\hatbehavior$ being, by the paper's global definition, the empirical behavior policy $\\hat\\pi_\\beta(a|s)=|\\mathcal{D}(s,a)|/|\\mathcal{D}(s)|$. In the Lean, β is a universally quantified policy with only IsPolicyFamily and positivity; it is never tied to `counts`, so the D_CQL factor and the √|D(s)| factor are decoupled. The proof needs exactly that link (\"the last step follows from the fact that $|\\mathcal{D}(\\bs,\\ba)| = |\\mathcal{D}(\\bs)| \\cdot \\hatbehavior(\\ba|\\bs)$\" and (∑π/√β̂)² ≤ |A|(D_CQL+1)); with β free one can take β = πstar, making D_CQL = 0 while the true error involves a very different empirical β̂, so the Lean statement is a different and generally false assertion. Signs, the factor 2, the α/(1−γ) term and the √|D(s)|",
+     "readback": "For every pair of nonempty finite state/action types, every MDP M and every 'empirical' MDP Mhat that is exactly the sample-average reward/transition MDP of a count table with strictly positive counts, every strictly positive policy β, every policy πstar, initial state distribution ρ, γ ∈ (0,1), α > 0 and nonnegative constants Cr, CT, Rmax bounding |r|, if the empirical reward and transition errors are bounded by Cr/√count(s,a) and CT/√count(s,a) for every (s,a), and πstar is a global maximizer over all policy families of J(π,Mhat) − α/(1−γ)·E_{d^π_Mhat}[D_CQL(π,β)], then J(πstar,M) ≥ J(β,M) − 2·(Cr/(1−γ)+γRmax·CT/(1−γ)²)·E_{d^{πstar}_Mhat}[√|A|/√(state count)·√(D_CQL(πstar,β)+1)] + α/(1−γ)·E_{d^{πstar}_Mhat}[D_CQL(πstar,β)].",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "notified": "2026-12-14T14:22:32Z"
   },
   "A3735.claim_8": {
    "id": "A3735.claim_8",
@@ -581503,12 +582706,22 @@
    "label": "Lemma D.4.1",
    "original": "For any MDP M, an empirical MDP Mhat generated by sampling actions according to πhat_β(a|s), and a policy π: |J(π,Mhat)−J(π,M)| ≤ (C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)^2) E_{s∼d^π_{Mhat}(s)}[√|A|/√|D(s)| · √(D_CQL(π,πhat_β)(s)+1)].",
    "plain": "按印刷 PDF 保留分母的平方根（arXiv 源码漏写了该平方根）。有限经验 MDP 与集中性假设同上。已尝试把论文 proof 中的奖励差、占用分布差和 Cauchy–Schwarz 步骤直接形式化；卡点是将真实与经验 MDP 的占用分布差合并为所示的单一期望界，Mathlib v4.36.0 没有现成的有限 MDP performance-difference/simulation 引理。已用 2 状态、402 样本检查 Theorem D.4/3.6 的反例；该例在 π*=stay 时本引理成立，故未找到反例。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3735,
+     "verdict": "problem",
+     "note": "The printed lemma reads \"$\\left\\vert J(\\policy, \\hat{M}) - J(\\policy, M) \\right\\vert \\leq \\left(\\frac{C_{r,\\delta}}{1-\\gamma}+\\frac{\\gamma R_{\\max}C_{T,\\delta}}{(1-\\gamma)^2}\\right)\\mathbb{E}_{\\bs\\sim d^{\\policy}_{\\hat{M}}}[ \\frac{\\sqrt{|\\mathcal{A}|}}{{|\\mathcal{D}(\\bs)|}} \\sqrt{ D_{\\text{CQL}}(\\policy, \\hatbehavior)(\\bs) + 1} ]$\" — the denominator is |D(s)| with NO square root (only the closing display of the proof and Theorem D.4 use √|D(s)|). The Lean writes `Real.sqrt ((∑ a, counts s a : ℕ) : ℝ)`, i.e. it silently repairs this evident misprint of the lemma statement, which the as-printed rule forbids. In addition, as in claim_7, β is a free positive policy never identified with the empirical behavior policy β̂(a|s)=count(s,a)/∑_a count(s,a) that the lemma's D_CQL refers to, so the Cauchy–Schwarz step connecting ∑_a π/√β̂ to √|A|√(D_CQL+1) is unsupported.",
+     "readback": "For every nonempty finite state/action types, MDP M, empirical MDP Mhat coming from strictly positive counts, policies π and β with β strictly positive, initial distribution ρ, γ ∈ (0,1) and nonnegative Cr, CT, Rmax with |r| ≤ Rmax, if the empirical reward error is ≤ Cr/√count(s,a) and the L1 transition error ≤ CT/√count(s,a) for all (s,a), then |J(π,Mhat) − J(π,M)| ≤ (Cr/(1−γ) + γRmax·CT/(1−γ)²)·E_{d^π_Mhat}[ √|A| / √(∑_a count(s,a)) · √(D_CQL(π,β)(s)+1) ].",
+     "at": "2026-12-14T14:22:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "已逐行核对印刷版与源码：PDF 第 26 页分母确为 √|D(s)|，源码 appendix.tex:409 漏根号，不能据源码证伪。证明尝试：(1) 按 proof 将回报差拆成奖励误差与占用分布误差；(2) 用有限状态分布的总变差控制第二项；(3) 用 D_CQL+1=Σ_a π(a|s)^2/πhat_β(a|s) 与 Cauchy–Schwarz 得到根号项。卡点是第 (2) 步需要一般有限 MDP 的 simulation/performance-difference 引理，Mathlib v4.36.0 未提供，本轮自行形式化未闭环。反例搜索：同一 2 状态、402 样本构造中，π*=stay 时本引理成立；未找到反例。"
+   "open": "已逐行核对印刷版与源码：PDF 第 26 页分母确为 √|D(s)|，源码 appendix.tex:409 漏根号，不能据源码证伪。证明尝试：(1) 按 proof 将回报差拆成奖励误差与占用分布误差；(2) 用有限状态分布的总变差控制第二项；(3) 用 D_CQL+1=Σ_a π(a|s)^2/πhat_β(a|s) 与 Cauchy–Schwarz 得到根号项。卡点是第 (2) 步需要一般有限 MDP 的 simulation/performance-difference 引理，Mathlib v4.36.0 未提供，本轮自行形式化未闭环。反例搜索：同一 2 状态、402 样本构造中，π*=stay 时本引理成立；未找到反例。",
+   "notified": "2026-12-14T14:22:32Z"
   },
   "A3526s48.claim_1": {
    "id": "A3526s48.claim_1",
