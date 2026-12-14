@@ -73986,6 +73986,27 @@
     }
    ],
    "all_skipped": true
+  },
+  "A3566": {
+   "id": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "issue": 3566,
+   "at": "2026-12-14T06:18:12Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Lemma 3.1",
+     "why": "无法忠实写成 Lean 命题。原文：『Fix D = D_A and the values of |A_x| for x ∈ D. Subject to these restrictions, the expected number of families A ⊂ [n]^(r) of maximum degree at most (1 −ε/2)N/(r+1) which induce independent sets in K_p(n, r) is at most (r/n)^{(3/10+o(1))N}.』难点：(1)『固定 D_A 与 x∈D 的 |A_x|』是对由 A 自身定义、带阈值 (log n)^{-2} 的随机变量 D_A 条件化，原文没有给出精确的条件事件或联合分布；(2) 结论是 n→∞ 的渐近式，指数里的 o(1) 未量化，N=C(n−1,r−1) 与 p=(1+ε)p_c(n,r) 都随 n 变；(3) 期望需要在 K_p(n,r) 的全部 2^{|E|} 个边子集上按 p 加权求和，论文证明只是把它放成『族的个数 × 最大独立概率』，中间多处用 o(1)、『for sufficiently large n』和 r≤log n 的数值估计，无法在 Mathlib 中还原成可证命题；(4) 论文还用到 |D|≤(log n)^3 与 α_x≥(log n)^{-2} 的区间上的凸性数值估计，这些没有给出显式常数。证明中两个能精确表达的核心步骤已分别写成 claim_15、claim_16。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -470116,6 +470137,441 @@
    "reports": [],
    "result": null,
    "open": "整数上的 Freiman 逆定理（Freiman 1973 / Ruzsa 1994 / Chang 2002）引自外部文献 [Fre]，其完整证明依赖 Ruzsa 建模引理、基于离散傅里叶分析的 Bogolyubov 覆盖引理、Bohr 集与几何数论中的 Minkowski 凸体归约，以及 Chang 覆盖引理，这些加性组合深度框架在 Mathlib v4.36.0 中均尚未形式化。"
+  },
+  "A3566.claim_1": {
+   "id": "A3566.claim_1",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Theorem 1.2",
+   "original": "Fix a real number ε > 0 and let r = r(n) be a natural number such that 2 ≤ r(n) = o(n^{1/3}). Then as n → ∞, P(α(K_p(n,r)) = \\binom{n-1}{r-1}) → 1 if p ≥ (1+ε)p_c(n,r), and → 0 if p ≤ (1−ε)p_c(n,r). Furthermore, when p ≥ (1+ε)p_c, with high probability, the only independent sets of size \\binom{n-1}{r-1} in K_p(n,r) are the trivial ones, namely, stars.",
+   "plain": "把 Theorem 1.2 写成：对任意 ε>0、r:ℕ→ℕ 满足最终 2≤r(n) 且 r(n)=o(n^{1/3})、p(n)∈[0,1]：若最终 p≥(1+ε)p_c，则 P(α(K_p(n,r))=N)→1；若最终 p≤(1−ε)p_c，则 P(α(K_p(n,r))=N)→0；且若最终 p≥(1+ε)p_c，则「独立数=N 且所有最大独立集都是星」的概率→1。其中 N=C(n−1,r−1)，p_c=((r+1)log n − r log r)/N，α 是随机子图的独立数（全部按原文定义在 Lean 里显式写出）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证不出：Theorem 1.2 的完整证明分上下界两半（本文 §3、§4），依赖 K_p(n,r) 上一阶矩、二阶矩的指数级渐近估计，其中 §3 的 Case 3 又依赖 Lemma 3.1 的整体渐近界；Mathlib 没有随机 Kneser 图及其独立数的概率模型，我也没有在 Lean 中严格化 p_c 的指数估计。反例无从试起：这是 n→∞ 的渐近概率陈述，有限 n 没有确定真值。"
+  },
+  "A3566.claim_2": {
+   "id": "A3566.claim_2",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proposition 2.1",
+   "original": "For any A ⊂ [n]^(r), e(A) ≥ \\binom{|A|}{2} − \\sum_{x∈[n]} \\binom{|A_x|}{2}.",
+   "plain": "对任意 n,r 与 A⊂[n]^(r)：A 在 Kneser 图 K(n,r) 中的诱导边数 e(A) 不少于 C(|A|,2) 减去各星内配对数之和。为避免 ℕ 减法截断，Lean 里写成等价形式 C(|A|,2) ≤ e(A) + Σ_x C(|A_x|,2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_3": {
+   "id": "A3566.claim_3",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proposition 2.2",
+   "original": "For all n ∈ N, \\sqrt{2πn}(n/e)^n ≤ n! ≤ e^{1/12n}\\sqrt{2πn}(n/e)^n.",
+   "plain": "Stirling 双侧界。读法说明：本文 N 含 0，但 n=0 时右端含 e^{1/0}，在 Lean 约定下右端为 0 而 0!=1，印刷式不成立；故按通常读法取 n≥1（0<n）写出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_4": {
+   "id": "A3566.claim_4",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proposition 2.3 (printed)",
+   "original": "For all n, r ∈ N, \\left(\\frac{n}{r}\\right)^r ≤ \\binom{n}{r} ≤ \\frac{n^r}{r!} ≤ \\left(\\frac{en}{r}\\right)^r.",
+   "plain": "照印刷版：对所有正整数 n,r（不加 r≤n）。Lean 中 ℕ 除法截断；r>n 时左边 (n/r)^r>0 而 C(n,r)=0，第一条不等式不成立，故附反例证伪（refute_claim_4）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_5": {
+   "id": "A3566.claim_5",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proposition 2.3 (intended)",
+   "original": "For all n, r ∈ N, \\left(\\frac{n}{r}\\right)^r ≤ \\binom{n}{r} ≤ \\frac{n^r}{r!} ≤ \\left(\\frac{en}{r}\\right)^r.（作者本意，补上显然缺失的 r≤n）",
+   "plain": "与 claim_4 相同但补上 r≤n，这是作者本意版，不是印刷版；印刷版见 claim_4，已被证伪。此条只用来确认补上假设后命题为真。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_6": {
+   "id": "A3566.claim_6",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proposition 2.4",
+   "original": "For every x ∈ R such that |x| ≤ 1/2, e^{x−x^2} ≤ 1 + x ≤ e^x.",
+   "plain": "对任意实数 x，|x|≤1/2 时 e^{x−x²} ≤ 1+x ≤ eˣ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_7": {
+   "id": "A3566.claim_7",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proposition 2.5",
+   "original": "If r = r(n) = o(n^{1/2}), then N − M = o(N). Furthermore, if r = o(n^{1/3}), then N − M = o(N/r).",
+   "plain": "N=C(n−1,r−1)，M=C(n−r−1,r−1)。若 r=o(n^{1/2}) 则 N−M=o(N)；若 r=o(n^{1/3}) 则 N−M=o(N/r)。Lean 里用 Asymptotics.IsLittleO 表达。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_8": {
+   "id": "A3566.claim_8",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: total probability equals one",
+   "original": "Let K_p(n, r) denote the random subgraph of K(n, r) obtained by retaining each edge of K(n, r) independently with probability p.（故对边集按 p 加权求和归一化）",
+   "plain": "对任意有限边集 E 与 p∈[0,1]，Σ_{S⊆E} p^{|S|}(1−p)^{|E|−|S|}=1（二项式定理，含 p=0、1 的边界）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_9": {
+   "id": "A3566.claim_9",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: Markov counting bound",
+   "original": "P(X_i > 0) ≤ E[X_i]（§3 证明中对非负计数变量 X_i 用 Markov 不等式）",
+   "plain": "对非负权 w 与 ℕ 值函数 Y：Σ_{S∈U, Y(S)>0} w(S) ≤ Σ_{S∈U} w(S)·Y(S)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_10": {
+   "id": "A3566.claim_10",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: star sets disjoint from a given set",
+   "original": "M = \\binom{n-r-1}{r-1} for the number of sets of S_x disjoint from A.",
+   "plain": "对 x∉A、|A|=r：{B∈[n]^(r): x∈B 且 B∩A=∅} 恰有 C(n−r−1,r−1) 个。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_11": {
+   "id": "A3566.claim_11",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: telescoping identity in proof of Proposition 2.5",
+   "original": "N − M = \\sum_{i=1}^{r} \\left(\\binom{n-i}{r-1} − \\binom{n-i-1}{r-1}\\right) = \\sum_{i=1}^{r} \\binom{n-i-1}{r-2}.",
+   "plain": "r≥2、r+1≤n 时 Σ_{j=0}^{r−1} C(n−j−2, r−2) = C(n−1,r−1) − C(n−r−1,r−1)，在 ℤ 中写以免 ℕ 截断。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_12": {
+   "id": "A3566.claim_12",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: finite bound for N-M in proof of Proposition 2.5",
+   "original": "N − M ≤ r\\binom{n-2}{r-2}.",
+   "plain": "同一假设下 N−M ≤ r·C(n−2,r−2)（在 ℤ 中）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_13": {
+   "id": "A3566.claim_13",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: binomial absorption identity",
+   "original": "(n−1)\\binom{n-2}{r-2} = (r−1)\\binom{n−1}{r−1}.",
+   "plain": "2≤r≤n 时 (n−1)·C(n−2,r−2) = (r−1)·C(n−1,r−1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_14": {
+   "id": "A3566.claim_14",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: factorial lower bound (r/e)^r <= r!",
+   "original": "\\left(\\frac{r}{e}\\right)^r ≤ r!（由 Proposition 2.2 的下界得）",
+   "plain": "对 r≥1，(r/e)^r ≤ r!。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_15": {
+   "id": "A3566.claim_15",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: sum of squares outside D (Lemma 3.1 core)",
+   "original": "Since \\sum_x α_x = r, it follows (by convexity) that \\sum_{x∈[n]\\setminus D} α_x^2 is at most r(\\log n)^{-2}.",
+   "plain": "一般形式：非负 α、有限 D 与 β 满足 x∉D 时 α x ≤ β，则 Σ_{x∉D} α_x² ≤ β·Σ_{x∉D} α_x。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3566.claim_16": {
+   "id": "A3566.claim_16",
+   "form": "A3566",
+   "paper": "1408.1288",
+   "user": "ff66ccff",
+   "label": "Proof step: double counting sum_x |A_x| = r|A| (Lemma 3.1 core)",
+   "original": "For a family A ⊂ [n]^(r) and each x ∈ [n], define α_x = |A_x|/N. Note that \\sum_{x=1}^{n} α_x = r.",
+   "plain": "若 A 中每个集合大小都是 r，则 Σ_x |A_x| = r·|A|。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3566,
+    "at": "2026-12-14T06:18:12Z",
+    "module": "Audit.A3566",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
