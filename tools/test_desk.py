@@ -672,6 +672,24 @@ class Mine(unittest.TestCase):
         # 过了自动关卡就是已公示，publish_at 在未来也不再等公示期
         self.assertIn(('A1.claim_3', 'published'), [(x.get('claim'), x['status']) for x in r['done']])
 
+    def test_disputed_in_resubmitted_form_is_superseded(self):
+        forms = {'A1': dict(id='A1', paper='p', user='Me', issue=1),
+                 'A2': dict(id='A2', paper='p', user='Me', issue=2, skipped=[dict(label='Lemma 4', why='原文不成立')])}
+        claims = {'A1.claim_1': dict(id='A1.claim_1', form='A1', paper='p', user='me', status='disputed', label='Theorem 1',
+                                     reviews=[dict(verdict='problem', note='旧版漏了前提')]),
+                  'A1.claim_3': dict(id='A1.claim_3', form='A1', paper='p', user='me', status='disputed', label='Lemma 9'),
+                  'A1.claim_4': dict(id='A1.claim_4', form='A1', paper='p', user='me', status='disputed', label='Lemma 4'),
+                  'A1.claim_2': dict(id='A1.claim_2', form='A1', paper='p', user='me', status='disputed',
+                                     appeal=dict(status='open', issue=7)),
+                  'A2.claim_1': dict(id='A2.claim_1', form='A2', paper='p', user='me', status='disputed', label='Theorem 1',
+                                     reviews=[dict(verdict='problem', note='新版还是漏了')])}
+        todo, waiting, done = desk.mine_rows(dict(forms=forms, claims=claims), {}, 'me')
+        # 新版重写了的（Theorem 1）或 skipped 里说明了的（Lemma 4）不用再改；新版没碰的（Lemma 9）照样是待办
+        self.assertEqual([x['claim'] for x in todo], ['A1.claim_3', 'A2.claim_1'])
+        self.assertEqual([(x['claim'], x['status']) for x in done], [('A1.claim_1', 'superseded'), ('A1.claim_4', 'superseded')])
+        self.assertEqual([(x['claim'], x['status']) for x in waiting], [('A1.claim_2', 'appealing')])   # 复审中的照旧等结果
+        self.assertTrue(done[0]['meaning'])
+
     def test_package_proofs_wait_for_independent_equivalence(self):
         forms = {f'A{i}': dict(id=f'A{i}', paper=paper, user='Me', issue=i, package=i > 1)
                  for i, paper in enumerate(['legacy', 'p', 'p', 'q'], 1)}

@@ -22,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).parent))
 import agents  # noqa: E402
 import ci  # noqa: E402
+import desk  # noqa: E402
 import lean_check  # noqa: E402
 
 STATE = 'lean.json'
@@ -1638,6 +1639,107 @@ def credits(s, mult=lambda paper: 1):
     return rows + out
 
 
+# 网页「我的进度」：五个阶段和每种情况的白话。判定用 desk.mine_rows（和 desk.py mine 同一份），这里只翻译成给外行看的话。
+# tone：todo 要你（你的 AI）处理 / wait 等审计台 AI 或别人 / good 证明成立 / problem Lean 确认的实质性问题 /
+# minor Lean 确认的笔误或轻微问题（AUDIT_STANDARD：不计入问题总数）/ neutral 结束但没有结论。L3 人工核实才算真人看过，文案要注明。
+PROGRESS_STAGES = ['写成 Lean', 'AI 审核写法', '证明或找反例', '独立核对', '完成']
+PROGRESS_KINDS = {
+    'pending': (1, 'wait', 'AI 正在审核 Lean 写法对不对（一般一小时内）'),
+    'disputed': (1, 'todo', 'AI 审核没通过，要按意见改好重交'),
+    'appealing': (1, 'wait', '申请了复审，等 AI 回复'),
+    'frozen': (2, 'todo', '写法通过了，下一步：证明它成立，或找反例推翻它'),
+    'stuck': (2, 'wait', '证不出来，已交给其他人和 AI 接力'),
+    'misformal_suspected': (3, 'todo', 'AI 认为 Lean 写法和原文意思不一样，要重写'),
+    'proved_wait': (3, 'wait', '已经证明成立，等独立的第二版核对后计分'),
+    'refuted_wait': (3, 'wait', '找到了反例，等独立的第二版核对'),
+    'confirmed_wait': (3, 'wait', '第二版核对通过，等最后的自动检查'),
+    'reported': (3, 'wait', '有人提了异议，等 AI 复核'),
+    'proved': (4, 'good', '证明成立'),
+    'published': (4, 'problem', 'Lean 确认的实质性问题，已公示（尚未人工核实）'),
+    'published_minor': (4, 'minor', 'Lean 确认只是笔误或轻微问题，已公示（尚未人工核实，不计入问题总数）'),
+    'confirmed': (4, 'neutral', '找到反例，但没进公示（新版论文已改正，或没过自动检查）'),
+    'done': (4, 'neutral', '已结束'),
+}
+PROGRESS_SKIP = ('retired', 'second', 'superseded')   # 作废的、被自己新版取代的旧版打回、审计台 AI 的第二版不算进个人进度
+
+
+def progress_kind(row, bucket):
+    st = row['status']
+    if bucket == 'waiting' and st in ('proved', 'refuted', 'confirmed'):
+        return 'reported' if st == 'confirmed' and str(row.get('message') or row.get('next') or '').startswith('有人提了异议') else st + '_wait'
+    if st == 'published' and row.get('severity') != '实质性':
+        return 'published_minor'
+    if st in PROGRESS_KINDS and bucket != 'waiting' or st in ('pending', 'appealing', 'stuck'):
+        return st
+    return 'done'
+
+
+def user_progress(s, leases, titles, credit_rows):
+    """data/progress.json：每个参与者的论文和命题走到哪一步。网页「我的审计」只读这份，不自己推导。"""
+    users = {}
+    for x in [*s.get('claims', {}).values(), *s.get('forms', {}).values(),
+              *(c for c in leases.values() if c.get('status') == 'claimed')]:
+        u = str(x.get('user') or '')
+        if u and u.lower() != AI_USER:
+            users.setdefault(u.lower(), u)
+    points = {}
+    for r in credit_rows:
+        if r.get('source') == 'AI4math':   # 早期贡献不计入总分（和 ci.board、desk.mine 一致）
+            continue
+        k = str(r.get('user', '')).lower()
+        points[k] = points.get(k, 0) + (r.get('points') or 0)
+    out = {}
+    for key, user in sorted(users.items()):
+        try:
+            todo, waiting, done = desk.mine_rows(s, leases, user)
+        except Exception as e:  # noqa: BLE001 一条坏记录不能拖垮所有机器人提交：跳过这个人，记一行日志
+            print(f'progress: 跳过 @{user}：{e!r}', file=sys.stderr)
+            continue
+        papers = {}
+        for bucket, rows in (('todo', todo), ('waiting', waiting), ('done', done)):
+            for r in rows:
+                pid = r['paper']
+                p = papers.setdefault(pid, dict(paper=pid, title=str(titles.get(pid) or '')[:160], rows=[]))
+                if r['status'] == 'incomplete':
+                    p['missing'] = [str(m)[:40] for m in (r.get('missing') or [])][:20]
+                    continue
+                if r['status'] == 'claimed':   # 领了还没交：按篇算，不算「结论」
+                    p['claimed'] = r.get('since') or ''
+                    continue
+                if r['status'] in PROGRESS_SKIP:
+                    continue
+                row = dict(id=r.get('claim') or pid, k=progress_kind(r, bucket))
+                if r.get('label'):
+                    row['label'] = str(r['label'])[:100]
+                if bucket == 'todo' and r.get('why'):
+                    row['why'] = str(r['why'])[:300]
+                if r.get('since'):
+                    row['since'] = r['since']
+                p['rows'].append(row)
+        plist = []
+        for p in papers.values():
+            if not p['rows'] and not p.get('missing') and 'claimed' not in p:
+                continue
+            tones = [PROGRESS_KINDS[r['k']][1] for r in p['rows']]
+            p['stages'] = [sum(PROGRESS_KINDS[r['k']][0] == i for r in p['rows']) for i in range(len(PROGRESS_STAGES))]
+            p['todo'], p['wait'] = tones.count('todo'), tones.count('wait')
+            p['done'] = len(tones) - p['todo'] - p['wait']
+            p['rows'].sort(key=lambda r: (('todo', 'wait').index(PROGRESS_KINDS[r['k']][1])
+                                          if PROGRESS_KINDS[r['k']][1] in ('todo', 'wait') else 2, PROGRESS_KINDS[r['k']][0], r['id']))
+            plist.append(p)
+        if not plist:
+            continue
+        plist.sort(key=lambda p: p['paper'], reverse=True)   # 新论文在前；再按要不要你处理分组（稳定排序）
+        for p in plist:   # 这篇要不要你（你的 AI）动手：有待办的结论、缺主结论没写、或领了还没交
+            p['act'] = bool(p['todo'] or p.get('missing') or 'claimed' in p)
+        plist.sort(key=lambda p: 0 if p['act'] else 1 if p['wait'] else 2)
+        tot = {k: sum(p[k] for p in plist) for k in ('todo', 'wait', 'done')}
+        out[key] = dict(user=user, points=round(points.get(key, 0), 2), **tot,
+                        act_papers=sum(p['act'] for p in plist), claimed=sum('claimed' in p for p in plist), papers=plist)
+    return dict(schema=1, stages=PROGRESS_STAGES,
+                kinds={k: dict(stage=a, tone=b, say=c) for k, (a, b, c) in PROGRESS_KINDS.items()}, users=out)
+
+
 def sync(s):
     """把 desk 来源的 Lean 分写进 data/lean_credits.json，重算贡献榜。"""
     cites = {t['id']: t.get('citations') for t in ci.load('tasks.json', []) + ci.load('papers.json', [])}
@@ -1652,6 +1754,14 @@ def sync(s):
     ci.save('lean_queue.json', queue)
     ci.save('claims.json', ci.mark_leads(ci.load('claims.json', {}), queue))
     ci.save('leaderboard.json', ci.board(ci.load('submissions.json', []), ci.load('tasks.json', [])))
+    save_progress(s, keep + rows)
+
+
+def save_progress(s, credit_rows=None):
+    """写 data/progress.json。sync 时写；领取论文（ci.claim）不走 sync，也单独调一次，新领的论文马上出现在进度里。"""
+    titles = {t['id']: t.get('title') for t in ci.load('papers.json', []) + ci.load('tasks.json', []) if t.get('id')}
+    credit_rows = ci.load('lean_credits.json', []) if credit_rows is None else credit_rows
+    ci.save('progress.json', user_progress(s, ci.load('claims.json', {}), titles, credit_rows))
 
 
 if __name__ == '__main__':

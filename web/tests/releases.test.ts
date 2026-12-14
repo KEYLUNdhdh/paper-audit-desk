@@ -50,6 +50,17 @@ describe('公开仓库数据同步', () => {
     }
   })
 
+  it('「我的进度」数据可以缺省；有了就同步，格式不对就拒收', async () => {
+    expect(allowedPath('data/progress.json')).toBe(true)
+    const progress = JSON.stringify({ schema: 1, stages: ['写成 Lean'], kinds: {}, users: {} })
+    await github({ [overview]: summary(second) })   // main 上还没有 progress.json：照常同步
+    expect((await nextRelease(initial(), second)).files['data/progress.json']).toBeUndefined()
+    await github({ [overview]: summary(second), 'data/progress.json': progress })
+    expect((await nextRelease(initial(), second)).files['data/progress.json']).toBe(progress)
+    await github({ [overview]: summary(second), 'data/progress.json': '[]' })
+    await expect(nextRelease(initial(), second)).rejects.toThrow()
+  })
+
   it('同一提交只查询分支，不重复下载论文文件和目录', async () => {
     const current = { ...initial(), revision }
     const requests = await github({})

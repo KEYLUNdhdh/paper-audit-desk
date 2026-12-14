@@ -497,9 +497,8 @@ def todo(argv, user=None):
     print('\n其余时候：python3 desk.py tasks 领一篇新论文。')
 
 
-def mine(user):
-    """我的领取、形式化和命题：现在什么状态、下一步做什么。--json 给 Agent。"""
-    lean, leases = get('lean.json'), get('claims.json')
+def mine_rows(lean, leases, user):
+    """mine 的判定（纯函数）：返回 (todo, waiting, done) 三组行。网页进度（lean_desk.user_progress）也用这一份。"""
     claims, forms = lean.get('claims', {}), lean.get('forms', {})
     u = user.lower()
     todo_items, waiting, done = [], [], []
@@ -529,6 +528,15 @@ def mine(user):
                                next=f'python3 desk.py prompt {pid} --json',
                                message=f'补全 {"、".join(still[:10])} 后重新 formalise，写不出的在 skipped 写明原因。'
                                        '已过审的命题照常有效，未覆盖结论也已向所有人开放接力。'))
+    labels = {}   # 每份形式化写了哪些结论
+    for c in claims.values():
+        labels.setdefault(c.get('form'), []).append(c.get('label'))
+
+    def redone(c):
+        new = latest.get(c['paper']) or {}
+        done_labels = labels.get(new.get('id'), []) + [x.get('label') for x in new.get('skipped') or [] if isinstance(x, dict)]
+        return any(_same_label(c.get('label'), x) for x in done_labels)
+
     for c in sorted(claims.values(), key=lambda c: c['id']):
         if c.get('user', '').lower() != u:
             continue
@@ -541,6 +549,11 @@ def mine(user):
             if (c.get('appeal') or {}).get('status') == 'open':
                 row.update(status='appealing', issue=c['appeal'].get('issue'), next='python3 desk.py mine --json')
                 waiting.append(row)
+                continue
+            if c.get('form') in forms and form is not latest.get(c['paper']) and redone(c):
+                # 这篇论文后来又交过新版，新版重写了这条或在 skipped 里说明了：旧版的打回不再算待办
+                row.update(status='superseded', message=f'新版已重写这条，不用再改；新版状态见本清单里 {c["paper"]} 的其他条目')
+                done.append(row)
                 continue
             row['next'] = f'python3 desk.py prompt {c["paper"]} --json'
             row['message'] = ('照 why 改好后重新 formalise。' +
@@ -603,6 +616,13 @@ def mine(user):
             done.append(row)
     for r in todo_items + waiting + done:
         r['meaning'] = CLAIM_STATUS.get(r['status'], '')
+    return todo_items, waiting, done
+
+
+def mine(user):
+    """我的领取、形式化和命题：现在什么状态、下一步做什么。--json 给 Agent。"""
+    u = user.lower()
+    todo_items, waiting, done = mine_rows(get('lean.json'), get('claims.json'), user)
     # 和 ci.board 一致：AI4math 导入的早期贡献单列，不计入榜单总分。
     points = early_points = 0
     for credit in get('lean_credits.json'):
@@ -699,6 +719,7 @@ CLAIM_STATUS = {
     # 下面这些只出现在 mine 里
     'claimed': '论文领到了，等你交形式化',
     'incomplete': '形式化还缺几条结论没写',
+    'superseded': '旧版里审核没通过的命题，你后来重交的新版已经重写了这条（或在 skipped 里说明了），不用再改',
     'appealing': '复审申请已受理，等审计台 AI 回复',
     'stuck': '你记过证不出，等审计台 AI 找反例',
     'misformal_suspected': '两家模型都认为原来的 Lean 写法和原文不符，照 why 改好后重新 formalise；有异议可用 misformal 说明',

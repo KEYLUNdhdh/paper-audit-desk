@@ -847,6 +847,11 @@ def claim():
     if leads:
         claims[pid]['lead_for'] = leads
     save('claims.json', claims)
+    try:   # 网页「我的进度」：新领的论文马上出现（失败不影响领取，下次 sync 会补上）
+        import lean_desk
+        lean_desk.save_progress(lean)
+    except Exception as e:  # noqa: BLE001
+        print(f'progress.json 没写成：{e!r}', file=sys.stderr)
     labels = [f"{x['label']}（参与者标注：{x['severity']}）" for x in leads] + [l for l in check if not any(same(l, x['label']) for x in leads)]
     extra = ''
     if labels:

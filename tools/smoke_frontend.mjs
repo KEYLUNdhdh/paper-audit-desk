@@ -731,6 +731,15 @@ const USER_STATE = `(() => {
   })) : [];
   const partsLine = profile ? Array.from(profile.querySelectorAll('p')).map(p => flat(p.textContent)).find(t => t.startsWith('得分构成') || t.startsWith('还没有 Lean 得分')) || '' : '';
   const doing = Array.from(document.querySelectorAll('#doing [data-doing-row]'));
+  const prog = document.querySelector('#progress [data-my-progress]');
+  const progress = {
+    section: !!document.getElementById('progress'),
+    user: prog ? prog.getAttribute('data-my-progress') || '' : '',
+    text: flat(document.getElementById('progress')?.textContent).slice(0, 400),
+    tiles: prog ? Array.from(prog.querySelectorAll('.mp-tile-value')).map(el => flat(el.textContent)) : [],
+    stations: prog ? Array.from(prog.querySelectorAll('.mp-pipeline .mp-node')).map(el => flat(el.textContent)) : [],
+    papers: prog ? Array.from(prog.querySelectorAll('[data-progress-paper]')).map(el => el.getAttribute('data-progress-paper')) : [],
+  };
   const dialog = document.querySelector('dialog.dialog-panel[open]');
   const dialogNav = dialog ? dialog.querySelector('[role="navigation"]') : null;
   return {
@@ -751,6 +760,7 @@ const USER_STATE = `(() => {
     peopleEmpty: !!Array.from(document.querySelectorAll('#people p')).find(p => flat(p.textContent).includes('没有匹配的用户')),
     readouts,
     partsLine,
+    progress,
     hasHeatSection: !!document.getElementById('heat'),
     heatHeader: flat(document.querySelector('#heat-title')?.closest('section')?.firstElementChild?.textContent),
     heat: heat ? {
@@ -2449,6 +2459,32 @@ async function suiteUser() {
         && selected.partsLine.replace('得分构成：', '').split('·').filter(s => s.trim()).length === expected.userPartCount
       : selected.partsLine.startsWith('还没有 Lean 得分'),
     { line: selected.partsLine.slice(0, 200), expectedParts: expected.userPartCount });
+  {
+    // 「我的进度」只显示 data/progress.json：三块条数、五站条数、论文顺序都直接等于 JSON（不在这里重推规则）。
+    const prog = existsSync(join(ROOT, 'data', 'progress.json')) ? readData('progress') : null;
+    const mine = prog && prog.users ? prog.users[expected.userName.toLowerCase()] : null;
+    const p = await waitFor('用户页「进度」区块渲染', async () => {
+      const s = (await evaluate(USER_STATE)).progress;
+      return s.section && (s.user || s.text.includes('还没有交过论文') || s.text.includes('进度数据还在生成')) ? s : null;
+    }, 10000);
+    if (!prog) {
+      check('没有 data/progress.json 时「进度」区块提示数据还在生成', p.text.includes('进度数据还在生成'), p);
+    } else if (!mine) {
+      check('progress.json 里没有这个人时「进度」区块说还没交过论文', p.text.includes('还没有交过论文'), p);
+    } else {
+      const fmt = n => Number(n).toLocaleString('en-US');
+      const stations = prog.stages.map((_, i) => i === 0 ? mine.claimed : mine.papers.reduce((n, x) => n + (x.stages[i] || 0), 0));
+      check('「进度」三块读数 = progress.json 的 todo / wait / done',
+        p.user.toLowerCase() === expected.userName.toLowerCase()
+          && p.tiles.join('|') === [mine.todo, mine.wait, mine.done].map(fmt).join('|'),
+        { tiles: p.tiles, expected: [mine.todo, mine.wait, mine.done] });
+      check('「进度」五站：第 1 站 = 领了没交的篇数，其余 = 各篇 stages 之和',
+        p.stations.join('|') === stations.map(fmt).join('|'), { stations: p.stations, expected: stations });
+      check('「进度」论文列表按 progress.json 顺序，先显示前 10 篇',
+        p.papers.join('|') === mine.papers.slice(0, 10).map(x => x.paper).join('|'),
+        { shown: p.papers, expected: mine.papers.slice(0, 10).map(x => x.paper) });
+    }
+  }
 
   check('热力图是 53 周窗口的格子（≥ 360 格）',
     selected.heat !== null && selected.heat.cells === heat.cells && selected.heat.cells >= 360,
