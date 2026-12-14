@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
-namespace Audit.A3748s31
+namespace Audit.A3759s31
 
 def SuppFin {k : ℕ} {F : Type*} [Zero F] [DecidableEq F] (v : Fin k → F) : Finset (Fin k) :=
   Finset.univ.filter fun i => v i ≠ 0
@@ -39,4 +39,4 @@ def claim_1 : Prop :=
             (∀ I' ⊆ I, I.card ≤ I'.card → (GammaJFin E J I').card > I'.card) ∧
             S = (J.biUnion fun j => GammaFin E j) \ I
 
-end Audit.A3748s31
+end Audit.A3759s31

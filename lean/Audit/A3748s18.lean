@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
-namespace Audit.A3713s41
+namespace Audit.A3748s18
 
 def suppFinset {n : ℕ} {F : Type*} [Field F] [DecidableEq F] (v : Fin n → F) : Finset (Fin n) :=
   Finset.univ.filter fun i => v i ≠ 0
@@ -28,4 +28,4 @@ def claim_1 : Prop :=
       ((∃ T : Finset (Fin n), isInfoSet G T ∧ S ⊆ T) ↔ columnsIndependent G S) ∧
       (isKCore L S ↔ columnsIndependent G S)
 
-end Audit.A3713s41
+end Audit.A3748s18

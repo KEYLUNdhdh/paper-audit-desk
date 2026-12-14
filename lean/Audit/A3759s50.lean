@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
-namespace Audit.A3748s50
+namespace Audit.A3759s50
 
 def has_loc_at_most (F : Type*) [Field F] (n k : ℕ)
     (pts : Fin n → (Fin k → F)) (i : Fin n) (r : ℕ) : Prop :=
@@ -35,4 +35,4 @@ def claim_1 : Prop :=
       has_dist F (k' + (n - k)) k' d pts' ∧
       has_info_loc F (k' + (n - k)) k' r pts'
 
-end Audit.A3748s50
+end Audit.A3759s50
