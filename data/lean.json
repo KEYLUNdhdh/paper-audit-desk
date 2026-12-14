@@ -67114,6 +67114,67 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A3370.claim_10"
+  },
+  "A3464": {
+   "id": "A3464",
+   "paper": "1010.2955",
+   "user": "Zinczinc67",
+   "issue": 3464,
+   "at": "2026-12-14T01:52:14Z",
+   "version": "v6",
+   "skipped": [
+    {
+     "label": "Theorem 4.1",
+     "why": "结论中的目标函数是核范数 ‖Z‖_*，最优解写成 Moore-Penrose 伪逆 A†X。Mathlib 4.36 没有矩阵核范数、没有伪逆 API，也没有把任意实矩阵写成 skinny SVD 并推出闭式最优解的现成理论；仅写无核范数的弱化优化命题会改变原意。"
+    },
+    {
+     "label": "Corollary 4.1",
+     "why": "需要 Theorem 4.1 的闭式最优解 A†X 与实际可行性，证明 rank(A†X)=rank(X) 并用核范数最优性推出秩最小。Mathlib 缺少矩阵核范数与伪逆，无法忠实表达其最小化前提，故整条跳过。"
+    },
+    {
+     "label": "Theorem 4.2",
+     "why": "需要核范数、子空间独立的直和定义、按样本成员重排后的分块对角矩阵，以及附录中缺失的核范数分块下界。Mathlib 没有核范数也没有该分块不等式；把分块对角改成某个固定分块写法会改变印刷结论。"
+    },
+    {
+     "label": "Theorem 4.3",
+     "why": "需要任意 (Z*,E*) 是含核范数目标的最优解，并由 Theorem 4.1 的 A†(X-E*) 闭式推出 Z* 属于 A 的行空间。Mathlib 没有核范数与伪逆，无法写出同样的最小化前提与证明。"
+    },
+    {
+     "label": "Theorem 5.1",
+     "why": "需要任意实矩阵的 skinny SVD UΣV^T 及核范数最小化唯一解 VV^T；Mathlib 虽有线性映射的奇异值序列，但没有任意实矩阵的 skinny SVD 分解与行空间投影 VV^T 的 API，也没有核范数最小化的唯一性结论。"
+    },
+    {
+     "label": "Theorem 5.2",
+     "why": "存在性阈值 γ* 依赖论文未给出的 incoherence 与 extrinsic rank 条件，证明引用外部文献且没有在本论文中展开；同时印刷版使用谱范数 ‖X‖、核范数最小化和列支撑恢复。Mathlib 缺少相应矩阵范数与恢复理论，无法忠实实例化 γ* 或证明任何情形。"
+    },
+    {
+     "label": "Theorem 5.3",
+     "why": "结论虽只含 Frobenius 范数和秩，但前提是 (Z*,E*) 最小化核范数加 ℓ₂,₁ 目标，证明还需要 ‖V₀V₀ᵀ‖_* = r₀ 与核范数控制 Frobenius 范数。Mathlib 没有核范数和该 SVD 投影恒等式，无法复现论文证明。"
+    },
+    {
+     "label": "Appendix Lemma 5.4 (lemma:basic)",
+     "why": "结论是核范数在左右乘列正交矩阵 U,V 下不变：‖M‖_* = ‖UMVᵀ‖_*。Mathlib 没有核范数定义与酉不变性定理；用其他范数代替会改变结论。"
+    },
+    {
+     "label": "Appendix Lemma 5.5 (lemma:abcd:0condition)",
+     "why": "结论是分块矩阵核范数大于等于左上块核范数且等号当且仅当其余三块为零。Mathlib 没有核范数和该分块等号条件，无法忠实写出命题或照论文证明。"
+    },
+    {
+     "label": "Appendix Lemma 5.6 (lemma:unique:nonoise)",
+     "why": "结论是约束 UᵀZV=M 下核范数最小化有唯一解 UMVᵀ。需要 Lemma 5.4、5.5 和核范数；Mathlib 均缺失，跳过而不是写弱化版本。"
+    },
+    {
+     "label": "Appendix Lemma 5.7 (lemma:abcd)",
+     "why": "结论是分块矩阵核范数不小于两个对角块核范数之和。Mathlib 没有核范数，也没有把奇异值与分块矩阵联系起来的可用定理，无法忠实形式化。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -411174,6 +411235,34 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3464.claim_1": {
+   "id": "A3464.claim_1",
+   "form": "A3464",
+   "paper": "1010.2955",
+   "user": "Zinczinc67",
+   "label": "Lemma 4.1",
+   "original": "Let $Q$ be a given matrix. If the optimal solution to $\\min_{W} \\alpha||W||_{2,1} + \\frac{1}{2}||W-Q||_F^2$ is $W^*$, then the $i$-th column of $W^*$ is $[W^*]_{:,i} = \\frac{||Q_{:,i}||_2-\\alpha}{||Q_{:,i}||_2}Q_{:,i}$ if $||Q_{:,i}||_2 > \\alpha$, and $0$ otherwise.",
+   "plain": "α 是式 (8) 的正则化系数，按上下文取正数。W 与 Q 是任意有限行列的实矩阵；每列视作欧氏空间的向量，l21 是各列欧氏范数之和，fsq 是各列欧氏范数平方之和，等于 Frobenius 范数平方。若 Wstar 使 α·l21(W)+1/2·fsq(W-Q) 取到全局最小值，则每一列 j 都等于软阈值公式：列范数大于 α 时按系数 (范数-α)/范数 缩放 Q 的对应列，否则为零列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3464,
+    "at": "2026-12-14T01:52:14Z",
+    "module": "Audit.A3464",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
   }
  }
 }
