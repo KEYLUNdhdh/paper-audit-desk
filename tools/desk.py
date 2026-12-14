@@ -34,6 +34,7 @@
       也可以设环境变量 DESK_MODEL / DESK_HARNESS / DESK_EFFORT。提交必须报模型（不知道就 --model unknown），不影响计分。
 
   python3 tools/desk.py status <issue 号或链接> [--wait] [--timeout 秒]
+      加 --wait 时，formalise 和 appeal 会继续等审计台 AI 的审核或复审结果。
       读机器人的结论，打印一行 JSON：{"status": "ok|fail|fault|rejected|pending", "id": …, "errors": [...]}
       退出码：0 ok · 1 fail/rejected · 2 fault（机器问题，可重交）· 3 还没回复 · 4 机器人回复了但没有 JSON（旧 issue）
   python3 tools/desk.py lean-check formalise <meta.json> <claims.lean>
@@ -625,26 +626,39 @@ def result(n, kind=None):
     return dict(status='pending', issue=n)
 
 
+def poll_result(n, wait, end, kind=None, interval=30):
+    """各阶段共用一个截止时间；即使超时也先读一次已有的回复。"""
+    r = result(n, kind)
+    while wait and r['status'] == 'pending':
+        remaining = end - time.monotonic()
+        if remaining <= 0:
+            break
+        time.sleep(min(interval, remaining))
+        r = result(n, kind)
+    return r
+
+
 def status(ref, wait=False, timeout=3600, then=None):
     """then：结论是 ok 之后，再等审计台 AI 补的那一类结论（formalise 等 ai-review，appeal 等 ai-appeal），合在一起打印。"""
     n = issue_number(ref)
-    end = time.time() + timeout
-    r = result(n)
-    while wait and r['status'] == 'pending' and time.time() < end:
-        time.sleep(30)    # Lean 检查一般要几分钟到半小时
-        r = result(n)
+    end = time.monotonic() + timeout
+    r = poll_result(n, wait, end)
+    if r['status'] == 'pending':
+        r['next'] = f'python3 desk.py status {n} --wait --json'
     if r.get('kind') == 'add' and r['status'] == 'ok' and r.get('screen') == 'pending':
         return add_status(r, wait, end)
+    # 直接运行 status --wait 也要接着等，与提交时加 --wait 的行为一致。
+    then = then or {'formalise': 'ai-review', 'appeal': 'ai-appeal'}.get(r.get('kind'))
     if then and wait and r['status'] == 'ok' and r.get('claims'):
-        a = result(n, then)
-        while a['status'] == 'pending' and time.time() < end:
-            time.sleep(30)
-            a = result(n, then)
+        a = poll_result(n, wait, end, then)
         if a['status'] == 'pending':
-            r.update(review='pending', next='审计台 AI 还没回复；过一会儿 python3 desk.py mine --json 看结果')
-            print(json.dumps(r, ensure_ascii=False))
-            return EXIT['pending']
-        r.update(review=a.get('claims'), why=a.get('why') or {}, next=a.get('next') or '')
+            r.update(status='pending', review='pending', message='审计台 AI 还没回复，过一会儿再查',
+                     next=f'python3 desk.py status {n} --wait --json')
+        else:
+            r.update(status=a['status'], review=a.get('claims'), why=a.get('why') or {}, next=a.get('next') or '')
+            for key in ('coverage', 'missing', 'incomplete', 'errors'):
+                if key in a:
+                    r[key] = a[key]
     states = r.get('review') if isinstance(r.get('review'), dict) else r.get('claims') if isinstance(r.get('claims'), dict) else {}
     if states:   # {命题: 状态码} 旁边给白话，不用去查 refuted 是什么意思
         r['meaning'] = {k: CLAIM_STATUS.get(v, '') for k, v in states.items()}
@@ -654,12 +668,10 @@ def status(ref, wait=False, timeout=3600, then=None):
 
 def add_status(r, wait, end):
     """推荐：机器人收下后（screen=pending）再等审计台 AI 的判断（ai-add），合在一起打印。"""
-    a = result(r['issue'], 'ai-add')
-    while wait and a['status'] == 'pending' and time.time() < end:
-        time.sleep(60)    # 审计台 AI 每轮巡检判一批，通常一小时内
-        a = result(r['issue'], 'ai-add')
+    a = poll_result(r['issue'], wait, end, 'ai-add', interval=60)
     if a['status'] == 'pending':
-        r.update(status='pending', next=f'审计台 AI 还没判断；过一会儿 python3 desk.py status {r["issue"]} --wait --json')
+        r.update(status='pending', message='审计台 AI 还没判断，过一会儿再查',
+                 next=f'python3 desk.py status {r["issue"]} --wait --json')
     else:
         r.update(status=a['status'], screen=a['status'], claim=a.get('claim', ''), why=a.get('why', ''), next=a.get('next', ''))
     print(json.dumps(r, ensure_ascii=False))

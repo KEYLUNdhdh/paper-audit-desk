@@ -479,6 +479,52 @@ class Pair(unittest.TestCase):
 
 
 class WaitForReview(unittest.TestCase):
+    def test_status_wait_resumes_review_after_submitting_without_wait(self):
+        for kind, followup in [('formalise', 'ai-review'), ('appeal', 'ai-appeal')]:
+            with self.subTest(kind=kind):
+                first = dict(kind=kind, status='ok', claims=['A42.claim_1'])
+                final = dict(kind=followup, status='ok', claims={'A42.claim_1': 'frozen'})
+                buf = io.StringIO()
+                with mock.patch.object(desk, 'result', side_effect=[first, final]) as read, redirect_stdout(buf):
+                    code = desk.status('42', wait=True, timeout=0)
+                self.assertEqual(read.call_args, mock.call(42, followup))
+                self.assertEqual((code, json.loads(buf.getvalue())['review']), (0, final['claims']))
+
+    def test_status_skips_followup_without_wait_or_without_claims(self):
+        for wait, claims in [(False, ['A42.claim_1']), (True, [])]:
+            first = dict(kind='formalise', status='ok', claims=claims)
+            with mock.patch.object(desk, 'result', return_value=first) as read, redirect_stdout(io.StringIO()):
+                self.assertEqual(desk.status('42', wait=wait, timeout=0), 0)
+            read.assert_called_once()
+
+    def test_wait_uses_final_review_status_and_keeps_coverage(self):
+        first = dict(kind='formalise', status='ok', id='A42', claims=['A42.claim_1'])
+        review = dict(kind='ai-review', status='fail', incomplete=True, coverage=0.5, missing=['Theorem 2'],
+                      claims={'A42.claim_1': 'disputed'}, why={'A42.claim_1': '覆盖不全'}, next='补齐后重交')
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'result', side_effect=[first, review]), redirect_stdout(buf):
+            code = desk.status('42', wait=True, timeout=0, then='ai-review')
+        r = json.loads(buf.getvalue())
+        self.assertEqual((code, r['status'], r['id'], r['claims']), (1, 'fail', 'A42', ['A42.claim_1']))
+        self.assertEqual((r['review'], r['why']), (review['claims'], review['why']))
+        self.assertEqual((r['incomplete'], r['coverage'], r['missing']), (True, 0.5, ['Theorem 2']))
+
+    def test_short_timeout_limits_sleep_in_each_wait_phase(self):
+        for first, then in [(None, None), (dict(status='ok', claims=['A42.claim_1']), 'ai-appeal'),
+                            (dict(kind='add', issue=42, status='ok', screen='pending'), None)]:
+            with self.subTest(then=then, first=first):
+                pending = dict(status='pending', issue=42)
+                replies = ([first] if first else []) + [pending, pending]
+                buf = io.StringIO()
+                with mock.patch.object(desk, 'result', side_effect=replies), \
+                        mock.patch.object(desk.time, 'monotonic', side_effect=[0, 1, 3]), \
+                        mock.patch.object(desk.time, 'sleep') as sleep, redirect_stdout(buf):
+                    code = desk.status('42', wait=True, timeout=3, then=then)
+                sleep.assert_called_once_with(2)
+                r = json.loads(buf.getvalue())
+                self.assertEqual((code, r['status']), (3, 'pending'))
+                self.assertTrue(r['next'].startswith('python3 desk.py '))
+
     def test_formalise_wait_returns_ai_review(self):
         body = ('x\n\n---\n\n**审计台机器人**：形式化通过\n\n'
                 '<!-- desk-result {"kind": "formalise", "status": "ok", "id": "A42", "claims": ["A42.claim_1", "A42.claim_2"]} -->')
@@ -494,7 +540,8 @@ class WaitForReview(unittest.TestCase):
         with mock.patch.object(desk.subprocess, 'run', fake_run(comments(), graphql=issue_body(body, 'github-actions'))), \
                 redirect_stdout(buf):
             code = desk.status('42', wait=True, timeout=0, then='ai-review')
-        self.assertEqual((code, json.loads(buf.getvalue())['review']), (3, 'pending'))
+        r = json.loads(buf.getvalue())
+        self.assertEqual((code, r['status'], r['review']), (3, 'pending', 'pending'))
 
 
 if __name__ == '__main__':
