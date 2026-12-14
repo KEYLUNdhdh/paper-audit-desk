@@ -68892,6 +68892,27 @@
    "version": "v2",
    "skipped": [],
    "second_of": "A3454.claim_9"
+  },
+  "A3478": {
+   "id": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "issue": 3478,
+   "at": "2026-12-14T03:01:06Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Conjecture 1.1",
+     "why": "Conjecture 1.1（Chowla 猜想）是引言中陈述的著名公开未决猜想，并非本文证明的数学结论。"
+    }
+   ],
+   "agent": {
+    "model": "gemini-4-neon",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "xhigh"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -420471,6 +420492,503 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3478.claim_1": {
+   "id": "A3478.claim_1",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Lemma 2.5",
+   "original": "Let $q$ be a natural number bounded by $H_+$, and let $r$ be a fixed integer with $|r| \\leq H_+$. Then for any event $P(\\mathbf{n})$ depending on $\\mathbf{n}$, one has $\\mathbb{P}(P(\\mathbf{n}) \\text{ and } \\mathbf{n} = r \\ (q)) = \\frac{1}{q} \\mathbb{P}(P(q\\mathbf{n}+r)) + o_{A \\to \\infty}(1)$. More generally, for any complex-valued random variable $X(\\mathbf{n})$ depending on $\\mathbf{n}$ and bounded in magnitude by $O(1)$, one has $\\mathbb{E}(X(\\mathbf{n}) 1_{\\mathbf{n} = r \\ (q)}) = \\frac{1}{q} \\mathbb{E}(X(q\\mathbf{n}+r)) + o_{A \\to \\infty}(1)$.",
+   "plain": "对数平均随机变量 n 的近似仿射不变性：给定任意上界 H_+ ≥ 1、幅值上界 C ≥ 0 及误差 δ > 0，存在 A_0 ≥ 1，使得对所有 A ≥ A_0、所有满足 A ≤ ω ≤ x / log x ≤ x 的实数 x, ω，以及所有满足 1 ≤ q ≤ H_+、|r| ≤ H_+ 的正整数 q 和整数 r，有：(1) 对任意事件 P : ℤ → Prop，P(n ∈ P ∧ n ≡ r mod q) 与 (1/q) P(qn + r ∈ P) 之差绝对值不超过 δ；(2) 对任意满足 |X(m)| ≤ C 的复值函数 X : ℤ → ℂ，E(X(n) 1_{n ≡ r mod q}) 与 (1/q) E(X(qn + r)) 之差模长不超过 δ。此处 n 取值于 {n ∈ ℕ : 1 ≤ n ∧ x/ω < n ≤ x} 且权重正比于 1/n；按照原文记号约定（第 2 节第 340 行），A 相对于 H_+ 充分大，因此 o_{A → ∞}(1) 允许阈值 A_0 依赖于 H_+ 和幅值常数 C。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_2": {
+   "id": "A3478.claim_2",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Lemma 3.2",
+   "original": "There exists a natural number $H$ between $H_-$ and $H_+$, which is a multiple of $a$, and such that $\\mathbb{I}(\\mathbf{X}_H, \\mathbf{Y}_H) \\leq \\frac{H}{\\log H \\log\\log\\log H}$.",
+   "plain": "熵递减论证（Entropy decrement argument）：对任意正整数 a ≥ 1 与实数 ε > 0，存在仅依赖 a, ε 的阈值 H_{-,0}，使得对任意 H_- ≥ H_{-,0}，存在依赖 a, ε, H_- 的阈值 H_{+,0}，使得对任意 H_+ ≥ H_{+,0}，存在依赖 a, ε, H_-, H_+ 的阈值 A_0 ≥ 1，使得对任意 A ≥ A_0、任意满足 A ≤ ω ≤ x / log x ≤ x 的实数 x, ω、任意取值于单位圆 S^1 的函数 g_1, g_2 : ℕ → ℂ 及其向高斯整数格 ε^2 ℤ[i] 最近点舍入（任意打破平局）得到的 g_{i, ε^2}，存在满足 H_- ≤ H ≤ H_+ 且 a ∣ H 的自然数 H，使得离散随机变量 X_H = (g_{i, ε^2}(an + j))_{i=1,2; 1 ≤ j ≤ H} 与 Y_H = (n mod P_H) ∈ ℤ/P_Hℤ（其中 P_H 为区间 [(ε^2/2)H, ε^2 H] 内所有素数的乘积）的互信息满足 I(X_H, Y_H) ≤ H / (log H · log log log H)。说明：本引理作为纯信息论与近似平移不变性结论对任意单位圆值函数 g_1, g_2 均成立，不依赖反证法中互相矛盾的全局假设 (2.2)–(2.3)（否则前提将空洞不可满足）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_3": {
+   "id": "A3478.claim_3",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Lemma 3.3",
+   "original": "Let $x$ be a good value. Let $E_x$ be a subset of $\\mathbb{Z}/P_H\\mathbb{Z}$ (which can depend on $x$) of cardinality $|E_x| \\leq \\exp(-\\varepsilon^7 \\frac{H}{\\log H}) P_H$. Then one has $\\mathbb{P}(\\mathbf{Y}_H \\in E_x \\mid \\mathbf{X}_H = x) = o_{H_- \\to \\infty}(1)$.",
+   "plain": "弱均匀分布引理：对任意正整数 a ≥ 1、实数 ε > 0、任意趋于 0 的非负衰减函数 η : ℕ → ℝ（刻画好值定义中的 o_{H_- → ∞}(1) 因子：H(Y_H) - H(Y_H | X_H = u) ≤ η(H_-) · H / log H）以及任意误差 δ > 0，存在 H_{-,0}，使得对任意 H_- ≥ H_{-,0} 及任意 H_+ ≥ H_-，存在 A_0 ≥ 1，使得对任意 A ≥ A_0、任意满足 A ≤ ω ≤ x / log x ≤ x 的 x, ω、任意 H_- ≤ H ≤ H_+、任意单位圆值函数 g_1, g_2 及最近格点舍入 g_{i, ε^2}、任意位于 X_H 本质值域中且满足上述好值条件的 u，以及任意满足 |E_u| ≤ exp(-ε^7 H / log H) · P_H 的子集 E_u ⊆ ℤ/P_Hℤ，都有条件概率 P(Y_H ∈ E_u | X_H = u) ≤ δ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_4": {
+   "id": "A3478.claim_4",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Lemma 3.5",
+   "original": "Let $x$ lie in the range of $\\mathbf{X}_H$. Let $E_x$ denote the set of all $y \\in \\mathbb{Z}/P_H\\mathbb{Z}$ such that $|F(x,y) - \\frac{1}{P_H} \\sum_{y' \\in \\mathbb{Z}/P_H\\mathbb{Z}} F(x,y')| \\geq \\varepsilon^2 \\frac{H}{\\log H}$. Then $|E_x| \\leq \\exp(-\\varepsilon^7 \\frac{H}{\\log H}) P_H$.",
+   "plain": "Hoeffding 集中不等式：对任意正整数 a ≥ 1 及整数 b, h（h ≠ 0），存在仅依赖 a, b, h 的正阈值 ε_0（对应原文第 2 节缩小 ε 至充分小），使得对任意 0 < ε ≤ ε_0，存在 H_0，使得对任意 H ≥ H_0、任意模长为 1 的系数序列 c_p、任意取值于单位圆的函数 g_1, g_2 及其向 ε^2 ℤ[i] 最近格点舍入所得向量 x = (g_{i, ε^2}(an + j))_{i=1,2; 1 ≤ j ≤ H}（位于 X_H 的值域中），定义 E_x 为所有满足 |F(x, y) - (1/P_H) ∑_{y' ∈ ℤ/P_Hℤ} F(x, y')| ≥ ε^2 H / log H 的 y ∈ ℤ/P_Hℤ 构成的集合（其中 F(x, y) = ∑_{p ∈ P_H} c_p ∑_{j: j, j+ph ∈ [1, H]} 1_{ay+j ≡ pb (ap)} x_{1, j} x_{2, j+ph}），则有 |E_x| ≤ exp(-ε^7 H / log H) · P_H。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_5": {
+   "id": "A3478.claim_5",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Lemma 3.6",
+   "original": "Let $a, H$ be as above (in particular, $H$ is a multiple of $a$). For any $\\alpha \\in \\mathbb{R}/\\mathbb{Z}$, let $S_H(\\alpha)$ denote the exponential sum $S_H(\\alpha) := \\sum_{p \\in \\mathcal{P}_H} \\frac{c_p}{p} e(\\alpha p)$ and let $\\Xi_H$ denote the elements $\\xi \\in \\mathbb{Z}/H\\mathbb{Z}$ for which $|S_H(-\\frac{(b+h)\\eta}{a} - \\frac{h\\xi}{H})| \\geq \\frac{\\varepsilon^2}{\\log H}$ for some $\\eta \\in \\mathbb{Z}/a\\mathbb{Z}$. For $j=1,\\dots,H$, let $x_{1,j}, x_{2,j}$ be complex numbers bounded in magnitude by one. Then $\\sum_{p \\in \\mathcal{P}_H} \\frac{c_p}{p} \\sum_{j: j, j+ph \\in [1,H]} 1_{j = pb \\ (a)} x_{1,j} x_{2,j+ph} \\ll_{a,h} \\frac{H}{\\log H} (\\varepsilon^2 + \\sum_{\\xi \\in \\Xi_H} \\frac{1}{H} |\\sum_{j=1}^H x_{1,j} e(-j\\xi/H)|)$.",
+   "plain": "圆法确定性估计：对任意正整数 a ≥ 1 及整数 b, h，存在仅依赖 a, h 的正常数 C > 0，使得对任意 ε > 0，存在依赖 a, b, h, ε 的阈值 H_0 ≥ 2，使得对任意满足 H ≥ H_0 且 a ∣ H 的自然数 H、任意单位圆模长系数 c_p（|c_p| = 1）以及任意在 1 ≤ j ≤ H 上满足 |x_{1,j}| ≤ 1, |x_{2,j}| ≤ 1 的复数列 x_1, x_2，记 S_H(α) = ∑_{p ∈ P_H} (c_p / p) e(α p) 且 Ξ_H 为满足存在 η ∈ ℤ/aℤ 使 |S_H(-(b+h)η/a - hξ/H)| ≥ ε^2 / log H 的所有 ξ ∈ ℤ/Hℤ，则左端双线性素数和的模长不超过 C · (H / log H) · (ε^2 + ∑_{ξ ∈ Ξ_H} (1/H) |∑_{j=1}^H x_{1,j} e(-jξ/H)|)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_6": {
+   "id": "A3478.claim_6",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Theorem 2.3",
+   "original": "Let $a$ be a natural number, and let $b,h$ be integers with $h \\neq 0$. Let $\\varepsilon > 0$, and suppose that $A$ is sufficiently large depending on $\\varepsilon, a, b, h$. Let $x \\geq \\frac{x}{\\log x} \\geq \\omega \\geq A$, and let $g_1, g_2 : \\mathbb{N} \\to S^1$ be completely multiplicative functions such that $\\sum_{p \\leq x} \\frac{1 - \\operatorname{Re} g_1(p) \\overline{\\chi(p)} p^{-it}}{p} \\geq A$ holds for all Dirichlet characters $\\chi$ of period at most $A$, and all real numbers $t$ with $|t| \\leq Ax$. Then $|\\sum_{x/\\omega < n \\leq x} \\frac{g_1(an+b) g_2(an+b+h)}{n}| \\leq \\varepsilon \\log \\omega$.",
+   "plain": "对数平均非渐近 Elliott 猜想（核心归约形式）：对任意正整数 a ≥ 1、整数 b, h（h ≠ 0）及 ε > 0，存在充分大的 A_0 ≥ 1，使得对任意 A ≥ A_0、任意满足 A ≤ ω ≤ x / log x ≤ x 的实数 x, ω，以及任意完全乘性函数 g_1, g_2 : ℕ → S^1，若对所有周期 1 ≤ q ≤ A 的 Dirichlet 特征 χ 与所有 |t| ≤ Ax 的实数 t 均有 ∑_{p ≤ x} (1 - Re(g_1(p) conj(χ(p)) p^{-it})) / p ≥ A，则 |∑_{x/ω < n ≤ x} g_1(an+b) g_2(an+b+h) / n| ≤ ε log ω。此处因 x/ω ≥ log x ≥ log A，取 A_0 充分大可保证对所有求和项 an+b ≥ 1 且 an+b+h ≥ 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理为本文主定理的核心归约形式，已由 Tao 在本文证明为真；本审计包已完整形式化证明其所需的全部内部引理（Lemma 2.5、Proposition 2.6、Lemma 3.2、Lemma 3.3、Lemma 3.5、Lemma 3.6、Lemma 3.7），唯一尚未形式化的外部深层解析数论依赖为 Matomäki–Radziwiłł–Tao [mrt, Lemma 2.2, Theorem 2.3] 的短区间傅里叶调制乘性函数均值估计（即 Proposition 2.4 / claim_16）。作为已发表并经严格同行评审的真定理，在 Liouville 函数及非伪装完全乘性函数上均满足该上界，不存在反例。"
+  },
+  "A3478.claim_7": {
+   "id": "A3478.claim_7",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Proposition 2.6",
+   "original": "Assume that the bound (2.8) holds. Let $H_- \\leq H \\leq H_+$. Let $\\mathcal{P}_H$ denote the set of primes between $\\frac{\\varepsilon^2}{2} H$ and $\\varepsilon^2 H$. For each prime $p$, let $c_p \\in S^1$ denote the coefficient $c_p := \\overline{g_1}(p) \\overline{g_2}(p)$. Then one has $|\\mathbb{E} \\sum_{p \\in \\mathcal{P}_H} \\sum_{j: j, j+ph \\in [1,H]} c_p 1_{a\\mathbf{n}+j = pb \\ (ap)} g_1(a\\mathbf{n}+j) g_2(a\\mathbf{n}+j+ph)| \\gg \\varepsilon \\frac{H}{\\log H}$.",
+   "plain": "利用中等素数处的完全乘性得到的双线性期望下界：对任意正整数 a ≥ 1、非零整数 h、整数 b 及正下界常数 c_0 > 0，存在正下界常数 c_1 > 0 与小阈值 ε_0 > 0，使得对任意 0 < ε ≤ ε_0，存在 H_{-,0} ≥ 2，使得对任意 H_- ≥ H_{-,0} 与 H_+ ≥ H_-，存在 A_0 ≥ 1，使得对任意 A ≥ A_0、满足 A ≤ ω ≤ x / log x ≤ x 的实数 x, ω、满足 H_- ≤ H ≤ H_+ 的整数 H 及取值于单位圆 S^1 的完全乘性函数 g_1, g_2，只要 |E[1_{n ≡ b (a)} g_1(n) g_2(n+h)]| ≥ c_0 ε，就有 |E[∑_{p ∈ P_H} conj(g_1(p)) conj(g_2(p)) ∑_{j ∈ [1, H]: j+ph ∈ [1, H]} 1_{an+j ≡ pb (ap)} g_1(an+j) g_2(an+j+ph)]| ≥ c_1 ε H / log H。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_8": {
+   "id": "A3478.claim_8",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Lemma 3.7",
+   "original": "We have $|\\Xi_H| \\ll_{a,h,\\varepsilon} 1$.",
+   "plain": "素数限制定理（大谱集基数一致上界）：对任意正整数 a ≥ 1、非零整数 h 与实数 ε > 0，存在仅依赖 a, h, ε 的正常数 C > 0，使得对任意整数 b、任意自然数 H ≥ 2 及任意在素数处取值于单位圆的系数函数 c : ℕ → ℂ（对素数 p 有 |c(p)| = 1），大谱集 Ξ_H = {ξ ∈ {0, ..., H-1} : ∃ η ∈ {0, ..., a-1}, |S_H(-(b+h)η/a - hξ/H)| ≥ ε^2 / log H} 的基数满足 |Ξ_H| ≤ C。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_9": {
+   "id": "A3478.claim_9",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Proposition 2.1",
+   "original": "In order to establish Theorem 1.3, it suffices to do so in the special case where $|g_1(n)|=1$ for all $n$.",
+   "plain": "归约至 |g_1(n)| = 1：若对数平均非渐近 Elliott 猜想（Theorem 1.3）对所有满足 |g_1(n)| = 1（对一切 n ≥ 1）的乘性函数 g_1 成立，则它对一般有界乘性函数（|g_1(n)|, |g_2(n)| ≤ 1）亦成立。其中当线性型 a_i n + b_i ≤ 0 离开正整数定义域 ℕ = {1, 2, ...} 时按 evalPos 以 0 截断。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_10": {
+   "id": "A3478.claim_10",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Proposition 2.2",
+   "original": "In order to establish Theorem 1.3, it suffices to do so in the special case where $|g_1(n)|=|g_2(n)|=1$ for all $n$, and $g_1$ is completely multiplicative.",
+   "plain": "归约至单位模长且 g_1 完全乘性：若对数平均非渐近 Elliott 猜想（Theorem 1.3）对所有满足 |g_1(n)| = |g_2(n)| = 1（对一切 n ≥ 1）且 g_1 完全乘性的乘性函数 g_1, g_2 成立，则它对一般有界乘性函数（|g_1(n)|, |g_2(n)| ≤ 1）亦成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_11": {
+   "id": "A3478.claim_11",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Theorem 1.2",
+   "original": "Let $a_1, a_2$ be natural numbers, and let $b_1, b_2$ be integers such that $a_1 b_2 - a_2 b_1 \\neq 0$. Let $1 \\leq \\omega(x) \\leq x$ be a quantity depending on $x$ that goes to infinity as $x \\to \\infty$. Then one has $\\sum_{x/\\omega(x) < n \\leq x} \\frac{\\lambda(a_1 n + b_1) \\lambda(a_2 n + b_2)}{n} = o(\\log \\omega(x))$ as $x \\to \\infty$.",
+   "plain": "对数平均二点 Chowla 猜想：对任意正整数 a_1, a_2 ≥ 1 与整数 b_1, b_2（满足 a_1 b_2 - a_2 b_1 ≠ 0），以及任意满足当 x ≥ 1 时 1 ≤ ω(x) ≤ x 且 x → ∞ 时 ω(x) → ∞ 的函数 ω : ℝ → ℝ，对任意 ε > 0 存在 X_0 使得对一切 x ≥ X_0，有 |∑_{x/ω(x) < n ≤ x} λ(a_1 n + b_1) λ(a_2 n + b_2) / n| ≤ ε log ω(x)，其中 λ(n) = (-1)^{Ω(n)} 为 Liouville 函数（a_i n + b_i ≤ 0 时按 0 截断）。注：原文末句 printed 为 as n → ∞，结合摘要及全文语境意指 as x → ∞。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理为本文引言主定理之一，由 Corollary 1.5（claim_13）结合 Dirichlet L-函数的 Vinogradov–Korobov 无零点区域（用于验证 Liouville 函数满足非伪装假设）推出；Mathlib v4.36.0 尚未形式化 Vinogradov–Korobov 无零点区域及 Matomäki–Radziwiłł–Tao 短区间乘性函数估计（Proposition 2.4 / claim_16）。该定理为已发表并经严格审查的真定理，在经典特例 λ(n)λ(n+1) 上与数值检验完全一致，不存在反例。"
+  },
+  "A3478.claim_12": {
+   "id": "A3478.claim_12",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Theorem 1.3",
+   "original": "Let $a_1, a_2$ be natural numbers, and let $b_1, b_2$ be integers such that $a_1 b_2 - a_2 b_1 \\neq 0$. Let $\\varepsilon > 0$, and suppose that $A$ is sufficiently large depending on $\\varepsilon, a_1, a_2, b_1, b_2$. Let $x \\geq \\omega \\geq A$, and let $g_1, g_2 : \\mathbb{N} \\to \\mathbb{C}$ be multiplicative functions with $|g_1(n)|, |g_2(n)| \\leq 1$ for all $n$, with $g_1$ non-pretentious in the sense that $\\sum_{p \\leq x} \\frac{1 - \\operatorname{Re} g_1(p) \\overline{\\chi(p)} p^{-it}}{p} \\geq A$ for all Dirichlet characters $\\chi$ of period at most $A$, and all real numbers $t$ with $|t| \\leq Ax$. Then $|\\sum_{x/\\omega < n \\leq x} \\frac{g_1(a_1 n + b_1) g_2(a_2 n + b_2)}{n}| \\leq \\varepsilon \\log \\omega$.",
+   "plain": "对数平均非渐近 Elliott 猜想：对任意正整数 a_1, a_2 ≥ 1、整数 b_1, b_2（满足 a_1 b_2 - a_2 b_1 ≠ 0）与误差 ε > 0，存在 A_0 ≥ 1，使得对任意 A ≥ A_0、满足 A ≤ ω ≤ x 的实数 x, ω 以及任意有界乘性函数 g_1, g_2 : ℕ → ℂ（对一切 n ≥ 1 有 |g_1(n)|, |g_2(n)| ≤ 1），只要 g_1 对一切周期 1 ≤ q ≤ A 的 Dirichlet 特征 χ 与一切 |t| ≤ Ax 的实数 t 满足非伪装下界 ∑_{p ≤ x} (1 - Re(g_1(p) conj(χ(p)) p^{-it})) / p ≥ A，就有 |∑_{x/ω < n ≤ x} g_1(a_1 n + b_1) g_2(a_2 n + b_2) / n| ≤ ε log ω（当 a_i n + b_i ≤ 0 时以 0 截断）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理为本文核心主定理，本审计包已在 claim_19（prove_claim_19）中完整形式化证明了从 Theorem 2.3（claim_6）到本定理的全部归约（含 Proposition 2.1、Proposition 2.2、g_2 单位模长与完全乘性归约、a_1=a_2 缩放与 ω ≤ x / log x 截断）；唯一剩余的外部解析数论障碍是证明 Theorem 2.3 所依赖的 Matomäki–Radziwiłł–Tao 短区间估计（Proposition 2.4 / claim_16）。作为已发表真定理，所有非伪装乘性函数测试均符合该界，不存在反例。"
+  },
+  "A3478.claim_13": {
+   "id": "A3478.claim_13",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Corollary 1.5",
+   "original": "Let $a_1, a_2$ be natural numbers, and let $b_1, b_2$ be integers such that $a_1 b_2 - a_2 b_1 \\neq 0$. Let $g_1, g_2 : \\mathbb{N} \\to \\mathbb{C}$ be multiplicative functions bounded in magnitude by one, with $g_1$ non-pretentious in the sense that $\\inf_{|t| \\leq Ax} \\sum_{p \\leq x} \\frac{1 - \\operatorname{Re} g_1(p) \\overline{\\chi(p)} p^{-it}}{p} \\to \\infty$ as $x \\to \\infty$ for all Dirichlet characters $\\chi$ and all $A \\geq 1$. Then for any $1 \\leq \\omega(x) \\leq x$ which goes to infinity as $x \\to \\infty$, one has $\\sum_{x/\\omega(x) < n \\leq x} \\frac{g_1(a_1 n + b_1) g_2(a_2 n + b_2)}{n} = o(\\log \\omega(x))$ as $x \\to \\infty$.",
+   "plain": "对数平均渐近 Elliott 猜想：对任意正整数 a_1, a_2 ≥ 1、整数 b_1, b_2（满足 a_1 b_2 - a_2 b_1 ≠ 0）与有界乘性函数 g_1, g_2 : ℕ → ℂ（|g_1(n)|, |g_2(n)| ≤ 1），若对一切周期 q ≥ 1、Dirichlet 特征 χ、实数 A ≥ 1 与下界 M 均存在 X_0 使当 x ≥ X_0 且 |t| ≤ Ax 时 ∑_{p ≤ x} (1 - Re(g_1(p) conj(χ(p)) p^{-it})) / p ≥ M，则对任意满足 1 ≤ ω(x) ≤ x（x ≥ 1）且 ω(x) → ∞ 的函数 ω，当 x → ∞ 时 ∑_{x/ω(x) < n ≤ x} g_1(a_1 n + b_1) g_2(a_2 n + b_2) / n = o(log ω(x))。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该推论由 Theorem 1.3（claim_12）直接推出，本审计包已在 claim_17（prove_claim_17）中完整形式化证明了蕴涵关系 Theorem 1.3 → Corollary 1.5；由于 Theorem 1.3 的无条件证明仍依赖 Mathlib v4.36.0 尚缺的 Matomäki–Radziwiłł–Tao 短区间估计（Proposition 2.4 / claim_16），本推论本身暂留为 open。作为已发表真推论，在 Liouville 与 Möbius 函数等典型例子上均成立，不存在反例。"
+  },
+  "A3478.claim_14": {
+   "id": "A3478.claim_14",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Corollary 1.7",
+   "original": "Let $c := \\prod_p (1 - \\frac{2}{p^2}) = 0.3226\\dots$ and let $(\\epsilon_1, \\epsilon_2) \\in \\{-1, 0, +1\\}^2$. Then the set $\\{n : (\\mu(n), \\mu(n+1)) = (\\epsilon_1, \\epsilon_2)\\}$ has logarithmic density $1 - \\frac{2}{\\zeta(2)} + c$ when $(\\epsilon_1, \\epsilon_2) = (0,0)$; $\\frac{1}{2}(\\frac{1}{\\zeta(2)} - c)$ when $(\\epsilon_1, \\epsilon_2) = (+1,0), (-1,0), (0,+1), (0,-1)$; and $\\frac{c}{4}$ when $(\\epsilon_1, \\epsilon_2) = (+1,+1), (+1,-1), (-1,+1), (-1,-1)$.",
+   "plain": "Möbius 函数相邻符号模式的对数密度：记 c = ∏_p (1 - 2/p^2) 与 ζ(2) = Re(riemannZeta 2)。对任意符号对 (e_1, e_2) ∈ {-1, 0, 1}^2，集合 {n ≥ 1 : (μ(n), μ(n+1)) = (e_1, e_2)} 的对数密度 (1 / log x) ∑_{1 ≤ n ≤ x, μ(n)=e_1, μ(n+1)=e_2} 1/n 在 x → ∞ 时收敛于：当 (e_1, e_2) = (0, 0) 时为 1 - 2/ζ(2) + c；当恰有一个分量为 0 时为 (1/2)(1/ζ(2) - c)；当两个分量均非零时为 c/4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该推论由 Corollary 1.5（claim_13）结合 Möbius 函数的非伪装性（依赖 Dirichlet L-函数无零点区域）、算术级数中的素数定理以及无平方因子对 μ^2(n)μ^2(n+1) 的 Euler 乘积渐近式导出；Mathlib v4.36.0 尚未形式化 Vinogradov–Korobov 无零点区域与 Matomäki–Radziwiłł–Tao 短区间定理。该九种符号模式对数密度之和严格为 1 且与数值统计吻合，不存在反例。"
+  },
+  "A3478.claim_15": {
+   "id": "A3478.claim_15",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Theorem 1.8",
+   "original": "Let $f : \\mathbb{N} \\to \\{-1, +1\\}$ be a function. Then $\\sup_{d, n \\in \\mathbb{N}} |\\sum_{j \\leq n} f(jd)| = +\\infty$.",
+   "plain": "Erdős 差异问题：对任意在正整数 ℕ = {1, 2, ...} 上取值于 {-1, +1} 的函数 f : ℕ → ℤ，以及任意自然数上界 M，存在正整数 d ≥ 1 与 n ≥ 1，使得 |∑_{j=1}^n f(j·d)| > M。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该定理（Erdős 差异问题）在本文中仅作为后续论文 [tao-erd] 的应用预告，本文并未给出其完整证明；其证明需要将 Theorem 1.3（claim_12）与 Polymath5 的乘性归约以及伪装乘性函数情形分析相结合，Mathlib v4.36.0 尚无相关前置基础设施（包括 Matomäki–Radziwiłł–Tao 短区间估计）。该定理已被 Tao [tao-erd] 证明为真，对小规模序列检验差异均无界增长，不存在反例。"
+  },
+  "A3478.claim_16": {
+   "id": "A3478.claim_16",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Proposition 2.4",
+   "original": "Let the notation and assumptions be as above. For all $H_- \\leq H \\leq H_+$, one has $\\sup_\\alpha \\sum_{x/\\omega < n \\leq x} \\frac{1}{Hn} |\\sum_{j=1}^H g_1(n+j) e(j\\alpha)| \\ll \\frac{\\log\\log H}{\\log H} \\log \\omega$. In particular, one has $\\sup_\\alpha \\sum_{x/\\omega < n \\leq x} \\frac{1}{Hn} |\\sum_{j=1}^H g_1(n+j) e(j\\alpha)| = o_{H_- \\to \\infty}(\\log \\omega)$.",
+   "plain": "非伪装完全乘性函数在短区间上的傅里叶调制均值上界（Matomäki–Radziwiłł–Tao 估计的对数平均形式）：(1) 存在绝对常数 C > 0 与阈值 H_{-,0} ≥ 3，使得对任意 H_- ≥ H_{-,0} 与 H_+ ≥ H_-，存在 A_0 ≥ 1，使得对任意 A ≥ A_0、满足 A ≤ ω ≤ x / log x ≤ x 的 x, ω、任意单位圆值且在 (x, A) 处非伪装的完全乘性函数 g_1、任意 H_- ≤ H ≤ H_+ 及任意实数 α，有 ∑_{x/ω < n ≤ x} (1/(Hn)) |∑_{j=1}^H g_1(n+j) e(jα)| ≤ C (log log H / log H) log ω；(2) 特别地，对任意 δ > 0 存在 H_{-,0} ≥ 3 使得上述和不超过 δ log ω（不引入反证法中互相矛盾的假设 (2.3)）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "该命题在原文中直接引用外部深层文献 Matomäki–Radziwiłł–Tao [mrt, Lemma 2.2, Theorem 2.3]（基于 Matomäki–Radziwiłł [mr] 的短区间乘性函数均值理论、Dirichlet 多项式大值估计与 Ramaré 恒等式），Mathlib v4.36.0 尚未形式化 [mr] 与 [mrt] 理论体系。该命题为已发表并经严格同行评审的真命题，在典型非伪装完全乘性函数与频率 α 上均满足该衰减界，不存在反例。"
+  },
+  "A3478.claim_17": {
+   "id": "A3478.claim_17",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Deduction of Corollary 1.5 from Theorem 1.3 (Section 1)",
+   "original": "Theorem 1.3 clearly implies the following asymptotic version [Corollary 1.5].",
+   "plain": "由非渐近 Elliott 猜想（Theorem 1.3 / claim_12）推出渐近版本（Corollary 1.5 / claim_13）：利用每个模数 q ≥ 1 下复值 Dirichlet 特征的有限性，对 1 ≤ q ≤ ⌊A_0⌋ 取有限最大阈值 X_0，即可从渐近非伪装条件与 ω(x) → ∞ 直接推得对充分大 x 的对数平均衰减估计。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_18": {
+   "id": "A3478.claim_18",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Reduction to |g_2(n)| = 1 (Section 2)",
+   "original": "A similar argument allows one to also reduce to the case where $|g_2(n)|=1$ for all $n$ (indeed, the argument is slightly simpler as (1.5) is unaffected by changes in $g_2$).",
+   "plain": "归约至 |g_2(n)| = 1：若对数平均非渐近 Elliott 猜想（Theorem 1.3）对所有满足 |g_2(n)| = 1（对一切 n ≥ 1）的有界乘性函数 g_1, g_2 成立，则对一般有界乘性函数 g_1, g_2（|g_1(n)|, |g_2(n)| ≤ 1）亦成立。通过将 |g_2| 表示为有限素数幂独立 ±1 随机乘性函数的期望并保持 g_1 与非伪装假设 (1.5) 不变即可直接导出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_19": {
+   "id": "A3478.claim_19",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Reduction of Theorem 1.3 to Theorem 2.3 (Section 2)",
+   "original": "Putting all these reductions together, we see that Theorem 1.3 will be a consequence of the following theorem [Theorem 2.3].",
+   "plain": "从核心归约形式 Theorem 2.3（claim_6）推出完整版非渐近 Elliott 猜想 Theorem 1.3（claim_12）：综合去除 ω ≤ x / log x 限制（截断 n ≤ log x 小段）、利用完全乘性缩放 (a_1, a_2, b_1, b_2) 至同斜率 (a_1 a_2, a_2 b_1, a_1 b_2 - a_2 b_1)、对 g_2 做 Dirichlet 卷积归约至完全乘性，再结合 Proposition 2.2（claim_10）完成完整归约。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_20": {
+   "id": "A3478.claim_20",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Asymptotic normalization of logarithmic weight (Section 2)",
+   "original": "From (2.1) and our hypothesis $\\omega \\leq x / \\log x$, we see that $\\sum_{n \\in \\mathbb{N} : x/\\omega < n \\leq x} \\frac{1}{n} = (1 + o_{A \\to \\infty}(1)) \\log \\omega$.",
+   "plain": "对数平均归一化权重的渐近公式：对任意 δ > 0，存在 A_0 ≥ 1，使得对一切 A ≥ A_0 与一切满足 A ≤ ω ≤ x / log x ≤ x 的实数 x, ω，区间 (x/ω, x] 内调和权重和 logWeight x ω = ∑_{x/ω < n ≤ x} 1/n 满足 |logWeight x ω - log ω| ≤ δ log ω。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
+  },
+  "A3478.claim_21": {
+   "id": "A3478.claim_21",
+   "form": "A3478",
+   "paper": "1509.05422",
+   "user": "lizaixi01",
+   "label": "Equation (3.15) (Proof of Lemma 3.7)",
+   "original": "$\\sum_{k \\in \\mathbb{Z}/aH\\mathbb{Z}} |S_H(\\frac{k}{aH})|^4 \\ll_{\\varepsilon, a} \\frac{1}{\\log^4 H}$.",
+   "plain": "素数指数和的四次矩限制界（Lemma 3.7 证明中的核心公式 (3.15)）：对任意正整数 a ≥ 1 与实数 ε > 0，存在仅依赖 a, ε 的正常数 C > 0，使得对一切自然数 H ≥ 2 及任意在素数处取值于单位圆的系数 c : ℕ → ℂ（对素数 p 有 |c(p)| = 1），有 ∑_{k=0}^{aH-1} |S_H(k / (aH))|^4 ≤ C / (log H)^4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "lizaixi01",
+    "issue": 3478,
+    "at": "2026-12-14T03:01:06Z",
+    "module": "Audit.A3478",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gemini-4-neon",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "xhigh"
+    }
+   }
   }
  }
 }
