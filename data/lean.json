@@ -80660,6 +80660,39 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3672": {
+   "id": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "issue": 3672,
+   "at": "2026-12-14T10:31:25Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Comparison with bipartite bounds [11], p. 2",
+     "why": "原文仅称定理 1、2 改进文献 [11] 的二部图上界，未写明按何参数和范围逐项比较、是否要求严格。把具体比较式设为原文命题会引入原文没有的量词。另有独立推导 derived_bip_comparison，未作为原文断言。"
+    },
+    {
+     "label": "Remark (2), Friedman [5], p. 4",
+     "why": "原文只说式 (4) 和 [5] 可用来给出几乎所有 d 正则图的能量下界，未给表达式、误差参数或 d 的范围。无法从该句唯一确定待证下界。另有独立推导 derived_friedman_implication，要求各阶正则图样本空间非空，未作为原文断言。"
+    },
+    {
+     "label": "Inequality (4) and abstract, pp. 1–2",
+     "why": "印刷式对一切非恒定矩阵断言含 σ₂ 作分母的商不等式，但没有约定 0/0。rank_one_domain 具体证明 diag(1,0) 非恒定且 σ₂=0，singular_tail_zero 证明分子亦为零。把有定义性附加为结论会断言不存在上述矩阵，附加为前提会缩小原范围，直接采用 Lean 的 0/0=0 则引入原文没有的约定，无法在保留原域时将原句唯一写成有真值的实数命题。lower_bound 证明了有定义处的不等式，tail_ratio_bounds、tail_ratio_limit 和 lowerExtended_holds 单独证明固定行数下的连续延拓，不把延拓算作原文结论。"
+    },
+    {
+     "label": "Remark (1), p. 4",
+     "why": "原文仅说可以借助更精细的 σ₁ 下界改进 (2)，没有指定下界、改进量或适用范围。将任意替换参数的定量陈述归为原文会增添量词。保留 refinedEstimate_holds 作为该评论的辅助推导。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -548361,6 +548394,734 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "high"
+    }
+   }
+  },
+  "A3672.claim_1": {
+   "id": "A3672.claim_1",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Trace identity preceding (4), p. 2",
+   "original": "On the other hand, for every $A\\in M_{m,n},$ $\\left( m,n\\geq2\\right) ,$ we have $\\sigma_{1}^{2}\\left( A\\right) +\\sigma_{2}^{2}\\left( A\\right) +...=tr\\left( AA^{\\ast}\\right) ,$ and so",
+   "plain": "任意至少两行两列的复矩阵，全部奇异值的平方和等于 AA* 的迹。sv A i 对应第 i+1 个奇异值，按 AA* 的有序谱取非负平方根，超出行数的项补零。trSq 取实部，迹本身是非负实数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_2": {
+   "id": "A3672.claim_2",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Tail identity and inequality preceding (4), p. 2",
+   "original": "A\\in M_{m,n}(\\mathbb C),\\ m,n\\ge2.\\quad tr\\left( AA^{\\ast}\\right) -\\sigma_{1}^{2}\\left( A\\right) =\\sigma_{2} ^{2}+...+\\sigma_{m}^{2}\\leq\\sigma_{2}\\left( A\\right) \\left( \\mathcal{E} \\left( A\\right) -\\sigma_{1}\\left( A\\right) \\right) .",
+   "plain": "按正文把能量 printedEnergy 明写成前 n 项之和，迹的式子按印刷版加到 m。Mathlib 的 IsHermitian.eigenvalues₀_antitone 和 sv_antitone 证明索引从 0 起降序，故 sv A 0、sv A 1 依次是最大和第二大。sv_vanish_width 用秩证明多出的项全为零，energy_printed 验证两种和相等。这个乘法形式不作除法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_4": {
+   "id": "A3672.claim_4",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Hermitian singular values, pp. 1–2",
+   "original": "Note that if $A\\in M_{n,n}$ is a Hermitian matrix with eigenvalues $\\mu_{1}\\left( A\\right) \\geq...\\geq\\mu_{n}\\left( A\\right) $, then the singular values of $A$ are the moduli of $\\mu_{i}\\left( A\\right) $ taken in descending order.",
+   "plain": "对每个厄米矩阵，按降序列出的奇异值是其特征值绝对值的重排，保留重数。多重集相等处理重根和零特征值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_5": {
+   "id": "A3672.claim_5",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1, Rayleigh estimate, p. 3",
+   "original": "Letting $\\mathbf{i}$ to be the all ones $m$-vector, Rayleigh's principle implies that $\\sigma_{1}^{2}\\left( A\\right) m\\geq\\left\\langle AA^{\\ast}\\mathbf{i},\\mathbf{i}\\right\\rangle ;$ hence, after some algebra, $\\sigma_{1}\\left( A\\right) \\geq\\left\\Vert A\\right\\Vert _{1}/\\sqrt{mn}.$",
+   "plain": "对任意非负矩阵验证全一向量的 Rayleigh 估计，再用列和的柯西不等式推出首奇异值至少为矩阵元绝对值总和除以根号 mn。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_6": {
+   "id": "A3672.claim_6",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1, trace estimate, p. 3",
+   "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad tr\\left( AA^{\\ast}\\right) =\\sum_{j=1}^{n}\\sum_{k=1}^{m}\\left\\vert a_{kj}\\right\\vert ^{2}=\\sum_{j=1}^{n}\\sum_{k=1}^{m}a_{kj}^{2}\\leq\\alpha \\sum_{j=1}^{n}\\sum_{k=1}^{m}a_{kj}=\\alpha\\left\\Vert A\\right\\Vert _{1},",
+   "plain": "AA* 的迹等于全体矩阵元绝对值的平方和，也等于矩阵元平方和，进而不超过最大元乘矩阵元之和，即最大元乘文中的逐项一范数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_7": {
+   "id": "A3672.claim_7",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1, AM–QM, p. 3",
+   "original": "0<m\\le n,\\ A\\ge0.\\quad \\mathcal{E}\\left( A\\right) -\\sigma_{1}\\left( A\\right) \\leq\\sqrt{\\left( m-1\\right) \\sum_{i=2}^{n}\\sigma_{i}^{2}\\left( A\\right) }=\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -\\sigma_{1}^{2}\\left( A\\right) \\right) }.",
+   "plain": "按印刷版把求和上限保留为 n。对 m 行 n 列矩阵，AA* 给出 m 个奇异值，补零到 n 后其和与平方和不变。均方根界里的因子仍为 m−1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_8": {
+   "id": "A3672.claim_8",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1, decreasing function, p. 3",
+   "original": "The function $x\\rightarrow x+\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -x^{2}\\right) }$ is decreasing if $\\sqrt{tr\\left( AA^{\\ast}\\right) /m}\\leq x\\leq\\sqrt{tr\\left( AA^{\\ast}\\right) };$",
+   "plain": "记 T 为非负迹值。函数 x 加根号下 (m−1)(T−x²) 在从 √(T/m) 到 √T 的闭区间上严格递减。单点区间也包含在内。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_9": {
+   "id": "A3672.claim_9",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1, lower endpoint, p. 3",
+   "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1\\ge n\\alpha.\\quad we find that $\\sqrt{tr\\left( AA^{\\ast}\\right) /m}\\leq\\left\\Vert A\\right\\Vert _{1}/\\sqrt{mn}$",
+   "plain": "在元素和至少为 nα 的前提下，元素和除以根号 mn 已进入递减区间的左端点或其右侧。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_10": {
+   "id": "A3672.claim_10",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1, inequality (2), p. 2",
+   "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1\\ge n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\frac{\\left\\Vert A\\right\\Vert _{1}}{\\sqrt {mn}}+\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -\\frac{\\left\\Vert A\\right\\Vert _{1}^{2}}{mn}\\right) }.",
+   "plain": "对任意正维数 m≤n 的非负实矩阵，α 为实际最大元素。若逐项一范数至少为 nα，则能量不超过所示的含迹上界。按正文处理 m=1，也包括零矩阵和阈值取等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_12": {
+   "id": "A3672.claim_12",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 2, dense case, p. 4",
+   "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1\\ge n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\frac{\\left\\Vert A\\right\\Vert _{1}}{\\sqrt {mn}}+\\sqrt{\\left( m-1\\right) \\left( \\alpha\\left\\Vert A\\right\\Vert _{1}-\\frac{\\left\\Vert A\\right\\Vert _{1}^{2}}{mn}\\right) }.",
+   "plain": "在稠密分支，将定理 1 的迹替换为 α 乘元素和，得到只依赖维数、最大元和元素和的上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_13": {
+   "id": "A3672.claim_13",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 2, maximum of the right-hand side, p. 4",
+   "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1\\ge n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\frac{\\left\\Vert A\\right\\Vert _{1}}{\\sqrt {mn}}+\\sqrt{\\left( m-1\\right) \\left( \\alpha\\left\\Vert A\\right\\Vert _{1}-\\frac{\\left\\Vert A\\right\\Vert _{1}^{2}}{mn}\\right) }. The right-hand side is maximal for $\\left\\Vert A\\right\\Vert _{1}=\\left( m+\\sqrt{m}\\right) \\alpha n/2$",
+   "plain": "把上界视为元素和 s 在闭区间 [nα,mnα] 上的函数。证明原文给出的点 (m+√m)αn/2 属于该区间，函数在那里取到式 (3) 右端，且支配区间中所有取值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_14": {
+   "id": "A3672.claim_14",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Abstract, two-step upper bound, p. 1",
+   "original": "2\\le m\\le n,\\ A\\ge0,\\ \\alpha=\\max a_{ij},\\ \\|A\\|_1\\ge n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\frac{\\left\\Vert A\\right\\Vert _{1}}{\\sqrt {mn}}+\\sqrt{\\left( m-1\\right) \\left( tr\\left( AA^{\\ast}\\right) -\\frac{\\left\\Vert A\\right\\Vert _{1}^{2}}{mn}\\right) }\\leq\\alpha\\frac{\\sqrt {n}\\left( m+\\sqrt{m}\\right) }{2}.",
+   "plain": "按摘要给出的 m≥2 同时验证整个上界链，尤其是含实际迹的中间表达式不超过绝对上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_15": {
+   "id": "A3672.claim_15",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 2, sparse case, p. 4",
+   "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\|A\\|_1<n\\alpha.\\quad \\mathcal{E}\\left( A\\right) \\leq\\sqrt{mtr\\left( AA^{\\ast}\\right) }\\leq \\sqrt{m\\alpha\\left\\Vert A\\right\\Vert _{1}}\\leq\\sqrt{mn}\\alpha\\leq\\alpha \\frac{\\left( m+\\sqrt{m}\\right) \\sqrt{n}}{2},",
+   "plain": "元素和严格小于 nα 时依次证明四段不等式，包括全谱均方根估计、迹估计和最后两个显式比较。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_16": {
+   "id": "A3672.claim_16",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2, inequality (3), p. 2",
+   "original": "0<m\\le n,\\ A=(a_{ij})\\ge0,\\ \\alpha=\\max a_{ij}.\\quad \\mathcal{E}\\left( A\\right) \\leq\\alpha\\frac{\\left( m+\\sqrt{m}\\right) \\sqrt{n}}{2}.",
+   "plain": "对所有正维数 m≤n 的非负矩阵，能量至多为 α(m+√m)√n/2。本条不要求元素和达到稠密阈值，α 为矩阵实际最大元。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_17": {
+   "id": "A3672.claim_17",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Koolen–Moulton inequalities (1), p. 2",
+   "original": "G\\text{ of order }n\\text{ and size } m\\ge n/2.\\quad \\mathcal{E}\\left( G\\right) \\leq2m/n+\\sqrt{\\left( n-1\\right) \\left( 2m-\\left( 2m/n\\right) ^{2}\\right) }\\leq\\left( n/2\\right) \\left( 1+\\sqrt{n}\\right) .",
+   "plain": "原文引用的结果。对 n 个顶点、m 条边的任意有限简单图，在 2m≥n 时验证两个不等式。能量取邻接矩阵的能量，m 是无向边数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_18": {
+   "id": "A3672.claim_18",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Random graph model and independence, p. 3",
+   "original": "the adjacency matrix of a graph, this inequality is tight up to a factor of $2$ for almost all graphs. To see this, recall that the adjacency matrix $A\\left( n,1/2\\right) $ of the random graph $G\\left( n,1/2\\right) $ is a symmetric matrix with zero diagonal, whose entries $a_{ij}$ are independent random variables",
+   "plain": "以严格上三角全部布尔赋值为样本空间。tossMean 明写所有样本的和除以样本总数，tossMean_eq 证明等于 Finset.expect 的均匀平均。邻接阵对称、零对角，上三角用任意逐坐标函数的乘积期望分解准确表达独立性和各边等概率。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_19": {
+   "id": "A3672.claim_19",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Bernoulli first moment and variance as printed, p. 3",
+   "original": "A=A(n,1/2),\\quad 1\\le i<j\\le n.\\quad E(a_{ij})=1/2,\\quad Var(a_{ij}^{2})=1/4=\\sigma^2.",
+   "plain": "用总和除以样本数的均匀平均 tossMean 表示每项期望，原文方差里的平方保留，所有 i<j 都有 E(aᵢⱼ)=1/2 和 Var(aᵢⱼ²)=1/4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_20": {
+   "id": "A3672.claim_20",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Even moments as printed, p. 3",
+   "original": "A=A(n,1/2),\\quad 1\\le i<j\\le n.\\quad E(a_{ij}^{2k})=1/4^{k}\\quad(k\\ge1).",
+   "plain": "原文 aᵢⱼ 是零一邻接矩阵元，偶次幂内未减去均值。保留全部 n、i、j、k 的量词。取两个顶点和 k=1，平方的均值为 1/2，右边为 1/4。中心化后是另一条式子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "refute_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_21": {
+   "id": "A3672.claim_21",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Füredi–Komlós consequence, p. 3",
+   "original": "with probability tending to 1, \\sigma_{1}\\left( G\\left( n,1/2\\right) \\right) & =\\left( 1/2+o\\left( 1\\right) \\right) n,\\text{ }\\\\ \\sigma_{2}\\left( G\\left( n,1/2\\right) \\right) & <\\left( 2\\sigma +o\\left( 1\\right) \\right) n^{1/2}=\\left( 1+o\\left( 1\\right) \\right) n^{1/2}.",
+   "plain": "第一奇异值除以 n 依概率趋于 1/2。对每个正 ε，第二奇异值严格小于 (1+ε)√n 的概率趋于一。此处 2σ=1。typical 按每个 n 的失败比例趋于零定义。证明用随机符号矩阵高阶矩和秩一扰动。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_22": {
+   "id": "A3672.claim_22",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Random graph upper and lower estimates from (1) and (4), p. 3",
+   "original": "\\left( 1/2+o\\left( 1\\right) \\right) n^{3/2}>\\mathcal{E}\\left( G\\right) >\\left( 1/2+o\\left( 1\\right) \\right) n+\\frac{\\left( 1/4+o\\left( 1\\right) \\right) n^{2}}{\\left( 1+o\\left( 1\\right) \\right) n^{1/2} }=\\left( 1/4+o\\left( 1\\right) \\right) n^{3/2} for almost all graphs G.",
+   "plain": "对任意正 ε，以趋于一的概率，能量小于 (1/2+ε)n√n，大于把下界分母放大为 (1+ε)√n 后的值，后者又大于 (1/4−ε)n√n。保留中间式分子和首奇异值的精确值，二者的渐近式分别由 residual_limit、top_limit 给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_23": {
+   "id": "A3672.claim_23",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Semicircle integral evaluation, p. 3",
+   "original": "\\frac{2}{\\pi}\\int_{-1}^{1}|x|\\sqrt{1-x^2}\\,dx=\\frac4{3\\pi}.",
+   "plain": "直接计算区间积分并验证半圆密度一阶绝对矩的精确常数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_24": {
+   "id": "A3672.claim_24",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Wigner semicircle implication for A(n,1/2), p. 3",
+   "original": "\\mathcal{E}\\left( A\\left( n,1/2\\right) \\right) n^{-1/2}=n\\left( \\frac {2}{\\pi}\\int_{-1}^{1}\\left\\vert x\\right\\vert \\sqrt{1-x^{2}}dx+o\\left( 1\\right) \\right) =\\left( \\frac{4}{3\\pi}+o\\left( 1\\right) \\right) n,",
+   "plain": "能量先除以 √n 再除以 n，依概率趋向所示积分值，亦即能量除以 n√n 趋向 4/(3π)。通过矩收敛、高概率谱界、半圆积分和多项式一致逼近证明，保留从中心化矩阵到邻接阵的误差项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_25": {
+   "id": "A3672.claim_25",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Almost-all-graphs energy asymptotic, abstract and p. 3",
+   "original": "\\mathcal{E}\\left( G\\right) =\\left( \\frac{4}{3\\pi}+o\\left( 1\\right) \\right) n^{3/2} for almost all graphs G.",
+   "plain": "在全部 n 顶点标号简单图上，对任意正 ε，使归一化能量和 4/(3π) 相差小于 ε 的图所占比例趋于一。graphFrac 直接用两个图集的基数计算比例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_26": {
+   "id": "A3672.claim_26",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Factor of two for almost all graphs, p. 3",
+   "original": "If $A$ is the adjacency matrix of a graph, this inequality is tight up to a factor of $2$ for almost all graphs. \\mathcal{E}\\left( A\\right) \\geq\\sigma_{1}\\left( A\\right) +\\frac{tr\\left( AA^{\\ast}\\right) -\\sigma_{1}^{2}\\left( A\\right) }{\\sigma_{2}\\left( A\\right) }.",
+   "plain": "所有标号简单图中，第二奇异值严格为正、式 (4) 的右端不超过能量、且能量不超过右端两倍的图所占比例趋于一。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_29": {
+   "id": "A3672.claim_29",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Koolen–Moulton conjecture quoted in the introduction, p. 2",
+   "original": "Moreover, Koolen and Moulton conjectured that for every $\\varepsilon>0$, for almost all $n\\geq1,$ there exists a graph $G$ with $\\mathcal{E}\\left( G\\right) \\geq\\left( 1-\\varepsilon\\right) \\left( n/2\\right) \\left( 1+\\sqrt{n}\\right) $.",
+   "plain": "引言转述的猜想。把 almost all n≥1 解为自然密度一。对任意正 ε，在 1 至 N+1 中不存在所述图的整数所占比例趋于 0。辅助构造 energyEventually_holds 还说明例外集有限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3672.claim_30": {
+   "id": "A3672.claim_30",
+   "form": "A3672",
+   "paper": "math/0603583",
+   "user": "tianhao2316-beep",
+   "label": "Sharpness of the two bounds in (1), p. 2",
+   "original": "the following sharp inequalities for a graph $G$ of order $n$ and size $m\\geq n/2$, \\mathcal{E}\\left( G\\right) \\leq2m/n+\\sqrt{\\left( n-1\\right) \\left( 2m-\\left( 2m/n\\right) ^{2}\\right) }\\leq\\left( n/2\\right) \\left( 1+\\sqrt{n}\\right) .",
+   "plain": "把 sharp 解作两道不等式在全体正阶、边数至少为阶数一半的图上各自的最小统一乘法常数为 1。这里没有对每个阶数或尾段附加最优性的要求。另有 joint_example 给出取等见证和 sharpOnTails_holds 给出渐近结果。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3672,
+    "at": "2026-12-14T10:31:25Z",
+    "module": "Audit.A3672",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
     }
    }
   }
