@@ -76723,6 +76723,83 @@
     "effort": "unknown"
    },
    "package": true
+  },
+  "A3637": {
+   "id": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "issue": 3637,
+   "at": "2026-12-14T08:47:21Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 7.1.2",
+     "why": "v1 第30页脚注6的 Wh 下标 1−i 在左右两端重复，无法由该递推确定负次对象。且未建立 RY1 中受控几何模及其商群与松弛映射，把二重极限写成任意群系统会丢失自然映射。"
+    },
+    {
+     "label": "Theorem 7.1.3",
+     "why": "需把谱系数同调实际装配到 RY2 的双控 L_n^{δ,δ} 并过控制极限；未建立该自然变换，仅给同构的抽象群不等价。"
+    },
+    {
+     "label": "Theorem 7.3.1",
+     "why": "目标为带 s 装饰的几何 L 群，须记录简单等价的 Whitehead 挠信息和装配。仅借用 T52 的自由目标会改变装饰。"
+    },
+    {
+     "label": "Proposition 7.3.4",
+     "why": "需构造从 M 到所有 Rips 尺度的实际同调与简单 L 比较映射和自然装配方块；只有 T58 的几何同伦或任意交换图都不足以确定这些群。"
+    },
+    {
+     "label": "Remark 7.3.5",
+     "why": "DFW 构造与不变量须接到该 Rips 比较同态；仅给无有界几何的流形不表明其谱同调比较失效。当前未实现该比较。"
+    },
+    {
+     "label": "Theorem 7.4.1",
+     "why": "尚未在 Lean 建立 RY2 有界群、乘实线的稳定化和相应谱装配。仅保留普通 d 方向直极限会遗漏负无穷装饰。"
+    },
+    {
+     "label": "Remark 7.4.3",
+     "why": "本段没有写出 K 论装配的完整源谱与装饰；还需 RY1 中 Wh 与 K 的比较和原印下标处理。把前件当作自由 Prop 会丢失其与结论的联系。"
+    },
+    {
+     "label": "Theorem 8.1",
+     "why": "未构造 RY1 中固定控制与继承度量诱导的群同态；T51 的直极限消失不能替代统一 b。脚注 6 下标另有原样留证。"
+    },
+    {
+     "label": "Proposition 8.3",
+     "why": "需按四种距离选择建立受控 Wh/K 群的自然变换，并保留环面与尺度放大。度量大小比较本身不足以说明相应态射消失等价。"
+    },
+    {
+     "label": "Theorem 9.1",
+     "why": "未建立 RY2 的受控装配与尺度态射之间的方块。任意群方块没有原文几何约束。第二条式末缺括号仅作印版记录。"
+    },
+    {
+     "label": "Lemma A.3.6",
+     "why": "A.1.2 仅对第二参数为第一参数子集定义缩放复形，原文不保证 W′⊆C。A.2 略去族情形，§9 p.45–46 有推广用例；以 C 为底集作 P_c(C) 与在 Γ 内取 P_a(C)∪P_c(W′) 会改变目标和并集继承度量，甚至 C 空时前者无目标。后续版 pp.35、38 仍略去该选择，不能自行替换。"
+    },
+    {
+     "label": "Theorem B.1",
+     "why": "需实际构造由局部有限几何模定义的 i_*、j_*、边界 ∂、控制松弛和不同空间的包含诱导映射。抽象正合序列不携带六条各自的 λ 损失和 W 条件。"
+    },
+    {
+     "label": "Theorem B.2",
+     "why": "需同时建立 RY1 的零障碍和 RY2 边界映射，并区分 P、P′ 度量及控制松弛。第 4 条文字目标为 X，图中为 X∪W，不能默改成同一对象。"
+    },
+    {
+     "label": "Section 10.1 coarse Baum-Connes consequence",
+     "why": "需指定 Roe 代数和粗 K 同调的实际装配，且不能擅自把全部 FDC 空间缩为离散有界几何。未建立对应装配与 Novikov 比较；可设想的替代证明未作独立已证事实。"
+    },
+    {
+     "label": "Coarse Invariance 3.1.3, item (2)",
+     "why": "第10页式 (3.3) 的第二项将 y∈Y 代入 gf，然而 f:X→Y、g:Y→X，存在不同类型的 X 与 Y。作者同页文字描述分别控制两种复合，可作为候选读法。照式写须另添转型或改写复合。第11页的主句和第 (1) 项已按印版单独写入 Lean。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -514079,6 +514156,2063 @@
     "at": "2026-12-14T08:46:17Z",
     "module": "Audit.A3636",
     "name": "refute_claim_77",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_1": {
+   "id": "A3637.claim_1",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem (Introduction, groups) · p.3 · TeX 361-367",
+   "original": "\\begin{thmm}\n  The collection of countable groups having finite decomposition\n  complexity contains all countable linear groups \\textup{(}over a\n  field of arbitrary characteristic\\textup{)}, all countable subgroups\n  of an almost connected Lie group, all hyperbolic groups and all\n  elementary amenable groups.\n\\end{thmm}",
+   "plain": "可数离散群、任意域 GL、实 Lie 群。 线性为有限维忠实表示。近连通依 p3 即有限连通分支。双曲群按词度量 Gromov 乘积 δ 不等式。初等可和按 D19 定义。 上述各类有 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺将四类群分别纳入分解层级的完整证明，已验部分不替代合取。"
+  },
+  "A3637.claim_2": {
+   "id": "A3637.claim_2",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem (Introduction, operations) · p.3 · TeX 379-384",
+   "original": "\\begin{thmm}\n  The collection of countable groups having finite decomposition\n  complexity is closed under the formation of subgroups, products,\n  extensions, free amalgamated products, $\\HNN$ extensions and direct\n  unions.\n\\end{thmm}",
+   "plain": "可数离散群。 乘积按有限直接积的二元生成表述。带合并自由积、HNN 以单射及其泛性质刻画，直接并用递增链。 FDC 在子群、乘积、扩张、带合并自由积、HNN、直接并下封闭。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺带合并自由积与 HNN 扩张等全部闭包的证明。"
+  },
+  "A3637.claim_3": {
+   "id": "A3637.claim_3",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 2.0.4 · p.5 · TeX 553-584",
+   "original": "\\begin{remark}\n\\label{weakFDCrem}\nAt the outset of this project, we defined a property weaker than FDC\nwhich is more transparently related to finite asymptotic dimension.\nThe difference between this property -- {\\it weak finite decomposition\n  complexity\\/} --  and the one defined here lies in the type of\ndecomposition -- we replace $r$-decomposability by the notion of\n$(d,r)$-decomposability.\nA metric family $\\X$ is {\\it $(d,r)$-decomposable\\/} over a metric\nfamily $\\Y$ if every $X\\in \\X$ admits a decomposition\n\\begin{equation*}\n    X = X_0\\cup\\ldots\\cup X_d , \\quad\n     X_i = \\bigsqcup_{r-disjoint} X_{ij},\n\\end{equation*}\nwhere each $X_{ij}\\in \\Y$.\nThe metric family $\\X$ {\\it weakly} decomposes over the collection\n$\\A$ of metric families, if there exists a $d\\in \\N$ such that for\nevery $r>0$, there exists $\\Y\\in \\A$ and a $(d,r)$-decomposition of\n${\\X}$ over $\\Y$.\nThe collection of metric families with {\\it weak finite decomposition\n  complexity\\/} is the smallest collection containing bounded metric\nfamilies, and stable under weak decomposition.\nClearly, both finite asymptotic dimension (again, uniformly in the\nsense of Bell and Dranishnikov \\cite{BD0}) and finite decomposition\ncomplexity imply {\\it weak\\/} finite decomposition complexity. While\ntrue that finite asymptotic dimension implies finite decomposition\ncomplexity, at least for proper metric spaces, this is already\ndifficult.\n\\end{remark}",
+   "plain": "可数度量族若有有限渐近维数，则有弱有限分解复杂度。普通有限分解复杂度也蕴含弱版本。对真度量空间，有限渐近维数还蕴含普通有限分解复杂度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_4": {
+   "id": "A3637.claim_4",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 2.3.1 · p.7 · TeX 706-715",
+   "original": "\\begin{lem}\n\\label{lem:poset}\nLet $T$ be a decomposition tree.  There exists a function\n$v\\mapsto \\alpha_v$ from the set of vertices of $T$ to a set of countable ordinal\nnumbers with the properties that $\\alpha_v=0$ if $v$ is a leaf and\n  \\begin{equation*}\n    \\alpha_v = \\sup_{w<v}\\, \\{\\, \\alpha_w + 1 \\,\\}\n  \\end{equation*}\notherwise.\n\\end{lem}",
+   "plain": "分解树用边标签的逆序有限字编码，根为空字，带严格后代关系。 每个非根节点有唯一父节点，分枝节点的子节点由自然数双射标记，无无限下降支。 存在可数序数标记，叶为零，其余为所有严格后代秩加一的上确界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_5": {
+   "id": "A3637.claim_5",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 2.3.3 · p.8 · TeX 770-778",
+   "original": "\\begin{thm}\n\\label{thm:char_complexity}\nThe following statements concerning a metric family $\\X$ are equivalent:\n\\begin{ilist}\n\\item $\\X$ has finite decomposition complexity;\n\\item $\\X$ admits a decomposition strategy;\n\\item there exists a countable ordinal $\\alpha$ such that $\\X\\in\\C_\\alpha$.\n\\end{ilist}\n\\end{thm}",
+   "plain": "任意可数度量族 A。 最小分解稳定类、由有限叶与可数分枝构成的良基策略树、C_α 三种定义分别表示。 最小类成员、具备策略和属于某可数层等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_6": {
+   "id": "A3637.claim_6",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Example 2.3.4 · p.8 · TeX 818-821",
+   "original": "\\begin{example}\n  We shall require the fact, easily verified (by induction),\n  that $\\Z^n\\in\\C_n$, for each natural number $n$.\n\\end{example}",
+   "plain": "任意自然数 n，Fin n → ℤ 的加法群。 任意真左不变度量，有限球；包含 n=0。 整个 ℤⁿ 属 C_n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_7": {
+   "id": "A3637.claim_7",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Example 2.3.5 · p.8 · TeX 823-836",
+   "original": "\\begin{example}\n  Let $G=\\oplus\\Z$ (countably infinite direct sum), equipped with a proper\n  left-invariant metric; for concreteness use the metric determined by\n  the requirement that the generator having a single $1$ in the\n  $i^{\\mbox{\\tiny{th}}}$ position has length $i$.\n  We claim that $G\\in \\C_\\omega$.  Indeed, let $r>0$ be given.  If\n  $n$ is a natural number greater than $r$ then the decomposition of $G$ into\n  cosets of the subgroup $\\Z^n$ (via the first $n$ coordinates) is\n  $r$-disjoint and the family comprised of these cosets is in $\\C_n$\n  by the previous example.\n  Moreover, we shall shortly see that since $G$ does not have finite\n  asymptotic dimension it is {\\it not\\/} in $\\C_{\\fin}$.\n\\end{example}",
+   "plain": "给定 ℤ 的可数直和及原文逐坐标以 i 为长度所决定的加权真度量，整群属于第 ω 层。若正 r 小于自然数 n，则前 n 个坐标子群的陪集构成 r 分离的覆盖，并属于第 n 层。该群渐近维数无限，因此不属于任何有限层。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已验序数上界及陪集分解，尚缺无限渐近维和不在有限层的证明。"
+  },
+  "A3637.claim_8": {
+   "id": "A3637.claim_8",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Example 2.3.6 · p.9 · TeX 838-844",
+   "original": "\\begin{example}\nLet $G=\\Z \\wr \\Z$.\nBy\nconsidering the extension $0\\to \\oplus_{n\\in \\Z} \\Z \\to G\\to \\Z\\to 0$\nwe see that $G \\in \\C_{\\omega+1}$\n(compare to Remark~\\ref{fiberingremark-finoverfin}).\n\\end{example}",
+   "plain": "可数群 G 同构于限制花环积 ℤ ≀ ℤ。 投影至平移 ℤ 和有限支 ℤ→ℤ 的坐标联合双射；乘法按平移作用。 G 属 C_(ω+1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_9": {
+   "id": "A3637.claim_9",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Example 2.3.7 · p.9 · TeX 846-851",
+   "original": "\\begin{example}\nLet $G=\\oplus G_n$, where $G_n=(\\dots((\\Z\\wr\\Z)\\wr \\Z)\\dots)\\wr\\Z$,\nthe wreath product of $n$ copies of $\\Z$.  Then\n$G\\in \\C_{\\omega^2}$.  It is an open question whether $G\\in\\C_\\alpha$\nfor some $\\alpha<\\omega^2$.\n\\end{example}",
+   "plain": "从一个 ℤ 起迭代限制花环积的可数群列，G 为其限制直和。 A 0 对应一份 ℤ。每一步在右侧加 ℤ；直和用有限支和单射满像。 G 属 C_(ω²)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_10": {
+   "id": "A3637.claim_10",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.1.1 · p.10 · TeX 934-944",
+   "original": "\\begin{lem}\n\\label{lem:ue}\nLet $\\X$ and $\\Y$ be metric families and let $F:\\X\\to \\Y$ be a uniformly\nexpansive map.  For every $r>0$ there exists an $s>0$ such that if $\\ZZ$\nand $\\ZZ'$ are subspaces of $\\Y$ and\n$\\ZZ'\\overset{s}{\\longrightarrow}\\ZZ$ then\n$F^{-1}(\\ZZ')\\overset{r}{\\longrightarrow} F^{-1}(\\ZZ)$.  Further, $s$\ndepends only on $r$ and on the non-decreasing function $\\rho$ satisfying\n\\textup{(\\ref{eqn:ue})}.\n\\end{lem}",
+   "plain": "可数度量族 A,B 的任意族映射 F 及子族 C,D。 先给共同上控 ρ、r>0 再选 s，再量化空间族及满足 ρ 控制的映射。 D 对 C 的 s 分解拉回为 r 分解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_11": {
+   "id": "A3637.claim_11",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.1.2 · p.10 · TeX 967-972",
+   "original": "\\begin{lem}\n\\label{lem:ep}\nLet $\\X$ and $\\Y$ be metric families and let $F:\\X\\to \\Y$ be an\neffectively proper map.  If $\\ZZ$ is a bounded subspace of $\\Y$ then\n$F^{-1}(\\ZZ)$ is a bounded subspace of $\\X$.\n\\end{lem}",
+   "plain": "可数度量族，族映射 F，下控 δ。 仅有效真性，无上控条件。δ 单调且无界；C 为有界子族。 逆像的每个成员是某定义域的子空间，且有统一直径界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_12": {
+   "id": "A3637.claim_12",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Coarse Invariance 3.1.3 · PDF p.11 · leading statement and item (1)",
+   "original": "  Let $\\X$ and $\\Y$ be metric families.  If there is a coarse embedding\n  from $\\X$ to $\\Y$ and $\\Y$ has finite decomposition complexity, then\n  so does $\\X$.  In particular:\n  \\begin{ilist}\n    \\item a subspace of a metric family with FDC itself has FDC;",
+   "plain": "两个可数度量族间有粗嵌入时，目标具有 FDC 蕴含源有 FDC。它的可数子空间族也继承 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_13": {
+   "id": "A3637.claim_13",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Fibering Theorem 3.1.4 · p.11 · TeX 1017-1024",
+   "original": "\\begin{fibering}\n\\label{fibering}\n  Let $\\X$ and $\\Y$ be metric families and let $F:\\X\\to \\Y$ be a\n  uniformly expansive map.  Assume $\\Y$ has finite decomposition\n  complexity, and that for every bounded subspace $\\ZZ$ of $\\Y$ the\n  inverse image $F^{-1}(\\ZZ)$ has finite decomposition complexity.  Then\n  $\\X$ has finite decomposition complexity.\n\\end{fibering}",
+   "plain": "可数度量空间族 X、Y 和覆盖 X 各成员的映射族 F。 共同扩张控制函数，Y 有 FDC，Y 每个有界子族逆像有 FDC。 X 有 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_14": {
+   "id": "A3637.claim_14",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 3.1.5 · p.11 · TeX 1035-1045",
+   "original": "\\begin{remark}\n\\label{fiberingremark}\nDirectly from the definitions we see that $\\X\\in\\C_n$ precisely when\n$\\X$ admits a decomposition strategy in which the strategy tree has\n{\\it depth\\/} not greater than $n$, meaning that the length of a\ngeodesic emanating from the root vertex is at most $n$.  In the\nnotation of the Fibering Theorem, the previous proof shows the\nfollowing: suppose that $\\Y\\in\\C_n$ and that there exists a natural\nnumber $m$ such that $F^{-1}(\\ZZ)\\in \\C_m$ for every bounded subspace\n$\\ZZ$ of $\\Y$; then $\\X\\in \\C_{n+m}$.\n\\end{remark}",
+   "plain": "可数度量族、有限自然数层级 n,m。 策略深度按每个正尺度均有应对递归；第二段沿用 T13 的映射，逆像层数统一。 深度不超过 n 当且仅当属于 C_n；底空间 C_n、逆像 C_m 得 C_(n+m)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_15": {
+   "id": "A3637.claim_15",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 3.1.6 · p.12 · TeX 1047-1056",
+   "original": "\\begin{remark}\n\\label{fiberingremark-finoverfin}\nContinuing in the spirit of the previous remark, suppose that\n$\\Y\\in\\C_{\\fin}$ and that $F^{-1}(\\ZZ)\\in \\C_{\\fin}$ for every\nbounded subspace $\\ZZ$ of $\\Y$.  Then $\\X\\in\\C_{\\omega+\\fin}$, meaning\nthat for some natural number $n$ we have $\\X\\in\\C_{\\omega+n}$.  The\ndistinction between this remark and the previous is that here we\nassume merely that each $F^{-1}(\\ZZ)\\in \\C_m$ for some natural number\n$m$, {\\it which may depend on $\\ZZ$}.\n\\end{remark}",
+   "plain": "可数度量族，有限层底空间。 T13 的映射及每个有界子族各自有有限层逆像，m 在逐族量词内。 存在 n 使 X 属 C_(ω+n)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_16": {
+   "id": "A3637.claim_16",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Finite Union Theorem 3.1.7 · p.12 · TeX 1059-1064",
+   "original": "\\begin{finite-union}\n\\label{finite-union-thm}\nLet $X$ be a metric space, expressed as a union of finitely many metric\nsubspaces $X=\\cup_{i=0}^n X_i$.  If the metric family $\\{\\, X_i \\,\\}$\nhas finite decomposition complexity so does $X$.\n\\end{finite-union}",
+   "plain": "度量空间 X 内的有限子空间族。 并为 X 且全族有 FDC。 X 有 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_17": {
+   "id": "A3637.claim_17",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Union Theorem 3.1.8 · p.12 · TeX 1074-1083",
+   "original": "\\begin{union}\n\\label{union-theorem}\nLet $X$ be a metric space, expressed as a union of metric subspaces\n$X=\\cup_{i\\in I} X_i$.  Suppose that the metric family $\\{\\, X_i \\,\\}$\nhas finite decomposition complexity and that for every $r>0$ there exists a\nmetric subspace $Y(r)\\subset X$ having finite decomposition complexity\nand such that the\nsubspaces $Z_i(r) = X_i \\setminus Y(r)$ are pairwise $r$-disjoint. Then\n$X$ has finite decomposition complexity.\n\\end{union}",
+   "plain": "任意指标族 U，取值构成可数度量族。 并为 X、整族 FDC，对每个 r>0 有 Y(r) 满足 FDC，剔除后不同指标的子空间 r 分离。 X 有 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_18": {
+   "id": "A3637.claim_18",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 3.2.1 · p.13 · TeX 1148-1155",
+   "original": "\\begin{prop}\n\\label{limits}\n  A countable direct union of groups with finite decomposition\n  complexity has finite decomposition complexity.  Equivalently, a\n  countable discrete group has\n  finite decomposition complexity if and only if every finitely\n  generated subgroup does.\n\\end{prop}",
+   "plain": "可数离散群及递增子群链。 直接并按任意成员皆位于某一项表示。有限生成用有限集生成的子群。 链上各项 FDC 推出其并 FDC，且群 FDC 当且仅当各有限生成子群 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_19": {
+   "id": "A3637.claim_19",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 3.2.2 · p.13 · TeX 1186-1189",
+   "original": "\\begin{lem}\n  For every $x\\in X$ the orbit map $g\\mapsto g\\cdot x : G\\to X$\n  is uniformly expansive.  \\qed\n\\end{lem}",
+   "plain": "任意可数离散群、真长度、任意度量空间。 群作用满足恒等和乘法律且保持距离。 对每个 x 轨道映射有共同单调非负上控制，适用于所有 g,h。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_20": {
+   "id": "A3637.claim_20",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 3.2.3 · p.13 · TeX 1193-1199",
+   "original": "\\begin{prop}\n\\label{fiberingprop}\nLet $G$ be a countable discrete group acting on a metric space $X$\nwith finite decomposition complexity. If there exists $x_0\\in X$ such\nthat for every $R>0$ the $R$-coarse stabilizer of $x_0$ has finite\ndecomposition complexity then $G$ has finite decomposition complexity.\n\\end{prop}",
+   "plain": "可数离散群等距作用于有 FDC 的度量空间。 存在同一 x，使每个 R>0 对应 d(x,gx)<R 的粗稳定子有 FDC。 群有 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_21": {
+   "id": "A3637.claim_21",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 3.2.4 · p.14 · TeX 1210-1215",
+   "original": "\\begin{cor}\n  Let $G$ and $X$ be as in the previous proposition.  If $X$ is locally\n  finite, and if there exists $x_0\\in X$ such that the stabilizer of\n  $x_0$ has finite decomposition complexity, then $G$ has finite\n  decomposition complexity.\n\\end{cor}",
+   "plain": "可数群等距作用，空间 FDC 且每个球有限。 存在一点的真正稳定子有 FDC。 该群有 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_22": {
+   "id": "A3637.claim_22",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 3.2.5 · p.14 · TeX 1224-1228",
+   "original": "\\begin{cor}\n\\label{extension}\nThe collection of countable discrete groups  with finite\ndecomposition complexity is closed under extensions. \\qed\n\\end{cor}",
+   "plain": "可数离散群 G,H。 给出 G 到 H 的满同态，核以及 H 有 FDC。 G 有 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_23": {
+   "id": "A3637.claim_23",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 3.2.6 · p.14 · TeX 1231-1236",
+   "original": "\\begin{prop}\nIf a countable discrete group acts \\textup{(}without\ninversion\\textup{)} on a tree, and the vertex stabilizers of the\naction have finite decomposition complexity, then the group itself has\nfinite decomposition complexity.\n\\end{prop}",
+   "plain": "可数群与任意非空树。 保持相邻关系的群作用，无元素交换一条边的两个端点。每个顶点的稳定子 FDC。 该群有 FDC。 用不动子群的等距陪集处理半径零。对固定分离尺度，群内有限球给出有限多条树上路径，归纳得到逆像族的统一层级。按树的深度奇偶带及共同祖先分解。无需局部有限性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_24": {
+   "id": "A3637.claim_24",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.1 · p.15 · TeX 1281-1287 · countable metric families in Definition 2.0.1",
+   "original": "\\begin{thms}\n\\label{fad&fdc}\n A metric space has finite asymptotic dimension if and only if it\n belongs to $\\C_{\\fin}$.  In particular, a metric space having finite\n asymptotic dimension has finite\n decomposition complexity as well.\n\\end{thms}",
+   "plain": "每个度量空间具有有限渐近维数当且仅当归入某个有限层，且此时也有 FDC。渐近维数使用式 (2.1) 的分离覆盖，FDC 层级使用定义 2.0.1 的可数度量族。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "refute_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_25": {
+   "id": "A3637.claim_25",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 4.2 · p.16 · TeX 1401-1413",
+   "original": "\\begin{remarks}\n  We are unable to find a reference for the existence of an\n  ultrafilter as required in the previous proof; we provide instead\n  the following simple argument.  In the notation of the proof, the\n  collection of all subsets of $\\F$ containing a set of the form\n  \\begin{equation*}\n    \\{\\, F\\in\\F : F_0\\subset F \\,\\}\n  \\end{equation*}\n  is a filter, the {\\it filter of tails in $\\F$\\/}.\n  An ultrafilter containing the filter of tails is as required --\n  existence of an ultrafilter containing a given filter is a classic\n  application of Zorn's lemma.\n\\end{remarks}",
+   "plain": "任意度量空间 X、基点 x，含 x 的有限子集按包含定向。 atTop 与含某个尾部的集合族等价，包含指非严格包含。 存在延伸尾滤子的超滤子；所有此类超滤子均保持每个收敛实网的极限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_26": {
+   "id": "A3637.claim_26",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 4.4 · p.17 · TeX 1461-1467 · p4 countable metric families, p5 Gromov covers, p17 metric covers",
+   "original": "\\begin{remarks}\n  Our definition of exactness is equivalent to the notion of an {\\it\n    equi-exact family of metric spaces\\/} introduced by Dadarlat and\n  Guentner (compare \\cite{DG} Defs.~2.7 and 2.8).  However, we have\n  indexed our partition of unity and cover differently so our definition\n  is not identical to the one in \\cite{DG}.\n\\end{remarks}",
+   "plain": "对任意可数度量族，比较原论文的精确性和 DG 逐成员任意指标族的等精确性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "refute_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_27": {
+   "id": "A3637.claim_27",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.5 · p.17 · TeX 1476-1479 · p4 countable metric families, p5 Gromov covers, p17 metric covers",
+   "original": "\\begin{thms}[\\cite{DG} Prop.~2.10]\n  A metric space having Property $A$ is exact.  A bounded geometry exact\n  metric space has Property $A$. \\qed\n\\end{thms}",
+   "plain": "任意度量空间；逆向另加有界几何。 Yu 的性质 A 用 X×ℕ 非空有限集、对称差与交的比和统一支撑。精确性按 D4、11 取可数子集覆盖。 A 蕴含精确，且有界几何精确空间有 A。 T26 空间上用单点有限集，近点代表相同。反例只及前半，依赖可数覆盖和不限制底空间可数性的字面约定。Yu 定义核对 https://arxiv.org/pdf/1203.5496#page=2 及 DG Prop.2.10。 原文可数族约定下的局部反例，不能推广到指标任意的版本。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "refute_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_28": {
+   "id": "A3637.claim_28",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 4.6 · p.17 · TeX 1482-1486",
+   "original": "\\begin{thms}\n  A metric family having \\textup{(}weak\\textup{)} finite decomposition\n  complexity is exact.  A bounded geometry metric space having finite\n  decomposition complexity has Property $A$.\n\\end{thms}",
+   "plain": "可数度量族、另含任意有界几何度量空间。 布尔开关涵盖普通和弱 FDC。精确性要求每个成员有可数覆盖，统一直径界。 FDC 或弱 FDC 蕴含精确；有界几何空间有 FDC 则有性质 A。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "未完成由弱分解的统一分割构造和有界几何下的 A 性质推导。"
+  },
+  "A3637.claim_29": {
+   "id": "A3637.claim_29",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 4.7 · p.18 · [DG] Theorem 4.4, both branches and the application at k=1 · TeX 1509-1513",
+   "original": "\\begin{remarks}\n  \\cite[Theorem~4.4]{DG} is stated for a single metric space.  The\n  same argument can be used to verify that it applies to a metric\n  family.\n\\end{remarks}",
+   "plain": "将引用定理的分离覆盖条件逐空间一致化。对每个正 δ，取同一个 k 和 L，满足 k²+1≤Lδ，分别推出全族等精确和等一致嵌入。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "核对了 DG 原命题及常数。还需验证引文证明的参数可一致选取，并完成两支全族结论。"
+  },
+  "A3637.claim_30": {
+   "id": "A3637.claim_30",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 5.0.1 · p.18 · TeX 1523-1532",
+   "original": "\\begin{thm}\n\\label{linear}\nIf a countable group admits a faithful, finite dimensional\nrepresentation \\textup{(}as matrices over a field of arbitrary\ncharacteristic\\textup{)}, then it has finite decomposition complexity.\nPrecisely, let $G$ be a finitely generated subgroup of\n$\\GL(n,K)$, where $K$ is a field.  If $K$ has characteristic zero then\n$G\\in\\C_{\\omega+\\fin}$; if $K$ has positive characteristic then $G$ has\nfinite asymptotic dimension.\n\\end{thm}",
+   "plain": "可数群 G，任意域 K 上任意正整数 n 的 GL(n,K)。 忠实表示为单射群同态。精细部分直接给出由有限元素集生成的任意子群。 前者具有 FDC。精细部分零特征给 C_(ω+fin)，正特征给有限 asdim。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "还没有完成忠实线性表示的一般赋值构造、相应层级及正特征的维数界。"
+  },
+  "A3637.claim_31": {
+   "id": "A3637.claim_31",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Example 5.0.2 · p.18 · TeX 1535-1552",
+   "original": "\\begin{example}\nThe wreath product\n$\\Z\\wr \\Z$ can be realized as a subgroup of $\\SL(2,\\Z[X,X^{-1}])$ but\ndoes not have finite  asymptotic dimension (it contains an infinite\nrank abelian subgroup).  Concretely, $\\Z\\wr \\Z$ is isomorphic to\nthe group comprised of all matrices of the form\n\\begin{equation*}\n \\left(\\begin{array}{cc} X^n&p(X^2) \\\\ 0&X^{-n} \\end{array}\\right),\n\\end{equation*}\nwhere $n\\in \\Z$ and $p$ is a Laurent polynomial with $\\Z$ coefficients\nin the variable $X^2$.\nOn the other hand $\\Z/p\\Z\\wr \\Z$, which can be similarly realized as a\nsubgroup of $\\SL(2,\\Z/p\\Z[X,X^{-1}])$, has finite asymptotic dimension by\nresults of Bell and Dranishnikov \\cite{BD2} and Dranishnikov and Smith\n\\cite{DS}. Indeed, it is an extension with both quotient $\\Z$ and kernel\n$\\oplus \\Z/p\\Z$ having finite asymptotic dimension.\nThese examples show that the conclusion in the theorem is optimal.\n\\end{example}",
+   "plain": "保留 ℤ 花环积的矩阵嵌入、无限渐近维数、无限秩交换子群和精确像，以及模 p 花环积的有限维数和核商叙述。印刷所称的矩阵集合应为群，尤其对相乘封闭。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "refute_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_32": {
+   "id": "A3637.claim_32",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 5.1.2 · p.19 · TeX 1623-1632",
+   "original": "\\begin{remark}[SDE versus DE]\n  In discrete embeddability \\cite[Definition~2.1]{GHW} the family of\n  norms depends only on the subring $A$.  In Definition~\\ref{def:sde},\n  the subset of discrete norms depends only on $A$, but is required to\n  be finite; the subset $F_A(k)$ of archimedean norms is also\n  is required to be finite, but depends on $k$.  One readily\n  verifies that a strongly discretely embeddable field in the sense of\n  Definition~\\ref{def:sde} is discretely embeddable in the sense of\n  \\cite{GHW}.\n\\end{remark}",
+   "plain": "K 为任意域，A 为有幺有限生成子环，范数取 K→ℝ，非阿基米德且非零值在 1 以下有一致间隙即离散。 SDE 对每 A 先给有限离散族和可数复嵌入族，再对任意实 k 给出有限复子族，对所有 s>0 的共同有界集均有限。 SDE 推出 GHW 离散可嵌，其可数族只依赖 A，各范数分别给正阈值取严格不等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_33": {
+   "id": "A3637.claim_33",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 5.1.3 · p.19 · TeX 1635-1646",
+   "original": "\\begin{remark}\nA field of positive characteristic admits no archimedean norms.\nIn particular, a field of nonzero characteristic is strongly discretely\nembeddable if and only if for every finitely generated subring $A$\nthere exists a finite set $N_A$ of (discrete) norms such that for\nevery $k\\in \\N$ the set\n\\begin{equation*}\n  \\B_A(k) = \\{\\, a\\in A \\colon\n         \\text{$\\forall \\gamma\\in N_A \\; \\gamma(a)\\leq e^k$} \\,\\}\n\\end{equation*}\nis finite.\n\\end{remark}",
+   "plain": "正特征域 K，ringChar K≠0，grArch 取 K 到 ℂ 的有幺域嵌入的绝对值。 每个有限生成子环 A，离散范数族有限且与 k 无关。 K 无阿基米德范数，SDE 等价于对所有 k∈ℕ，离散范数同时至多 exp k 的 A 元素有限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_34": {
+   "id": "A3637.claim_34",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Example 5.1.4 · p.19 · TeX 1649-1675",
+   "original": "\\begin{example}\nLet $q$ be a positive power of the prime $p$ and let $\\FFF_q$ be the\nfinite field with $q$ elements.  Let $K=\\FFF_q(X)$ be the rational\nfunction field.   We shall show that $K$ satisfies\nthe definition of SDE with respect to subring of polynomials\n$A=\\FFF_q[X]\\subset K=\\FFF_q(X)$.  Indeed, consider the norm\n\\begin{equation}\n\\label{degreenorm}\n  \\gamma(P/Q)=e^{deg(P)-deg(Q)},\n\\end{equation}\nwhere $P$ and $Q$ are nonzero polynomials.\nFor all $k\\in \\N$, we have\n\\begin{equation*}\n  B_A(k)=\\{a\\in A : \\gamma(a)\\leq e^k\\} = \\FFF_q[X]_k,\n\\end{equation*}\nthe set of polynomials of degree at most $k$.  As this set is already\nfinite, it suffices to take $N_A=\\{\\gamma\\}$.\nA similar analysis applies to\n$A=\\FFF_q[X_1,X_2,\\ldots,X_n]\\subset K=\\FFF_q(X_1,X_2,\\ldots, X_n)$.\nIndeed, observe that $K=K_i(X_i)$, where\n$K_i=\\FFF_q(X_1,\\ldots,\\hat{X_i},\\ldots, X_n)$.  Thus, in analogy with\n(\\ref{degreenorm}), we can define a\nnorm reflecting the degree in the variable $X_i$:\n$\\gamma_i(P/Q)=e^{deg(P)-deg(Q)}$, where $P,Q\\in K_i[X_i]$.\nThe definition is satisfied with $N_A=\\{\\gamma_i : 1\\leq i\\leq n\\}$.\n\\end{example}",
+   "plain": "任意有限域 K，grMv n K 和分式域 grFt n K。 单元用 Fin 1，下标零。非零 P,Q 按各坐标次数之差取 exp，离散性含归零值。 每自然 k 的单元球恰对应次数 ≤k 的有限多项式集，多元情形各坐标次数范数足够。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_35": {
+   "id": "A3637.claim_35",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Example 5.1.5 · p.20 · TeX 1678-1712",
+   "original": "\\begin{example}\nThe case of characteristic zero is more involved, since we will have\nto deal with archimedean norms.  Let us treat the simplest non trivial\ncase:  $A=\\Z[X]\\subset K=\\Q(X)$.   The set $N_A$ of discrete norms\nwill again contain the single norm $\\gamma$, defined as above in\n(\\ref{degreenorm}).  As in the previous example,\n\\begin{equation*}\n  B_A(k)=\\{\\, a\\in A : \\gamma(a)\\leq  e^k\\} = \\Z[X]_k,\n\\end{equation*}\nthe polynomials of degree at most $k$.  Unfortunately, since the\ncoefficients are integers, this set is infinite -- we shall need\nto add some archimedean norms.\nEvaluation of a rational function at a transcendental element\n$t\\in \\CC$ defines an embedding $\\Q(X)\\subset \\CC$, and hence an\narchimedean norm on $\\Q(X)$.  Consider the set\n$M_{A}=\\{\\gamma^0,\\gamma^1\\ldots \\}$, where the $\\gamma^i$ are\narchimedean norms constructed in this way from distinct transcendental\nelements, $t_0,\\dots,t_k$.  We are to show that for each $s$ the set\n\\begin{equation*}\n  \\B_A(k,s) = \\{\\, P\\in \\Z[X]_k :\n      \\text{$|P(t_i)|\\leq s$ for all $i=0,\\dots,k$} \\,\\}\n\\end{equation*}\nis finite.  This is, however, straightforward:  the assignment\n\\begin{equation*}\n  P \\mapsto (P(t_0), \\dots P(t_k))\n\\end{equation*}\ndefines an isomorphism of complex vector spaces\n$\\CC[X]_k\\to \\CC^{k+1}$ (with the obvious notation) and\n$\\Z[X]_k\\subset \\CC[X]_k$ is discrete.\nThe multi-variable case $\\Z[X_1,\\ldots, X_n]\\subset \\Q(X_1,\\ldots,X_n)$  can be\ntreated as in the previous example, by replacing the single discrete\nnorm $\\gamma$ by the discrete norms $\\gamma_i$, for $i=1,\\ldots,n$.\n\\end{example}",
+   "plain": "整数多项式嵌入 ℚ 函数域，复数列各项超越且两两不同。 离散次数范数、复代入绝对值、不等式 ≤exp(k)、≤s 与 k+1 个取值全部保留。 单元离散球无限，插值线性映射双射，整系数格离散，附加复界的集合有限，多元给定坐标范数族满足 SDE。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未同时证明超越点插值、系数格离散和多变量可嵌入。"
+  },
+  "A3637.claim_36": {
+   "id": "A3637.claim_36",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 5.1.6 · p.20 · TeX 1714-1720",
+   "original": "\\begin{remark}\nWith these two examples in hand, the reader can omit the remainder of\nthis section and proceed directly to\nSection~\\ref{lineargroupSubsection}  to complete a proof that\n$\\GL(d,\\FFF_q[X_1,\\ldots, X_n])$ has finite asymptotic dimension, and\nthat $\\GL(d,\\Z[X_1,\\ldots, X_n])$ has finite decomposition complexity.\n\\end{remark}",
+   "plain": "d,n 为正整数，K 任意有限域。 矩阵可逆群用矩阵环单位，分别在 K、ℤ 的 n 元多项式环上。 有限域例有有限渐近维，整数例有有限分解复杂度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "未将前两例推进到两种矩阵群的整体维数和复杂度界。"
+  },
+  "A3637.claim_37": {
+   "id": "A3637.claim_37",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.1.7 · p.20 · TeX 1722-1724",
+   "original": "\\begin{prop}\nA finitely generated field is strongly discretely embeddable.\n\\end{prop}",
+   "plain": "域 K。 存在有限 s 满足子域闭包为全域，即在素域上有限生成。 K 具有完整 grSDE 性质。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "有限生成域的归纳构造尚缺有限扩张和单变量扩张的衔接。"
+  },
+  "A3637.claim_38": {
+   "id": "A3637.claim_38",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.1.8 · p.20 · TeX 1734-1737",
+   "original": "\\begin{lem}[Finite fields and the rationals]\nFinite fields and the field of rational numbers are strongly\ndiscretely embeddable.\n\\end{lem}",
+   "plain": "任意有限域及 ℚ，所有有幺有限生成子环。 SDE 同 T32。复绝对值、素 p 的 p 进范数均按原定义。 所有有限域与 ℚ 都是 SDE。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_39": {
+   "id": "A3637.claim_39",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.1.9 · p.21 · rational functions over a countable SDE field in first proof sentence · TeX 1750-1753",
+   "original": "\\begin{lem}[Transcendental extensions]\nStrong discrete embeddability is stable under the formation of\ntranscendental extensions.\n\\end{lem}",
+   "plain": "对任意可数强离散可嵌入域 K，其单变量有理函数域 K(X) 也强离散可嵌入。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "需要构造有理函数域上的度数及特化赋值并证明对每个有限生成子环的有限性。"
+  },
+  "A3637.claim_40": {
+   "id": "A3637.claim_40",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.1.10 · p.22 · TeX 1873-1876",
+   "original": "\\begin{lem}[Finite extensions]\nStrong discrete embeddability is stable under the formation of finite\nextensions.\n\\end{lem}",
+   "plain": "任意域扩张 L/K。 K 为 SDE，L 为有限 K 模，即有限次数扩张，无可分性要求。 L 为 SDE。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚需从有限扩张上的范数延拓推出所需一致有限性。"
+  },
+  "A3637.claim_41": {
+   "id": "A3637.claim_41",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 5.2.1 · p.24 · TeX 1966-1972",
+   "original": "\\begin{prop}\n\\label{Gfad}\nLet $\\gamma$ be an archimedean or a discrete norm on a field $K$.  The\ngroup $\\GL(n,K)$, equipped with the\n\\textup{(}left-invariant pseudo-\\textup{)}metric induced by $\\ell_\\gamma$,\nis in $\\C_{\\fin}$.\n\\end{prop}",
+   "plain": "n>0，任意域的离散或阿基米德范数。 离散分支对 g 和逆矩阵全部条目的范数取最大值并 log，阿基米德分支对复嵌入矩阵和逆矩阵的 Euclidean 算子范数最大值取 log。 伪长度诱导的左不变伪度量属于某个有限层。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "未完成两个范数分支的全部矩阵群伪度量有限层界。"
+  },
+  "A3637.claim_42": {
+   "id": "A3637.claim_42",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.2.2 · p.24 · TeX 2004-2006",
+   "original": "\\begin{lem}\nThe group $U$ has asymptotic dimension zero.  In particular, $U\\in\\C_1$.\n\\end{lem}",
+   "plain": "任意离散范数与非零一致化元，n>0。 U 为上幺三角矩阵，度量是 GL 伪度量限制。 U 对每正 r 能一层分解为一致有界的 r-分离块，并属于 C₁。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_43": {
+   "id": "A3637.claim_43",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.2.3 · p.25 · TeX 2059-2061",
+   "original": "\\begin{lem}\nThe group $T$ is in $\\C_{n+1}$.\n\\end{lem}",
+   "plain": "任意域 K、正整数 n、离散赋值 v 和相应素元 p。 T 沿用正文 DU，长度取正逆矩阵最大系数范数的对数。原注称为所有上三角矩阵，另按 T86 单核。 T 的诱导伪度量在 C_(n+1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_44": {
+   "id": "A3637.claim_44",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 5.3.1 · p.25 · TeX 2115-2134",
+   "original": "\\begin{lem}\n\\label{oddpermanence}\nLet $G$ be a countable discrete group.  Suppose there exists a\n\\textup{(}pseudo-\\textup{)}length\nfunction $\\ell'$ on $G$ with the following properties:\n  \\begin{ilist}\n    \\item $G$ is in $\\C_{\\fin}$ with respect to the associated\n           \\textup{(}pseudo-\\textup{)}metric $d'$\n    \\item $\\forall\\,r>0$ $\\exists\\,\\ell_r$, a\n           \\textup{(}pseudo-\\textup{)}length function on\n      $G$, for which\n      \\begin{alist}\n         \\item $G$ is in $\\C_{\\fin}$ with respect to  the associated\n             \\textup{(}pseudo-\\textup{)}metric $d_r$,\n         \\item $\\ell_r$ is proper when restricted to $B_{\\ell'}(r)$.\n      \\end{alist}\n   \\end{ilist}\nThen $G$ has finite decomposition complexity, and indeed\n$G\\in \\C_{\\omega+\\fin}$.\n\\end{lem}",
+   "plain": "任意可数离散群 G，原伪长度 l。 l 对应度量属 C_fin。每个 r>0 有伪长度 k，诱导度量属 C_fin，且所有 s 的 {x|l x≤r 且 k x≤s} 有限。 存在真长度给出 FDC，且达到 C_(ω+fin)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_45": {
+   "id": "A3637.claim_45",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Remark 5.3.2 · p.27 · TeX 2234-2240",
+   "original": "\\begin{remark}\n  Essentially, the proofs of Lemma~\\ref{oddpermanence} and\n  Theorem~\\ref{linear} yield the following result: if the finitely\n  generated domain $A$ has characteristic zero there is an action of\n  $\\GL(n,A)$ on a metric space in $\\C_{\\fin}$ such that each coarse\n  stabilizer is in $\\C_{\\fin}$.\n\\end{remark}",
+   "plain": "特征零有限生成整环 A 上，GL(n,A) 等距作用于一个非空伪度量空间，该空间及每个粗稳定子属于有限层。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺统一有限维控制和相应线性群层级的推导。"
+  },
+  "A3637.claim_46": {
+   "id": "A3637.claim_46",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Proposition 6.1 · p.27 · TeX 2258-2263",
+   "original": "\\begin{props}[\\cite{C}]\nThe class of elementary amenable groups is the smallest class of\ncountable discrete groups containing all finite groups and all\n\\textup{(}countable\\textup{)} abelian groups and closed under the\nformation of extensions and direct unions.\n\\end{props}",
+   "plain": "可数离散群上的类。 初等可和类由有限群、可数交换群经子群、商群、扩张和直接并生成。 其等于只取扩张与直接并的最小类。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_47": {
+   "id": "A3637.claim_47",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6.2 · p.28 · TeX 2281-2283",
+   "original": "\\begin{thms}\nElementary amenable groups have finite decomposition complexity.\n\\end{thms}",
+   "plain": "任意可数群，以原定义 grEA 给定初等可和性。 按真长度定义群上的有限分解复杂度。 所有这类群有 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_48": {
+   "id": "A3637.claim_48",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6.4 · p.28 · TeX 2299-2302",
+   "original": "\\begin{thms}\nA countable subgroup of an almost connected Lie group has finite\ndecomposition complexity.  \\qed\n\\end{thms}",
+   "plain": "任意有限维实 Lie 群 G，任意可数子群 H。 有限多个连通分支即几乎连通，对 Lie 群成立，文中证明也直接使用有限商。 H 作为离散群有 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "未从近连通实李群结构推出任意可数子群的分解策略。"
+  },
+  "A3637.claim_49": {
+   "id": "A3637.claim_49",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 6.5 · p.28 · TeX 2320-2323",
+   "original": "\\begin{thms}\\label{FDCringThm}\nLet $R$ be a commutative ring with unit.  A countable subgroup of\n$\\GL(n,R)$ has finite decomposition complexity.\n\\end{thms}",
+   "plain": "带单位的任意交换环 R，任意自然数 n 的 GL(n,R) 中每个可数子群都有有限分解复杂度。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺幂零根理想和整环商到一般交换环矩阵群的整体论证。"
+  },
+  "A3637.claim_50": {
+   "id": "A3637.claim_50",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 6.6 · p.28 · TeX 2329-2341",
+   "original": "\\begin{lems}\nLet $R$ be a finitely generated commutative ring with unit and let $\\n$\nbe the nilpotent radical of $R$,\n\\begin{equation*}\n  \\n = \\{\\, r\\in R : \\text{$\\exists n$ such that $r^n=0$} \\,\\}.\n\\end{equation*}\nThe quotient ring $S=R/\\n$ contains a finite number of prime ideals\n$\\p_1,\\dots,\\p_n$ such that the diagonal map\n\\begin{equation*}\n  S \\to S/{\\p_1} \\oplus \\cdots \\oplus S/{\\p_n}\n\\end{equation*}\nembeds $S$ into a finite direct sum of domains.\n\\end{lems}",
+   "plain": "任意有幺交换环 R，作为 ℤ 代数有限生成。 S=R/Nil(R)，Nil 为所有某次幂等于 0 的元素。 存在有限个 S 的素理想，所有商都是整环且对角商映射单射。有限直和用依赖乘积表示。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_50",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_54": {
+   "id": "A3637.claim_54",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 7.3.2 · p.33 · TeX 2687-2692",
+   "original": "\\begin{thm}[Bounded Rigidity Theorem]\n\\label{thm:brig}\n A uniformly contractible coarse metric manifold with bounded\n geometry, finite decomposition complexity, and dimension at least\n five is boundedly rigid.\n\\end{thm}",
+   "plain": "每个一致可缩且有界几何、有 FDC 的至少五维粗度量流形都是有界刚性的。任意到粗度量流形的有界同伦等价均有界同伦于有界同胚。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未从复杂性构造把有界同伦等价改为有界同胚的受控手术。"
+  },
+  "A3637.claim_55": {
+   "id": "A3637.claim_55",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Corollary 7.3.3 · p.33 · TeX 2701-2710",
+   "original": "\\begin{cor}\n\\label{UniversalCoverCor}\n Let $M$ be a closed aspherical manifold of dimension at least five\n whose fundamental group has finite decomposition complexity\n \\textup{(}as a metric space with a word metric\\textup{)}.  For every\n closed manifold $N$ and homotopy equivalence $M\\to N$ the\n corresponding bounded homotopy equivalence of universal covers\n is boundedly homotopic to a homeomorphism.\n\\end{cor}",
+   "plain": "至少五维的闭无球流形，其基本群按词度量有有限分解复杂度。对到任何闭流形的同伦等价，真正万有覆盖上的提升是有界同伦等价，而且有界同伦到有界同胚。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未完成覆盖提升的有界同伦和到同胚的受控变形。"
+  },
+  "A3637.claim_58": {
+   "id": "A3637.claim_58",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma 7.3.6 · p.34 · TeX 2776-2792",
+   "original": "\\begin{lem}\n\\label{boundedhomotopyLem}\nLet $X$ be a uniformly contractible coarse metric finite dimensional\nCW-space. Suppose that  $X$ admits a bounded geometry net $\\Gamma$.  For\nevery sufficiently large $d>0$ there exist continuous coarse equivalences\n\\begin{equation*}\n  f_d:X\\to P_d(\\Gamma) \\quad\\text{and}\\quad g_d: P_d(\\Gamma)\\to X\n\\end{equation*}\nwith the following properties:\n\\begin{ilist}\n  \\item $g_d\\circ f_d$ is boundedly homotopic to the identity map of\n    $X$;\n  \\item $i_{dd'}\\circ f_d\\circ g_d$ is boundedly homotopic to the\n    inclusion $i_{dd'}: P_d(\\Gamma)\\to P_{d'}(\\Gamma)$, for $d'>d$\n    sufficiently large.\n\\end{ilist}\n\\end{lem}",
+   "plain": "一致可缩有限维粗度量 CW 空间有有界几何网时，所有充分大 d 都存在与 P_d(Γ) 的连续粗等价，复合有界同伦于恒等，大尺度 d′ 上的复合有界同伦于包含。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚需同时控制两个复合的同伦，特别是放大尺度后的第二个复合。"
+  },
+  "A3637.claim_60": {
+   "id": "A3637.claim_60",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Theorem 7.4.2 · p.36 · TeX 2923-2926",
+   "original": "\\begin{thm}\n The stable Borel conjecture holds for closed aspherical manifolds\n whose fundamental groups have finite decomposition complexity. \\qed\n\\end{thm}",
+   "plain": "闭非球面流形 M 及其万有覆盖。 可缩万有覆盖的甲板群具有词度量的 FDC。 存在单个自然数 n，对任意闭流形 N 与同伦等价 f，f 与 ℝⁿ 恒等的乘积同伦于同胚；若 dim M≥5 可取 n=3。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺选择独立于 N 和 f 的稳定维数以及高维时取三的证明。"
+  },
+  "A3637.claim_65": {
+   "id": "A3637.claim_65",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma A.3.1 · p.50 · TeX 3986-3995",
+   "original": "\\begin{lem}[Comparison lemma]\n  Let $a\\geq 1$, and let\n  $P_a(\\Gamma)$ be equipped as usual with the\n  simplicial metric.  For $x$ and $y\\in\\Gamma$ we have\n  \\begin{equation*}\n    d_{\\Gamma}(x,y) \\leq a\\;\\alpha\\; d_{P_a(\\Gamma)}(x,y),\n  \\end{equation*}\nfor some constant $\\alpha$ depending only on the dimension of\n$P_a(\\Gamma)$.\n\\end{lem}",
+   "plain": "局部有限、点间距至少一且有界几何的度量空间 Γ。 a≥1，n 是最大单形维数。取标准边长 1 的单形内在链长度，跨分量距离无穷。 原度量 ≤ a·α(n)·R，对任意 R≥两顶点在 Rips 中的有限距离。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_65",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_66": {
+   "id": "A3637.claim_66",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma A.3.2 · p.50 · TeX 4019-4026",
+   "original": "\\begin{lem}\\label{scalecompLemma}[Comparison lemma for the scaled complex]\nLet $a\\geq 1$, and let $C$ be a subspace of $\\Gamma$.  There exists $\\beta\\geq 1$ depending only on the dimension of\n$P_a(\\Gamma)$\nsuch that for all $b\\geq a$, there exists $M>0$ for which\n$$d_{\\Gamma}(x,C) \\leq a\\;\\beta\\; d(x,P_b(C)),$$\nfor all $x\\in \\Gamma$, provided $m_k\\geq M$ for all $k$,\nwhere the distance for the right-hand term is taken in $P_{ab\\overline m}(\\Gamma,C)$.\n \\end{lem}",
+   "plain": "每个维数有同一 β≥1。给定 Γ、a、C、b，存在尺度阈值 M，使 Γ 中点到 C 的距离不超过 aβ 乘缩放相对 Rips 中到 P_b(C) 的路径距离。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "未完成缩放单形的跨面链长比较以及对全部尺度的界。"
+  },
+  "A3637.claim_67": {
+   "id": "A3637.claim_67",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma A.3.3 · p.52 · TeX 4076-4094",
+   "original": "\\begin{lem}\\label{NeighPrelimlemma}\nLet $C$ be a subspace of $\\Gamma$ and let $\\varepsilon\\geq 1$ and $a\\geq 1$.  There exists $\\beta\\geq 1$  depending only on the dimension of\n$P_a(\\Gamma)$ such that the following statements are true. Viewing  $P_a(C)$ as a subspace of $P_a(\\Gamma)$ we have\n  \\begin{equation*}\n    N_{\\varepsilon}(P_a(C))\\cap \\Gamma \\subset N_{a\\varepsilon\\beta}(C),\n  \\end{equation*}\nSimilarly for the relative Rips complex, viewing\n$P_b(C)$ as a subspace of  $P_{ab}(\\Gamma,C)$ ($b\\geq a$) we have\n\\begin{equation*}\n  N_\\varepsilon(P_b(C))\\cap \\Gamma \\subset N_{a\\varepsilon\\beta}(C).\n  \\end{equation*}\n Finally, for the scaled complex, viewing\n$P_b(C)$ as a subspace of  $P_{ab\\overline{m}}(\\Gamma,C)$ we have\n\\begin{equation*}\n  N_\\varepsilon(P_b(C))\\cap \\Gamma \\subset N_{a\\varepsilon\\beta}(C).\n  \\end{equation*}\n provided that $\\overline{m}$ is large enough in sense that  $m_k\\geq\n M$ for all $k$, where $M$  depends only on $b$.\n\\end{lem}",
+   "plain": "任意 Γ 给定其环境后，β 只依赖维数，尺度阈值是 b 的函数。三个到子复形 ε 邻域中的 Γ 顶点都距 C 至多 aεβ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "普通、相对与缩放三个邻域的共用系数界尚未全部证明。"
+  },
+  "A3637.claim_68": {
+   "id": "A3637.claim_68",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma A.3.4 · p.52 · TeX 4113-4126",
+   "original": "\\begin{lem}[Neighborhood lemma]\\label{commutelemma}\nLet $C\\subset\\Gamma$, $\\varepsilon\\geq 1$ and $a\\geq 1$.  Viewing\n  $P_a(C)\\subset P_a(\\Gamma)$ we have\n  \\begin{equation*}\n    N_{\\varepsilon}(P_a(C)) \\subset P_a(N_{a\\varepsilon\\beta}(C)),\n  \\end{equation*}\nfor some constant $\\beta$ depending only on the dimension of\n$P_a(\\Gamma)$.  Similarly for the relative Rips complex, viewing\n$P_b(C)\\subset P_{ab}(\\Gamma,C)$ ($b\\geq a$) we have\n\\begin{equation*}\n  N_\\varepsilon(P_b(C))\\subset P_{ab}(N_{a\\varepsilon\\beta}(C),C).\n  \\end{equation*}\n\\end{lem}",
+   "plain": "同 T65 的空间，C 任意子集，ε≥1，1≤a≤b。 从 C 的 Rips 取单形链距离闭邻域，原空间取到 C 距离不超过半径的邻域。相对复形为 P_a(Γ) 并 P_b(C)。 普通、相对两种邻域分别包含于原空间扩大 aεβ(n) 后的相应复形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_68",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_69": {
+   "id": "A3637.claim_69",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Lemma A.3.5 · p.52 · TeX 4129-4136",
+   "original": "\\begin{lem}[Separation lemma]\\label{separatelemma}\n  Let $\\varepsilon \\geq 1$ and $a\\geq 1$.  If the family $\\Cc$ of subsets of\n  $\\Gamma$ is $\\varepsilon$-separated, then the family $P_a(\\Cc)$\n  (resp. $P_b(\\Cc)$) is $\\varepsilon(a\\beta)^{-1}$-separated in\n  $P_a(\\Gamma)$ (resp. in $P_{ab}(\\Gamma, \\Cc) $ for $b\\geq a$, and in\n  $P_{ab\\overline m}(\\Gamma, \\Cc)$ for $b\\geq a$ if $\\overline m$ is\n  large enough), where $\\beta$ only depends on the dimension of  $P_a(\\Gamma)$.\n\\end{lem}",
+   "plain": "β≥1 随 P_a(Γ) 的维数变化。任意 ε 分离集合族在标准、相对、缩放三种环境中满足指定分离界。固定 Γ 后的缩放阈值 M(b) 统一用于所有允许的 a、维数和集合族。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "refute_claim_69",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_73": {
+   "id": "A3637.claim_73",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Proper lengths and coarse independence for countable groups · p.13 · TeX 1131-1147",
+   "original": "Let $G$ be a countable discrete group.  Recall that a countable discrete\ngroup admits a proper length function $\\ell$ and that any two metrics\ndefined from proper length functions by the formula\n\\begin{equation*}\n  d(s,t) = \\ell(s^{-1}t)\n\\end{equation*}\nare coarsely equivalent (in fact, the identity map is a coarse\nequivalence).  As a consequence, a coarsely invariant property of\nmetric spaces is a property of countable discrete groups -- whether or\nnot a group has the property is not an artifact of the particular\nmetric chosen.  Consequently, we say that a discrete group has finite\ndecomposition complexity if its underlying metric space has finite\ndecomposition complexity for some (equivalently every) metric defined\nas above.",
+   "plain": "任意可数离散群 G。 长度非负，单位元且仅其取零，取逆不变，乘积次可加，有限半径球有限。关联 d(x,y)=l(x⁻¹y)。 存在真长度，任意两真长度的恒等映射为粗等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_73",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_74": {
+   "id": "A3637.claim_74",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Discrete subgroups of connected semisimple Lie groups · p.3 · TeX 369-373",
+   "original": "The geometry of a {\\it discrete\\/} subgroup of, for example, a\nconnected semisimple Lie group such as $\\SL(n,\\R)$ reflects the\ngeometry of the ambient Lie group.  In this case, the theorem follows\nfrom the well-known result that such groups have finite asymptotic\ndimension.  The difficulty in the theorem concerns the case of {\\it",
+   "plain": "连通半单李群的离散子群具有有限渐近维数及有限分解复杂度。SL(n,ℝ) 是正文所举类型。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未对一般连通半单李群的离散子群给出有限渐近维界。"
+  },
+  "A3637.claim_75": {
+   "id": "A3637.claim_75",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Example in introduction, SL over the ring generated by pi · p.3 · TeX 374-377 · non-discrete case",
+   "original": "  non-discrete or even dense\\/} subgroups whose geometry exhibits\nlittle apparent relationship to the geometry of the ambient group.  An\ninteresting example to which our theorem applies is $\\SL(n,\\Z[\\pi])$,\nwhich has infinite asymptotic dimension.  (Here, $\\pi=3.14\\dots$.)",
+   "plain": "在 p.3 所举的非离散例子中，阶数至少二的 ℤ[π] 上特殊线性群有 FDC 且渐近维数无限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "已核对非离散子群的适用范围，尚未在 Lean 中证明这族群的有限分解复杂度及渐近维数无限。"
+  },
+  "A3637.claim_76": {
+   "id": "A3637.claim_76",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Uniform asdim at most one · p.5 · TeX 537-550",
+   "original": "This notion has been inspired by the property of {\\it finite\n  asymptotic dimension\\/} of Gromov \\cite{G1}. Recall that a metric\nspace $X$ has {\\it finite asymptotic dimension\\/} if there exists\n$d\\in \\N$ such that for every $r>0$ the space $X$ may be written as a\nunion of $d+1$ subspaces, each of which may be further decomposed as\nan $r$-disjoint union: \\begin{equation} \\label{eqn:fad}\n  X = \\bigcup_{i=0}^d X_i, \\quad\n     X_i = \\bigsqcup_{r-disjoint} X_{ij},\n\\end{equation}\nin which the family $\\{\\, X_{ij} \\,\\}$ (as both $i$ and $j$ vary) is\nbounded.  It follows immediately from the definitions that metric\nfamilies with asymptotic dimension at most one (uniformly) have finite\ndecomposition complexity.",
+   "plain": "可数度量族。 统一渐近维数至多一，即每个正尺度有两色一致有界分解。 有 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_76",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_77": {
+   "id": "A3637.claim_77",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Inverse family is a subspace · p.9 · TeX 865-879",
+   "original": "We begin by recalling some elementary concepts from coarse\ngeometry. Let $\\X$ and $\\Y$ be metric families. A {\\it subspace\\/} of\nthe family $\\Y$ is a family $\\ZZ$, every element of which is a\nsubspace of some element of $\\Y$. A {\\it map of families\\/} from $\\X$\nto $\\Y$ is a collection of functions $F = \\{\\, f \\,\\}$, each mapping\nsome $X\\in \\X$ to some $Y\\in\\Y$ and such that every $X\\in \\X$ is the\ndomain of at least one $f\\in F$. We use the notation $F:\\X\\to \\Y$ and,\nwhen confusion could occur, write $f:X_f\\to Y_f$ to refer to an\nindividual function in $F$. The {\\it inverse image\\/} of the subspace\n$\\ZZ$ is the collection \\begin{equation*}\n  F^{-1}(\\ZZ)=  \\{\\, f^{-1}(Z)  \\colon  \\text{$Z\\in\\ZZ$, $f\\in F$} \\,\\}.\n\\end{equation*}\nThe inverse image is a subspace of $\\X$.",
+   "plain": "可数度量族 A,B，F 是从 A 到 B 的映射族。 子空间按 D7 逐成员包含定义，F 覆盖每个定义域。 逆像的每个成员包含于 A 的某个成员。 若映射集合也可数，整个逆像族可数。 逐成员包含不要求 F 可数。F 可数时逆像族是两个可数集之积的像。允许所有映射时，rrPullSizeTest 证明全族的可数性不能由定义域和目标族的可数性单独推出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_77",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_78": {
+   "id": "A3637.claim_78",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Proper upper control of an unbounded family under coarse embedding · p.10 · TeX 882-901",
+   "original": "A map of families $F:\\X\\to \\Y$ is {\\it uniformly expansive\\/} if there\nexists a non-decreasing function $\\rho:[0,\\infty)\\to [0,\\infty)$ such\nthat for every $f\\in F$ and every $x$, $y\\in X_f$\n\\begin{equation}\n\\label{eqn:ue}\n   d(f(x),f(y)) \\leq \\rho(d(x,y));\n\\end{equation}\nit is {\\it effectively proper\\/} if there exists a proper\nnon-decreasing function $\\delta:[0,\\infty)\\to [0,\\infty)$ such that for\nevery $f\\in F$ and every $x$, $y\\in X_f$\n\\begin{equation}\n\\label{eqn:ep}\n  \\delta(d(x,y))\\leq d(f(x),f(y));\n\\end{equation}\nit is a {\\it coarse embedding\\/} if it is both uniformly expansive and\neffectively proper.  (In this case, if $\\X$ is unbounded then $\\rho$ is\nalso proper.)  Summarizing, a map of families $F$ is a coarse embedding\nif the individual $f$ are coarse embeddings {\\it admitting a common\n  $\\delta$ and $\\rho$\\/}.  Similar remarks apply to uniformly expansive\nand effectively proper maps.",
+   "plain": "无统一直径界的定义域族及共同粗嵌入。 对任意可用上控 ρ，按定义的非降下控 δ 无界。 上控亦真，即最终超过任意阈值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_78",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_79": {
+   "id": "A3637.claim_79",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Coarse equivalence is an equivalence relation · p.10 · TeX 903-927",
+   "original": "Recall that a coarse embedding $f:X\\to Y$ of metric spaces is a coarse\nequivalence if it admits an `inverse' -- a coarse embedding $g:Y\\to X$\nfor which the compositions $f\\circ g$ and $g\\circ f$ are {\\it close\\/}\nto the identity maps on $X$ and $Y$, respectively:\n\\begin{equation}\n\\label{Cdense}\n  \\text{there exists $C>0$ such that $d(x,gf(x))\\leq C$\n           and $d(y,gf(y))\\leq C$,}\n\\end{equation}\nfor all $x\\in X$ and $y\\in Y$. So motivated, a coarse embedding\n$F:\\X\\to\\Y$ of metric families is a {\\it coarse equivalence\\/} if each\n$f\\in F$ is a coarse equivalence admitting an inverse $g$ satisfying\nthe following two conditions: first, the collection $G= \\{\\, g \\,\\}$\nis a coarse embedding $\\Y\\to\\X$ of metric families; second, the\ncomposites $f\\circ g$ and $g\\circ f$ are {\\it uniformly close\\/} to\nthe identity maps on the spaces comprising $\\X$ and $\\Y$, in the sense\nthat the constant $C$ in (\\ref{Cdense}) may be chosen independently of\nthe spaces $X\\in\\X$ and $Y\\in\\Y$.  Two metric\nfamilies $\\X$ and $\\Y$ are {\\it coarsely equivalent\\/} if there exists\na coarse equivalence $\\X\\to \\Y$. Coarse equivalence is an equivalence\nrelation.",
+   "plain": "可数度量空间族的粗等价关系满足自反、对称、传递。族的两个复合方向均一致接近恒等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_79",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_80": {
+   "id": "A3637.claim_80",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Proper discrete spaces and local finiteness · p.14 · TeX 1268-1270",
+   "original": "Recall that a metric space is {\\it proper\\/} if closed and bounded\nsets are compact.  A discrete metric space is proper precisely when it\nis {\\it locally finite\\/} in the sense that every ball is finite.  It",
+   "plain": "任意离散拓扑的度量空间。 ProperSpace 以每个闭球紧刻画。 真性等价于每个球有限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_80",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_81": {
+   "id": "A3637.claim_81",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Proper finite-asdim spaces embed coarsely in products of trees · p.14 · TeX 1270-1277",
+   "original": "is {\\it locally finite\\/} in the sense that every ball is finite.  It\nis not difficult to see that a proper metric space having finite\nasymptotic dimension has finite decomposition complexity.  Indeed,\naccording to a theorem of Dranishnikov-Zarichnyi a proper metric space\nhaving finite asymptotic dimension admits a coarse emebdding into the\nproduct of finitely many locally finite trees \\cite{DZ}.  As trees\nhave finite decomposition complexity, we may apply our permanence\nresults to conclude.  More generally, for metric spaces which are {\\it",
+   "plain": "闭球紧的度量空间。 按 grFAD 的完整量词给出有限渐近维。 空间粗嵌入有限棵局部有限树的积，且有 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚需从任意真空间的维数界同时建立到局部有限树乘积的粗嵌入及 FDC。"
+  },
+  "A3637.claim_82": {
+   "id": "A3637.claim_82",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Basepoint independence for zero hyperbolicity · p.15 · TeX 1292-1303",
+   "original": "the relevant background notions.  Let $X$ be a (pseudo-)metric space.\nThe {\\it Gromov triple product\\/} (with respect to a base point\n$x_0$) is\n\\begin{equation*}\n  (x|y)=\\tfrac{1}{2}\\left( d(x,x_0)+d(y,x_0)-d(x,y) \\right).\n\\end{equation*}\nThe (pseudo)-metric space $X$ is {\\it Gromov $0$-hyperbolic\\/} if\n\\begin{equation*}\n  (x|z) \\geq \\min \\{\\, (x|y), (y|z) \\,\\},\n\\end{equation*}\nfor all $x$, $y$ and $z\\in X$.  The notion of $0$-hyperbolicity is\nindependent of the choice of base point \\cite [Prop.~2.2]{ABetc}.  A",
+   "plain": "任意伪度量空间及其两基点。 按二分之一距离和差的三重积与 min 定义 Gromov 0 双曲。 0 双曲性与基点选择无关。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_82",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_83": {
+   "id": "A3637.claim_83",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Dimension and FDC for zero hyperbolicity · p.15 · TeX 1291-1307 · p4 countable metric families, p5 Gromov covers, p17 metric covers",
+   "original": "using an ultralimit construction.  Before turning to the proof, we recall\nthe relevant background notions.  Let $X$ be a (pseudo-)metric space.\nThe {\\it Gromov triple product\\/} (with respect to a base point\n$x_0$) is\n\\begin{equation*}\n  (x|y)=\\tfrac{1}{2}\\left( d(x,x_0)+d(y,x_0)-d(x,y) \\right).\n\\end{equation*}\nThe (pseudo)-metric space $X$ is {\\it Gromov $0$-hyperbolic\\/} if\n\\begin{equation*}\n  (x|z) \\geq \\min \\{\\, (x|y), (y|z) \\,\\},\n\\end{equation*}\nfor all $x$, $y$ and $z\\in X$.  The notion of $0$-hyperbolicity is\nindependent of the choice of base point \\cite [Prop.~2.2]{ABetc}.  A\nGromov $0$-hyperbolic (pseudo)-metric space has asymptotic dimension\nat most $1$.  (See \\cite{Roe} for a direct argument.)  Hence, a Gromov\n$0$-hyperbolic (pseudo-)metric space has finite decomposition\ncomplexity.",
+   "plain": "任意伪度量空间及基点 o。 Gromov 乘积满足三点 min 不等式。 渐近维至多 1 且具有 FDC。 以每个标签 (n,t) 给无限等距簇，距离 grTag(n,t)∈(0,1) 单射，异簇取 max(n+3,m+3)。r=1 的双色分解与等距搬运保留各标签的无限等距子集；任一有界族在足够高层的每个成员只能容一个标签，可数成员不能覆盖该层的实数标签。超度量给出 0 双曲；维数上界本身未被推翻，反例针对 FDC 一项。 原文可数族约定下的局部反例，不能推广到指标任意的版本。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "refute_claim_83",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_84": {
+   "id": "A3637.claim_84",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Expander sequence obstruction · p.16 · TeX 1415-1422",
+   "original": "We turn now to a discussion of\nProperty $A$, a geometric property guaranteeing coarse embeddability\ninto Hilbert space \\cite{Y2}. We shall show that a\nmetric space with (weak) finite decomposition complexity has Property\n$A$. As a consequence, any sequence of expanding graphs (as a metric\nspace) does not have (weak) finite decomposition complexity since it\ndoes not admit a coarse embedding into Hilbert space.",
+   "plain": "有限连通图序列，顶点数趋于无穷、度数一致有界、顶点扩张常数统一正下界。 分量内图距离，跨分量间距随指标和发散。弱分解层数先定再对所有 r>0，粗嵌入采用统一上下控制。 其粗不交并不粗嵌入实 Hilbert 空间，无弱 FDC 且无 FDC。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未形式化扩张不等式对粗嵌入或分解策略给出的障碍。"
+  },
+  "A3637.claim_85": {
+   "id": "A3637.claim_85",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Valuation ring and principal maximal ideal · p.19 · TeX 1581-1604",
+   "original": "A norm obtained as the restriction of the usual absolute value on $\\CC$\nvia a field embedding $K\\to \\CC$ is {\\it archimedean\\/}.\nA norm satisfying the stronger {\\it ultra-metric inequality\\/}\n\\begin{ilist}\n\\setcounter{ictr}{3}\n  \\item $\\gamma(x+y)\\leq \\max\\{\\, \\gamma(x),\\gamma(y) \\,\\}$\n\\end{ilist}\nin place of the triangle inequality (3) is {\\it non-archimedean\\/}.\nIf in addition the range of $\\gamma$ on $K^\\times$ is a discrete subgroup of\nthe multiplicative group $(0,\\infty)$ the norm is {\\it discrete\\/}.\nIf $\\gamma$ is a discrete norm on a field $K$ the subset\n\\begin{equation*}\n  \\O = \\{\\, x\\in K \\colon \\text{$\\gamma(x)\\leq 1$} \\,\\}\n\\end{equation*}\nis a subring of $K$, the {\\it ring of integers of $\\gamma$\\/};  the subset\n\\begin{equation*}\n  \\m = \\{\\, x\\in K \\colon \\text{$\\gamma(x)<1$} \\,\\}\n\\end{equation*}\nis a principal ideal in $\\O$; a generator for $\\m$ is a {\\it\n  uniformizer\\/}.",
+   "plain": "任意域与离散赋范 v。 grDiscrete 包含正定、乘法、超度量及 1 以下有间隙；非零值构成群故等价于离散。 v≤1 为子环 O，v<1 恰是 O 中某个 π 的倍数，因而为主理想。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_85",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_86": {
+   "id": "A3637.claim_86",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Subgroups D, U, normalizing action and identification of T · p.24 · TeX 1993-2002 · includes printed parenthesis",
+   "original": "Let $\\gamma$ be a discrete norm on a field $K$ and fix a uniformizer $\\pi$.\nFor the proof we shall introduce some subgroups of $\\GL(n,K)$.  Let\n$D$ denote the subgroup of diagonal matrices with powers of the\nuniformizer on the diagonal and let $U$ denote the unipotent upper\ntriangular matrices.  Observe that $D$ normalizes $U$ so that $T=DU$\nis also a subgroup (namely the group upper triangular matrices).\nRestrict the length function $\\ell_{\\gamma}$ to each subgroup and\nequip each with the associated (left-invariant pseudo-)metric (which\nis in fact the subspace pseudo-metric from $G$).",
+   "plain": "域 K 的离散范数 v，n≥1，GL(n,K) 的非零一致化元 π。 D 的对角元为 π 的任意整数幂，U 为对角为 1 的上三角。逆幂和下文自同构要求 π≠0。 D、U、DU 均为子群，D 正规化 U，T=DU，并按原括注 T 等于上三角群。 限制长度在各子群为伪长度并给出原来的子空间距离。 K=ℚ，v 为 2 进范数，π=2，GL(1) 的 −1 上三角但非 2 的整数幂。仅括注受影响。GHW 指数对角与全部上三角群分开处理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "refute_claim_86",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_87": {
+   "id": "A3637.claim_87",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Sharper bounds for T in the footnote · p.25 · TeX 2062-2076",
+   "original": "\\begin{proof}\n  Observe that $D\\cong \\Z^{n}$, and that the restriction of\n  $\\ell_{\\gamma}$ to $D$ is a proper length function -- indeed it\n  corresponds (up to a multiplicative factor) with the supremum norm\n  on $\\Z^n$:\n\\begin{equation*}\n  \\ell_{\\gamma}(a) = \\max |k_i| \\cdot \\log \\gamma(\\pi^{-1}),\n\\end{equation*}\nwhere $a$ is the diagonal matrix with entries $\\pi^{k_i}$.  Hence $D$\nis in $\\C_n$.  It remains to check, as an application of fibering,\nthat $T$ is indeed in $\\C_{n+1}$.\\footnote{Since $D\\subset T$\nisometrically, if $T$ is in $\\C_\\alpha$ then necessarily\n$\\alpha\\geq n$.  An argument more refined than the one we\npresent here achieves this bound:  indeed $T\\in \\C_n$.}",
+   "plain": "n≥1，离散范数下取非零一致化元。 D 和 T=DU 为同一 GL 中子空间，D 包含映射保持距离。 若 T 在第 α 层，则 α≥n，且 T 属于第 n 层。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚缺含等距对角子群时的序数下界与尖锐上界证明。"
+  },
+  "A3637.claim_88": {
+   "id": "A3637.claim_88",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Rips dimension and local finiteness · p.29 · TeX 2403-2416",
+   "original": "\\begin{defn} \\label{RipsDef}\n  For $d\\geq 0$ we define the Rips complex $P_d(\\Gamma)$ to be the\n  simplicial polyhedron with vertex set $\\Gamma$, and in which a finite\n  subset\n  $\\{ \\gamma_0,\\dots,\\gamma_n \\} \\subseteq \\Gamma$ spans a simplex\n  precisely when $d (\\gamma_i,\\gamma_j) \\leq d$ for all\n  $0 \\leq i, j \\leq n$.\n\\end{defn}\nIf $\\Gamma$ has bounded geometry the Rips complex is finite dimensional,\nwith dimension bounded by $N(d)-1$; if $\\Gamma$ is merely locally finite\nthe Rips complex $P_d(\\Gamma)$ is a locally finite simplicial complex.",
+   "plain": "任意度量空间，d≥0。 闭球界 N 给每个正尺度的统一上界，局部有限另作第二个条件。 单形顶点数≤N(d)，局部有限时每顶点所属单形有限。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_88",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_89": {
+   "id": "A3637.claim_89",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Rips geodesics · p.29 · TeX 2417-2426",
+   "original": "There are in general several ways to equip the Rips complex with a\nmetric.  The {\\it simplicial metric\\/} is the metric induced by the\n(pseudo) Riemannian metric whose restriction to each $n$-simplex is\nthe Riemannian metric obtained by identifying the $n$-simplex with the\nstandard simplex in the Euclidean space $\\R ^{n}$.  By convention, the\ndistance between points in different connected components of\n$P_d(\\Gamma)$ is infinite.  Equipped with the simplicial metric the\nRips complex is a {\\it geodesic space\\/} in the sense that every two\npoints (at finite distance) are joined by a geodesic path.",
+   "plain": "有界几何度量空间，d≥0。 顶点集有限非空子集两两距离≤d 为面，实点由非负有限支权重且和为 1 表示。欧氏正单形边长 1，内在距离通过有限线段链长度下确界给出。 任意有有限连接链的两个点间有一条路径，使路径上距离正比于参数差。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未从全部有限单形链的长度下确界构造实现最短长度的测地线。"
+  },
+  "A3637.claim_90": {
+   "id": "A3637.claim_90",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Bounded maps form a category with bounded homeomorphisms as isomorphisms · p.31 · TeX 2532-2560",
+   "original": "`uniformly' locally trivial.  These ideas are formalized in the {\\it\n  bounded category}.\nA {\\it coarse metric manifold\\/} is a topological manifold $M$\nequipped with a continuous {\\hbox{(pseudo-)}} metric in which balls are\nprecompact.  Although Riemannian manifolds, equipped with the path\nlength metric, are motivating examples of coarse metric manifolds, we\nwant to make clear that our definition entails {\\it no\\/} assumption\non the metric at `small scale' and that the manifold $M$ is {\\it\n  not\\/} assumed to be smooth.  A continuous map $f:M\\to N$, between\ntwo coarse metric manifolds is {\\it bounded\\/} if there exists a\ncoarse equivalence $\\phi: N\\to M$ and a constant $K>0$ such that\n\\begin{equation*}\n d(x,\\phi\\circ f(x))\\leq K\n\\end{equation*}\nfor all $x\\in M$.  Coarse metric manifolds and bounded continuous maps\ncomprise the {\\it bounded category\\/}.\\footnote{In \\cite{CFY}, the\n  authors give an essentially equivalent definition of the bounded\n  category in which an auxiliary metric space $X$ is introduced. An\n  object is a pair $(M,p)$ where $p:M\\to X$ has precompact\n  preimages. To obtain a coarse metric manifold, one must merely\n  pull back the metric from $X$ to $M$.}\nBefore discussing rigidity in the bounded category, we must introduce\nappropriate notions of homeomorphism and homotopy.  A {\\it bounded\n  homeomorphism\\/} between coarse metric manifolds is a map $M\\to N$\nwhich is simultaneously a homeomorphism and a coarse equivalence.\nThese are the isomorphisms in the bounded category.",
+   "plain": "连续伪度量球预紧的 Hausdorff 第二可数拓扑流形。 有界连续映射按原定义存在反向粗等价使复合距恒等统一有界。 恒等及复合仍有界，同构恰为同时是同胚和粗等价的映射。态射是函数，单位律和结合律由函数复合给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_90",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_91": {
+   "id": "A3637.claim_91",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Uniform contractibility is invariant under bounded homotopy equivalence · p.31 · TeX 2580-2586",
+   "original": "A coarse metric manifold $M$ is {\\it uniformly contractible\\/} if for\nevery $r>0$, there exists $R\\geq r$ such that every ball in $M$ with\nradius $r$ is contractible to a point within the larger ball of radius\n$R$ and the same center. Uniform contractibility is invariant under\nbounded homotopy equivalence.",
+   "plain": "同 T90。任一半径 r>0 的所有球同时可在某同心 R≥r 球内缩到点。 两个方向都是有界连续映射，双向合成有界同伦于各自恒等，同伦界与反向粗等价统一于时间参数。 两空间一致可缩性等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_91",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_92": {
+   "id": "A3637.claim_92",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Universal cover cutoff pseudometric and coarse equivalence · p.32 · TeX 2595-2618",
+   "original": "Perhaps the most important, and motivating, example of a coarse metric\nmanifold is the universal cover $\\tilde{M}$ of a closed (topological)\nmanifold $M$. To realize the structure of a coarse metric manifold on\n$\\tilde{M}$ we need only equip it with a continuous $\\Gamma$-invariant\npseudo-metric in which balls\nare precompact, where $\\Gamma$ is the fundamental group of $M$.\nLet $c$ be a continuous and compactly supported cut-off function on $\\tilde{M}$\nin the sense that $c$ is  a non-negative function on $\\tilde{M}$ satisfying\n\\begin{equation*}\n  \\sum_{g \\in \\Gamma} c(gx)=1\n\\end{equation*}\nfor all $x\\in \\tilde{M}$.\nWe define a pseudo-metric $d$ on $\\tilde{M}$ as follows:\n\\begin{equation*}\n  d(x,y)=\\sum_{g, h\\in \\Gamma} c(g^{-1}x)c(h^{-1}y) d_{\\Gamma}(g,h)\n\\end{equation*}\nfor all $x$ and $y$ in $ \\tilde{M}$, where $d_{\\Gamma}$ is a word\nmetric on $\\Gamma$.  Equipped with this pseudo-metric, $\\tilde{M}$ is\ncoarsely equivalent to $\\Gamma$. As a consequence, the coarse metric\nmanifold structure on $\\tilde{M}$ is independent of the choices made\nin the construction.",
+   "plain": "单连通拓扑流形 Y 上任意自由、正常不连续且余紧的离散群作用，等价表述闭连通流形的普遍覆盖。AddGroup 不要求交换。 词度量用左不变距离、有限单位球和每对不同点存在沿测地线第一步刻画。c 连续非负紧支且各点平移和为 1。 原双重和是连续、球预紧、不变的伪度量，与群粗等价，任何其他选择给出粗等价的身份映射。 ℤ 平移 ℝ，商圆，c=max(0,1−|x|)，原式 d(1/2,1/2)=1/2，违反对角为 0。此反例针对给出的具体公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "refute_claim_92",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_93": {
+   "id": "A3637.claim_93",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "Nets are coarsely equivalent and inherit bounded geometry · p.33 · TeX 2719-2731",
+   "original": "Let $M$ be a coarse metric manifold. A {\\it net\\/} in $M$ is a metric\nsubspace $\\Gamma\\subset M$ which is both {\\it uniformly discrete\\/} --\nthe distance between distinct points of $\\Gamma$ is bounded uniformly away from\nzero -- and {\\it coarsely dense\\/} in $M$ -- for some $C>0$, every\nball $B(x,C)$ in $M$ intersects $\\Gamma$. Clearly, the inclusion of a\nnet into $M$ is a coarse equivalence, so that any two nets are\ncoarsely equivalent. If $M$ has bounded geometry (as a coarse metric\nmanifold) then any net in $M$ has bounded geometry (as a discrete\nmetric space).",
+   "plain": "任意同 T90 的流形和既一致离散又粗稠密的网。 流形有界几何量词为 ∃r>0 ∀R>0 ∃N>0，每个 R 球可用 N 个 r 球覆盖。离散有界几何为各固定半径球点数统一有界。 网的包含映射粗等价，任意两网粗等价，若流形有界几何则任意网有界几何。 连通实线取 h(x)=x|x|，d=|x−y|+min(1,|h(x)−h(y)|)，网为 h(x)∈ℤ。间距至少 1，粗稠密。流形半径 3 覆盖性质成立，但 n 的半径 3 网球含 sqrt(n²+i)，0≤i≤n，故末项失败。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "refute_claim_93",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_95": {
+   "id": "A3637.claim_95",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "A.1 inclusions and metric comparisons · p.48 · TeX 3862-3877",
+   "original": "If $C$ is a subspace of $\\Gamma$, then\n$P_d(C)$ is, in a natural way, a {\\it subset\\/} of $P_d(\\Gamma)$.\nWhen $P_d(C)$ and $ P_d(\\Gamma)$ are equipped with the simplicial\nmetric, the inclusion $P_d(C)\\subset P_d(\\Gamma)$ is contractive.\nObserve that $P_d(C)$ carries, in addition to the simplicial metric, a\nsubspace metric inherited from $P_d(\\Gamma)$.  If $C\\subset \\Gamma$\nand $W\\subset\\Sigma$ we have inclusions of sets\n\\begin{equation*}\n  P_a(C)\\subset P_{ab}(\\Gamma,\\Sigma),\\quad\n          P_b(W) \\subset P_{ab}(\\Gamma,\\Sigma).\n\\end{equation*}\nIf $P_b(W)$ is equipped with the intrinsic\nmetric the second inclusion is contractive; the analogous statement is\ngenerally false if $P_b(W)$ is equipped with the subspace metric\ninherited from $P_b(\\Gamma)$.  Similar remarks apply for $P_a(C)$.",
+   "plain": "局部有限且不同点距离至少 1，d≥0，1≤a≤b，W⊆Σ⊆Γ，C⊆Γ。 相对 Rips 取两个面族之并。grContractive 同时给出集合包含和所有路径距离上界保持。 同尺度内在包含收缩，两个到相对复形的内在包含均收缩，第二个若改用 P_b(Γ) 继承距离一般不收缩。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_95",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_96": {
+   "id": "A3637.claim_96",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "A.2 Rips of a disjoint union · p.49 · TeX 3933-3945",
+   "original": "For a family $\\Cc=\\{\\, C \\,\\}$\nof subspaces of $\\Gamma$ we define\n\\begin{equation*}\n  P_d(\\Cc) = \\bigcup_{C\\in\\Cc} P_d(C) \\subset P_d(\\Gamma),\n\\end{equation*}\nwhich we shall always equip with the subspace metric.  Typically, we\nshall employ this notation when the family $\\Cc$ is disjoint.  Note that\nif the family $\\Cc$ is $d$-disjoint and $\\tilde C$ is the union of\nthe $C\\in\\Cc$ then\n\\begin{equation*}\n  P_d(\\Cc) = P_d(\\tilde C).\n\\end{equation*}",
+   "plain": "局部有限、异点距离至少 1 的 X，d≥0 及可数子集族 C。 严格保留 D4 的 ≥d 分离和 7.1.1 中 ≤d 的边。 族 Rips 等于其并的 Rips。 d=1，取整数 0、1 两点，各自成一单元素子空间。两族成员距离恰一，其并的 Rips 含连接边、族 Rips 没有。仅证伪边界全称陈述。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "refute_claim_96",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_97": {
+   "id": "A3637.claim_97",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "A.2 Rips of unions and pairwise intersections · p.49 · TeX 3946-3952",
+   "original": "If the union of families is defined naively, and the intersection of\nfamilies is {\\it defined\\/} to be the family of intersections\n$\\Cc\\cap \\D = \\{\\, C\\cap D : C\\in\\Cc, D\\in\\D \\,\\}$ we have\n\\begin{equation*}\n  P_d(\\Cc\\cup \\D) = P_d(\\Cc)\\cup P_d(\\D), \\quad\n           P_d(\\Cc\\cap \\D) = P_d(\\Cc)\\cap P_d(\\D).\n\\end{equation*}",
+   "plain": "同 T96，两可数子空间族 C,D。 并为普通并，交为所有成对的交，不加分离前提。 Rips 与两种操作可交换。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_97",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_98": {
+   "id": "A3637.claim_98",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "A.2 relative Rips equal scales · p.50 · TeX 3954-3966",
+   "original": "Just as for the standard Rips complex, we can extend the definition of\nthe relative Rips complex to families.  For families $\\Cc=\\{\\, C \\,\\}$\nand $\\W=\\{\\, W \\,\\}$ with each $C\\subset \\Gamma$ and each\n$W\\subset\\Sigma$ we define\n\\begin{equation*}\n  P_{ab}(\\Cc,\\W) = \\bigcup_{C\\in\\Cc} P_a(C) \\cup\n             \\bigcup_{W\\in\\W} P_b(W),\n\\end{equation*}\nas subspaces of $P_{ab}(\\Gamma,\\Sigma)$. If $\\Sigma$ is not explicitly\nspecified, then\n$\\Sigma$ is understood to be the union of all $W$ in $\\W$.\nIn the special case $a=b$ we have $P_{aa}(\\Gamma,\\Sigma)=P_a(\\Gamma)$\nand, more generally $P_{aa}(\\Cc,\\W) = P_a(\\Cc\\cup\\W)$.  As for the",
+   "plain": "局部有限且异点距离至少 1 的 X，Σ⊆X，W 各成员包含于 Σ。 1≤a=b。 等尺度相对 Rips 还原普通 Rips，族情形还原 C∪W 的 Rips。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_98",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_99": {
+   "id": "A3637.claim_99",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "A.2 relative Rips unions and pairwise intersections · p.50 · TeX 3954-3973",
+   "original": "Just as for the standard Rips complex, we can extend the definition of\nthe relative Rips complex to families.  For families $\\Cc=\\{\\, C \\,\\}$\nand $\\W=\\{\\, W \\,\\}$ with each $C\\subset \\Gamma$ and each\n$W\\subset\\Sigma$ we define\n\\begin{equation*}\n  P_{ab}(\\Cc,\\W) = \\bigcup_{C\\in\\Cc} P_a(C) \\cup\n             \\bigcup_{W\\in\\W} P_b(W),\n\\end{equation*}\nas subspaces of $P_{ab}(\\Gamma,\\Sigma)$. If $\\Sigma$ is not explicitly\nspecified, then\n$\\Sigma$ is understood to be the union of all $W$ in $\\W$.\nIn the special case $a=b$ we have $P_{aa}(\\Gamma,\\Sigma)=P_a(\\Gamma)$\nand, more generally $P_{aa}(\\Cc,\\W) = P_a(\\Cc\\cup\\W)$.  As for the\nstandard Rips complex, we have the elementary equalities\n\\begin{equation*}\n  P_{ab}(\\Cc\\cup\\D,\\W) = P_{ab}(\\Cc,\\W)\\cup P_{ab}(\\D,\\W), \\quad\n     P_{ab}(\\Cc\\cap\\D,\\W) = P_{ab}(\\Cc,\\W)\\cap P_{ab}(\\D,\\W)\n\\end{equation*}\nas subspaces of $P_{ab}(\\Gamma,\\Sigma)$.",
+   "plain": "同 T98，两个子空间族 C,D 和共同 W。 1≤a≤b，W 各成员包含于 Σ。 相对 Rips 与普通并及逐对交可交换。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_99",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3637.claim_100": {
+   "id": "A3637.claim_100",
+   "form": "A3637",
+   "paper": "1008.0884",
+   "user": "wanghaoyu-hue",
+   "label": "A.3 neighborhood lemma does not extend to scaled complexes · p.52 · TeX 4142-4143",
+   "original": "Note that the neighborhood lemma does not apply to the scaled  Rips\ncomplex. Instead, we have the following slightly weaker statement.",
+   "plain": "若向缩放的相对 Rips 环境移用 A.3.4 的邻域包含，并仅允许 β 依赖 P_a(Γ) 的维数，则即使对每组固定数据另选充分大缩放阈值，包含仍无法一律成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3637,
+    "at": "2026-12-14T08:47:21Z",
+    "module": "Audit.A3637",
+    "name": "prove_claim_100",
     "agent": {
      "model": "unknown",
      "harness": "unknown",
