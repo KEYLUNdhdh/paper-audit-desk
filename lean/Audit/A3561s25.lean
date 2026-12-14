@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
-namespace Audit.A3561s24
+namespace Audit.A3561s25
 
 def colonIdeal {R : Type*} [CommRing R] (J : Ideal R) (c : R) : Ideal R where
   carrier := {r | r * c ∈ J}
@@ -33,12 +33,15 @@ def ResultsHold {R : Type*} [CommRing R] (I : Ideal R)
       (∀ m : ℕ, 0 < m → m < N0 → p ∉ AssStar m) →
       ∀ t : ℕ, N0 ≤ t → p ∈ AssSet I t)
 def claim_1 : Prop :=
-  ∀ {R : Type*} [CommRing R]
-    (GenDegLe2 : Ideal R → Prop) (ProducedByOddCycles : Ideal R → (ℕ → Set (Ideal R)) → Prop)
-    (I : Ideal R) (AssStar : ℕ → Set (Ideal R)) (N n s k : ℕ) (Unique : Prop),
-    GenDegLe2 I → ProducedByOddCycles I AssStar →
+  ∀ {R V : Type*} [CommRing R] [Fintype V] [DecidableEq V] [Nonempty V]
+    (PurePowerIdeal : Ideal R → Prop) (EdgeIdealOf : Ideal R → SimpleGraph V → Prop)
+    (ProducedFromCor : Ideal R → (ℕ → Set (Ideal R)) → Prop)
+    (G : SimpleGraph V) (I I1 I2 : Ideal R) (AssStar : ℕ → Set (Ideal R))
+    (N n s k : ℕ) (Unique : Prop),
+    I = I1 + I2 → EdgeIdealOf I2 G → PurePowerIdeal I1 →
+    ProducedFromCor I AssStar →
     (∀ t : ℕ, N ≤ t → AssSet I t = AssSet I N) →
     (∀ m : ℕ, m < N → ¬ ∀ t : ℕ, m ≤ t → AssSet I t = AssSet I m) →
     ResultsHold I AssStar N n s k Unique
 
-end Audit.A3561s24
+end Audit.A3561s25

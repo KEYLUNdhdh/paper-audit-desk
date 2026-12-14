@@ -2,7 +2,7 @@ import Mathlib
 
 set_option autoImplicit false
 set_option maxHeartbeats 1000000
-namespace Audit.A3561s26
+namespace Audit.A3561s11
 
 def colonIdeal {R : Type*} [CommRing R] (J : Ideal R) (c : R) : Ideal R where
   carrier := {r | r * c ∈ J}
@@ -21,16 +21,14 @@ def colonIdeal {R : Type*} [CommRing R] (J : Ideal R) (c : R) : Ideal R where
     exact J.mul_mem_left r ha
 def AssSet {R : Type*} [CommRing R] (I : Ideal R) (t : ℕ) : Set (Ideal R) :=
   {p | p.IsPrime ∧ ∃ c : R, p = colonIdeal (I ^ t) c}
-def NormallyTorsionFree {R : Type*} [CommRing R] (I : Ideal R) : Prop :=
-  (∀ i : ℕ, 1 ≤ i → AssSet I i ⊆ AssSet I 1) ∧ I ≠ ⊤
 def claim_1 : Prop :=
-  ∀ {R : Type*} [CommRing R]
-    (SqMono : Ideal R → Prop) (ProperMinorNTF : Ideal R → Prop)
-    (Packing : Ideal R → Prop) (Unmixed : Ideal R → Prop)
-    (I m : Ideal R) (β1 : ℕ),
-    SqMono I → ProperMinorNTF I → m.IsMaximal →
-    ((∀ t : ℕ, t ≤ β1 → m ∉ AssSet I t) ∧
-      (¬ Packing I → m ∈ AssSet I (β1 + 1)) ∧
-      (Unmixed I ∧ Packing I → NormallyTorsionFree I))
+  ∀ {R V : Type*} [CommRing R] [Fintype V] [DecidableEq V] [Nonempty V]
+    (CoversIdeal : Ideal R → Prop) (CritChromatic : Ideal R → ℕ → Prop)
+    (PerfectGraph : SimpleGraph V → Prop) (InducedClique : Ideal R → ℕ → Prop)
+    (I : Ideal R) (p : Ideal R) (d : ℕ) (G : SimpleGraph V),
+    CoversIdeal I → CritChromatic p (d + 1) →
+      ((p ∈ AssSet I d ∧ ∀ t : ℕ, t ≤ d - 1 → p ∉ AssSet I t) ∧
+        (PerfectGraph G → ∀ (q : Ideal R) (t : ℕ),
+          q ∈ AssSet I t ↔ ∃ s : ℕ, s ≤ t + 1 ∧ InducedClique q s))
 
-end Audit.A3561s26
+end Audit.A3561s11
