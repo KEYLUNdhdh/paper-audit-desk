@@ -190,6 +190,7 @@ describe('searchLeanEntries', () => {
   it('matches form id, paper id, title and claim label', () => {
     expect(searchLeanEntries(entries, 'a2').map((e) => e.id)).toEqual(['A2'])
     expect(searchLeanEntries(entries, 'https://arxiv.org/abs/1000.0003v2').map(e => e.id)).toEqual(['A3'])
+    expect(searchLeanEntries([{ ...entries[0], paper: 'math/0207208' }], 'math.NT/0207208').map(e => e.paper)).toEqual(['math/0207208'])
     expect(searchLeanEntries(entries, '1000.0003').map((e) => e.id)).toEqual(['A3'])
     expect(searchLeanEntries(entries, 'ness').map((e) => e.id)).toEqual(['A1'])
     expect(searchLeanEntries(entries, 'theorem 1').map((e) => e.id)).toEqual(['A1', 'A2'])

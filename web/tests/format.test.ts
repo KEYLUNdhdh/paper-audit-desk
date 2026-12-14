@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FAME_MAX, LANDMARK_FAME, auditWorth, bountyOf, bool, leadRank, num, pct, relTime, term } from '../src/lib/format'
+import { FAME_MAX, LANDMARK_FAME, auditWorth, bountyOf, bool, leadRank, num, paperQuery, pct, relTime, term } from '../src/lib/format'
 
 describe('num', () => {
   it('coerces JSON strings and rejects junk', () => {
@@ -22,6 +22,15 @@ describe('bool', () => {
 describe('term', () => {
   it('trims, lowercases and strips a leading @', () => {
     expect(term('  @Alice ')).toBe('alice')
+  })
+})
+
+describe('paperQuery', () => {
+  it('normalizes old-style arXiv subcategory ids before searching', () => {
+    expect(paperQuery('math.NT/0207208')).toBe('math/0207208')
+    expect(paperQuery('https://ARXIV.ORG/pdf/math.NT/0207208v3.PDF#page=2')).toBe('math/0207208')
+    expect(paperQuery('arXiv:hep-th/9212084v1')).toBe('hep-th/9212084')
+    expect(paperQuery('math.NT/notes')).toBe('math.nt/notes')
   })
 })
 

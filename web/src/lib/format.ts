@@ -17,7 +17,8 @@ export const term = (v: unknown): string =>
 export function paperQuery(input: string) {
   const value = term(input)
   const match = /^(?:arxiv:\s*|https?:\/\/(?:www\.)?arxiv\.org\/(?:abs|pdf)\/)?(\d{4}\.\d{4,5}|[a-z.-]+\/\d{7})(?:v\d+)?(?:\.pdf)?\/?(?:[?#].*)?$/.exec(value)
-  return match?.[1] ?? value
+  // 和 ci.norm_id 一样，去掉旧编号里的子类（math.NT/0207208 → math/0207208）。
+  return match?.[1].replace(/^([a-z-]+)\.[a-z]{2}\//, '$1/') ?? value
 }
 
 export const fmtDate = (iso?: string | null): string => {
