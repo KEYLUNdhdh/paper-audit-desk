@@ -629,12 +629,27 @@
   "year": 2024,
   "field": "math.GR",
   "topic": "nt",
-  "abstract": "Given a finite group $G$ of order $n.$ Denote the sum of the inverse-power of element orders in $G$ by $m(G).$ Let $\\mathbb{Z}_n$ be the cyclic group of order $n.$ Suppose $G$ is a non-cyclic group of order $n$ then we show that $m(G)\\geq \\frac{5}{4}m(\\mathbb{Z}_n).$ Our result improves the inequality $m(G)&gt;m(\\mathbb{Z}_n)$ obtained by Baniasad Azad, M., and Khorsravi B. Moreover, this bound is best as for $n=4l, l$ odd, there exists a group $G$ of order $n$ satisfying $m(G)=\\frac{5}{4}m(\\mathbb{Z}_n)$. Moreover, we will establish that $\\frac{1}{q-1}m(G)&lt; m(\\mathbb{Z}_n)\\leq \\frac{4}{5}m(G),$ where $G$ is a non-cyclic group of odd order.",
   "note": "非循环有限群元素阶倒数和下界：m(G)=∑_{g∈G}1/ord(g) ≥ (5/4)·m(Z_n)，且 n=4l（l 奇）时取等；有限群上的显式不等式，Mathlib 的 orderOf/Fintype 可表达",
   "user": "Zinczinc67",
   "issue": 3295,
   "at": "2026-12-13T13:39:35Z",
-  "status": "pending"
+  "status": "accepted",
+  "tries": 1,
+  "why": "这是有严格证明的精确不等式与取等（最优性）结论，核心对象只需 Mathlib 已有的 orderOf、Fintype.card、IsCyclic、ZMod 与有限有理数求和即可忠实表述，无需缺失的大块前置理论。",
+  "claim": "设 G 为 n 阶非循环有限群，则 ∑_{g∈G} 1/orderOf g ≥ (5/4)·∑_{x∈ZMod n} 1/orderOf x，且当 n=4l（l 为奇数）时存在取等的群（界最优）。",
+  "mathlib": [
+   "orderOf",
+   "Fintype.card",
+   "IsCyclic",
+   "ZMod",
+   "Finset.sum",
+   "Finset.univ",
+   "Nat.divisors",
+   "Nat.totient",
+   "Group",
+   "Fintype"
+  ],
+  "decided_at": "2026-12-14T05:00:24Z"
  },
  {
   "id": "2412.00040",
