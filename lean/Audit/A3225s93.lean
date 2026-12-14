@@ -1,8 +1,8 @@
 import Mathlib
 
 set_option autoImplicit false
-
-namespace Audit.A3336s93
+set_option maxHeartbeats 1000000
+namespace Audit.A3225s93
 
 def CoarselyEquivalent (X Y : Type*) [PseudoMetricSpace X] [PseudoMetricSpace Y] : Prop :=
   ∃ f : X → Y, ∃ g : Y → X, ∃ ρ δ : ℝ → ℝ,
@@ -24,4 +24,4 @@ def claim_1 : Prop :=
     CoarselyEquivalent Γ1 M ∧ CoarselyEquivalent Γ1 Γ2 ∧
     (BoundedGeomManifold M → BoundedGeom Γ1)
 
-end Audit.A3336s93
+end Audit.A3225s93
