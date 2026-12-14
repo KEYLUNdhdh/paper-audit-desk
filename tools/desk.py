@@ -601,9 +601,17 @@ def mine(user):
             done.append(row)
     for r in todo_items + waiting + done:
         r['meaning'] = CLAIM_STATUS.get(r['status'], '')
-    points = sum(r.get('points', 0) for r in get('lean_credits.json') if str(r.get('user', '')).lower() == u)
+    # 和 ci.board 一致：AI4math 导入的早期贡献单列，不计入榜单总分。
+    points = early_points = 0
+    for credit in get('lean_credits.json'):
+        if str(credit.get('user', '')).lower() != u:
+            continue
+        if credit.get('source') == 'AI4math':
+            early_points += credit.get('points', 0)
+        else:
+            points += credit.get('points', 0)
     auth_errs = latest_ai_auth_errors()
-    data = dict(status='ok', user=user, points=points, todo=todo_items, waiting=waiting, done=done,
+    data = dict(status='ok', user=user, points=points, early_points=early_points, todo=todo_items, waiting=waiting, done=done,
                 next=todo_items[0]['next'] if todo_items else 'python3 desk.py tasks --json',
                 message=todo_items[0].get('message', '') if todo_items else '没有要你处理的，可以查看新任务。')
     if auth_errs:
@@ -611,6 +619,8 @@ def mine(user):
     if JSON:
         return out(data)
     print(f'@{user}：{points} 分')
+    if early_points:
+        print(f'早期贡献 {early_points} 分（AI4math 荣誉记录，不计入总分）')
     if auth_errs:
         print('\n⚠ 审计台 AI 密钥异常（401/403，请维护者检查对应 GitHub Secret）：')
         for e in auth_errs:

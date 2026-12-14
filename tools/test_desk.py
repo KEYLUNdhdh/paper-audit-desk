@@ -943,6 +943,27 @@ class StatusMeaning(unittest.TestCase):
         for k, v in ci.STATUS_ZH.items():
             self.assertEqual(desk.CLAIM_STATUS.get(k), v, k)
 
+    def test_mine_separates_early_honors_from_leaderboard_points(self):
+        import ci
+        credits = [dict(user='Me', kind='audit', source='desk', points=20),
+                   dict(user='Me', kind='main', points=30),
+                   dict(user='Me', kind='prove', source='AI4math', points=8),
+                   dict(user='other', kind='formalise', source='AI4math', points=5)]
+        data = {'lean.json': {}, 'claims.json': {}, 'lean_credits.json': credits, 'ai_usage.json': []}
+        board = {row['user'].lower(): row for row in ci.board([], credits=credits)}
+        for user in ('me', 'other'):
+            buf = io.StringIO()
+            with mock.patch.object(desk, 'get', data.__getitem__), mock.patch.object(desk, 'JSON', True), redirect_stdout(buf):
+                desk.mine(user)
+            row = json.loads(buf.getvalue())
+            self.assertEqual(row['points'], board[user]['points'])
+            self.assertEqual(row['early_points'], board[user]['early_points'])
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'get', data.__getitem__), mock.patch.object(desk, 'JSON', False), redirect_stdout(buf):
+            desk.mine('me')
+        self.assertIn('@me：50 分', buf.getvalue())
+        self.assertIn('早期贡献 8 分', buf.getvalue())
+
     def test_mine_rows_carry_meaning(self):
         data = {'claims.json': {}, 'lean_credits.json': [], 'ai_usage.json': [],
                 'lean.json': dict(forms={}, claims={
