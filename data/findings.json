@@ -19,8 +19,8 @@
  {
   "paper": "1201.5088",
   "sev": "实质性",
-  "title": "Corollary 5",
-  "text": "对所有正整数 N、非负 n 及复数 u≠0,1 和 x，检验 (6) 高阶多项式与印出的正部分拆及 m=0 到 n 二项卷积的等式。",
+  "title": "Corollary 2, (53)",
+  "text": "按 (7) 和推论前的约定，Fᴺ(t,x)=F(t)ᴺ exp(tx)，混合记号 F⁽ᵏ⁾(t,x) 为 F 的 k 阶导数乘 exp(tx)。对全部 N≥1 和复 u、t、x 检验 (53)，上限为 N。",
   "checks": {
    "lean": true,
    "python": true,
@@ -29,7 +29,7 @@
    "author": false
   },
   "source": "desk",
-  "ref": "A2490.claim_6",
+  "ref": "A2490.claim_4",
   "issue": 2490,
   "at": "2026-12-19T08:43:54Z"
  },
@@ -765,6 +765,57 @@
   "at": "2026-12-18T07:46:05Z"
  },
  {
+  "paper": "2103.05995",
+  "sev": "笔误",
+  "title": "PDF p. 13, Table 8, γ51, edge counts",
+  "text": "按论文第3.4节的表8，在γ51且n=9时，边数应为11，实际是12。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A1984.claim_2",
+  "issue": 1984,
+  "at": "2026-12-14T20:18:37Z"
+ },
+ {
+  "paper": "math/9906097",
+  "sev": "笔误",
+  "title": "Equation (15)",
+  "text": "原文式 (15)（论文里的 first，编号 15）是四个等式：a_0+b_0=a_1+b_1、a_0+b'_0=a_1+b'_1、b_1=b_2、b_2=b'_2。前三个由 S 的 f_1(v_0)=f_1(v_1) 和 f_2(v_1)=f_2(v_2) 给出；最后一个 b_2=b'_2 是印刷误印：S 里 f_2 的第二坐标实际只给出 (b_1,b'_1)=(b_2,b'_2)，即 b'_1=b'_2，并不给出 b_2=b'_2。Lean 的 KatzTaoPath 按 S 的实际条件保留 (b_1,b'_1)=(b_2,b'_2)（否则与 f_2 的像冲突）；claim_2 则照印刷版断言这四个等式，因此最后一条不成立。反例：Z=ℤ、G={0}×{0,1}、四个链都取 v=(0,0,1)；前三个等式成立，而 b_2=0、b'_2=1，b_2=b'_2 失败。这不是循环论证：前三个是构造的分量，第四个不在 KatzTaoPath 里，是印刷误印。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3277.claim_2",
+  "issue": 3277,
+  "at": "2026-12-14T20:18:37Z"
+ },
+ {
+  "paper": "1704.04083",
+  "sev": "笔误",
+  "title": "Theorem 4 (2)",
+  "text": "按印刷版，对任意 n ≥ 4 和任意汉明重量为 4 的二元向量 u ∈ F_2^n，O_n(2) 等于由 P_n 与印刷公式 T_u(x) = (x·u)u（矩阵 (u_i u_j)）生成的矩阵子幺半群。印刷版公式漏写了首项 x +，导致 T_u 为秩 1 奇异矩阵且 T_u T_u^T = 0 ≠ I_n（n=4, u=(1,1,1,1) 即反例），故印刷版结论不成立。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3508.claim_13",
+  "issue": 3508,
+  "at": "2026-12-14T20:18:37Z"
+ },
+ {
   "paper": "1905.09424",
   "sev": "轻微",
   "title": "Proof of Theorem 1.5, Gutman polynomial, PDF p. 18",
@@ -1156,6 +1207,23 @@
   "at": "2026-12-14T08:11:52Z"
  },
  {
+  "paper": "1301.0369",
+  "sev": "轻微",
+  "title": "Theorem 3.2 (n-isometry), as printed",
+  "text": "照印刷版写（(iii) 要求正整数 k<n，未改）。证伪：n=1 时不存在 1<=k<1，(iii) 为假；而 (i)(ii) 对任意域中任意 lambda=mu（如 ZMod 2 上 lambda=mu=1）成立，故三者等价不成立。类数结论在 claim_5 单独列出。Xi 为生成 F_q^* 的本原 (q-1) 次根，IsomN 为原文 Definition 的 n-等距谓词。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3537.claim_1",
+  "issue": 3537,
+  "at": "2026-12-14T08:11:52Z"
+ },
+ {
   "paper": "2409.03189",
   "sev": "轻微",
   "title": "Lemma 12",
@@ -1204,23 +1272,6 @@
   "source": "desk",
   "ref": "A3492.claim_4",
   "issue": 3492,
-  "at": "2026-12-14T07:54:05Z"
- },
- {
-  "paper": "1301.0369",
-  "sev": "轻微",
-  "title": "Theorem 3.2 (n-isometry), (ii) implies (iii), as printed",
-  "text": "按论文第3节的定理3.2，在 F_2、n=1、λ=μ=ξ=1 时，条件(ii)中的两个生成子群应为 {1}，实际均为 {1}，且满足 0<k<n 的整数 k 应为不存在，实际不存在。",
-  "checks": {
-   "lean": true,
-   "python": true,
-   "version": true,
-   "human": false,
-   "author": false
-  },
-  "source": "desk",
-  "ref": "A3537.claim_2",
-  "issue": 3537,
   "at": "2026-12-14T07:54:05Z"
  },
  {
@@ -1306,6 +1357,23 @@
   "source": "desk",
   "ref": "A3420.claim_10",
   "issue": 3420,
+  "at": "2026-12-14T05:55:30Z"
+ },
+ {
+  "paper": "1609.04714",
+  "sev": "轻微",
+  "title": "§4 after Lemma 12, swapping unequal types in H",
+  "text": "按论文第4节关于K族类型对称性的陈述，在 n=7, X={1,2,3}, σ_{4,1} 时，因4与1类型不同，σ_{4,1}(modelK) 应为 triangle(7,{2,3,4})，实际等于 modelK 本身，而 {1,2,5}∈modelK 但 {1,2,5}∉triangle(7,{2,3,4})。",
+  "checks": {
+   "lean": true,
+   "python": true,
+   "version": true,
+   "human": false,
+   "author": false
+  },
+  "source": "desk",
+  "ref": "A3081.claim_40",
+  "issue": 3081,
   "at": "2026-12-14T05:55:30Z"
  },
  {
