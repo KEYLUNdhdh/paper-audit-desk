@@ -87493,6 +87493,22 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A3473.claim_11"
+  },
+  "A3784": {
+   "id": "A3784",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "issue": 3784,
+   "at": "2026-12-14T19:00:09Z",
+   "version": "v2",
+   "skipped": [],
+   "agent": {
+    "model": "claude-opus-5-5",
+    "harness": "claude-code",
+    "harness_version": "2.1.345",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -622217,6 +622233,62 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3784.claim_1": {
+   "id": "A3784.claim_1",
+   "form": "A3784",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Theorem 4.2",
+   "original": "Let $t$, $k$, $s$ and $m$ be positive integers with $s\\mid m$ and $t\\le 2^{s-1}-2$. Let $\\mathbb{F}_{2^{s}}=\\{\\alpha_1,\\ldots,\\alpha_{2^{s}}\\}$ be the subfield of $\\mathbb{F}_{2^{m}}$ and $\\eta\\in\\mathbb{F}_{2^m}^{*}$. If $\\boldsymbol{\\alpha}=(\\alpha_1,\\ldots,\\alpha_{2^{s}})$ and $\\boldsymbol{v}=(v_1,\\ldots,v_{2^{s}})$ with $v_i=\\sum_{j=1,j\\neq i}^{2^{s}}(\\alpha_i-\\alpha_j)^{-2^{m-1}}$ $(i=1,\\ldots,2^{s})$, then $\\mathcal{C}_{2^{s-1},2^s}(\\boldsymbol{\\alpha},\\boldsymbol{v},t,2^{s-1}-t,\\eta)$ is a self-dual $m$-MDS code with $m\\le t$.",
+   "plain": "F 有 2^m 个元素，K 是其中 2^s 个元素的子域，α 是 K 的一个枚举（单射且像为 K），η≠0。v_i 照印刷版写成「求和」Σ_{j≠i}(α_i−α_j)^{−2^{m−1}}（证明里用的是 v_i²=u_i，像是 ∏ 被印成了 Σ；按印刷版照写，不改）。结论照印刷版：码 C_{2^{s−1},2^s}(α,v,t,2^{s−1}−t,η) 自对偶，且是 m-MDS 码、m≤t，这里的 m 原文复用了前面的域指数 m（F 有 2^m 个元素），按印刷版就用这同一个 m，不另起一个变量。k 在原文列为正整数但未使用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3784,
+    "at": "2026-12-14T19:00:09Z",
+    "module": "Audit.A3784",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
+  },
+  "A3784.claim_2": {
+   "id": "A3784.claim_2",
+   "form": "A3784",
+   "paper": "2111.11901",
+   "user": "lizaixi01",
+   "label": "Theorem 4.6",
+   "original": "Let $p$ be an odd prime, $t$, $s$ and $m$ be positive integers with $s\\mid \\frac{m}{2}$, $\\beta\\in\\mathbb{F}_{p^m}^{*}\\backslash\\mathbb{F}_{p^s}$ and $\\eta=-2\\beta^{-1}$. Denote $\\{\\alpha_1,\\ldots,\\alpha_{p^{s}-1}\\}=\\{\\beta+a|a\\in\\mathbb{F}_{p^{s}}^{*}\\}$, then $\\mathcal{C}_{\\frac{p^s-1}{2},p^s-1}(\\boldsymbol{\\alpha},\\boldsymbol{v},1,\\frac{p^s-1}{2}-1,\\eta)$ is self-dual, where $\\boldsymbol{\\alpha}=(\\alpha_1,\\ldots,\\alpha_{p^{s}-1})$ and $\\boldsymbol{v}=(v_1,\\ldots,v_{p^{s}-1})$ with $v_i^2=\\alpha_i^{-1}$ $(i=1,\\ldots,p^{s})$.",
+   "plain": "p 奇素数，t,s,m 正整数。「s | m/2」照印刷版读作有理数 m/2 是 s 的整数倍（∃ r∈ℕ, m/2 = s·r），不额外假设别的。F 有 p^m 个元素，K 是 p^s 元子域，β 非零且不在 K 中，η=−2β⁻¹；α 是 {β+a : a∈K, a≠0} 的一个枚举（长度 p^s−1，单射、像恰为该集合）；v=(v_1,…,v_{p^s−1})。条件 v_i²=α_i⁻¹ 照印刷版对 i=1,…,p^s 写出（1 起的下标 i 对应 Lean 的 i−1）；i=p^s 时 α_{p^s}、v_{p^s} 不存在（向量长度只有 p^s−1），Lean 里这一项因下标越界而自动为空，不另外删改。结论：C_{(p^s−1)/2, p^s−1}(α,v,1,(p^s−1)/2−1,η) 自对偶。t 在原文列出但未使用。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3784,
+    "at": "2026-12-14T19:00:09Z",
+    "module": "Audit.A3784",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "high"
+    }
+   }
   }
  }
 }
