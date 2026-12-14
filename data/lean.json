@@ -81902,6 +81902,71 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3683": {
+   "id": "A3683",
+   "paper": "2002.04149",
+   "user": "Zinczinc67",
+   "issue": 3683,
+   "at": "2026-12-14T11:10:29Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Corollary (cor:approx-factor)",
+     "why": "需要 rel(A)（HPSD 复矩阵 A 的松弛值，定义为 min ∏ D_ii s.t. A ⪯ D、D 对角）与 per(A)，并含最优解秩 r=O(√n)、L_r 上下界。Mathlib 没有 HPSD 复矩阵的 Loewner 序（Matrix.PosSemidef 要求 PartialOrder ℂ，不存在），也没有 rel(A) 这个半定规划最优值定义，无法忠实写出该近似因子不等式。"
+    },
+    {
+     "label": "Proposition (prop:cnormal-linear-transform)",
+     "why": "关于 circularly-symmetric 复多元高斯分布 CN(0,Σ) 在线性变换下的分布：AZ ~ CN(0, AΣA†)。Mathlib 没有复高斯分布 CN、复随机变量或其分布的定义，无法表达 AZ 的分布等于 CN(0, AΣA†)。"
+    },
+    {
+     "label": "Proposition (prop:per-loewner)",
+     "why": "A ⪰ B ⪰ 0 推出 per(A) ≥ per(B) ≥ 0，前提 A、B 是复 HPSD 矩阵、⪰ 是 Loewner 序。Mathlib 的 Matrix.PosSemidef 需要 [PartialOrder ℂ]，而 ℂ 无偏序，无法表达复矩阵的 Loewner 序，故无法忠实写出该前提。"
+    },
+    {
+     "label": "Proposition (prop:per-int-rep)",
+     "why": "permanent 的积分表示：per(A) = ∫_{C^n} ∏|⟨v_i,x⟩|² dμ_n(x) = (2n−1)!/(n^n (n−1)!) ∫_{S_C(n)} … dx。需要复高斯测度 μ_n 和复 (n−1)-球面 S_C(n) 上的积分，Mathlib 没有这些测度/流形积分的定义，无法写出。"
+    },
+    {
+     "label": "Lemma (lem:primal-dual-sdp)",
+     "why": "凸规划 μ*(A)=ν*(A) 且 r(A) ≤ ν*(A)，含 V Diag(α) V† ⪯ λI、∏α_i≥1、Tr(P)=n、P⪰0 等半定约束与最优值。Mathlib 无复 PSD/Loewner 序、无半定规划最优值定义，无法忠实写出。"
+    },
+    {
+     "label": "Theorem (thm:sdp-rounding)",
+     "why": "随机舍入定理：从 CN(0,I_r) 采样 z、返回 y=√n Uz/‖Uz‖，结论 E_z[∏|⟨v_i,y⟩|²] ≥ e^{-nL_r} ν*(A)。依赖复高斯分布、概率期望、Jensen 不等式与 SDP 最优值 ν*(A)，Mathlib 无相应对象，无法写出。"
+    },
+    {
+     "label": "Lemma (lem:per-rel)",
+     "why": "对任意 A⪰0，per(A) ≤ rel(A)。前提 A⪰0 为复 HPSD Loewner 序，且需 rel(A) 半定规划最优值，Mathlib 两者皆无，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (lem:rel-sdp-equiv)",
+     "why": "rel(A) = μ*(A) = ν*(A)，需 rel、μ*、ν* 三个半定规划最优值与 Schur 补论证。Mathlib 无这些最优值定义与复 PSD，无法写出。"
+    },
+    {
+     "label": "Lemma (lem:per-rank-1)",
+     "why": "给定 HPSD A=V†V 和 y∈S_C(n)，(n!/n^n)∏|⟨v_i,y⟩|² ≤ per(A)。前提需复 HPSD、复球面 S_C(n)，证明依赖 Loewner 序下 permanent 单调性（Matrix.PosSemidef 在 ℂ 上不可用），无法忠实写出。"
+    },
+    {
+     "label": "Theorem (thm:approx-factor-prod-linear-complex)",
+     "why": "主定理：HPSD A 的 rel(A) 是 per(A) 的 (n!/n^n)e^{-nL_r}-近似，rel(A) 可由凸规划多项式时间计算，r=rank(P*)。需 rel(A)、SDP 最优值、复 PSD Loewner 序、复球面舍入，Mathlib 无相应对象，无法写出。"
+    },
+    {
+     "label": "Lemma (lem:rank-reduction)",
+     "why": "低秩解存在性：给定 SDP {X⪰0, Tr(A_i X)=b_i} 的非零解且 d<(r+1)²，可在多项式时间找到秩 r 的解 X'。需 PSD 的 SDP 可行集、秩约束与多项式时间算法的形式化，Mathlib 无相应理论，无法写出。"
+    },
+    {
+     "label": "Corollary (circulant, section Low Rank Instances)",
+     "why": "循环 HPSD 矩阵存在秩 1 的 P*，且 (n!/n^n)rel(A) ≤ per(A) ≤ rel(A)。需循环矩阵定义、复 HPSD、SDP 最优值 rel(A) 与秩，Mathlib 无相应对象，无法写出。"
+    }
+   ],
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -558576,6 +558641,48 @@
      "effort": "max"
     }
    }
+  },
+  "A3683.claim_1": {
+   "id": "A3683.claim_1",
+   "form": "A3683",
+   "paper": "2002.04149",
+   "user": "Zinczinc67",
+   "label": "Proposition (prop:per-rank-1)",
+   "original": "For any v in C^n, per(v v^dagger) = n! prod_{i=1}^n |v_i|^2.",
+   "plain": "命题 prop:per-rank-1：对任意 n 和任意复向量 v : Fin n → ℂ，秩一矩阵 vv†（元素 v_i * conj(v_j)）的 permanent 等于 n! 乘以所有 |v_i|² 的乘积。|v_i|² 用 Complex.normSq（实数）cast 到 ℂ；permanent 用 Mathlib 的 Matrix.permanent（按 σ 对列求和 ∏ᵢ M (σ i) i），与论文定义一致。附完整证明 prove_claim_1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3683,
+    "at": "2026-12-14T11:10:29Z",
+    "module": "Audit.A3683",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "hunyuan-t1",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3683.claim_2": {
+   "id": "A3683.claim_2",
+   "form": "A3683",
+   "paper": "2002.04149",
+   "user": "Zinczinc67",
+   "label": "Proposition (prop:approx-asymptotics)",
+   "original": "For all positive integers r, 1/(2r) < gamma - L_r < (r+2)/(2r(r+1)), where L_r = H_{r-1} - log(r), H_r the r-th harmonic number and gamma the Euler-Mascheroni constant.",
+   "plain": "命题 prop:approx-asymptotics（附录）：对一切正整数 r，1/(2r) < γ − L_r < (r+2)/(2r(r+1))，其中 L_r = H_{r-1} − log r，H_n 是第 n 个调和数，γ 是欧拉常数。忠实写好一般量词（∀ r≥1），不代入特例。H_{r-1} 用 Mathlib 的 harmonic (r-1)（ℚ cast 到 ℝ，其定义 Σ_{k=1}^{n} 1/k 与论文一致），γ 用 Real.eulerMascheroniConstant。仅陈述，证明暂缓（论文用 Δ_k 面积估计，需实分析细节），待陈述冻结后另行 solve。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
