@@ -42,8 +42,10 @@ export default function Library({ scope, topic = '', onClosed }: { scope: Librar
   const [reading, setReading] = useState({
     group: Object.keys(states).indexOf(scope), offset: 0, query: '',
   })
-  const matrix = useMemo(() => matrixGroups(data.tasks || [], data.claims || {},
-    overviewSets(data.overview).audited, data.directions || []), [data])
+  const matrix = useMemo(() => {
+    const { audited, ownedUnreviewed } = overviewSets(data.overview)
+    return matrixGroups(data.tasks || [], data.claims || {}, audited, data.directions || [], ownedUnreviewed)
+  }, [data])
   const dialog = { open, onClose: () => setOpen(false), onClosed }
   if (!data.tasks || !data.claims || !data.overview || !data.directions) {
     return <Drawer {...dialog} title="审计池论文">

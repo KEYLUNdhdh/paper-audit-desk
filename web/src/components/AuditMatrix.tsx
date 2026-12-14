@@ -285,7 +285,7 @@ export default function AuditMatrix({ data, tasks }: { data: Groups; tasks: Task
                   onFocus={event => { if (event.target.matches(':focus-visible')) setHover(i) }}
                   onBlur={() => setHover(null)}
                   onClick={() => { setHover(null); setPinned(pinned === i ? null : i) }}
-                  title={label === '其他' ? '旧流程审过但还没有 Lean，或暂时无法形式化' : summary}>
+                  title={label === '其他' ? '已有归属（整篇交过、还没有命题过审），旧流程审过但还没有 Lean，或暂时无法形式化' : summary}>
                   <i style={{ background: 'var(--cell-' + i + ')' }} />
                   <span>{label}</span>
                   <b>{fmtInt(indices.length)}</b>
