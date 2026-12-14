@@ -88731,7 +88731,7 @@
     "publish_at": "2026-12-12T19:54:27Z"
    },
    "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试"
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free、strong/qwen4-max），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
   },
   "A1640.claim_2": {
    "id": "A1640.claim_2",
@@ -91366,7 +91366,7 @@
     "publish_at": "2026-12-18T07:46:05Z"
    },
    "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free），留到下一轮重试：The read operation timed out"
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free、strong/qwen4-max），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
   },
   "A1674.claim_2": {
    "id": "A1674.claim_2",
@@ -95006,7 +95006,7 @@
    },
    "second_redone": "2026-12-14T17:28:06Z",
    "judge_tries": 0,
-   "judge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free），留到下一轮重试"
+   "judge_error": "HTTP Error 429: Too Many Requests"
   },
   "A1749.claim_1": {
    "id": "A1749.claim_1",
@@ -105400,22 +105400,26 @@
     "name": "refute_claim_2"
    },
    "frozen_at": "2026-12-11T15:36:36Z",
-   "severity": "笔误",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
    "judge_tries": 1,
    "judge": {
-    "severity": "笔误",
-    "agree": false,
+    "severity": "轻微",
+    "agree": true,
     "reasons": [
      {
-      "severity": "笔误",
-      "reason": "Example 2.6(1)'s intended conclusion that H is not almost symmetric is correct; the error is in its auxiliary lists. In fact, Ap(H,5)={0,8,11,12,19} and PF(H)={7,14}: the printed 16 is not in the Apéry set because 16−11=5∈H, and the printed 11 is not pseudo-Frobenius because 11∈H. The corrected values give g(H)=9, F(H)=17 and t(H)=2, so 2g(H)=18≠19=F(H)+t(H), preserving the paper's conclusion."
+      "severity": "轻微",
+      "reason": "Example 2.6(1) is only an illustration of the main Theorem 2.4 (label almsymm); for H = ⟨5,8,11,12⟩ the true Apéry set is Ap(H,5) = {0,8,11,12,19} and PF(H) = {7,14}, so H is pseudo-symmetric (hence almost symmetric), contradicting the printed conclusion, and the printed data are internally inconsistent (11 and 16 are both ≡ 1 mod 5, and 11 ∈ H cannot be a pseudo-Frobenius number), so no single-symbol slip restores the intended claim. Nothing in the paper depends on part (1): Theorem 2.4's proof uses only Proposition-Definition 2.3, and the later Example 3.3 explicitly cites Example 2.6(2), not (1). The main theorem and all substantive contributions (Theorems 3.5, 4.x, 6.x) are unaffected.",
+      "provider": "strong",
+      "model": "qwen4-max"
      },
      {
-      "severity": "实质性",
-      "reason": "Example 2.6(1) asserts Ap(H,5)={0,8,11,12,16} and PF(H)={6,7,11}, then invokes Theorem almsymm(3) to conclude H is not almost symmetric. This is internally false: 11 in H cannot be pseudo-Frobenius, and 16-5=11 in H so 16 is not in the Apéry set; the correct lists give PF(H)={7,14} with F(H)=14. Thus 7+7=F(H), so H is actually pseudo-symmetric/almost symmetric, and the example's conclusion cannot be recovered by correcting a single constant."
+      "severity": "轻微",
+      "reason": "Example 2.6(1) claims for H=<5,8,11,12> that Ap(H,5)={0,8,11,12,16}, PF(H)={6,7,11}, and H is not almost symmetric, but 11 is in H hence not pseudo-Frobenius, 16-5=11 is in H hence 16 is not in Ap(H,5), and correctly PF(H)={7,14}, making H pseudo-symmetric/almost symmetric, so the intended statement is false rather than a mere symbol slip. Example 2.6 follows Theorem 2.4 (almsymm) and invokes it, not the reverse; part (1) is never used later (only part (2) of Example 2.6 is cited in Section 3). Hence the main theorem, Theorem 2.4, is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
      }
     ],
     "version": {
@@ -105430,8 +105434,26 @@
     "fact": "",
     "at": "2026-12-11T15:36:36Z",
     "passed": true,
-    "publish_at": "2026-12-18T15:36:36Z"
-   }
+    "publish_at": "2026-12-18T15:36:36Z",
+    "two_level": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "笔误",
+       "reason": "Example 2.6(1)'s intended conclusion that H is not almost symmetric is correct; the error is in its auxiliary lists. In fact, Ap(H,5)={0,8,11,12,19} and PF(H)={7,14}: the printed 16 is not in the Apéry set because 16−11=5∈H, and the printed 11 is not pseudo-Frobenius because 11∈H. The corrected values give g(H)=9, F(H)=17 and t(H)=2, so 2g(H)=18≠19=F(H)+t(H), preserving the paper's conclusion."
+      },
+      {
+       "severity": "实质性",
+       "reason": "Example 2.6(1) asserts Ap(H,5)={0,8,11,12,16} and PF(H)={6,7,11}, then invokes Theorem almsymm(3) to conclude H is not almost symmetric. This is internally false: 11 in H cannot be pseudo-Frobenius, and 16-5=11 in H so 16 is not in the Apéry set; the correct lists give PF(H)={7,14} with F(H)=14. Thus 7+7=F(H), so H is actually pseudo-symmetric/almost symmetric, and the example's conclusion cannot be recovered by correcting a single constant."
+      }
+     ]
+    },
+    "tiebreak": false,
+    "scale": 3,
+    "rejudged_at": "2026-12-14T19:24:04Z"
+   },
+   "split_tries": 1
   },
   "A2213.claim_1": {
    "id": "A2213.claim_1",
@@ -113934,7 +113956,7 @@
     "publish_at": "2026-12-19T08:43:54Z"
    },
    "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free、strong/qwen4-max），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
   },
   "A2492.claim_2": {
    "id": "A2492.claim_2",
@@ -119165,22 +119187,26 @@
     }
    },
    "frozen_at": "2026-12-12T08:48:26Z",
-   "severity": "笔误",
+   "severity": "轻微",
    "ai_second": {
     "tries": 2
    },
    "judge_tries": 2,
    "judge": {
-    "severity": "笔误",
-    "agree": false,
+    "severity": "轻微",
+    "agree": true,
     "reasons": [
      {
-      "severity": "实质性",
-      "reason": "The second identity in Theorem 2.1 is false in the paper’s own notation: taking λ=1, x=0, n=0 and r=2 gives left-hand side 1, but right-hand side B_0^*(-2)·S_2(2,2)·2^2=(1/2)·4=2. More generally, these constant terms are 1 and 2^(r-1), so the failure is systematic rather than a single index slip. The derivation in (19) incorrectly expands the r-th power of the type 2 Bernoulli generating function as its first power, and the resulting false statement is then used in Theorem 2.2."
+      "severity": "轻微",
+      "reason": "The refuted content is the second ('Moreover') identity of Theorem 2.1, i.e. eq. (21): in (19) the authors apply the order-one generating function (1) to (λt/(e^{λt}-e^{-λt}))^r e^{(2x-λr)t} and write B*_k(2x/λ-r), whereas the r-th power requires the order-r type 2 Bernoulli polynomials (2^{k-r}B_k^{(r)}(x/λ)), which the paper never defines. Hence (21) fails for every r≥2 (Lean counterexample λ=1, x=0, n=0, r=2: left side 1, right side 2), while it is correct for r=1. The first part of Theorem 2.1, coming from (23), is valid ((1+t)-(1+t)^{-1}=t(1+1/(1+t))), and Theorems 2.2, 2.3, 2.4 — the three contributions advertised in the abstract — are verified in Lean (claim_3, claim_4, claim_5) and do not use (21), so the main results are unaffected; only this auxiliary identity, mentioned again in",
+      "provider": "strong",
+      "model": "qwen4-max"
      },
      {
-      "severity": "笔误",
-      "reason": "Equation (23) and the first assertion are correct since (1+t)-(1+t)^{-1}=t(1+(1+t)^{-1}). The error in (19)-(21) is writing the ordinary type-2 polynomials B_{n-m}^*(2x/lambda-r) from (1) for the factor (lambda t/(e^{lambda t}-e^{-lambda t}))^r e^{(2x-lambda r)t}, which is instead the generating function of order-r type-2 polynomials B^{*(r)}; with that missing superscript (r) the computation proves the corrected (21). No later theorem uses (21) or the second part of Theorem 2.1, as Theorems 2.2-2.4 are derived from (22), (24) and (27)-(34)."
+      "severity": "轻微",
+      "reason": "Equation (23) and the first identity in Theorem 2.1 are correct, but the second identity (21) is false: the proof in (19) drops the power r from the type-2 factor, and a counterexample is λ=1, x=0, n=0, r=2, giving 1≠2. Equation (21) is not used in the proofs of Theorems 2.2–2.4 or equation (25), which are derived independently, so the abstract's main identities survive; only this side identity in Theorem 2.1 fails.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
      }
     ],
     "version": {
@@ -119195,8 +119221,26 @@
     "fact": "",
     "at": "2026-12-12T10:55:03Z",
     "passed": true,
-    "publish_at": "2026-12-12T10:55:03Z"
-   }
+    "publish_at": "2026-12-12T10:55:03Z",
+    "two_level": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "实质性",
+       "reason": "The second identity in Theorem 2.1 is false in the paper’s own notation: taking λ=1, x=0, n=0 and r=2 gives left-hand side 1, but right-hand side B_0^*(-2)·S_2(2,2)·2^2=(1/2)·4=2. More generally, these constant terms are 1 and 2^(r-1), so the failure is systematic rather than a single index slip. The derivation in (19) incorrectly expands the r-th power of the type 2 Bernoulli generating function as its first power, and the resulting false statement is then used in Theorem 2.2."
+      },
+      {
+       "severity": "笔误",
+       "reason": "Equation (23) and the first assertion are correct since (1+t)-(1+t)^{-1}=t(1+(1+t)^{-1}). The error in (19)-(21) is writing the ordinary type-2 polynomials B_{n-m}^*(2x/lambda-r) from (1) for the factor (lambda t/(e^{lambda t}-e^{-lambda t}))^r e^{(2x-lambda r)t}, which is instead the generating function of order-r type-2 polynomials B^{*(r)}; with that missing superscript (r) the computation proves the corrected (21). No later theorem uses (21) or the second part of Theorem 2.1, as Theorems 2.2-2.4 are derived from (22), (24) and (27)-(34)."
+      }
+     ]
+    },
+    "tiebreak": false,
+    "scale": 3,
+    "rejudged_at": "2026-12-14T19:24:04Z"
+   },
+   "split_tries": 1
   },
   "A2516.claim_2": {
    "id": "A2516.claim_2",
@@ -121428,7 +121472,9 @@
     "at": "2026-12-12T10:55:03Z",
     "passed": true,
     "publish_at": "2026-12-12T10:55:03Z"
-   }
+   },
+   "split_tries": 0,
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free、strong/qwen4-max），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
   },
   "A2527.claim_2": {
    "id": "A2527.claim_2",
@@ -139252,7 +139298,9 @@
     "scale": 3,
     "rejudged_at": "2026-12-14T05:55:30Z"
    },
-   "rejudge_tries": 1
+   "rejudge_tries": 1,
+   "split_tries": 0,
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free、strong/qwen4-max），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
   },
   "A2584.claim_7": {
    "id": "A2584.claim_7",
@@ -184438,7 +184486,7 @@
    "ai_hunt": {
     "tries": 1
    },
-   "severity": "笔误",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -184448,18 +184496,18 @@
    },
    "judge_tries": 1,
    "judge": {
-    "severity": "笔误",
-    "agree": false,
+    "severity": "轻微",
+    "agree": true,
     "reasons": [
      {
       "severity": "轻微",
-      "reason": "The refuted statement is Equation (1), the paper's quotation of the classical Erdős–Stone–Simonovits asymptotic ex(n,L)=(1-1/p)binom(n,2)+o(n^2) with p+1=min{χ(L)}, i.e. background context rather than a contribution of the paper. The Lean counterexample takes L={P_3} (the multipartite graph on parts {0,2},{1}), so p=1, and uses `↪g` (induced embedding, via map_rel_iff), whereas the paper explicitly defines L-free as containing no (not necessarily induced) subgraph from L; under that reading, and for any p≥2, the asymptotic is the standard true theorem, so the failure is confined to the degenerate bipartite/induced-containment boundary. Theorem 1 (the K_{p+1}-free stability bound e(H_0)≥e(G)-t) and its degree-majorization proof, plus Corollary 1 and the proof of (2) via the Removal Lemma, n",
+      "reason": "Equation (1) in Section 1 is only a quoted background asymptotic (Erdős–Stone–Simonovits, attributed to [ErdSimLim]/[ErdStone]); the Lean refutation breaks it in the degenerate boundary case p = 1 with the single forbidden graph L = {K_{2,1}} (min χ = 2), where the 'L-free' condition as formalised is vacuous for complete graphs and exVal(n,L) ≥ n(n-1)/2, contradicting the o(n²) claim. Nothing in the paper's own arguments uses (1): Theorem 1 is proved directly by Erdős's degree-majorization algorithm (eq. (4)), Corollary 1 follows from it, and the stability proof of (2) uses only Lemma 1 (Removal Lemma), Theorem 1, Corollary 1 and eq. (eq:co2), all of which the Lean file verifies (prove_claim_1, prove_claim_2, prove_claim_14). Adding the standard non-degeneracy/containment hypothesis repair",
       "provider": "strong",
       "model": "qwen4-max"
      },
      {
-      "severity": "笔误",
-      "reason": "Equation (1) is only a quoted introduction to Erdős-Stone-Simonovits, intended with ordinary not-necessarily-induced subgraph containment, as Lemma 1 and the proof of (2) require: under the induced reading K_n would be {P_3}-free but contain no dense hom(P_3)-free subgraph. The Lean formalisation instead uses induced embeddings for 'subgraph isomorphic', so L={K_{2,1}} with p=1 refutes that wording, a terminology slip rather than the intended claim. Theorem 1 is proved directly by degree majorisation and never uses Equation (1) (the proof of (2) uses Theorem 1, Corollary 1 and Lemma 1), and for K_{p+1} induced and ordinary containment coincide, so the main theorem is unaffected.",
+      "severity": "轻微",
+      "reason": "Equation (1) is only a quoted Erdős-Stone-Simonovits asymptotic in the introduction, with p+1=min{chi(L):L in L}; as stated for induced copies it fails in the boundary case p=1, e.g. L={P3} with chi(P3)=2, where K_n is induced-P3-free and ex(n,L)=binom(n,2), not (1-1/p)binom(n,2)+o(n^2)=o(n^2) (repair by requiring p>=2/standard non-induced containment). The proof of Theorem 1 uses Erdős degree-majorization directly, and the proof of stability (2) uses Lemma 1 and Corollary 1, never Equation (1), so the main theorem is unaffected.",
       "provider": "free",
       "model": "meta/muse-ember-1.1:free"
      }
@@ -184477,8 +184525,29 @@
     "fact": "按论文第 1 节的式 (1)，在 L={P_3} 且 p=1 时，(1-1/p)·choose(n,2) 应为 0，实际是 ex(n,L)=choose(n,2)。",
     "at": "2026-12-14T08:53:15Z",
     "passed": true,
-    "publish_at": "2026-12-14T08:53:15Z"
-   }
+    "publish_at": "2026-12-14T08:53:15Z",
+    "milder_split": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "轻微",
+       "reason": "The refuted statement is Equation (1), the paper's quotation of the classical Erdős–Stone–Simonovits asymptotic ex(n,L)=(1-1/p)binom(n,2)+o(n^2) with p+1=min{χ(L)}, i.e. background context rather than a contribution of the paper. The Lean counterexample takes L={P_3} (the multipartite graph on parts {0,2},{1}), so p=1, and uses `↪g` (induced embedding, via map_rel_iff), whereas the paper explicitly defines L-free as containing no (not necessarily induced) subgraph from L; under that reading, and for any p≥2, the asymptotic is the standard true theorem, so the failure is confined to the degenerate bipartite/induced-containment boundary. Theorem 1 (the K_{p+1}-free stability bound e(H_0)≥e(G)-t) and its degree-majorization proof, plus Corollary 1 and the proof of (2) via the Removal Lemma, n",
+       "provider": "strong",
+       "model": "qwen4-max"
+      },
+      {
+       "severity": "笔误",
+       "reason": "Equation (1) is only a quoted introduction to Erdős-Stone-Simonovits, intended with ordinary not-necessarily-induced subgraph containment, as Lemma 1 and the proof of (2) require: under the induced reading K_n would be {P_3}-free but contain no dense hom(P_3)-free subgraph. The Lean formalisation instead uses induced embeddings for 'subgraph isomorphic', so L={K_{2,1}} with p=1 refutes that wording, a terminology slip rather than the intended claim. Theorem 1 is proved directly by degree majorisation and never uses Equation (1) (the proof of (2) uses Theorem 1, Corollary 1 and Lemma 1), and for K_{p+1} induced and ordinary containment coincide, so the main theorem is unaffected.",
+       "provider": "free",
+       "model": "meta/muse-ember-1.1:free"
+      }
+     ]
+    },
+    "tiebreak": false,
+    "rejudged_at": "2026-12-14T19:24:04Z"
+   },
+   "split_tries": 1
   },
   "A2738.claim_13": {
    "id": "A2738.claim_13",
@@ -225665,7 +225734,9 @@
     "scale": 3,
     "rejudged_at": "2026-12-14T04:05:37Z"
    },
-   "rejudge_tries": 1
+   "rejudge_tries": 1,
+   "split_tries": 0,
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 opencode: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend c"
   },
   "A2908.claim_22": {
    "id": "A2908.claim_22",
@@ -262396,7 +262467,7 @@
     "publish_at": "2026-12-13T14:16:37Z"
    },
    "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 free/meta/muse-ember-1.1:free、strong/qwen4-max），留到下一轮重试"
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试"
   },
   "A3064.claim_16": {
    "id": "A3064.claim_16",
@@ -262932,24 +263003,24 @@
     "tries": 1
    },
    "frozen_at": "2026-12-13T11:36:53Z",
-   "severity": "笔误",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
    "judge_tries": 1,
    "judge": {
-    "severity": "笔误",
-    "agree": false,
+    "severity": "轻微",
+    "agree": true,
     "reasons": [
      {
-      "severity": "笔误",
-      "reason": "Theorem 20 (T(n,k)=2^{-n}(2k)!\\sum_j binom(n,j) y_2(j,k;1)T(n-j,k)) is the λ=1 specialisation of the immediately preceding, correct theorem T(n,k;λ²)=2^{-n}(2k)!\\sum_j binom(n,j)C(j,k;λ)y_2(n-j,k;λ), and Section 5 explicitly declares T(n,k)=C(n,k;1) with C defined by the ordinary egf (caC0); the Lean instead reads T(n,k) as the coefficient of t^{2n}/(2n)! from the Background definition (CT-1). With that classical indexing the authors' functional equation F_T(t,k)F_{y_2}(t,k)=(1/(2k)!)F_T(2t,k) (which is correct and is what their proof uses) yields the true statement T(n,k)=2^{-2n}(2k)!\\sum_j binom(2n,2j) y_2(2j,k;1)T(n-j,k), which checks at n=k=1, whereas the printed form gives 2 instead of 1. The discrepancy is thus only the doubling of the indices n,j (and hence 2^{-n} vs 2^{-2n}), a sli",
+      "severity": "轻微",
+      "reason": "Theorem 20 (Section 5) asserts T(n,k) = 2^{-n}(2k)! ∑_{j=0}^n C(n,j) y_2(j,k;1) T(n-j,k); the Lean refutation shows it already fails at n=k=1 (T(1,1)=1 but the right side is 2), because the proof mixes the even-series normalisation F_T(t,k)=∑T(n,k)t^{2n}/(2n)! with ordinary t^n/n! indexing (the same slip makes Theorem 12/Corollary 1 fail). The functional equation F_T(t,k)F_{y_2}(t,k)=F_T(2t,k)/(2k)! used in the proof is correct, and the identity is repaired by the normalisation fix 2^{-2n} and C(2n,2j) (with y_2 read at index 2j), so the intended relation is recoverable. It is a peripheral identity at the end of Section 5 that no later result cites; the paper's core contributions — the generating functions (3.1)/(4.1), the explicit formulas for y_1, y_2 and E_n^{(-k)}=k!2^{-k}y_1(n,k;λ) — ",
       "provider": "strong",
       "model": "qwen4-max"
      },
      {
-      "severity": "实质性",
-      "reason": "Theorem 20 prints ∂/∂t y2(n,k;λ), while its proof switches to ∂/∂λ and asserts for F_{y2} in (C1) the PDE ∂λF_{y2}(t,k;λ)=λF_{y2}(t,k;λ)-λ/(k(2k-1))F_{y2}(t,k-1;λ). That PDE is false—for k=1, λ=1 it gives (e^t-e^{-t})/2 on the left but (e^t+e^{-t})/2 on the right—so merely correcting t to λ does not give a true statement established by the argument. The proof therefore depends essentially on a false identity rather than on a typographical slip.",
+      "severity": "轻微",
+      "reason": "Theorem 20 prints a t-derivative of y2(n,k;lambda), although its proof purports to differentiate F_{y2} with respect to lambda; formally the left side is 0, and even the intended lambda-derivative formula fails, e.g. at n=2,k=1,lambda=1. It is a side PDE/recurrence result in Section 4, not used in the later central-factorial, probability, or negative-order Euler sections, whose arguments use the generating-function definitions directly. Hence the paper's main constructions and Euler-number contributions are unaffected, making this a false but non-load-bearing statement.",
       "provider": "free",
       "model": "meta/muse-ember-1.1:free"
      }
@@ -262966,8 +263037,30 @@
     "fact": "",
     "at": "2026-12-13T13:32:46Z",
     "passed": true,
-    "publish_at": "2026-12-13T13:32:46Z"
-   }
+    "publish_at": "2026-12-13T13:32:46Z",
+    "two_level": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "笔误",
+       "reason": "Theorem 20 (T(n,k)=2^{-n}(2k)!\\sum_j binom(n,j) y_2(j,k;1)T(n-j,k)) is the λ=1 specialisation of the immediately preceding, correct theorem T(n,k;λ²)=2^{-n}(2k)!\\sum_j binom(n,j)C(j,k;λ)y_2(n-j,k;λ), and Section 5 explicitly declares T(n,k)=C(n,k;1) with C defined by the ordinary egf (caC0); the Lean instead reads T(n,k) as the coefficient of t^{2n}/(2n)! from the Background definition (CT-1). With that classical indexing the authors' functional equation F_T(t,k)F_{y_2}(t,k)=(1/(2k)!)F_T(2t,k) (which is correct and is what their proof uses) yields the true statement T(n,k)=2^{-2n}(2k)!\\sum_j binom(2n,2j) y_2(2j,k;1)T(n-j,k), which checks at n=k=1, whereas the printed form gives 2 instead of 1. The discrepancy is thus only the doubling of the indices n,j (and hence 2^{-n} vs 2^{-2n}), a sli",
+       "provider": "strong",
+       "model": "qwen4-max"
+      },
+      {
+       "severity": "实质性",
+       "reason": "Theorem 20 prints ∂/∂t y2(n,k;λ), while its proof switches to ∂/∂λ and asserts for F_{y2} in (C1) the PDE ∂λF_{y2}(t,k;λ)=λF_{y2}(t,k;λ)-λ/(k(2k-1))F_{y2}(t,k-1;λ). That PDE is false—for k=1, λ=1 it gives (e^t-e^{-t})/2 on the left but (e^t+e^{-t})/2 on the right—so merely correcting t to λ does not give a true statement established by the argument. The proof therefore depends essentially on a false identity rather than on a typographical slip.",
+       "provider": "free",
+       "model": "meta/muse-ember-1.1:free"
+      }
+     ]
+    },
+    "tiebreak": false,
+    "scale": 3,
+    "rejudged_at": "2026-12-14T19:24:04Z"
+   },
+   "split_tries": 1
   },
   "A3064.claim_22": {
    "id": "A3064.claim_22",
@@ -267197,7 +267290,9 @@
    "ai_equiv": {
     "tries": 2,
     "errors": []
-   }
+   },
+   "judge_tries": 0,
+   "judge_error": "HTTP Error 429: Unknown Error"
   },
   "A3081.claim_13": {
    "id": "A3081.claim_13",
@@ -268541,7 +268636,9 @@
     "at": "2026-12-13T13:32:46Z",
     "passed": true,
     "publish_at": "2026-12-13T13:32:46Z"
-   }
+   },
+   "split_tries": 0,
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试"
   },
   "A3081.claim_36": {
    "id": "A3081.claim_36",
@@ -285331,19 +285428,19 @@
    "judge_tries": 1,
    "judge": {
     "severity": "笔误",
-    "agree": false,
+    "agree": true,
     "reasons": [
      {
       "severity": "笔误",
-      "reason": "The refuted item is the edge count in the proof of Theorem 3.12 (tlgcartesianregular): 'Thus m = ½·2(k-1)n and m-n = (k-2)n', which the Lean counterexample K_2 (k=1, n=2, m=1) contradicts, and which propagates into the 'n(k-2) additional eigenvalues' and '2(k-2)n' energy term of the statement. The authors' own proof says they substitute 'k for the average degree of Σ' into Theorem 3.11, where m = ½ n d̄(Σ); hence the intended count is m = kn/2 and m-n = (k-2)n/2 — they accidentally plugged in 2(k-1), the degree of the line graph, in place of k. Later use confirms the intended value: Corollary 4.14 on Λ(+K_n) takes k=n-1, m=binom(n,2)=kn/2 and gets multiplicity binom(n-1,2)=m-n+1, exactly the corrected formula. So this is a wrong-symbol/constant substitution slip, not a false intended theor",
-      "provider": "strong",
-      "model": "qwen4-max"
-     },
-     {
-      "severity": "实质性",
-      "reason": "In the proof of Theorem 3.12 (tlgcartesianregular) the authors substitute the average degree $2(k-1)$ of $\\Lambda(\\Sigma)$ for that of $\\Sigma$ to get $m=\\frac12\\cdot 2(k-1)n$ and $m-n=n(k-2)$, whereas $\\Sigma$ is $k$-regular on $n$ vertices so $m=kn/2$ and $m-n=n(k-2)/2$. This false edge count is used later, e.g. in Corollary clinetoroidalgrid for $k=4$, whose printed energy $4mn+2\\sum|\\cos+\\cos-1|$ is exactly the $2(k-2)n$ term from Theorem 3.12, although the correct additional $mn$ eigenvalues equal to $2$ contribute only $2mn$ and would make the total eigenvalue count exceed the line-graph order if $2mn$ were used.",
+      "reason": "In the proof of Theorem 3.12 the paper prints m=(1/2)2(k-1)n, hence n(k-2) extra eigenvalues 2, substituting the degree 2(k-1) of the line graph for the degree k of the regular graph Sigma. The correct count m=kn/2, with extra multiplicity n(k-2)/2, is given in the proofs of Theorems 3.10-3.11 and is used in the toroidal corollary (k=4, mn extra eigenvalues), so this is a factor slip. Theorem 3.1, the NEPS adjacency theorem, does not depend on this edge count and is unaffected.",
       "provider": "free",
       "model": "meta/muse-ember-1.1:free"
+     },
+     {
+      "severity": "笔误",
+      "reason": "The flagged line is in the proof of Theorem 3.12 (tlgcartesianregular): 'we substitute ... 2(k-1) for the average degree of Λ ... thus m = ½·2(k-1)n and m-n = (k-2)n', i.e. the line graph's degree 2(k-1) is plugged into the formula m = ½·(average degree of Σ)·n, giving twice the true edge count; the correct substitution is m = ½kn, m-n = (k-2)n/2 (this is what the Lean counterexample K_2, k=1, n=2, size 1 ≠ 0 detects). That the intended count is the correct one is shown by the paper's own later use: the toroidal-grid line-graph corollary in §4.4 computes 'mn vertices and ½kmn = 2mn edges' and states the extra eigenvalue-2 multiplicity as mn = m-n, not n(k-2) = 2mn, so the printed '(k-2)n' (and the accompanying factor 2 in the energy term) is a constant/factor-of-2 slip in an otherwise true",
+      "provider": "strong",
+      "model": "qwen4-max"
      }
     ],
     "version": {
@@ -285358,8 +285455,30 @@
     "fact": "",
     "at": "2026-12-14T02:44:36Z",
     "passed": true,
-    "publish_at": "2026-12-14T02:44:36Z"
-   }
+    "publish_at": "2026-12-14T02:44:36Z",
+    "two_level": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "笔误",
+       "reason": "The refuted item is the edge count in the proof of Theorem 3.12 (tlgcartesianregular): 'Thus m = ½·2(k-1)n and m-n = (k-2)n', which the Lean counterexample K_2 (k=1, n=2, m=1) contradicts, and which propagates into the 'n(k-2) additional eigenvalues' and '2(k-2)n' energy term of the statement. The authors' own proof says they substitute 'k for the average degree of Σ' into Theorem 3.11, where m = ½ n d̄(Σ); hence the intended count is m = kn/2 and m-n = (k-2)n/2 — they accidentally plugged in 2(k-1), the degree of the line graph, in place of k. Later use confirms the intended value: Corollary 4.14 on Λ(+K_n) takes k=n-1, m=binom(n,2)=kn/2 and gets multiplicity binom(n-1,2)=m-n+1, exactly the corrected formula. So this is a wrong-symbol/constant substitution slip, not a false intended theor",
+       "provider": "strong",
+       "model": "qwen4-max"
+      },
+      {
+       "severity": "实质性",
+       "reason": "In the proof of Theorem 3.12 (tlgcartesianregular) the authors substitute the average degree $2(k-1)$ of $\\Lambda(\\Sigma)$ for that of $\\Sigma$ to get $m=\\frac12\\cdot 2(k-1)n$ and $m-n=n(k-2)$, whereas $\\Sigma$ is $k$-regular on $n$ vertices so $m=kn/2$ and $m-n=n(k-2)/2$. This false edge count is used later, e.g. in Corollary clinetoroidalgrid for $k=4$, whose printed energy $4mn+2\\sum|\\cos+\\cos-1|$ is exactly the $2(k-2)n$ term from Theorem 3.12, although the correct additional $mn$ eigenvalues equal to $2$ contribute only $2mn$ and would make the total eigenvalue count exceed the line-graph order if $2mn$ were used.",
+       "provider": "free",
+       "model": "meta/muse-ember-1.1:free"
+      }
+     ]
+    },
+    "tiebreak": false,
+    "scale": 3,
+    "rejudged_at": "2026-12-14T19:24:04Z"
+   },
+   "split_tries": 1
   },
   "A3222.claim_66": {
    "id": "A3222.claim_66",
@@ -323195,7 +323314,7 @@
     "publish_at": "2026-12-14T05:55:30Z"
    },
    "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试"
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 opencode: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend c"
   },
   "A3249.claim_1": {
    "id": "A3249.claim_1",
@@ -457969,19 +458088,19 @@
    "judge_tries": 1,
    "judge": {
     "severity": "笔误",
-    "agree": false,
+    "agree": true,
     "reasons": [
      {
-      "severity": "轻微",
-      "reason": "The paper's Claim lem:random_marker asserts the classic Marker's expected misses equal Q*H_k, but the Lean counterexample k=2, C0={0,1}, sigma=[2,3] gives 2 misses versus Q*H_2=3, so the equality is false. The valid bound is <= Q*H_k, which is all that is used downstream. Theorem 3.3's proof relies on OPT>=Q/2 and the chain lemmas rather than this exact equality, so the main theorem is unaffected.",
-      "provider": "free",
-      "model": "meta/muse-ember-1.1:free"
+      "severity": "笔误",
+      "reason": "The refuted statement is Claim 2 (\\label{lem:random_marker}, attributed to Fiat et al. 1991), printed as an equality: 'the expected number of cache misses of the marker algorithm is Q·H_k'. The Lean counterexample (k=2, C₀={0,1}, σ=[2,3]) gives expected cost 2 while Q·H_k = 2·(3/2) = 3, so the equality is false; but the intended and actually used statement is the upper bound 'at most Q·H_k', which the same development proves (marker_expected_le_cleanCount_harmonic) and which is exactly what the surrounding text needs ('bounding the performance of the algorithm', yielding the 2H_k competitive ratio). This is an '=' versus '≤' slip, not a substantive failure: Theorem 3.3 (thm:main) rests on Claim 1 (Q/2 ≤ OPT) and the clean-chain lemmas, and is unaffected.",
+      "provider": "strong",
+      "model": "qwen4-max"
      },
      {
       "severity": "笔误",
-      "reason": "The refuted statement is Claim 2 (\\label{lem:random_marker}, recalled from Fiat et al. in Section 3.2): 'the expected number of cache misses of the marker algorithm is Q·H_k'. The equality is false in general — e.g. k=2 with a full initial cache {0,1} and requests [2,3] gives Q=2 clean elements but exactly 2 expected misses, not Q·H_2=3 — while the intended upper bound 'at most Q·H_k' is true (and is exactly what the authors' surrounding text uses: the claim is introduced as 'bounding the performance of the algorithm', the paper says its simpler analysis 'achieves competitive ratio of 2H_k', and the analogue Lemma chain_random_eviction is stated as 'in expectation at most H_k'). So the printed '=' is a symbol slip for '≤'. Theorem 3.3 (thm:main) is unaffected: its proof uses Claim 1 (Q/2 ≤",
-      "provider": "strong",
-      "model": "qwen4-max"
+      "reason": "Claim lem:random_marker states the Marker cost \"is $Q\\cdot H_k$\", but the intended and used statement is the inequality $\\le Q\\cdot H_k$: the text frames it as a $2H_k$ competitive-ratio bound, and the later analogue Lemma chain_random_eviction bounds expected special misses by \"at most $H_k$\". The main theorem (Theorem 3.3) is proved via lem:chain_length_bound and lem:opt_clean_marker using only this upper bound, never equality, so the main theorem is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
      }
     ],
     "scale": 3,
@@ -457997,8 +458116,29 @@
     "fact": "",
     "at": "2026-12-14T07:54:05Z",
     "passed": true,
-    "publish_at": "2026-12-14T07:54:05Z"
-   }
+    "publish_at": "2026-12-14T07:54:05Z",
+    "milder_split": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "轻微",
+       "reason": "The paper's Claim lem:random_marker asserts the classic Marker's expected misses equal Q*H_k, but the Lean counterexample k=2, C0={0,1}, sigma=[2,3] gives 2 misses versus Q*H_2=3, so the equality is false. The valid bound is <= Q*H_k, which is all that is used downstream. Theorem 3.3's proof relies on OPT>=Q/2 and the chain lemmas rather than this exact equality, so the main theorem is unaffected.",
+       "provider": "free",
+       "model": "meta/muse-ember-1.1:free"
+      },
+      {
+       "severity": "笔误",
+       "reason": "The refuted statement is Claim 2 (\\label{lem:random_marker}, recalled from Fiat et al. in Section 3.2): 'the expected number of cache misses of the marker algorithm is Q·H_k'. The equality is false in general — e.g. k=2 with a full initial cache {0,1} and requests [2,3] gives Q=2 clean elements but exactly 2 expected misses, not Q·H_2=3 — while the intended upper bound 'at most Q·H_k' is true (and is exactly what the authors' surrounding text uses: the claim is introduced as 'bounding the performance of the algorithm', the paper says its simpler analysis 'achieves competitive ratio of 2H_k', and the analogue Lemma chain_random_eviction is stated as 'in expectation at most H_k'). So the printed '=' is a symbol slip for '≤'. Theorem 3.3 (thm:main) is unaffected: its proof uses Claim 1 (Q/2 ≤",
+       "provider": "strong",
+       "model": "qwen4-max"
+      }
+     ]
+    },
+    "tiebreak": false,
+    "rejudged_at": "2026-12-14T19:24:04Z"
+   },
+   "split_tries": 1
   },
   "A3492.claim_5": {
    "id": "A3492.claim_5",
@@ -468024,7 +468164,9 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
-   }
+   },
+   "judge_tries": 0,
+   "judge_error": "HTTP Error 429: Unknown Error"
   },
   "A3508.claim_14": {
    "id": "A3508.claim_14",
@@ -482737,7 +482879,9 @@
     "at": "2026-12-14T08:11:52Z",
     "passed": true,
     "publish_at": "2026-12-14T08:11:52Z"
-   }
+   },
+   "split_tries": 0,
+   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试"
   },
   "A3537.claim_2": {
    "id": "A3537.claim_2",
@@ -482797,7 +482941,7 @@
     }
    },
    "frozen_at": "2026-12-14T05:28:24Z",
-   "severity": "笔误",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -482807,18 +482951,18 @@
    },
    "judge_tries": 1,
    "judge": {
-    "severity": "笔误",
-    "agree": false,
+    "severity": "轻微",
+    "agree": true,
     "reasons": [
      {
       "severity": "轻微",
-      "reason": "Theorem 3.2 (ii) => (iii) of arXiv:1301.0369v1 asks for a positive integer k < n with gcd(k, n) = 1, which is impossible in the boundary case n = 1 (code length 1), as shown in the Lean refutation over GF(2) (refute_claim_2). The authors' own proofs of (i) => (ii) and (ii) => (iii) repeat the strict bounds 0 < j < n and 0 < k < n for reduced residue classes modulo n, overlooking n = 1, and replacing k < n by 1 <= k <= n (or restricting to n >= 2) repairs the theorem. The paper's main theorem, Theorem 4.1, is unaffected: for n = 1 its Case (i) only uses Corollary 3.3 (a^n * lambda = 1), while Case (ii) requires v >= 1 so n = l^t * p^s >= 2 where Theorem 3.2 holds.",
-      "provider": "peer",
-      "model": "gemini-4-hydrogen"
+      "reason": "The Lean refutation (refute_claim_2, and the (ii)⇒(iii) part of refute_claim_1) uses only the degenerate instance n=1, F=F_2, λ=μ=1: Theorem 3.2(iii) demands a positive integer k<n, which is unsatisfiable when n=1, while the paper's own proof of (ii)⇒(iii) (choosing k<n via the surjection Z_n^*→Z_d^*) is valid for every n≥2. Dropping the strict bound (or assuming n≥2) repairs it: Lean proves thm_ii_imp_iii' and IsomN.of_iii' with only 0<k and gcd(k,n)=1, exactly the form used later in eq. (a-k) of Theorem 4.1. The main theorem 4.1 is unaffected — its content and the Section 4 corollaries are verified in Lean (cor3_4_aux, cor4_2_aux, claims 11, 14–20) — and length-1 constacyclic codes are a trivial boundary case outside the paper's ℓ^t p^s applications.",
+      "provider": "strong",
+      "model": "qwen4-max"
      },
      {
-      "severity": "笔误",
-      "reason": "The printed condition 0<k<n is impossible for n=1, but the proof of Theorem 3.2 (ii)=>(iii) via surjectivity Z_n^*->Z_d^* only needs a positive unit representative, i.e. k<=n (equivalently positive k coprime to n), and later uses with mu=1 take k=1. Theorem 4.1 uses (iii) only in case (ii), where n=ell^t p^s>=2 and only a^n lambda=mu^k with gcd(k,n)=1 matters, so the main theorem is unaffected.",
+      "severity": "轻微",
+      "reason": "Theorem 3.2(iii) as printed requires a positive integer k<n coprime to n, which is impossible for n=1 (the Lean refutation uses F=ZMod 2, n=1, λ=μ=1); the authors' proof of (ii)=>(iii) asserts such a k via Z_n^*→Z_d^*, overlooking this degenerate case, although for n>1 the choice exists and dropping k<n repairs it. Theorem 4.1 uses (ii)=>(iii) only in case (ii), where 0≤j≤v-1 implies t≥1 and n=ℓ^t p^s≥2, and only needs a positive coprime k with a^nλ=μ^k as in equation (a-k). Hence the main theorem is unaffected.",
       "provider": "free",
       "model": "meta/muse-ember-1.1:free"
      }
@@ -482836,8 +482980,29 @@
     "fact": "按论文第3节的定理3.2，在 F_2、n=1、λ=μ=ξ=1 时，条件(ii)中的两个生成子群应为 {1}，实际均为 {1}，且满足 0<k<n 的整数 k 应为不存在，实际不存在。",
     "at": "2026-12-14T07:54:05Z",
     "passed": true,
-    "publish_at": "2026-12-14T07:54:05Z"
-   }
+    "publish_at": "2026-12-14T07:54:05Z",
+    "milder_split": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "轻微",
+       "reason": "Theorem 3.2 (ii) => (iii) of arXiv:1301.0369v1 asks for a positive integer k < n with gcd(k, n) = 1, which is impossible in the boundary case n = 1 (code length 1), as shown in the Lean refutation over GF(2) (refute_claim_2). The authors' own proofs of (i) => (ii) and (ii) => (iii) repeat the strict bounds 0 < j < n and 0 < k < n for reduced residue classes modulo n, overlooking n = 1, and replacing k < n by 1 <= k <= n (or restricting to n >= 2) repairs the theorem. The paper's main theorem, Theorem 4.1, is unaffected: for n = 1 its Case (i) only uses Corollary 3.3 (a^n * lambda = 1), while Case (ii) requires v >= 1 so n = l^t * p^s >= 2 where Theorem 3.2 holds.",
+       "provider": "peer",
+       "model": "gemini-4-hydrogen"
+      },
+      {
+       "severity": "笔误",
+       "reason": "The printed condition 0<k<n is impossible for n=1, but the proof of Theorem 3.2 (ii)=>(iii) via surjectivity Z_n^*->Z_d^* only needs a positive unit representative, i.e. k<=n (equivalently positive k coprime to n), and later uses with mu=1 take k=1. Theorem 4.1 uses (iii) only in case (ii), where n=ell^t p^s>=2 and only a^n lambda=mu^k with gcd(k,n)=1 matters, so the main theorem is unaffected.",
+       "provider": "free",
+       "model": "meta/muse-ember-1.1:free"
+      }
+     ]
+    },
+    "tiebreak": false,
+    "rejudged_at": "2026-12-14T19:24:04Z"
+   },
+   "split_tries": 1
   },
   "A3537.claim_3": {
    "id": "A3537.claim_3",
@@ -530178,7 +530343,9 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
-   }
+   },
+   "judge_tries": 0,
+   "judge_error": "HTTP Error 429: Unknown Error"
   },
   "A3624.claim_1": {
    "id": "A3624.claim_1",
@@ -539709,17 +539876,17 @@
    "judge_tries": 1,
    "judge": {
     "severity": "笔误",
-    "agree": false,
+    "agree": true,
     "reasons": [
      {
       "severity": "笔误",
-      "reason": "The flagged text is the intermediate line in the proof of Lemma 2.9 (ldisjoint, p.8): 'u,v are adjacent in NEPS(Σ_1,…,Σ_ν;β) if and only if β(u,v)=β'. As printed the 'if' half is false (a pair with difference vector β need not have u_iv_i ∈ E_i, as the Lean counterexample srNonedge with an edgeless factor shows), but the authors' intended and actually used statement is only the 'only if' half — adjacency forces β(u,v)=β, giving uniqueness of β — which Lean proves (rdEdge.diff / srEdgeReading), and the concluding sentence 'uv is an edge … for exactly one β' needs nothing more. The slip is thus a connective/implicit-hypothesis overstatement (read ↔ as →, or as restricted to edges of the underlying product), not a false lemma: Lemma 2.9's disjointness claim itself is verified (claim_9), as ar",
+      "reason": "The flagged text is the biconditional inside the proof of Lemma 2.9 (p.8, edge-disjointness of NEPS(Σ_1,…,Σ_ν;β) for distinct β): \"u,v are adjacent in NEPS(…;β) if and only if β(u,v)=β\". Read literally over all vertex pairs it is false (the Lean refutation srNonedge takes edgeless factors and a non-adjacent pair whose difference vector equals β), but the intended statement — for pairs that are edges of the product, i.e. with u_iv_i∈E_i whenever β_i=1 — is true and is exactly what the very next sentence uses (\"uv is an edge in NEPS(…;β) for exactly one β\"); the Lean proves that restricted reading (srEdgeReading) and Lemma 2.9 itself (claim_9). So this is a dropped adjacency presupposition in the proof's phrasing, not a false result: Lemma 2.9 and the main Theorem 3.1 (NEPS adjacency/Kroneck",
       "provider": "strong",
       "model": "qwen4-max"
      },
      {
-      "severity": "轻微",
-      "reason": "Lemma 2.9 (ldisjoint) itself is true, but its proof's biconditional 'adjacent in NEPS(;beta) iff beta(u,v)=beta' is false: beta(u,v)=beta does not imply the coordinates with beta_i=1 are adjacent in the factors. Only the forward implication is used, to get disjoint edge sets in Theorem 3.1 (tadj) and the degree formula. Adding the missing factor-adjacency condition repairs the characterization, so the main theorem is unaffected.",
+      "severity": "笔误",
+      "reason": "In Lemma 2.9 (ldisjoint, p.8), only the forward direction—that adjacency in NEPS(β) forces the difference vector to equal β—is true and needed to prove disjointness; the printed biconditional falsely adds the converse for distinct nonadjacent factor vertices. The paper uses only that forward direction, e.g. Theorem 3.1 invokes Lemma ldisjoint to treat one β at a time, and Theorem tdeg uses it similarly. Correcting ⇔ to ⇒, or adding the factor-edge condition, repairs the proof, so the main Theorem 3.1 is unaffected.",
       "provider": "free",
       "model": "meta/muse-ember-1.1:free"
      }
@@ -539737,8 +539904,29 @@
     "fact": "",
     "at": "2026-12-14T17:06:13Z",
     "passed": true,
-    "publish_at": "2026-12-14T17:06:13Z"
-   }
+    "publish_at": "2026-12-14T17:06:13Z",
+    "milder_split": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "笔误",
+       "reason": "The flagged text is the intermediate line in the proof of Lemma 2.9 (ldisjoint, p.8): 'u,v are adjacent in NEPS(Σ_1,…,Σ_ν;β) if and only if β(u,v)=β'. As printed the 'if' half is false (a pair with difference vector β need not have u_iv_i ∈ E_i, as the Lean counterexample srNonedge with an edgeless factor shows), but the authors' intended and actually used statement is only the 'only if' half — adjacency forces β(u,v)=β, giving uniqueness of β — which Lean proves (rdEdge.diff / srEdgeReading), and the concluding sentence 'uv is an edge … for exactly one β' needs nothing more. The slip is thus a connective/implicit-hypothesis overstatement (read ↔ as →, or as restricted to edges of the underlying product), not a false lemma: Lemma 2.9's disjointness claim itself is verified (claim_9), as ar",
+       "provider": "strong",
+       "model": "qwen4-max"
+      },
+      {
+       "severity": "轻微",
+       "reason": "Lemma 2.9 (ldisjoint) itself is true, but its proof's biconditional 'adjacent in NEPS(;beta) iff beta(u,v)=beta' is false: beta(u,v)=beta does not imply the coordinates with beta_i=1 are adjacent in the factors. Only the forward implication is used, to get disjoint edge sets in Theorem 3.1 (tadj) and the degree formula. Adding the missing factor-adjacency condition repairs the characterization, so the main theorem is unaffected.",
+       "provider": "free",
+       "model": "meta/muse-ember-1.1:free"
+      }
+     ]
+    },
+    "tiebreak": false,
+    "rejudged_at": "2026-12-14T19:24:04Z"
+   },
+   "split_tries": 1
   },
   "A3636.claim_54": {
    "id": "A3636.claim_54",
@@ -547668,7 +547856,9 @@
    "ai_equiv": {
     "tries": 2,
     "errors": []
-   }
+   },
+   "judge_tries": 0,
+   "judge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
   },
   "A3649.claim_34": {
    "id": "A3649.claim_34",
@@ -560569,7 +560759,9 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
-   }
+   },
+   "judge_tries": 0,
+   "judge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试"
   },
   "A3672.claim_21": {
    "id": "A3672.claim_21",
@@ -610392,7 +610584,7 @@
    "label": "Concluding remarks, strongly regular graphs and (ii), p. 7",
    "original": "Note that strongly regular graphs satisfy condition \\emph{(ii)} for equality in (4) If $G$ is connected, equality holds if and only if one of the following conditions holds: (i) $\\Delta^{2}-\\Delta(k-l+1) \\leq l(n-1)$ and $G$ is $\\Delta$-regular; (ii) $\\Delta^{2}-\\Delta(k-l+1) >l(n-1)$ and every two vertices of $G$ have $k$ common neighbors if they are adjacent, and $l$ common neighbors otherwise.",
    "plain": "把条件 (ii) 按原文读成严格不等式与公共邻点条件同时成立。连通强正则图 C₅ 参数为 (5,2,0,1)，满足禁图条件，数值两侧都等于 4。若只指公共邻点部分则确实成立，辅助引理 sharp_srg 与 srg_boundary 说明差别。命题直接展开条件 (ii) 的两部分。禁图条件已由公共邻点数推出。",
-   "status": "disputed",
+   "status": "refuted",
    "reviews": [
     {
      "user": "desk-ai",
@@ -610401,11 +610593,33 @@
      "note": "The paper only remarks: \"strongly regular graphs satisfy condition (ii) for equality in (\\ref{in3})\" in the sense of the common-neighbour pattern of (ii). Expanding this to the strict numerical inequality is not guaranteed for strongly regular graphs—for example the Petersen graph has d=3,k=0,l=1,n=10 and 9>9 is false—so the Lean adds a bound not implied by strong regularity as intended.",
      "readback": "For every finite nonempty connected graph that is strongly regular with parameters degree d and common-neighbour numbers k,l with k<=l, the Lean asserts both the strict numerical inequality Delta^2-Delta(k-l+1)>l(n-1) and the common-neighbour pattern k for adjacent distinct vertices and l for nonadjacent distinct vertices.",
      "at": "2026-12-14T18:28:19Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3783,
+     "verdict": "ok",
+     "appeal": true,
+     "note": "The paper states: \"Note that strongly regular graphs satisfy condition (ii) for equality in (3), but irregular graphs can satisfy this condition as well\". Condition (ii) in Theorem 3 is exactly \"Δ^2−Δ(k−l+1)>l(n−1) and every two vertices of G have k common neighbors if they are adjacent, and l common neighbors otherwise\", under the theorem's 0≤k≤l and connected equality context. The Lean encodes precisely that SRG-to-(ii) assertion, with Δ as maxDegree, n as card V, and the common-neighbour counts via cn, preserving the printed strict inequality.",
+     "readback": "For all finite nonempty graphs G and naturals d,k,l with k≤l, if G is connected and strongly regular with parameters (|V|,d,k,l), then Δ(G)^2−Δ(G)(k−l+1)>l(|V|−1) and every two distinct vertices have k common neighbours if adjacent and l common neighbours otherwise.",
+     "at": "2026-12-14T19:24:04Z"
     }
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3770,
+    "at": "2026-12-14T19:24:04Z",
+    "module": "Audit.A3770",
+    "name": "refute_claim_52",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -610425,8 +610639,11 @@
     "user": "tianhao2316-beep",
     "issue": 3783,
     "at": "2026-12-14T18:30:03Z",
-    "status": "open"
-   }
+    "status": "upheld",
+    "tries": 1
+   },
+   "frozen_at": "2026-12-14T19:24:04Z",
+   "severity": "实质性"
   },
   "A3770.claim_53": {
    "id": "A3770.claim_53",
