@@ -1803,7 +1803,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
             c0 = ai_desk.equiv_chain(None, retry_round=0)
             self.assertEqual(c0[0]('p'), 'backup')
             self.assertEqual(c0[1]('p'), 'strong')
-            self.assertEqual([e for _, e in seen], ['medium', 'medium'])
+            self.assertEqual([e for _, e in seen], ['low', 'low'])
             # 复试（retry_round>=1）：直接从强模型链起手并按轮次轮换 strong / peer
             seen.clear()
             c1 = ai_desk.equiv_chain(None, retry_round=1)

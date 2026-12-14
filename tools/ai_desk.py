@@ -60,8 +60,8 @@ FREE_PROVIDERS = ('free', 'opencode', 'meta')
 # 按活的类型分档：判断类高推理、长超时；试错类有内核/沙箱兜底，低推理、短超时、快切提吞吐
 PROFILES = dict(
     judge=dict(effort='high', timeout=480),
-    review=dict(effort='medium', timeout=240),
-    equiv=dict(effort='medium', timeout=120),
+    review=dict(effort='medium', timeout=360),
+    equiv=dict(effort='low', timeout=240),
     trial=dict(effort='low', timeout=90),
     repair=dict(effort='low', timeout=60),
 )
@@ -75,8 +75,9 @@ EFFORT_BODY = re.compile(r'reasoning_effort', re.I)
 COOLDOWN_SECONDS = 45       # 429 限流时短冷却，让并发线程立刻切去别的渠道
 FAST_SHARDS_MAX = 6         # 快车道默认最多拆 6 片并发跑（配合 32 workers，给 20 并发 runner 留足零排队余量）
 SHARDS_MAX = 8              # 慢车道默认最多拆 8 片并发跑（8×32=256 并发 + 3 常驻 LSP，零排队抢槽位）
-REVIEW_CHUNK = 10           # 单份形式化超过这么多待审命题时拆批并行审（配合依赖锥裁剪，10 条体积更小、更快）
-SECOND_BATCH = 8            # 同论文多条待写第二版/等价打包每批条数（配合部分成功樱桃采摘，不怕单条拖垮整批）
+REVIEW_CHUNK = 6            # 单份形式化超过这么多待审命题时拆批并行审（6 条回复短、不超时，12 并发 + KV Cache 更快）
+SECOND_BATCH = 8            # 同论文多条待写第二版打包每批条数（MiniMax 98.8% 过关，20s/批）
+EQUIV_BATCH = 2             # 已有第二版的 equiv_retry 走强模型时每批最多 2 条，避免 8 条单次输出超时
 HUNT_PAUSE = 50             # second/equiv 积压达到该阈值时，慢车道暂停 hunt、全力优先清 second 和 differ（DESK_AI_HUNT_PAUSE 可改）
 BUDGET_FAST = 900           # 快车道每轮总时长上限（15 分钟）；到点停止开新活，保留已完成结果
 BUDGET_SLOW = 420           # 慢车道每片总时长上限（7 分钟）；配合预热 LSP + KV Cache + 零排队，约 5–7 分钟即可落盘一轮
@@ -1648,14 +1649,17 @@ def second_batch(s, cids, fetch=None, ask=None, check=None, check_sol=None, chec
         eq_map = None
         if len(ready_cids) > 1 and not _past_deadline() and (ask is None or check_sol_batch is not None):
             eq_items = [(cid, lean_desk.second_id(cid), verified[cid][0]) for cid in ready_cids]
-            eq_map = _run_equiv_batch(s, eq_items, eq_asks, check_sol_batch, check_sol=check_sol)
+            # 8 条大批量 equiv 只用高速模型首轮速通；未解的硬等价立刻按单条并发交给强模型，避免强模型 8 合 1 超时
+            batch_eq_asks = eq_asks[:1] if (ask is None and len(eq_items) > EQUIV_BATCH) else eq_asks
+            eq_map = _run_equiv_batch(s, eq_items, batch_eq_asks, check_sol_batch, check_sol=check_sol)
         unsolved_eq = [cid for cid in ready_cids if not (eq_map and cid in eq_map) and not _past_deadline()]
         fb_eq = {}
         if unsolved_eq:
             eq_att = fb_attempts if eq_map is not None else ATTEMPTS
+            fb_asks = eq_asks[1:] if (ask is None and len(ready_cids) > EQUIV_BATCH and len(eq_asks) > 1) else eq_asks
             fb_eq = dict(zip(
                 unsolved_eq,
-                _map_deadline(unsolved_eq, lambda cid: _run_equiv(s, cid, lean_desk.second_id(cid), eq_asks, verified[cid][0], check_sol, attempts=eq_att)),
+                _map_deadline(unsolved_eq, lambda cid: _run_equiv(s, cid, lean_desk.second_id(cid), fb_asks, verified[cid][0], check_sol, attempts=eq_att)),
             ))
         for cid in ready_cids:
             src, orig, att = verified[cid]
@@ -2061,8 +2065,8 @@ def resolve_limits(overrides=None):
 
 def group_seconds(s, sec_claims, batch_size=None):
     """把待做第二版/等价重试的命题分组成可执行单元：
-    按 (是否已有第二版, paper, version) 聚合，每组最多 batch_size 条，便于同论文批量盲写或批量 equiv 重试，
-    同时分片时让同论文命题落在同一片内。"""
+    按 (是否已有第二版, paper, version) 聚合：新写第二版每组最多 batch_size（默认 8）条，
+    已有第二版的 equiv_retry 走强模型时每组最多 min(batch_size, EQUIV_BATCH=2) 条，避免单次大回复超时。"""
     bs = max(1, int(batch_size if batch_size is not None else (os.environ.get('DESK_AI_SECOND_BATCH') or SECOND_BATCH)))
     chunks, by_paper = [], {}
     for c in sec_claims:
@@ -2070,9 +2074,10 @@ def group_seconds(s, sec_claims, batch_size=None):
             chunks.append([c])
             continue
         existing = lean_desk.second_id(c['id']) in s['forms']
+        cap = min(bs, EQUIV_BATCH) if existing else bs
         key = (existing, c['paper'], (s['forms'].get(c['form']) or {}).get('version', ''))
         grp = by_paper.get(key)
-        if grp is None or len(grp) >= bs:
+        if grp is None or len(grp) >= cap:
             grp = []
             by_paper[key] = grp
             chunks.append(grp)
