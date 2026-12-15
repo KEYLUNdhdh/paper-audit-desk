@@ -91207,6 +91207,43 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A3880": {
+   "id": "A3880",
+   "paper": "1612.01041",
+   "user": "Zinczinc67",
+   "issue": 3880,
+   "at": "2026-12-15T05:17:15Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem (thm:corr-samp, existence of correlation sampling strategy)",
+     "why": "结论断言存在一个 correlated sampling strategy（共享随机性下 Alice/Bob 函数 f,g）使误差 eps(delta) <= 2delta/(1+delta)。这些对象——correlated sampling strategy、error function eps、TV 距离下的输出约定——都是论文自定义的协议/概率对象，Mathlib 没有 correlated sampling strategy、其误差函数或共享随机性下联合输出分布的定义，无法在 Lean 中忠实陈述该存在性结论。"
+    },
+    {
+     "label": "Theorem (Main Result, thm:main, lower bound on eps)",
+     "why": "结论：对所有 delta,gamma∈(0,1)、足够大的 n，任意 size-n 的 correlated sampling strategy 都满足 eps(delta) >= 2delta/(1+delta) - gamma。依赖 correlated sampling strategy、误差函数 eps 与'足够大 n'的量词，Mathlib 无这些自定义对象，无法忠实写出。"
+    },
+    {
+     "label": "Lemma (le:prod_opt, optimal constrained agreement error)",
+     "why": "结论：对 D_p（每个元素独立以概率 p 进入 A、B 的乘积分布）下的任意 constrained agreement strategy (f,g)，err_{D_p}(f,g) >= 2(1-p)/(2-p)。依赖 constrained agreement strategy、乘积分布 D_p 与 err 的定义，这些是论文自定义对象，Mathlib 无对应定义，无法忠实写出。"
+    },
+    {
+     "label": "Theorem (thm:rivest, strategy for intersection size one)",
+     "why": "结论：对所有 a,b>=1 存在一个 G^{a+b-1}_{a,b,1}-restricted correlated sampling strategy，误差至多 1 - 1/max{a,b}。依赖 G^n_{a,b,l}-restricted strategy、误差概率等论文自定义对象（限制于给定集合族的策略类），Mathlib 无对应定义与存在性结论，无法忠实写出。"
+    },
+    {
+     "label": "Theorem (thm:opt_large_inter, optimal for large intersection)",
+     "why": "结论：对 a=b>=1、l=a-1、n>=a+1，任意 G^n_{a,b,l}-restricted 策略误差至少 1 - l/(a+b-l)。同样依赖论文自定义的 restricted correlated sampling strategy 类与其误差定义，Mathlib 无对应对象，无法忠实写出。"
+    }
+   ],
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -706150,6 +706187,20 @@
    "reports": [],
    "result": null,
    "open": "证明卡在论文第 2 节的反证构造：需要把任意相关采样策略经平均化转为约束一致策略，再结合 Fact 2.4 的 Chernoff 界与 Lemma 2.2 的下界使 (5)(6) 两式产生矛盾。Mathlib 中没有该平均化论证与所需的具体常数指数集中不等式可直接套用；反例方面试过 δ、γ 的有理取值与小的 n，均未找到反例（论文声明该下界成立），有限搜索不能代替一般证明。"
+  },
+  "A3880.claim_1": {
+   "id": "A3880.claim_1",
+   "form": "A3880",
+   "paper": "1612.01041",
+   "user": "Zinczinc67",
+   "label": "Lemma (P. Hall's marriage theorem, th:hall)",
+   "original": "Fix a bipartite graph G on vertex sets L and R (with |L| <= |R|). There exists a matching that entirely covers L if and only if for every subset S subseteq L, we have |S| <= |N_G(S)|, where N_G(S) denotes the set of neighbors in G of vertices in S.",
+   "plain": "Hall 婚配定理：G 是在有限顶点集 L、R 上的二分图且 |L|<=|R|。存在完全覆盖 L 的匹配，当且仅当对每个 S⊆L 都有 |S|≤|N_G(S)|（N_G(S) 是 S 中顶点的邻点集）。用 Mathlib 的 SimpleGraph.IsBipartiteWith 表达二分、用 IsMatching 表达匹配、用 neighborSet 的并表达 N_G(S)、用 Set.ncard 表达有限集合基数。这是论文中唯一不依赖相关采样策略/概率分布自定义对象的编号结论，忠实写出 iff 两边。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
