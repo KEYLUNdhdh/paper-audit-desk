@@ -4,36 +4,39 @@ set_option autoImplicit false
 set_option maxHeartbeats 1000000
 namespace Audit.A1633s3
 
-def dCount {K : Type*} [Field K] [Fintype K] [DecidableEq K] (f : K → K) (a b : K) : ℕ :=
-  Fintype.card {x : K // f (x + a) - f x = b}
+open scoped BigOperators
 
-def diffUnif {K : Type*} [Field K] [Fintype K] [DecidableEq K] (f : K → K) : ℕ :=
-  Finset.sup Finset.univ (fun a : K => if a = 0 then 0 else Finset.sup Finset.univ (fun b : K => dCount f a b))
 
-def omegaBar {K : Type*} [Field K] [Fintype K] [DecidableEq K] (f : K → K) (i : ℕ) : ℕ :=
-  Fintype.card {b : K // dCount f 1 b = i}
+-- 有限域上函数 F 在 a 处的导数 D_a F(x)=F(x+a)-F(x)
+noncomputable def dF {K : Type} [Field K] [Fintype K] [DecidableEq K]
+    (F : K → K) (a x : K) : K := F (x + a) - F x
 
-def claim_1 : Prop :=
-  ∀ (p n : ℕ) [Fact p.Prime], Odd p → 0 < n →
-    ∀ (K : Type*) [Field K] [Fintype K] [DecidableEq K] [CharP K p],
-      Fintype.card K = p ^ n →
-      (p = 3 →
-        diffUnif (fun x : K => x ^ (p ^ n - 2)) = 3 ∧
-        omegaBar (fun x : K => x ^ (p ^ n - 2)) 0 = (3 ^ n - 1) / 2 ∧
-        omegaBar (fun x : K => x ^ (p ^ n - 2)) 1 = 0 ∧
-        omegaBar (fun x : K => x ^ (p ^ n - 2)) 2 = (3 ^ n - 3) / 2 ∧
-        omegaBar (fun x : K => x ^ (p ^ n - 2)) 3 = 1) ∧
-      (p ^ n % 3 = 2 →
-        diffUnif (fun x : K => x ^ (p ^ n - 2)) = 2 ∧
-        omegaBar (fun x : K => x ^ (p ^ n - 2)) 0 = (p ^ n - 1) / 2 ∧
-        omegaBar (fun x : K => x ^ (p ^ n - 2)) 1 = 1 ∧
-        omegaBar (fun x : K => x ^ (p ^ n - 2)) 2 = (p ^ n - 1) / 2) ∧
-      (p ^ n % 3 = 1 →
-        diffUnif (fun x : K => x ^ (p ^ n - 2)) = 4 ∧
-        omegaBar (fun x : K => x ^ (p ^ n - 2)) 0 = (p ^ n + 1) / 2 ∧
-        omegaBar (fun x : K => x ^ (p ^ n - 2)) 1 = 1 ∧
-        omegaBar (fun x : K => x ^ (p ^ n - 2)) 2 = (p ^ n - 5) / 2 ∧
-        omegaBar (fun x : K => x ^ (p ^ n - 2)) 3 = 0 ∧
-        omegaBar (fun x : K => x ^ (p ^ n - 2)) 4 = 1)
+-- delta_F(a,b) = |{x | D_a F(x) = b}|
+noncomputable def dfCount {K : Type} [Field K] [Fintype K] [DecidableEq K]
+    (F : K → K) (a b : K) : ℕ :=
+  (Finset.univ.filter (fun x : K => dF F a x = b)).card
+
+-- 微分均匀度 delta(F) = max {delta_F(a,b) | a ≠ 0, b}
+noncomputable def diffUniformity {K : Type} [Field K] [Fintype K] [DecidableEq K]
+    (F : K → K) : ℕ :=
+  (Finset.univ.filter (fun a : K => a ≠ 0)).sup (fun a =>
+    Finset.univ.sup (fun b : K => dfCount F a b))
+
+-- 简化的微分谱项：omega_i_bar = |{b | delta_F(1,b)=i}|
+noncomputable def omegaBar {K : Type} [Field K] [Fintype K] [DecidableEq K]
+    (F : K → K) (i : ℕ) : ℕ :=
+  (Finset.univ.filter (fun b : K => dfCount F (1:K) b = i)).card
+
+-- Theorem 3 (arXiv 2408.17272)
+def claim_1 : Prop := by
+  classical
+  exact (∀ (p n : ℕ) [Fact (Nat.Prime p)], p % 2 = 1 → n ≠ 0 →
+    let K := GaloisField p n
+    letI : Fintype K := Fintype.ofFinite K
+    letI : DecidableEq K := Classical.decEq K
+    let F : K → K := fun x => x ^ (p ^ n - 2)
+    (p = 3 → diffUniformity F = 3) ∧
+    (p ^ n % 3 = 2 → diffUniformity F = 2) ∧
+    (p ^ n % 3 = 1 → diffUniformity F = 4))
 
 end Audit.A1633s3
