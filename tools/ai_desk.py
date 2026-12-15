@@ -52,6 +52,9 @@ PROVIDERS = dict(
     meta=('META_API_KEY', 'META_BASE_URL', 'https://api.meta.ai/v1', 'META_MODEL', 'muse-ember-1.1'),
     # 可选第二家强模型：配了 PEER_API_KEY，或配了 PEER_MODEL 且有 BACKUP_API_KEY（复用百炼 Key，如 glm-5.4，与 Qwen 不同开发方）时启用
     peer=('PEER_API_KEY', 'PEER_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'PEER_MODEL', 'glm-5.4'),
+    # 第二家强模型的兜底：百炼上的 glm-5.4（智谱，和 Qwen、muse 都不是一家），复用 BACKUP_API_KEY。
+    # peer 换成别家（如 Gemini）后撞了花费上限、Step 额度也用完时，定性的第二票、第三票还有独立的一家可用，不至于整批卡住
+    peer_alt=('BACKUP_API_KEY', 'BACKUP_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'PEER_ALT_MODEL', 'glm-5.4'),
     # 试错类轻量模型（百炼，默认 qwen3.8-flash；配成 MiniMax 等其他模型时，限流会自动秒切 backup_alt）
     backup=('BACKUP_API_KEY', 'BACKUP_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'BACKUP_MODEL', 'qwen3.8-flash'),
     backup_alt=('BACKUP_API_KEY', 'BACKUP_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'BACKUP_FALLBACK_MODEL', 'qwen3.8-flash'),
@@ -69,6 +72,7 @@ PROFILES = dict(
 PROVIDER_CONCURRENCY = dict(
     strong=3,
     peer=3,
+    peer_alt=3,
     backup=8,
     backup_alt=8,
     free=4,
@@ -419,7 +423,7 @@ def second_opinion(prompt, exclude=None, effort=None, profile='judge'):
     exs = [e for e in (exclude if isinstance(exclude, list) else [exclude]) if (e or {}).get('provider')]
     ex_ps = {e['provider'] for e in exs}
     ex_fams = {model_family(e['provider'], e.get('model')) for e in exs}
-    raw = _free_rotation() + [p for p in ('peer', 'step', 'strong') if configured(p)]
+    raw = _free_rotation() + [p for p in ('peer', 'peer_alt', 'step', 'strong') if configured(p)]
     cands = [p for p in raw if p not in ex_ps and model_family(p) not in ex_fams]
     who = '、'.join(f'{e["provider"]}/{e["model"]}' if e.get('model') else e['provider'] for e in exs) or '?'
     msg = f'缺少第二家独立模型渠道（前面的票用了 {who}），留到下一轮重试'

@@ -1367,7 +1367,8 @@ class ReliabilityAndFastSharding(base.FlowBase):
                     '{"fact": "按论文引理 2，在 n=4 时，n^2 应小于 10，实际是 16。"}\n```')
 
         env = {'STEP_API_KEY': '', 'BACKUP_API_KEY': 'b', 'FREE_API_KEY': 'f',
-               'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': ''}
+               'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': '',
+               'PEER_ALT_MODEL': 'qwen3.8-flash'}   # 百炼兜底也配成 Qwen：真没有第二家
         out_defer = Path(self.tmp.name) / 'defer'
         with mock.patch.object(ai_desk, 'call', fake_call_only_bailian), mock.patch.dict(os.environ, env):
             res = ai_desk.sweep(out_defer, fetch=lambda url: PAPER, run=lambda code: (0, 'CONFIRMED\n'),
@@ -1430,7 +1431,8 @@ class ReliabilityAndFastSharding(base.FlowBase):
 
         # 只有百炼、没有第二家模型：differ 不判，记 deferred，不扣 ai_differ tries
         env_one = {'STEP_API_KEY': '', 'BACKUP_API_KEY': 'b', 'FREE_API_KEY': '',
-                   'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': ''}
+                   'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': '',
+                   'PEER_ALT_MODEL': 'qwen3.8-flash'}
         seen = []
 
         def fake_call(provider, prompt, effort='high'):
@@ -1458,6 +1460,32 @@ class ReliabilityAndFastSharding(base.FlowBase):
         self.assertEqual([(v['provider'], v['model']) for v in verdicts],
                          [('strong', 'qwen4-max'), ('free', 'meta/muse-ember-1.1:free')])
 
+    def test_third_vote_falls_back_to_bailian_glm_when_peer_and_step_are_out(self):
+        """线上 2026-12-15：前两票是 qwen 和 muse，peer（Gemini）撞了花费上限、Step 额度用完，第三票没有别家可用，
+        定性整批卡住。百炼上的 glm-5.4（智谱）复用 BACKUP_API_KEY 兜底，第三票照常投。"""
+        seen = []
+
+        def fake_call(provider, prompt, effort='high'):
+            seen.append(provider)
+            if provider == 'peer':
+                ai_desk.DEAD.add('peer')
+                raise RuntimeError('HTTP 429 peer: Your project has exceeded its monthly spending cap.')
+            return 'ok'
+
+        env = {'STEP_API_KEY': 's', 'BACKUP_API_KEY': 'b', 'FREE_API_KEY': 'f', 'OPENCODE_API_KEY': '', 'META_API_KEY': '',
+               'PEER_API_KEY': 'g', 'PEER_MODEL': 'gemini-4-hydrogen', 'PEER_ALT_MODEL': '', 'STRONG_MODEL': 'qwen4-max'}
+        votes = [dict(provider='strong', model='qwen4-max'), dict(provider='free', model='meta/muse-ember-1.1:free')]
+        ai_desk.reset_providers()
+        ai_desk.DEAD.add('step')   # 账单显示 Step 额度用完，开工前熔断
+        try:
+            with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, env):
+                self.assertEqual(ai_desk.second_opinion('p', votes), 'ok')
+                self.assertEqual(ai_desk._TLS.last_call, dict(provider='peer_alt', model='glm-5.4'))
+                self.assertEqual(ai_desk.model_family('peer_alt'), 'zai')
+        finally:
+            ai_desk.reset_providers()
+        self.assertEqual(seen, ['peer', 'peer_alt'])   # 不碰 qwen、muse 和熔断的 Step
+
     def test_peer_reuses_bailian_key_only_across_different_families(self):
         self._confirmed_claim()
         seen = []
@@ -1471,7 +1499,8 @@ class ReliabilityAndFastSharding(base.FlowBase):
 
         # 同家族（PEER_MODEL=qwen3.7-max，同为 alibaba）必须被拒绝，不能自投
         env_same = {'STEP_API_KEY': '', 'BACKUP_API_KEY': 'b', 'FREE_API_KEY': '',
-                    'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': 'qwen3.7-max'}
+                    'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': 'qwen3.7-max',
+                    'PEER_ALT_MODEL': 'qwen3.7-max'}
         with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, env_same):
             res_same = ai_desk.sweep(None, fetch=lambda url: PAPER, run=lambda code: (0, 'CONFIRMED\n'),
                                      latest=lambda pid: 'v2', workers=1, lane='fast')
