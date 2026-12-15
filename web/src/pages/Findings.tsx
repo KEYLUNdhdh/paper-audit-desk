@@ -32,7 +32,7 @@ const LEAN_TAGS: Record<string, { label: string; tone: 'vermilion' | 'amber' | '
 }
 
 export default function Findings() {
-  const { data, loading, error, retry } = useData(
+  const { data, loading, error, stale, retry } = useData(
     ['findings', 'lean_queue', 'claims', 'tasks', 'papers', 'overview', 'directions'],
     ['findings', 'lean_queue'],
   )
@@ -221,7 +221,7 @@ export default function Findings() {
 
   return (
     <div className="findings-page">
-      {error && <div className="wrap pt-6"><ErrorBar onRetry={retry} /></div>}
+      {error && <div className="wrap pt-6"><ErrorBar onRetry={retry} savedAt={stale} /></div>}
       <PageHero
         title="问题与证据"
         visual={<ReviewRing stages={stages} />}

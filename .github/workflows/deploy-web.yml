@@ -69,6 +69,7 @@ jobs:
               for item in data reports badges scripts prompt join-zh.txt .nojekyll; do
                 if [ -e "$item" ]; then cp -a "$item" "$pages/$item"; fi
               done
+              python3 tools/web_data.py "$pages/data"   # 网页读的瘦身版 lean，见 sync-pages.yml
               if [ -f tools/desk.py ]; then
                 mkdir -p "$pages/tools"
                 cp -a tools/desk.py "$pages/tools/desk.py"

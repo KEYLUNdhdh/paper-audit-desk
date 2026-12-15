@@ -35,7 +35,7 @@ export default function Dashboard() {
   const section = dashboardSection(location.search, location.hash)
   const [metric, setMetric] = useState<Metric>('open')
   const rail = useSelectionRail(metric)
-  const { data, loading, error, retry } = useData(
+  const { data, loading, error, stale, retry } = useData(
     ['overview', 'directions', 'tasks', 'claims', 'findings', 'papers', 'badges', 'leaderboard'],
     ['overview', 'tasks', 'directions', 'claims'],
   )
@@ -108,7 +108,7 @@ export default function Dashboard() {
 
   return (
     <div className="overview data-dashboard">
-      {error && <div className="wrap pt-6"><ErrorBar onRetry={retry} /></div>}
+      {error && <div className="wrap pt-6"><ErrorBar onRetry={retry} savedAt={stale} /></div>}
 
       <div className="wrap">
         <aside className="overview-data" aria-busy={loading} aria-label="审计池读数">

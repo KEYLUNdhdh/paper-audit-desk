@@ -53,7 +53,7 @@ export default function PaperDrawer({
     if (!id || !known) return
     const ctrl = new AbortController()
     setReport({ loading: true, error: false, html: '' })
-    readContent(`${import.meta.env.BASE_URL}reports/${encodeURIComponent(id)}.md`, { cache: 'no-store', signal: ctrl.signal })
+    readContent(`${import.meta.env.BASE_URL}reports/${encodeURIComponent(id)}.md`, { cache: 'no-cache', signal: ctrl.signal })
       .then(async (res) => {
         if (!res.ok) return ''
         return await res.text()

@@ -28,3 +28,14 @@ it('can read proofs without repeating the download if workers are unavailable', 
   expect(await loadData('lean', new AbortController().signal)).toEqual({ forms: {}, claims: {} })
   expect(fetcher).toHaveBeenCalledOnce()
 })
+
+it('reads the slim lean_web.json and falls back to lean.json when it is missing', async () => {
+  const urls: string[] = []
+  vi.stubGlobal('Worker', undefined)
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+    urls.push(url)
+    return url.endsWith('lean_web.json') ? new Response('missing', { status: 404 }) : Response.json({ forms: {}, claims: {} })
+  }))
+  expect(await loadData('lean', new AbortController().signal)).toEqual({ forms: {}, claims: {} })
+  expect(urls.map(u => u.split('/').pop())).toEqual(['lean_web.json', 'lean.json'])
+})

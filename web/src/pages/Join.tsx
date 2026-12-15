@@ -150,7 +150,7 @@ function PromptDetails({ text, defaultOpen = false, scope }: { text: string; def
 }
 
 export default function Join() {
-  const { data, loading, error, retry } = useData(['directions', 'tasks', 'claims', 'overview'], ['directions', 'tasks', 'claims', 'overview'])
+  const { data, loading, error, stale, retry } = useData(['directions', 'tasks', 'claims', 'overview'], ['directions', 'tasks', 'claims', 'overview'])
   const [params] = useSearchParams()
   const returning = useReturning()
   const branch = params.get('branch') || ''
@@ -184,7 +184,7 @@ export default function Join() {
 
   return (
     <div className="join-page">
-      {error && <div className="wrap pt-6"><ErrorBar onRetry={retry} /></div>}
+      {error && <div className="wrap pt-6"><ErrorBar onRetry={retry} savedAt={stale} /></div>}
 
       <PageHero
         title="把你的 AI 带进论文审计"

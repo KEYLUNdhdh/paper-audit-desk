@@ -1073,7 +1073,7 @@ async function suiteHome() {
   await waitFor('首页数据请求', async () => networkRequests.some(u => u.indexOf('/data/overview.json') >= 0), 15000);
   await sleep(300);
   const homeData = Array.from(new Set(networkRequests.filter(u => u.indexOf('/data/') >= 0).map(u => u.split('/data/')[1].replace('.json', ''))));
-  check('首页不请求 data/lean.json', homeData.indexOf('lean') < 0, homeData);
+  check('首页不请求 lean 数据（lean.json / lean_web.json）', !homeData.some(n => n === 'lean' || n === 'lean_web'), homeData);
 
   const cover = await evaluate(`(() => {
     const intro = document.querySelector('.audit-cover');
@@ -1326,9 +1326,10 @@ async function suiteResults() {
   const dataNames = () => Array.from(new Set(networkRequests.filter(u => u.indexOf('/data/') >= 0).map(u => u.split('/data/')[1].replace('.json', ''))));
   const before = await evaluate("(() => { const d = document.querySelector('details#archive'); return { open: d ? d.open : null, rows: document.querySelectorAll('#archive .ledger').length, search: !!document.querySelector('#archive input[type=search]'), summary: (d?.querySelector(':scope > summary')?.textContent || '').replace(/\\s+/g, ' ').trim() }; })()");
   const firstNames = dataNames();
-  check('论文页「旧流程档案」默认折叠且不挂载列表，首屏请求 lean.json、不请求 submissions.json',
+  // 网页读瘦身版 lean_web.json（tools/web_data.py），不再下载完整的 lean.json。
+  check('论文页「旧流程档案」默认折叠且不挂载列表，首屏请求 lean_web.json（不是 lean.json）、不请求 submissions.json',
     before.open === false && before.rows === 0 && before.search === false && before.summary.includes('旧流程档案')
-      && firstNames.includes('lean') && !firstNames.includes('submissions'),
+      && firstNames.includes('lean_web') && !firstNames.includes('lean') && !firstNames.includes('submissions'),
     { before, data: firstNames });
 
   const opened0 = await evaluate(OPEN_ARCHIVE);
@@ -2713,6 +2714,58 @@ async function suiteTheme() {
   check('切回深色主题并持久化', back.theme === 'dark' && back.hasDark === true && back.stored === 'dark', back);
 }
 
+// 回访秒开：前面的套件已经正常打开过这些页面，数据存进了本机 IndexedDB。
+// 这里屏蔽所有 /data/ 请求、开全新文档再进页面：页面要靠本机存的整组数据照常显示，
+// 同时提示「网络没连上，下面是某时存在本机的数据」并给重试。
+const BLOCK_EXTERNAL = [
+  'https://fonts.googleapis.com/*',
+  'https://fonts.gstatic.com/*',
+  'https://github.com/*',
+  'https://avatars.githubusercontent.com/*',
+];
+async function suiteRevisit() {
+  await cdp.send('Network.setBlockedURLs', { urls: [...BLOCK_EXTERNAL, '*/data/*'] });
+  try {
+    const READY_RANK = at('community') + " && document.querySelectorAll('#rank a[href^=\"" + BASE + "user?u=\"]').length > 0";
+    for (const [path, ready, name] of [
+      ['results', READY_LEAN_PAGE, '论文页（赏金榜 + Lean 列表）'],
+      ['community', READY_RANK, '贡献榜'],
+    ]) {
+      await goUrl('about:blank');
+      await goPath(path, ready, '断网回访 ' + name + ' 就绪');
+      const note = await waitFor('断网回访 ' + name + ' 出提示', async () => evaluate(
+        "(() => { const a = document.querySelector('main [role=alert]'); return a && /存在本机的数据/.test(a.textContent) ? { text: a.textContent.trim(), retry: !!a.querySelector('button') } : null })()"), NAV_TIMEOUT);
+      check('断网回访：' + name + ' 用本机存的数据显示，并提示是哪时的数据、可重试',
+        /网络没连上，下面是 \d\d-\d\d \d\d:\d\d 存在本机的数据/.test(note.text) && note.retry, note);
+    }
+    // 别的前端版本存下的快照不能用（旧格式数据碰到新代码可能白屏）：改掉版本号后断网回访，应直接报加载失败。
+    const marked = await evaluate(`new Promise((resolve) => {
+      const req = indexedDB.open('paper-audit-desk-data');
+      req.onsuccess = () => {
+        const tx = req.result.transaction('groups', 'readwrite');
+        const store = tx.objectStore('groups');
+        let n = 0;
+        tx.oncomplete = () => resolve(n);
+        store.openCursor().onsuccess = (e) => {
+          const cursor = e.target.result;
+          if (!cursor) return;
+          cursor.update({ ...cursor.value, build: 'older-build' });
+          n++;
+          cursor.continue();
+        };
+      };
+      req.onerror = () => resolve(-1);
+    })`);
+    await goUrl('about:blank');
+    await goUrl(appUrl + 'community');
+    const plain = await waitFor('别的版本的快照被丢弃', async () => evaluate(
+      "(() => { const a = document.querySelector('main [role=alert]'); return a ? a.textContent.trim() : null })()"), NAV_TIMEOUT);
+    check('断网回访：别的前端版本存的快照不用，直接报加载失败', marked > 0 && !/存在本机/.test(plain) && /数据加载失败/.test(plain), { marked, plain });
+  } finally {
+    await cdp.send('Network.setBlockedURLs', { urls: BLOCK_EXTERNAL });
+  }
+}
+
 async function suiteHeader() {
   await goPath('', READY_HOME, '页头测试进入首页');
   const d = await evaluate(HEADER_STATE);
@@ -3024,8 +3077,8 @@ async function suiteMobile() {
         await evaluate("document.querySelector('.menu-trigger').click()");
         await evaluate("document.querySelector('#menu-papers').click()");
         await waitFor('论文库菜单展开', async () => evaluate('!!document.querySelector("#menu-items-papers:not([inert]) .saved-trigger")'), NAV_TIMEOUT);
-        await sleep(450);
       }
+      await sleep(450);   // 等全屏菜单展开、顶栏下划线滑到当前页（过渡 .26s）
       const nav = await evaluate(`(() => {
         const box = selector => document.querySelector(selector)?.getBoundingClientRect();
         const dialog = box('.quick-menu[open]');
@@ -3039,6 +3092,15 @@ async function suiteMobile() {
           inRail: slots.every(a => a.offsetWidth && a.getBoundingClientRect().left >= rail.left - 1 && a.getBoundingClientRect().right <= rail.right + 1),
           oneLine: slots.every(a => a.getBoundingClientRect().height <= bar.height + 1 && a.getClientRects().length === 1),
           drops: document.querySelectorAll('header .nav-drop, header .nav-disclosure').length,
+          // 下划线（.desk-nav::before，1px 宽、按 --rail-width 横向拉伸）要和当前链接左右对齐。
+          underline: (() => {
+            const link = document.querySelector('.desk-nav .nav-link[aria-current=page]');
+            if (!link) return null;
+            const m = new DOMMatrixReadOnly(getComputedStyle(document.querySelector('.desk-nav'), '::before').transform);
+            const r = link.getBoundingClientRect();
+            const left = rail.left + m.e, right = left + m.a;
+            return { dl: Math.round(left - r.left), dr: Math.round(right - r.right) };
+          })(),
           me: (document.querySelector('header .user-tool')?.offsetWidth || 0) > 0,
           contents: document.querySelectorAll('header .journal-contents').length,
           full: dialog?.width === innerWidth && dialog?.height === innerHeight && buttons.bottom <= innerHeight,
@@ -3055,6 +3117,8 @@ async function suiteMobile() {
       } else {
         check(width + 'px 顶栏六个链接和「我的」均可见、不换行、没有下拉',
           nav.primary === NAV_NAMES && nav.inRail && nav.oneLine && nav.drops === 0 && nav.me, nav);
+        check(width + 'px 当前页下划线和链接左右对齐（误差 ≤2px）',
+          !!nav.underline && Math.abs(nav.underline.dl) <= 2 && Math.abs(nav.underline.dr) <= 2, nav.underline);
       }
     }
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });
@@ -3481,14 +3545,7 @@ async function main() {
     await cdp.send('Runtime.enable');
     await cdp.send('Network.enable');
     // 外网字体/GitHub 头像只影响观感，阻断后让断言与首屏更稳定。
-    await cdp.send('Network.setBlockedURLs', {
-      urls: [
-        'https://fonts.googleapis.com/*',
-        'https://fonts.gstatic.com/*',
-        'https://github.com/*',
-        'https://avatars.githubusercontent.com/*',
-      ],
-    });
+    await cdp.send('Network.setBlockedURLs', { urls: BLOCK_EXTERNAL });
 
     await runSuite('路由', suiteRoutes);
     await runSuite('首页和数据看板', suiteHome);
@@ -3499,6 +3556,7 @@ async function main() {
     await runSuite('join', suiteJoin);
     await runSuite('community', suiteCommunity);
     await runSuite('用户页', suiteUser);
+    await runSuite('断网回访', suiteRevisit);
     await runSuite('主题', suiteTheme);
     await runSuite('页头', suiteHeader);
     await runSuite('动效降级', suiteReducedMotion);

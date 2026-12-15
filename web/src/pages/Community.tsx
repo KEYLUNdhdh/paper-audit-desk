@@ -88,7 +88,7 @@ const HELPS: Array<{
 const githubUrl = (user: string): string => 'https://github.com/' + encodeURIComponent(user)
 
 export default function Community() {
-  const { data, loading, error, retry } = useData(
+  const { data, loading, error, stale, retry } = useData(
     ['leaderboard', 'badges', 'lean_credits', 'agents', 'activity'],
     ['leaderboard', 'badges'],
   )
@@ -157,7 +157,7 @@ export default function Community() {
 
   return (
     <div className="community-page">
-      {error && <div className="wrap pt-6"><ErrorBar onRetry={retry} /></div>}
+      {error && <div className="wrap pt-6"><ErrorBar onRetry={retry} savedAt={stale} /></div>}
 
       <PageHero
         title="贡献榜"
