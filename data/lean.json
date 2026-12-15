@@ -97992,6 +97992,81 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A4050": {
+   "id": "A4050",
+   "paper": "2310.05328",
+   "user": "Zinczinc67",
+   "issue": 4050,
+   "at": "2026-12-15T12:46:29Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Equation (1.1) (polynomial coefficient identity)",
+     "why": "该恒等式只是初等对称均值的定义性重写：prod (z-y_i) 展开为 (-1)^k choose n k s_k z^(n-k)。Mathlib 有多项式 API，但论文的引入段落未把它列为带编号的独立结论；把它写成额外 claim 会改变清点范围，故在 skipped 中点名说明，定义已由 claims.lean 的 esymmMean 承担。"
+    },
+    {
+     "label": "Newton inequality (1.2)",
+     "why": "印刷版引用的经典结论 s_{k-1}s_{k+1} <= s_k^2（1<=k<n），依赖 attainable 元组（实根多项式）前提。Mathlib 没有实根多项式的 Newton 不等式定理；照原文写出全称量词后无法给出证明，也不应改写为特例，故跳过。"
+    },
+    {
+     "label": "Maclaurin inequality (1.3)",
+     "why": "非负 y_i 时 s_1 >= s_2^{1/2} >= ... >= s_n^{1/n}，含实数分数次幂与 attainable 定义。Mathlib 缺少该一般 n 的 Maclaurin 链定理，逐项有限验算会弱化量词，故跳过。"
+    },
+    {
+     "label": "Example (1.4) (values in {+1,-1})",
+     "why": "该段是说明 Maclaurin 失效的例子，给出 s_k=(-1)^{k/2} binom(n/2,k/2)/binom(n,k) 当 k 偶否则 0。它依赖 attainable  tuple 与二项式系数比值，论文未作为带编号结论；写成独立命题会改变含义，故跳过。"
+    },
+    {
+     "label": "Bounds (1.5)-(1.7)",
+     "why": "二项式系数与阶乘的标准估计，以及 |s_k| ~ k^{1/2}/n^{1/2} 的渐近式，均为正文工具而非带编号结论；含渐近记号 ~ 与绝对常数，Mathlib 无对应统一写法，跳过以免写出弱化命题。"
+    },
+    {
+     "label": "Inequality (1.8)",
+     "why": "|s_ell|^{1/ell} << ell^{1/2} max_{k'=k,k+1}|s_{k'}|^{1/k'} 对 1<=k<=ell<=n；<< 表示存在与 n,k,ell 无关的绝对常数。该一致常数与 attainable 元组的截断/反射论证无法在 Mathlib 现有定理下 faithfully 证明，故跳过而不写成有限范围或固定常数版本。"
+    },
+    {
+     "label": "Remark 1.2 (unnormalized form)",
+     "why": "把 (1.9) 改写成非归一化 S_k 以及 theta 型条件的形式，逻辑上依赖 Theorem 1.1 与同一个绝对常数。该定理无法形式化，因此其等价改写也无法写出，跳过。"
+    },
+    {
+     "label": "Remark 1.4 (complex attainable tuples)",
+     "why": "断言允许 y_i 为复数时任意 s_0=1 的复元组都可及（代数基本定理）。Mathlib 有代数基本定理，但印刷版的可及性定义建立在整个论文的实根多项式框架上，复版本需要额外定义与等价刻画；为不改变含义故跳过。"
+    },
+    {
+     "label": "Remark 1.5 (formalized constant 160 e^7)",
+     "why": "给出 Theorem 1.1 的一个具体非最优常数 C=160 e^7 及外部 Lean 形式化链接。该常数断言依赖主定理；主定理无法形式化，且外部形式化不是 Mathlib 定理，跳过。"
+    },
+    {
+     "label": "Lemma 2.1 (ii) (Reflection)",
+     "why": "若 s_n 不为 0，则 (1,s_{n-1}/s_n,...,s_0/s_n) 可及；证明要用到倒数多项式与 s_k(1/y)=s_{n-k}(y)/s_n(y)。印刷版以 attainable 为前提，Mathlib 无 attainable 元组的倒数封闭性，且完整证明需补集 Finset 双射与乘积除法恒等式；无法在不弱化前提下完成，故跳过。"
+    },
+    {
+     "label": "Lemma 2.1 (iii) (Truncation)",
+     "why": "对 1<=ell<=n，(s_0,...,s_ell) 可及；证明对 prod (z-y_i) 求 n-ell 阶导数并用 Rolle 定理得到单根实根多项式。Mathlib 的 Rolle 定理与多项式导数虽存在，但印刷版结论依赖 attainable 定义且需要反复应用 Rolle 到重数情形，无法在本次形式化中忠实完成，故跳过。"
+    },
+    {
+     "label": "Inequalities (2.1), (2.2)",
+     "why": "正文推导中的带对数 telescope 上界与 |s_n|^{1/n} << n^{1/2} max |s_k'|^{1/k'}，依赖 Lemma 2.1(ii)(iii) 与绝对常数，不是带编号结论；前提无法形式化，故跳过。"
+    },
+    {
+     "label": "Remark 2.2 (explicit constant)",
+     "why": "给出 (1.8) 的显式常数 max(e^{4/e} sqrt 2, 2 sqrt 7) 并称来自外部形式化。依赖未形式化的 (1.8)，且 Mathlib 无对应定理，跳过。"
+    },
+    {
+     "label": "Remark 3.1 (contour integral remark)",
+     "why": "关于围道积分与鞍点法的讨论性评注，明确说作者未能严格证明；不是论文结论，且涉及复分析围道积分表示，无法作为忠实命题写出，故跳过。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "AI_AGENT",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -780727,6 +780802,156 @@
      "harness_confidence": "medium"
     }
    }
+  },
+  "A4050.claim_1": {
+   "id": "A4050.claim_1",
+   "form": "A4050",
+   "paper": "2310.05328",
+   "user": "Zinczinc67",
+   "label": "Lemma 2.1 (i) (Scaling)",
+   "original": "Let $(s_0,\\dots,s_n)$ be an attainable tuple. (Scaling) For any real $\\lambda$, $(s_0, \\lambda s_1, \\dots, \\lambda^n s_n)$ is attainable.",
+   "plain": "设 (s_0,...,s_n) 是可及元组，即存在实数 y_1,...,y_n 使 s_k 等于归一化初等对称均值 s_k(y)；对任意实数 lam，新元组 (s_0, lam*s_1, ..., lam^n*s_n) 仍可及。按论文定义把可及性写成存在 witnesses y，缩放后取 lam*y_i，并用初等对称均值的齐次性证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 4050,
+    "at": "2026-12-15T12:46:29Z",
+    "module": "Audit.A4050",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A4050.claim_2": {
+   "id": "A4050.claim_2",
+   "form": "A4050",
+   "paper": "2310.05328",
+   "user": "Zinczinc67",
+   "label": "Definition (elementary symmetric means): s_0=1",
+   "original": "s_k(y) := 1/binom(n,k) * sum over k-subsets of product y_i; thus s_0(y)=1.",
+   "plain": "按论文初等对称均值定义，0 阶子集只有空集，乘积为 1，故 s_0=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 4050,
+    "at": "2026-12-15T12:46:29Z",
+    "module": "Audit.A4050",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A4050.claim_3": {
+   "id": "A4050.claim_3",
+   "form": "A4050",
+   "paper": "2310.05328",
+   "user": "Zinczinc67",
+   "label": "Definition (elementary symmetric means): s_n=prod y_i",
+   "original": "For k=n the only n-subset of {1,...,n} is the whole set, so s_n(y)=∏ y_i.",
+   "plain": "k=n 时唯一 n 元子集是全集，故 s_n 等于所有 y_i 的乘积。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 4050,
+    "at": "2026-12-15T12:46:29Z",
+    "module": "Audit.A4050",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A4050.claim_4": {
+   "id": "A4050.claim_4",
+   "form": "A4050",
+   "paper": "2310.05328",
+   "user": "Zinczinc67",
+   "label": "Definition (elementary symmetric means): s_k=0 for k>n",
+   "original": "For k>n there are no k-subsets, so the sum defining s_k(y) is zero.",
+   "plain": "k>n 时无 k 元子集，空求和为 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 4050,
+    "at": "2026-12-15T12:46:29Z",
+    "module": "Audit.A4050",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "unknown",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A4050.claim_5": {
+   "id": "A4050.claim_5",
+   "form": "A4050",
+   "paper": "2310.05328",
+   "user": "Zinczinc67",
+   "label": "Theorem 1.1 (Maclaurin type inequality)",
+   "original": "Let (s_0,...,s_n) be attainable. Then |s_ell|^{1/ell} << max_{k'=k,k+1} (ell/k')^{1/2} |s_{k'}|^{1/k'} for all 1<=k<ell<=n.",
+   "plain": "把 << 写成存在一个与 n,k,ell 无关的绝对正常数 C，并对所有可及元组与 1<=k<ell<=n 给出不等式。证明需论文的截断/反射对称及极值元组论证，尚未完成。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未完成证明：需要 attainable 元组的截断与反射对称（Lemma 2.1 (ii)(iii)）以及极值元组反证构造，并依赖 Theorem 1.3；已尝试从定义直接展开初等对称均值，卡在把实根多项式截断为 ell 次多项式这一 step，未找到反例。"
+  },
+  "A4050.claim_6": {
+   "id": "A4050.claim_6",
+   "form": "A4050",
+   "paper": "2310.05328",
+   "user": "Zinczinc67",
+   "label": "Theorem 1.3 (New inequality)",
+   "original": "For any r>0 and 1<=ell<=n, sum_{m=0}^ell binom(ell,m)|s_m| r^m >= (1+|s_ell|^{2/ell} r^2)^{ell/2}.",
+   "plain": "对任意可及元组、r>0 与 1<=ell<=n 写出论文的新不等式。证明需归一化 |s_n|=1、把 y_i 写成实根、在 z=i r 处取下界并用 log(e^t+r^2) 的凸性与 Jensen，尚未完成。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "尚未完成证明：论文第 4 节的复多项式模下界与 Jensen 论证在 Mathlib 中没有可直接调用的引理；尝试过分 m 展开与 r->0 的极限，卡在一般 ell 的下界构造，未找到反例。"
   }
  }
 }
