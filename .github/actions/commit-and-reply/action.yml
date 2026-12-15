@@ -1,5 +1,5 @@
 name: commit-and-reply
-description: 在最新的 main 上运行一条命令、提交 data/ 和 lean/ 记录的改动，再把 comment.md 回复到 issue（成功的结果写进 issue 正文，不发评论，免得每次都发邮件）。推送冲突就拉最新的重来。
+description: 在最新的 main 上运行一条命令、提交 data/ 和 lean/ 记录的改动，再把 comment.md 回复到 issue（成功的结果写进 issue 正文、打 done 标签、不关 issue，免得每次都发邮件）。推送冲突就拉最新的重来。
 inputs:
   run: { required: true, description: '改 data/ 的命令，比如 python3 tools/ci.py claim' }
   message: { required: true }
@@ -47,11 +47,12 @@ runs:
         [ -n "$NUM" ] || exit 0
         # 成功的结果（comment.quiet）追加到 issue 正文：改正文不发通知。正文太长等原因改不了，就退回发评论。
         # 出错、被拒照常发评论，提交者会收到邮件。desk.py status 两处都读，正文只认最后由机器人改过的。
+        quiet=
         if [ -f comment.md ] && [ -f comment.quiet ]; then
           # 先单独取正文：取不到就不能改，否则会把提交者的正文整个换掉
           if body=$(gh issue view "$NUM" --json body -q .body) \
             && { printf '%s' "$body"; printf '\n\n---\n\n**审计台机器人**：'; cat comment.md; } > body.md \
-            && gh issue edit "$NUM" --body-file body.md; then :
+            && gh issue edit "$NUM" --body-file body.md; then quiet=1
           else
             gh issue comment "$NUM" --body-file comment.md
           fi
@@ -60,7 +61,19 @@ runs:
         fi
         touch "$RUNNER_TEMP/desk-replied"
         [ -n "${{ inputs.label }}" ] && gh issue edit "$NUM" --add-label "${{ inputs.label }}" || true
-        [ "${{ inputs.close }}" = "true" ] && gh issue close "$NUM" || true
+        # 机器人关 issue 会给提交者发一封「Closed as completed」邮件（参与者一天几十个 issue）。
+        # 成功的结果已经安静地写进正文，就不关，只打 done 标签（加标签不发邮件）；desk.py 用提交者自己的账号去关
+        # （自己关自己的 issue 不给自己发邮件，见 desk.py tidy）。出错、被拒的已经发了评论，照常关。
+        if [ "${{ inputs.close }}" = "true" ]; then
+          if [ -n "$quiet" ]; then
+            gh issue edit "$NUM" --add-label done \
+              || { gh label create done -c 0e8a16 -d '机器人已处理，结果在正文里；desk.py 会用提交者的账号关掉' >/dev/null 2>&1
+                   gh issue edit "$NUM" --add-label done; } \
+              || gh issue close "$NUM" || true
+          else
+            gh issue close "$NUM" || true
+          fi
+        fi
     # 兜底：上一步失败（推送重试用完、命令崩了、job 超时被取消）时，提交者不能什么回复都收不到。
     # 已经推上去、只是回复没发出 → 把原回复补发成评论；没推上去 → 回复 fault（机器问题，可重交，desk.py status 退出码 2）。
     - if: always()

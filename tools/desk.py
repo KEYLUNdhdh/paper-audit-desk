@@ -85,10 +85,11 @@ def gh(*args, body=None):
     url = out.stdout.strip().splitlines()[-1] if out.stdout.strip() else ''
     print(url, file=sys.stderr if JSON else sys.stdout)
     mute(url)
+    tidy()
     return url
 
 
-MUTE_HINT = ('提示：机器人在你的 issue 上回复、关 issue 都会给你发邮件。想不收，请人运行一次 python3 desk.py login 补授权 notifications'
+MUTE_HINT = ('提示：机器人在你的 issue 上报错、拒收的回复和关 issue 会给你发邮件。想不收，请人运行一次 python3 desk.py login 补授权 notifications'
              '（用 GH_TOKEN 登录的，给 token 加上 notifications 权限），之后 desk.py 开的 issue 都会自动设为不通知。')
 DESK_TITLES = {'add', 'claim', 'formalise', 'solve', 'prove', 'refute', 'equiv', 'second', 'duty', 'stuck', 'appeal', 'misformal', 'submit'}   # desk.py 开的 issue 标题第一个词
 MUTE_BATCH = 20   # 一次最多改这么多：每个 mutation 占 GraphQL 限流 5 点，老 issue 分几次提交慢慢清
@@ -128,6 +129,34 @@ def mute(url, run=None):
               f'没能把 issue 设为不通知：{(done.stderr or done.stdout).strip()[:200]}', file=sys.stderr)
         return 0
     return len(ids)
+
+
+TIDY_BATCH = 50   # 一次最多关这么多：每个 mutation 占 GraphQL 限流 5 点，攒多了下次再关
+
+
+def tidy(run=None):
+    """关掉自己名下机器人已处理完、还开着的 issue（机器人打了 done 标签，结果已写在正文里）。
+    机器人关 issue 会给提交者发「Closed as completed」邮件；自己关自己的 issue 不给自己发，所以成功的由 desk.py 用提交者的账号关。
+    不需要 notifications 权限。尽力而为：失败不提示、不影响提交，没关掉的下次再关。返回关掉的个数。"""
+    run = run or subprocess.run   # 调用时再取，测试 mock 得到
+    query = ('query($q:String!){search(query:$q,type:ISSUE,first:%d){nodes{... on Issue{id state labels(first:20){nodes{name}}}}}}'
+             % TIDY_BATCH)
+    try:
+        got = run(['gh', 'api', 'graphql', '-f', f'query={query}',
+                   '-f', f'q=repo:{REPO} is:issue is:open author:@me label:done'], capture_output=True, text=True, timeout=10)
+        nodes = ((json.loads(got.stdout or '{}').get('data') or {}).get('search') or {}).get('nodes') or []
+        ids = list(dict.fromkeys(
+            x['id'] for x in nodes
+            if x and x.get('id') and x.get('state') == 'OPEN'
+            and 'done' in [str(y.get('name')) for y in ((x.get('labels') or {}).get('nodes') or []) if y]))[:TIDY_BATCH]
+        if not ids:
+            return 0
+        mutation = 'mutation{' + ''.join(f'm{i}:closeIssue(input:{{issueId:{json.dumps(x)},stateReason:COMPLETED}})'
+                                         '{clientMutationId}' for i, x in enumerate(ids)) + '}'
+        done = run(['gh', 'api', 'graphql', '-f', f'query={mutation}'], capture_output=True, text=True, timeout=20)
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        return 0
+    return 0 if done.returncode else len(ids)
 
 
 JSON = False          # --json：只打印一个 JSON
@@ -748,6 +777,7 @@ def mine(user):
         data['ai_auth_errors'] = auth_errs
     if has_scope('notifications') is False:   # 查不出来（GH_TOKEN 等）不提示，免得来回绕
         data['warning'] = MUTE_HINT
+    tidy()
     if JSON:
         return out(data)
     print(f'@{user}：{points} 分')
@@ -997,6 +1027,8 @@ def status(ref, wait=False, timeout=3600, then=None):
     states = r.get('review') if isinstance(r.get('review'), dict) else r.get('claims') if isinstance(r.get('claims'), dict) else {}
     if states:   # {命题: 状态码} 旁边给白话，不用去查 refuted 是什么意思
         r['meaning'] = {k: CLAIM_STATUS.get(v, '') for k, v in states.items()}
+    if r['status'] != 'pending':
+        tidy()   # 结果读到了：把机器人处理完的 issue 用自己的账号关掉（机器人不关，免得发邮件）
     print_status(r)
     return EXIT.get(r['status'], 1)
 
@@ -1009,6 +1041,8 @@ def add_status(r, wait, end):
                  next=f'python3 desk.py status {r["issue"]} --wait --json')
     else:
         r.update(status=a['status'], screen=a['status'], claim=a.get('claim', ''), why=a.get('why', ''), next=a.get('next', ''))
+    if r['status'] != 'pending':
+        tidy()
     print_status(r)
     return EXIT.get(r['status'], 1)
 

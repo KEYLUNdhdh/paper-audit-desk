@@ -9,13 +9,14 @@ sys.path.insert(0, str(Path(__file__).parent))
 import desk  # noqa: E402
 
 REAL_HAS_SCOPE = desk.has_scope
+REAL_TIDY = desk.tidy
 
 
 def setUpModule():
     """测试不连 GitHub：查 token 权限一律当已授权，要测它的用例自己换回 REAL_HAS_SCOPE。"""
-    p = mock.patch.object(desk, 'has_scope', return_value=True)
-    p.start()
-    unittest.addModuleCleanup(p.stop)
+    for p in (mock.patch.object(desk, 'has_scope', return_value=True), mock.patch.object(desk, 'tidy', return_value=0)):
+        p.start()
+        unittest.addModuleCleanup(p.stop)
 
 
 def comments(*rows):
@@ -262,6 +263,61 @@ class Mute(unittest.TestCase):
                 mock.patch.object(desk, 'mute') as mute, redirect_stdout(io.StringIO()):
             desk.gh('--title', 'formalise 2501.00001', body='x')
         mute.assert_called_once_with('https://github.com/o/r/issues/7')
+
+
+class Tidy(unittest.TestCase):
+    """机器人不关成功的 issue（关 issue 会给提交者发邮件），只打 done 标签；desk.py 用提交者自己的账号关。"""
+
+    def fake(self, nodes, code=0):
+        calls = []
+        page = json.dumps(dict(data=dict(search=dict(nodes=nodes))))
+
+        def run(args, **kw):
+            calls.append(args)
+            return subprocess.CompletedProcess(args, code if 'mutation' in args[-1] else 0, page, '')
+        return run, calls
+
+    def test_closes_own_open_done_issues_in_one_call(self):
+        node = lambda i, state='OPEN', labels=('done',): dict(id=i, state=state, labels=dict(nodes=[dict(name=x) for x in labels]))
+        run, calls = self.fake([node('A'), node('B'), node('C', state='CLOSED'), node('D', labels=()), node('A'), {}])
+        self.assertEqual(REAL_TIDY(run=run), 2)
+        self.assertEqual(len(calls), 2)
+        self.assertIn('is:open author:@me label:done', ' '.join(calls[0]))
+        m = calls[1][-1]
+        self.assertEqual([m.count(f'"{x}"') for x in 'ABCD'], [1, 1, 0, 0])
+        self.assertIn('closeIssue', m)
+
+    def test_nothing_open_or_gh_broken_never_fails(self):
+        run, calls = self.fake([])
+        self.assertEqual(REAL_TIDY(run=run), 0)
+        self.assertEqual(len(calls), 1)   # 没有要关的：不发关 issue 的请求
+        run, _ = self.fake([dict(id='A', state='OPEN', labels=dict(nodes=[dict(name='done')]))], code=1)
+        self.assertEqual(REAL_TIDY(run=run), 0)
+        self.assertEqual(REAL_TIDY(run=lambda a, **k: subprocess.CompletedProcess(a, 1, 'not json', 'boom')), 0)
+
+    def test_at_most_a_batch_per_call(self):
+        nodes = [dict(id=f'I{i}', state='OPEN', labels=dict(nodes=[dict(name='done')])) for i in range(100)]
+        run, calls = self.fake(nodes)
+        self.assertEqual(REAL_TIDY(run=run), desk.TIDY_BATCH)
+        self.assertEqual(calls[1][-1].count('closeIssue'), desk.TIDY_BATCH)
+
+    def test_runs_after_creating_an_issue_and_after_a_final_status(self):
+        with mock.patch.object(desk.subprocess, 'run', return_value=subprocess.CompletedProcess([], 0, 'https://github.com/o/r/issues/7\n', '')), \
+                mock.patch.object(desk, 'mute'), mock.patch.object(desk, 'tidy') as tidy, redirect_stdout(io.StringIO()):
+            desk.gh('--title', 'solve A1', body='x')
+        tidy.assert_called_once_with()
+        for st, calls in (('ok', 1), ('pending', 0)):
+            with mock.patch.object(desk, 'poll_result', return_value=dict(status=st, kind='solve')), \
+                    mock.patch.object(desk, 'tidy') as tidy, redirect_stdout(io.StringIO()):
+                desk.status('7')
+            self.assertEqual(tidy.call_count, calls, st)
+
+    def test_bot_labels_quiet_results_instead_of_closing(self):
+        action = (Path(__file__).parents[1] / '.github/actions/commit-and-reply/action.yml').read_text(encoding='utf-8')
+        main = action.split('# 兜底')[0]
+        self.assertIn('--add-label done', main)
+        self.assertRegex(main, r'if \[ -n "\$quiet" \]; then')
+        self.assertIn('then quiet=1', main)
 
 
 class Checker(unittest.TestCase):

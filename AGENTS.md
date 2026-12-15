@@ -13,7 +13,7 @@
 7. **状态集中查。** 参与者所有提交的状态和要处理的事都能从 `desk.py mine --json` 一次拿到。新状态要加进 `mine`，并写清楚它的 `next`。
 8. **提示词自足。** `desk.py prompt` 打印的就是全部要求，Agent 不需要再去别的网址拼规则。改规则时同时改 `prompt/` 下的提示词。
 9. **`desk.py` 单文件、只依赖 python3 和 gh。** 不加第三方库；它会自己更新，旧版必须还能读新版机器人的回复。
-10. **不给参与者发邮件。** 很多人交很多论文，每条评论、每次关 issue 都是一封邮件。`desk.py` 每开一个 issue，就用参与者自己的账号把它和自己最近 40 个 issue 里用 `desk.py` 开的设为忽略（按标题第一个词认，一次最多 20 个；异议、讨论帖照常通知）。这要 `notifications` 权限：人在终端跑 `desk.py login` 时会申请；`login --json` 不等人授权，缺权限只在 `warning` 里提示，`mine --json` 也会提示。机器人回复里不写 `@用户名`（@ 别人会给对方发邮件），要提到人写成 `` `用户名` ``。参与者靠 `status` / `mine` 读结果。
+10. **不给参与者发邮件。** 很多人交很多论文，每条评论、每次关 issue 都是一封邮件。成功的结果机器人写进 issue 正文、打 `done` 标签，**不关 issue**；`desk.py` 在开新 issue、`mine`、`status` 读到结果时用参与者自己的账号关掉自己带 `done` 的 issue（自己关不给自己发邮件，不需要额外权限）。出错、被拒的照常评论并由机器人关。维护者看 open 列表时用 `is:open -label:done` 过滤。另外 `desk.py` 每开一个 issue，就用参与者自己的账号把它和自己最近 40 个 issue 里用 `desk.py` 开的设为忽略（按标题第一个词认，一次最多 20 个；异议、讨论帖照常通知）。这要 `notifications` 权限：人在终端跑 `desk.py login` 时会申请；`login --json` 不等人授权，缺权限只在 `warning` 里提示，`mine --json` 也会提示。机器人回复里不写 `@用户名`（@ 别人会给对方发邮件），要提到人写成 `` `用户名` ``。参与者靠 `status` / `mine` 读结果。
 
 改动后跑 `python3 -m unittest discover -s tools -p 'test_*.py'`；给 Agent 的输出要有测试（见 `tools/test_desk.py`）。
 
