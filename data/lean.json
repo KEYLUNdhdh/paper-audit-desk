@@ -96812,7 +96812,7 @@
    "ai_hunt": {
     "tries": 1
    },
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -96821,6 +96821,35 @@
     "errors": [
      "不调模型的自动等价没证出，等参与者交 equiv"
     ]
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "Corollary 3.2 (label cor4, eq. (10)) asserts q_1(G) ≥ (2ω−1+√(4ω²−12ω+17))/2 for every connected G with ω ≥ 3, but for G = K_3 (ω = 3) q_1 = 4 while the bound is (5+√17)/2 ≈ 4.56, as the Lean refutation shows; the same failure occurs for every complete graph K_n, since √(4n²−12n+17) > 2n−3. The slip is a missing hypothesis: the proof compares q_1(Ki_{n,ω}) with q_1(Ki_{ω+1,ω}), which presupposes n ≥ ω+1 (consistent with the stated equality case G = Ki_{n,n−1}, ω = n−1), so adding ω ≤ n−1 repairs the corollary exactly on the non-complete graphs it was meant for. This is a side corollary in Section 3 ('Further Results') depending on Theorem 3.1, not on Theorem 1.3; the main Theorem 1.3 (the sharp upper bound) and its proof via Lemmas 2.1–2.3 and Corollary 2.4 are untouched, as are the conjec",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Graph: K3, adjacency=[[0, 1, 1], [1, 0, 1], [1, 1, 0]]\nsimple=True, connected=True, clique number omega=3 (>=3)\nQ = D+A = [[2, 1, 1], [1, 2, 1], [1, 1, 2]]\nQ*(1,1,1) = [4, 4, 4] = 4*(1,1,1), so eigenvalue 4 is attained: True\n4*||x||^2 - x^T Q x = (x0-x1)^2+(x0-x2)^2+(x1-x2)^2 >= 0, identity checked exactly: True\nHence signless Laplacian spectral radius q1(G) = 4 exactly.\nPrinted Corollary bound: (2*omega-1+sqrt(4*omega^2-12*omega+17))/2 = (5+sqrt(17))/2\nComparison without floats: bound > q1 iff sqrt(17) > 3 iff 17 > 9; this holds: True\nThus q1(G)=4 violates the claimed q1(G) >= (5+sqrt(17))/2 for omega=3.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Counterexample instance from the Lean refutation: G = K3, n = 3, omega = 3\nn = 3\nadj = [[1 if u != v else 0 for v in range(n)] for u in range(n)]\n\n# Simple graph: no loops and symmetric adjacency\nsimple = all(adj[u][u] == 0 for u in range(n)) and \\\n         all(adj[u][v] == adj[v][u] for u in range(n) for v in range(n))\n\n# Connectedness by BFS from vertex 0\nseen = {0}\nstack = [0]\nwhile stack:\n    u = stack.pop()\n    for v in range(n):\n        if adj[u][v] and v not in seen:\n            seen.add(v)\n            stack.append(v)\nconnected = (seen == set(range(n)))\n\n# Clique number by brute force over all subsets\nomega = 0\nfor mask in range(1 << n):\n    verts = [u for u in range(n) if mask & (1 << u)]\n    if all(u == v or adj[u][v] for u in verts for v in verts):\n        omega = max(omega, len(verts))\n\n# Paper definition: Q = D + A, using exact fractions\nQ = [[Fraction(sum(adj[u]) if u == v else 0) + Fraction(adj[u][v])\n      for v in range(n)] for u in range(n)]\n\n# Eigenvector (1,1,1) with eigenvalue 4\none = [Fraction(1)] * n\nQone = [sum(Q[u][v] * one[v] for v in range(n)) for u in range(n)]\neig_ok = all(Qone[u] == 4 * one[u] for u in range(n))\n\n# Maximality of 4 exactly:\n# 4||x||^2 - x^T Q x = (x0-x1)^2 + (x0-x2)^2 + (x1-x2)^2 >= 0\ndef quad_coeffs(M):\n    c = {}\n    for i in range(n):\n        for j in range(n):\n            key = (min(i, j), max(i, j))\n            c[key] = c.get(key, Fraction(0)) + M[i][j]\n    return c\n\nM4minusQ = [[(Fraction(4) if u == v else Fraction(0)) - Q[u][v]\n             for v in range(n)] for u in range(n)]\nS = [[Fraction(0)] * n for _ in range(n)]\nfor i, j in [(0, 1), (0, 2), (1, 2)]:\n    S[i][i] += 1\n    S[j][j] += 1\n    S[i][j] -= 1\n    S[j][i] -= 1\nidentity_ok = (quad_coeffs(M4minusQ) == quad_coeffs(S))\n\nq1 = Fraction(4)  # attained at (1,1,1) and maximal by the identity above\n\n# Printed Corollary 3.2 bound for omega=3:\n# (2*omega-1 + sqrt(4*omega^2-12*omega+17))/2 = (5+sqrt(17))/2\nw = omega\ndisc = 4 * w * w - 12 * w + 17          # 17, exact integer\nthreshold = 2 * q1 - (2 * w - 1)       # bound > q1 iff sqrt(disc) > threshold\n# threshold = 3 >= 0, so this is equivalent to disc > threshold^2, i.e. 17 > 9\nif threshold < 0:\n    bound_gt_q1 = True\nelse:\n    bound_gt_q1 = Fraction(disc) > threshold * threshold\n\nprint(f\"Graph: K{n}, adjacency={adj}\")\nprint(f\"simple={simple}, connected={connected}, clique number omega={omega} (>=3)\")\nprint(f\"Q = D+A = {[[int(x) for x in row] for row in Q]}\")\nprint(f\"Q*(1,1,1) = {[int(x) for x in Qone]} = 4*(1,1,1), so eigenvalue 4 is attained: {eig_ok}\")\nprint(f\"4*||x||^2 - x^T Q x = (x0-x1)^2+(x0-x2)^2+(x1-x2)^2 >= 0, identity checked exactly: {identity_ok}\")\nprint(f\"Hence signless Laplacian spectral radius q1(G) = {q1} exactly.\")\nprint(f\"Printed Corollary bound: (2*omega-1+sqrt(4*omega^2-12*omega+17))/2 = (5+sqrt({disc}))/2\")\nprint(f\"Comparison without floats: bound > q1 iff sqrt({disc}) > {threshold} iff {disc} > {threshold*threshold}; this holds: {bound_gt_q1}\")\nprint(\"Thus q1(G)=4 violates the claimed q1(G) >= (5+sqrt(17))/2 for omega=3.\")\n\nif simple and connected and omega == 3 and eig_ok and identity_ok and bound_gt_q1:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T08:46:47Z",
+    "passed": true,
+    "publish_at": "2026-12-15T08:46:47Z"
    }
   },
   "A1726.claim_1": {
