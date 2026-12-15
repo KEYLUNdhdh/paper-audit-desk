@@ -97975,6 +97975,24 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A4042": {
+   "id": "A4042",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "issue": 4042,
+   "at": "2026-12-15T12:35:46Z",
+   "version": "v4",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.1-sol",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -778945,6 +778963,36 @@
    "reports": [],
    "result": null,
    "open": "证明需要论文 Section 6 的 domino shuffling 双射（或 Section 3 的 ASM 加权和加 MRR 的 ASM 计数），本文件没有形式化这些双射；已用穷举脚本对 n=0..4 数值验证（铺法数 1,2,8,64,1024 与公式一致，竖直块分布也等于二项式系数），没有找到反例。"
+  },
+  "A4042.claim_1": {
+   "id": "A4042.claim_1",
+   "form": "A4042",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Theorem 4",
+   "original": "\\begin{theorem}\n\t\\label{thm:failure} \n\tWe artificially construct a strongly convex and smooth distributed optimization problem.\n\tWith full batch size, $E>1$, and any {\\it fixed} step size, \\texttt{FedAvg} will converge to sub-optimal points. Specifically, let $\\tilde{\\w}^*$ be the solution produced by \\texttt{FedAvg} with a small enough and constant $\\eta$, and $\\w^*$ the optimal solution. Then we have \n\t\\[ \\|\\tilde{\\w}^* - \\w^* \\|_2 = \\Omega (  (E-1)\\eta ) \\cdot \\| \\w^* \\|_2. \\]\n\twhere we hide some problem dependent constants.\n\\end{theorem}",
+   "plain": "There exists a fixed smooth strongly convex distributed problem P with positive dimension, more than one device, and nonzero optimum, and a constant c > 0 depending only on this fixed problem P, uniform over all E > 1. For every integer E > 1 there exists eta0 > 0 (which may depend on E) such that every constant step size 0 < eta < eta0 makes full-batch FedAvg converge from every initialization to a limit whose distance from the optimum is at least c * (E - 1) * eta * norm(P.optimum).",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 4042,
+    "at": "2026-12-15T12:35:46Z",
+    "module": "Audit.A4042",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
   }
  }
 }
