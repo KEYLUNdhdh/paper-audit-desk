@@ -92888,6 +92888,18 @@
     "tries": 2,
     "holds": true,
     "errors": []
+   },
+   "open": "已按模块精确递归计算验证 Z 分解在 (1,1,1),(1,1,2),(1,2,1),(2,1,1),(2,1,2),(2,2,1) 成立，无反例；但 Lean 中 zPoly 经由 noncomputable flatsFinset、matroidRankFun 与 klPolyAux 定义，即使 catalanMatroid 1 1 1 的 coeff 0 用 decide 也卡在 Classical.propDecidable 无法求值（test_z19_eval.lean）。一般证明需要把 Z 多项式桥接到可判定有限数据，证其 valuative 性与直和可乘性，并使用 Catalan valuative 分解（claim_2），且依赖 KL 基础设施（claim_14/18 已 stuck）；本轮无法形成无 sorry 的完整证明。",
+   "stuck": {
+    "user": "wzhyhxn",
+    "issue": 3849,
+    "at": "2026-12-15T02:33:38Z",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
    }
   },
   "A1640.claim_20": {
