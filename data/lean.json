@@ -97155,6 +97155,83 @@
     "harness_version": "unknown",
     "effort": "max"
    }
+  },
+  "A4030": {
+   "id": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "issue": 4030,
+   "at": "2026-12-15T12:04:47Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "§1, displayed definition of V_{b,k}, last product",
+     "why": "末行只绑定 i₁,…,iₘ，乘积却写到 X_{i_k}。当 m<k 时 i_k 无定义，不能忠实生成该簇。第 5 节独立写明的对称方程组使用到 i_m，已另作完整形式化。"
+    },
+    {
+     "label": "Abstract and §1, NP-completeness of the subset sum problem",
+     "why": "给定有限域、子集与目标的数学判定条件已形式化。文中未选定输入编码、域随输入变化的表示、k 属输入还是枚举以及归约的机器模型。仅把有限集合的存在命题标成 NP 完全无法表达原计算复杂性结论。"
+    },
+    {
+     "label": "§1, applicability of the Weil bound",
+     "why": "只说在 D 为全域且 m 较小时有些情形可用 Weil 界。未说明 m 范围、哪一种簇、非奇异条件或实际不等式，不能确定量词和界。"
+    },
+    {
+     "label": "§4, Lemma 4.2, equation (4.2)",
+     "why": "最内层 R¹_j 的 j 仅在另一处局部求和中出现，在此无绑定。v 的参数用 c−1 重求和却又将剩余系数配给 a₂，省略号无法确定逐项配对。任意指定 j 或改求和层数都会补写原式。式 (4.3)、(4.4) 与 c=3 展开均单独处理。"
+    },
+    {
+     "label": "§4, equation (4.6)",
+     "why": "求和绑定 j，两个上标中的 ip 却含未绑定的 i。原文未指明 i 和 j 的关系。不能把 i 任意全称化或改成 j 来提交。即使取 i=j，k=1、p=3、q=9、c=3 时和为空，末项为 +3 而实际 R³ 为 −3。辅助定理分别核验这两种读法，并由 (4.1) 按 p 分块证明末项带 −(−1)^⌊k/p⌋ 的公式。"
+    },
+    {
+     "label": "§4, coefficient of the trinomial power",
+     "why": "上标 2n−1−3i 中的 i 未绑定，求和使用 j。即使令 i=j，按文首对任意实上标采用下降阶乘的定义，n=1 时求和为 0 而实际系数为 1。另附两种读法的反例和带 3j≤n 截断的正确系数恒等式，未将截断补入原式。"
+    },
+    {
+     "label": "§4, no fixed sum of hypergeometric terms for the printed sum",
+     "why": "所指和式含未绑定的 i，且与其声称代表的中心三项式系数不一致。取 i 独立或改作 j 都不能同时满足这两种描述。辅助证明给出这两种读法下的固定项数表示，其中 i=j 时由三步有限差分证明和恒为 0。这些结果没有断言实际中心三项式系数可如此表示。"
+    },
+    {
+     "label": "§4, computational difficulty of Sᶜ and closed forms for Rᶜ after (4.6)",
+     "why": "从子集和困难性及另一求和的类比作的判断，未指定输入变量、哪些参数保持固定、归约或允许的闭式类别。特别是 q,p,c 固定和作为变量时函数族不同，无法确定一个统一命题。印刷的另一求和的系数和超几何项断言已单列。"
+    },
+    {
+     "label": "§4, unnumbered formula with Mᶜ immediately before (4.8)",
+     "why": "该处 q>p，符号 M_k^c 未定义。随后 (4.10) 只在 q=p 时引入有界的整数 M。直接把前式中的 M 换为 S 需要改动原文，使用 S 的 (4.3) 和下方 (4.8) 已分别处理。"
+    },
+    {
+     "label": "§4, final remark on improving (4.8) using rank",
+     "why": "给出 I 的定义、项数界和独立时为空，但没有给出秩条件到改进误差界的函数或常数，也没有指明改善量。可确定的 I 的各项断言已形式化。"
+    },
+    {
+     "label": "§5, speed of computing the interpolation polynomial",
+     "why": "未给有限域的计算模型、操作计费方式、输入长度及所谓快速的具体界。唯一性、线性插值可解性和显式公式均已形式化。"
+    },
+    {
+     "label": "§5, maximum likelihood decoding complexity and the Cheng–Wan comparison",
+     "why": "一般 D 的 NP 完全性、标准 D 与离散对数的困难性比较未明确判定阈值、编码、参数族和归约类型。原文还混用求距离值与判定形式，无法从给定记号确定唯一的复杂性命题。距离和最值存在性已直接处理。"
+    },
+    {
+     "label": "§5, complexity remark for d(u)=k+1 and p>2",
+     "why": "非深洞与相应子集和存在的等价已经证明。复杂性句未指明是深洞还是其补问题、是否把 k 当输入及有限域编码，不能靠数学等价直接把 NP 完全性当作一个 Lean 前提。"
+    },
+    {
+     "label": "§5, final sentence about sufficient conditions on k",
+     "why": "只称给定 q,n 可推得 k 的充分条件，没有写出这些条件。前一句固定 q−n 的渐近全称断言已给出任意大素数上的反例。"
+    },
+    {
+     "label": "Lemma 3.1, negative integer m outside the domain of the printed binomial coefficient",
+     "why": "原文说 k,m 是整数，但在 Notations 只定义了非负整数下标的二项式。m<0 时右端没有定义，也没有给出怎样延拓，不能唯一陈述。定义域内的全部 m 见 claim_25。额外采用负下标为零的约定时见 prove_proofStep3922_25。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -761914,6 +761991,2498 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A4030.claim_1": {
+   "id": "A4030.claim_1",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§2, ordered and unordered solutions, (2.1)",
+   "original": "When $D$ equals $q-1$, it suffices to consider $N(k,b,{\\bf F}_q^*)$ by a simple linear substitution. Let $M(k,b,D)$ denote the number of ordered tuples $(x_1,x_2,\\cdots, x_k)$ satisfying equation (1.1). Then M(k,b,D)=k!N(k,b,D) is the number of solutions of the equation {x_1+\\cdots +x_k =b, x_i\\in D, x_i\\not= x_j ~(i\\not=j).}",
+   "plain": "numS 为解集的基数。将有序解表示为符合条件的无序子集及其从 Fin k 出发的双射编号，遍历全部编号。每个 k 元子集的编号恰有 k! 个。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_2": {
+   "id": "A4030.claim_2",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.1",
+   "original": "For $b\\neq 0$ and $D$ being ${\\bf F}_q$ or ${\\bf F}_q^*$, we have $M(k,b, D)=M(k,1,D)$.",
+   "plain": "任取有限域、非零目标 b，D 为全域或非零元全体。以乘 b 的双射把目标 1 的解送到目标 b，反向即作者采用的乘 b⁻¹。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_4": {
+   "id": "A4030.claim_4",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.2, (2.2)–(2.5)",
+   "original": "M(k,1,{\\bf F}_q)=M(k,1,{\\bf F}_q^{*})+k M(k-1,1,{\\bf F}_q^{*}), M(k,0,{\\bf F}_q)=M(k,0,{\\bf F}_q^{*})+k M(k-1,0,{\\bf F}_q^{*}), (q)_k=(q-1)M(k,1,{\\bf F}_q)+M(k,0,{\\bf F}_q), (q-1)_k=(q-1)M(k,1,{\\bf F}_q^{*})+M(k,0,{\\bf F}_q^{*}).",
+   "plain": "对 1≤k≤q 同时证明 b=1 和 b=0 的递推及两条有序排列总数公式。descFactorial 表示原文的下降阶乘，k=q 时非零集不够取，贡献为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_5": {
+   "id": "A4030.claim_5",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.3",
+   "original": "If $p\\nmid k $, we have $M(k,b,{\\bf F}_q)=M(k,0,{\\bf F}_q)$ for all $b\\in {\\bf F}_q$ and hence M(k,b, {\\bf F}_q) =\\frac{1}{q}(q)_k. If $p\\mid k $, we have $M(k,b,{\\bf F}_q)=qM(k-1,b,{\\bf F}_q^{*})$ for all $b\\in {\\bf F}_q$.",
+   "plain": "分 p 是否整除 k。若不整除，平移使目标变成零，故每个目标等分所有排列。若整除，在解中标出首元素 x，再将其他元素减去 x。和仍为 b，其他元素互异非零，逆平移复原，故有 q 倍关系。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_6": {
+   "id": "A4030.claim_6",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§2, (2.7)",
+   "original": "sufficient to know $M(k,0,{\\bf F}_q^{*})$. Define for $k>0$, d_k=M(k,1,{\\bf F}_q^{*})-M(k,0,{\\bf F}_q^{*}). Then by (\\ref{2.5}) we have q M(k,0,{\\bf F}_q^{*})=(q-1)_{k}-(q-1)d_k.",
+   "plain": "d_k 是非零元素中目标 1 与目标 0 的有序解数之差。对正 k 在 (2.5) 中代入该差，得到 q 倍目标零解数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_7": {
+   "id": "A4030.claim_7",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.4",
+   "original": "If $d_k$ is defined as above, then d_{k}=\\left\\{ -1, \\hbox{$k=0$}; \\ 1, \\hbox{$k=1$}; -kd_{k-1}, \\hbox{$p\\nmid k $, \\ $2\\leq k\\leq q-1$ }; (q-k)d_{k-1}, \\hbox{$p\\mid k$,\\ $2\\leq k\\leq q-1$ }. \\right.",
+   "plain": "初值 d₀=−1、d₁=1，继而对 2≤k≤q−1 按 p 是否整除 k 作两种递推，差值在整数中计算。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_8": {
+   "id": "A4030.claim_8",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.5",
+   "original": "d_k=-(-1)^{k+\\lfloor k/p\\rfloor}k!{q/p-1\\choose \\lfloor k/p\\rfloor}.",
+   "plain": "对包括 0 在内的全部 k≤q−1，给出 d_k 的阶乘与二项系数闭式。每过一个 p 的倍数用二项式相邻项之比更新，其他位置仅改变符号并乘 k。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_9": {
+   "id": "A4030.claim_9",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.2 proof, the two formulas for M",
+   "original": "M(k,b,{\\bf F}_q^{*})=\\frac {(q-1)_k - v(b)d_k}{q}; M(k,b,{\\bf F}_q)=\\frac {(q)_k- v(b)(d_k+kd_{k-1})}{q}. If $b=0$, by (\\ref{2.7}), we obtain qM(k,0, {\\bf F}_q^*) = (q-1)_k -(q-1)d_k.",
+   "plain": "两条有序解公式保留 v(b) 及 d_k 的符号，按 q 倍等价式写出。有限域基数为正，乘去分母没有损失。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_10": {
+   "id": "A4030.claim_10",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.2, nonzero elements",
+   "original": "Define $v(b)=-1$ if $b\\neq 0$, and $v(b)=q-1$ if $b=0$. Then N(k,b, {\\bf F}_q^*) = {1\\over q}{q-1\\choose k} + (-1)^{k +\\lfloor k/p\\rfloor}{v(b)\\over q}{q/p -1 \\choose \\lfloor k/p\\rfloor }.",
+   "plain": "对任意 1≤k≤q−1 与 b，证明非零元中无序解的精确个数。两边乘 q，使用 d_k 的显式式子再消去非零 k!。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_11": {
+   "id": "A4030.claim_11",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.2, whole field",
+   "original": "Define $v(b)=-1$ if $b\\neq 0$, and $v(b)=q-1$ if $b=0$. Then … If $p\\nmid k$, then N(k,b, {\\bf F}_q) = {1\\over q}{q\\choose k}. If $p \\mid k$, then N(k, b, {\\bf F}_q) = {1\\over q}{q\\choose k} +(-1)^{k +{k\\over p}}{v(b)\\over q}{q/p\\choose k/p}.",
+   "plain": "全域情形 1≤k≤q。保留 p∤k 与 p∣k 两个分支，后者的上标是 q/p。两式都乘以严格为正的 q。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_12": {
+   "id": "A4030.claim_12",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.1, first bound",
+   "original": "Let $p<q$, that is, ${\\bf F}_q$ is not a prime field. Let $D\\subseteq {\\bf F}_q$ be a subset of cardinality $n$. For any $1\\leq k \\leq n \\leq q-2$, any $b\\in {\\bf F}_q$, we have the inequality \\bigg |N(k,b,D)-\\frac 1 q {n \\choose k} \\bigg | \\leq \\frac{q-p}q{k+q-n-2\\choose q-n-2}{q/p-1 \\choose \\lfloor k/p\\rfloor}.",
+   "plain": "原不等式两边乘正整数 q，保留任意子集、所有目标、全部 1≤k≤n≤q−2 和上标 q/p−1。取九元域去掉 0 与 1，k=1、b=0，解数为 0，原界要求 7≤6。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_13": {
+   "id": "A4030.claim_13",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.6, unimodality on the nonzero domain",
+   "original": "A sequence $\\{ a_0,a_1,\\cdots,a_n\\}$ is \\textbf{unimodal} if there exits index $k$ with $0 \\leq k\\leq n$ such that a_0\\leq a_1\\leq \\cdots a_{k-1}\\leq a_k \\geq a_{k+1} \\cdots\\geq a_n. … For any $b\\in {\\bf F}_q$, both the sequence $N(k,b,{\\bf F}_q)$ ($1\\leq k\\leq q$) and the sequence $N(k,b,{\\bf F}_q^{*})$ ($1\\leq k\\leq q-1$) are unimodal and symmetric.",
+   "plain": "序列按下标 1 到 q−1 检查先不减后不增。取五元域 b=0，第 2、3、4 项为 2、0、1，不能单峰。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_15": {
+   "id": "A4030.claim_15",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.7 proof, deleting one point",
+   "original": "For any $a\\in {\\bf F}_q$ we have $N(k,b,{\\bf F}_q\\backslash{\\{a\\}}) =N(k,b-ka,{\\bf F}_q^*)$. Thus it is sufficient",
+   "plain": "对所有允许的 k、目标 b 与删去的元素 a，平移 −a 将目标换为 b−ka，并把取值集合送到非零元全体。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_16": {
+   "id": "A4030.claim_16",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.7",
+   "original": "Let $|D|=q-1>4$. If $p$ is an odd prime then for $1<k<q-2$ the equation $(1.1)$ always has a solution. If $p=2$, then for $2<k<q-3$ the equation $(1.1)$ always has a solution.",
+   "plain": "任意少一个元素且大小大于 4 的集合。保持奇素数与 p=2 两个严格开区间，并要求对每个 b 都有解。沿用原文的精确计数、Vandermonde 和取补集，直接证区间内部为正，绕开推论 2.6 中不成立的单峰性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_17": {
+   "id": "A4030.claim_17",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.8",
+   "original": "Let $D={\\bf F}_q$. If $p$ is an odd prime then the equation $(1.1)$ always has a solution if and only if $0<k<q$. If $p=2$, then for $2<k<q-2$ the equation (1.1) always has a solution.",
+   "plain": "全域时按 always 解释为对每个 b 都有解。奇特征保留充要条件，特征 2 保留充分条件。用推论 2.7 和全域公式，必要性由空集或取完全集时不可能覆盖所有目标给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_18": {
+   "id": "A4030.claim_18",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.7 proof, odd characteristic at k=2",
+   "original": "When $p$ is odd and $k=2$, we have $N(2,0,{\\bf F}_q^*)=\\frac 1 q({q-1 \\choose 2}+(q-1))=\\frac {q-1}2>0$, and $N(2,1,{\\bf F}_q^*)=\\frac 1 q({q-1 \\choose 2}-1)=\\frac {q-3}2>0$ from Theorem \\ref{thm1.2}.",
+   "plain": "在 q−1>4 及 p 奇的条件下，同时验证两个精确数值、从二项式公式得出的中间值和严格正性。等式已清除正分母。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_19": {
+   "id": "A4030.claim_19",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.7 proof, characteristic two at k=3",
+   "original": "Similarly, when $p=2$ and $k=3$ we have $N(3,0,{\\bf F}_q^*)= \\frac 1 q({q-1 \\choose 3}+(q-1)(\\frac q 2-1))=\\frac {(q-1)(q-2)} 6>0$ and $N(3,1,{\\bf F}_q^*)=\\frac 1 q({q-1 \\choose 3}-(\\frac q 2-1))=\\frac {(q-2)(q-4)} 6>0$. By the unimodality and symmetry we complete the proof.",
+   "plain": "对每个特征 2 且 q−1>4 的有限域，给出 k=3、目标为 0 和 1 的解数的两个等价表达及正性。此时 2 整除 q，q/2 为整数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_25": {
+   "id": "A4030.claim_25",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 3.1, sum over the defined lower indices in Notations",
+   "original": "{\\bf Notations}. For $x\\in\\mathbb{R}$, let $(x)_0=1$ and $(x)_k=x (x-1) \\cdots (x-k+1)$ for $k\\in $ $\\mathbb{Z^+}=\\{1,2,3,\\cdots\\} $. For $k\\in \\mathbb{N}=\\{0,1,2,\\cdots\\}$ define the binomial coefficient ${x \\choose k}=\\frac {(x)_k}{k!}$. For a real number $a$ we denote … Let $k,m$ be integers. Then we have \\sum_{k\\leq m}(-1)^k{r \\choose k } =(-1)^m{r-1 \\choose m}. … It follows by comparing the coefficients of $x^m$ in both sides of $(1-x)^{-1}(1-x)^r=(1-x)^{r-1}$.",
+   "plain": "按 Notations，二项式下标只在非负整数上有定义。k 是遍历所有 k≤m 的整数哑变量，限制到本文定义域。r 是任意实数。负整数 m 的右端没有定义，单列说明，不把它设为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_26": {
+   "id": "A4030.claim_26",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 3.2, including (3.1)",
+   "original": "Let $<k>_p$ be the least non-negative residue of $k$ modulo $p$. For any positive integers $a,k$, we have \\sum_{j=0}^{k}-(-1)^{\\lfloor j/p\\rfloor}{a\\choose \\lfloor j/p\\rfloor}= -p(-1)^{\\lfloor k/p\\rfloor} {a-1\\choose \\lfloor k/p\\rfloor} +(p-1-<k>_p)(-1)^{\\lfloor k/p\\rfloor}{a\\choose \\lfloor k/p\\rfloor}, and thus \\sum_{j=0}^{k}-(-1)^{\\lfloor j/p\\rfloor}{a \\choose \\lfloor j/p\\rfloor} \\leq p{a\\choose \\lfloor k/p\\rfloor}.",
+   "plain": "对特征素数 p 和全部正整数 a、k，按余数类分组，用交替二项式公式求和并证明原文的单边上界。k%p 是最小非负剩余。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_27": {
+   "id": "A4030.claim_27",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 3.3, definition of R¹ and (3.2)",
+   "original": "Let $R^1_k=(-1)^k\\frac {d_k}{k!}=-(-1)^{\\lfloor k/p\\rfloor}{q/p-1\\choose \\lfloor k/p\\rfloor}$. Let $<k>_p$ denote the least non-negative residue of $k$ modulo $p$. Define $R^{2}_k=\\sum_{j=0}^{k}R^{1}_j$. Then we have R^2_{k}=-p(-1)^{ \\lfloor k/p\\rfloor}{q/p-2\\choose \\lfloor k/p\\rfloor} +(p-1-<k>_p)(-1)^{\\lfloor k/p\\rfloor}{q/p-1\\choose \\lfloor k/p\\rfloor}.",
+   "plain": "对 0≤k≤q−1 先核对 R¹ 与 d_k 的关系，再证明 R² 的展开式。q=p 时 q/p−2 为 −1，故使用整数上标的广义二项式，保留其符号。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_28": {
+   "id": "A4030.claim_28",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 3.3, (3.3) and extension",
+   "original": "Moreover, let $b\\in {\\bf F}_p$. Define $\\delta_{b,k}=1$ if $<b>_p$ is greater than $<k>_p$ and $\\delta_{b,k}=0$ otherwise. Then we have S(k,b):=\\sum_{{0\\leq i\\leq k} \\atop {i\\equiv b(\\mod p)}} R^1_{i} =-(-1)^{\\lfloor k/p\\rfloor} {q/p-2\\choose \\lfloor k/p \\rfloor} +\\delta_{b,k}(-1)^{\\lfloor k/p\\rfloor}{q/p-1\\choose \\lfloor k/p\\rfloor}. … We extend the equation (\\ref{3.3}) by defining … $S(k,b)=0$ for $b\\not \\in{\\bf F}_p$ and any integer $k$.",
+   "plain": "任取自然数 k。素子域内用 r=0,…,p−1 逐一表示 b，按 k%p<r 决定修正项。子域外的和为零。不再限制 k≤q−1，负上标的二项式系数使用整数广义二项式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_29": {
+   "id": "A4030.claim_29",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§3, asserted upper bound following (3.3)",
+   "original": "We extend the equation (\\ref{3.3}) by defining $S(k,b)=0$ for $b\\not \\in{\\bf F}_p$ and any integer $k$. Note that $S(k,b)\\leq {q/p-2 \\choose \\lfloor k/p \\rfloor}$.",
+   "plain": "k 取所有整数，S 由 0≤i≤k 的和定义，负 k 为空和。下标用向下取整的整数除法。文首只定义非负下标的二项式，这里负下标按零延拓。反例完全在原定义域内，八元域中 p=2、k=4、b=1 给出 S=−1+3=2，右端 C(2,2)=1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "refute_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_30": {
+   "id": "A4030.claim_30",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§3, convention for k=0",
+   "original": "One checks that the above equation holds if we define $N(0,b,D)$ to be $1$ if and only if $b=0$ for a nonempty set $D$. Noting that $a_1=0$",
+   "plain": "任意非空 D 只有一个零元子集，它的和为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_31": {
+   "id": "A4030.claim_31",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.3, reduction to deletion of 0 and 1",
+   "original": "When $q-n=2$, note that we can always take $D={\\bf F}_q\\backslash{\\{0, 1\\}}$. … In the following theorem, we give the accurate formula for $N(k,b,D)$ when $D={\\bf F}_q\\backslash{\\{a_1,a_2\\}}$ and first note that we can always assume $a_1=0$ and $a_2=1$ by a linear substitution.",
+   "plain": "删去不同的 x,y 后，对每个元素作 z↦(z−x)/(y−x) 的双射；目标和同步变为 (b−kx)/(y−x)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_32": {
+   "id": "A4030.claim_32",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.3, inclusion–exclusion",
+   "original": "Using the simple inclusion-exclusion sieving method by considering whether $a_2$ appears in the solution of equation (1.1) we have N(k,b,{\\bf F}_q\\backslash{\\{a_1,a_2\\}}) =N(k,b,{\\bf F}_q\\backslash{\\{a_1\\}})-N(k-1,b-a_2,{\\bf F}_q\\backslash{\\{a_1,a_2\\}}) =N(k,b,{\\bf F}_q\\backslash{\\{a_1\\}})-(N(k-1,b-a_2,{\\bf F}_q\\backslash{\\{a_1\\}}) -N(k-2,b-2a_2,{\\bf F}_q\\backslash{\\{a_1,a_2\\}})) \\cdots \\cdots =\\sum_{i=0}^{k-1}(-1)^iN(k-i,b-ia_2,{\\bf F}_q\\backslash{\\{a_1\\}}) +(-1)^{k}N(0,b-ka_2,{\\bf F}_q\\backslash{\\{a_1,a_2\\}}). One checks that the above equation holds if we define $N(0,b,D)$ to be $1$ if and only if $b=0$ for a nonempty set $D$. Noting that $a_1=0$ we have N(k,b,{\\bf F}_q\\backslash{\\{a_1,a_2\\}})=\\sum_{i=0}^{k}(-1)^iN(k-i,b-ia_2,{\\bf F}_q^*).",
+   "plain": "在已归一化 a₁=0 的情形删去任意非零的 a₂。按是否出现 a₂ 分类并反复代入，一直展开到空集的项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_33": {
+   "id": "A4030.claim_33",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.3, equation (3.4), first sum",
+   "original": "The last equality follows from Lemma \\ref{lem 3.1}. Noting that $a_2=1$, and by the definition of $v(b)$ we have N(k,b,{\\bf F}_q\\backslash{\\{a_1,a_2\\}}) =\\frac 1 q {q-2 \\choose k} -\\frac 1q(-1)^k\\sum_{j=0}^{k}v(b-k+j)R^1_j",
+   "plain": "对任意阶 q>2 的有限域、所有自然数 k 和域元素 b，计算去掉 0、1 后和为 b 的 k 元子集数。两侧乘以 q。也核验 k=0 和 k 超出集合大小的情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_34": {
+   "id": "A4030.claim_34",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.3 and equation (3.5)",
+   "original": "Let $q>2$. Then we have N(k,b,{\\bf F}_q\\backslash{\\{0, 1\\}})=\\frac 1 q{q-2 \\choose k}+ \\frac 1q(-1)^k R^2_k-(-1)^kS(k,k-b), where $R^2_k,S(k,b)$ are defined as in (3.2) and (3.3). … =\\frac 1 q {q-2 \\choose k}+\\frac 1q (-1)^k R_k^2-(-1)^k\\cdot S(k,k-b).",
+   "plain": "q>2 时删 0、1，任意允许的 k,b，按 v 的特例分离 R² 与 S(k,k−b) 的贡献。与原文相同，两边整体乘 q。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_35": {
+   "id": "A4030.claim_35",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 3.4",
+   "original": "If $<k>_p=p-1$ and $b\\in{\\bf F}_p$, then we have N(k,b,{\\bf F}_q\\backslash{\\{0,1\\}})=\\frac 1q {q-2 \\choose k}+ (-1)^{k +\\lfloor k/p\\rfloor}\\frac {q-p}q{q/p-2\\choose \\lfloor k/p \\rfloor}.",
+   "plain": "余数为 p−1 且 b 属素子域时，δ 项消失。乘 q 消去分母。q=p 时用广义二项式表示上标 −1，这时下标为零且外因子为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_36": {
+   "id": "A4030.claim_36",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.1, binomial sum in the proof",
+   "original": "The last equality follows from the following simple binomial coefficient identity \\sum_{j\\leq k}{j+n\\choose n}={k+n+1\\choose n+1}.",
+   "plain": "任意非负整数 n,k 的曲棍球杆恒等式，右上标写成 k+n+1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_37": {
+   "id": "A4030.claim_37",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.1, equation (4.1)",
+   "original": "Let $R^1_k=-(-1)^{\\lfloor k/p\\rfloor}{q/p-1\\choose \\lfloor k/p\\rfloor}$. For $c>1$ if we define recursively that $R^{c}_k=\\sum_{j=0}^{k}R^{c-1}_j$, then we have R^{c}_k=-\\sum_{j=0}^{k}(-1)^{\\lfloor j/p \\rfloor }{k+c-2-j \\choose c-2}{q/p-1 \\choose \\lfloor j/p \\rfloor}.",
+   "plain": "R¹ 按原式定义，Rᶜ 对前一级求前缀和。对全部 c>1 及非负 k 证明其二项卷积表达式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_38": {
+   "id": "A4030.claim_38",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§4, complement reduction",
+   "original": "It is easy to check that when $k>\\frac{q-c}2$, we have N(k,b,D)=N(q-c-k,-b-\\sum_{i=1}^{c}{a_i}, D), where $D={\\bf F}_q\\backslash{\\{a_1,a_2,\\cdots,a_c\\}}$.",
+   "plain": "取补使求和目标变成全域元素和减去各删除点再减 b。这里删去至少两个点且 k 大于余集大小的一半，故能取非空子集时域的大小至少为三。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_40": {
+   "id": "A4030.claim_40",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.2 proof, final alternating sum",
+   "original": "Let $D={\\bf F}_q\\backslash{\\{a_1,a_2,\\cdots,a_c\\}}$ and $c\\geq 3$, where $a_1=0, a_2=1, a_3, \\cdots, a_c$ are distinct elements in the finite field ${\\bf F}_q$ of characteristic $p$. Define the integer … N(k,b,{\\bf F}_q\\backslash{\\{a_1,a_2,\\cdots,a_c\\}}) =N(k,b,{\\bf F}_q\\backslash{\\{a_1,a_2,\\cdots,a_{c-1}\\}}) … =\\sum_{i=0}^{k}(-1)^iN(k-i,b-ia_c,{\\bf F}_q\\backslash\\{ a_1,a_2\\cdots,a_{c-1}\\}).",
+   "plain": "第一步的减数应继续排除 a_c。按正确的分类递推得到原文最终交替和，适用于整个 1≤k≤q−c。列表 a::l 逆序列出 a_c,…,a₃。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_41": {
+   "id": "A4030.claim_41",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.3 proof, expansion of R",
+   "original": "By the definition of $R_k^c$ and the proof of Lemma \\ref{lem4.1} we have R_k^c=\\sum_{i_1=0}^k\\sum_{i_2=0}^{k-i_1} \\cdots \\sum_{i_{c-2}=0}^{k-i_1-\\cdots-i_{c-3}} R^2(k-\\sum_{j=1}^{c-2}i_{j}), where $R^2(k)=R_k^2$.",
+   "plain": "对任意 c≥3 展开 Rᶜ，每层从 0 求和至尚余的 k，最后一级为 R²。sweepS 同时携带一个在此和中不用的域变量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_41",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_42": {
+   "id": "A4030.claim_42",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.2, equation (4.3)",
+   "original": "Let $D={\\bf F}_q\\backslash{\\{a_1,a_2,\\cdots,a_c\\}}$ and $c\\geq 3$, where $a_1=0, a_2=1, a_3, \\cdots, a_c$ are distinct elements in the finite field ${\\bf F}_q$ of characteristic $p$. Define the integer valued function $v(b)=-1$ if $b\\neq 0$ and $v(b)=q-1$ if $b=0$. Then for any $b\\in {\\bf F}_q$, we have the formulas … N(k,b,D)-\\frac 1 q{q-c \\choose k} … =\\frac 1q(-1)^kR^c_k-(-1)^k \\cdot \\sum_{i_1=0}^k\\sum_{i_2=0}^{k-i_1} \\cdots \\sum_{i_{c-2}=0}^{k-i_1-\\cdots-i_{c-3}} S(k-\\sum_{j=1}^{c-2}i_{j} ,k-\\sum_{j=1}^{c-2}i_{j}-b+\\sum_{j=1}^{c-2}i_{j}a_{c+1-j}), where $R_k^c$ is defined by (\\ref{3.2}), and $S(k,b)$ is defined by (\\ref{3.3}).",
+   "plain": "设 l=[a_c,…,a₃]，删点 0,1 及 l。sCS 按原式逐层累减 k 和 b，最后调用 S(t,t−b′)。整体乘 q；对所有 k 而非仅半程证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_43": {
+   "id": "A4030.claim_43",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.2, equation (4.4)",
+   "original": "Let $D={\\bf F}_q\\backslash{\\{a_1,a_2,\\cdots,a_c\\}}$ and $c\\geq 3$, where $a_1=0, a_2=1, a_3, \\cdots, a_c$ are distinct elements in the finite field ${\\bf F}_q$ of characteristic $p$. Define the integer … Moreover, if $a_1=0$, and $b, a_2,\\cdots,a_c$ are linear independent over ${\\bf F}_p$, then we have N(k,b,D) = \\frac1q{q-c \\choose k}+\\frac1q(-1)^kR^c_k.",
+   "plain": "固定 a₁=0、a₂=1，列表 l 非空，1::l 是互异非零删点，b::1::l 在素子域上线性无关。按 (4.4) 乘 q 清除分母。由无关性排除相应目标后递推得到 Rᶜ。辅助证明 independentS 给出可以免除 a₂=1 归一化的推广。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_44": {
+   "id": "A4030.claim_44",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.2 proof and Theorem 1.1 proof, vanishing",
+   "original": "If $b, a_2=1, a_3 \\cdots, a_c$ are linear independent over ${\\bf F}_p$, then first note that $b\\not\\in{\\bf F}_p$. Thus, when $c=2$, by its extended definition we have $S(k,k-b)=0$ for any integer $k$. When $c>2$, since $b, a_2=1, a_3 \\cdots, a_c$ are independent, we know that $k-\\sum_{j=1}^{c-2}i_{j}-b+\\sum_{j=1}^{c-2}i_{j}a_{c+1-j} \\not\\in{\\bf F}_p$ for any index tuple $(i_1,i_2,\\cdots,i_{c-2})$ in the summation of (\\ref{4.3}). Thus this summation always vanishes for any $c$ and the proof is complete. … If $a_1=0$, and $b,a_2,\\cdots,a_c$ are linear independent over ${\\bf F}_p$, then $S_k^c=0$ for any $k$.",
+   "plain": "按 Sᶜ 的定义在 a₂=1 的坐标下表述。线性无关保证 b、k−b 和逐层减去其余删点线性组合所得的相应值避开素子域，故整个 Sᶜ 为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_45": {
+   "id": "A4030.claim_45",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Remark after Example 4.5, cardinality of I",
+   "original": "$R_k^c$. Let I=\\{[i_1,i_2,\\cdots,i_{c-2}], 0 \\leq i_t\\leq k-\\sum_{j=1}^{t-1}i_{j},1\\leq t \\leq c-2: b-\\sum_{j=1}^{c-2}i_{j}a_{c+1-j} \\in {\\bf F}_p\\}. Simple counting shows that $0 \\leq |I|\\leq {k+c-2\\choose c-2}.$ In the proof of (\\ref{4.8}) we use the upper bound $|I|\\leq {k+c-2\\choose c-2}$ and in the proof of (\\ref{4.4}) it is the special case $|I|=0$. We can",
+   "plain": "countIS 是按有序下标逐层相加的指示函数和，每组下标恰好计一次。上下界及线性无关时每组下标均不满足条件、总数为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_45",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_46": {
+   "id": "A4030.claim_46",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.3 proof, number of terms",
+   "original": "for any $b\\in{\\bf F}_q$ when $p<q$. Therefore (\\ref{4.5}) follows since both the two numbers of terms appear in the two summations of $R_k^c$ and $S_k^c$ are ${k+c-2\\choose c-2}$.",
+   "plain": "两重迭代和具有完全相同的下标域，令每个被加项为 1，所得总数正好为 C(k+c−2,c−2)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_47": {
+   "id": "A4030.claim_47",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.3, equation (4.5)",
+   "original": "Thus we may always assume that $k\\leq \\frac{q-c}2$. … Let $p<q$. Let S_k^c=\\sum_{i_1=0}^k\\sum_{i_2=0}^{k-i_1} \\cdots \\sum_{i_{c-2}=0}^{k-i_1-\\cdots-i_{c-3}} S(k-\\sum_{j=1}^{c-2}i_{j} ,k-\\sum_{j=1}^{c-2}i_{j}-b+\\sum_{j=1}^{c-2}i_{j}a_{c+1-j}). Then we have qS_k^c-R_k^c \\leq (q-p){k+c-2\\choose c-2}{q/p-1 \\choose \\lfloor k/p \\rfloor}.",
+   "plain": "承接本节取补后的半程范围。证明陈述的 qSᶜ−Rᶜ 单边上界，先由 (3.2)、(3.3) 算出每个余数类，再逐层求和并用二项系数在半程内的单调性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_49": {
+   "id": "A4030.claim_49",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1.1, equation (4.8)",
+   "original": "Thus we may always assume that $k\\leq \\frac{q-c}2$. … Let $D={\\bf F}_q\\backslash{\\{a_1,a_2,\\cdots,a_c\\}}$ and $c\\geq 3$, where $a_1=0, a_2=1, a_3, \\cdots, a_c$ are distinct elements in the finite field ${\\bf F}_q$ of characteristic $p$. … \\textbf{Proof of Theorem \\ref{thm1.1}} \\ When $q>p$ we rewrite (\\ref{4.3}) to be N(k,b,D) = \\frac1q{q-c \\choose k}+\\frac1q(-1)^k(R^c_k-qM^c_k). Applying (\\ref{4.5}) we obtain \\left |N(k,b,D)-\\frac 1 q {q-c \\choose k} \\right| \\leq \\frac {q-p} q{k+c-2 \\choose c-2}{q/p-2 \\choose \\lfloor k/p\\rfloor}.",
+   "plain": "按本节先取补集及 (4.3) 的条件，删 0、1 和非空列表 l，c=|l|+2，2k≤q−c。原样保留绝对值和上标 q/p−2，两边乘 q。原文直接援引 (4.5) 只给出单侧且上标不同，故沿用文中筛法与 (3.2)、(3.3)，补证双侧估计。先删第三点，合并最初两项，按 p 分块并单独估计中央块，再逐点递推。只删两点及取消半程限制的两种外推分别另附反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_49",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_50": {
+   "id": "A4030.claim_50",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1.1, prime field evaluations",
+   "original": "Thus we only need to verify the case $q=p$. When $q=p$, from Lemma \\ref{lem4.1} we have R^{c}_k=-\\sum_{j=0}^{k}{k+c-2-j \\choose c-2}=-{k+c-1 \\choose c-1}. And $S(k,b)$ equals $0$ or $-1$ by its definition given in Lemma \\ref{lem 3.5}.",
+   "plain": "q=p 时 k≤p−c<p，Rᶜ 的交替项同号，二项式累加给出封闭式，S 的值只有 0 或 −1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_50",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_51": {
+   "id": "A4030.claim_51",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1.1, equation (4.10)",
+   "original": "Thus from (\\ref{4.3}) we deduce that N(k,b,D)=\\frac{{p-c \\choose k}-(-1)^k{k+c-1 \\choose k} }{p}+(-1)^kM_k^c with $0\\leq M_k^c\\leq{k+c-2 \\choose k}$. Thus",
+   "plain": "任意大小 p−c 的子集和任意允许的 k,b，存在整数 M 满足等式和双边界。用删点递推构造，等式乘 p。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_52": {
+   "id": "A4030.claim_52",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.1, prime field bound",
+   "original": "Let $p<q$, that is, ${\\bf F}_q$ is not a prime field. Let $D\\subseteq {\\bf F}_q$ be a subset of cardinality $n$. For any $1\\leq k \\leq n \\leq q-2$, any $b\\in {\\bf F}_q$, we have the … When $q=p$, that is, ${\\bf F}_q$ is a prime field, we have \\bigg |N(k,b,D)-\\frac 1 q {n \\choose k}+\\frac{(-1)^k}q{k+q-n-1 \\choose q-n-1} \\bigg | \\leq {k+q-n-2\\choose q-n-2}. … \\left |N(k,b,D)-\\frac 1 q {q-c \\choose k}+\\frac{(-1)^k}q{k+c-1 \\choose c-1} \\right| \\leq {k+c-2\\choose c-2}. Note that $c=q-n$ and the proof is complete.",
+   "plain": "以 q=p 取代非素域条件并保留公共范围，n 为 D.card。整体乘 q，用 (4.10) 的非负误差项给出绝对值估计。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_52",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_53": {
+   "id": "A4030.claim_53",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§4, log concavity and unimodality",
+   "original": "Similarly, a sequence $a_0,a_1\\cdots,a_n$ of positive numbers is {\\bf log concave} if $\\log a_i$ is a concave function of $i$ which is to say that $(\\log a_{i-1} + \\log a_{i+1} )/2 \\leq \\log a_i$. Thus a sequence is log concave if $a_{i-1}a_{i+1}\\leq a_i^2$. … Since a log concave sequence must be unimodal, $\\{a_j\\}$ is unimodal on $j$. Then we have",
+   "plain": "对任意有限正实数列，将对数的中点不等式与相邻项乘积判据互相推出。再由严格下降往后传播，得到先不减后不增。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_53",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_54": {
+   "id": "A4030.claim_54",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.4 proof, alternating sum inequality",
+   "original": "Since a log concave sequence must be unimodal, $\\{a_j\\}$ is unimodal on $j$. Then we have … Thus (\\ref{4.7}) follows from the following simple inequality \\sum_{i=0}^k (-1)^i a_i\\leq \\max_{0\\leq i\\leq k}a_i, and the proof is complete.",
+   "plain": "对任意单峰正实数列，分峰顶两侧控制交替部分和。证明中给出更强的绝对值界以处理原公式的负号。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_54",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_55": {
+   "id": "A4030.claim_55",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.4 proof, first binomial factor",
+   "original": "It is easy to check that both the two sequences ${k+c-2-j\\choose c-2}$ and ${q/p-1\\choose \\lfloor j/p \\rfloor}$ are log concave on $j$. Thus the sequence $a_j={k+c-2-j\\choose c-2}{q/p-1 \\choose \\lfloor j/p \\rfloor}$ is",
+   "plain": "第一因子 C(k−j+c−2,c−2) 的对数凹性。用连续项的乘法恒等式比较比值，避免实数除法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_55",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_59": {
+   "id": "A4030.claim_59",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.4 proof, grouping by residue classes",
+   "original": "$j$. Thus the sequence $a_j={k+c-2-j\\choose c-2}{q/p-1 \\choose \\lfloor j/p \\rfloor}$ is … R_k^c=-\\sum_{j=0}^k(-1)^{\\lfloor j/p \\rfloor }a_j =-\\sum_{i=0}^{\\lfloor k/p \\rfloor}(-1)^ia_{ip}- \\cdots-\\sum_{i=0}^{\\lfloor k/p \\rfloor}(-1)^ia_{ip+<k>_p}\\cdots- \\sum_{i=0}^{\\lfloor k/p \\rfloor-1}(-1)^ia_{ip+p-1}.",
+   "plain": "既给连续 j 的交替表示，又给模 p 分组的完全展开。r≤k%p 时有 ⌊k/p⌋+1 项，其余有 ⌊k/p⌋ 项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_59",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_60": {
+   "id": "A4030.claim_60",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.4, equation (4.7)",
+   "original": "R^c_k\\leq p\\cdot\\max_{0\\leq j\\leq k}{k+c-2-j\\choose c-2}{q/p-1 \\choose \\lfloor j/p \\rfloor} .",
+   "plain": "maxS 是从 j=0 到 k 的乘积最大值。沿用分组和交替估计，在每个余数类 r+pi 内证明单峰性即可。辅助定理给出绝对值界，故不依赖错误的整列断言。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_60",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_61": {
+   "id": "A4030.claim_61",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.1, linear independence bound and (4.9)",
+   "original": "Let $p<q$, that is, ${\\bf F}_q$ is not a prime field. Let $D\\subseteq {\\bf F}_q$ be a subset of cardinality $n$. For any $1\\leq k \\leq n \\leq q-2$, any $b\\in {\\bf F}_q$, we have the … Furthermore, let $D={\\bf F}_q\\backslash{\\{a_1,\\cdots,a_{q-n}\\}}$ with $a_1=0$, and if {$b,a_2,\\cdots,a_{q-n}$} are linearly independent over ${\\bf F}_p$, then we have the improved estimate \\bigg |N(k,b,D)-\\frac 1 q {n \\choose k} \\bigg | \\leq \\max_{0 \\leq j\\leq k}\\frac p q\\cdot{k+q-n-2-j\\choose q-n-2}{q/p-1 \\choose \\lfloor j/p\\rfloor}. … If $a_1=0$, and $b,a_2,\\cdots,a_c$ are linear independent over ${\\bf F}_p$, then $S_k^c=0$ for any $k$. Thus from (\\ref{4.4}) and Lemma \\ref{lem4.4} we have the improved bound \\bigg |N(k,b,D)-\\frac 1 q {q-c \\choose k} \\bigg | \\leq {p\\over q}\\max_{0\\leq j\\leq k}{k+c-2-j\\choose c-2}{q/p-1 \\choose \\lfloor j/p \\rfloor}.",
+   "plain": "令 c=l.length+1，删去 0 及列表 l 中互异非零元。在线性无关条件下误差等于带符号的 Rᶜ/q。用分组后的绝对值估计，乘 q，覆盖全部 1≤k≤q−c。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_61",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_62": {
+   "id": "A4030.claim_62",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Example 4.5, value of R",
+   "original": "Choose $p=2, q=128, c=4$ and $k=5$. Then $R_k^c=-6840$.",
+   "plain": "按 R 的卷积式在整数中精确求值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_62",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_63": {
+   "id": "A4030.claim_63",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Example 4.5, independence of the powers",
+   "original": "Choose $p=2, q=128, c=4$ and $k=5$. Then $R_k^c=-6840$. Let $\\omega$ be a primitive element in ${\\bf F}_{128}$. Let $D=F_{128}\\backslash{\\{0,\\omega,\\omega^2,\\omega^3\\}}$ and $b=1$. Since $1,\\omega,\\omega^2,\\omega^3$ are linear independent,",
+   "plain": "任意 128 元特征 2 的域与任意阶为 127 的原根；其 127 个幂在生成的子域内互异，故最小多项式次数至少为四。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_63",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_64": {
+   "id": "A4030.claim_64",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Example 4.5, number of solutions",
+   "original": "Choose $p=2, q=128, c=4$ and $k=5$. Then $R_k^c=-6840$. Let $\\omega$ be a primitive element in ${\\bf F}_{128}$. Let $D=F_{128}\\backslash{\\{0,\\omega,\\omega^2,\\omega^3\\}}$ and $b=1$. Since $1,\\omega,\\omega^2,\\omega^3$ are linear independent, (\\ref{4.4}) gives that there are $N=1759038$ solutions of the equation (1.1)",
+   "plain": "对任意这样的域和原根，验证删点互异且非零，用 (4.4) 和 R 的精确值求数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_64",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_65": {
+   "id": "A4030.claim_65",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Example 4.5, average",
+   "original": "Choose $p=2, q=128, c=4$ and $k=5$. Then $R_k^c=-6840$. … compared with the average number $\\frac 1 q{q-c\\choose k}\\approx1758985$.",
+   "plain": "近似号按取最近整数理解。用有理数精确验证平均数与所列整数的差严格小于 1/2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_65",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_66": {
+   "id": "A4030.claim_66",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, interpolation of a received word",
+   "original": "Let $D=\\{x_1,\\cdots, x_n\\} \\subset {\\bf F}_q$ be a subset of cardinality $|D|=n>0$. For $1\\leq k\\leq n$, the Reed-Solomon code … $k-1$ zeroes. For $u=(u_1,u_2,\\cdots,u_{n})\\in {\\bf F}_q^n$, we can associate a unique polynomial $u(x)\\in {\\bf F}_q[x]$ of degree at most $n-1$ such that u(x_i)=u_i, for all $1\\leq i\\leq n$. The polynomial $u(x)$ can be computed",
+   "plain": "字是 D 上任意函数，等价于用各互异取值点作标签的 n 元向量。polyRS 用拉格朗日插值构造，在次数严格小于 n 的所有多项式中唯一；零多项式次数为底元。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_66",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_67": {
+   "id": "A4030.claim_67",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, explicit Lagrange formula",
+   "original": "quickly by solving the above linear system. Explicitly, the polynomial $u(x)$ is given by the Lagrange interpolation formula u(x) = \\sum_{i=1}^n u_i \\frac{\\prod_{j\\not=i}(x-x_j)}{\\prod_{j\\not=i}(x_i-x_j)}.",
+   "plain": "显式写出插值多项式。x 处权重的分母是所有 x−y 的乘积，y 遍历 D 中除 x 外的点。extRS 在 D 外补零，不进入求和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_67",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_68": {
+   "id": "A4030.claim_68",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, codeword criterion",
+   "original": "cardinality $|D|=n>0$. For $1\\leq k\\leq n$, the Reed-Solomon code $D_{n,k}$ has the codewords of the form (f(x_1), \\cdots, f(x_n))\\in {\\bf F}_q^n, where $f$ runs over all polynomials in ${\\bf F}_q[x]$ of degree at most $k-1$. The minimum distance of the Reed-Solomon code is $n-k+1$ … Define $d(u)$ to be the degree of the associated polynomial $u(x)$ of $u$. It is easy to see that $u$ is a codeword if and only if $d(u)\\leq k-1$.",
+   "plain": "inRS 的定义为存在次数小于 k 的评价多项式；用次数小于 n 的插值唯一性得到判据的两个方向。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_68",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_69": {
+   "id": "A4030.claim_69",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, root bound used for minimum distance",
+   "original": "most $k-1$. The minimum distance of the Reed-Solomon code is $n-k+1$ because a non-zero polynomial of degree at most $k-1$ has at most $k-1$ zeroes. For $u=(u_1,u_2,\\cdots,u_{n})\\in {\\bf F}_q^n$, we",
+   "plain": "对任意非零且次数小于 k 的多项式，在整个有限域中按不同的根计数，上界为 k−1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_69",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_70": {
+   "id": "A4030.claim_70",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 5.1 proof, distance to a codeword",
+   "original": "{\\bf Proof}. Let $v=(v(x_1),\\cdots, v(x_n))$ be a codeword of $D_{n,k}$, where $v(x)$ is a polynomial in ${\\bf F}_q[x]$ of degree at most $k-1$. Then, d(u,v)= n - N_D(u(x)-v(x)), where $N_D(u(x)-v(x))$ denotes the number of zeros of the polynomial $u(x)-v(x)$ in $D$. Thus,",
+   "plain": "hamRS 直接数坐标不相等的点，zerosRS 直接筛出原多项式与码多项式的差在 D 中的零点，二者的基数之和为 n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_70",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_71": {
+   "id": "A4030.claim_71",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, minimum distance",
+   "original": "Let $D=\\{x_1,\\cdots, x_n\\} \\subset {\\bf F}_q$ be a subset of cardinality $|D|=n>0$. For $1\\leq k\\leq n$, the Reed-Solomon code $D_{n,k}$ has the codewords of the form (f(x_1), \\cdots, f(x_n))\\in {\\bf F}_q^n, where $f$ runs over all polynomials in ${\\bf F}_q[x]$ of degree at most $k-1$. The minimum distance of the Reed-Solomon code is $n-k+1$ because a non-zero polynomial of degree at most $k-1$ has at most $k-1$ zeroes. For $u=(u_1,u_2,\\cdots,u_{n})\\in {\\bf F}_q^n$, we",
+   "plain": "对不同码字的所有汉明距离，用 IsLeast 同时要求最小下界与实际取到。选 k−1 个点，对应的一次因子之积与零码字达到 n−k+1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_71",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_72": {
+   "id": "A4030.claim_72",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, distance at low degree",
+   "original": "When $d(u)\\leq k-1$, then $u$ is a codeword and thus $d(u,D_{n,k})=0$. We shall assume that $k \\leq d(u)\\leq n-1$. The",
+   "plain": "次数不足 k 的插值多项式本身给出码字，距离为零。distRS 是对全部码字取距离的自然数下确界，nearestRS 证明取到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_72",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_73": {
+   "id": "A4030.claim_73",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 5.1 proof, maximum agreement",
+   "original": "d(u,v)= n - N_D(u(x)-v(x)), where $N_D(u(x)-v(x))$ denotes the number of zeros of the polynomial $u(x)-v(x)$ in $D$. Thus, d(u, D_{n,k}) = n - \\max_{v\\in D_{n,k}} N_D(u(x)-v(x).",
+   "plain": "存在实际取得的最大零点数 m，且到码的最小距离为 n−m。对所有低次码多项式求最大值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_73",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_74": {
+   "id": "A4030.claim_74",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 5.1 proof, degree and zero count",
+   "original": "Let $u\\in {\\bf F}_q^n$ be a word such that $k \\leq d(u)\\leq n-1$. Then, n-k \\geq d(u, D_{n,k}) \\geq n-d(u). … Now $u(x)-v(x)$ is a polynomial of degree equal to $d(u)$. We deduce that N_D(u(x)-v(x)) \\leq d(u).",
+   "plain": "d≥k 时减去任意次数不足 k 的多项式保持次数 d，因此差在 D 上的根数至多为 d。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_74",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_75": {
+   "id": "A4030.claim_75",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 5.1 proof, division construction",
+   "original": "The lower bound is proved. To prove the upper bound, we choose a subset $\\{ x_1,\\cdots, x_k\\}$ in $D$ and let $g(x)=(x-x_1)\\cdots (x-x_k) $. Write u(x)=g(x)h(x) +v(x), where $v(x)\\in {\\bf F}_q[x]$ has degree at most $k-1$. Then, clearly, $N_D(u(x)-v(x))\\geq k$. Thus d(u, D_{n,k}) \\leq n-k.",
+   "plain": "任取 D 中 k 个点组成 T，按首一的节点多项式作带余除法；余式次数小于 k，差在 T 的各点为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_75",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_76": {
+   "id": "A4030.claim_76",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 5.1",
+   "original": "Let $u\\in {\\bf F}_q^n$ be a word such that $k \\leq d(u)\\leq n-1$. Then, n-k \\geq d(u, D_{n,k}) \\geq n-d(u).",
+   "plain": "对所有 1≤k≤d(u)≤n−1 的字同时证明上下界。下界来自任意最近码字的根数，上界来自 k 点除法构造。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_76",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_77": {
+   "id": "A4030.claim_77",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, deep holes of degree k",
+   "original": "We call $u$ to be a deep hole if $d(u,D_{n,k})=n-k$, that is, the upper bound in the equality holds. When $d(u)=k$, the upper bound agrees with the lower bound and thus $u$ must be a deep hole. This gives $(q-1)q^k$ deep holes. For a general Reed-Solomon code … When $d(u)=k$, then $u$ is always a deep hole. The next non-trivial",
+   "plain": "插值多项式次数为 k 时两个距离界重合，因此每一个这样的字都是深洞。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_77",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_78": {
+   "id": "A4030.claim_78",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, number of degree-k deep holes",
+   "original": "When $d(u)\\leq k-1$, then $u$ is a codeword and thus $d(u,D_{n,k})=0$. We shall assume that $k \\leq d(u)\\leq n-1$. The … We call $u$ to be a deep hole if $d(u,D_{n,k})=n-k$, that is, the upper bound in the equality holds. When $d(u)=k$, the upper bound agrees with the lower bound and thus $u$ must be a deep hole. This gives $(q-1)q^k$ deep holes. For a general Reed-Solomon code",
+   "plain": "在 k<n 的语境下精确计数上述次数为 k 的深洞。用插值建立次数小于 t 的字与 t 个系数之间的双射，作 t=k+1 和 t=k 两个集合的差。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_78",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_79": {
+   "id": "A4030.claim_79",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, normalization to a monic polynomial",
+   "original": "Without loss of generality, we can assume that $u(x)$ is monic and $d(u)=k+m$, $0\\leq m \\leq n-k$. Let u(x)=x^{k+m} -b_1x^{k+m-1}+\\cdots +(-1)^{m} b_{m}x^k +\\cdots +(-1)^{k+m} b_{k+m} be a monic polynomial in ${\\bf F}_q[x]$ of degree $k+m$. By",
+   "plain": "除以非零首项系数，所得多项式首一、次数不变，仍是相应字的唯一插值多项式，且到码的距离不变。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_79",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_80": {
+   "id": "A4030.claim_80",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, ordinary word and complete factorization",
+   "original": "Without loss of generality, we can assume that $u(x)$ is monic and $d(u)=k+m$, $0\\leq m \\leq n-k$. Let u(x)=x^{k+m} -b_1x^{k+m-1}+\\cdots +(-1)^{m} b_{m}x^k +\\cdots +(-1)^{k+m} b_{k+m} be a monic polynomial in ${\\bf F}_q[x]$ of degree $k+m$. By definition, $d(u, D_{n,k})=n-(k+m)$ if and only if there is a polynomial $v(x)\\in {\\bf F}_q[x]$ of degree at most $k-1$ such that u(x)-v(x) =(x - x_1)\\cdots (x-x_{k+m}), with $x_i \\in D$ being distinct. This is true if and only if the",
+   "plain": "普通字按 d(u,Dₙ,ₖ)=n−d(u) 定义。保留 m≤n−k，插值次数本身蕴含 k+m<n。等价地存在次数不足 k 的 v，使差分解成 D 中 k+m 个互异点对应的首一线性因子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_80",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_81": {
+   "id": "A4030.claim_81",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, equivalence with the symmetric equations",
+   "original": "$d(u)=k+m$, $0\\leq m \\leq n-k$. Let u(x)=x^{k+m} -b_1x^{k+m-1}+\\cdots +(-1)^{m} b_{m}x^k +\\cdots +(-1)^{k+m} b_{k+m} be a monic polynomial in ${\\bf F}_q[x]$ of degree $k+m$. By definition, $d(u, D_{n,k})=n-(k+m)$ if and only if there is a polynomial $v(x)\\in {\\bf F}_q[x]$ of degree at most $k-1$ such that u(x)-v(x) =(x - x_1)\\cdots (x-x_{k+m}), with $x_i \\in D$ being distinct. This is true if and only if the system \\sum_{i=1}^{k+m} X_i =b_1, \\sum_{1\\leq i_1<i_2 \\leq k+m}X_{i_1}X_{i_2} =b_2, \\cdots, \\sum_{1\\leq i_1<i_2<\\cdots <i_m\\leq k+m}X_{i_1}\\cdots X_{i_m}=b_m. has distinct solutions $x_i\\in D$. This explains our motivational",
+   "plain": "用 T 的基数与子集关系表达互异点，T.val.esymm i 按所有 i 元子集求乘积之和。系数条件保留 (−1)^i 的符号。由韦达公式及低次差的系数判据证明充要性，包括 m=0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_81",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_82": {
+   "id": "A4030.claim_82",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, the case d(u)=k+1",
+   "original": "is a deep hole. In the special case that $d(u)=k+1$, the deep hole problem is equivalent to the subset sum problem over ${\\bf F}_q$ which is {\\bf NP}-complete if $p>2$. … When $d(u)=k$, then $u$ is always a deep hole. The next non-trivial case is when $d(u)=k+1$. Using the bound in Theorem \\ref{thm1.1}, we obtain some positive results related to the deep hole problem in the case $d(u)=k+1$ (i.e., the case $m=1$) if $q-n$ is small. … By the above discussion, $u$ is not a deep hole if and only if the equation x_1+x_2+\\cdots+ x_{k+1}=b always has distinct solutions in $D$ for any $b\\in F_q $. Thus the result follows from Corollary",
+   "plain": "给定字时，目标 b 是 k 次项系数除以首项系数再取负。证明非深洞与 D 中有 k+1 个互异元素之和为该 b 等价。两个相邻的整数距离界保证非深洞即达到下界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_82",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_83": {
+   "id": "A4030.claim_83",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Cheng–Murray conjecture as stated for the punctured evaluation set",
+   "original": "For the standard Reed-Solomon code, that is, $D={\\bf F}_q^*$ and thus $n=q-1$, there is the following interesting conjecture of Cheng-Murray \\cite{CM}. … \\textbf{Conjecture} Let $q=p$. For the standard Reed-Solomon code with $D={\\bf F}_p^*$, the set $\\{u\\in {\\bf F}_p^n \\big| d(u)=k\\}$ gives the set of all deep holes.",
+   "plain": "严格按本篇所写 D=Fₚ* 和 q=p 检验。取 p=11,k=4，倒数字 X⁹ 是深洞而次数不等于 4。一般地每个低次 v 至多与倒数字在 k 个点相同，因为 Xv−1 不为零且次数至多 k。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "refute_claim_83",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_84": {
+   "id": "A4030.claim_84",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§5, sufficiently large p assertion for the preceding conjecture",
+   "original": "\\textbf{Conjecture} Let $q=p$. For the standard Reed-Solomon code with $D={\\bf F}_p^*$, the set $\\{u\\in {\\bf F}_p^n \\big| d(u)=k\\}$ gives the set of all deep holes. … Using the Weil bound, Cheng and Murray proved that their conjecture is true if $p$ is sufficiently large compared to $k$.",
+   "plain": "仍用文中的非零元取值集。无论固定 k=4 的阈值多大，总有更大的素数 p，此时 X^(p−2) 的字给出同一类反例。结论只针对本文的措辞。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "refute_claim_84",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_85": {
+   "id": "A4030.claim_85",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 5.2",
+   "original": "Let $q\\geq n\\geq q-1$ and $q>5$. Let $d(u)=k+1$ with $2<k<q-3$. Then $u$ cannot be a deep hole.",
+   "plain": "取 q=8,n=7,D=F₈*，k=4，在允许区间内。令目标为零即取 X⁵。五元子集和为零等价于补集两个不同元素和为零，在特征 2 不可能。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "refute_claim_85",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_87": {
+   "id": "A4030.claim_87",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Final remark, fixed q−n and sufficiently large q",
+   "original": "{\\bf Remark}. Similarly, using Theorem \\ref{thm1.1}, a simple asymptotic argument implies that when $q-n$ is a constant, and $d(u)=k+1$ with $2<k<q-3$, then $u$ cannot be a deep hole for sufficient large $q$.",
+   "plain": "固定差为 2。任给阈值，在更大的素域删 0,1，取 k=p−4=n−2，目标为 D 的元素总和。若有 k+1 元解，余下单点必须为已删的 0。由该目标构造次数 k+1 的深洞，故不存在文中的一致阈值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "refute_claim_87",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_88": {
+   "id": "A4030.claim_88",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§1, decision version and the sum N(b,D)",
+   "original": "reduced to the well known subset sum problem over $D\\subseteq {\\bf F}_q$, that is, to determine for a given $b\\in {\\bf F}_q$, if there is a non-empty subset $\\{x_1,x_2,\\cdots,x_k \\}\\subseteq D$ such that x_1+x_2+\\cdots +x_k=b. \\eqno{(1.1) } This subset sum problem is known to be $\\mathbf{NP}$-complete. Given integer $1\\leq k \\leq n$, and $b\\in {\\bf F}_q$, a more precise problem is to determine N(k,b,D)=\\#\\{ \\{x_1,x_2,\\cdots,x_k \\}\\subseteq D \\mid x_1+x_2+\\cdots +x_k=b \\}, the number of $k$-element subsets of $D$ whose sum is $b$. The decision version of the above subset sum problem is then to determine if $N(k,b,D)>0$ for some $k$, that is, if N(b,D):=\\sum_{k=1}^n N(k,b,D)>0.",
+   "plain": "从 k=1 加到 |D|，总数为正等价于某个合法 k 有解，也等价于存在和为 b 的非空子集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_88",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_91": {
+   "id": "A4030.claim_91",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.3 proof, unique solution for a prescribed first entry",
+   "original": "equals $k-1$. The system has solutions if and only if $\\sum_{i=2}^{k}y_i=-b$ and $y_i\\in {\\bf F}_q^*$ being distinct. Furthermore, since the $p$-rank of the above system is $k-1$, when $y_2,y_3,\\cdots, y_k$ and $x_1$ are given then $x_2,x_3,\\cdots, x_k$ will be uniquely determined. This means the",
+   "plain": "在可解条件下任给首坐标，都有唯一一个依次满足和及差分方程的向量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_91",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_92": {
+   "id": "A4030.claim_92",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.3 proof, ordered solutions of the augmented system",
+   "original": "\\textbf{Case 2 :} In this case, $p\\mid k $. Then $M(k,b,{\\bf F}_q)$ equals the number of ordered solutions of the following system of equations: \\left\\{ x_1+x_2+\\cdots+x_k=b, x_1-x_2=y_2, \\cdots \\cdots x_1-x_k=y_k, y_i \\in {\\bf F}_q^*, y_i\\not= y_j, \\ 2\\leq i< j\\leq k . \\right.",
+   "plain": "把有序互异解表示成子集及其编号与直接用单射元组表示等价。给元组添上所有 yᵢ=x₁−xᵢ 的差值构成双射。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_92",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_93": {
+   "id": "A4030.claim_93",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.3 proof, number of solutions in y",
+   "original": "then $x_2,x_3,\\cdots, x_k$ will be uniquely determined. This means the number of the solutions of above linear system of equations equals to $q$ times the number of ordered solutions of the following equation: \\left\\{ y_2+y_3+\\cdots+y_k=-b, y_i \\in {\\bf F}_q^*, y_i\\not= y_j, \\ 2\\leq i< j\\leq k . \\right. This number of solutions of the above equation is just $M(k-1,b,{\\bf F}_q^{*})$ and hence $M(k,b,{\\bf F}_q)=qM(k-1,b,{\\bf F}_q^{*})$.",
+   "plain": "在 p 整除 k 的情况下，增广系统解数等于 q 倍的非零有序 (k−1) 元组计数，目标 −b 与 b 的数目相同，含 b=0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_93",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_94": {
+   "id": "A4030.claim_94",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.5 proof, product identities",
+   "original": "Let $k\\geq 2$ and write $k=np+m$ with $0\\leq m<p$. By Lemma \\ref{lem 2.4}, \\frac {d_k}{k!} =(-1)^{n(p-1)+m+1}\\prod_{i=1}^{n}\\frac{(q-ip)}{ip} =(-1)^{n(p-1)+m+1}\\frac{\\prod_{i=1}^{n}{( q/p-i)}}{n!} =-(-1)^{k+n}{q/p-1\\choose n}.",
+   "plain": "k=np+m，0≤m<p。保留两种有理乘积、原始奇偶符号和最终的带符号二项式。乘积以 i=0…n−1 对应原文 i=1…n，所有分母非零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_94",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_95": {
+   "id": "A4030.claim_95",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.5 proof, prime field",
+   "original": "It is easy to check that if $q=p$, then we have $d_k=(-1)^{k-1}k!$, which is consistent with the definition $(0)_0=1$.",
+   "plain": "素域及 1≤k≤q−1 时，下取整为零；由通式给出 dₖ 的简式。原文已另定 d₀=−1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_95",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_96": {
+   "id": "A4030.claim_96",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.6, unimodality on the full field",
+   "original": "A sequence $\\{ a_0,a_1,\\cdots,a_n\\}$ is \\textbf{unimodal} if there exits index $k$ with $0 \\leq k\\leq n$ such that a_0\\leq a_1\\leq \\cdots a_{k-1}\\leq a_k \\geq a_{k+1} \\cdots\\geq a_n. … For any $b\\in {\\bf F}_q$, both the sequence $N(k,b,{\\bf F}_q)$ ($1\\leq k\\leq q$) and the sequence $N(k,b,{\\bf F}_q^{*})$ ($1\\leq k\\leq q-1$) are unimodal and symmetric. … The proof for the unimodality of $N(k,b,{\\bf F}_q)$ is similar. This completes the proof.",
+   "plain": "四元域 b=0 时，全域序列开头三项为 1,0,1，因此也不能单峰。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "refute_claim_96",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_97": {
+   "id": "A4030.claim_97",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.6, symmetry on the full field",
+   "original": "The sequence $\\{ a_0,a_1,\\cdots,a_n\\}$ is called symmetric if $a_i =a_{n-i}$ for $0\\leq i<n$. For any $b\\in {\\bf F}_q$, both the sequence $N(k,b,{\\bf F}_q)$ ($1\\leq k\\leq q$) and the sequence $N(k,b,{\\bf F}_q^{*})$ ($1\\leq k\\leq q-1$) are unimodal and symmetric.",
+   "plain": "原文明列 k=1,…,q，共 q 项。逐字使用对称性定义 aᵢ=aₙ₋ᵢ，令 n=q−1、aᵢ=N(i+1,b,𝔽q)。三元域 b=1 时第 1 项为 1、末项为 0。若按证明的补集思路改为 k=0,…,q，则在 q>2 时确有对称性，另见 withEmptyS 和二元域例外 twoFailsS。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "refute_claim_97",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_98": {
+   "id": "A4030.claim_98",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.6, symmetry on the nonzero domain",
+   "original": "The sequence $\\{ a_0,a_1,\\cdots,a_n\\}$ is called symmetric if $a_i =a_{n-i}$ for $0\\leq i<n$. For any $b\\in {\\bf F}_q$, both the sequence $N(k,b,{\\bf F}_q)$ ($1\\leq k\\leq q$) and the sequence $N(k,b,{\\bf F}_q^{*})$ ($1\\leq k\\leq q-1$) are unimodal and symmetric.",
+   "plain": "原文明列 k=1,…,q−1，共 q−1 项。逐字使用对称性定义 aᵢ=aₙ₋ᵢ，令 n=q−2、aᵢ=N(i+1,b,𝔽q*)。五元域 b=0 时首项为 0、末项为 1。另一种包含空集的 k=0,…,q−1 序列在 q>2 时满足镜像 k↔q−1−k，另见 withEmptyS 和二元域例外 twoFailsS。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "refute_claim_98",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_99": {
+   "id": "A4030.claim_99",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.3 proof before specializing a₂ to one",
+   "original": "be $1$ if and only if $b=0$ for a nonempty set $D$. Noting that $a_1=0$ we have N(k,b,{\\bf F}_q\\backslash{\\{a_1,a_2\\}})=\\sum_{i=0}^{k}(-1)^iN(k-i,b-ia_2,{\\bf F}_q^*). … N(k,b,{\\bf F}_q\\backslash{\\{a_1,a_2\\}}) =\\sum_{i=0}^{k}(-1)^i \\left(\\frac 1 q{q-1 \\choose k-i}- \\frac1 q (-1)^{k-i} v(b-ia_2) R^1_{k-i}\\right). =\\frac 1 q \\left( (-1)^k\\sum_{k-i=0}^{k}(-1)^{k-i}{q-1 \\choose k-i}-(-1)^k\\sum_{k-i=0}^{k}v(b-i a_2)R^1_{k-i}\\right) =\\frac 1q\\left((-1)^k\\sum_{j=0}^{k}(-1)^{j}{q-1 \\choose j}-(-1)^k\\sum_{j=0}^{k}v(b-ka_2+ja_2)R^1_j\\right) =\\frac 1 q \\left({q-2\\choose k}-(-1)^k\\sum_{j=0}^{k}v(b-ka_2+ja_2)R^1_j\\right).",
+   "plain": "a₁=0，a₂ 为任意非零元素，保留交替求和初式和改用 j=k−i 的终式。整体乘 q。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_99",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_100": {
+   "id": "A4030.claim_100",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 4.2 proof, c=3",
+   "original": "When $c=3$, noting that $a_2=1$, (\\ref{3.5}) implies that N(k,b,{\\bf F}_q\\backslash{\\{a_1,a_2,a_3\\}}) =\\sum_{i=0}^{k}(-1)^i \\left(\\frac 1 q{q-2 \\choose k-i} + \\frac1 q (-1)^{k-i}R_{k-i}^2-(-1)^{k-i}S(k-i,k-i-(b-ia_3))\\right) =\\frac 1q{q-3\\choose k}+\\frac 1q(-1)^kR_k^3 -(-1)^k\\sum _{i=0}^k S(k-i,k-i-b+ia_3).",
+   "plain": "a₁=0，a₂=1，a₃ 为其余任一点。乘 q，同时核对第一次代入 (3.5) 后的交替式和合并后的 R³、S 展开式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_100",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_102": {
+   "id": "A4030.claim_102",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.2 proof, branches of the difference recurrence",
+   "original": "If $p\\nmid k$, then $d_k +kd_{k-1}=0$ and the formula for $M(k,b, {\\bf F}_q)$ holds by Lemma \\ref{2.3}. If $p\\mid k$, then $d_k +kd_{k-1}=qd_{k-1}$. By Lemma \\ref{2.3} and the above formula for $M(k, b, {\\bf F}_q^*)$, we deduce M(k, b, {\\bf F}_q) = q M(k-1, b, {\\bf F}_q^*)= (q-1)_{k-1}-v(b)d_{k-1}.",
+   "plain": "p 不整除 k 时校正项为 0，整除时等于 qdₖ₋₁，另给出该分支全域有序解的精确公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_102",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_103": {
+   "id": "A4030.claim_103",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 3.2 proof, regrouping prior to (3.1)",
+   "original": "Let $j=n_jp+m_j$ with $0\\leq m_j<p$. Applying Lemma \\ref{lem 3.1} we have \\sum_{j=0}^{k}-(-1)^{\\lfloor \\frac j p\\rfloor}{a\\choose \\lfloor j/p\\rfloor} =-p\\sum_{n_j=0}^{n_k}(-1)^{n_j}{a\\choose n_j}+(p-1-<k>_p)(-1)^{n_k}{a\\choose n_k} =-p(-1)^{\\lfloor k/p\\rfloor}{a-1\\choose \\lfloor k/p\\rfloor} +(p-1-<k>_p)(-1)^{\\lfloor k/p\\rfloor}{a\\choose \\lfloor k/p\\rfloor}.",
+   "plain": "把 j 按 p 连续分块，每个完整块长 p，漏掉的末项个数是 p−1−(k%p)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_103",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_104": {
+   "id": "A4030.claim_104",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "§3 extension of S and Lemma 4.2, integer arguments",
+   "original": "We extend the equation (\\ref{3.3}) by defining $S(k,b)=0$ for $b\\not \\in{\\bf F}_p$ and any integer $k$. … If $b, a_2=1, a_3 \\cdots, a_c$ are linear independent over ${\\bf F}_p$, then first note that $b\\not\\in{\\bf F}_p$. Thus, when $c=2$, by its extended definition we have $S(k,k-b)=0$ for any integer $k$.",
+   "plain": "对所有整数 k 核对扩展约定。负 k 时 0≤i≤k 的求和域为空。c=2 时由线性无关和加法子群对整数倍封闭，k−b 不可能在素子域中。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_104",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4030.claim_105": {
+   "id": "A4030.claim_105",
+   "form": "A4030",
+   "paper": "0708.2456",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.6 proof, equality in (2.8)",
+   "original": "and the right side is clearly positive. If $p\\mid k$, then q\\left(N(k,0,{\\bf F}_q^{*})-N(k-1,0,{\\bf F}_q^{*})\\right) \\geq \\frac {q-2k} k {q-1\\choose k-1}-(q-1)\\frac {q/p- {2k}/p}{{k}/p}{q/p-1\\choose k/p-1} =\\frac {q-2k} k \\left({q-1\\choose k-1}-(q-1) {q/p-1\\choose k/p-1}\\right).",
+   "plain": "保留提出公因式前的两个分数及末行表达式。按原文 p∣k、k≥1 及本段半程条件，全部除法均在有理数中且分母非零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4030,
+    "at": "2026-12-15T12:04:47Z",
+    "module": "Audit.A4030",
+    "name": "prove_claim_105",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
