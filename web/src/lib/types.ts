@@ -256,6 +256,14 @@ export interface LeanData {
   claims?: Record<string, LeanClaim>
 }
 
+/** data/lean_text.json：从网页版 lean 里拆出去的展示文字（tools/web_data.py），键和 lean 一致。 */
+export interface LeanText {
+  /** 形式化编号 → 跳过的结论及理由（LeanForm.skipped） */
+  forms?: Record<string, LeanFormSkipped[]>
+  /** 命题编号 → 白话说明（LeanClaim.plain） */
+  claims?: Record<string, string>
+}
+
 export interface LeaderboardEntry {
   user: string
   points?: Num
@@ -438,6 +446,7 @@ export interface DataMap {
   findings: Finding[]
   lean_queue: LeanQueueItem[]
   lean: LeanData
+  lean_text: LeanText
   leaderboard: LeaderboardEntry[]
   badges: Badge[]
   lean_credits: LeanCredit[]

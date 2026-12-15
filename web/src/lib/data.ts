@@ -28,14 +28,15 @@ export function snapshotData(name: DataName): unknown {
 export const dataUrl = (name: DataName): string =>
   import.meta.env.BASE_URL + dataPath(name)
 
-// 网页的 lean 读瘦身版 data/lean_web.json（tools/web_data.py 生成，只删网页不读的长文本），
-// 体积约为 lean.json 的三分之一。还没生成时退回 lean.json。离线快照仍按 lean.json 打包。
-const LEAN_WEB = 'data/lean_web.json'
+// 网页的 lean 读瘦身版 data/lean_list.json（tools/web_data.py 生成：删掉网页不读的长文本，
+// 白话说明和跳过理由另放 lean_text.json），压缩后约为 lean.json 的十分之一。
+// 还没生成时退回完整的 lean.json（自带文字）。离线快照仍按 lean.json 打包。
+const LEAN_LIST = 'data/lean_list.json'
 const NO_CACHE: RequestInit = { cache: 'no-cache' }
 
 async function fetchData(name: DataName, signal: AbortSignal) {
   if (name === 'lean' && !snapshot) {
-    const slim = await readContent(import.meta.env.BASE_URL + LEAN_WEB, { ...NO_CACHE, signal })
+    const slim = await readContent(import.meta.env.BASE_URL + LEAN_LIST, { ...NO_CACHE, signal })
     if (slim.ok || signal.aborted) return slim
   }
   return readContent(dataUrl(name), { ...NO_CACHE, signal })
@@ -136,6 +137,8 @@ function sharedLean(source: string, signal: AbortSignal): Promise<LeanData | nul
 export function loadData<K extends DataName>(name: K, signal: AbortSignal): Promise<DataMap[K] | null> {
   const source = snapshot?.[dataPath(name)]
   if (name === 'lean' && source) return sharedLean(source, signal) as Promise<DataMap[K] | null>
+  // 离线快照没有打包的文件（如 lean_text，快照里的 lean.json 自带文字）不去网上取。
+  if (snapshot && !source) return Promise.resolve(null)
   return readData(name, signal, source)
 }
 
@@ -143,20 +146,19 @@ export function loadData<K extends DataName>(name: K, signal: AbortSignal): Prom
 const fetched = new Map<DataName, SavedFile>()
 
 async function parseBlob(name: DataName, blob: Blob, signal: AbortSignal): Promise<unknown> {
-  // lean 有十几 MB：交给 worker 解析，不卡主线程。
-  if (name === 'lean' && typeof Worker !== 'undefined') return parseLean(blob, signal)
+  // lean / lean_text 各有几 MB：交给 worker 解析，不卡主线程。
+  if ((name === 'lean' || name === 'lean_text') && typeof Worker !== 'undefined') return parseLean(blob, signal)
   return JSON.parse(await blob.text())
 }
 
-/** 存下这一组刚从网上取到的原始文件（必须每份都在本次会话取到过）。 */
-export function saveGroup(key: string, names: readonly DataName[]): void {
+/** 存下这一组：got 是这次从网上取到的那几份，其余沿用本机上次存的（见 store.ts writeGroup）。 */
+export function saveGroup(key: string, names: readonly DataName[], got: readonly DataName[]): void {
   const files: Record<string, SavedFile> = {}
-  for (const n of names) {
+  for (const n of got) {
     const f = fetched.get(n)
-    if (!f) return
-    files[n] = f
+    if (f) files[n] = f
   }
-  void writeGroup(key, files)
+  if (Object.keys(files).length) void writeGroup(key, names, files)
 }
 
 // 同一组被几个组件同时要（如看板上两个面板都要 lean）时，只读、只解析一次。

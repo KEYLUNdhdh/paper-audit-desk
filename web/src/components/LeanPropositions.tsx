@@ -42,8 +42,14 @@ const densityKey = 'desk.lean.compact'
 
 /** 命题「谁负责」：后端 data/owners.json（lean_desk.claim_owners），没加载到就不显示。 */
 const OwnerCtx = createContext<OwnersData | null>(null)
+/** 白话说明和跳过理由（lean_text.json）的状态：还在后台加载，或没取到（带重试）。 */
+type TextState = { pending: boolean; retry?: () => void }
+const TextCtx = createContext<TextState>({ pending: false })
 
-export default function LeanPropositions({ lean, titles, published, loading = false, emptyPaper, owners }: {
+export default function LeanPropositions({ lean, titles, published, loading = false, emptyPaper, owners, textPending = false, textRetry }: {
+  textPending?: boolean
+  /** 文字没取到时给的重试；有它就在展开处显示「没取到 · 重试」。 */
+  textRetry?: () => void
   emptyPaper?: React.ReactNode
   owners?: OwnersData | null
   lean?: LeanData | null
@@ -97,9 +103,11 @@ export default function LeanPropositions({ lean, titles, published, loading = fa
   const current = Math.min(page, pages)
   const pageRows = hits.slice((current - 1) * PAGE_SIZE, current * PAGE_SIZE)
 
+  const textState = useMemo(() => ({ pending: textPending, retry: textRetry }), [textPending, textRetry])
   if (loading && !lean) return <Skeleton rows={5} height={88} />
   return (
     <OwnerCtx.Provider value={owners ?? null}>
+    <TextCtx.Provider value={textState}>
     <section id="lean" aria-label="Lean 命题列表" data-density={compact ? 'compact' : 'comfortable'}>
       <button className="phone-filter" type="button" aria-haspopup="dialog" aria-expanded={choosing}
         onClick={() => setChoosing(true)}>
@@ -198,6 +206,7 @@ export default function LeanPropositions({ lean, titles, published, loading = fa
         <p className="paper-option-note">按提交记录统计份数，按 Lean 命题统计条数。</p>
       </Drawer>
     </section>
+    </TextCtx.Provider>
     </OwnerCtx.Provider>
   )
 }
@@ -273,8 +282,16 @@ function LeanFormRow({ entry, lean, byClaim, hasEvidence }: LeanFormRowProps) {
 function ClaimBody({ entry, lean, byClaim, hasEvidence }: LeanFormRowProps) {
   const skipped = byClaim ? [] : entry.form.skipped || []
   const notices = leanFormNotices(entry.form, entry.allSkipped)
+  const text = useContext(TextCtx)
   return (
     <div className="claim-body border-t border-line px-1 py-3">
+      {text.pending && <p className="lean-text-pending mb-2 text-xs text-dim" role="status">白话说明和跳过的结论还在加载…</p>}
+      {!text.pending && text.retry && (
+        <p className="lean-text-failed mb-2 text-xs text-dim" role="status">
+          白话说明和跳过的结论没取到。{' '}
+          <button type="button" className="link-quiet" onClick={text.retry}>重试</button>
+        </p>
+      )}
       {hasEvidence && (
         <Link className="claim-evidence" to={'/findings?paper=' + encodeURIComponent(entry.paper)}>
           查看公示证据 <ArrowRight size={15} aria-hidden="true" />
@@ -337,7 +354,7 @@ function ClaimRow({ claim, lean }: { claim: LeanClaim; lean?: LeanData | null })
       </div>
       {owner && <OwnerLine owner={owner} />}
       {claim.plain && (
-        <p className="mt-1 text-sm leading-6 text-dim">
+        <p className="claim-plain mt-1 text-sm leading-6 text-dim">
           <MathText text={str(claim.plain)} />
         </p>
       )}

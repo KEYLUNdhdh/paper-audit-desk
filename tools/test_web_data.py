@@ -1,7 +1,10 @@
+import io
 import json
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from pathlib import Path
+from unittest import mock
 
 import web_data
 
@@ -30,7 +33,8 @@ class SlimTest(unittest.TestCase):
         self.assertEqual(out['ai_equiv'], [{'at': 't'}])
         self.assertIs(out['attached'], True)
         self.assertEqual(out['reports'], CLAIM['reports'])
-        for key in ('id', 'form', 'paper', 'user', 'label', 'plain', 'status'):
+        self.assertNotIn('plain', out)   # 拆到 lean_text.json
+        for key in ('id', 'form', 'paper', 'user', 'label', 'status'):
             self.assertEqual(out[key], CLAIM[key])
 
     def test_does_not_touch_source(self):
@@ -42,15 +46,21 @@ class SlimTest(unittest.TestCase):
         out = web_data.slim_claim({'id': 'x', 'result': None, 'judge': None, 'attached': None})
         self.assertEqual(out, {'id': 'x', 'result': None, 'judge': None})
 
-    def test_forms_kept_and_file_written(self):
-        lean = {'forms': {'A1': {'id': 'A1', 'paper': 'p', 'skipped': [{'label': 'L', 'why': 'w'}]}},
-                'claims': {'A1.claim_1': CLAIM}}
+    def test_list_and_text_split(self):
+        form = {'id': 'A1', 'paper': 'p', 'coverage': {'main': 'Thm 1'}, 'skipped': [{'label': 'L', 'why': 'w'}]}
+        lean = {'forms': {'A1': form, 'A2': {'id': 'A2', 'paper': 'p', 'skipped': []}},
+                'claims': {'A1.claim_1': CLAIM, 'A2.claim_1': {'id': 'A2.claim_1', 'plain': ''}}}
         with tempfile.TemporaryDirectory() as d:
             src = Path(d) / 'lean.json'
             src.write_text(json.dumps(lean), encoding='utf-8')
-            out = json.loads(web_data.render(src))
-        self.assertEqual(out['forms'], lean['forms'])
-        self.assertEqual(set(out['claims']), {'A1.claim_1'})
+            out = {k: json.loads(v) for k, v in web_data.render(src).items()}
+            with mock.patch.object(web_data, 'SOURCE', src), redirect_stdout(io.StringIO()):
+                self.assertEqual(web_data.main([d]), 0)
+            self.assertEqual(sorted(p.name for p in Path(d).iterdir()), ['lean.json', 'lean_list.json', 'lean_text.json'])
+        self.assertEqual(out['list']['forms']['A1'], {'id': 'A1', 'paper': 'p', 'coverage': {'main': 'Thm 1'}})
+        self.assertEqual(set(out['list']['claims']), {'A1.claim_1', 'A2.claim_1'})
+        # 文字只收有内容的；合回去就是 lean.json 里的原样。
+        self.assertEqual(out['text'], {'forms': {'A1': form['skipped']}, 'claims': {'A1.claim_1': '白话说明'}})
 
 
 if __name__ == '__main__':

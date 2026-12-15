@@ -54,7 +54,7 @@ jobs:
               if [ -d "$dir" ]; then cp -a "$dir" "$pages/$dir"; fi
             done
             # icon.svg 属于前端产物（web/public/icon.svg ⇐ dist），不在数据同步范围内。
-            # 网页读的瘦身版 lean（只删网页不读的长文本），lean.json 原样保留给 desk.py。
+            # 网页读的瘦身 lean：lean_list.json（列表状态）+ lean_text.json（展开才看的文字），lean.json 原样保留给 desk.py。
             python3 tools/web_data.py "$pages/data"
             for file in join-zh.txt; do
               rm -f "${pages:?}/$file"

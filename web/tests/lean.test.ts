@@ -8,6 +8,7 @@ import {
   leanFormNotices,
   leanFormTag,
   leanKpis,
+  withLeanText,
   leanStatusTag,
   searchLeanEntries,
 } from '../src/lib/lean'
@@ -228,5 +229,27 @@ describe('lean issue notices', () => {
 
   it('builds the repository Lean file URL', () => {
     expect(leanFileUrl('A1')).toBe('https://github.com/lizaixi01/paper-audit-desk/blob/main/lean/Audit/A1.lean')
+  })
+})
+
+describe('withLeanText', () => {
+  const lean = {
+    forms: { A1: { id: 'A1', paper: 'p' }, A2: { id: 'A2', paper: 'q', skipped: [{ label: 'own', why: 'kept' }] } },
+    claims: { 'A1.claim_1': { id: 'A1.claim_1', form: 'A1', paper: 'p', label: 'Thm 1' }, 'A1.claim_2': { id: 'A1.claim_2', form: 'A1', paper: 'p', plain: 'already' } },
+  }
+  it('returns the list as is until the text arrives', () => {
+    expect(withLeanText(lean, null)).toBe(lean)
+    expect(withLeanText(null, { claims: {} })).toBeNull()
+  })
+  it('puts plain text and skipped results back without touching what the data already has', () => {
+    const out = withLeanText(lean, {
+      claims: { 'A1.claim_1': '白话', 'A1.claim_2': 'other' },
+      forms: { A1: [{ label: 'Lemma 2', why: '不成立' }], A2: [{ label: 'x', why: 'y' }] },
+    })!
+    expect(out.claims!['A1.claim_1']).toEqual({ id: 'A1.claim_1', form: 'A1', paper: 'p', label: 'Thm 1', plain: '白话' })
+    expect(out.claims!['A1.claim_2']).toBe(lean.claims['A1.claim_2'])
+    expect(out.forms!.A1.skipped).toEqual([{ label: 'Lemma 2', why: '不成立' }])
+    expect(out.forms!.A2).toBe(lean.forms.A2)
+    expect(lean.claims['A1.claim_1']).not.toHaveProperty('plain')
   })
 })

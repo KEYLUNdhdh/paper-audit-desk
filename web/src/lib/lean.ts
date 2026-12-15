@@ -1,4 +1,4 @@
-import type { LeanClaim, LeanData, LeanForm } from './types'
+import type { LeanClaim, LeanData, LeanForm, LeanText } from './types'
 import { bool, num, paperQuery, str, term } from './format'
 import { hasOpenReport, isConfirmedClaim, isLeanDone, LEAN_STATUS, onlyGateReview, type Tag } from './desk'
 import { REPO } from './site'
@@ -12,6 +12,25 @@ export interface LeanKpis {
   proved: number
   /** 双人等价、已重算核对，被记为 Lean 确认有问题的命题数。 */
   done: number
+}
+
+/**
+ * 网页读的 lean_list.json 不带白话说明和跳过理由（拆在 lean_text.json，后台晚到）。
+ * 文字到了就合回去，得到和 lean.json 一样形状的数据；没到、或读的本来就是完整 lean.json 时原样返回。
+ */
+export function withLeanText(lean?: LeanData | null, text?: LeanText | null): LeanData | null | undefined {
+  if (!lean || !text) return lean
+  const claims: Record<string, LeanClaim> = {}
+  for (const [id, c] of Object.entries(lean.claims || {})) {
+    const plain = text.claims?.[id]
+    claims[id] = plain && !c.plain ? { ...c, plain } : c
+  }
+  const forms: Record<string, LeanForm> = {}
+  for (const [id, f] of Object.entries(lean.forms || {})) {
+    const skipped = text.forms?.[id]
+    forms[id] = skipped && !f.skipped ? { ...f, skipped } : f
+  }
+  return { ...lean, forms, claims }
 }
 
 export const participantForm = (form: LeanForm) => !bool(form.all_skipped) && term(form.user) !== 'desk-ai'
