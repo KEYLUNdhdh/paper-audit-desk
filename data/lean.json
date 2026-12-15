@@ -91403,6 +91403,51 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3865": {
+   "id": "A3865",
+   "paper": "math/0311319",
+   "user": "ff66ccff",
+   "issue": 3865,
+   "at": "2026-12-15T04:44:38Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 1.1",
+     "why": "Hensel 提升：要求对每个 X^n−1 在 Z_p 上的首一不可约因子 h_1，存在唯一的 Z_q 上首一不可约因子 h_a 整除 X^n−1 且 ≡ h_1 (mod p)。Mathlib 没有 Galois 环 GR(q^m) 的定义，也没有把多项式在 ZMod (p^a) 上的不可约分解提升到 ZMod p 的 Hensel 型定理。"
+    },
+    {
+     "label": "Theorem 3.1",
+     "why": "每个素理想 (π_a,p) 含幂等元 e_a 且 (π_a,p) = (e_a,p)（p 进情形 (π_a) 有幂等生成元）。Mathlib 缺少 R ≅ ∏_i Z_q[X]/(π_a^(i)) 的显式分解以及幂等元逐层（Z_{p^r} 到 Z_{p^{r+1}}）提升的定理。"
+    },
+    {
+     "label": "Theorem 5.1",
+     "why": "理想的唯一分解 A = ∏_i (π_a^(i), p)^{m_i}，0 ≤ m_i ≤ a，有限 a 时有 (a+1)^A 个理想。需要把 X^n−1 的全部首一不可约因子作为有限指标集、并对有限环 R 的理想做计数；Mathlib 没有有限环理想的有限性/计数 API，也没有把谱点幂次唯一分解写成理想唯一分解的定理。"
+    },
+    {
+     "label": "Theorem 6.1",
+     "why": "有限 a：任何理想形如 (f_0, p f_1, …, p^{a−1} f_{a−1})，f_{a−1} | … | f_0 | X^n−1；p 进情形形如 (p^{m_0} f_0, …, p^{m_{b−1}} f_{b−1})，0 ≤ m_0 < … < m_{b−1}。需要上面 Theorem 5.1 的分解与理想生成元的展开，Mathlib 缺同样的基础设施。"
+    },
+    {
+     "label": "Corollary (Section 3)",
+     "why": "每个理想都是主理想。依赖 Theorem 6.1 的表示，且 p 进情形要用紧性取极限，Mathlib 没有对应定理。"
+    },
+    {
+     "label": "Theorem 8.1",
+     "why": "自对偶扩展二次剩余码（长度 n+1，n = 8m−1 素数）的最小 Hamming 距离为 (n+3)/2 且为 MDS 码。Mathlib 没有纠错码、最小 Hamming 距离、MDS 码的定义。"
+    },
+    {
+     "label": "Theorem 9.1",
+     "why": "二次剩余码的生成多项式与幂等元（含 2 进平方根 √(−n) 与 √(−1/n)）。Mathlib 没有纠错码定义，也没有 2 进平方根存在性的现成定理（−n ≡ 1 mod 8 时的 Hilbert 符号/平方根）。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -704540,6 +704585,77 @@
      "effort": "max"
     }
    }
+  },
+  "A3865.claim_1": {
+   "id": "A3865.claim_1",
+   "form": "A3865",
+   "paper": "math/0311319",
+   "user": "ff66ccff",
+   "label": "Theorem 2.1",
+   "original": "If $q=p^a$ is finite the prime ideals in $\\mathcal{R}$ are $(0)$, $(1)$ and $(\\pi_a , p)$, where $\\pi_a$ is any monic irreducible divisor of $X^n -1$ over $\\mathbb{Z}_q$. If $q=p^\\infty$ there are in addition the prime (but nonmaximal) ideals $(\\pi_a)$.",
+   "plain": "R = Z_q[X]/(X^n−1)，q = p^a（有限 a）或 p^∞，p 素数且 p ∤ n。有限情形：R 的素理想恰好是 (0)、(1) 和 (π_a, p)，其中 π_a 取遍 X^n−1 在 Z_q 上的首一不可约因子。p 进情形：另外还有素而非极大的理想 (π_a)。Lean 里 Ideal.IsPrime 按标准定义要求理想真且不为 ⊤，所以 (1) 与 (0) 是否算素理想按印刷版逐字处理；反例说明 (0) 在 X^n−1 有多个因子时不是素理想（X^n−1 的两个因子互为零因子）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3865,
+    "at": "2026-12-15T04:44:38Z",
+    "module": "Audit.A3865",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3865.claim_2": {
+   "id": "A3865.claim_2",
+   "form": "A3865",
+   "paper": "math/0311319",
+   "user": "ff66ccff",
+   "label": "Theorem 4.1",
+   "original": "The primary ideals in $\\mathcal{R}$ are $(0)$, $(1)$, $(\\pi_a)$ and $(\\pi_a , p^i)$, where $\\pi_a$ is an irreducible divisor of $X^n -1$ over $\\mathbb{Z}_q$ and $1 \\le i < a$.",
+   "plain": "R 的准素理想恰好是 (0)、(1)、(π_a) 和 (π_a, p^i)，其中 π_a 是 X^n−1 在 Z_q 上的不可约因子，1 ≤ i < a（a 为 ∞ 时 i 取遍所有正整数）。有限 a 与 p 进 a=∞ 两种情形分别照印刷版写出；Lean 的 Ideal.IsPrimary 按标准定义排除 ⊤，所以印刷版把 (1) 列入准素理想与定义冲突（反例即单位理想）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3865,
+    "at": "2026-12-15T04:44:38Z",
+    "module": "Audit.A3865",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3865.claim_3": {
+   "id": "A3865.claim_3",
+   "form": "A3865",
+   "paper": "math/0311319",
+   "user": "ff66ccff",
+   "label": "Theorem 2.1 (excluding (0) and (1))",
+   "original": "If $q=p^a$ is finite the prime ideals in $\\mathcal{R}$ are $(0)$, $(1)$ and $(\\pi_a , p)$, where $\\pi_a$ is any monic irreducible divisor of $X^n -1$ over $\\mathbb{Z}_q$. If $q=p^\\infty$ there are in addition the prime (but nonmaximal) ideals $(\\pi_a)$.",
+   "plain": "按审核意见重写：除开 (0) 与 (1) 之外，R 的素理想恰好是 (π_a,p)（有限 q）；q=p^∞ 时再加上 (π_a)。原文把 (0)、(1) 也列进素理想，但标准定义下 (1) 不是素理想、(0) 只在整环里才是；这条命题只陈述非平凡部分，量词、p ∤ n 约定与两段情形都与原文一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "没证也没找到反例：正向要先证明 X^n−1 在 Z_q 上的分解与 Z_p 上一致（Hensel 提升，Mathlib 缺 Galois 环），再证明每个素理想都是 (π_a,p)；反向要构造 R/(π_a,p) ≅ F_p[X]/(π_1) 这个域同构，Mathlib 没有现成的商环同构链。"
   }
  }
 }
