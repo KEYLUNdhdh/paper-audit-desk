@@ -88679,7 +88679,24 @@
     "harness_version": "unknown",
     "effort": "unknown"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Lemma 1",
+     "Lemma 2",
+     "Lemma 3",
+     "Theorem 2",
+     "Corollary 1",
+     "Corollary 2"
+    ],
+    "missing": [],
+    "main": "Theorem 1",
+    "at": "2026-12-15T01:21:44Z"
+   }
   },
   "A3829": {
    "id": "A3829",
@@ -88712,7 +88729,33 @@
     "harness_version": "unknown",
     "effort": "unknown"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 3.1",
+     "Theorem 3.2",
+     "Theorem 3.3",
+     "Theorem 3.4",
+     "Theorem 3.5",
+     "Theorem 3.6",
+     "Theorem D.1",
+     "Theorem D.2",
+     "Theorem D.3",
+     "Lemma D.3.1",
+     "Theorem D.4",
+     "Lemma D.4.1"
+    ],
+    "missing": [
+     "Theorem 3.1",
+     "Theorem 3.2",
+     "Theorem 3.3"
+    ],
+    "main": "Theorem 3.2",
+    "at": "2026-12-15T01:21:44Z"
+   }
   },
   "A3805s1": {
    "id": "A3805s1",
@@ -600108,7 +600151,9 @@
    "ai_second": {
     "tries": 1
    },
-   "second_redone": "2026-12-14T23:08:16Z"
+   "second_redone": "2026-12-14T23:08:16Z",
+   "judge_tries": 0,
+   "judge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
   },
   "A3748.claim_26": {
    "id": "A3748.claim_26",
@@ -670190,7 +670235,9 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
-   }
+   },
+   "judge_tries": 0,
+   "judge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试"
   },
   "A3816.claim_69": {
    "id": "A3816.claim_69",
@@ -677549,12 +677596,22 @@
    "label": "Theorem 1",
    "original": "\\begin{theo}\nGiven a quantum channel ${\\cal N}$, then the entanglement-assisted capacity\nof the quantum channel $C_E$ is equal to the\nmaximal quantum mutual information\n\\begin{equation}\nC_E = \\max_{\\rho\\in{\\cal H}_{\\rm{in}}} H(\\rho) + H({\\cal N}(\\rho))\n-H(({\\cal N}\\otimes{\\cal I})\\Phi_\\rho).\n\\label{CE-capacity-theorem}\n\\end{equation}\n\nHere the capacity $C_E$ is defined as the supremum of\nEq.~(\\ref{framework}) when $\\psi$ ranges over Boolean states and\n${\\cal A}$, ${\\cal B}$ over all protocols where Alice and Bob\nstart with an arbitrarily large number of shared EPR\npairs\\footnote{It is sufficient to use standard EPR\npairs---maximally entangled two-qubit states---as the entanglement\nresource because any other entangled state can be efficiently\nprepared from EPR pairs by the process of entanglement dilution\nusing an asymptotically negligible $o(n)$ amount of forward\nclassical communication~\\cite{LP99}.},\nbut have no access to any communication channels other than ${\\cal\nN}$.\n\\end{theo}",
    "plain": "按有限维任意 CPTP 信道，最大化量子互信息。操作容量采用任意共享 EPR 对、只能经该信道前向通信、Boolean 消息和渐近最坏正确率。直接和逆向编码证明未整体核验。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Paper: \"Given a quantum channel ${\\cal N}$, then the entanglement-assisted capacity of the quantum channel $C_E$ is equal to the maximal quantum mutual information\" with C_E \"defined as the supremum of Eq.~(\\ref{framework}) when $\\psi$ ranges over Boolean states\". The Lean's rate set reproduces lim_{ε→0} limsup_{n→∞} of m/n with strict fidelity > 1−ε, and IsGreatest correctly encodes an attained maximum rather than a mere supremum. Entropies use log base 2 with 0·log0 = 0, all arguments are PSD so the non-Hermitian branch and log-0 junk are never hit, and the qubit-EPR resource (dimension 2^e) matches the theorem's footnote.",
+     "readback": "For every pair of positive finite dimensions d (input) and out (output) and every Kraus channel N : BsChannel d out (a finite family of matrices with ∑ Aⱼ†Aⱼ = 1), the supremum of the operational entanglement-assisted rate set — rates q ≥ 0 such that for every ε,η > 0 and every block-length threshold L there are n ≥ L, n > 0 and m with a code using a 2^e-dimensional maximally entangled resource, a CPTP encoder of Alice's half into n channel inputs and a POVM decoder on Bob's output⊗reference whose success probability Tr(D_s·(N^{⊗n}⊗I)(Φ)) exceeds 1−ε for every one of the 2^m Boolean messages, with m/n > q−η — is a greatest element of the set of quantum mutual informations H(ρ)+H(N(ρ))−H((N⊗I)Φ_ρ) taken over all density matrices ρ on the input space and all purifications Φ_ρ.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "按有限维任意 CPTP 信道，最大化量子互信息。操作容量采用任意共享 EPR 对、只能经该信道前向通信、Boolean 消息和渐近最坏正确率。直接和逆向编码证明未整体核验。"
+   "open": "按有限维任意 CPTP 信道，最大化量子互信息。操作容量采用任意共享 EPR 对、只能经该信道前向通信、Boolean 消息和渐近最坏正确率。直接和逆向编码证明未整体核验。",
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_2": {
    "id": "A3828.claim_2",
@@ -677564,12 +677621,22 @@
    "label": "Lemma 1",
    "original": "\\begin{lem}\n\\label{typical-lemma}\nLet ${\\cal N}$ be a noisy quantum channel and $\\rho$ a density matrix\non the input space of this channel.  Then we can find a sequence\nof frequency typical subspaces $T_n$ corresponding to $\\rho^{\\otimes n}$,\nsuch that if $\\pi_{T_n}$ is the unit trace density matrix proportional\nto the projection onto $T_n$, then\n\\beq\n\\lim_{n \\rightarrow \\infty} \\frac{1}{n} H({\\cal N}^{\\otimes n}(\\pi_{T_n})) = H({\\cal N}(\\rho)).\n\\eeq\n\\end{lem}",
    "plain": "保留频数典型子空间、单位迹投影、可任选一致序列以及日趋块长无穷的输出熵极限，与下面重述新增的维数和第二信道极限分开。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Printed Lemma 1: \"Then we can find a sequence of frequency typical subspaces $T_n$ corresponding to $\\rho^{\\otimes n}$, such that if $\\pi_{T_n}$ is the unit trace density matrix proportional to the projection onto $T_n$, then $\\lim_{n\\rightarrow\\infty}\\frac{1}{n}H({\\cal N}^{\\otimes n}(\\pi_{T_n}))=H({\\cal N}(\\rho))$.\" The Lean matches this (only the N-limit, not the restated three-limit version); taking ρ diagonal is harmless because N is universally quantified and any eigenbasis change can be absorbed into N, the strict |count−λ_j n|<δn window with support restriction matches the paper's definition, and the eventual-nonemptiness requirement rules out the 1/|W|=0 junk projector (the n=0 term is irrelevant under atTop).",
+     "readback": "For every input dimension d, output dimension out, probability vector p on Fin d (i.e. diagonal density matrix) and trace-preserving Kraus channel N, there exists a sequence of strictly positive widths δ_n such that the supported frequency-typical windows of p are eventually nonempty and (1/n)·H(N^{⊗n}(π_{T_n})) tends to H(N(diag p)), where π_{T_n} is the projection onto the δ_n-frequency-typical window normalised to trace 1.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "保留频数典型子空间、单位迹投影、可任选一致序列以及日趋块长无穷的输出熵极限，与下面重述新增的维数和第二信道极限分开。"
+   "open": "保留频数典型子空间、单位迹投影、可任选一致序列以及日趋块长无穷的输出熵极限，与下面重述新增的维数和第二信道极限分开。",
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_3": {
    "id": "A3828.claim_3",
@@ -677579,11 +677646,33 @@
    "label": "Lemma 1 (restated in II.B)",
    "original": "\\begin{lem}\nSuppose $\\rho$ is a density matrix over a Hilbert space ${\\cal H}$\nof dimension $d$, and $\\cal N$,\n$\\cal E$, are two trace-preserving completely positive maps.\nThen there is a sequence of frequency-typical subspaces\n$T_n \\subset {\\cal H}^{\\otimes n}$ corresponding to $\\rho^{\\otimes n}$\nsuch that\n\\beq\n\\lim_{n \\rightarrow \\infty} \\frac{1}{n} \\dim T_n = H(\\rho),\n\\label{Slimit}\n\\eeq\n\\beq\n\\lim_{n \\rightarrow \\infty} \\frac{1}{n} H({\\cal N}^{\\otimes n}(\\pi_{T_n}))\n=  H({\\cal N}(\\rho)),\n\\label{nlimit}\n\\eeq\nand\n\\beq\n\\lim_{n \\rightarrow \\infty} \\frac{1}{n} H({\\cal E}^{\\otimes n}(\\pi_{T_n}))\n=  H({\\cal E}(\\rho)),\n\\label{elimit}\n\\eeq\nwhere $\\pi_{T_n}$ is the projection matrix onto $T_n$ normalized to\nhave trace 1.\n\\end{lem}",
    "plain": "保留印版 (19) 维数没有对数以及 (20)、(21) 两个熵极限。二能级最大混合态和两条恒等信道中，每个正半宽的偶长典型集至少包含 2^k 个按对互补的词，维数除以块长不能趋近于 1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The restated lemma in §II.B prints '$\\lim_{n \\rightarrow \\infty} \\frac{1}{n} \\dim T_n = H(\\rho)$' together with the N and E entropy limits in Eqs. (nlimit) and (elimit). The Lean preserves this printed no-logarithm form for dim T_n exactly, evidently a misprint for (1/n)log dim T_n, rather than silently correcting it; the strict frequency window also matches the printed $|N_{v_j}(s)-\\lambda_j n|<\\delta n$ definition.",
+     "readback": "For every finite input/output/environment dimensions, every probability vector p, and every Kraus channels N and E, there is a sequence of positive frequency-window widths, eventually giving nonempty supported typical windows, such that card(window_n)/n tends to the Shannon entropy of p and the per-symbol output von Neumann entropies under both N^{\\otimes n} and E^{\\otimes n} tend to the one-symbol output entropies.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -677597,7 +677686,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z",
+   "severity": "实质性"
   },
   "A3828.claim_4": {
    "id": "A3828.claim_4",
@@ -677607,12 +677698,22 @@
    "label": "Lemma 2",
    "original": "\\begin{lem}\n\\label{show-unitary}\nSuppose that ${{\\cal N}}$ and ${{\\cal N}}'$ are related as\ndescribed above.  Let us define\n\\begin{equation}\nC = \\max_{\\rho \\in {\\cal H_{\\rm{in}}}} H(\\rho) + H({\\cal N}(\\rho)) - H({\\cal N} \\otimes {\\cal I}(\\Phi_\\rho))\n\\label{C}\n\\end{equation}\nand\n\\begin{equation}\nC' = \\max_{\\rho' \\in {\\cal H}_{\\rm{in}} \\otimes\n{\\cal H}_{\\rm{anc}}} H(\\rho') + H({\\cal N}'(\\rho'))\n- H({\\cal N}' \\otimes {\\cal I}(\\Phi_{\\rho'})).\n\\label{Cprime}\n\\end{equation}\nThen $C \\geq C'$.\n\\end{lem}",
    "plain": "保留全部态、超算子和参考系统以及原邻近定义的 von Neumann 熵，仍待一般矩阵不等式的证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper states: 'Suppose that N and N' are related as described above... Then C≥C''. The Lean hypothesis encodes exactly tracing out the ancilla and then applying N, includes the printed ancilla-dimension bound, and uses greatest elements for the printed maxima.",
+     "readback": "For every input/output dimensions d,out and every ancilla dimension a with 0<d, 0<out, 0<a and a≤d², and every channels N from d to out and N' from d·a to out satisfying N'(ρ)=N(discard-ancilla(ρ)) for all ρ, there exist real numbers C and C' that are greatest elements of the sets of quantum mutual-information values for N and N', respectively (maximized over density inputs and purifications), and C'≤C.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "保留全部态、超算子和参考系统以及原邻近定义的 von Neumann 熵，仍待一般矩阵不等式的证明。"
+   "open": "保留全部态、超算子和参考系统以及原邻近定义的 von Neumann 熵，仍待一般矩阵不等式的证明。",
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_5": {
    "id": "A3828.claim_5",
@@ -677622,12 +677723,22 @@
    "label": "Lemma 3",
    "original": "\\begin{lem}\n\\label{concavity-lemma}\nLet $\\rho_0$ and $\\rho_1$ be two density matrices, and\nlet $\\rho = p_0 \\rho_0 + p_1 \\rho_1$ be their weighted average. Then\n\\begin{eqnarray}\n\\label{concavity}\n\\nonumber\nH(\\rho) - H((\\hat{\\cal N} \\otimes {\\cal I})(\\Phi_\\rho)) &\\geq&\\!\\! \\phantom{+\\ }\np_0(H(\\rho_0) - H((\\hat{\\cal N} \\otimes {\\cal I})(\\Phi_{\\rho_0}))) \\\\\n&& \\!\\! + \\  p_1(H(\\rho_1)\n- H((\\hat{\\cal N} \\otimes {\\cal I})(\\Phi_{\\rho_1}))).\n\\end{eqnarray}\n\\end{lem}",
    "plain": "保留两个任意量子信道和其联合输入及边缘态，原文的熵不等式保持三项与完整的参考系统，证明待核。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper states: 'H(ρ)-H((N̂⊗I)(Φρ)) ≥ p0(H(ρ0)-H((N̂⊗I)(Φρ0))) + p1(H(ρ1)-H((N̂⊗I)(Φρ1)))'. The Lean weights, density and purification hypotheses, and non-strict inequality match this concavity statement; purification-independence in the paper makes the arbitrary purifications harmless.",
+     "readback": "For every finite-dimensional channel N, density matrices ρ0 and ρ1, and nonnegative real weights a,b with a+b=1, and for every purifications ψ of aρ0+bρ1, ψ0 of ρ0, and ψ1 of ρ1 (with arbitrary finite reference dimensions), the weighted average a·[H(ρ0)-H((N⊗I)Φρ0)] + b·[H(ρ1)-H((N⊗I)Φρ1)] is at most H(aρ0+bρ1)-H((N⊗I)Φρ) for the chosen purification ψ.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "保留两个任意量子信道和其联合输入及边缘态，原文的熵不等式保持三项与完整的参考系统，证明待核。"
+   "open": "保留两个任意量子信道和其联合输入及边缘态，原文的熵不等式保持三项与完整的参考系统，证明待核。",
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_6": {
    "id": "A3828.claim_6",
@@ -677637,12 +677748,22 @@
    "label": "Theorem 2",
    "original": "\\begin{theo}[Classical Reverse Shannon Theorem]\\label{CRST}\nLet $N$ be a DMC with Shannon capacity $C$ and $\\epsilon$ a\npositive constant.  Then for each block size $n$ there is a\ndeterministic simulation protocol $S_n$ for $N^n$ which makes use\nof a noiseless forward classical channel and prior random\ninformation (without loss of generality a Bernoulli sequence $R$)\nshared between sender and receiver. When $R$ is chosen randomly,\nthe number of bits of forward communication used by the protocol\n$S_n$ on channel input $x\\in\\{1...d_I\\}^n$ is a random variable;\nlet it be denoted $m_n(x)$. The simulation is exactly faithful in\nthe sense that for all $n$ the stochastic matrix for $S_n$, when\n$R$ is chosen randomly, is identical to that for $N^n$, \\beq\n\\forall_{nxy} (S_n)_{yx}=(N^n)_{yx}, \\eeq and it is asymptotically\nefficient in the sense that the probability that the protocol uses\nmore than $n(C+\\epsilon)$ bits of forward communication approaches\nzero in the limit of large $n$, \\beq\n\\lim_{n\\rightarrow\\infty}\\max_{x\\in\\{1...d_I\\}^n}\nP(m_n(x)>n(C+\\epsilon))=0. \\eeq\n\\end{theo}",
    "plain": "对任意有限离散无记忆信道和正误差，协议在每个块长随机化后逐输入逐输出精确模拟，随机前向比特数的超限概率在所有输入中取最大后仍趋零。已验证若干类型性质，统一模拟尾界仍待总证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper states: '∀nxy (Sn)yx=(N^n)yx' and 'lim max_x P(m_n(x)>n(C+ε))=0', after fixing ε>0. The Lean fixes ε before the protocols, formalizes the finite maximum by an sSup over finitely many input words, and uses the same strict overflow bound.",
+     "readback": "For all positive input and output alphabet sizes, every classical DMC N, and every ε>0, there are a probability space of shared randomness R, a probability measure on it, and simulation protocols for every block length n, such that each protocol reproduces N^n exactly for every input/output word pair, and the supremum over input words of the probability that the encoded length exceeds n(C+ε) tends to 0 as n→∞, where C is the Shannon capacity defined as the supremum of mutual informations.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "对任意有限离散无记忆信道和正误差，协议在每个块长随机化后逐输入逐输出精确模拟，随机前向比特数的超限概率在所有输入中取最大后仍趋零。已验证若干类型性质，统一模拟尾界仍待总证明。"
+   "open": "对任意有限离散无记忆信道和正误差，协议在每个块长随机化后逐输入逐输出精确模拟，随机前向比特数的超限概率在所有输入中取最大后仍趋零。已验证若干类型性质，统一模拟尾界仍待总证明。",
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_7": {
    "id": "A3828.claim_7",
@@ -677652,12 +677773,22 @@
    "label": "Corollary 1",
    "original": "\\begin{coro}[Efficient simulation of one noisy channel by another]\n\\hspace*{.1in} \\\\ In the presence of shared random information between sender and\nreceiver, any two classical channels of equal capacity can\nsimulate one another, in the sense of eq.~(\\ref{MNsim}), with unit\nasymptotic efficiency.\n\\end{coro}",
    "plain": "在双方共享随机信息下，任意两个 Shannon 容量相等的有限经典信道均可双向以单位渐近效率模拟。每个正误差容限和每个低于一的速率阈值下，任意大块长仍能找到超过阈值且对每个输入满足严格保真界的模拟协议。 原印混态公式的对角特化以两概率分布的内积平方作比较；标准保真读法单列。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "problem",
+     "note": "The paper states: 'any two classical channels of equal capacity can simulate one another, in the sense of eq. (MNsim), with unit asymptotic efficiency', and for classical channels its fidelity convention is probability of the correct Boolean output. The Lean instead uses the printed mixed-state expression (∑ p_y q_y)² for a genuinely random target distribution p; even exact simulation q=p gives (∑ p_y²)², typically far below 1-ε, so this is not the classical simulation fidelity meant by the corollary.",
+     "readback": "For all positive dimensions and classical channels N and M with equal Shannon capacities, both directions of simulation at unit rate are asserted in the following sense: for every ε>0 and every rate<1, there are arbitrarily large block lengths n and block sizes m with m/n above that rate, and shared-randomness protocols using n uses of one channel to simulate the other, such that for every input word the quantity (∑_y p_y q_y)², with p the target channel output distribution and q the simulated output distribution, exceeds 1-ε.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "已按式 (4) 重建速率、误差及原印保真的定义。推论的照印版整体尚待 Lean 证明或反例，标准保真读法单独保留。"
+   "open": "已按式 (4) 重建速率、误差及原印保真的定义。推论的照印版整体尚待 Lean 证明或反例，标准保真读法单独保留。",
+   "notified": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_8": {
    "id": "A3828.claim_8",
@@ -677667,8 +677798,17 @@
    "label": "Corollary 2",
    "original": "\\begin{coro}[Efficient simulation of noisy channels on constrained\nsources] Let $N$ be a DMC, $q$ be a probability distribution over\nthe source alphabet, and $I(N,q)$ be the channel's constrained\ncapacity, equal to the single-letter input:output mutual\ninformation on source $q$. Then, in the presence of shared random\ninformation $R$ between sender and receiver, the action of $N$ on\nany extended source having $q$ for each of its marginal\ndistributions can be simulated in the manner of Theorem \\ref{CRST}\nwith perfect fidelity and a forward noiseless communication cost\nasymptotically approaching $I(N,q)$: viz.\n$\\forall_\\epsilon\\lim_{n\\rightarrow\\infty}\nP(m_n>n(I(N,q)+\\epsilon))=0$.  Here $m_n$ denotes the number of\nbits of forward communication used by the protocol when $R$ is\nchosen randomly with a uniform distribution and inputs are chosen\nrandomly according to the constrained extended source.\n\\end{coro}",
    "plain": "完整保留任意扩展源仅要求每个边缘相同。身份二元信道上，取一半均匀 n 位串、一半全零，单坐标边缘 P(1)=1/4。固定共享随机数后，精确模拟几乎处处对每个串正确，编码必须单射。短于 n−2 的码字数不足，因此在某个严格低于 1 的传输率下，平均超限概率最终至少 1/4。印版单字母率 H₂(1/4) 严格小于 1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "problem",
+     "note": "The paper states the constrained cost as '∀ε lim P(m_n>n(I(N,q)+ε))=0' for a protocol obtained 'in the manner of Theorem [CRST]', where in Theorem 2 ε is fixed before the protocol S_n is chosen. Writing ∃S ∀ε instead requires a single protocol family to work simultaneously for all ε, a quantifier-order strengthening of the printed statement.",
+     "readback": "For every DMC N, input distribution q, and every source on all block lengths whose one-symbol marginals are q, there exist one shared-randomness probability space and one family of exactly faithful simulation protocols for all n such that for every ε>0, the probability over shared randomness and source inputs that the communication length exceeds n(I(N,q)+ε) tends to 0.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -677685,7 +677825,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_9": {
    "id": "A3828.claim_9",
@@ -677695,12 +677836,22 @@
    "label": "Table I",
    "original": "independence is illustrated in Table~\\ref{chan-table}, which compares the\ncapacities of several simple channels for which they are known exactly.\nThe channels incidentally illustrate four different degrees of qualitative\nquantumness: the first can carry qubits unassisted, the second\nrequires classical assistance to do so, the third has no quantum\ncapacity at all but still exhibits quantum behavior in that its\ncapacity is increased by entanglement, while the fourth is completely\nclassical, and so unaffected by entanglement.\n\n\\begin{table}\n\n\\label{chan-table}\n\n\\caption{Capacities of several quantum channels.}\n\n\\begin{center}\n{\\small\n\\begin{tabular}{l|c c c c}\nChannel &$Q$ & $Q_2$ & $C$ & $C_E$ \\\\ \\hline\nNoiseless qubit channel         &   $\\;$1$\\;$  & $\\;$1$\\;$ & 1       & 2     \\\\\n50\\% erasure qubit channel     & 0  & 1/2 & 1/2     & 1      \\\\\n2/3 depolarizing qubit channel  & 0  & 0   &  0.0817$^*$ & 0.2075 \\\\\nNoiseless bit channel =  & 0  & 0   & 1       & 1      \\\\\n100\\% dephasing qubit channel & &  & & \\\\\n\\hline\n\\end{tabular}\n}\n\\parbox{3.5in}{\\footnotesize\n$^*$Proved in \\protect{\\cite{CKing}}.}\n\\end{center}\n\\end{table}\n%ADDED Reference to King, deleted restriction on Holevo capacity.\n\nContrary to an earlier conjecture of ours, we have found channels for\nwhich $Q\\!>\\! 0$\nbut $C \\!=\\! C_E$.  One example is a channel mapping three qubits to\ntwo qubits which is switched between two different behaviors",
    "plain": "逐格保留四种操作容量 Q、Q₂、C、C_E 和四条实际信道。C 与 Q 采用真正块编码和解码，Q₂ 加双向经典交互，C_E 加任意 EPR 对。退极化的两个数按原表四位小数读出；整张表的极限容量仍待逐格证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The printed table lists 'Noiseless qubit channel 1 1 1 2', '50% erasure qubit channel 0 1/2 1/2 1', '2/3 depolarizing qubit channel 0 0 0.0817* 0.2075', and the noiseless-bit/dephasing row '0 0 1 1'. The Lean Kraus constructions realize those channels, and the depolarizing entries use exactly the printed four-decimal rounding intervals.",
+     "readback": "The four channels constructed in Lean—the identity qubit channel, the 50% erasure channel, the two-thirds depolarizing qubit channel, and the completely dephasing qubit channel—have respectively (Q,Q2,C,CE) capacities (1,1,1,2), (0,½,½,1), (0,0,≈0.0817,≈0.2075 to four printed decimal places), and (0,0,1,1), with capacities formalized as suprema of asymptotically achievable rates for the corresponding block-code notions.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "逐格保留四种操作容量 Q、Q₂、C、C_E 和四条实际信道。C 与 Q 采用真正块编码和解码，Q₂ 加双向经典交互，C_E 加任意 EPR 对。退极化的两个数按原表四位小数读出；整张表的极限容量仍待逐格证明。"
+   "open": "逐格保留四种操作容量 Q、Q₂、C、C_E 和四条实际信道。C 与 Q 采用真正块编码和解码，Q₂ 加双向经典交互，C_E 加任意 EPR 对。退极化的两个数按原表四位小数读出；整张表的极限容量仍待逐格证明。",
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_10": {
    "id": "A3828.claim_10",
@@ -677710,12 +677861,22 @@
    "label": "Gaussian one-mode entanglement-assisted capacity",
    "original": "Gaussian channel.\n(See \\cite{HW99} for a much\nmore detailed treatment of quantum Gaussian channels.)\nCoherent states are an overcomplete basis, and\na quantum channel may be defined by its action\non coherent states.\nWe restrict our discussion to quantum Gaussian channels with one mode\nand no squeezing, which are those most analogous to classical Gaussian\nchannels.\nThese channels have an attenuation/amplification\nparameter $k$, and a noise parameter $N$.\nThe channel amplifies the\nsignal (necessarily introducing noise) if $k > 1$,\nand attenuates the signal if $k < 1$.\n%%PWS Added stuff about Heisenberg uncertainty principle\nAmplification/attenuation of the quantum state intuitively corresponds\nto multiplying the average position and momentum coordinates by the\nnumber $k^2$.  If this were possible for $k > 1$ without introducing any\nextra noise, it would enable one to violate the Heisenberg uncertainty\nprinciple and measure the position and momentum coordinates simultaneously\nto any degree of accuracy by first amplifying the signal and then \nsimultaneously measuring these coordinates with optimal quantum uncertainty.  \nTo ensure that the channel is a completely positive map, amplification \nthus must necessarily entail introduce extra quantum noise.  \nThe channel ${\\cal N}$ with noise $N$ and \nattenuation/amplification\nparameter $k$ acts on coherent states as\n\\begin{eqnarray}\n\\nonumber\n{\\cal N} (\\proj{\\alpha}) &=& D_{k^2 \\alpha} T_N\nD^\\dag_{k^2 \\alpha\\phantom{{}+k^2-1}}\n{\\rm{\\ \\ \\ \\ for \\ }} k \\leq 1\\\\\n{\\cal N} (\\proj{\\alpha}) &=& D_{k^2 \\alpha} T_{N+k^2-1}\nD^\\dag_{k^2 \\alpha }\n{\\rm{\\ \\ \\ \\ for \\ }} k \\geq 1.\n\\end{eqnarray}\n\nThe entanglement-assisted capacity of Gaussian channels was\ncalculated in \\cite{HW99}.  The density matrix $\\rho$ maximizing $C_E$\nis a thermal state of average energy $S$, and the entanglement-assisted\ncapacity is given by\n\\beq\nC_E = g(S) + g(S') - g(\\frac{D+S' -S -1}{2}) - g(\\frac{D-S' +S -1}{2}).\n\\label{Gaussian-CE}\n\\eeq\nHere $S$ is the average input energy; $S'$ is the average output energy:\n\\begin{eqnarray}\n\\nonumber\nS' &=& k^2 S + N \\phantom{ + k^2 - 1 }\\, \\  \\mathrm{\\,\\ \\ \\ \\ for \\ } k \\leq 1\\\\\nS' &=& k^2 S + N + k^2 - 1\\,  \\ \\mathrm{\\ \\ \\ for \\ } k \\geq 1;\n\\end{eqnarray}\nand\n\\begin{equation}\nD = \\sqrt{(S + S' + 1)^2 - 4 k^2 S(S+1)}.\n\\label{general-D}\n\\end{equation}\nThe first term of (\\ref{Gaussian-CE}), $g(S)$, is the entropy of the\ninput; the second term, $g(S')$, is the entropy of the output; and the\nremaining two terms of (\\ref{Gaussian-CE}) are the entropy of a\npurification of the thermal state $T_S$ after half of it has passed\nthrough the channel.",
    "plain": "限印版单模无压缩 Gaussian 信道，保留无限光子数空间的迹类状态、平均信号能量、增益与噪声。热态作为最优输入及公式是待证结论。尤其保留 Eq.(74) 印版的 k²α。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Paper: \"C_E = g(S) + g(S') - g(\\frac{D+S' -S -1}{2}) - g(\\frac{D-S' +S -1}{2})\" with \"D = \\sqrt{(S + S' + 1)^2 - 4 k^2 S(S+1)}\" and the printed action \"D_{k^2 \\alpha} T_N D^\\dag\". The Lean keeps the printed k² in both the displacement and in S′ = k²S+N (it does not silently 'fix' it to k), and keeps g(S) = (S+1)log(S+1) − S log S in base 2. The discriminant is nonnegative and both g-arguments are ≥ 0 for the stated parameter range, so no Real.sqrt/log junk values arise; the hypotheses are satisfiable (e.g. k = 1 classical-noise channel), and the energy constraint is the average per-use bound the paper imposes.",
+     "readback": "For all real k, N, S ≥ 0 and every countable-mode number-kernel channel T, displacement family D and tensor-power family P such that D is unitary with unit-norm rows/columns, D(α)|β⟩ = e^{i Im(αβ*)}|α+β⟩ and T maps |α⟩⟨α| to D_{k²α}T_N D†_{k²α} when k ≤ 1 and to D_{k²α}T_{N+k²−1}D†_{k²α} when k ≥ 1, the supremum of energy-constrained entanglement-assisted rates equals g(S)+g(S′)−g((D+S′−S−1)/2)−g((D−S′+S−1)/2) with S′ = k²S+N (k ≤ 1) or k²S+N+k²−1 (k ≥ 1) and D = √((S+S′+1)²−4k²S(S+1)); moreover this value is the greatest of the energy-constrained mutual-information set, the thermal state T_S is a density of energy S and entropy g(S), its output has energy S′ and entropy g(S′), and some purification of T_S has joint entropy equal to the sum of the last two g-terms.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "限印版单模无压缩 Gaussian 信道，保留无限光子数空间的迹类状态、平均信号能量、增益与噪声。热态作为最优输入及公式是待证结论。尤其保留 Eq.(74) 印版的 k²α。"
+   "open": "限印版单模无压缩 Gaussian 信道，保留无限光子数空间的迹类状态、平均信号能量、增益与噪声。热态作为最优输入及公式是待证结论。尤其保留 Eq.(74) 印版的 k²α。",
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_11": {
    "id": "A3828.claim_11",
@@ -677725,12 +677886,22 @@
    "label": "Amplitude damping channel",
    "original": "\\subsection{The Amplitude Damping Channel}\n\nThe amplitude damping channel describes a qubit channel which sends states\nwhich decay by attenuation from $\\ket{1}$ to $\\ket{0}$, but which do not\nundergo any other noise.  This channel can be described by two Krauss\noperators,\n\\[\nA_1 = \\left(\n\\begin{array}{cc}\n1 & 0 \\\\\n0 & \\sqrt{1-p}\\\\\n\\end{array}\n\\right)\n\\rm{\\ \\ \\ and \\ \\ \\ }\nA_2 = \\left(\n\\begin{array}{cc}\n0 & \\sqrt{p}\\\\\n0 & 0 \\\\\n\\end{array}\n\\right)\n\\]\nwhere\n\\[\n{\\cal N}: \\rho \\rightarrow \\sum_{j=1}^2 A_j \\rho A_j^\\dag \\,.\n\\]\n\n\\begin{figure}[tbp]\n%\\epsfxsize=3.5in\n\\epsfxsize=5.65in\n\\epsfbox{CEfig7.eps}\\medskip\n\\caption{(a) The capacity functions $C_E$ and $C_H$ for the amplitude \ndamping channel are plotted against the damping\nprobability $p$.  (b) The ratio $C_E/C_H$ is plotted.\nThis curve is so steep near $p=1$ that for $p=1\\!  - \\! 10^{-50}$, the\ncomputed value of the ratio\n$C_E/C_H$ was only 3.8; the limiting value of 4 for $p=1$ was derived\nanalytically.\n}\n\\label{damplitude-plots}\n\\end{figure}\n\nThe maximization over $\\rho$ to find $C_E$ can be reduced to an\noptimization over one parameter, as symmetry considerations show\nthat $\\rho$ is of the form\n\\[\n\\rho_x = \\left(\\begin{array}{cc} 1-x & 0 \\\\ 0 & x \\end{array}\\right),\n\\]\nThis makes the optimization numerically tractable, and\nthe dependence of $C_E$ on $p$ is shown in\nFig.~\\ref{damplitude-plots}.\nAs the damping probability $p$ goes to one, we can analytically\nfind the highest-order term in the expression for $C_E$, giving\n\\beq\nC_E \\approx - x (1-p)\\log(1-p)\n\\eeq\nfor $0 < x < 1$.\nHere we use ``$\\approx$'' to mean that the ratio of the two sides\napproaches 1 as $p$ goes to 1.\n\nFor the same channel, $C_H$ can also be obtained by optimizing\nover a one-parameter family which uses two signal states $\\rho_{x,+}$\nand $\\rho_{x,-}$\nwith equal probability\\cite{Fuchs}.  These signal states are\n\\beq\n\\rho_{x,\\pm} = \\left(\\begin{array}{cc} 1-x & \\pm\\sqrt{x(1-x)} \\\\\n\\pm\\sqrt{x(1-x)} & x \\end{array}\\right).\n\\eeq\nAs $p$ goes to one, again we can analytically find the highest-order\nterm for $C_H$, which is\n\\beq\nC_H  \\approx - x(1-x)(1-p)\\log(1-p).\n\\eeq\nThus, as $p$ goes to 1, the values of $x$ maximizing $C_E$ and $C_H$\nrespectively approach $1$ and $1/2$, and\nthe ratio $C_E /C_H $ approaches four.  These functions are shown\ngraphically in Fig.~\\ref{damplitude-plots}.  In our previous paper\n\\cite{CEprl}, we showed that for the qubit depolarizing channel,\nthe ratio $C_E/C_H$\napproached 3 as the depolarizing probability approached 1, and for\nthe $d$-dimensional depolarizing channel, the ratio approached $d+1$.",
    "plain": "对真实的两个 Kraus 算子给出的衰减概率，保留从全体密度态降到对角 ρ_x 的 C_E 优化和两等概率信号的 C_H 优化。各自相应最优性证明待核。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Paper: \"The maximization over $\\rho$ to find $C_E$ can be reduced to an optimization over one parameter, as symmetry considerations show that $\\rho$ is of the form $\\rho_x = \\mathrm{diag}(1-x,x)$\" and \"$C_H$ can also be obtained by optimizing over a one-parameter family which uses two signal states $\\rho_{x,+}$ and $\\rho_{x,-}$ with equal probability\". I recomputed the objectives: entropy exchange is diag(1−px,px) giving h₂(px), and each output N(ρ_{x,±}) has determinant p(1−p)x², giving exactly the printed square-root expression, so both one-parameter formulas are the correct readings. All binary-entropy arguments lie in [0,1] and 1−4p(1−p)x² ≥ 0, so no log-0 or negative-sqrt junk; p = 0 and p = 1 are included and give the correct degenerate values.",
+     "readback": "For every damping probability p ∈ [0,1], the qubit channel with Kraus operators diag(1,√(1−p)) and [[0,√p],[0,0]] has an attained maximum E of the full quantum mutual information H(ρ)+H(N(ρ))−H((N⊗I)Φ_ρ) over all input density matrices and purifications, and an attained maximum H of the full Holevo quantity over all finite ensembles, and these same numbers E and H are the maxima over x ∈ [0,1] of, respectively, h₂(x)+h₂((1−p)x)−h₂(px) and h₂((1−p)x)−h₂((1−√(1−4p(1−p)x²))/2).",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "对真实的两个 Kraus 算子给出的衰减概率，保留从全体密度态降到对角 ρ_x 的 C_E 优化和两等概率信号的 C_H 优化。各自相应最优性证明待核。"
+   "open": "对真实的两个 Kraus 算子给出的衰减概率，保留从全体密度态降到对角 ρ_x 的 C_E 优化和两等概率信号的 C_H 优化。各自相应最优性证明待核。",
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_12": {
    "id": "A3828.claim_12",
@@ -677740,11 +677911,33 @@
    "label": "Quantum reverse Shannon conjecture",
    "original": "\\section{Discussion---Quantum Reverse Shannon Conjecture}\nWe conjecture (QRSC) that in the presence of unlimited shared\nentanglement between sender and receiver, all quantum channels of\nequal $C_E$ can simulate one another with unit asymptotic\nefficiency, in the sense of eq.~(\\ref{MNsim}). By the results of\nthe previous section, the conjecture holds for classical channels\n(where the shared random information required for the classical\nreverse Shannon theorem is obtained from shared entanglement). In\nour previous paper \\cite{CEprl} we showed that the QRSC also holds\nfor another class of channels, the so-called Bell-diagonal\nchannels, which commute with teleportation and superdense coding.\nFor these channels, the single-use entanglement-assisted classical\ncapacity of the channel via superdense coding is equal to the\nforward classical communication cost of simulating it via\nteleportation. The QRSC asserts this equality holds asymptotically\nfor all quantum channels, even when (as for the amplitude damping\nchannel) it is does not hold for single uses of the channel. We\nhope that the arguments used to prove the classical reverse\nShannon theorem can be extended to demonstrate its quantum analog.\n\nIf the QRSC is true, one useful corollary would be the inability\nof a classical feedback channel from Bob to Alice to increase $C_E$. A\ncausality argument shows that a feedback channel cannot increase $C_E$\nfor noiseless quantum channels. If we could simulate noisy quantum\nchannels by noiseless ones, this would imply that if a feedback\nchannel increased $C_E$ for any noisy channel, it would have to\nincrease $C_E$ for noiseless ones as well, violating causality.\n\nWe thank Igor Devetak, David DiVincenzo, Alexander Holevo, Michael\nNielsen and Barbara Terhal for helpful discussions, and the\nreferees for careful reading and advice resulting in significant\nimprovements.\n\n\\begin{thebibliography}{10}\n\\setlength{\\itemsep}{0pt}\n\\setlength{\\parsep}{0pt}\n\\setlength{\\parskip}{0pt}\n\n\\bibitem{AS} N. Alon and J. H. Spencer, {\\em The Probabilistic Method,}\nJohn Wiley and Sons, New York (1991).\n\\bibitem{AK} A. Ashikhmin and E. Knill, ``Nonbinary quantum stabilizer codes,''\n{\\em IEEE Trans.\\ Inf.\\ Theory} {\\bf 47,} pp. 3065--3072 (2001);\nLANL eprint quant-ph/0005008.\n\\bibitem{BNS97}H. Barnum, M.~A. Nielsen, and B. Schumacher, ``Information\ntransmission through noisy quantum channels,'' {\\em Phys.\\  Rev.\\  A} {\\bf 57,}\npp. 4153--4175 (1998);  LANL eprint quant-ph/9702049.\n\\bibitem{BST}H. Barnum, J. A. Smolin, and B. M. Terhal, ``The quantum\ncapacity is properly defined without encodings,''\n{\\em Phys.\\ Rev.\\  A} {\\bf 58,} pp.\\ 3496--3501 (1998); LANL e-print\nquant-ph/9711032.\n\\bibitem{BBPS} C.~H. Bennett, H.~J. Bernstein, S. Popescu, and B. Schumacher,",
    "plain": "对所有同 C_E 真实量子信道和无限共享纠缠，按 Eq.(4) 与 p.5 字面保真度表达双向单位速率。取同一个制备 I/2 的信道，m>0 次目标为 I/2^m，任意归一输出按印版保真度至多 1/4。通常 Uhlmann 保真度加缺失矩阵平方根的读法单独保留。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Paper: \"We conjecture (QRSC) that in the presence of unlimited shared entanglement between sender and receiver, all quantum channels of equal $C_E$ can simulate one another with unit asymptotic efficiency, in the sense of eq.~(\\ref{MNsim}).\" The Lean states it as a proposition (not a proved result), quantifies over channels of equal C_E in the finite-dimensional framework used throughout the paper, and requires both simulation directions with m/n → 1 and fidelity > 1−ε for all inputs, matching Eq. (MNsim). It deliberately keeps the printed fidelity \"F=(\\tr(\\sqrt\\rho\\;\\sigma\\sqrt{\\rho}))^2\" without the outer square root; the hypothesis is satisfiable (e.g. two identical channels).",
+     "readback": "For any two finite-dimensional Kraus channels N and M with positive input/output dimensions whose operational entanglement-assisted capacities (suprema of the rate sets of claim_1) coincide, each can simulate the other at unit asymptotic rate: for every ε,η > 0 and every L there exist n ≥ L, n > 0 and m with m/n > 1−η, a shared density matrix on Fin a × Fin b, a CPTP encoder from H_M^{⊗m}⊗Alice's half into n uses of N and a CPTP decoder from N's outputs⊗Bob's half into H_M,out^{⊗m}, such that for every unit input vector ψ the printed mixed-state fidelity (Tr(√ρ σ √ρ))² between M^{⊗m}(ψ) and the simulated output exceeds 1−ε.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -677758,7 +677951,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z",
+   "severity": "实质性"
   },
   "A3828.claim_13": {
    "id": "A3828.claim_13",
@@ -677768,11 +677963,33 @@
    "label": "§IV 输入和联合类型类数的多项式上界",
    "original": "\nIt can readily be seen that the probability of failure in step\n5---i.e., of there being no string of the correct Hamming distance\nin the preagreed set $Z(R,n)$---decreases exponentially with $n$\nas long as $\\epsilon>0$. Thus the probability of needing to use\nmore than $C(1+\\epsilon)$ bits of forward communication\napproaches zero as required by Eq.~(\\ref{BSC2}). On the other\nhand, regardless of whether step 5 succeeds or fails, the final\noutput is correctly distributed (satisfying Eq.~(\\ref{BSC2}))\nsince it has the correct distribution of Hamming distances from\nthe input $x$, and, for each Hamming distance, is equidistributed\namong all strings at that Hamming distance from $x$. The theorem\nfollows.\n\n\nFor a general discrete memoryless channel the protocol must be\nmodified to take account of the nonbinary input and output\nalphabets, and the fact that the output entropy may be different",
    "plain": "输入类型按每种符号频数，联合类型按符号对频数。每个频数有 n+1 种取值，得到固定字母表的多项式计数上界及明确常数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Paper: \"Evidently, for any given input and output alphabet size, the number of ITCs, and the number of JTC are each polynomial in $n$.\" The Lean renders 'polynomial in n' by the standard explicit bounds (n+1)^a and (n+1)^{ab}, which are valid for all n (each of the a, resp. ab, letter counts lies in {0,…,n}) and are exactly the counting the paper alludes to; nothing is restricted to finitely many n. Type classes are correctly identified with frequency vectors and joint type classes with frequency vectors of the paired word, and degenerate alphabets give empty/one-element sets so no junk values occur.",
+     "readback": "For every input alphabet size a and output alphabet size b there is a positive real constant K and a threshold n₀ such that for all n ≥ n₀ the number of distinct letter-frequency vectors of length-n input words is at most K(n+1)^a, and the number of distinct joint letter-frequency vectors of length-n input/output pairs (counted as frequency vectors of the paired word over the a·b product alphabet) is at most K(n+1)^{a·b}.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -677786,7 +678003,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_14": {
    "id": "A3828.claim_14",
@@ -677796,11 +678014,33 @@
    "label": "§IV 联合类型内的转移概率相等",
    "original": "hand, regardless of whether step 5 succeeds or fails, the final\noutput is correctly distributed (satisfying Eq.~(\\ref{BSC2}))\nsince it has the correct distribution of Hamming distances from\nthe input $x$, and, for each Hamming distance, is equidistributed\namong all strings at that Hamming distance from $x$. The theorem\nfollows.\n\n\nFor a general discrete memoryless channel the protocol must be\nmodified to take account of the nonbinary input and output\nalphabets, and the fact that the output entropy may be different",
    "plain": "保留频数等价的作者定义，即同一位置排列同时作用于输入和输出。证明并行 DMC 的概率乘积在该排列下完全相同。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Paper: \"$(x_1,y_1)$ and $(x_2,y_2)$ belong to the same JTC if and only if there exists a permutation of letter positions, $\\pi$, such that $\\pi(x_1)=x_2$ and $\\pi(y_1)=y_2$\" and \"the transition probability $(N^n)_{yx}$ is equal for all pairs $(x,y)$ in a given JTC\". The Lean uses one common permutation for both words (not two independent ones) and the n-fold product of the single-letter stochastic matrix, which is exactly N^n. The statement is for all n (including n = 0, where both products are 1), the hypothesis is clearly satisfiable, and no division or truncated subtraction is involved.",
+     "readback": "For all alphabet sizes a, b, all block lengths n, every row-stochastic nonnegative matrix N (a DMC), and all input words x, x′ and output words y, y′, if there is a permutation e of the n letter positions with x′ = x∘e and y′ = y∘e (i.e. the pairs lie in the same joint type class), then the memoryless product ∏ᵢ N(x′ᵢ,y′ᵢ) equals ∏ᵢ N(xᵢ,yᵢ).",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -677814,7 +678054,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_15": {
    "id": "A3828.claim_15",
@@ -677824,11 +678065,33 @@
    "label": "§IV 原印严格不等式 Cₖ<C",
    "original": "distance also needs to be generalized. The new protocol uses the\nnotion of {\\em type class\\/}\\cite{CT,C-K}. Two $n$-character\nstrings belong to the same type class if they have equal letter\nfrequencies (for example four a's, three b's, twelve c's etc.),\nand are therefore equivalent under some permutation of letter\npositions. We will consider input type classes (ITCs) and joint\ninput/output type classes (JTC), the latter being defined as a\nset of input/output pairs (x,y) equivalent under some common\npermutation of the input and output letter positions. In other\nwords, $(x_1,y_1)$ and $(x_2,y_2)$ belong to the same JTC if and\nonly if there exists a permutation of letter positions, $\\pi$,\nsuch that $\\pi(x_1)=x_2$ and $\\pi(y_1)=y_2$. Evidently, for any\ngiven input and output alphabet size, the number of ITCs, and the\nnumber of JTC are each polynomial in $n$. Let $k=1,2...K_n$\nindex the ITCs, and $\\ell=1,2...L_n$ the JTC for inputs of",
    "plain": "保持均匀输入类型类、归一互信息及原印严格小于。取唯一输入、唯一输出的 DMC，整体容量和类型类归一互信息都是零。原后段写出的非严格上界与此不等式另列。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper prints \"where $C_k<C$ is the channel's capacity for inputs in the $k$'th ITC (in other words, $1/n$ times the channel's input:output mutual information on $n$-letter inputs uniformly distributed over the $k$'th ITC)\". The Lean uses exactly that parenthetical definition (uniform on the type class of x, block channel, divided by n with n>0) and keeps the strict '<' for every n and every ITC, i.e. it does not silently repair the misprint even though the same section later says \"$nC$ is an upper bound the input:output mutual information $nC_k$\" (so equality can occur, e.g. a BSC at n=1). Capacity is a genuine sSup over a nonempty bounded set (a>0), and no 0-division or log-0 trap is hit.",
+     "readback": "For every pair of positive alphabet sizes a,b, every row-stochastic nonnegative channel N : a→b, every block length n>0 and every input word x of length n, the quantity (1/n)·[H(output distribution of N^{⊗n} on the uniform distribution over the input type class of x) minus the average row entropy] is strictly smaller than the Shannon capacity of N, defined as the supremum of the single-letter mutual information over all input probability vectors.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -677842,7 +678105,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z",
+   "severity": "实质性"
   },
   "A3828.claim_16": {
    "id": "A3828.claim_16",
@@ -677852,11 +678117,33 @@
    "label": "§II.A Eq.(13) 印版 Weyl 求和",
    "original": "as in \\cite{AK}.\nTo achieve the capacity given by the above formula (\\ref{nomax})\nwith $\\rho = I/d$, Alice and Bob start\nby sharing\na $d$-dimensional maximally entangled state $\\phi$.  Alice applies one of the\n$d^2$ transformations $U_{j,k}$ to her part of $\\phi$, and then sends\nit through the channel ${\\cal N}$.\nBob gets one of the $d^2$ quantum\nstates $({\\cal N}\\otimes {\\cal I}) (U_{j,k} \\otimes {\\cal I}) \\phi$.  It is straightforward to\nshow that averaging over the matrices $U_{j,k}$ effectively\ndisentangles Alice's and Bob's pieces, so we obtain\n\\begin{eqnarray}\n\\sum_{j,k=1}^d ({\\cal N}\\otimes {\\cal I}) (U_{j,k} \\otimes {\\cal I}) \\phi\n&=& {\\cal N}(\\Tr_B \\phi) \\otimes \\Tr_A \\phi \\nonumber \\\\\n&=& {\\cal N}(\\rho) \\otimes \\rho\n\\end{eqnarray}\nwhere $\\rho = \\frac{1}{d}I$.  The entropy of this quantity is the first\nterm of Holevo's formula \\ref{Holevo}, and\ngives the first\ntwo terms of (\\ref{nomax}).  The entropy of each of the\n$d^2$ states $({\\cal N}\\otimes {\\cal I})(U_{j,k} \\otimes {\\cal I})\\phi$ is\n$H(({\\cal N} \\otimes {\\cal I})(\\Phi_\\rho))$, since each of the\n$(U_{j,k}\\otimes {\\cal I})(\\phi)$",
    "plain": "保留印版求和中未写归一系数，不改变 Weyl 族和最大纠缠态。取二能级恒等信道，左式 (00,00) 系数为 1 与右式 1/4 不同。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Printed: \"\\sum_{j,k=1}^d ({\\cal N}\\otimes{\\cal I}) (U_{j,k}\\otimes{\\cal I})\\phi = {\\cal N}(\\Tr_B\\phi)\\otimes\\Tr_A\\phi = {\\cal N}(\\rho)\\otimes\\rho\". The Lean keeps the sum without the 1/d² that the word \"averaging\" would require, so the printed identity (LHS trace d², RHS trace 1) is reproduced verbatim rather than corrected; the exponents j.val+1, k.val+1 correctly realise the printed range 1..d, and d>0 guards the 1/d entries and the mod-d shift.",
+     "readback": "For every d>0, every output dimension and every trace-preserving Kraus channel N : d→out, the unnormalised double sum over j,k = 1..d of (N⊗I) applied to (U_{j,k}⊗I)φ(U_{j,k}⊗I)†, with φ the d-dimensional maximally entangled density matrix (entries 1/d) and U_{j,k}=T^j R^k built from T_{a,b}=δ_{a,(b-1) mod d} and R_{a,b}=e^{2πia/d}δ_{a,b}, equals N(I/d) ⊗ (I/d).",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "refute_claim_16",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -677870,7 +678157,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z",
+   "severity": "实质性"
   },
   "A3828.claim_17": {
    "id": "A3828.claim_17",
@@ -677880,8 +678169,17 @@
    "label": "§I 原印混态保真度与自身相等的条件",
    "original": "channel ${\\cal N}$; ${\\cal B}$ is a decoding subprotocol, to be\nperformed by Bob, which receives $n$ (possibly entangled) channel\noutputs and produces an $m$-qubit output for the entire protocol;\nfinally $F(\\psi,{\\cal A},{\\cal B},{\\cal N})$ is the {\\em fidelity}\nof this output relative to the input $\\psi$, i.e., the probability\nthat the output state would pass a test determining whether it is\nequal to the input (more generally, the fidelity of one mixed\nstate $\\rho$ relative to another $\\sigma$ is\n$F=(\\tr(\\sqrt\\rho\\;\\sigma\\sqrt{\\rho}))^2$). Different capacities\nare defined depending on the specification of $\\Gamma$, ${\\cal A}$\nand ${\\cal B}$. The classical capacities $C$ and $C_E$ are defined\nby restricting $\\psi$ to a standard orthonormal set of states,\nwithout loss of generality the ``Boolean'' states labelled by bit\nstrings $\\Gamma_m=\\{\\ket{0},\\ket{1}\\}^{\\otimes m}$; for the",
    "plain": "对实印 trace 中未出现额外矩阵平方根的式子，取最大混合态 I/2 与自身。Lean 得精确值 1/4，从而打破所述同态保真条件。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "problem",
+     "note": "The paper only defines fidelity: \"(more generally, the fidelity of one mixed state $\\rho$ relative to another $\\sigma$ is $F=(\\tr(\\sqrt\\rho\\;\\sigma\\sqrt{\\rho}))^2$)\". It nowhere states that F(ρ,ρ)=1 for every density matrix; the Lean turns the printed (misprinted, outer square root missing) definition into a universal self-fidelity assertion. With the printed formula F(ρ,ρ)=(tr ρ²)², which is 1 only for pure ρ (ρ=I/2 gives 1/4), so a purity hypothesis is missing and the added statement is not what is printed.",
+     "readback": "For every dimension d and every positive-semidefinite trace-one complex matrix ρ, the quantity (Re tr(√ρ · ρ · √ρ))² — i.e. (tr ρ²)² — equals 1.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -677898,7 +678196,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_18": {
    "id": "A3828.claim_18",
@@ -677908,11 +678207,33 @@
    "label": "§II.B Eq.(40) 输出态压缩的印版维数极限",
    "original": "$T_{mn, {\\delta_2}, {\\cal N}(\\rho)}$ with fidelity $1-\\epsilon$;\nthat is, that\n\\beq\n\\sum_k \\bra{\\bar{s}} \\otimes_k A_k^\\dag \\Pi_{T_{n,\\delta_1,\\rho}} \\otimes_k A_k\n\\ket{\\bar{s}} \\geq 1-\\epsilon.\n\\eeq\nThis will prove the theorem, as by averaging over all $\\delta_1$-typical\nstates $\\ket{\\bar{s}}$ we obtain a source with density matrix\n${\\cal N}^{\\otimes n}(\\pi_{T_{n,\\delta_1,\\rho}})$ whose projection\nhas average fidelity $1-\\epsilon$.  This implies, via the theorems on\nSchumacher compression, that\n\\begin{eqnarray}\nH ( {\\cal N}^{\\otimes n}(\\pi_{T_{n,\\delta_1, \\rho}})) &\\leq&\n\\lim_{m \\rightarrow \\infty}\n\\frac{1}{m} \\dim \\,  T_{mn,{\\delta_2}, {\\cal N}(\\rho)} \\nonumber \\\\\n&\\leq&\nn (H({\\cal N}(\\rho)) + \\delta_3)\n\\end{eqnarray}",
    "plain": "保留 Eq.(40) 一般量词包括信道、频数窗、谱极值、输出投影验收及两侧熵不等式，并用二能级均匀态和恒等信道抵触。反例的投影验收为一，裸维数除以块数仍不能趋于有限值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Printed: \"H({\\cal N}^{\\otimes n}(\\pi_{T_{n,\\delta_1,\\rho}})) \\leq \\lim_{m\\rightarrow\\infty}\\frac{1}{m}\\dim T_{mn,\\delta_2,{\\cal N}(\\rho)} \\leq n(H({\\cal N}(\\rho))+\\delta_3)\" with \"\\delta_3 = \\delta_2 d_{\\mathrm{out}}\\log(\\omega_{\\max}/\\omega_{\\min})\" and \"\\delta_2=(d+1)\\delta_1\". The Lean deliberately uses the raw cardinality (no log), reproducing the printed misprint of Eq. (40) rather than the earlier log-dim version; wmin>0 is guaranteed by bsPositiveSpectralExtrema so log(wmax/wmin) and the 1/m limit are safe, and the hypotheses are satisfiable (e.g. d=out=1).",
+     "readback": "For positive d, out, n, a channel N : d→out, a diagonal input state p, a unitary U diagonalising N(p) with eigenvalue vector ω whose smallest positive and largest eigenvalues are wmin>0 and wmax, and δ₁,δ₂>0 with δ₂=(d+1)δ₁ and a nonempty δ₁-window: if for every ε>0 the projection mass of m copies of the rotated output state Q=N^{⊗n}(π_{T_{n,δ₁}}) onto the δ₂-frequency window of ω of length mn is eventually ≥1−ε, then there is a real L with H(Q) ≤ L, (1/m)·|window of ω of length mn| → L, and L ≤ n(H(N(p)) + δ₂·out·log₂(wmax/wmin)).",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -677926,7 +678247,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z",
+   "severity": "实质性"
   },
   "A3828.claim_19": {
    "id": "A3828.claim_19",
@@ -677936,11 +678259,33 @@
    "label": "§II.B 用输入维数平方约束 Kraus 算子数",
    "original": "We first need some\nnotation.  Let the eigenvalues and eigenvectors of $\\rho$ be\n$\\lambda_j$ and $\\ket{v_j}$, with $1 \\leq j \\leq d$.\nLet the noisy channel $\\cal N$ map a $d$-dimensional space to\na $d_{\\mathrm{out}}$-dimensional space.\nChoose a Krauss representation for ${\\cal N}$, so that\n\\[\n{\\cal N}(\\sigma) = \\sum_{k=1}^{c} A_k \\sigma A_k^\\dag \\,,\n\\]\nwhere $c \\leq d^2$ and\n$\\sum_{k=1}^{c} A_k^\\dag A_k = I$.\nThen we have\n\\[\n{\\cal N}(\\rho) = \\sum_{j=1}^d \\sum_{k=1}^{c} \\lambda_j A_k \\proj{v_j}\nA_k^\\dag.\n\\]\nWe let",
    "plain": "原文允许 d_out≠d。保留用不超过 d² 个 Kraus 算子实现同一任意信道的断言，取 d=1、输出 I/2 的 CPTP 信道。零个 Kraus 违反归一，一个 Kraus 得秩至多一的外积，不能是 I/2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Printed: \"Choose a Krauss representation for ${\\cal N}$, so that ${\\cal N}(\\sigma)=\\sum_{k=1}^{c}A_k\\sigma A_k^\\dag$, where $c\\leq d^2$ and $\\sum_{k=1}^{c}A_k^\\dag A_k=I$\", with d the input dimension (\"Let the noisy channel $\\cal N$ map a $d$-dimensional space to a $d_{\\mathrm{out}}$-dimensional space\"). The Lean keeps the bound d² exactly as printed instead of the generally correct d·d_out (it fails for d=1, out=2 with a rank-2 output), and the completeness field matches ∑A†A=I; equality of the induced maps on all matrices is the same as equality of channels.",
+     "readback": "For all positive input and output dimensions d, out and every trace-preserving Kraus channel N : d→out, there exists another trace-preserving Kraus channel K with at most d² operators that induces exactly the same linear map on all matrices.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "refute_claim_19",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -677954,7 +678299,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z",
+   "severity": "实质性"
   },
   "A3828.claim_20": {
    "id": "A3828.claim_20",
@@ -677964,11 +678311,33 @@
    "label": "§II.B Eq.(38) 中心窗口的印版概率界",
    "original": "\\end{eqnarray*}\nTogether, these bounds show that\n\\begin{equation}\n\\Pr[ \\,|\\N_{\\ket{w_k}}(\\ket{r}) - (\\omega_k + \\Delta_k')mn  |\\,\n< \\delta mn] < 2 e^{-2\\delta^2 mn}.\n\\end{equation}\nIf we take",
    "plain": "照录印版绝对偏差小于阈值的中心区间事件及指数上界。取确定型通道和两个独立位置，中心区间概率一，原印上界严格小于一。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper prints \"\\Pr[ \\,|\\N_{\\ket{w_k}}(\\ket{r}) - (\\omega_k + \\Delta_k')mn  |\\, < \\delta mn] < 2 e^{-2\\delta^2 mn}\" — an evident misprint, since Chernoff bounds the *outside* event; the Lean deliberately keeps the inner strict '<' (central window) and the outer strict '<', so it reproduces the printed (mathematically wrong) inequality rather than silently repairing it. The mean ∑_i P(x i) j is exactly (ω_k+Δ'_k)mn because ∑_a count_a(x) p_{aj} = mn∑_a(λ_a+Δ_a)p_{aj}, and the product weight is the memoryless output distribution, so the sum really is the printed probability. Hypotheses are satisfiable (e.g. uniform ρ, δ₁ = 1), m*n > 0 so no truncation or division issues arise.",
+     "readback": "For all natural d, out, m, n that are strictly positive, every row-stochastic matrix P : Fin d → Fin out → ℝ, every probability vector ρ on Fin d, every input word x of length m*n lying in the δ₁-frequency window of ρ (letters with ρ a = 0 must have count 0, others must satisfy |count − ρ a·(mn)| < δ₁·(mn)), and every δ₁ > 0, δ > 0, the sum of the product weights ∏_i P(x i)(y i) over those output words y whose count of the fixed output letter j differs from the expected count ∑_i P(x i) j by strictly less than δ·(m*n) is strictly less than 2·exp(−2δ²·(m*n)).",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "refute_claim_20",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -677982,7 +678351,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z",
+   "severity": "实质性"
   },
   "A3828.claim_22": {
    "id": "A3828.claim_22",
@@ -677992,11 +678363,33 @@
    "label": "§III.A Eq.(79) 放大器容量的印版界",
    "original": "Conversely, Alice and Bob can simulate a quantum Gaussian channel by using\na classical complex Gaussian channel: Alice measures her state (in the\ncoherent state basis), sends the result through the classical channel,\nand Bob prepares a coherent state that depends on the signal he receives.\nIf Alice starts with a state\n$\\ket{\\alpha}$, when she measures it, she obtains a complex\nnumber $\\alpha + \\epsilon$ where $\\epsilon$ is a Gaussian with mean 0 and\nvariance $1$.  She can then multiply by $k^2$ to get\n$k^2 \\alpha + k^2 \\epsilon$.  To simulate the quantum Gaussian\nchannel, she must send this state through a classical channel with noise\n$N-k^2$ if $k \\leq 1$, and $N-1$ if $k \\geq 1$.  This classical channel must\nthen have classical capacity greater than $C_E$ for the quantum Gaussian\nchannel it is simulating.  The arguments in this\nparagraph thus give bounds of\n\\beq\n\\log \\left( 1 + \\frac{k^2 S}{N+1} \\right)  \\leq C_E \\leq\n\\log \\left( 1 + \\frac{S+1}{N/k^2-1} \\right)\n\\label{r-0-bounds-littlek}\n\\eeq\nfor $k \\geq 1$, and of\n\\beq",
    "plain": "保持 k≥1 分支，且用所有分母为正的精确例 k=3、N=14、S=4。原 CE 中热熵参数为整数；以正对数和整数幂比证明实际公式严格小于原印下界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Printed: \"\\log(1 + \\frac{k^2 S}{N+1}) \\leq C_E \\leq \\log(1 + \\frac{S+1}{N/k^2-1})\" ... \"for $k \\geq 1$\". The Lean keeps these printed constants verbatim even though the surrounding paragraph derives noise N+k² and N−1 for k ≥ 1 (i.e. it does not repair the apparent swap), and instantiates C_E by the paper's own Eq. (Gaussian-CE) formula with the correct k ≤ 1 / k ≥ 1 branches. The extra guards k² < N and S ≥ 0 only remove the region where the printed denominator N/k²−1 is ≤ 0 (division by zero / log of a negative number); with them all g-arguments are provably ≥ 0, so no Real.log 0 junk is used, and the hypotheses are clearly satisfiable (e.g. k=1, N=2, S=1).",
+     "readback": "For all real k, N, S with 1 ≤ k, k² < N and 0 ≤ S, the closed-form Gaussian entanglement-assisted capacity g(S)+g(S')−g((D+S'−S−1)/2)−g((D−S'+S−1)/2) (with S' = k²S+N for k ≤ 1 and k²S+N+k²−1 otherwise, D = √((S+S'+1)²−4k²S(S+1)), g(x) = (x+1)log₂(x+1) − x log₂ x) lies between log₂(1+k²S/(N+1)) and log₂(1+(S+1)/(N/k²−1)), both inequalities non-strict.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "refute_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -678010,7 +678403,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z",
+   "severity": "实质性"
   },
   "A3828.claim_23": {
    "id": "A3828.claim_23",
@@ -678020,11 +678415,33 @@
    "label": "§III.A Eq.(80) 衰减器容量的印版界",
    "original": "\\eeq\nfor $k \\geq 1$, and of\n\\beq\n\\log \\left( 1 + \\frac{S}{N/k^2+1} \\right)  \\leq C_E \\leq\n\\log \\left( 1 + \\frac{k^2 (S+1)}{N-1} \\right)\n\\label{r-0-bounds-bigk}\n\\eeq\nfor $k \\leq 1$.  If we hold $S/N$ fixed, and let both these variables",
    "plain": "保持 k≤1 分支，且用所有分母为正的精确例 k=1/2、N=4、S=24。原 CE 公式严格小于下界，整数幂比较与对数单调性的 Lean 证明保留原有常数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Printed: \"\\log(1 + \\frac{S}{N/k^2+1}) \\leq C_E \\leq \\log(1 + \\frac{k^2 (S+1)}{N-1})\" ... \"for $k \\leq 1$\"; the Lean reproduces exactly these numerators/denominators (again without correcting the mismatch with the text's noise N+1 / N−k²). The added 0 < k and 1 < N are the minimal guards keeping N/k² and N−1 out of the junk regime (k=0 would give N/0 = 0, N=1 would give division by 0), and S ≥ 0 is the paper's energy convention; satisfiable, e.g. k=0.5, N=2, S=1, where the closed form gives ≈0.192 between ≈0.152 and ≈0.585.",
+     "readback": "For all real k, N, S with 0 < k, k ≤ 1, 1 < N and 0 ≤ S, the same closed-form Gaussian C_E expression is bounded below by log₂(1+S/(N/k²+1)) and above by log₂(1+k²(S+1)/(N−1)), with non-strict inequalities.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "refute_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -678038,7 +678455,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z",
+   "severity": "实质性"
   },
   "A3828.claim_24": {
    "id": "A3828.claim_24",
@@ -678048,11 +678467,33 @@
    "label": "§III.A 热态光子数分布、平均值及熵",
    "original": "\nWe also need thermal states, which are the equilibrium distribution\nof the harmonic oscillator for a fixed temperature.  The thermal\nstate with average energy $S$ is the state\n\\begin{eqnarray}\n\\nonumber\nT_S &= &\\frac{1}{S+1}\\sum_{j=0}^\\infty\n\\left( \\frac{S}{S+1}\\right)^j \\proj{n=j}\\\\\n&=& \\frac{1}{\\pi S}\\int e^{-|z|^2/S}\\proj{z}\\, d^2 z.\n\\end{eqnarray}\nThe entropy of the thermal state $T_S$ is\n\\beq\ng(S) = (S+1)\\log(S+1) - S \\log(S)\\, .\n\\eeq\n\nWe are now ready to define the quantum analog of the classical",
    "plain": "对任意非负信号能量，归一、非负、有限平均光子数与几何分布 von Neumann 对角熵 g(S) 均逐式核对。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Paper: \"$T_S = \\frac{1}{S+1}\\sum_{j=0}^\\infty (\\frac{S}{S+1})^j \\proj{n=j}$\" is \"the thermal state with average energy $S$\", and \"The entropy of the thermal state $T_S$ is $g(S) = (S+1)\\log(S+1) - S\\log(S)$\". Since T_S is diagonal in the number basis, the Shannon entropy of the weights is its von Neumann entropy, and log₂ matches the paper's bit convention. The boundary S = 0 is handled correctly rather than by junk: Lean's 0^0 = 1 gives the vacuum distribution, and the 0·log₂0 terms vanish, so entropy 0 = g(0); the omitted coherent-state integral representation is a different display and is not part of this claim.",
+     "readback": "For every real S ≥ 0, the photon-number weights w_j = (S+1)⁻¹(S/(S+1))^j are all non-negative, sum to 1, have mean ∑ j·w_j = S, and their base-2 Shannon entropy −∑' w_j log₂ w_j equals (S+1)log₂(S+1) − S log₂ S.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -678066,7 +678507,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_25": {
    "id": "A3828.claim_25",
@@ -678076,11 +678518,33 @@
    "label": "§III.A Eq.(81) 双模压缩态的热边缘",
    "original": "The squeezed state used, with squeezing parameter $r \\geq 0$, is expressed in\nthe number basis as\n\\beq\n\\ket{s_r} =\n\\frac{1}{\\cosh r} \\sum_{j=0}^\\infty (\\tanh r)^j \\ket{n_A=j}\\ket{n_B=j},\n\\eeq\nwhere $n_A$ and $n_B$ are the photon numbers in Alice's and Bob's modes,\nrespectively.\n%In terms of the annihilation and creation operators, this is\n%\\[\n%\\ket{s_r} = e^{r (a_A a_B + a_A^\\dag a_B^\\dag)} \\ket{0}\\ket{0}\n%\\]\nThis state is squeezed, which means that it cannot be represented as a\nmixture of coherent states with positive coefficients.\nIn this state, the uncertainty in the difference of Alice and Bob's\nposition coordinates, $x_A - x_B$, is reduced, as is the uncertainty\nin the sum of their momentum coordinates $p_A + p_B$.  The conjugate\nvariables, $x_A + x_B$ and $p_A - p_B$, have increased uncertainty.  If\nAlice and Bob measure their position coordinates, the difference of these\ncoordinates is a Gaussian variable with mean $0$ and variance $e^{-2r}$,\nwhile the sum is a Gaussian with mean $0$ and variance $e^{2r}$.\nSimilarly, if they measure their momentum coordinates, the sum\nhas variance $e^{-2r}$ while the difference has variance $e^{2r}$.\nFurther, if either Alice's or Bob's\nstate is considered separately, it is a thermal state with average energy\n$\\sinh^2 r$.\n",
    "plain": "保留两模共同光子数基、非负压缩参数和两边缘，求和核验两边缘的热模型和平均能量。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Paper: \"$\\ket{s_r} = \\frac{1}{\\cosh r}\\sum_j (\\tanh r)^j \\ket{n_A=j}\\ket{n_B=j}$\" with \"if either Alice's or Bob's state is considered separately, it is a thermal state with average energy $\\sinh^2 r$\". The two Gram-matrix identities are exactly the two reduced density matrices being diagonal with thermal entries, since (tanh r)^{2i}/cosh²r = (S+1)⁻¹(S/(S+1))^i for S = sinh²r, and the mean clause matches the stated energy. r ≥ 0 is the paper's stated squeezing range, cosh r > 0 so no division by zero, and r = 0 degenerates correctly to the product vacuum.",
+     "readback": "For every real r ≥ 0, the coefficient array c_{ij} = (tanh r)^i/cosh r if i = j and 0 otherwise satisfies: for all i,k the sum ∑'_j c_{ij}c_{kj} equals the thermal weight at S = sinh²r of index i when i = k and 0 otherwise, and symmetrically for ∑'_i c_{ij}c_{ik}; moreover that thermal distribution has mean sinh²r.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -678094,7 +678558,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_26": {
    "id": "A3828.claim_26",
@@ -678104,11 +678569,33 @@
    "label": "§III.A 连续变量隐形传态上界的最优压缩参数",
    "original": "who then displaces his half of the shared state using $D(x_m + i p_m)$.\n\nUsing continuous-variable teleportation, Alice can simulate a quantum\nGaussian\nchannel with $k=1$, average input energy $S$ and noise $N$ by sending\nthe value $x_m + i p_m$ over\na classical complex Gaussian\nchannel with average input energy $S+(\\cosh r)^2$ and noise $N-e^{-2r}$.\nThis gives a bound equal to the classical capacity of this channel:\n\\beq\nC_E \\leq \\log\\left(1 + \\frac{S + (\\cosh r)^2}{N-e^{-2r}}\\right).\n\\label{r-bound-upper}\n\\eeq\nFinding the $r$ which minimizes this expression gives\n\\beq\ne^{2r} = \\frac{D_1+1}{N}\n\\eeq\nwhere\n\\beq\nD_1 = \\sqrt{(N+1)^2 + 4NS}\n\\eeq",
    "plain": "固定 k=1 及印版噪声和信号范围，在全部许可压缩参数上证明给出的上界最优值和取得时的 t=e^(2r)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "Paper: \"Finding the $r$ which minimizes this expression gives $e^{2r} = \\frac{D_1+1}{N}$\" with \"$D_1 = \\sqrt{(N+1)^2 + 4NS}$\", yielding \"$C_E \\leq \\log(1 + \\frac{S + (D_1 + N+1)/(2N)}{N})$\". Substituting t = e^{2r} turns (S+cosh²r)/(N−e^{-2r}) into exactly (t²+(4S+2)t+1)/(4(Nt−1)), the constraint r ≥ 0 becomes t ≥ 1, and N−e^{-2r} > 0 becomes Nt−1 > 0, so the domain and the printed final bound are reproduced verbatim; algebraically f(u) = (2NS+D₁+N+1)/(2N²), confirming the stated equality, and u is the unique critical point of f on (1/N,∞). All denominators are provably positive under the hypotheses, so no junk values are involved.",
+     "readback": "For all real N > 0 and S ≥ 0, putting D₁ = √((N+1)²+4NS) and u = (D₁+1)/N, one has u ≥ 1 and N·u − 1 > 0; the base-2 log of 1 plus the objective (t²+(4S+2)t+1)/(4(Nt−1)) at t = u equals log₂(1+(S+(D₁+N+1)/(2N))/N), and this value is ≤ the same expression at every t ≥ 1 with N·t − 1 > 0, i.e. u is the minimiser over the physical squeezing range.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -678122,7 +678609,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_27": {
    "id": "A3828.claim_27",
@@ -678132,11 +678620,33 @@
    "label": "§III.A 连续变量密集编码下界的最优压缩参数",
    "original": "\nSimilarly, if Alice uses superdense coding \\cite{cont-dense}\nto send a continuous variable\nto Bob, her protocol simulates a classical Gaussian channel.  The\naverage energy\ninput to this channel is $S-\\sinh^2 r$ and the noise is $N+e^{-2r}$,\nso we obtain the bound\n\\beq\nC_E \\geq \\log \\left(1 + \\frac{S-\\sinh^2 r}{N+e^{-2r}}\\right).\n\\label{r-bound-lower}\n\\eeq\nMaximizing this expression, we find the maximum is at\n$e^{2r} = (D_1-1)/N$, and the bound obtained is\n\\beq\nC_E \\geq \\log\\left( 1 + \\frac{S - (D_1 - N-1)/(2N)}{N}\\right).\n\\eeq\nNote that the bounds (\\ref{r-bound-upper}) and (\\ref{r-bound-lower})\nreduce to the bounds of (\\ref{r-0-bounds-littlek}) and\n(\\ref{r-0-bounds-bigk})\nwhen there is no entanglement\nin the squeezed state, i.e., when $r=0$.",
    "plain": "固定 k=1，保留印版允许的非负压缩及范围，验证最大下界及全域取得的参数，包括零信号情形。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper states: 'Maximizing this expression, we find the maximum is at $e^{2r} = (D_1-1)/N$, and the bound obtained is $C_E \\geq \\log\\left( 1 + \\frac{S - (D_1 - N-1)/(2N)}{N}\\right)$.' The Lean factor is algebraically (S-sinh^2 r)/(N+e^{-2r}) for t=e^{2r}>=1, with the nonnegative-factor guard excluding only parameters where the printed bound's argument is not a meaningful positive energy ratio.",
+     "readback": "For all noise N>0 and energy S>=0, with t=e^{2r} encoded directly by a real t>=1, the printed dense-coding factor (-t^2+(4S+2)t-1)/(4(Nt+1)) at u=(D1-1)/N is nonnegative, its log2 bound equals the printed optimised value, and no other admissible t>=1 gives a larger bound.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -678150,7 +678660,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_28": {
    "id": "A3828.claim_28",
@@ -678160,11 +678671,33 @@
    "label": "§III.A 零压缩时两种容量界的退化",
    "original": "C_E \\geq \\log\\left( 1 + \\frac{S - (D_1 - N-1)/(2N)}{N}\\right).\n\\eeq\nNote that the bounds (\\ref{r-bound-upper}) and (\\ref{r-bound-lower})\nreduce to the bounds of (\\ref{r-0-bounds-littlek}) and\n(\\ref{r-0-bounds-bigk})\nwhen there is no entanglement\nin the squeezed state, i.e., when $r=0$.",
    "plain": "令压缩参数 r=0 且信道增益 k=1，并保留经典模拟的正噪声 N−1，证明连续变量上下界分别退化为原 (79)/(80) 相应的式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper says: 'Note that the bounds (r-bound-upper) and (r-bound-lower) reduce to the bounds of (r-0-bounds-littlek) and (r-0-bounds-bigk) when there is no entanglement in the squeezed state, i.e., when $r=0$.' At k=r=1 the two printed forms coincide as in the Lean equalities; N>1 is the printed simulation regime needed for the N-1 noise denominator to be positive.",
+     "readback": "For all N>1 and S>=0, substituting squeezing parameter t=e^{2r}=1 into the upper and lower factors gives exactly log2(1+(S+1)/(N-1)), expressed in both printed k=1 forms, and log2(1+S/(N+1)), also expressed in both printed k=1 forms.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -678178,7 +678711,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_29": {
    "id": "A3828.claim_29",
@@ -678188,11 +678722,33 @@
    "label": "§III.A 固定信噪比时四界的经典极限",
    "original": "for $k \\leq 1$.  If we hold $S/N$ fixed, and let both these variables\ngo to infinity, we find that these bounds all go to $\\log(1 + k^2S/N)$,\nwhich corresponds to the classical Shannon bound (since the signal \nstrength at the receiver is $k^2 S$). \n%% PWS Added above line\n",
    "plain": "任取正增益和固定正信噪比，沿任意 N 趋正无穷且 S/N 固定的序列，把印版每个界等比除以 N，并验证都收敛到同一经典对数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper states: 'If we hold $S/N$ fixed, and let both these variables go to infinity, we find that these bounds all go to $\\log(1 + k^2S/N)$.' The Lean encodes fixed ratio by S n=s*N n and both variables diverging via N n to infinity with s>0; the four expressions are exactly the four printed bound arguments at general k.",
+     "readback": "For every fixed k>0 and fixed ratio s=S/N>0, and every sequences N_n tending to infinity with S_n=s*N_n for all n, all four printed Gaussian bound expressions converge to log2(1+k^2 s).",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -678206,7 +678762,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_30": {
    "id": "A3828.claim_30",
@@ -678216,11 +678773,33 @@
    "label": "§IV 二元对称信道的经典容量",
    "original": "\nTo illustrate the central idea of the simulation, we prove the\ntheorem first for a binary symmetric channel (BSC), then extend\nthe proof to a general discrete memoryless channel.  Let $N$ be a\nbinary symmetric channel of crossover probability $p$.  Its\ncapacity $C$ is $1\\!-\\!H_2(p)=1+p\\log_2\np+(1\\!-\\!p)\\log_2(1\\!-\\!p)$. To prove the theorem in this case it",
    "plain": "对整个闭区间误码概率，保留原印 1−H₂(p)。上界由二元输出熵至多一、固定的条件熵得到；输入均匀分布达到上界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper states for a BSC of crossover probability p: 'Its capacity $C$ is $1\\!-\\!H_2(p)=1+p\\log_2 p+(1\\!-\\!p)\\log_2(1\\!-\\!p)$.' The Lean channel matrix, mutual-information capacity definition, and conversion Real.binEntropy/log 2 match this, including endpoints p=0 and p=1.",
+     "readback": "For every crossover probability p between 0 and 1, the defined Shannon capacity (supremum of mutual information over input distributions) of the 2x2 binary symmetric channel with diagonal entries 1-p and off-diagonal entries p equals 1 minus binary entropy of p in bits.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -678234,7 +678813,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_31": {
    "id": "A3828.claim_31",
@@ -678244,11 +678824,33 @@
    "label": "§III.B 振幅阻尼的印版 Kraus 归一",
    "original": "\nThe amplitude damping channel describes a qubit channel which sends states\nwhich decay by attenuation from $\\ket{1}$ to $\\ket{0}$, but which do not\nundergo any other noise.  This channel can be described by two Krauss\noperators,\n\\[\nA_1 = \\left(\n\\begin{array}{cc}\n1 & 0 \\\\\n0 & \\sqrt{1-p}\\\\\n\\end{array}\n\\right)\n\\rm{\\ \\ \\ and \\ \\ \\ }\nA_2 = \\left(\n\\begin{array}{cc}\n0 & \\sqrt{p}\\\\\n0 & 0 \\\\\n\\end{array}\n\\right)\n\\]\nwhere\n\\[\n{\\cal N}: \\rho \\rightarrow \\sum_{j=1}^2 A_j \\rho A_j^\\dag \\,.",
    "plain": "对 0≤p≤1 的全部衰减概率，直接验证两幅实际 2×2 矩阵的 Kraus 归一恒等式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper defines the amplitude damping channel by '$A_1 = \\begin{pmatrix}1&0\\\\0&\\sqrt{1-p}\\end{pmatrix}$ and $A_2 = \\begin{pmatrix}0&\\sqrt{p}\\\\0&0\\end{pmatrix}$' with ${\\cal N}:\\rho\\rightarrow\\sum_j A_j\\rho A_j^\\dag$. The Lean matrices and the normalisation equality are exactly the printed ones, with 0<=p<=1 ensuring the real square roots behave as printed.",
+     "readback": "For every damping probability p in [0,1], A1=diag(1,sqrt(1-p)) and A2=[[0,sqrt(p)],[0,0]] satisfy A1-dagger A1 + A2-dagger A2 = identity.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -678262,7 +678864,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_32": {
    "id": "A3828.claim_32",
@@ -678272,11 +678875,33 @@
    "label": "§III.B 两个原印信号态是归一纯态",
    "original": "For the same channel, $C_H$ can also be obtained by optimizing\nover a one-parameter family which uses two signal states $\\rho_{x,+}$\nand $\\rho_{x,-}$\nwith equal probability\\cite{Fuchs}.  These signal states are\n\\beq\n\\rho_{x,\\pm} = \\left(\\begin{array}{cc} 1-x & \\pm\\sqrt{x(1-x)} \\\\\n\\pm\\sqrt{x(1-x)} & x \\end{array}\\right).\n\\eeq\nAs $p$ goes to one, again we can analytically find the highest-order\nterm for $C_H$, which is\n\\beq",
    "plain": "对任意 x 在闭单位区间以及正负两个值，原矩阵来自一个归一实际两维向量的外积。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper prints \"These signal states are ρ_{x,±} = [[1−x, ±√(x(1−x))],[±√(x(1−x)), x]]\". The Lean matrix bsDampingPlusMinusDensity reproduces exactly these entries, including the same sign in both off-diagonal slots, and ψ = (√(1−x), ±√x) witnesses purity and unit trace. The range 0 ≤ x ≤ 1 is the one forced by ρ_x = diag(1−x,x), so Real.sqrt never sees a negative argument and no default value is used.",
+     "readback": "For every real x with 0 ≤ x ≤ 1 and for either sign (Bool), there exists a two-component complex vector ψ with ∑ᵢ ψᵢ·conj(ψᵢ) = 1 whose rank-one projector ψψ† equals the printed matrix [[1−x, ±√(x(1−x))],[±√(x(1−x)), x]]; i.e. both printed signal states ρ_{x,±} are normalized pure states.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -678290,7 +678915,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_33": {
    "id": "A3828.claim_33",
@@ -678300,11 +678926,33 @@
    "label": "§III.B 固定 x 处两种容量的近完全衰减渐近式",
    "original": "\\beq\nC_E \\approx - x (1-p)\\log(1-p)\n\\eeq\nfor $0 < x < 1$.\nHere we use ``$\\approx$'' to mean that the ratio of the two sides\napproaches 1 as $p$ goes to 1.\n\nFor the same channel, $C_H$ can also be obtained by optimizing\nover a one-parameter family which uses two signal states $\\rho_{x,+}$\nand $\\rho_{x,-}$\nwith equal probability\\cite{Fuchs}.  These signal states are\n\\beq\n\\rho_{x,\\pm} = \\left(\\begin{array}{cc} 1-x & \\pm\\sqrt{x(1-x)} \\\\\n\\pm\\sqrt{x(1-x)} & x \\end{array}\\right).\n\\eeq\nAs $p$ goes to one, again we can analytically find the highest-order\nterm for $C_H$, which is\n\\beq\nC_H  \\approx - x(1-x)(1-p)\\log(1-p).\n\\eeq\nThus, as $p$ goes to 1, the values of $x$ maximizing $C_E$ and $C_H$\nrespectively approach $1$ and $1/2$, and",
    "plain": "按原文取严格 0<x<1 固定，保留 p 从下方趋于一、两个主项及以比值趋一的渐近约定。固定 x 的两条式 (88)、(90) 逐条复核。最优 x 的极限另列。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper says \"C_E ≈ − x (1−p)log(1−p) for 0 < x < 1\", \"C_H ≈ − x(1−x)(1−p)log(1−p)\", and \"Here we use ``≈'' to mean that the ratio of the two sides approaches 1 as p goes to 1.\" The Lean uses exactly the fixed-x reductions the paper describes (ρ_x = diag(1−x,x) for C_E, the pair ρ_{x,±} with equal probability for C_H); I recomputed H(N(ρ_x))=h₂((1−p)x), H(E(ρ_x))=h₂(px) and det N(ρ_{x,±}) = p(1−p)x², so both objectives are the printed ones. The limit is taken along 𝓝[<]1, where 1−p>0, so log₂(1−p) is genuine and the denominators are nonzero; the strict range 0<x<1 matches the printed one.",
+     "readback": "For each fixed real x with 0 < x < 1, as the damping probability p tends to 1 from below, the ratio of the entanglement-assisted objective h₂(x)+h₂((1−p)x)−h₂(px) to −x(1−p)log₂(1−p) tends to 1, and the ratio of the two-signal-state Holevo objective h₂((1−p)x)−h₂((1−√(1−4p(1−p)x²))/2) to −x(1−x)(1−p)log₂(1−p) also tends to 1.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -678318,7 +678966,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_34": {
    "id": "A3828.claim_34",
@@ -678328,12 +678977,22 @@
    "label": "§III.B 容量最优点及容量比极限",
    "original": "respectively approach $1$ and $1/2$, and\nthe ratio $C_E /C_H $ approaches four.  These functions are shown\ngraphically in Fig.~\\ref{damplitude-plots}.  In our previous paper\n\\cite{CEprl}, we showed that for the qubit depolarizing channel,\nthe ratio $C_E/C_H$",
    "plain": "原文的结论包含两个最优参数和比值极限。保留三者并量化任意选择的最优点。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper states \"Thus, as p goes to 1, the values of x maximizing C_E and C_H respectively approach 1 and 1/2, and the ratio C_E/C_H approaches four.\" The Lean quantifies over all maximizer selections on [0,1) and asserts exactly these three limits, with IsGreatest over the value sets {objective p x | x ∈ [0,1]}, i.e. the printed one-parameter optimizations. The hypothesis is satisfiable (both objectives are continuous on the compact [0,1], with x log x handled by the log 0 = 0 convention), and near p = 1 the Holevo denominator is strictly positive, so no 0/0 default is involved.",
+     "readback": "For any two functions xE, xH : ℝ → ℝ such that for every p with 0 ≤ p < 1 both values lie in [0,1] and xE p maximizes the entanglement-assisted objective over x ∈ [0,1] while xH p maximizes the two-state Holevo objective over x ∈ [0,1], we have xE(p) → 1, xH(p) → 1/2, and the ratio of the two maximized values → 4 as p → 1 from below.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "原文的结论包含两个最优参数和比值极限。保留三者并量化任意选择的最优点。"
+   "open": "原文的结论包含两个最优参数和比值极限。保留三者并量化任意选择的最优点。",
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_35": {
    "id": "A3828.claim_35",
@@ -678343,11 +679002,33 @@
    "label": "§I 四种容量由资源包含得到的不等式",
    "original": "capacities, in order to provide motivation for section IV of\nthe paper, on what we call the reverse Shannon theorem.\n\nAside from the constraints $Q\\!\\leq\\!C\\!\\leq\\!C_E$, and $Q\\!\\leq\\!Q_2$,\nwhich are obvious consequences of the definitions, the four capacities\nappear to vary rather independently.  It is conjectured that\n$Q_2 \\! \\leq \\! C$, but this has not been proved to date.  Except in",
    "plain": "保留 Q≤C≤C_E 和 Q≤Q₂。将量子编码限制到 Boolean 输入、允许共享零对 EPR，以及允许双向交互的模型嵌入不使用经典互动的实际块电路，得到可达率集合包含。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper says \"Aside from the constraints $Q\\leq C\\leq C_E$, and $Q\\leq Q_2$, which are obvious consequences of the definitions, the four capacities appear to vary rather independently.\" The Lean asserts precisely these three non-strict inequalities and nothing more (in particular it does not assert the conjectured Q₂ ≤ C). The block-code definitions mirror Eq. (1): fidelity strictly > 1−ε, rates via ∀ε,η>0 ∀L ∃n≥L, and Boolean inputs are a subset of unit vectors while oneWay programs embed into the adaptive type, so the resource inclusions are the printed ones; degenerate d = 0 makes all four rate sets empty and all capacities sSup ∅ = 0, which does not distort the statement.",
+     "readback": "For every pair of natural numbers d, out and every Kraus channel N : BsChannel d out, the file's four capacities satisfy Q(N) ≤ C(N), C(N) ≤ C_E(N) and Q(N) ≤ Q₂(N), where Q uses arbitrary unit-vector inputs with non-adaptive encoders/decoders, C uses Boolean inputs, C_E uses shared EPR pairs (or plain classical block codes), and Q₂ uses adaptive instruments with classical branch information.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3828,
+    "at": "2026-12-15T01:21:44Z",
+    "module": "Audit.A3828",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -678361,7 +679042,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_36": {
    "id": "A3828.claim_36",
@@ -678371,12 +679053,22 @@
    "label": "§I 双向经典辅助量子容量的猜想",
    "original": "the paper, on what we call the reverse Shannon theorem.\n\nAside from the constraints $Q\\!\\leq\\!C\\!\\leq\\!C_E$, and $Q\\!\\leq\\!Q_2$,\nwhich are obvious consequences of the definitions, the four capacities\nappear to vary rather independently.  It is conjectured that\n$Q_2 \\! \\leq \\! C$, but this has not been proved to date.  Except in\nspecial cases, it is not possible, without knowing the parameters of a\nchannel, to infer any one of its four capacities from the other three. This",
    "plain": "按原文猜想保留任意有限维信道 Q₂≤C。Q₂ 模型允许任意有限自适应经典交互树，C 不允许额外通信。猜想仍列待证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "ok",
+     "note": "The paper says \"It is conjectured that $Q_2 \\leq C$, but this has not been proved to date.\" The Lean states exactly this non-strict inequality for all channels, using the same Q₂ and C definitions as in claim_35, and does not silently upgrade it to a proved fact or reverse the direction. The extra 0 < d, 0 < out are only the implicit nondegeneracy of a channel's Hilbert spaces and exclude no channel the paper considers.",
+     "readback": "For all natural numbers d, out with 0 < d and 0 < out and every Kraus channel N : BsChannel d out, the two-way classically assisted quantum capacity Q₂(N) is at most the unassisted classical capacity C(N); this is asserted as a proposition (the paper's conjecture), with no proof offered.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "按原文猜想保留任意有限维信道 Q₂≤C。Q₂ 模型允许任意有限自适应经典交互树，C 不允许额外通信。猜想仍列待证。"
+   "open": "按原文猜想保留任意有限维信道 Q₂≤C。Q₂ 模型允许任意有限自适应经典交互树，C 不允许额外通信。猜想仍列待证。",
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3828.claim_37": {
    "id": "A3828.claim_37",
@@ -678386,12 +679078,22 @@
    "label": "§I 开关信道的四项容量",
    "original": "two qubits which is switched between two different behaviors\nby the first input qubit.  The channel operates as follows:\nThe first qubit is measured\nin the $\\ket{0},\\, \\ket{1}$ basis.  If the result is $\\ket{0}$, then the\nother two qubits are dephased (i.e., measured in the $\\ket{0}$, $\\ket{1}$\nbasis) and transmitted as classical bits; if the\nresult is $\\ket{1}$, the first qubit is transmitted intact and the\nsecond qubit is replaced by the completely mixed state.\nThis channel has $Q \\!= \\!Q_2 \\!= \\!1$ (achieved by setting the first\nqubit to $\\ket{1}$) and\n$C \\!= \\!C_E \\!=\\! 2$.\n\nThis complex situation naturally raises the question of how many\nindependent parameters are needed to characterize the important\nasymptotic, capacity-like properties of a general quantum channel. A\nfull understanding of quantum channels would enable us to calculate not\nonly their capacities, but more generally, for any two channels ${\\cal\nM}$ and ${\\cal N}$, the asymptotic efficiency (possibly zero) with which\n${\\cal M}$ can simulate ${\\cal N}$, both alone and in the presence of",
    "plain": "原印选择位先测量，随后传输两个数据位的两种分支。保留 Q=Q₂=1 与 C=C_E=2 的完整断言。把字面 first qubit 读成已测量的控制位的备用模型单列，容量断言未证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3828,
+     "verdict": "problem",
+     "note": "The printed sentence is \"if the result is $\\ket{1}$, the first qubit is transmitted intact and the second qubit is replaced by the completely mixed state\", but bsTableSwitch is built with bsTableSwitchOutput false, whose output index is 2*((x.val−4)/2)+(j.val−4)/2, i.e. the second input qubit is transmitted and the third is mixed. The file even provides the literal reading as literalSelector = true (first output qubit fixed to the measured value 1, second output qubit completely mixed) and does not use it. The printed indices are evidently a misprint (they contradict \"This channel has Q = Q_2 = 1 (achieved by setting the first qubit to |1>)\"), and the Lean silently repairs it instead of following the printed text, so the channel whose capacities are asserted is not the one printed.",
+     "readback": "For the concrete 8→4-dimensional switch channel built in the file (first input qubit measured in the computational basis; on outcome 0 the remaining two qubits are dephased and copied onto the two output qubits; on outcome 1 the SECOND input qubit is sent intact as the first output qubit while the THIRD is measured and replaced by I/2), the four capacities are exactly Q = 1, Q₂ = 1, C = 2 and C_E = 2.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "原印选择位先测量，随后传输两个数据位的两种分支。保留 Q=Q₂=1 与 C=C_E=2 的完整断言。把字面 first qubit 读成已测量的控制位的备用模型单列，容量断言未证。"
+   "open": "原印选择位先测量，随后传输两个数据位的两种分支。保留 Q=Q₂=1 与 C=C_E=2 的完整断言。把字面 first qubit 读成已测量的控制位的备用模型单列，容量断言未证。",
+   "notified": "2026-12-15T01:21:44Z"
   },
   "A3829.claim_1": {
    "id": "A3829.claim_1",
@@ -678401,11 +679103,21 @@
    "label": "Theorem 3.4",
    "original": "At any iteration k, CQL expands the difference in expected Q-values under the behavior policy πβ(a|s) and μ_k, such that for large enough values of α_k, for all s: E_{a∼πβ}[Qhat^k(s,a)] − E_{a∼μ_k}[Qhat^k(s,a)] > E_{a∼πβ}[Q^k(s,a)] − E_{a∼μ_k}[Q^k(s,a)].",
    "plain": "有限 MDP 上 gap-expanding 结论（印刷版字面形式：迭代 k≥1、以 μ_k 度量 gap、α_k 由 Function.update past k α 指定且步进产生第 k 个迭代的更新使用 α_k/μ_k；proof 的阈值除以 Δ̂^k=Σ(μ_k−β)²/β，故显式加入逐状态非退化假设 μ_k(s)≠β(s) 与 0<k）。对任意 past 与足够大的 α 严格大于表格迭代的 gap。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3829,
+     "verdict": "ok",
+     "note": "Printed: \"At any iteration $k$, CQL expands the difference in expected Q-values under the behavior policy $\\behavior$ and $\\mu_k$, such that for large enough values of $\\alpha_k$, we have that $\\forall \\bs, \\E_{\\behavior}[\\hat{Q}^k]-\\E_{\\mu_k}[\\hat{Q}^k] > \\E_{\\behavior}[Q^k]-\\E_{\\mu_k}[Q^k]$\". The Lean's ∃α₀∀α≥α₀ (with the other α_j arbitrary) and the strict '>' reproduce this exactly, and the k-th penalty is indeed the one used in the k-th backup, with β and μ_k as the two comparison distributions. The extra premises k>0 and μ_k(·|s)≠β(·|s) only exclude the degenerate cases where the printed strict inequality is false; they are implicit in the paper's own threshold α_k > max(·/Δ̂^k,0), since Δ̂^k(s)=Σ_a(μ_k−β)²/β vanishes exactly when μ_k=β. β>0 is the paper's stated convention and rules out division by zero.",
+     "readback": "For any finite nonempty state and action types, any MDP, any sequence of backup policies π_n, any everywhere-positive behavior policy β, any sequence of action distributions μ_n, any initial Q-function q0, any γ∈(0,1) and any iteration k≥1 at which μ_k(·|s) differs from β(·|s) at every state s, and for an arbitrary assignment of the other iterations' penalties, there is a threshold α₀ such that every α≥α₀ inserted at index k makes the CQL iterate satisfy E_{β(·|s)}[Q̂^k(s,·)] − E_{μ_k(·|s)}[Q̂^k(s,·)] > E_{β}[Q^k] − E_{μ_k}[Q^k] at every state, where Q^k is the unpenalized Bellman iterate from the same q0 and the same backup policies.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3829.claim_2": {
    "id": "A3829.claim_2",
@@ -678415,11 +679127,21 @@
    "label": "Theorem 3.5",
    "original": "Let Qhat^π be the fixed point of Equation (2). Then π*(a|s) := argmax_π E_{s∼ρ(s)}[Vhat^π(s)] is equivalently obtained by argmax_π { J(π,Mhat) − α/(1−γ) E_{s∼d^π_{Mhat}(s)}[D_CQL(π,πhat_β)(s)] }, where D_CQL(π,πhat_β)(s) := Σ_a π(a|s)(π(a|s)/πhat_β(a|s)−1).",
    "plain": "Theorem 3.5/Lemma D.3.1：Q̂^π 由不动点方程刻画（仅对策略 π：Q̂ π = B^π Q̂ π − α((π−β)/β)，逐 (s,a)），命题在存在不动点选择子时对任意满足该方程的选择子断言：最大化 E_ρ[V̂^π]（V̂^π(s)=E_π[Q̂^π(s,·)]）等价于最大化惩罚目标 J(π,M̂)−α/(1−γ)·E_{d^π}[D_CQL]（矩阵占用率形式 CQLPenalizedObjectiveMatrix）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3829,
+     "verdict": "ok",
+     "note": "Printed: \"Let $\\hat{Q}^\\pi$ be the fixed point of Equation~\\ref{eqn:modified_policy_eval}, then $\\policy^*:=\\arg\\max_\\policy \\E_{\\bs\\sim\\rho}[\\hat V^\\pi]$ is equivalently obtained by solving ... $J(\\pi,\\hat M)-\\alpha\\frac{1}{1-\\gamma}\\E_{d^\\policy_{\\hat M}}[D_{\\text{CQL}}]$\". The Lean's fixed point, the (1−γ)-normalised occupancy, the 1/(1−γ) factor and the argmax-equivalence (Maximizes ↔ Maximizes) all match; instantiating M with the empirical MDP gives exactly the printed statement, and β>0 is the paper's global convention. The main-text 'where' clause prints D_CQL(π,π_β) without the hat while the display uses π̂_β; the Lean uses one behaviour policy β, which is precisely the hat-consistent form printed in the identical appendix Lemma D.3.1, so no mathematical content is altered. No division by zero occurs (β>0, γ<1) and the fixed-point existence premise is satisfiable by contraction.",
+     "readback": "For any finite nonempty state/action types, any MDP M, any everywhere-positive behaviour policy β, any initial-state distribution ρ, any γ∈(0,1) and any α: assuming a family of CQL fixed points exists (Q̂^π = B^π Q̂^π − α(π−β)/β pointwise), then for every such fixed-point family a policy π* maximises E_{s∼ρ}[E_{π}[Q̂^π]] over all policy families if and only if it maximises J(π,M) − α/(1−γ)·E_{s∼d^π_M}[Σ_a π(a|s)(π(a|s)/β(a|s)−1)], where J is the γ-discounted return and d^π_M = (1−γ)Σ_n γ^n ρ P_π^n.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3829.claim_3": {
    "id": "A3829.claim_3",
@@ -678429,11 +679151,21 @@
    "label": "Theorem D.1",
    "original": "Assume Q(s,a)=w^T F(s,a), D=diag(d^{πβ}(s)πβ(a|s)), and F^T D F is invertible. Then the policy expectation of the Q-value from Equation (2) at iteration k+1 lower-bounds the corresponding tabular value if α_k ≥ max( D^T[F(F^T D F)^{-1}F^T−I]((B^π Qhat^k)(s,a)) / D^T[F(F^T D F)^{-1}F^T](D[(π(a|s)−πβ(a|s))/πβ(a|s)]), 0 ).",
    "plain": "线性函数近似一步迭代，忠实移除上一版未印刷的逐状态归纳假设；保留原文的 D1 分母非零约定、阈值 max(D1Num/D1Den,0)≤α、矩阵投影和加权策略期望结论。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3829,
+     "verdict": "ok",
+     "note": "The paper says: \"Then, the expected value of the policy under Q-value from Eqn~\\ref{eqn:modified_policy_eval} at iteration $k+1$ ... lower-bounds the corresponding tabular value ... if $\\alpha_k \\geq \\max(\\frac{D^T[\\Qfeat(\\Qfeat^T D \\Qfeat)^{-1}\\Qfeat^T - I]((\\bellman^\\policy \\hat{Q}^k)(\\bs,\\ba))}{D^T[\\Qfeat(\\Qfeat^T D \\Qfeat)^{-1}\\Qfeat^T](D[\\frac{\\policy-\\behavior}{\\behavior}])}, 0)$\". Numerator, denominator (including the inner D), the non-strict max(...,0) threshold, the diagonal data matrix and the invertibility assumption are reproduced exactly, and the right-hand side B^π Q^k is the paper's own notation for Q^{k+1}. The only extra hypothesis is D1Den ≠ 0, which is the well-definedness guard for the printed quotient (without it Lean's x/0=0 would make the α-condition vacuous); it is satisfiable, e.g. one state, two actions, β=(.5,.5), π=(.9,.1), F=(1,0)^T gives denominator 0.4.",
+     "readback": "For all finite state/action/feature types, any finite MDP M, any target policy π and behavior policy β with β(a|s)>0 for every (s,a), any state distribution dβ, any 0<γ<1, any previous CQL iterate Q̂^k and previous tabular iterate Q^k, any feature matrix F and any diagonal data matrix D with D(s,a)(s,a)=dβ(s)β(a|s), if F^T D F is invertible and the scalar denominator Σ D^T[F(F^T D F)^{-1}F^T](D[(π−β)/β]) is nonzero, then whenever α ≥ max( Σ D^T[F(F^T D F)^{-1}F^T − I](B^π Q̂^k) / that denominator , 0 ), the dβ-weighted π-expectation of the linear iterate F(F^T D F)^{-1}F^T D(B^π Q̂^k − α(π−β)/β) is at most the dβ-weighted π-expectation of B^π Q^k, i.e. of the tabular Q^{k+1}.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3829.claim_4": {
    "id": "A3829.claim_4",
@@ -678443,11 +679175,21 @@
    "label": "Theorem D.3",
    "original": "For any policy π(a|s), any α>0, and for all k>0, the value of the policy under Q-function iterates from ν-CQL is guaranteed to be a lower bound on the exact value iterate only if ν(a|s)=πβ(a|s).",
    "plain": "按 proof 的 maxmin 最差情形读法：ν=β 的必要性假设是对所有 π、所有 α>0、所有 k>0 的下界保证（∀π α k 在蕴含之前内部），而非固定单个 π；精确值迭代为 TrueIter（印刷的带帽记号为误记，proof 中与 exact iterate 对比）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3829,
+     "verdict": "ok",
+     "note": "Printed: \"For any policy $\\policy(\\ba|\\bs)$, any $\\alpha>0$, and for all $k>0$, the value of the policy, $\\hat V^{k+1}_\\nu$ ... is guaranteed to be a lower bound on the exact value iterate, $\\hat{V}^{k+1}$, only if $\\nu(\\ba|\\bs)=\\behavior(\\ba|\\bs)$.\" The 'only if' direction is correctly rendered by putting the universal guarantee over π, α>0 and k>0 in the antecedent and ν=β in the conclusion, and the ν-CQL recursion matches Eq. (q_value_nu) with β in the denominator. The stray hat on the printed 'exact value iterate' is disambiguated by the word 'exact' and by the proof, and the Lean's TrueIter is that exact tabular iterate; the shared q0 initialisation and β>0 are the paper's conventions. The premise is satisfiable (ν=β gives the standard CQL bound), so the implication is not vacuous.",
+     "readback": "For any finite nonempty state/action types, any MDP M, any everywhere-positive behaviour policy β, any policy ν, any shared initial Q-function q0 and any γ∈(0,1): if for every policy π, every α>0 and every k>0 the π-expected value of the ν-CQL iterate at index k+1 (Bellman backup minus α(π−ν)/β, started at q0) is ≤ the π-expected value of the exact tabular iterate at k+1 (started at the same q0), at every state, then ν = β as functions on all state-action pairs.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3829.claim_5": {
    "id": "A3829.claim_5",
@@ -678457,11 +679199,21 @@
    "label": "Lemma D.3.1",
    "original": "Let Qhat^π be the fixed point of Equation (2). Then π*(a|s) := argmax_π E_{s∼ρ(s)}[Vhat^π(s)] is equivalently obtained by argmax_π { J(π,Mhat) − α/(1−γ) E_{s∼d^π_{Mhat}(s)}[D_CQL(π,πhat_β)(s)] }.",
    "plain": "Lemma D.3.1：与 Theorem 3.5 相同的不动点表述（附录中在经验 MDP M̂ 中），M 为任意 MDPStruct 时涵盖该情形（不动点方程仅对策略 π 要求）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3829,
+     "verdict": "ok",
+     "note": "The appendix lemma states: \"Let $\\hat{Q}^\\pi$ be the fixed point of Equation~\\ref{eqn:modified_policy_eval}, then $\\policy^*(\\ba|\\bs) := \\arg\\max_{\\policy} \\mathbb{E}_{\\bs \\sim \\rho(\\bs)}[\\hat{V}^\\pi(\\bs)]$ is equivalently obtained by solving: $\\arg\\max_{\\policy} J(\\pi,\\hat{M}) - \\alpha \\frac{1}{1-\\gamma}\\mathbb{E}_{\\bs\\sim d^\\policy_{\\hat M}}[D_{\\text{CQL}}(\\policy,\\hatbehavior)(\\bs)]$\". The Lean reproduces the altered-reward fixed point, the argmax equivalence in both directions, and the D_CQL definition with π̂_β used consistently (as in this appendix lemma, unlike the main-text Theorem 3.5 whose definition line prints π_β); the unnormalized return paired with the (1−γ)-normalized occupancy is exactly the convention that makes the 1/(1−γ) factor correct. Making the paper's presupposed fixed point an explicit existential antecedent is harmless: for γ<1 the affine Bellman map is a contraction, so the hypothesis is satisfiable, and β>0 and γ<1 rule out all division-by-zero junk. claim_",
+     "readback": "For every finite MDP M (playing the role of the empirical MDP M̂), every strictly positive behavior policy β (=π̂_β), initial distribution ρ, 0<γ<1 and any real α: if there exists a family Q̂^π solving the CQL fixed-point equation Q̂^π(s,a) = r(s,a) + γΣ T π Q̂^π − α(π(a|s)−β(a|s))/β(a|s) for every policy π, then for every such family and every policy π*, π* maximizes Σ_s ρ(s)Σ_a π(a|s)Q̂^π(s,a) over all policies if and only if it maximizes the discounted return of π in M from ρ minus α/(1−γ) times the (1−γ)-normalized discounted occupancy-weighted penalty Σ_a π(a|s)(π(a|s)/β(a|s)−1).",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3829.claim_6": {
    "id": "A3829.claim_6",
@@ -678471,11 +679223,21 @@
    "label": "Theorem 3.6",
    "original": "Let π* be obtained by optimizing Equation (5). Then J(π*,M) ≥ J(πhat_β,M)−ζ with high probability 1−δ, where ζ=2(C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)^2) E_{s∼d^{π*}_{Mhat}(s)}[√|A|/√|D(s)| · √(D_CQL(π*,πhat_β)(s)+1)] − (J(π*,Mhat)−J(πhat_β,Mhat)).",
    "plain": "高概率安全策略改进：β 改为随样本 ω 变化的经验行为策略 β̂_ω，并显式绑定 β̂_ω(s,a)·|D_ω(s)|=|D_ω(s,a)|（Good 事件上）；其余（ζ 表达式、集中性假设、1−δ 事件、underbrace 不等式）不变。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3829,
+     "verdict": "ok",
+     "note": "Printed: \"the policy $\\policy^*$ is a $\\zeta$-safe policy improvement over $\\hatbehavior$ in the actual MDP $M$, i.e., $J(\\policy^*,M) \\geq J(\\hatbehavior,M)-\\zeta$ with high probability $1-\\delta$\", with ζ = 2(C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)²)E[√|A|/√|D(s)|·√(D_CQL+1)] − (J(π*,M̂)−J(π̂_β,M̂)). The Lean reproduces both terms of ζ, including the √ on |D(s)| and the subtracted empirical-return difference, and also asserts the underbraced inequality α/(1−γ)E[D_CQL] ≤ J(π*,M̂)−J(π̂_β,M̂) that the printed statement annotates. The w.h.p. clause is rendered by an abstract event of probability ≥1−δ carrying the paper's concentration assumptions, and the strictly positive counts required by IsEmpiricalMDP keep √|D(s,a)| and the empirical averages away from the /0 and √0 defaults; the hypotheses are jointly satisfiable (e.g. M̂=M with rational transitions).",
+     "readback": "On a finite probability space with an event Good of probability at least 1−δ (δ∈(0,1)), for each ω in Good the MDP M̂(ω) is an empirical MDP with strictly positive counts, β(ω) is the empirical behavior policy (β·|D(s)| = counts), the reward and transition errors are bounded by C_r/√|D(s,a)| and C_T/√|D(s,a)|, rewards of M are bounded by R_max, and π*(ω) maximizes the CQL-penalized empirical objective; then on Good both α/(1−γ)·E_{d^{π*}_M̂}[D_CQL(π*,β)] ≤ J(π*,M̂) − J(β,M̂) and J(π*,M) ≥ J(β,M) − ζ hold, with ζ = 2(C_r/(1−γ) + γR_max C_T/(1−γ)²)·E_{d^{π*}_M̂}[√|A|/√|D(s)|·√(D_CQL(π*,β)(s)+1)] − (J(π*,M̂) − J(β,M̂)).",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3829.claim_7": {
    "id": "A3829.claim_7",
@@ -678485,11 +679247,21 @@
    "label": "Theorem D.4",
    "original": "Let π* be the policy obtained by optimizing Equation (26). Then J(π*,M) ≥ J(πhat_β,M) − 2(C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)^2) E_{s∼d^{π*}_{Mhat}(s)}[√|A|/√|D(s)| · √(D_CQL(π*,πhat_β)(s)+1)] + α/(1−γ) E_{s∼d^{π*}_{Mhat}(s)}[D_CQL(π*,πhat_β)(s)].",
    "plain": "在原确定性陈述上补经验行为策略的定义性联系 β̂(s,a)·|D(s)|=|D(s,a)|（∀ s a，乘积形式避免除法 junk 值），其余（Maximizes、采样项、符号）不变。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3829,
+     "verdict": "ok",
+     "note": "Printed: \"J(\\policy^*, M) \\geq J(\\hatbehavior, M) - 2\\left({\\frac{C_{r, \\delta}}{1 - \\gamma} + \\frac{\\gamma R_{\\max} C_{T, \\delta}}{(1 - \\gamma)^2}} \\right)\\mathbb{E}_{\\bs \\sim d^{\\policy^*}_{\\hat{M}}}\\left[ \\frac{\\sqrt{|\\mathcal{A}|}}{\\sqrt{|\\mathcal{D}(\\bs)|}} \\sqrt{ D_{\\text{CQL}}(\\policy^*, \\hatbehavior)(\\bs) + 1} \\right] + \\alpha \\frac{1}{1 - \\gamma} \\mathbb{E}[D_{\\text{CQL}}]\". The Lean reproduces the sign structure (−2·sampling +α/(1−γ)·penalty), the √|D(s)| denominator, the occupancy under πstar in Mhat, and the argmax hypothesis over the penalized empirical objective of Eq. (policy_optimality). Global conventions (γ∈(0,1), |r|≤Rmax, πhat_β>0, shared initial distribution ρ, concentration Assumption D.1) are carried as explicit hypotheses; all divisions are by strictly positive quantities (counts>0, β>0, 1−γ>0), and the hypotheses are jointly satisfiable (e.g. M=Mhat with zero rewards and Cr=CT=Rmax=0).",
+     "readback": "For all finite nonempty state/action types, a true MDP M and an empirical MDP Mhat built from strictly positive state-action counts, a strictly positive policy family β that is exactly the empirical action frequency counts(s,a)/Σ_a' counts(s,a'), an initial state distribution ρ, γ∈(0,1), α>0 and nonnegative Cr, CT, Rmax with |M.reward| ≤ Rmax, reward concentration |Mhat.reward − M.reward| ≤ Cr/√counts(s,a) and transition L1 concentration ≤ CT/√counts(s,a), and any policy family πstar that globally maximizes the penalized empirical objective J(π,Mhat) − α/(1−γ)·Σ_s d^π_{Mhat}(s)·D_CQL(π,β)(s), the true discounted return of πstar from ρ is at least the true return of β minus twice (Cr/(1−γ)+γ·Rmax·CT/(1−γ)^2)·Σ_s d^{πstar}_{Mhat}(s)·(√|A|/√(Σ_a counts(s,a))·√(D_CQL(πstar,β)(s)+1)), plus α/(1−γ)·Σ_s d^{πstar}_{Mhat}(s)·D_CQL(πstar,β)(s).",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3829.claim_8": {
    "id": "A3829.claim_8",
@@ -678499,11 +679271,21 @@
    "label": "Lemma D.4.1",
    "original": "For any MDP M, an empirical MDP Mhat generated by sampling actions according to πhat_β(a|s), and a policy π: |J(π,Mhat)−J(π,M)| ≤ (C_{r,δ}/(1−γ)+γR_max C_{T,δ}/(1−γ)^2) E_{s∼d^π_{Mhat}(s)}[√|A|/√|D(s)| · √(D_CQL(π,πhat_β)(s)+1)].",
    "plain": "按印刷版（PDF 第26页 Lemma D.4.1 确认：分母为 |D(s)| 无根号，与 Theorem D.4 的 √|D(s)| 不同）写采样项，并补 β̂·|D(s)|=|D(s,a)| 的定义性联系。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3829,
+     "verdict": "ok",
+     "note": "Printed lemma: \"\\left\\vert J(\\policy, \\hat{M}) - J(\\policy, M) \\right\\vert \\leq (\\frac{C_{r,\\delta}}{1-\\gamma}+\\frac{\\gamma R_{\\max} C_{T,\\delta}}{(1-\\gamma)^2})\\mathbb{E}_{\\bs\\sim d^{\\policy}_{\\hat{M}}}\\left[ \\frac{\\sqrt{|\\mathcal{A}|}}{{|\\mathcal{D}(\\bs)|}} \\sqrt{ D_{\\text{CQL}}(\\policy,\\hatbehavior)(\\bs)+1}\\right]\" — note the printed denominator is |D(s)|, not √|D(s)| (the proof's last line and Theorem D.4 do have the square root). The Lean deliberately keeps this apparent misprint by using SamplingTermNoSqrt (division by the raw state count), so it is faithful to the printed lemma even though it is a stronger inequality than the corrected version. Quantifiers (arbitrary π, M, Mhat), the absolute value, the constant, and the concentration/positivity conventions all match, and no division by zero occurs.",
+     "readback": "For any policy families π and β with β strictly positive and equal to the empirical action frequencies of strictly positive counts, any initial state distribution ρ, γ∈(0,1), nonnegative Cr, CT, Rmax bounding |M.reward|, an empirical MDP Mhat generated from those counts, and the reward/transition concentration bounds Cr/√counts(s,a) and CT/√counts(s,a), the absolute difference between the discounted return of π in Mhat and in M is at most (Cr/(1−γ)+γ·Rmax·CT/(1−γ)^2)·Σ_s d^π_{Mhat}(s)·(√|A| / (Σ_a counts(s,a)) · √(D_CQL(π,β)(s)+1)), i.e. the state count enters WITHOUT a square root.",
+     "at": "2026-12-15T01:21:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T01:21:44Z"
   },
   "A3805s1.claim_1": {
    "id": "A3805s1.claim_1",
