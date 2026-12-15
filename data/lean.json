@@ -91448,6 +91448,22 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3871": {
+   "id": "A3871",
+   "paper": "1905.04956",
+   "user": "Zinczinc67",
+   "issue": 3871,
+   "at": "2026-12-15T05:01:39Z",
+   "version": "v2",
+   "skipped": [],
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -704683,6 +704699,62 @@
    "reports": [],
    "result": null,
    "open": "没证也没找到反例：正向要先证明 X^n−1 在 Z_q 上的分解与 Z_p 上一致（Hensel 提升，Mathlib 缺 Galois 环），再证明每个素理想都是 (π_a,p)；反向要构造 R/(π_a,p) ≅ F_p[X]/(π_1) 这个域同构，Mathlib 没有现成的商环同构链。"
+  },
+  "A3871.claim_1": {
+   "id": "A3871.claim_1",
+   "form": "A3871",
+   "paper": "1905.04956",
+   "user": "Zinczinc67",
+   "label": "Theorem 1",
+   "original": "Theorem 1. (Upper bound on the response time at a FIFO system) Consider a FIFO system as in Section II, i.e., one that offers a rate-latency service curve with parameters (R,T), and where, as soon as a packet starts to be transmitted, it is transmitted at a constant rate c >= R. Assume that the total input is packetized and has an arrival curve alpha. For a packet of length l, the response time is upper bounded by: delta_l = delta - l*(1/R - 1/c), where delta is the network calculus bound, given in Eq. (1).",
+   "plain": "对任意一个忠实于第 II 节的 FIFO 系统（结构 FIFOsysExt）：提供参数 R、T 的 rate-latency 服务曲线 beta(t)=max(0,R(t-T))，线路速率 c>=R，包一旦被选中就以恒定速率 c 无抢占传输完（D_n=Q_n+l_n/c）；包按到达顺序编号（A_n<=A_{n+1}，即 hAmono），FIFO 意味着 Q_n<=Q_{n+1}（即 hQmono）；输入是包化的（hIpacket：对任意 s，取最小的 m 使 s<=A_m，此时更早到达的包到达时间都 <s 且 I(s) 恰为这些包长之和），且有到达曲线 alpha（单调凹表示，hmaxplus 为论文式(5) 的 max-plus 表示）。对任意包 n：响应时间 D_n-A_n（作为 EReal）不超过 delta - l_n*(1/R-1/c)，其中 delta=T+sup_{t>=0}(alpha(t)/R - t) 用 EReal 上确界表示，容纳无穷情形。此处按印刷版 Theorem 1 陈述，不附加超出原文的假设。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3871.claim_2": {
+   "id": "A3871.claim_2",
+   "form": "A3871",
+   "paper": "1905.04956",
+   "user": "Zinczinc67",
+   "label": "Lemma 1",
+   "original": "Lemma 1. If a FIFO system has (i) beta as a service curve, and (ii) packetized input, then for every packet n, there exists a packet index m <= n such that, beta(Q_n - A_m) <= sum_{k=m}^{n-1} l_k, where l_k is the length of the kth packet.",
+   "plain": "对任意提供 beta(t)=max(0,R(t-T)) 服务曲线、且输入包化的 FIFO 系统（结构 FIFOsys，含第 II 节全部约定：包按到达顺序编号 A_n<=A_{n+1}（hAmono）、FIFO 顺序 Q_n<=Q_{n+1}（hQmono）、Q_n 非负、I(s) 由最小索引刻画），对每个包 n，存在包下标 m<=n 使 beta(Q_n-A_m) <= sum_{k=m}^{n-1} l_k。Q_n 是包 n 被选中传输的时刻，A_m 是包 m 的到达时刻，l_k 是第 k 个包长度。此处 m 是论文证明中取满足 s<=A_m 的最小包索引，I(s)=sum_{k<m} l_k；0-based 计数下 sum_{k=m}^{n-1} 记为 Finset.Ico m n 求和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3871.claim_3": {
+   "id": "A3871.claim_3",
+   "form": "A3871",
+   "paper": "1905.04956",
+   "user": "Zinczinc67",
+   "label": "Lemma 2",
+   "original": "Lemma 2. If f(.) is a wide-sense increasing function and f+(.) is its right-limit, then for any R > 0: sup_{t>=0}(f+(t) - R*t) = sup_{t>=0}(f(t) - R*t).",
+   "plain": "对任意单调不减（wide-sense increasing）函数 f 与 R>0，记 f+(t)=inf_{s>t} f(s) 为 f 的右极限，则 sup_{t>=0}(f+(t)-R*t) = sup_{t>=0}(f(t)-R*t)。上确界用 EReal（允许无穷）。right-limit 在 Lean 里定义为 sInf (f '' Ioi t)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3871.claim_4": {
+   "id": "A3871.claim_4",
+   "form": "A3871",
+   "paper": "1905.04956",
+   "user": "Zinczinc67",
+   "label": "Theorem 2",
+   "original": "Theorem 2. If the network calculus bound in Eq. (1) is finite, and the arrival curve alpha is concave such that alpha+(0) >= Lmax, the bound of Theorem 1 is tight. Specifically, consider: a rate R, a latency T, a maximum packet length Lmax, a concave arrival curve alpha such that alpha+(0) >= Lmax and the bound in Eq. (1) is finite, a transmission rate c >= R, and a packet length l <= Lmax. There exists a FIFO system where the input is packetized and has arrival curve alpha, which offers a rate-latency service curve guarantee with rate R and latency T, and in which there is an execution trace where a packet of length l has a delay equal to (2).",
+   "plain": "紧性结论：对任意 R>0、Lmax>0、c>=R、0<l<=Lmax、单调到达曲线 alpha（在 Ici 0 上凹）且右极限 alpha+(0)>=Lmax、并且 delta=sup_{t>=0}(alpha(t)/R-t) 有限，存在一个忠实于第 II 节的 FIFO 系统（结构 FIFOsysExt，含 FIFO 顺序 Q 单调、到达编号 A 单调、包化输入、服务曲线），其输入包化且到达曲线为 alpha，提供参数 R、T 的 rate-latency 服务曲线，且所有包长都不超过 Lmax（forall k, l_k <= Lmax —— 因为 Lmax 是最大包长），并存在某包 n 长度恰为 l、其时延 D_n-A_n 恰好等于 Theorem 1 的界 delta - l*(1/R-1/c)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
