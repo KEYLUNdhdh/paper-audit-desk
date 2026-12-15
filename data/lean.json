@@ -90934,6 +90934,29 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3872": {
+   "id": "A3872",
+   "paper": "1309.5549",
+   "user": "gengmj",
+   "issue": 3872,
+   "at": "2026-12-15T05:07:24Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Lemma 2.3",
+     "why": "External result explicitly attributed to Theorem 2.1 of Juditsky and Nemirovski (2008), citation jn08-1, and stated without proof. Part (a) allows lambda >= 0 while containing 1/lambda; the zero endpoint becomes a junk value under Lean real division."
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.1-sol",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -705485,6 +705508,216 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3872.claim_1": {
+   "id": "A3872.claim_1",
+   "form": "A3872",
+   "paper": "1309.5549",
+   "user": "gengmj",
+   "label": "Theorem 2.1",
+   "original": "\\begin{theorem} \\label{noncvx_smth_theorem}\n%Let $\\{x_k\\}_{k \\ge 0}$ be the sequence computed according to\n%\\eqnok{update_SA} by the RSG method.\nSuppose that the stepsizes $\\{\\gamma_k\\}$ and\nthe probability mass function $P_R(\\cdot)$\nin the RSG method are chosen such that $\\gamma_k < 2/ L$ and\n\\beq \\label{prob_fun}\nP_R(k) := \\prob\\{R=k\\} = \\frac{2 \\gamma_k- L\\gamma_k^2}\n{{\\sum_{k=1}^N (2 \\gamma_k- L \\gamma_k^2)}}, \\ \\ k= 1,...,N.\n\\eeq\nThen, under Assumption A1,\n\\begin{itemize}\n\\item [a)]for any $N \\ge 1$, we have\n\\beq \\label{noncvx_smth_converg}\n\\frac{1}{L} \\bbe[\\|\\nabla f(x_R)\\|^2]\n\\le \\frac{D_f^2 + \\sigma^2 {\\sum_{k=1}^N \\gamma_k^2}}{{\\sum_{k=1}^N (2\\gamma_k-L\\gamma_k^2)}},\n\\eeq\nwhere the expectation is taken with respect to $R$ and $\\xi_{[N]} := (\\xi_1,...,\\xi_N)$,\n\\beq \\label{def_Df}\nD_f := \\left[\\frac{2\\left(f(x_1) - f^*\\right)}{L}\\right]^\\frac{1}{2},\n\\eeq\nand $f^*$ denotes the optimal value of problem \\eqnok{NLP};\n\\item [b)] if, in addition, problem \\eqnok{NLP} is convex with an optimal solution $x^*$,\n%If the stepsizes $\\{\\gamma_t\\}$ and\n%the probability mass function ${\\cal P}$ for $\\zeta$ are chosen such that\n%\\beq \\label{cvx_smth_step_cond}\n%\\gamma_k \\le \\frac{1}{L} \\ \\ \\\n%\\mbox{and} \\ \\ \\\n%P(\\zeta=k)= \\frac{\\gamma_k- L\\gamma_k^2}\n%{{\\sum_{k=1}^N (\\gamma_k- L \\gamma_k^2)}}, \\ \\ k= 1,...,N,\n%\\eeq\nthen, for any $N \\ge 1$,\n\\beq \\label{cvx_smth_converg}\n\\bbe[f(x_R) - f^*]\n\\le \\frac{D_X^2\n+ \\sigma^2 {\\sum_{k=1}^N \\gamma_k^2}}{{\\sum_{k=1}^N (2\\gamma_k-L\\gamma_k^2)}},\n\\eeq\nwhere the expectation is taken with respect to $R$ and $\\xi_{[N]}$,\nand\n\\beq \\label{def_Dx}\nD_X := \\|x_1-x^*\\|.\n\\eeq\n\\end{itemize}\n\\end{theorem}",
+   "plain": "General-step RSG: exact expected squared gradient and convex objective gap bounds with weights 2 gamma - L gamma squared. Fin N indices 0 through N-1 represent paper indices 1 through N. X 0 is paper x_1. Unbiasedness is conditional on history, as used in the proof. All expectations have integrability conditions.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3872,
+    "at": "2026-12-15T05:07:24Z",
+    "module": "Audit.A3872",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3872.claim_2": {
+   "id": "A3872.claim_2",
+   "form": "A3872",
+   "paper": "1309.5549",
+   "user": "gengmj",
+   "label": "Corollary 2.2",
+   "original": "\\begin{corollary} \\label{noncvx_smth_cor}\nSuppose that the stepsizes $\\{\\gamma_k\\}$ are set to\n\\beq \\label{constant_step}\n\\gamma_k = \\min \\left\\{ \\frac{1}{L}, \\frac{\\tilde D}{\\sigma \\sqrt{N}}\\right\\}, k = 1, \\ldots, N,\n\\eeq\nfor some $\\tilde D > 0$. Also assume that the probability mass function $P_R(\\cdot)$\nis set to \\eqnok{prob_fun}. Then, under Assumption A1, we have\n\\beq \\label{nocvx_smooth}\n\\frac{1}{L} \\bbe[\\|\\nabla f(x_R)\\|^2] \\le \\cB_N:=\n\\frac{L D_f^2}{N} + \\left(\\tilde D + \\frac{D_f^2}{\\tilde D} \\right) \\frac{\\sigma}{\\sqrt{N}},\n\\eeq\nwhere $D_f$ is defined in \\eqnok{def_Df}.\nIf, in addition, problem \\eqnok{NLP} is convex with an optimal solution $x^*$,\nthen\n\\beq \\label{cvx_smooth}\n\\bbe[f(x_R) - f^*] \\le \\frac{L D_X^2}{N} + \\left(\\tilde D + \\frac{D_X^2}{\\tilde D} \\right)\n\\frac{\\sigma}{\\sqrt{N}},\n\\eeq\nwhere $D_X$ is defined in \\eqnok{def_Dx}.\n\\end{corollary}",
+   "plain": "Constant-step RSG with positive sigma and positive tuning radius: exact nonconvex and convex estimates (2.24)-(2.25), with independent randomized output and the specified probability mass function.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3872,
+    "at": "2026-12-15T05:07:24Z",
+    "module": "Audit.A3872",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3872.claim_3": {
+   "id": "A3872.claim_3",
+   "form": "A3872",
+   "paper": "1309.5549",
+   "user": "gengmj",
+   "label": "Theorem 2.4",
+   "original": "\\begin{theorem} \\label{2RSG_theorem}\nUnder Assumption A1, the following statements hold for the $2$-RSG method applied\nto problem \\eqnok{NLP}.\n\\begin{itemize}\n\\item [a)] Let ${\\cal B}_N$ be defined in \\eqnok{nocvx_smooth}. We have\n\\beq \\label{2RSG_conv1}\n\\prob\\left\\{\n\\|\\nabla f(\\bar x^*)\\|^2 \\ge 2 \\left(4 L {\\cal B}_N + \\frac{3 \\lambda \\sigma^2}{T} \\right)\n\\right\\} \\le \\frac{S+1}{\\lambda} + 2^{-S}, \\ \\\n\\forall \\, \\lambda > 0;\n\\eeq\n\\item [b)] Let $\\epsilon > 0$ and $\\Lambda \\in (0,1)$ be given. If the parameters $(S,N,T)$ are set to\n\\beqa\nS &=& S(\\Lambda) := \\left \\lceil \\log (2/ \\Lambda) \\right \\rceil, \\label{def_S}\\\\\nN &=& N(\\epsilon) := \\left \\lceil \\max \\left\\{ \\frac{32 L^2 D_f^2}{\\epsilon}, \\left[32 L \\left( \\tilde D + \\frac{D_f^2}{\\tilde D}\\right)\n\\frac{\\sigma}{\\epsilon} \\right]^2 \\right\\} \\right \\rceil, \\label{def_N} \\\\\nT &=& T(\\epsilon,\\Lambda):= \\left \\lceil \\frac{24 (S+1) \\sigma^2}{\\Lambda \\epsilon} \\right \\rceil,\\label{def_Tbar}\n\\eeqa\nthen the $2$-RSG method can compute an $(\\epsilon, \\Lambda)$-solution of problem \\eqnok{NLP}\nafter taking at most\n\\beq \\label{bnd_compl}\nS(\\Lambda) \\, \\left[ N(\\epsilon) + T(\\epsilon, \\Lambda)\\right]\n\\eeq\ncalls to the stochastic first-order oracle.\n\\end{itemize}\n\\end{theorem}",
+   "plain": "Two-phase RSG: independent candidate outputs, martingale post-optimization samples, selection by minimum estimated gradient norm, exact tail bound and integer complexity counts. The run-count log is read as base 2, as required by the 2^(-S) term. Actual call count sums the per-run stopping counts and T samples per candidate; its bound is S*(N+T).",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3872,
+    "at": "2026-12-15T05:07:24Z",
+    "module": "Audit.A3872",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3872.claim_4": {
+   "id": "A3872.claim_4",
+   "form": "A3872",
+   "paper": "1309.5549",
+   "user": "gengmj",
+   "label": "Corollary 2.5",
+   "original": "\\begin{corollary}\nUnder Assumptions A1 and A2, the following statements hold for the $2$-RSG method\napplied to problem \\eqnok{NLP}.\n\\begin{itemize}\n\\item [a)] Let ${\\cal B}_N$ is defined in \\eqnok{nocvx_smooth}. We have, $\\forall \\, \\lambda > 0$,\n\\beq \\label{2RSG_conv1_1}\n\\prob\\left\\{\n\\|\\nabla f(\\bar x^*)\\|^2 \\ge 4 \\left[ 2 L \\cB_N + 3 (1 + \\lambda)^2 \\frac{\\sigma^2}{T} \\right]\n\\right\\} \\le (S+1) \\exp(-\\lambda^2/3) + 2^{-S};\n\\eeq\n\\item [b)] Let $\\epsilon > 0$ and $\\Lambda \\in (0,1)$ be given.\nIf $S$ and $N$ are set to $S(\\Lambda)$ and $N(\\epsilon)$ as in\n\\eqnok{def_S} and \\eqnok{def_N}, respectively, and\nthe sample size $T$ is set to\n\\beq \\label{def_Tbar1}\nT = T'(\\epsilon, \\Lambda):= \\frac{24 \\sigma^2}{\\epsilon}\\left[1 + \\left(3 \\ln \\frac{2(S+1)}{\\Lambda} \\right)^\\frac{1}{2} \\right]^2,\n\\eeq\nthen the $2$-RSG method can compute an $(\\epsilon, \\Lambda)$-solution of problem \\eqnok{NLP}\nin at most\n\\beq \\label{bnd_comp2}\nS(\\Lambda) \\left[ N(\\epsilon) + T'(\\epsilon, \\Lambda)\\right]\n\\eeq\ncalls to the stochastic first-order oracle.\n\\end{itemize}\n\\end{corollary}",
+   "plain": "Two-phase RSG under A1 and conditional exponential squared-norm light-tail A2: exact exp(-lambda^2/3) bound and success probability at the prescribed counts. The run-count log is base 2. T prime is read with a natural ceiling for integer sampling; the call bound uses that integer count, not the unrounded printed real count.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "Requires Hilbert-space sub-Gaussian vector martingale concentration with the constants of Juditsky-Nemirovski (2008), Theorem 2.1; not yet formalized in Mathlib."
+  },
+  "A3872.claim_5": {
+   "id": "A3872.claim_5",
+   "form": "A3872",
+   "paper": "1309.5549",
+   "user": "gengmj",
+   "label": "Theorem 3.1",
+   "original": "\\begin{theorem} \\label{smth_approx}\nThe following statements hold for any $f \\in {\\cal C}^{1,1}_L$.\n\\begin{itemize}\n\\item [a)] The gradient of $f_{\\mu}$ given by\n\\beq \\label{smth_approx_grad}\n\\nabla f_{\\mu}(x) = \\frac{1}{(2 \\pi)^{\\frac{n}{2}}} \\int \\frac{f(x+\\mu u)-f(x)}{\\mu} u e^{-\\frac{1}{2}\\|u\\|^2} \\,du,\n\\eeq\nis Lipschitz continuous with constant $L_{\\mu}$ such that $L_{\\mu} \\le L$;\n\\item [b)] For any $x \\in \\bbr^n$,\n\\beqa\n|f_{\\mu}(x)-f(x)| &\\le& \\frac{\\mu^2}{2} L n, \\label{rand_smth_close}\\\\\n\\|\\nabla f_{\\mu}(x) - \\nabla f(x)\\| &\\le& \\frac{\\mu}{2}L (n+3)^{\\frac{3}{2}}; \\label{grad_smth_close}\n\\eeqa\n\\item [c)]\n%If $p \\ge 2$, then\n%\\beq \\label{exp_norm}\n%\\bbe_u[\\|u\\|^p] \\le (p+n)^{p/2}.\n%\\eeq\n%Moreover, we have,\nFor any $x \\in \\bbr^n$,\n\\beq \\label{stoch_smth_approx_grad}\n\\frac{1}{\\mu^2}\\bbe_u[\\{f(x+\\mu u)-f(x)\\}^2\\|u\\|^2] \\le \\frac{ \\mu^2}{2}L^2(n+6)^3 + 2(n+4)\\|\\nabla f(x)\\|^2.\n\\eeq\n\\end{itemize}\n\n\\end{theorem}",
+   "plain": "Gaussian smoothing for arbitrary positive dimension: differentiability, exact gradient integral, Lipschitz constant at most L, exact function and gradient error bounds, and second-moment bound with printed constants. Integrability is asserted in the conclusion to exclude default integrals. Gaussian measure is the pushforward of the product of n standard real Gaussians.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3872,
+    "at": "2026-12-15T05:07:24Z",
+    "module": "Audit.A3872",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3872.claim_6": {
+   "id": "A3872.claim_6",
+   "form": "A3872",
+   "paper": "1309.5549",
+   "user": "gengmj",
+   "label": "Theorem 3.2",
+   "original": "\\begin{theorem} \\label{zero-noncvx_smth_theorem}\n%Let $\\{x_k\\}_{k \\ge 0}$ be the sequence computed according to\n%\\eqnok{update_SA} by the RSG method.\nSuppose that the stepsizes $\\{\\gamma_k\\}$ and\nthe probability mass function $P_R(\\cdot)$\nin the RSGF method are chosen such that $\\gamma_k < 1/[2(n+4)L]$ and\n\\beq \\label{prob_fun2}\nP_R(k) := \\prob\\{R=k\\} = \\frac{\\gamma_k - 2 L(n+4) \\gamma_k^2}\n{{\\sum_{k=1}^N \\left[\\gamma_k - 2 L(n+4) \\gamma_k^2\\right]} }, \\ \\ k= 1,...,N.\n\\eeq\nThen, under Assumptions A1 and A3,\n\\begin{itemize}\n\\item [a)] for any $N \\ge 1$, we have\n\\beq \\label{zero_noncvx_smth_converg}\n\\begin{array}{l}\n\\frac{1}{L} \\bbe[\\|\\nabla f(x_R)\\|^2]\n\\le \\frac{1}{\\sum_{k=1}^N \\left[\\gamma_k - 2 L(n+4) \\gamma_k^2\\right]} \\left [ D_f^2 + 2 \\mu^2 (n+4) \\right.\\\\\n\\ \\ \\ \\ \\left. \\left(1+ L(n+4)^2 \\sum_{k=1}^N (\\frac{\\gamma_k}{4}+L \\gamma_k^2)\\right)\n+ 2(n+4)\\sigma^2 \\sum_{k=1}^N \\gamma_k^2 \\right],\n%& \\frac{D_f^2 + 2 \\mu^2 (n+4) \\left[1+ L(n+4)^2 \\sum_{k=1}^N (\\frac{\\gamma_k}{4}+L \\gamma_k^2)\\right]\n%+ 2(n+4)\\sigma^2 \\sum_{k=1}^N \\gamma_k^2}{\\sum_{k=1}^N \\left[\\gamma_k - 2 L(n+4) \\gamma_k^2\\right]},\n\\end{array}\n\\eeq\nwhere the expectation is taken with respect to $R$, $\\xi_{[N]}$ and $u_{[N]}$,\nand $D_f$ is defined in\\eqnok{def_Df};\n\n\n\\item [b)] if, in addition, problem \\eqnok{NLP1} is convex with an optimal solution $x^*$, then, for any $N \\ge 1$,\n\\beq \\label{zero_cvx_smth_converg}\n\\begin{array}{l}\n\\bbe[f(x_R) - f^*] \\le \\frac{1}{2\\sum_{k=1}^N \\left[\\gamma_k - 2 (n+4)L \\gamma_k^2\\right]}\n\\left[ D_X^2+ 2\\mu^2 L (n+4) \\right.\\\\\n\\ \\ \\ \\ \\left. \\sum_{k=1}^N \\left[\\gamma_k + L (n+4)^2 \\gamma_k^2 \\right]+ 2(n+4) \\sigma^2 \\sum_{k=1}^N \\gamma_k^2 \\right],\n% \\frac{D_X^2+ 2\\mu^2 L (n+4)  \\sum_{k=1}^N \\left[\\gamma_k + L (n+4)^2 \\gamma_k^2 \\right]+ 2(n+4) \\sigma^2 \\sum_{k=1}^N \\gamma_k^2} {2\\sum_{k=1}^N \\left[\\gamma_k - 2 (n+4)L %\\gamma_k^2\\right]},\n\\end{array}\n\\eeq\nwhere the expectation is taken with respect to $R$, $\\xi_{[N]}$ and $u_{[N]}$, and\n$D_X$ is defined in \\eqnok{def_Dx}.\n\n\\end{itemize}\n\n\\end{theorem}",
+   "plain": "General-step RSGF: exact nonconvex bound (3.12) and convex bound (3.13), including its denominator factor 2. Uses two function values with the same oracle sample, fresh independent Gaussian directions, A1 on sampled gradients and A3 on sampled values.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3872,
+    "at": "2026-12-15T05:07:24Z",
+    "module": "Audit.A3872",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3872.claim_7": {
+   "id": "A3872.claim_7",
+   "form": "A3872",
+   "paper": "1309.5549",
+   "user": "gengmj",
+   "label": "Corollary 3.3",
+   "original": "\\begin{corollary}\nSuppose that the stepsizes $\\{\\gamma_k\\}$ are set to\n\\beq \\label{zero_constant_step}\n\\gamma_k = \\frac{1}{\\sqrt{n+4}} \\min \\left\\{ \\frac{1}{4 L \\sqrt{n+4}}, \\frac{\\tilde D}{\\sigma \\sqrt N}\\right\\}, \\ \\ k = 1, \\ldots, N,\n\\eeq\nfor some $\\tilde D >0$. Also assume that the probability mass function $P_R(\\cdot)$\nis set to \\eqnok{prob_fun2} and $\\mu$ is chosen such that\n\\beq \\label{def_mu}\n\\mu \\le \\frac{D_f}{(n+4) \\sqrt{2N}}\n%\\mu \\le \\frac{1}{\\sqrt {(n+4)N}} \\min\\left\\{\\frac{D_f}{\\sqrt{2(n+4)}}, D_X \\right\\},\n\\eeq\nwhere $D_f$ and $D_X$ are defined in \\eqnok{def_Df} and \\eqnok{def_Dx}, respectively.\nThen, under Assumptions A1 and A3, we have\n\\beq \\label{zero_nocvx_smooth}\n\\frac{1}{L} \\bbe[\\|\\nabla f(x_R)\\|^2] \\le \\bar {\\cB}_N\n:=\\frac{12(n+4)L D_f^2}{N} + \\frac{ 4 \\sigma \\sqrt {n+4} }{\\sqrt{N}}\\left(\\tilde D + \\frac{D_f^2}{\\tilde D}\\right) .\n\\eeq\nIf, in addition, problem \\eqnok{NLP1} is convex with an optimal solution $x^*$\nand $\\mu$ is chosen such that\n\\[\n\\mu \\le \\frac{D_X}{\\sqrt{(n+4)}},\n\\] then,\n\\beq \\label{zero_cvx_smooth}\n\\bbe[f(x_R) - f^*] \\le  \\frac{5 L (n+4)D_X^2}{N} + \\frac{2 \\sigma \\sqrt{n+4} }{\\sqrt{N}}\\left(\\tilde D + \\frac{D_X^2}{\\tilde D}\\right).\n\\eeq\n\n\\end{corollary}",
+   "plain": "Constant-step RSGF, retaining the literal printed scope: If, in addition keeps eta <= D_f/((n+4)*sqrt(2N)) in the convex case, together with the additional eta <= D_X/sqrt(n+4). If the second bound replaced the first, a 1/sqrt(N) factor would be missing. Both bounds are retained.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3872,
+    "at": "2026-12-15T05:07:24Z",
+    "module": "Audit.A3872",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3872.claim_8": {
+   "id": "A3872.claim_8",
+   "form": "A3872",
+   "paper": "1309.5549",
+   "user": "gengmj",
+   "label": "Theorem 3.4",
+   "original": "\\begin{theorem} \\label{2RSGF_theorem}\n%and also let $S \\equiv \\lceil \\log 2/ \\Lambda \\rceil$.\nUnder Assumptions A1 and A3, the following statements hold for the $2$-RSGF method\napplied to problem \\eqnok{NLP1}.\n\\begin{itemize}\n\\item [a)] Let $\\bar{\\cB}_N$ be defined in \\eqnok{zero_nocvx_smooth}. We have\n\\beq \\label{2RSGF_conv1}\n\\begin{array}{l}\n\\prob\\left\\{\n%\\|\\nabla f(\\bar x^*)\\|^2 \\ge  9 L \\bar{\\cB}_N + \\frac{24(n+4)\\lambda}{T}\n%\\left(2 L \\bar{\\cB}_N+ \\sigma^2\\right)\\right\\}\n\\|\\nabla f(\\bar x^*)\\|^2  \\ge 8 L \\bar{\\cB}_N + \\frac{3(n+4) L^2 D_f^2}{2 N}\n \\,\\,+ \\frac{24(n+4)\\lambda}{T}\n\\left[L \\bar{\\cB}_N + \\frac{(n+4) L^2 D_f^2}{N} + \\sigma^2\\right]\n\\right\\} \\\\\n\\le \\frac{S+1}{\\lambda} + 2^{-S}, \\ \\\n\\forall \\, \\lambda > 0;\n\\end{array}\n\\eeq\n\\item [b)] Let $\\epsilon > 0$ and $\\Lambda \\in (0,1)$ be given.\nIf $S$ is set to $S(\\Lambda)$ as in \\eqnok{def_S}, and\n the iteration limit $N$ and sample size $T$, respectively, are set to\n\\beqa\nN &=& \\hat N(\\epsilon) := \\max \\left\\{ \\frac{12(n+4) (6 L D_f)^2}{\\epsilon},\n\\left[72 L \\sqrt{n+4} \\left(\\tilde D + \\frac{D_f^2}{\\tilde D}\\right)\n\\frac{\\sigma}{\\epsilon} \\right]^2 \\right\\}, \\label{zero_def_N} \\\\\nT &=& \\hat {T}(\\epsilon,\\Lambda):= \\frac{24 (n+4) (S+1)}{\\Lambda} \\max \\left\\{1 ,  \\frac{6 \\sigma^2}{ \\epsilon} \\right\\},\n\\label{def_That}\n\\eeqa\nthen the $2$-RSGF method can compute an $(\\epsilon, \\Lambda)$-solution of problem \\eqnok{NLP1}\nafter taking at most\n\\beq \\label{zero_bnd_compl}\n2 S(\\Lambda) \\left[ \\hat N(\\epsilon) + \\hat T(\\epsilon, \\Lambda)\\right]\n\\eeq\ncalls to the $\\SZO$.\n\\end{itemize}\n\\end{theorem}",
+   "plain": "Two-phase RSGF: exact tail (3.29), success probability, and counts (3.30)-(3.31). The run-count log is base 2; printed real iteration and sample counts use natural ceilings. Counts include two function calls per finite-difference evaluation, yielding 2*S*(N+T).",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "Claims 6 and 7 and the Fubini conditional unbiasedness and second-moment lemmas are kernel checked. Remaining: centered post-estimation variance, biased-selection amplification with the printed constants, and integer-budget success estimates for Theorem 3.4."
   }
  }
 }
