@@ -21,7 +21,7 @@
   撞了花费上限的 Google AI Studio（原来单独配 PEER_API_KEY 接在 peer 上），以及和 peer 同一个模型的 peer_alt。
 Lean 和 Python 都用 LEAN_SANDBOX 前缀（单独的系统用户、断网、环境里没有密钥）运行。
 """
-import copy, gzip, io, json, os, random, re, shlex, subprocess, sys, tarfile, tempfile, threading, time, urllib.error, urllib.request
+import copy, gzip, io, json, os, random, re, shlex, subprocess, sys, tarfile, tempfile, threading, time, urllib.error, urllib.parse, urllib.request
 from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from pathlib import Path
 
@@ -100,6 +100,8 @@ BUDGET_FAST = 900           # 快车道每轮总时长上限（15 分钟）；�
 BUDGET_SLOW = 1200          # 慢车道每片总时长上限（20 分钟）；8 分钟时等价证明常常轮不到就到点，开工固定开销（装沙箱约 2 分钟）也摊得更薄
 CALLS = {}                  # 这一轮每个模型调用了几次（记进用量）
 CALLS_LOCK = threading.Lock()
+TOKENS = {}                 # {渠道: {model, host, calls, prompt, completion, no_usage}}：按渠道记 token，给维护者按账单算钱
+                            # （渠道名只是代号：peer、backup 可能被仓库变量改成别的模型，以 model、host 为准）
 DEAD = set()                # 本轮已熔断的渠道（401/402/403 或明确余额不足/欠费）
 AUTH_ERRORS = {}            # {provider: 'HTTP 401/403 ...' 或 '额度用完 ...'}，渠道不可用单独记进 ai_usage，让 mine 和首页能看到
 COOLDOWN = {}               # {provider: 解封时间戳}
@@ -154,6 +156,23 @@ def _provider_auth(provider):
     api_key = os.environ.get(key_env)
     base_url = os.environ.get(base_env) or base_default
     return api_key, base_url
+
+
+def _count_tokens(provider, base_url, reply):
+    """把一次成功返回的 usage（OpenAI 兼容格式）累加进 TOKENS；渠道不回 usage 的记 no_usage，免得当成 0 元。"""
+    u = reply.get('usage') if isinstance(reply, dict) else None
+    u = u if isinstance(u, dict) else {}
+    prompt, completion = u.get('prompt_tokens'), u.get('completion_tokens')
+    with CALLS_LOCK:
+        t = TOKENS.setdefault(provider, dict(model=provider_model(provider),
+                                             host=urllib.parse.urlsplit(base_url).hostname or '',
+                                             calls=0, prompt=0, completion=0, no_usage=0))
+        t['calls'] += 1
+        if isinstance(prompt, int) and isinstance(completion, int):
+            t['prompt'] += prompt
+            t['completion'] += completion
+        else:
+            t['no_usage'] += 1
 
 
 def configured(provider):
@@ -226,7 +245,9 @@ def call(provider, prompt, effort='high'):
             req_timeout = min(timeout, max(10, left))
         try:
             with urllib.request.urlopen(req, timeout=req_timeout) as r:
-                text = json.load(r)['choices'][0]['message']['content']
+                reply = json.load(r)
+            _count_tokens(provider, base_url, reply)   # 空回复也计费，先记再判
+            text = reply['choices'][0]['message']['content']
             if not text:
                 raise ValueError('空回复')
             with CALLS_LOCK:
@@ -2594,6 +2615,7 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
     before, started = usage(), time.time()
     deadline = started + budget if budget and budget > 0 else None
     CALLS.clear()
+    TOKENS.clear()
     reset_providers()
     _PAPER_CACHE.clear()
     # 账单已经显示 Step 额度耗尽：开工前直接熔断，整轮一次都不撞 Step
@@ -2684,7 +2706,8 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
     def payload(after, partial=False, results_override=None):
         res_list = results if results_override is None else results_override
         d = dict(kind='batch', lane=lane, results=res_list, limits=limits, seconds=round(time.time() - started),
-                 timings=timings, usage_before=before, usage_after=after, calls=dict(CALLS))
+                 timings=timings, usage_before=before, usage_after=after, calls=dict(CALLS),
+                 tokens={k: dict(v) for k, v in TOKENS.items()})
         if AUTH_ERRORS:
             d['auth_errors'] = dict(AUTH_ERRORS)
         deferred = {}

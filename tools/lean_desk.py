@@ -1685,6 +1685,13 @@ def ai_record(out):
         for v in batches:
             for k, n in (v.get('calls') or {}).items():
                 calls[k] = calls.get(k, 0) + n
+        tokens = {}   # 各片按渠道合并 token；同一渠道各片模型不同（中途改了仓库变量）时按「渠道/模型」分开记
+        for v in batches:
+            for k, t in (v.get('tokens') or {}).items():
+                key = k if (tokens.get(k) or t).get('model') == t.get('model') else f"{k}/{t.get('model')}"
+                acc = tokens.setdefault(key, dict(model=t.get('model'), host=t.get('host'), calls=0, prompt=0, completion=0, no_usage=0))
+                for f in ('calls', 'prompt', 'completion', 'no_usage'):
+                    acc[f] += t.get(f) or 0
         auth_errors = {}
         for v in batches:
             for k, msg in (v.get('auth_errors') or {}).items():
@@ -1701,7 +1708,9 @@ def ai_record(out):
                          for k in ('review', 'appeal', 'misformal', 'main', 'cover', 'hunt', 'second', 'differ', 'judge', 'screen')},
                    errors=sum(bool(r.get('error')) for r in all_results),
                    calls=calls,
+                   tokens=tokens,
                    backlog=_ai_backlog(s),
+                   # used / total / cost 只查得到 Step 账户余额；其他渠道看 tokens
                    used=e.get('used'), total=e.get('total'), currency=e.get('cost_currency'),
                    cost=round(e['used'] - b['used'], 4) if isinstance(e.get('used'), (int, float)) and isinstance(b.get('used'), (int, float)) else None)
         if deferred:

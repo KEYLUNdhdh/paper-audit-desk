@@ -130,6 +130,36 @@ class Helpers(unittest.TestCase):
             self.assertEqual(ai_desk.free_llm('ok'), 'step')            # 没配免费模型
             self.assertEqual(used, ['step'])
 
+    def test_call_counts_tokens_per_provider_with_real_model_and_host(self):
+        """每次成功调用按渠道累加 token；渠道名只是代号，记下实际模型和服务商域名（peer 配成别的模型时要能看出来）。"""
+        ai_desk.reset_providers()
+        ai_desk.TOKENS.clear()
+
+        class FakeResp(io.BytesIO):
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                pass
+
+        def fake_open(req, timeout=None):
+            body = {'choices': [{'message': {'content': 'ok'}}]}
+            if 'dashscope' in req.full_url:
+                body['usage'] = {'prompt_tokens': 1000, 'completion_tokens': 200, 'total_tokens': 1200}
+            return FakeResp(json.dumps(body).encode())
+
+        env = {'BACKUP_API_KEY': 'g', 'BACKUP_BASE_URL': '', 'PEER_MODEL': 'minimax-m3',
+               'FREE_API_KEY': 'f', 'FREE_BASE_URL': '', 'FREE_MODEL': ''}
+        with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open), mock.patch.dict(os.environ, env):
+            ai_desk.call('peer', 'a')
+            ai_desk.call('peer', 'b')
+            ai_desk.call('free', 'c')                                   # OpenRouter 这次没回 usage
+        self.assertEqual(ai_desk.TOKENS['peer'], dict(model='minimax-m3', host='dashscope.aliyuncs.com',
+                                                          calls=2, prompt=2000, completion=400, no_usage=0))
+        self.assertEqual(ai_desk.TOKENS['free']['host'], 'openrouter.ai')
+        self.assertEqual((ai_desk.TOKENS['free']['calls'], ai_desk.TOKENS['free']['no_usage'], ai_desk.TOKENS['free']['prompt']),
+                         (1, 1, 0))
+
     def test_step_quota_exhausted_auto_switches_to_bailian(self):
         """Step 余额耗尽（402 / quota）时立即熔断并自动切到百炼保底，后续调用不再撞 Step。"""
         import urllib.error
@@ -1287,6 +1317,23 @@ class Sharding(base.FlowBase):
         self.assertEqual(s0 & s1, set())                                # 两片完全不重叠
         self.assertEqual(s0 | s1, {f'A{20 + i}.claim_2' for i in range(4)})
 
+        # 两片各自的 token 记录（假模型不走 call，这里直接写进产出）：同渠道同模型相加，中途换了模型的分开记
+        g = dict(model='gemini-4-hydrogen', host='generativelanguage.googleapis.com')
+        for name, tokens in (('ai-0', dict(peer=dict(g, calls=2, prompt=100, completion=10, no_usage=0))),
+                             ('ai-1', dict(peer=dict(g, calls=1, prompt=50, completion=5, no_usage=1),
+                                           strong=dict(model='qwen4-max', host='dashscope.aliyuncs.com',
+                                                       calls=3, prompt=900, completion=90, no_usage=0)))):
+            f = out_dir / name / 'ai.json'
+            f.write_text(json.dumps({**json.loads(f.read_text(encoding='utf-8')), 'tokens': tokens}), encoding='utf-8')
+        f = out_dir / 'ai-1' / 'ai.json'
+        d = json.loads(f.read_text(encoding='utf-8'))
+        d['tokens']['backup'] = dict(model='qwen3.8-flash', host='dashscope.aliyuncs.com', calls=1, prompt=7, completion=1, no_usage=0)
+        f.write_text(json.dumps(d), encoding='utf-8')
+        f = out_dir / 'ai-0' / 'ai.json'
+        d = json.loads(f.read_text(encoding='utf-8'))
+        d['tokens']['backup'] = dict(model='MiniMax/MiniMax-M3.1-Flash', host='dashscope.aliyuncs.com', calls=4, prompt=40, completion=4, no_usage=0)
+        f.write_text(json.dumps(d), encoding='utf-8')
+
         # ai_record 一次合并两片目录
         with mock.patch.dict(os.environ, dict(ISSUE_NUMBER='', ISSUE_TITLE='', ISSUE_USER='')):
             lean_desk.ai_record(out_dir)
@@ -1297,6 +1344,11 @@ class Sharding(base.FlowBase):
         self.assertEqual(usage[-1]['shards'], 2)
         self.assertEqual(usage[-1]['done']['second'], 4)
         self.assertEqual(usage[-1]['done']['hunt'], 4)
+        tok = usage[-1]['tokens']
+        self.assertEqual(tok['peer'], dict(g, calls=3, prompt=150, completion=15, no_usage=1))
+        self.assertEqual(tok['strong']['prompt'], 900)
+        self.assertEqual(tok['backup']['model'], 'MiniMax/MiniMax-M3.1-Flash')
+        self.assertEqual(tok['backup/qwen3.8-flash']['calls'], 1)
 
 
 class ReliabilityAndFastSharding(base.FlowBase):
