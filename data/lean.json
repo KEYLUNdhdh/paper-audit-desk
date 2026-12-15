@@ -75300,12 +75300,18 @@
   "A2192s9": {
    "id": "A2192s9",
    "paper": "1609.00835",
-   "user": "desk-ai",
-   "issue": 2192,
-   "at": "2026-12-14T17:58:46Z",
+   "user": "qinruizhang001-hash",
+   "issue": 3960,
+   "at": "2026-12-15T08:51:17Z",
    "version": "v1",
    "skipped": [],
-   "second_of": "A2192.claim_9"
+   "second_of": "A2192.claim_9",
+   "agent": {
+    "model": "gpt-6",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   }
   },
   "A1744s1": {
    "id": "A1744s1",
@@ -108573,40 +108579,6 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
-   },
-   "second_redone": "2026-12-14T17:28:06Z",
-   "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     ".check/Sub_S2192s9.lean:15:28: error(lean.invalidField): Invalid field `Adj`: The environment does not contain `Fintype.Adj`, so it is not possible to project the field `Adj` from an expression",
-     ".check/Sub_S2192s9.lean:17:16: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce",
-     ".check/Sub_S2192s9.lean:20:16: error: Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce"
-    ]
-   },
-   "ai_differ": {
-    "tries": 1
-   },
-   "differ": {
-    "outcome": "unclear",
-    "verdicts": [
-     {
-      "equivalent": true,
-      "matches": "both",
-      "difference": "none — the only divergences are presentational and provably harmless: (a) vertex type, first `∀ (n : ℕ) (G : SimpleGraph (Fin n)) ... 1 ≤ n → ...` vs second `∀ (V : Type) [Fintype V] [DecidableEq V] (G : SimpleGraph V) ...` (every nonempty finite graph is a `Fin n` graph up to transport, and the extra empty case of the second is trivially true: `paperMaxDegree = 0`, `sSup ∅ = 0`, `paperRegular` vacuous); (b) spectral radius, first `sSup {r | ∃ μ : ℂ, (M.charpoly.map (algebraMap ℝ ℂ)).IsRoot μ ∧ r = ‖μ‖}` vs second `sSup {r | ∃ t : ℝ, ∃ x : V → ℝ, x ≠ 0 ∧ Matrix.mulVec M x = t • x ∧ r = |t|}` (equal because `matAdj`/`paperAdjMatrix` and `matAα`/`paperAlphaMatrix` are real symmetric, so all roots are real with real eigenvectors); (c) regularity, first `G.IsRegularOfDegree Δ` with `Δ := G.maxDegree` vs second `paperRegular G` (`∀ u v, degree u = degree v`) — equivalent since all degrees equal iff every degree equals the max (and both vacuous when V is empty). Bounds `0 ≤ α → α ≤ 1`, the t",
-      "why": "Proposition 11 (label pro2) quantifies over an arbitrary graph with max degree Δ and α ∈ [0,1], asserting ρ(A) ≤ ρ(A_α) ≤ Δ and 'ρ(A_α)=Δ ⇒ α=1 or G regular'; both Lean statements say exactly this, so the failed equivalence attempts are a proof-engineering problem (bridging complex-charpoly vs real-eigenvalue spectral radius via symmetry, transporting Fin n ≃ V, and rewriting IsRegularOfDegree maxDegree as 'all degrees equal'), not a difference in content. Note both faithfully copy the printed 'G is regular' clause, which is what the paper says (it is the paper, not the formalisations, that is problematic for disconnected graphs such as K₃ ⊔ K₂ at α=1/2).",
-      "provider": "strong",
-      "model": "qwen4-max"
-     },
-     {
-      "equivalent": true,
-      "matches": "both",
-      "difference": "none",
-      "why": "For the symmetric adjacency and Aα matrices, norms of complex characteristic roots coincide with absolute values of real eigenvalues, and for a nonempty finite graph all degrees equal iff every degree is Δ. The second statement's extra empty case is harmless: ρ=Δ=0 and regularity is vacuous, so both state the paper's proposition.",
-      "provider": "free",
-      "model": "meta/muse-ember-1.1:free"
-     }
-    ],
-    "at": "2026-12-14T23:08:16Z"
    }
   },
   "A2192.claim_10": {
@@ -632678,20 +632650,6 @@
    "reports": [],
    "result": null
   },
-  "A2192s9.claim_1": {
-   "id": "A2192s9.claim_1",
-   "form": "A2192s9",
-   "paper": "1609.00835",
-   "user": "desk-ai",
-   "label": "Proposition 11",
-   "original": "",
-   "plain": "",
-   "status": "second",
-   "reviews": [],
-   "equiv": [],
-   "reports": [],
-   "result": null
-  },
   "A1744s1.claim_1": {
    "id": "A1744s1.claim_1",
    "form": "A1744s1",
@@ -718665,6 +718623,20 @@
    "paper": "2312.16138",
    "user": "jingyi0818",
    "label": "Claim 3.3, PDF p. 4",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A2192s9.claim_1": {
+   "id": "A2192s9.claim_1",
+   "form": "A2192s9",
+   "paper": "1609.00835",
+   "user": "qinruizhang001-hash",
+   "label": "Proposition 11",
    "original": "",
    "plain": "",
    "status": "second",
