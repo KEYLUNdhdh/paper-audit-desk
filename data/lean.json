@@ -89067,6 +89067,24 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3908": {
+   "id": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "issue": 3908,
+   "at": "2026-12-15T06:30:49Z",
+   "version": "v4",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.1-sol",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -705470,6 +705488,336 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3908.claim_1": {
+   "id": "A3908.claim_1",
+   "form": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Theorem 1",
+   "original": "\\begin{theorem}\n\t\\label{thm:full}\n\tLet Assumptions~\\ref{asm:smooth} to \\ref{asm:sgd_norm} hold and $L, \\mu, \\sigma_k, G$ be defined therein. Choose $\\kappa = \\frac{L}{\\mu}$, $\\gamma = \\max\\{8\\kappa, E\\}$ and the learning rate $\\eta_t = \\frac{2}{\\mu (\\gamma+t)}$. \n\tThen $\\texttt{FedAvg}$ with {full device participation} satisfies\n\t\\begin{equation}\n\t\\label{eq:bound_K=N}\n\t\\EB \\left[ F(\\w_T)\\right] - F^* \n\t\\: \\leq \\: \n\t\\frac{\\kappa}{\\gamma +T-1} \\left( \\frac{2B}{\\mu} + \\frac{\\mu \\gamma}{2} \\EB \\|\\w_1 - \\w^*\\|^2 \\right),\n\t\\end{equation}\n\twhere\n\t\\begin{equation}\n\t\\label{eq:bound_B}\n\tB = \\sum_{k=1}^N p_k^2 \\sigma_k^2 + 6L \\Gamma + 8  (E-1)^2G^2.\n\t\\end{equation}\n\\end{theorem}",
+   "plain": "Full participation, Assumptions 1?4, the printed gamma and learning-rate schedule, and the printed B and terminal objective bound. Initial models agree; T is a synchronization time. All expectations are Bochner integrals with square-integrable iterates and gradients.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3908,
+    "at": "2026-12-15T06:30:49Z",
+    "module": "Audit.A3908",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3908.claim_2": {
+   "id": "A3908.claim_2",
+   "form": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Theorem 2",
+   "original": "\\begin{theorem}\n\t\\label{thm:w_replace}\n\tLet Assumptions~\\ref{asm:smooth} to \\ref{asm:sgd_norm} hold and $L, \\mu, \\sigma_k, G$ be defined therein. Let $\\kappa, \\gamma$, $\\eta_t$, and $B$ be defined in Theorem~\\ref{thm:full}.\n\tLet Assumption~\\ref{asm:w_replace} hold and define $C =  \\frac{4}{K} E^2G^2$.\n\tThen \n\t\\begin{equation}\n\t\\label{eq:bound_K<N}\n\t\\EB \\left[ F(\\w_T)\\right] - F^* \n\t\\: \\leq \\: \n\t\\frac{\\kappa}{\\gamma +T - 1} \\left( \\frac{2(B+C)}{\\mu} + \\frac{\\mu \\gamma}{2} \\EB \\|\\w_1 - \\w^*\\|^2 \\right),\n\t\\end{equation}\n\\end{theorem}",
+   "plain": "Scheme I, independent with-replacement device selection according to p, uniform aggregation, and C=4 E? G?/K. The bound and schedule are exactly those of Theorem 1 with B+C.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3908,
+    "at": "2026-12-15T06:30:49Z",
+    "module": "Audit.A3908",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3908.claim_3": {
+   "id": "A3908.claim_3",
+   "form": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Theorem 3",
+   "original": "\\begin{theorem} \n\t\\label{thm:wo_replace}\n\tReplace Assumption~\\ref{asm:w_replace} by Assumption~\\ref{asm:wo_replace} and $C$ by $C = \\frac{N-K}{N-1} \\frac{4}{K} E^2G^2$. Then the same bound in Theorem~\\ref{thm:w_replace} holds.\n\\end{theorem}",
+   "plain": "Scheme II, uniform K-subsets without replacement and balanced weights, with C=(N-K)/(N-1) times 4 E? G?/K.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3908,
+    "at": "2026-12-15T06:30:49Z",
+    "module": "Audit.A3908",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3908.claim_4": {
+   "id": "A3908.claim_4",
+   "form": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Theorem 4",
+   "original": "\\begin{theorem}\n\t\\label{thm:failure} \n\tWe artificially construct a strongly convex and smooth distributed optimization problem.\n\tWith full batch size, $E>1$, and any {\\it fixed} step size, \\texttt{FedAvg} will converge to sub-optimal points. Specifically, let $\\tilde{\\w}^*$ be the solution produced by \\texttt{FedAvg} with a small enough and constant $\\eta$, and $\\w^*$ the optimal solution. Then we have \n\t\\[ \\|\\tilde{\\w}^* - \\w^* \\|_2 = \\Omega (  (E-1)\\eta ) \\cdot \\| \\w^* \\|_2. \\]\n\twhere we hide some problem dependent constants.\n\\end{theorem}",
+   "plain": "Existence of a smooth strongly convex distributed problem with nonzero optimum such that every E>1 admits positive problem-dependent constants and a sufficiently small step-size range on which every initialization converges to a biased limit with the printed order lower bound.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3908,
+    "at": "2026-12-15T06:30:49Z",
+    "module": "Audit.A3908",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3908.claim_5": {
+   "id": "A3908.claim_5",
+   "form": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Lemma 1",
+   "original": "\\begin{lem}[Results of one step SGD]\n\\label{lem:conv_main} Assume Assumption~\\ref{asm:smooth} and~\\ref{asm:strong_cvx}. If $\\eta_t\\leq \\frac{1}{4L}$, we have\n\\[  \n\\EB \\left\\|\\overline{\\v}_{t+1}-\\w^{\\star}\\right\\|^{2} \n\\leq (1-\\eta_t \\mu) \\EB \\left\\|\\overline{\\w}_{t}-\\w^{\\star}\\right\\|^{2} \n+ \\eta_{t}^{2} \\EB \\left\\|\\mathbf{g}_{t}-\\overline{\\mathbf{g}}_{t}\\right\\|^{2} + 6L \\eta_t^2 \\Gamma \n+ 2 \\EB \\myave \\left\\|\\overline{\\w}_{t}-\\w_{k}^{t}\\right\\|^{2} \n\\]\nwhere $\\Gamma = F^* - \\myave F_k^{\\star} \\ge 0$.\n\\end{lem}",
+   "plain": "One-step squared-distance bound, with unbiased conditional gradients, cross-device noise orthogonality, and 0<eta?1/(4L). The heterogeneity gap uses attained local and global minima.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3908,
+    "at": "2026-12-15T06:30:49Z",
+    "module": "Audit.A3908",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3908.claim_6": {
+   "id": "A3908.claim_6",
+   "form": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Lemma 2",
+   "original": "\\begin{lem}[Bounding the variance]\nAssume Assumption~\\ref{asm:sgd_var} holds. It follows that\n\t\\label{lem:conv_variance}\n\t\\[\\EB \\left\\|\\mathbf{g}_{t}-\\overline{\\mathbf{g}}_{t}\\right\\|^{2}  \\leq \\sum_{k=1}^N p_k^2 \\sigma_k^2.\\]\n\\end{lem}",
+   "plain": "Variance of weighted gradient noise is at most the sum of squared weights times local variance bounds. Pairwise L? orthogonality is the part of independent local sampling used in the proof.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3908,
+    "at": "2026-12-15T06:30:49Z",
+    "module": "Audit.A3908",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3908.claim_7": {
+   "id": "A3908.claim_7",
+   "form": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Lemma 3",
+   "original": "\\begin{lem}[Bounding the divergence of $\\{\\w_t^k\\}$]\n\t\\label{lem:conv_diversity}\n\tAssume Assumption~\\ref{asm:sgd_norm}, that $\\eta_t$ is non-increasing and $\\eta_{t} \\le 2 \\eta_{t+E}$ for all $t\\geq 0$. It follows that\n\t\\[\\EB \\left[ \\myave \\left\\|\\overline{\\w}_{t}-\\w_{k}^{t}\\right\\|^{2} \\right]\n\t\\: \\leq \\: 4 \\eta_t^2 (E-1)^2 G^2.\\]\n\\end{lem}",
+   "plain": "Local iterate dispersion bound for synchronized FedAvg, nonnegative nonincreasing learning rates satisfying eta_t?2 eta_(t+E), and expected gradient second-moment bounds.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3908,
+    "at": "2026-12-15T06:30:49Z",
+    "module": "Audit.A3908",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3908.claim_8": {
+   "id": "A3908.claim_8",
+   "form": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Lemma 4",
+   "original": "\\begin{lem}[Unbiased sampling scheme]\n\t\\label{lem:conv_v_w_e}\n\tIf $t+1 \\in \\IM_E$, for Scheme I and Scheme II, we have\n\t\\[\n\t\\ESt (\\aw_{t+1}) = \\av_{t+1}.\n\t\\]\n\\end{lem}",
+   "plain": "Both sampling schemes are unbiased. Scheme I is an explicit product-weighted sum over Fin K?Fin N; Scheme II is the uniform sum over powersetCard K univ.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3908,
+    "at": "2026-12-15T06:30:49Z",
+    "module": "Audit.A3908",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3908.claim_9": {
+   "id": "A3908.claim_9",
+   "form": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Lemma 5",
+   "original": "\\begin{lem}[Bounding the variance of $\\aw_t$]\n\t\\label{lem:conv_v_w}\n\tFor $t+1 \\in \\IM$, assume that $\\eta_t$ is non-increasing and $\\eta_{t} \\le 2 \\eta_{t+E}$ for all $t\\geq 0$. We have the following results.\n\t\\begin{enumerate}[(1)]\n\t\t\\item For Scheme I, the expected difference between $\\av_{t+1}$ and $\\aw_{t+1}$ is bounded by\n\t\t\\[\n\t\t\\ESt \\left\\| \\av_{t+1} - \\aw_{t+1} \\right\\|^2 \\leq \\frac{4}{K} \\eta_t^2 E^2 G^2.\n\t\t\\]\n\t\t\\item For Scheme II, assuming $p_1=p_2=\\cdots=p_N=\\frac{1}{N}$, the expected difference between $\\av_{t+1}$ and $\\aw_{t+1}$ is bounded by\n\t\t\\[\n\t\t\\ESt \\left\\| \\av_{t+1} - \\aw_{t+1} \\right\\|^2 \\leq  \\frac{N-K}{N-1} \\frac{4}{K}\\eta_t^2 E^2 G^2.\n\t\t\\]\n\t\\end{enumerate}\n\\end{lem}",
+   "plain": "The printed E_{S_{t+1}} averages device selection only, conditional on realized local updates. Expected gradient second-moment bounds do not imply this conditional almost-everywhere bound: the 18-atom independent product process has second moments at most 1/2 but selection variance 25 on an atom of mass 1/20000, exceeding 4. An outer expectation over stochastic gradients yields the unconditional bound.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3908,
+    "at": "2026-12-15T06:30:49Z",
+    "module": "Audit.A3908",
+    "name": "refute_claim_9",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3908.claim_10": {
+   "id": "A3908.claim_10",
+   "form": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Theorem 5",
+   "original": "\\begin{theorem}\n\t\\label{thm:4failure} \n\tIn the above problem of the distributed linear regression, assume that each device computes exact gradients (which are not stochastic). With a constant and small enough learning rate $\\eta$ and $E > 1$, \\texttt{FedAvg} converges to a sub-optimal solution, whereas \\texttt{FedAvg} with $E=1$ (i.e., gradient descent) converges to the optimum. Specifically, in a quantitative way, we have\n\t\\[ \t\\|\\widetilde{\\w}^* - \\w^*\\| \\ge \\frac{(E-1)\\eta}{16} \\big\\| \\A_1\\A_2 \\w^*\\big\\| \\]\n\twhere $\\widetilde{\\w}^*$ is the solution produced by \\texttt{FedAvg} and $\\w^*$ is the optimal solution.\n\\end{theorem}",
+   "plain": "Appendix B tridiagonal and block-matrix construction, mu>0 and all N,p>1. FedAvg converges with the quantitative bias bound for E>1; E=1 converges to an actual minimizer of the regularized objective.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "The arbitrary-N,p,mu spectral convergence and bias estimate is not proved. The regularized minimizer is used as printed; the incorrect unregularized minimizer from Proposition 1 is not substituted into this theorem."
+  },
+  "A3908.claim_11": {
+   "id": "A3908.claim_11",
+   "form": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Proposition 1",
+   "original": "\\begin{prop}\n\t\\label{prop:A}\n\tBy the way of construction, $\\A_k$'s have following properties:\n\t\\begin{enumerate}\n\t\t\\item $\\A_k$ is positive semidefinite with $\\|\\A_k\\|_2 \\le 4$;\n\t\t\\item $\\rk(\\A_2) = \\cdots = \\rk(\\A_{N-1}) = p$ and $\\rk(\\A_1) = \\rk(\\A_{N}) = p + 1$;\n\t\t\\item For each $k$, there exist a matrix $\\X_k \\in \\RB^{r_k \\times (Np+1)}$ such that $\\A_k = \\X_k^\\top \\X_k$ where $r_k = \\rk(\\A_k)$. Given any $k$, each row of $\\X_k$ has non-zero entries only on a block of coordinates, namely $\\IM_k = \\left\\{ (k-1)p+1, (k-1)p+2, \\cdots , kp+1 \\right\\}$. As a result, $\\A = \\sum_{k=1}^N \\A_k = \\X^\\top \\X$, where $\\X = (\\X_1^\\top, \\cdots, \\X_N^\\top)^\\top \\in \\RB^{(Np+2) \\times (Np+1)}$. \n\t\t\\item $\\w^* = \\A^{-1}\\bb$ is the global minimizer of problem~\\eqref{eq:quadratic}, given by $(\\w^*)_i = 1 - \\frac{i}{Np+2} \\ (1 \\le i \\le Np+1)$. Let $\\widetilde{\\w} \\triangleq (\\underbrace{1, \\cdots, 1}_{p+1}, \\underbrace{0, \\cdots, 0}_{(N-1)p})^\\top \\in \\RB^{Np+1}$, then $\\A_1\\widetilde{\\w} = \\X_1^\\top\\X_1 \\widetilde{\\w} = \\bb_1$.\n\t\\end{enumerate}\n\\end{prop}",
+   "plain": "All four printed items: positive semidefiniteness and Euclidean operator bound; ranks; supported rank-sized Gram factors and their vertical concatenation; the printed inverse/coordinate formula and its asserted minimizer property. Item 4 is false when mu>0. At N=p=2, mu=1 the printed vector has F=40/72>F(0)=0. The actual minimizer solves (A+N mu I)w=b, not Aw=b.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3908,
+    "at": "2026-12-15T06:30:49Z",
+    "module": "Audit.A3908",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3908.claim_12": {
+   "id": "A3908.claim_12",
+   "form": "A3908",
+   "paper": "1907.02189",
+   "user": "gengmj",
+   "label": "Lemma 6",
+   "original": "\\begin{lem}\n\t\t\\label{lem:diff}\n\t\tIf the step size $\\eta$ is sufficiently small, then in this example, we have \n\t\t\\begin{equation}\n\t\t\\label{eq:lower}\n\t\t\\|\\widetilde{\\w}^* - \\w^*\\| \\ge \\frac{(E-1)\\eta}{16} \\big\\| \\A_1\\A_2 \\w^*\\big\\|.\n\t\t\\end{equation}\n\t\t\\end{lem}",
+   "plain": "Lemma 6 in the quadratic example: all N,p>1, mu>0, E>1 and sufficiently small positive eta, convergence to a limit with the printed 1/16 lower bound relative to an actual global minimizer.",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "The arbitrary-parameter perturbation estimate for the regularized quadratic iteration is not proved. The printed proof first treats mu=0 and its extension to mu>0 needs a separate quantitative argument."
   }
  }
 }
