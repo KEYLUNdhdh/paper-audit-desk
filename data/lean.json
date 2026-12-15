@@ -89013,6 +89013,61 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3898": {
+   "id": "A3898",
+   "paper": "1612.01041",
+   "user": "Zinczinc67",
+   "issue": 3898,
+   "at": "2026-12-15T06:09:11Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 1.2 (existence of strategy with error 2δ/(1+δ))",
+     "why": "该结论断言存在使用可数无限共享随机序列的相关采样策略（Kleinberg–Tardos–Holenstein），证明依赖 Ω×[0,1] 上的均匀测度、几乎必然终止与测度论构造。Mathlib 中缺少这篇论文意义下的策略存在性定理，且印刷版允许无限共享随机源，无法在有限有理值框架里忠实写出同样的全称存在结论；写成有限随机源版本会改变含义，故跳过。"
+    },
+    {
+     "label": "Lemma 2.2 (main constrained-agreement lower bound)",
+     "why": "主断言 err_{D_p}(f,g) ≥ 2(1-p)/(2-p) 对所有约束一致策略成立。证明需要把任意策略逐次替换为 argmax 型最优策略（按 β_i 排序与置换），并在 p-偏置乘积分布上计算 α_i=(1-p)^{i-1}p。此前只写出证明内部的有限几何级数那一步，审稿指出它不是印刷版结论，已撤回；主命题在 Mathlib 中无对应的最优性刻画与乘积分布工具，无法忠实证明，也不改写为弱化版本，故跳过。"
+    },
+    {
+     "label": "Theorem 1.3 (main result, lower bound on correlated sampling)",
+     "why": "印刷版允许共享随机空间 ℛ 无限，输入 P、Q 必须是 Ω 上的概率分布，且证明需把任意策略平均化为约束一致策略并用指数集中界。Mathlib 缺少该测度论策略框架与相应集中不等式；此前用有限有理值、任意函数 P Q 与有限随机源写出的版本改变了量词与前提（审稿已指出），为避免误报撤回，不写有限范围或弱化版本，故跳过。"
+    },
+    {
+     "label": "Fact 2.4 (Bernstein/Chernoff bound)",
+     "why": "对 i.i.d. Ber(p) 之和的指数集中不等式 Pr[|sum-np|≥τpn] ≤ 2e^{-pnτ²/3}。印刷版把它作为引用事实而非本文结论；Mathlib 的集中不等式与该具体常数形式不同，照抄常数无法给出证明，故跳过。"
+    },
+    {
+     "label": "Theorem 3.3 (Rivest strategy for |A∩B|=1)",
+     "why": "存在带 1-1/max(a,b) 误差的受限相关采样策略，证明用 Hall 婚配定理把 a-正则二部图分解为 a 个匹配，再对 a≠b 情形加哑元归约。Mathlib 没有该匹配分解的现成定理，且印刷版策略依赖共享均匀随机下标；忠实写出需要完整构造，超出本次可完成范围，故跳过。"
+    },
+    {
+     "label": "Conjecture 3.4 (Rivest conjecture)",
+     "why": "论文明确标注为猜想，未给出证明。把未证断言写成 claim 会把猜想冒充论文已确认结论，违反忠实原则；它也不是论文的定理，故在 skipped 中说明，不列入 claims。"
+    },
+    {
+     "label": "Theorem 3.5 (lower bound for a=b, ℓ=a-1)",
+     "why": "证明对 k=n-3、n-2、n-1 三种情形做有限计数。印刷版结论涉及受限策略在均匀随机 (A,B) 上的误差不小于 2/n；完整证明需要逐情形计数与平均化，Mathlib 没有可直接套用的相应定理，本次无法完成，故跳过而不写弱化版本。"
+    },
+    {
+     "label": "Lemma 3.6 (Hall's marriage theorem)",
+     "why": "论文引用 P. Hall 定理作为工具而非本文结论；Mathlib 的匹配理论表述与印刷版二部图邻接计数形式不同，改写会改变含义，故跳过。"
+    },
+    {
+     "label": "Remark (Kleinberg–Tardos rounding remark)",
+     "why": "第 3.2 节末尾关于 KT02 舍入过程与 Theorem 3.5 关系的评注，不是带编号的论文结论，且不给出可独立验证的命题，故跳过。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "AI_AGENT",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -705036,6 +705091,36 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "high"
+    }
+   }
+  },
+  "A3898.claim_1": {
+   "id": "A3898.claim_1",
+   "form": "A3898",
+   "paper": "1612.01041",
+   "user": "Zinczinc67",
+   "label": "Fact 2.3 (total variation of flat distributions)",
+   "original": "For flat distributions $P=\\mathcal{U}(A)$ and $Q=\\mathcal{U}(B)$ with $A,B\\subseteq\\Omega$, it holds that $d_{\\mathrm{TV}}(P,Q)=1-|A\\cap B|/\\max\\{|A|,|B|\\}$.",
+   "plain": "有限集 Omega=[n] 上，A、B 为非空子集，P、Q 分别在 A、B 上均匀分布。全变差距离等于 1 减去交集大小除以两者大小的较大者。忠实于印刷版：量词覆盖所有 n、所有非空 A 与 B；用有限有理值分布精确计算，已附 Lean 证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3898,
+    "at": "2026-12-15T06:09:11Z",
+    "module": "Audit.A3898",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
     }
    }
   }
