@@ -89887,6 +89887,24 @@
     "harness_confidence": "medium"
    },
    "package": true
+  },
+  "A3834": {
+   "id": "A3834",
+   "paper": "math/0404188",
+   "user": "gengmj",
+   "issue": 3834,
+   "at": "2026-12-15T01:55:48Z",
+   "version": "v6",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.1-sol",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -682568,6 +682586,96 @@
     "at": "2026-12-15T01:43:32Z",
     "module": "Audit.A3832",
     "name": "refute_claim_3",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3834.claim_1": {
+   "id": "A3834.claim_1",
+   "form": "A3834",
+   "paper": "math/0404188",
+   "user": "gengmj",
+   "label": "Lemma 10.5",
+   "original": "\\begin{lemma}\\label{omega2-lem}  \nIf $p \\leq \\w(N)$, then $\\omega_X(p) = 0$ for all non-empty $X$; in particular, $E_p = 1$ when\n$p \\leq \\w(N)$.  If instead $p > \\w(N)$, then $\\omega_X(p) = p^{-1}$ when \n$|X|=1$ and $\\omega_X(p) \\leq p^{-1}$ when $|X| \\geq 2$. Furthermore, if $|X| \\geq 2$ then $\\omega_X(p) = 0$ unless $p$ divides $\\Delta := \\prod_{1 \\leq i < j \\leq s} |h_i-h_j|$.\n\\end{lemma}",
+   "plain": "按印刷版保留 s 索引，Δ 只取前 s 个平移的差积，不添加模数 N、平移互异性或大小限制。取 m=2、s=1、w=1、两个平移均为零及 p=2，Δ=1 而全指标集的共同零点密度为 1/2，故此版本为假。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3834,
+    "at": "2026-12-15T01:55:48Z",
+    "module": "Audit.A3834",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3834.claim_2": {
+   "id": "A3834.claim_2",
+   "form": "A3834",
+   "paper": "math/0404188",
+   "user": "gengmj",
+   "label": "Lemma 10.5 (intended)",
+   "original": "\\begin{lemma}\\label{omega2-lem}  \nIf $p \\leq \\w(N)$, then $\\omega_X(p) = 0$ for all non-empty $X$; in particular, $E_p = 1$ when\n$p \\leq \\w(N)$.  If instead $p > \\w(N)$, then $\\omega_X(p) = p^{-1}$ when \n$|X|=1$ and $\\omega_X(p) \\leq p^{-1}$ when $|X| \\geq 2$. Furthermore, if $|X| \\geq 2$ then $\\omega_X(p) = 0$ unless $p$ divides $\\Delta := \\prod_{1 \\leq i < j \\leq s} |h_i-h_j|$.\n\\end{lemma}",
+   "plain": "依官方规则 6 单列 s=m 的意图读法：Δ 遍历全部 m 个平移的两两差。不添加原引理未印出的 N、互异性及大小限制；直接证明全部局部估计。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3834,
+    "at": "2026-12-15T01:55:48Z",
+    "module": "Audit.A3834",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3834.claim_3": {
+   "id": "A3834.claim_3",
+   "form": "A3834",
+   "paper": "math/0404188",
+   "user": "gengmj",
+   "label": "Proposition 8.2",
+   "original": "\\begin{proposition}[Iterative Step]\\label{relative} \nLet $\\nu$ be a $k$-pseudorandom measure,\nand let $f \\in L^1(\\Z_N)$ be a non-negative function satisfying $0 \\leq f(x) \\leq \\nu(x)$ for all $x \\in \\Z_N$.\nLet $0 <\\eta \\ll \\eps \\ll 1$ be small numbers, and let $K \\geq 0$\nbe an integer.  Suppose that $\\eta < \\eta_0(\\eps, K)$ is sufficiently small and that $N > N_0(\\eps, K,\\eta)$ is sufficiently large.\nLet $F_1,\\ldots,F_K \\in L^1(\\Z_N)$ be a collection of functions\nobeying the pointwise bounds\n\\begin{equation}\\label{f-disc-ok}\n |F_{j}(x)| \\leq (1 + O_{K,\\eps}(\\eta^{1/2})) (\\nu(x) + 1)\n\\end{equation}\nfor all $1 \\leq j \\leq K$ and $x \\in \\Z_N$.  Let $\\B_K$ be the $\\sigma$-algebra\n\\begin{equation}\\label{BK-def}\n \\B_K :=  \\B_{\\eps,\\eta}(\\D F_1) \\vee \\ldots \\vee \\B_{\\eps,\\eta}(\\D F_K)\n \\end{equation}\nwhere $\\B_{\\eps,\\eta}(\\D F_j)$ is as in Proposition \\ref{sigma-gen}, and suppose that there exists a set $\\Omega_K$ in $\\Z_N$\nobeying \n\\begin{itemize}\n\\item \\textup{(}smallness bound\\textup{)}\n\\begin{equation}\\label{om-small} \\E( (\\nu + 1) {\\bf 1}_{\\Omega_K} ) = O_{K,\\eps}(\\eta^{1/2})\n\\end{equation}\nand \\item \\textup{(}uniform distribution bound\\textup{)}\n\\begin{equation}\\label{uniform-dist}\n\\| (1 - {\\bf 1}_{\\Omega_{K}}) \\E( \\nu - 1 | \\B_{K} )\\|_{L^\\infty(\\Z_N)} = O_{K,\\eps}(\\eta^{1/2}).\n\\end{equation}\n\\end{itemize}\nSet\n\\begin{equation}\\label{FK1-def}\nF_{K+1} := (1 - {\\bf 1}_{\\Omega_K}) (f - \\E(f|\\B_K))\n\\end{equation}\nand suppose that $F_{K+1}$ obeys the non-Gowers-uniformity estimate\n\\begin{equation}\\label{non-terminate}\n \\| F_{K+1} \\|_{U^{k-1}} > \\eps^{1/2^k}.\n\\end{equation}\nThen we have the estimates\n\\begin{equation}\\label{fbk-bound}\n\\| (1 - {\\bf 1}_{\\Omega_K}) \\E(f|\\B_K) \\|_{L^\\infty(\\Z_N)} \\leq 1 + O_{K,\\eps}(\\eta^{1/2})\n\\end{equation}\n\\textup{(}$\\E (f | \\B_K)$ is bounded outside $\\Omega_K$\\textup{)}\nand\n\\begin{equation}\\label{f-disc-ok-2}\n |F_{K+1}(x)| \\leq (1 + O_{K,\\eps}(\\eta^{1/2})) (\\nu(x) + 1).\n\\end{equation}\nFurthermore, if we let $\\B_{K+1}$ be the $\\sigma$-algebra\n\\begin{equation}\\label{BK1-def}\n \\B_{K+1} := \\B_K \\vee \\B_{\\eps,\\eta}(\\D F_{K+1}) = \\B_{\\eps,\\eta}(\\D F_1) \\vee \\ldots \\vee \\B_{\\eps,\\eta}(\\D F_{K+1})\n\\end{equation}\nthen there exists a set $\\Omega_{K+1} \\supseteq \\Omega_K$ obeying \n\\begin{itemize}\n\\item \\textup{(}smallness bound\\textup{)}\n\\begin{equation}\\label{om-small-2} \\E( (\\nu + 1) {\\bf 1}_{\\Omega_{K+1}} ) = O_{K,\\eps}(\\eta^{1/2});\n\\end{equation}\n\\item \\textup{(}uniform distribution bound\\textup{)}\n\\begin{equation}\\label{uniform-dist-2}\n\\| (1 - {\\bf 1}_{\\Omega_{K+1}}) \\E( \\nu - 1 | \\B_{K+1} )\\|_{L^\\infty(\\Z_N)} = O_{K,\\eps}(\\eta^{1/2}).\n\\end{equation}\nand such that we have \n\\item \\textup{(}energy increment property\\textup{)}\n\\begin{equation}\\label{fj-increment}\n \\| (1 - {\\bf 1}_{\\Omega_{K+1}}) \\E(f|\\B_{K+1}) \\|_{L^2(\\Z_N)}^2 \\geq \\| (1 - {\\bf 1}_{\\Omega_K}) \\E(f|\\B_K) \\|_{L^2(\\Z_N)}^2 + 2^{-2^k + 1} \\eps.\n\\end{equation}\n\\end{itemize}\n\\end{proposition}",
+   "plain": "显式要求旧例外集 Ω 属于旧代数 gt73Join B，并无条件断言扩大的 Ω′ 属于精化代数 D。保留其余迭代界与能量增量；提取命题 7.3 的依赖证明以完成迭代步骤。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3834,
+    "at": "2026-12-15T01:55:48Z",
+    "module": "Audit.A3834",
+    "name": "prove_claim_3",
     "agent": {
      "model": "gpt-6.1-sol",
      "harness": "antigravity",
