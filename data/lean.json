@@ -88808,7 +88808,39 @@
     "harness_signal": "AI_AGENT",
     "harness_confidence": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 3",
+     "Theorem 1",
+     "Theorem 2",
+     "Theorem 3",
+     "Corollary 1",
+     "Theorem 4",
+     "Theorem 5",
+     "Corollary 2",
+     "Theorem 6",
+     "Theorem 7",
+     "Corollary 3",
+     "Theorem 8"
+    ],
+    "missing": [
+     "Theorem 3",
+     "Corollary 1",
+     "Theorem 4",
+     "Theorem 5",
+     "Corollary 2",
+     "Theorem 6",
+     "Theorem 7",
+     "Corollary 3",
+     "Theorem 8"
+    ],
+    "main": "",
+    "at": "2026-12-15T02:16:59Z"
+   }
   },
   "A3780s83": {
    "id": "A3780s83",
@@ -89426,7 +89458,57 @@
     "harness_signal": "ANTIGRAVITY_AGENT",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.1",
+     "Theorem 1.3",
+     "Corollary 1.4",
+     "Theorem 1.5",
+     "Lemma 2.1",
+     "Theorem 3.1",
+     "Corollary 3.2",
+     "Theorem 3.3",
+     "Corollary 3.4",
+     "Lemma 3.5",
+     "Lemma 3.6",
+     "Lemma 3.7",
+     "Lemma 4.1",
+     "Lemma 4.2",
+     "Lemma 4.3",
+     "Lemma 4.4",
+     "Lemma 4.5",
+     "Lemma 4.6",
+     "Lemma 4.7",
+     "Corollary 4.8",
+     "Lemma 4.9"
+    ],
+    "missing": [
+     "Theorem 1.1",
+     "Theorem 1.3",
+     "Theorem 1.5",
+     "Lemma 2.1",
+     "Theorem 3.1",
+     "Corollary 3.2",
+     "Theorem 3.3",
+     "Corollary 3.4",
+     "Lemma 3.5",
+     "Lemma 3.6",
+     "Lemma 3.7",
+     "Lemma 4.1",
+     "Lemma 4.2",
+     "Lemma 4.3",
+     "Lemma 4.5",
+     "Lemma 4.6",
+     "Lemma 4.7",
+     "Corollary 4.8"
+    ],
+    "main": "Theorem 1.3",
+    "at": "2026-12-15T02:16:59Z"
+   }
   },
   "A3834": {
    "id": "A3834",
@@ -601284,13 +601366,45 @@
     }
    },
    "frozen_at": "2026-12-14T15:16:46Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "second_redone": "2026-12-14T23:08:16Z",
-   "judge_tries": 0,
-   "judge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Theorem 24 (thm:support-nec, p. 15) states the necessary condition as '|Γ_J(I')| > |I'| for every I' ⊆ I', but the Lean refutation (refute_claim_25 via empty_strict) only exploits the degenerate choice I' = ∅, where |Γ_J(∅)| = 0 = |∅|; the intended non-empty-subset version is exactly what the paper's own proof establishes ('for every non-empty subset I'' ⊊ I'', obtained by taking a minimal nonempty tight set, with |Ĩ| ≥ 2) and is proved in Lean as eliminations_strict/strictHall. So the printed text merely omits the harmless 'nonempty' restriction on the quantifier, a slip confirmed by the proof and by the later uses (Corollary 25 and Theorem 26, formalised as prove_claim_26 with J.Nonempty), which are unaffected. The main theorem, Theorem 5 (the redundancy lower bound n-k ≥ ⌈k/r⌉+d-2), and",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Theorem 24 (the support-necessity theorem in the Beyond Worst-Case section) prints $|\\Gamma_J(I')|>|I'|$ for every $I'\\subseteq I$, impossible for $I'=\\emptyset$, but its own proof explicitly works with a non-empty minimal $I'$ and non-empty subsets, showing the intended nonempty version. That intended strict-Hall statement is true and is what Corollary (\\ref{cor:lb}) and the generalized-pyramid tradeoff use. The main Theorem 5 lower-bound proof uses Fact/Algorithm in Section 2, not Theorem 24, so the main theorem is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "field=F_2, k=1, h=2\nc_0=[1], c_1=[1]\nGamma(0)=[0], Gamma(1)=[0]\n  matched submatrix rows=(0,) cols=(0,) matrix=[[1]] det_mod2=1\n  matched submatrix rows=(0,) cols=(1,) matrix=[[1]] det_mod2=1\ngeneral_position_holds=True\nmu={0: 1, 1: 1} (all nonzero mod 2: True)\nc = c_0 + c_1 = [0], Supp(c)=[]\nunion_Gamma=[0], I = union_Gamma \\ Supp(c) = [0]\n  I'=set(): |Gamma_J(I')|=0, |I'|=0, 0>0 ? False\n  I'={0}: |Gamma_J(I')|=2, |I'|=1, 2>1 ? True\nprinted_statement_holds_for_all_I'_subset_I=False\nviolations=[(set(), 0, 0)]\nThe empty subset already fails: |Gamma_J(empty)| = 0 is not > |empty| = 0,\nalthough c_0+c_1=0 eliminates I={0} and the vectors are in general position.\nCONFIRMED\n",
+     "script": "from itertools import combinations\n\n# Paper definitions (Section 7, Theorem 24 / thm:support-nec):\n# - vectors c_j in F_q^k, Gamma(j) = Supp(c_j)\n# - general position: every square submatrix C_{I,J} admitting a perfect\n#   matching in G is invertible\n# - c = sum_{j in J} mu_j c_j, mu_j != 0\n# - I = (union_{j in J} Gamma(j)) \\ Supp(c)   (\"eliminated\")\n# - printed claim: |Gamma_J(I')| > |I'| for every I' subseteq I,\n#   where Gamma_J(I') = {j in J : Gamma(j) meets I'}\n\nq = 2\nk = 1          # coordinates [k] = {0}\nh = 2          # vectors c_1, c_2, indexed by {0,1} (Bool in Lean toy)\n# c_j = (1) for both j, over F_2; entries are integers mod 2\nC = {0: [1], 1: [1]}\nmu = {0: 1, 1: 1}   # both nonzero mod 2\nJ = {0, 1}\n\ndef supp_vec(v):\n    return {i for i, x in enumerate(v) if x % q != 0}\n\nGamma = {j: supp_vec(C[j]) for j in range(h)}\nprint(f\"field=F_{q}, k={k}, h={h}\")\nprint(f\"c_0={C[0]}, c_1={C[1]}\")\nprint(f\"Gamma(0)={sorted(Gamma[0])}, Gamma(1)={sorted(Gamma[1])}\")\n\n# --- check general position over F_2 exactly ---\ndef det_mod2(mat):\n    # mat: list of lists, square; Gaussian elimination mod 2\n    n = len(mat)\n    a = [[x % 2 for x in row] for row in mat]\n    det = 1\n    for col in range(n):\n        piv = None\n        for r in range(col, n):\n            if a[r][col]:\n                piv = r\n                break\n        if piv is None:\n            return 0\n        if piv != col:\n            a[col], a[piv] = a[piv], a[col]\n            det ^= 1  # -1 = 1 mod 2, determinant sign irrelevant mod 2 for invertibility\n        for r in range(col + 1, n):\n            if a[r][col]:\n                for cc in range(col, n):\n                    a[r][cc] ^= a[col][cc]\n    return 1  # full rank reached\n\ndef has_perfect_matching(rows, cols):\n    # bipartite matching rows<->cols with C[col][row] != 0, brute force\n    if len(rows) != len(cols):\n        return False\n    for perm in combinations(range(len(rows)), len(rows)):\n        pass\n    from itertools import permutations\n    for p in permutations(cols):\n        if all(C[p[i]][rows[i]] % q != 0 for i in range(len(rows))):\n            return True\n    return False\n\ngp_ok = True\nfor s in range(0, min(k, h) + 1):\n    for rows in combinations(range(k), s):\n        for cols in combinations(range(h), s):\n            if s == 0:\n                continue\n            if has_perfect_matching(list(rows), list(cols)):\n                mat = [[C[j][i] for j in cols] for i in rows]\n                d = det_mod2(mat)\n                print(f\"  matched submatrix rows={rows} cols={cols} matrix={mat} det_mod2={d}\")\n                if d == 0:\n                    gp_ok = False\nprint(f\"general_position_holds={gp_ok}\")\n\n# --- elimination ---\nc = [sum(mu[j] * C[j][i] for j in J) % q for i in range(k)]\nunion_gamma = set().union(*(Gamma[j] for j in J)) if J else set()\nsupp_c = supp_vec(c)\nI = union_gamma - supp_c\nprint(f\"mu={mu} (all nonzero mod {q}: {all(mu[j] % q != 0 for j in J)})\")\nprint(f\"c = c_0 + c_1 = {c}, Supp(c)={sorted(supp_c)}\")\nprint(f\"union_Gamma={sorted(union_gamma)}, I = union_Gamma \\\\ Supp(c) = {sorted(I)}\")\n\ndef Gamma_J(Iprime):\n    return {j for j in J if Gamma[j] & set(Iprime)}\n\nviolations = []\nfor r in range(len(I) + 1):\n    for Iprime in combinations(sorted(I), r):\n        lhs = len(Gamma_J(Iprime))\n        rhs = len(Iprime)\n        holds = lhs > rhs\n        print(f\"  I'={set(Iprime)}: |Gamma_J(I')|={lhs}, |I'|={rhs}, {lhs}>{rhs} ? {holds}\")\n        if not holds:\n            violations.append((set(Iprime), lhs, rhs))\n\nprint(f\"printed_statement_holds_for_all_I'_subset_I={len(violations) == 0}\")\nprint(f\"violations={violations}\")\nprint(\"The empty subset already fails: |Gamma_J(empty)| = 0 is not > |empty| = 0,\")\nprint(\"although c_0+c_1=0 eliminates I={0} and the vectors are in general position.\")\nprint(\"CONFIRMED\" if (gp_ok and violations) else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T02:16:59Z",
+    "passed": true,
+    "publish_at": "2026-12-15T02:16:59Z"
+   }
   },
   "A3748.claim_26": {
    "id": "A3748.claim_26",
@@ -681931,11 +682045,21 @@
    "label": "Lemma 3",
    "original": "Let $K=p_1^{e_1}p_2^{e_2}\\cdots p_s^{e_s}$, where $s\\geq1$, the $p_i$ are distinct odd primes and $e_i\\geq1$ with $1\\leq i\\leq s$. Denote $E=\\textrm{lcm}\\{\\varphi(p_i^{e_i})=p_i^{e_i-1}(p_i-1):1\\leq i\\leq s\\}=NR$ with $N\\geq2$, $N,R\\in\\mathbb{Z}$. Then there is an element $\\alpha$ of order $N$ in $\\mathbb{Z}_K^\\ast$.",
    "plain": "全局约定：K=∏p_i^{e_i}（s≥1，p_i 两两不同的奇素数，e_i≥1），E=lcm{φ(p_i^{e_i})}=N·R，N≥2（写在 StdHyp 里；论文说 N,R∈ℤ，E>0 且 N≥2 时 R 必为正，所以用 ℕ）。LPNF 按第 II-C 节定义：对整数 -Z_y<b<Z_y、-Z_x<a<Z_x、a≠0，f(x+a)-f(x)=b 在 ℤ_N 里最多一个解（IsLPNF：两个解必相等）。定义里「K≥N，0<Z_x≤N，0<Z_y≤K」是叫 LPNF 的范围前提，在这几条定理的参数下自动成立（N|E≤φ(K)<K；(p_i-1)/gcd(p_i-1,R) 整除 N），所以没有写进结论。Z_x=min{(p_i-1)/gcd(p_i-1,R)} 写成 IsZx：等于某个 i 的值且不大于所有 i 的值。α 按原文是「ℤ_K^* 中的一个 N 阶元」，即任意满足 orderOf α = N 的单位，原文没有要求 α=π^R。f(x)=α^x 用 x 在 ℤ_N 里的代表元 x.val 作指数（α 阶为 N，所以和代表元无关）。 结论：(ZMod K)ˣ 里存在阶为 N 的元素。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3830,
+     "verdict": "ok",
+     "note": "Paper: \"Denote $E=\\textrm{lcm}\\{\\varphi(p_i^{e_i})=p_i^{e_i-1}(p_i-1):1\\leq i\\leq s\\}=NR$ with $N\\geq2$ ... Then there is an element $\\alpha$ of order $N$ in $\\mathbb{Z}_K^\\ast$.\" StdHyp reproduces s ≥ 1, distinct odd primes (Prime ∧ ≠ 2), e i ≥ 1, K = ∏ p i ^ e i, E = N*R and N ≥ 2; R : ℕ is harmless since E ≥ 2 forces R ≥ 1. The hypotheses are satisfiable (e.g. K = 25, N = 20, R = 1), K ≥ 3 so ZMod K and its unit group are nontrivial, and Finset.univ.lcm is over the nonempty Fin s, so no empty-lcm default is used.",
+     "readback": "For every s ≥ 1, every injective family p : Fin s → ℕ of primes different from 2 and exponents e i ≥ 1, and naturals K, N, R with K = ∏ p i ^ e i, lcm_i φ(p i ^ e i) = N * R and N ≥ 2, there exists a unit α in (ZMod K)ˣ whose multiplicative order is exactly N.",
+     "at": "2026-12-15T02:16:59Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T02:16:59Z"
   },
   "A3830.claim_2": {
    "id": "A3830.claim_2",
@@ -681945,11 +682069,35 @@
    "label": "Theorem 1 (i)",
    "original": "Let $K=p_1^{e_1}\\cdots p_s^{e_s}$ ... $E=\\textrm{lcm}\\{\\varphi(p_i^{e_i})\\}=NR$ with $N\\geq2$. Define the function $f:\\mathbb{Z}_N\\rightarrow\\mathbb{Z}_K$ by $f(x)=\\alpha^x$, where $\\alpha\\in\\mathbb{Z}_K^\\ast$ is an element of order $N$. Then we have (i) the function $f(x)=\\alpha^x$ is $\\langle N,K,Z_x,Z_y\\rangle$-LPNF, where $Z_x=\\min\\{\\frac{p_i-1}{\\gcd(p_i-1,R)}:1\\leq i\\leq s\\}$ and $Z_y=K$.",
    "plain": "全局约定：K=∏p_i^{e_i}（s≥1，p_i 两两不同的奇素数，e_i≥1），E=lcm{φ(p_i^{e_i})}=N·R，N≥2（写在 StdHyp 里；论文说 N,R∈ℤ，E>0 且 N≥2 时 R 必为正，所以用 ℕ）。LPNF 按第 II-C 节定义：对整数 -Z_y<b<Z_y、-Z_x<a<Z_x、a≠0，f(x+a)-f(x)=b 在 ℤ_N 里最多一个解（IsLPNF：两个解必相等）。定义里「K≥N，0<Z_x≤N，0<Z_y≤K」是叫 LPNF 的范围前提，在这几条定理的参数下自动成立（N|E≤φ(K)<K；(p_i-1)/gcd(p_i-1,R) 整除 N），所以没有写进结论。Z_x=min{(p_i-1)/gcd(p_i-1,R)} 写成 IsZx：等于某个 i 的值且不大于所有 i 的值。α 按原文是「ℤ_K^* 中的一个 N 阶元」，即任意满足 orderOf α = N 的单位，原文没有要求 α=π^R。f(x)=α^x 用 x 在 ℤ_N 里的代表元 x.val 作指数（α 阶为 N，所以和代表元无关）。 结论：对任意 N 阶单位 α，f(x)=α^x : ℤ_N→ℤ_K 是 ⟨N,K,Z_x,K⟩-LPNF。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3830,
+     "verdict": "ok",
+     "note": "Paper: \"(i) the function $f(x)=\\alpha^x$ is $\\langle N,K,Z_x,Z_y\\rangle$-LPNF, where $Z_x=\\min\\{\\frac{p_i-1}{\\gcd(p_i-1,R)}:1\\leq i\\leq s\\}$ and $Z_y=K$.\" IsZx encodes the minimum (attained plus lower bound), the a,b ranges are strict with a ≠ 0, and \"at most one solution\" is rendered as x = y for two solutions, exactly as the LPNF definition in §II.B. Since (p i −1) | N R one gets Zx | N, so 0 < Zx ≤ N and Zx ≥ 1, and p i ≥ 3 makes the truncated subtraction and gcd/division harmless; f is well defined because orderOf α = N. The stray \"Z_y=K=20\" in Example 1 (K = 25) is an example-level misprint, not the theorem, and the Lean correctly uses Z_y = K.",
+     "readback": "Under the same factorisation hypotheses on K, for every unit α of ZMod K of order N and every natural Zx that is attained as some (p i − 1)/gcd(p i − 1, R) and is ≤ all of them (i.e. Zx = min_i (p i −1)/gcd(p i −1,R)), the map f : ZMod N → ZMod K, f(x) = α^(x.val), is an ⟨N, K, Zx, K⟩-LPNF: for all integers a with −Zx < a < Zx, a ≠ 0, and b with −K < b < K, any two solutions x, y ∈ Z_N of f(x+a) − f(x) = b coincide.",
+     "at": "2026-12-15T02:16:59Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3830,
+    "at": "2026-12-15T02:16:59Z",
+    "module": "Audit.A3830",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "medium",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -681965,7 +682113,9 @@
      "harness_signal": "AI_AGENT",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:16:59Z",
+   "severity": "实质性"
   },
   "A3830.claim_3": {
    "id": "A3830.claim_3",
@@ -681975,11 +682125,21 @@
    "label": "Theorem 1 (ii)",
    "original": "(same hypotheses as Theorem 1) (ii) the function $f(x)=\\alpha^x$ is $\\langle N,K,Z_x,Z_y\\rangle$-LPNF, where $Z_x=N$ and $Z_y=p$, $p$ is the smallest prime factor of $K$.",
    "plain": "全局约定：K=∏p_i^{e_i}（s≥1，p_i 两两不同的奇素数，e_i≥1），E=lcm{φ(p_i^{e_i})}=N·R，N≥2（写在 StdHyp 里；论文说 N,R∈ℤ，E>0 且 N≥2 时 R 必为正，所以用 ℕ）。LPNF 按第 II-C 节定义：对整数 -Z_y<b<Z_y、-Z_x<a<Z_x、a≠0，f(x+a)-f(x)=b 在 ℤ_N 里最多一个解（IsLPNF：两个解必相等）。定义里「K≥N，0<Z_x≤N，0<Z_y≤K」是叫 LPNF 的范围前提，在这几条定理的参数下自动成立（N|E≤φ(K)<K；(p_i-1)/gcd(p_i-1,R) 整除 N），所以没有写进结论。Z_x=min{(p_i-1)/gcd(p_i-1,R)} 写成 IsZx：等于某个 i 的值且不大于所有 i 的值。α 按原文是「ℤ_K^* 中的一个 N 阶元」，即任意满足 orderOf α = N 的单位，原文没有要求 α=π^R。f(x)=α^x 用 x 在 ℤ_N 里的代表元 x.val 作指数（α 阶为 N，所以和代表元无关）。 结论：同样的 f 是 ⟨N,K,N,p⟩-LPNF，p=Nat.minFac K（K 的最小素因子）。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3830,
+     "verdict": "ok",
+     "note": "Paper: \"(ii) the function $f(x)=\\alpha^x$ is $\\langle N,K,Z_x,Z_y\\rangle$-LPNF, where $Z_x=N$ and $Z_y=p$, $p$ is the smallest prime factor of $K$.\" The Lean uses Zx = N and Zy = Nat.minFac K; since K ≥ 3 is a product of odd primes, minFac K really is the smallest prime factor (no minFac 0 = 2 / minFac 1 = 1 junk). Bounds are strict, a ≠ 0 is present, and 0 < N ≤ N, 0 < p ≤ K hold, so the LPNF parameter conventions of §II.B are met and the statement is non-vacuous (e.g. K = 9, N = 6, α = 2).",
+     "readback": "Under the same hypotheses on K = ∏ p i ^ e i (distinct odd primes, E = N R, N ≥ 2) and for every unit α of ZMod K of order N, the map f(x) = α^(x.val) from ZMod N to ZMod K is an ⟨N, K, N, minFac K⟩-LPNF: for every integer a with −N < a < N, a ≠ 0, and every integer b with −p < b < p where p is the smallest prime factor of K, the equation f(x+a) − f(x) = b has at most one solution x in Z_N.",
+     "at": "2026-12-15T02:16:59Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T02:16:59Z"
   },
   "A3830.claim_4": {
    "id": "A3830.claim_4",
@@ -681989,11 +682149,35 @@
    "label": "Theorem 2",
    "original": "Construction 2: (same $K,E=NR,N\\geq2$). Put $K_1\\geq K$, we will define the function $f:\\mathbb{Z}_N\\rightarrow\\mathbb{Z}_{K_1}$ as $f(x)=\\langle\\alpha^x\\rangle_K$, where $\\alpha$ is an element of order $N$, $\\langle\\alpha\\rangle_K$ is the least positive integer of $\\alpha$ modulo $K$. Theorem 2: Let $f$ be a function defined in Construction 2. Then we have $f$ is an $\\langle N,K_1,Z_x,Z_y\\rangle$-LPNF, where $Z_x=\\min\\{\\frac{p_i-1}{\\gcd(p_i-1,R)}:1\\leq i\\leq s\\}$ and $Z_y=K_1-K+2$.",
    "plain": "全局约定：K=∏p_i^{e_i}（s≥1，p_i 两两不同的奇素数，e_i≥1），E=lcm{φ(p_i^{e_i})}=N·R，N≥2（写在 StdHyp 里；论文说 N,R∈ℤ，E>0 且 N≥2 时 R 必为正，所以用 ℕ）。LPNF 按第 II-C 节定义：对整数 -Z_y<b<Z_y、-Z_x<a<Z_x、a≠0，f(x+a)-f(x)=b 在 ℤ_N 里最多一个解（IsLPNF：两个解必相等）。定义里「K≥N，0<Z_x≤N，0<Z_y≤K」是叫 LPNF 的范围前提，在这几条定理的参数下自动成立（N|E≤φ(K)<K；(p_i-1)/gcd(p_i-1,R) 整除 N），所以没有写进结论。Z_x=min{(p_i-1)/gcd(p_i-1,R)} 写成 IsZx：等于某个 i 的值且不大于所有 i 的值。α 按原文是「ℤ_K^* 中的一个 N 阶元」，即任意满足 orderOf α = N 的单位，原文没有要求 α=π^R。f(x)=α^x 用 x 在 ℤ_N 里的代表元 x.val 作指数（α 阶为 N，所以和代表元无关）。 Construction 2：K₁≥K，f(x)=⟨α^x⟩_K 看作 ℤ_{K₁} 的元素。α 是单位且 K≥3，α^x 模 K 的代表元 (α^x).val 在 1..K-1 之间，正好是最小正代表元。结论：f 是 ⟨N,K₁,Z_x,K₁-K+2⟩-LPNF。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3830,
+     "verdict": "ok",
+     "note": "Paper: \"Then we have $f$ is an $\\langle N,K_1,Z_x,Z_y\\rangle$-LPNF, where $Z_x={\\text{min}}\\{\\frac{p_i-1}{\\gcd(p_i-1,R)}:1\\leq i\\leq s\\}$ and $Z_y=K_1-K+2$\", with Construction 1's \"$f(x)=\\langle\\alpha^x\\rangle_K$ ... the least positive integer of $\\alpha$ modulo $K$\" and \"Put $K_1\\geq K$\". Because α^x is a unit and K ≥ 3, ZMod.val gives a value in [1, K−1], i.e. exactly the least positive residue, and it embeds faithfully into ZMod K₁ as K ≤ K₁; the natural subtraction K₁ − K + 2 cannot truncate and satisfies 0 < K₁−K+2 ≤ K₁. The mod-K slip inside the proof's equation (equa2) is not part of the theorem statement, which is set in Z_{K₁} as the Lean has it.",
+     "readback": "Under the same hypotheses on K, for every unit α of ZMod K of order N, every K₁ ≥ K and every Zx equal to min_i (p i −1)/gcd(p i −1,R), the function f : ZMod N → ZMod K₁ sending x to the least nonnegative residue of α^(x.val) modulo K (cast into ZMod K₁) is an ⟨N, K₁, Zx, K₁ − K + 2⟩-LPNF, i.e. for integers −Zx < a < Zx with a ≠ 0 and −(K₁−K+2) < b < K₁−K+2 the equation f(x+a) − f(x) = b in Z_{K₁} has at most one solution x ∈ Z_N.",
+     "at": "2026-12-15T02:16:59Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3830,
+    "at": "2026-12-15T02:16:59Z",
+    "module": "Audit.A3830",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "medium",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "lizaixi01",
@@ -682009,7 +682193,9 @@
      "harness_signal": "AI_AGENT",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:16:59Z",
+   "severity": "实质性"
   },
   "A3780s83.claim_1": {
    "id": "A3780s83.claim_1",
@@ -682883,11 +683069,35 @@
    "label": "Lemma 4.4",
    "original": "\\begin{lemma}\n\\label{teo:combinatorics}\n\\begin{equation}\\label{combinatorics}\n%\\sum_{\\bomega \\in \\ZZ_N^{2n}} \\tau^{|A/\\sim_\\bomega|} f(\\bomega)\n\\sum_{\\sim\\in{\\cal P}(A)} \\tau^{|A/\\sim|}\n\\sum_{\\bomega\\in\\Omega(\\sim)} f(\\bomega)\n=  \\sum_{\\sim_1 \\in {\\cal P}(A)} \\left[ \n\\sum_{\\bomega \\in \\Omega_{\\leq}(\\sim_1)} f(\\bomega) \\right]\n \\prod_{A' \\in A/\\sim_1} F_{|A'|}(\\tau).\n\\end{equation}\n\\end{lemma}",
    "plain": "将 τ 的范围恢复为 0≤τ<1/2，其余定义和等式不变。反例取 n=1、N=2、τ=1/4、f 恒为 1。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3832,
+     "verdict": "ok",
+     "note": "The printed lemma reads \"\\sum_{\\sim\\in{\\cal P}(A)} \\tau^{|A/\\sim|} \\sum_{\\bomega\\in\\Omega(\\sim)} f(\\bomega) = \\sum_{\\sim_1 \\in {\\cal P}(A)} [\\sum_{\\bomega \\in \\Omega_{\\leq}(\\sim_1)} f(\\bomega)] \\prod_{A' \\in A/\\sim_1} F_{|A'|}(\\tau)\", with A = {1,…,2n} and G = Z_N from Section 4. The Lean reproduces Ω(∼) as an iff-filter and Ω_≤(∼) as an implication-filter, counts classes via the image of the class map, and uses the finite-sum form of F from (4.13); Nat.stirlingSecond matches the recurrence S(n+1,k)=S(n,k-1)+kS(n,k). The range 0 ≤ τ < 1/2 is the paper's own stated domain for F (Lemma 4.2), k−1 and n−k never truncate since 1 ≤ k ≤ n, and all blocks are nonempty so F_0 is never invoked.",
+     "readback": "For every n ≥ 1, every N ≥ 1, every real τ with 0 ≤ τ < 1/2 and every complex-valued function f on tuples ω : Fin(2n) → ZMod N, the sum over all equivalence relations (setoids) r on the 2n-element index set of τ^(number of r-classes) times the sum of f over those tuples whose equality pattern is exactly r (w a = w b ↔ a ∼ b) equals the sum over all setoids r of the sum of f over tuples that are constant on each r-class (a ∼ b → w a = w b) multiplied by the product over the r-classes B of F_{|B|}(τ), where F_m(τ) = Σ_{k=1}^m (k-1)! S(m,k) (-1)^{m-k} τ^k with S the Stirling numbers of the second kind.",
+     "at": "2026-12-15T02:16:59Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3832,
+    "at": "2026-12-15T02:16:59Z",
+    "module": "Audit.A3832",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "gengmj",
@@ -682903,7 +683113,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:16:59Z",
+   "severity": "实质性"
   },
   "A3832.claim_2": {
    "id": "A3832.claim_2",
@@ -682913,11 +683125,35 @@
    "label": "Lemma 4.9",
    "original": "\\begin{lemma}\n\\label{fdiscreteconvex}\n   For each $k \\le n-1$, $f$ obeys \n$$\nf(k+1) - f(k) \\ge f(k) - f(k-1). \n$$\n\\end{lemma}",
    "plain": "将 G(2) 的指数改为整数 k−1，使 k=0 时为倒数，k≥1 时与自然数幂一致。保留 1≤k≤n−1；反例取 N=577、|T|=1、n=3、k=2、τ=1/1001。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3832,
+     "verdict": "ok",
+     "note": "Printed: \"For each $k \\le n-1$, $f$ obeys $f(k+1) - f(k) \\ge f(k) - f(k-1)$\", with f(k) given in (4.24) as N^k|T|^{2n−k}[(2n−1)…(2n−2k+1)][G(2)]^{k−1}G(2n−2k+2). The Lean's product over Finset.range k gives exactly (2n−1)(2n−3)…(2n−2k+1), the exponent (k:ℤ)−1 correctly allows the value k−1 = 0 used at the left endpoint (G(2) > 0 for 0 < τ < 1/2, so no 0^(−1) junk), and all natural subtractions (2n−1−2j, 2n−k, 2n−2k+2) stay nonnegative on the stated range. The lower bound k ≥ 1 is the one the paper's own proof uses (\"for each $1 \\le k \\le n-1$\"), and G_u matches (4.22) branch for branch.",
+     "readback": "For natural numbers N, |T|, n, k with 1 ≤ |T| ≤ N, n ≥ 2 and 1 ≤ k ≤ n−1, and real τ with 0 < τ < 1/2, the quantity f(k) = N^k |T|^{2n−k} · ∏_{j=0}^{k−1}(2n−1−2j) · G(2)^{k−1} · G(2n−2k+2), where G = G_{τ/(1−τ)} is the paper's two-branch function (u if log u ≤ 1−m, else exp((m−1)(log(m−1) − log log(1/u) − 1))), satisfies f(k) − f(k−1) ≤ f(k+1) − f(k), i.e. f is discretely convex on that range.",
+     "at": "2026-12-15T02:16:59Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3832,
+    "at": "2026-12-15T02:16:59Z",
+    "module": "Audit.A3832",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "gengmj",
@@ -682933,7 +683169,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:16:59Z",
+   "severity": "实质性"
   },
   "A3832.claim_3": {
    "id": "A3832.claim_3",
@@ -682943,11 +683181,35 @@
    "label": "Corollary 1.4",
    "original": "\\begin{corollary}\n  \\label{main-corollary}\n  Put $T = \\{t,\\, f(t) \\neq f(t-1)\\}$. Under the assumptions of\n  Theorem \\ref{main}, the minimizer to the problem \\eqref{eq:minTV-1D}\n  is unique and is equal $f$ with probability at least\n  $1-O(N^{-M})$---provided, of course, that $f$ be adjusted so that\n  $\\sum f(t) = \\hat f(0)$.\n\\end{corollary}",
    "plain": "删除竞争者 g 的总和约束，仅保留观测频率约束；把原文总和 proviso 放在 f 上，保留跳跃支撑界。零信号与常数 1 在未观测零频时具有相同观测和总变差，唯一性事件概率至多为 τ，与声明的渐近下界矛盾。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3832,
+     "verdict": "ok",
+     "note": "Printed: \"Put $T = \\{t,\\, f(t) \\neq f(t-1)\\}$. Under the assumptions of Theorem \\ref{main}, the minimizer to the problem \\eqref{eq:minTV-1D} is unique and is equal $f$ with probability at least $1-O(N^{-M})$---provided, of course, that $f$ be adjusted so that $\\sum f(t) = \\hat f(0)$.\" The Lean uses the jump set of the periodic difference (ZMod N implements the convention g(−1)=g(N−1)), the sparsity bound (1.5) with α depending only on M, the Bernoulli model (1.7)–(1.8) as an explicit sum over subsets, and uniqueness expressed as minimality plus equality-implies-equality. The odd proviso Σ f(t) = f̂(0) is kept verbatim (it is automatic from the DFT definition) rather than being silently upgraded to a mean constraint on the competitors, as the as-printed rule requires; N ≥ 2 avoids the (log 1)⁻¹ = 0 trap and |Ω| ≤ N keeps the exponent subtraction safe.",
+     "readback": "For every accuracy parameter M > 0 there exist constants α > 0 and C > 0 (depending only on M) such that for every N ≥ 2, every τ ∈ (0,1) and every signal f : Z_N → ℂ whose cyclic jump set {t : f(t) − f(t−1) ≠ 0} has cardinality at most α (log N)^{−1} τN and which satisfies Σ_t f(t) = f̂(0), the Bernoulli(τ) probability of the collection of frequency sets Ω for which f is the unique minimizer of Σ_t |g(t) − g(t−1)| subject to ĝ|_Ω = f̂|_Ω is at least 1 − C N^{−M}.",
+     "at": "2026-12-15T02:16:59Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3832,
+    "at": "2026-12-15T02:16:59Z",
+    "module": "Audit.A3832",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "gengmj",
@@ -682963,7 +683225,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:16:59Z",
+   "severity": "实质性"
   },
   "A3834.claim_1": {
    "id": "A3834.claim_1",
