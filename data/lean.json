@@ -90747,6 +90747,22 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3994": {
+   "id": "A3994",
+   "paper": "1407.1592",
+   "user": "qinruizhang001-hash",
+   "issue": 3994,
+   "at": "2026-12-15T10:10:55Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -721451,6 +721467,90 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "high"
+    }
+   }
+  },
+  "A3994.claim_1": {
+   "id": "A3994.claim_1",
+   "form": "A3994",
+   "paper": "1407.1592",
+   "user": "qinruizhang001-hash",
+   "label": "Theorem 2.1",
+   "original": "p. 3, Eq. (1)–(2). I(G) = [f(D_x,D_y)M(G;x,y)]_{x=y=1} for polynomial f.",
+   "plain": "任意有限简单无向图按每条边计一次，按原文 (2) 把两端度数从小到大排列为 i,j。M 按边累加 x^i y^j，合并同类项即为原文系数 mᵢⱼ。对任意实系数二元多项式，按次数反复施加 x∂x、y∂y 后在 (1,1) 取值并加权求和，得到原指标。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "qinruizhang001-hash",
+    "issue": 3994,
+    "at": "2026-12-15T10:10:55Z",
+    "module": "Audit.A3994",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3994.claim_2": {
+   "id": "A3994.claim_2",
+   "form": "A3994",
+   "paper": "1407.1592",
+   "user": "qinruizhang001-hash",
+   "label": "Theorem 2.2",
+   "original": "p. 4. f(x,y) = ∑_{i,j∈ℤ} αᵢⱼ x^i y^j. Obtain I(G) from M via D_x,D_y,S_x,S_y.",
+   "plain": "按 (2) 排列端点度数。对每条边的度数对，HasSum 表示 ℤ² 上的无序求和（实数情形绝对收敛），涵盖有限 Laurent 多项式。正次数用欧拉微分算子，负次数用从 0 到相应变量对函数除以该变量积分，零次数取恒等。结论给出算子展开且证明其收敛到指标。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "qinruizhang001-hash",
+    "issue": 3994,
+    "at": "2026-12-15T10:10:55Z",
+    "module": "Audit.A3994",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   }
+  },
+  "A3994.claim_3": {
+   "id": "A3994.claim_3",
+   "form": "A3994",
+   "paper": "1407.1592",
+   "user": "qinruizhang001-hash",
+   "label": "Proposition 2.3",
+   "original": "p. 5. f(x,y)=x^r y^s/(x+y+α)^k. I(G)=[S_x^k Q_α J D_x^r D_y^s M]_{x=1}. Printed constraints r,s≥0, t≥1 and α∈ℤ.",
+   "plain": "按迭代算子取自然数 r,s。原文约束写 t≥1，两处幂均用 k，按正迭代次数 k 理解。Q 沿用上文 α≠0 的定义。要求指标分母非零，结论包含按原文积分定义每一步在 [0,1] 可积。K₂ 上取 r=s=0、k=1、α=−3，指标为 −1，积分核为 t⁻²，积分发散。若已预设收敛或只按形式除指数，则此反例不适用。可考虑要求每条边 i+j+α>0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "qinruizhang001-hash",
+    "issue": 3994,
+    "at": "2026-12-15T10:10:55Z",
+    "module": "Audit.A3994",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gpt-6",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
     }
    }
   }
