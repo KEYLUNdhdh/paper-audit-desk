@@ -710,7 +710,7 @@ def mine(user):
     if early_points:
         print(f'早期贡献 {early_points} 分（AI4math 荣誉记录，不计入总分）')
     if auth_errs:
-        print('\n⚠ 审计台 AI 密钥异常（401/403，请维护者检查对应 GitHub Secret）：')
+        print('\n⚠ 审计台 AI 模型渠道不可用（密钥失效或额度用完，请维护者检查对应 GitHub Secret 或充值）：')
         for e in auth_errs:
             print(f"  {e['provider']}: {e['error']}（{e['lane']} {e['at']}）")
     for title, rows in (('要你处理', todo_items), ('等结果', waiting), ('已结束', done)):
@@ -723,7 +723,7 @@ def mine(user):
 
 
 def latest_ai_auth_errors():
-    """读取 data/ai_usage.json 各车道最近一轮的 401/403 密钥报错；恢复后新一轮无报错即自动消失。"""
+    """读取 data/ai_usage.json 各车道最近一轮的渠道不可用报错（401/403 密钥失效、402/花费上限额度用完）；恢复后新一轮无报错即自动消失。"""
     try:
         rows = get('ai_usage.json') or []
     except Exception:  # noqa: BLE001

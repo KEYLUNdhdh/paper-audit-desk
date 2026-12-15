@@ -1286,6 +1286,27 @@ class ReliabilityAndFastSharding(base.FlowBase):
                 ai_desk.call('strong', 'hi')
         self.assertIn('strong', ai_desk.DEAD)
 
+    def test_429_spending_cap_trips_dead_and_is_reported(self):
+        """Google AI Studio 的月度花费上限回 429：额度用完，整轮熔断并记进 auth_errors，不再每次都撞（2026-12-15 线上一轮失败 500 次）。"""
+        import urllib.error
+        ai_desk.reset_providers()
+        body = (b'[{"error": {"code": 429, "message": "Your project has exceeded its monthly spending cap. '
+                b'Please go to AI Studio at https://aistudio.google.com/spend", "status": "RESOURCE_EXHAUSTED"}}]')
+        n = []
+
+        def cap_open(req, timeout=None):
+            n.append(1)
+            raise urllib.error.HTTPError(req.full_url, 429, 'Too Many Requests', {}, io.BytesIO(body))
+
+        with mock.patch.object(ai_desk.urllib.request, 'urlopen', cap_open), mock.patch.object(ai_desk.time, 'sleep'), \
+                mock.patch.dict(os.environ, {'PEER_API_KEY': 'g', 'PEER_BASE_URL': 'https://generativelanguage.googleapis.com/v1beta/openai'}):
+            with self.assertRaises(RuntimeError):
+                ai_desk.call('peer', 'hi')
+        self.assertEqual(len(n), 1)                       # 不重试
+        self.assertIn('peer', ai_desk.DEAD)
+        self.assertIn('额度用完', ai_desk.AUTH_ERRORS['peer'])
+        self.assertIn('spending cap', ai_desk.AUTH_ERRORS['peer'])
+
     def test_401_403_not_transient_and_recorded_in_auth_errors(self):
         import urllib.error
         self.assertFalse(lean_desk.transient('HTTP 401 free: invalid api key'))

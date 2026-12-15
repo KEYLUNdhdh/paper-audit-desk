@@ -338,7 +338,7 @@ export interface AiUsageRow {
   errors?: number
   /** 各模型调用次数：step / strong / backup / free 等。 */
   calls?: Record<string, number>
-  /** 本轮出现的 401/403 密钥失效报错（按渠道名记）。 */
+  /** 本轮出现的渠道不可用报错：401/403 密钥失效、402/花费上限额度用完（按渠道名记）。 */
   auth_errors?: Record<string, string>
   /** 因缺少第二家独立模型（如免费池限流/冷却）推迟到下一轮的数量（按活的类型记）。 */
   deferred?: Record<string, number>

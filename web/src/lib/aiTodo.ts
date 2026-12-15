@@ -73,7 +73,7 @@ export interface AiTodoModel {
   cost: number | null
   remaining: number | null
   lastRound: string | null
-  /** 各车道最近一轮出现的 401/403 密钥异常；恢复后新一轮无报错即自动消失。 */
+  /** 各车道最近一轮出现的渠道不可用（密钥失效或额度用完）；恢复后新一轮无报错即自动消失。 */
   authErrors: AiAuthError[]
 }
 

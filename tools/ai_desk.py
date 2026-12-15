@@ -76,11 +76,14 @@ PROVIDER_CONCURRENCY = dict(
     meta=4,
     step=4,
 )
-# 只有 HTTP 402 或明确的余额不足/欠费文案才整轮熔断；429 一律先按状态码走冷却，哪怕文案带 quota 字样也不熔断
+# 只有 HTTP 402 或明确的余额不足/欠费文案才整轮熔断；429 先按状态码走冷却，哪怕文案带 quota 字样也不熔断（花费上限除外，见 SPEND_CAP_BODY）
 BILLING_BODY = re.compile(
     r'insufficient.{0,20}(balance|funds|credit)|arrearage|account.{0,20}(overdue|suspended|debt)|'
     r'budget.{0,20}(exhausted|exceeded)|余额不足|欠费',
     re.I,
+)
+# 429 里只有「花费上限 / 预算池用完」才算额度用完（整轮熔断）；普通限流文案也常带 quota、exhausted，那些只冷却
+SPEND_CAP_BODY = re.compile(r'spend(ing)?\s*cap|spending\s*limit|budget.{0,20}(exhausted|exceeded)', re.I,
 )
 EFFORT_BODY = re.compile(r'reasoning_effort', re.I)
 COOLDOWN_SECONDS = 25       # 429 限流时短冷却，让并发线程立刻切去别的渠道并尽快恢复
@@ -96,7 +99,7 @@ BUDGET_SLOW = 1200          # 慢车道每片总时长上限（20 分钟）；8 
 CALLS = {}                  # 这一轮每个模型调用了几次（记进用量）
 CALLS_LOCK = threading.Lock()
 DEAD = set()                # 本轮已熔断的渠道（401/402/403 或明确余额不足/欠费）
-AUTH_ERRORS = {}            # {provider: 'HTTP 401/403 ...'}，密钥失效单独记进 ai_usage，让 mine 和首页能看到
+AUTH_ERRORS = {}            # {provider: 'HTTP 401/403 ...' 或 '额度用完 ...'}，渠道不可用单独记进 ai_usage，让 mine 和首页能看到
 COOLDOWN = {}               # {provider: 解封时间戳}
 NO_EFFORT = set()           # 不接受 reasoning_effort 字段的渠道（例如 Meta Model API）
 _PROVIDER_SEMS = {}         # {provider: threading.BoundedSemaphore}，按渠道限制单片在途并发数
@@ -246,7 +249,12 @@ def call(provider, prompt, effort='high'):
                 continue
             snippet = ' '.join(body.split())[:300]
             err = RuntimeError(f'HTTP {e.code} {provider}: {snippet}')
-            # 先按状态码判断：429 一律只冷却不熔断（即使限流文案里带 quota / exhausted 字样）
+            # 先按状态码判断：429 只冷却不熔断（即使限流文案里带 quota / exhausted 字样）；花费上限 / 预算用完除外，整轮熔断
+            if e.code == 429 and SPEND_CAP_BODY.search(body):
+                with CALLS_LOCK:
+                    DEAD.add(provider)
+                    AUTH_ERRORS[provider] = f'额度用完 HTTP {e.code}: {snippet}'
+                raise err from None
             if e.code == 429:
                 with CALLS_LOCK:
                     COOLDOWN[provider] = time.time() + COOLDOWN_SECONDS
@@ -265,6 +273,7 @@ def call(provider, prompt, effort='high'):
             if e.code == 402 or BILLING_BODY.search(body):
                 with CALLS_LOCK:
                     DEAD.add(provider)
+                    AUTH_ERRORS[provider] = f'额度用完 HTTP {e.code}: {snippet}'
                 raise err from None
             if i == tries - 1 or _past_deadline() or (400 <= e.code < 500 and e.code != 408):
                 raise err from None
@@ -2543,6 +2552,7 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
         if isinstance(u_used, (int, float)) and isinstance(u_total, (int, float)) and u_used >= u_total:
             with CALLS_LOCK:
                 DEAD.add('step')
+                AUTH_ERRORS['step'] = f'额度用完（账单 {u_used}/{u_total}）'
     s = copy.deepcopy(lean_desk.state())
     results, timings = [], []
     budget_hit = [False]
