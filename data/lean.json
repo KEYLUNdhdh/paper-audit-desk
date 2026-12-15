@@ -97232,6 +97232,39 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A4031": {
+   "id": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "issue": 4031,
+   "at": "2026-12-15T12:05:48Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Proof of Lemma A.2, last denominator, p. 14",
+     "why": "印本偏导式分母出现 λ₁，文中只定义 λ 和 μ，未指定 λ₁ 是额外参数还是排印误差。不能据此给 λ₁ 添加量词或断言它等于 λ。按已定义的 s 直接求导并证明单调性，见 claim_18 及 slopeX_deriv。"
+    },
+    {
+     "label": "Section 5.1, extrema under degree constraints, p. 11",
+     "why": "最后一句明确省略了极值表达式，也没有给出要固定哪个度参数、约束是等式还是上下界及可行区间。在 Lean 中选择其中一组约束作为所断言的极值公式会添入原文没有的条件。给定完整度分布的最小值、最大值与构造另见 claim_64 至 claim_71。"
+    },
+    {
+     "label": "Section 2, meaning of “only depends on” after the reduced inequality, p. 5",
+     "why": "式（2）的消因子和所显示的不等式已在第 52 条核验。紧随其后的文字没有说明“只依赖”是指不等式真值还是两边的具体值。按真值读，truth_on_balls 由一般不等式推出等价。按两侧数值读，not_fixedBallValues 给出半径三诱导图同构的五点、六点路径，边界顶点的全图度数不同。两种含义有相反答案，无法将这一句唯一写成独立命题。"
+    },
+    {
+     "label": "Section 5.3, bipartite swapping for proper colorings, p. 12",
+     "why": "原文只评价 Zhao 的二部交换法未能推广到正常着色，没有给出交换方式或量词。它可能指存在某个颜色数的障碍、对每个颜色数均有障碍，或仅指现成方法没有给出证明。无法唯一指定 Lean 命题。对所引文献的逐顶点交换，coloring_swap_iff 给出冲突边判据，triangle_no_swap 在三角形的两份三着色上检验了全部交换选择，triangle_swap_obstruction 证明每个 q≥3 都有障碍。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -764476,6 +764509,2162 @@
     "at": "2026-12-15T12:04:47Z",
     "module": "Audit.A4030",
     "name": "prove_claim_105",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_2": {
+   "id": "A4031.claim_2",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equation (17) and strict log-concavity, p. 13",
+   "original": "\\frac{(x\\lambda+1)^\\frac{x-1}{x}}{((x+1)\\lambda+1)^\\frac{x}{x+1}} < \\frac{(\\Delta\\lambda+1)^\\frac{\\Delta-1}{\\Delta}}{((\\Delta+1)\\lambda+1)^\\frac{\\Delta}{\\Delta+1}}. The inequality \\eqref{eq:a12} follows by proving that the function \\[k(x)=(x\\lambda +1)^\\frac{x-1}{x}\\] is strictly log-concave on $(0, \\infty)$.",
+   "plain": "正活动下 log k 在正半轴严格凹，k(x)/k(x+1) 对 x 严格递增。把后者的两点取成 x 和 Δ 即得 (17)，保留严格比较。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_4": {
+   "id": "A4031.claim_4",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Lemma A.1",
+   "original": "Fix $\\Delta\\ge 1$ and $\\lambda >0$. Then the function \\[g(x)=(\\Delta\\lambda+1)^\\frac{\\Delta-1}{\\Delta}(x\\lambda+1)^\\frac{1}{x}+\\lambda- ((\\Delta+1)\\lambda+1)^\\frac{\\Delta}{\\Delta+1}((x+1)\\lambda+1)^\\frac{1}{x+1}\\] is strictly decreasing for $0 < x < \\Delta$. In particular, $g(x) > 0$ for $0 < x < \\Delta$ because $g(\\Delta) = 0$.",
+   "plain": "任意实数 Δ≥1、λ>0。testG 原样写出 g，证明它在开区间严格递减、右端点取零且区间内严格为正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_6": {
+   "id": "A4031.claim_6",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equation (5), p. 6",
+   "original": "(a + 1)^{1/a} > (b + 1)^{1/b} \\text{ for } 0 < a < b,",
+   "plain": "对所有 0<a<b 的实数，比较两项正实幂。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_7": {
+   "id": "A4031.claim_7",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equation (7), pp. 7–8",
+   "original": "(\\Delta\\lambda+1)^\\frac{\\Delta-1}{\\Delta}(d \\lambda+1)^\\frac{1}{d}+\\lambda\\ge ((\\Delta+1)\\lambda+1)^\\frac{\\Delta}{\\Delta+1}((d+1)\\lambda+1)^\\frac{1}{d+1} for $1\\le d \\le\\Delta$, which is proved in Lemma~\\ref{lem:g-derivative}. \\emph{Equality conditions.} Suppose equality occurs in Theorem~\\ref{thm:lower-weighted}. We still assume that $G$ is connected. Since $\\lambda > 0$, Lemma~\\ref{lem:g-derivative} implies that to have equality in \\eqref{eq:pf-lower-final}, we must have $d = \\Delta$. Therefore equality holds in $f(d_1,\\dots, d_\\Delta) \\ge f(\\Delta, \\dots, \\Delta)$ if and only if $d_1 = \\dots = d_\\Delta = \\Delta$. Thus $d_v = \\Delta$ for all $v \\in V_1$. Since \\eqref{eq:lower-exp-ineq} is strict for $a< b$, to maintain equality in reducing \\eqref{eq:lower-expand-divide} to \\eqref{eq:lower-expand-reduce}, we must have $f_v=d_v$ for all $v\\in V_2$, but this is impossible unless $V_2$ is empty since every vertex in $V_2$ is adjacent to some vertex in $V_1$. Therefore, $V_2$ is empty, which forces $G = K_{\\Delta+1}$.",
+   "plain": "正 λ、1≤d≤Δ，含两个端点。两侧之差就是引理 A.1 的函数，取等当且仅当 d=Δ。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_8": {
+   "id": "A4031.claim_8",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equation (6) and its equality case, pp. 6–7",
+   "original": "\\prod_{v\\in V_1} (d_v \\lambda + 1)^{\\frac{1}{d_v}} + \\lambda\\ge ((\\Delta + 1)\\lambda + 1)^{\\frac{1}{\\Delta + 1}}\\prod_{v\\in V_1} ((d_v + 1)\\lambda +1 )^{\\frac{1}{d_v + 1}}. In fact, we will prove this inequality for arbitrary reals $d_v \\in [1,\\Delta]$ for $v \\in V_1$. Recall that $|V_1| = |N(w)| = \\Delta$. Let \\[ f(d_1, \\dots, d_\\Delta) := \\frac{\\prod_{v=1}^\\Delta (d_v \\lambda+ 1)^{\\frac{1}{d_v}} + \\lambda} {\\prod_{v = 1}^\\Delta ((d_v + 1)\\lambda+1)^{\\frac{1}{d_v + 1}}}. \\] It suffices to show that $f(d_1,\\dots, d_\\Delta) \\ge f(\\Delta, \\dots, \\Delta) = ((\\Delta + 1)\\lambda +1)^{\\frac{1}{\\Delta + 1}}$ for all reals $d_1, \\dots, d_\\Delta \\in [1,\\Delta]$. \\emph{Equality conditions.} Suppose equality occurs in Theorem~\\ref{thm:lower-weighted}. We still assume that $G$ is connected. Since $\\lambda > 0$, Lemma~\\ref{lem:g-derivative} implies that to have equality in \\eqref{eq:pf-lower-final}, we must have $d = \\Delta$. Therefore equality holds in $f(d_1,\\dots, d_\\Delta) \\ge f(\\Delta, \\dots, \\Delta)$ if and only if $d_1 = \\dots = d_\\Delta = \\Delta$. Thus $d_v = \\Delta$ for all $v \\in V_1$. Since \\eqref{eq:lower-exp-ineq} is strict for $a< b$, to maintain equality in reducing \\eqref{eq:lower-expand-divide} to \\eqref{eq:lower-expand-reduce}, we must have $f_v=d_v$ for all $v\\in V_2$, but this is impossible unless $V_2$ is empty since every vertex in $V_2$ is adjacent to some vertex in $V_1$. Therefore, $V_2$ is empty, which forces $G = K_{\\Delta+1}$.",
+   "plain": "任意非空有限指标集，Δ 是其大小，各 d 可独立取区间 [1,Δ] 中的实数。证明乘积不等式和所有 d 都取上端点这一充要等号条件。将文中 f 比率的正分母乘到两端。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_9": {
+   "id": "A4031.claim_9",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Deletion recurrences for i and P, pp. 4–6",
+   "original": "The number of independent sets $i(G)$ satisfies the following easy recurrence relation. For every vertex $w$, \\[ i(G) = i(G - w) + i(G - w - N(w)), \\] where $G-w$ denotes $G$ with the vertex $w$ deleted (along with all edges incident to $w$), and $G - w - N(w)$ denotes $G$ with $w$ and all neighbors of $w$ deleted. The recurrence relation follows from noting that $i(G-w)$ counts the number of independent sets of $G$ not containing $w$, and $i(G - w - N(w))$ counts the number of independent sets of $G$ containing $w$. Applying induction, it suffices to show that, for if $w$ is a maximum degree vertex of $G$, then By considering independent sets containing $w$ versus those that do not, we obtain the recursion \\[ P_G(\\lambda) = P_{G - w}(\\lambda) + \\lambda P_{G - w - N(w)}(\\lambda). \\]",
+   "plain": "任意有限诱导图与其中一个点，分别按独立集不含或含该点分组。restV 删除闭邻域。证明计数和多项式两个递推，后者对任意实参成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_10": {
+   "id": "A4031.claim_10",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equation (3), p. 6",
+   "original": "By the induction hypothesis, we have $P_{G - w}(\\lambda) \\ge P_{G - w}^{-}(\\lambda)$ and $P_{G - w - N(w)}(\\lambda) \\ge P_{G - w -N(w)}^{-}(\\lambda)$. Thus to prove $P_G(\\lambda) \\ge P_G^-(\\lambda)$ it suffices to show P_{G - w}^-(\\lambda) + \\lambda P_{G - w - N(w)}^-(\\lambda) \\ge P_G^-(\\lambda).",
+   "plain": "low 表示按各子图自身度数计算的下界乘积。原图任选最大度点，两处删除后得到的下界乘以各自系数再相加，至少为原图下界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_11": {
+   "id": "A4031.claim_11",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.7",
+   "original": "Let $G$ be a graph. Let $d_v$ denote the degree of vertex $v$ in $G$. Let $\\lambda > 0$. Then \\[ P_G(\\lambda) \\ge \\prod_{v \\in V(G)} P_{K_{d_v+1}}(\\lambda)^{1/(d_v+1)} = \\prod_{v \\in V(G)} ((d_v+1)\\lambda + 1)^{1/(d_v+1)}. \\] Equality holds if and only if $G$ is a disjoint union of cliques.",
+   "plain": "任意有限简单图，包括空图和孤立点，任意正实数 λ。保留团的多项式乘积及其展开。取等当且仅当能把顶点分成互不相连的非空团，即 cliqueDecomp。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_12": {
+   "id": "A4031.claim_12",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.4",
+   "original": "Let $G$ be graph and $d_v$ the degree of vertex $v$ in $G$. Then \\[i(G)\\ge \\prod_{v\\in V(G)}(d_v+2)^{1/(d_v+1)}.\\] Equality holds if and only if $G$ is a disjoint union of cliques.",
+   "plain": "任意有限简单图。计数至少为逐点的 (d+2) 的 1/(d+1) 次幂之积。等号等价于图为若干团的不交并，包括单点团。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_13": {
+   "id": "A4031.claim_13",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.3",
+   "original": "Let $G$ be an $n$-vertex $d$-regular graph. Then \\[ i(G) \\ge i(K_{d+1})^{n/(d+1)} = (d+2)^{n/(d+1)}. \\] Equality holds if and only if $G$ is a disjoint union of $K_{d+1}$'s.",
+   "plain": "任意有限 d 正则简单图，允许 d=0。给出团计数形式、数值形式以及等号恰为若干个 d+1 阶团的不交并。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_14": {
+   "id": "A4031.claim_14",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, second product display after (3), p. 6",
+   "original": "Suppose $G$ has maximum degree $\\Delta$. Let $w$ be a vertex of degree $\\Delta$. Let $V_k$ denote the set of vertices at distance exactly $k$ from $w$, e.g., $V_0 = \\{w\\}$ and $V_1 = N(w)$. Write $V_{\\ge k} = \\bigcup_{i \\ge k} V_i$. Since $G$ is connected, $V(G) = V_{\\ge 0}$. For $u\\in V_2$, let $e_u$ be the number of its neighbors in $V_1 = N(w)$, and $f_u$ be the number of remaining neighbors, so that $e_u + f_u = d_u$. \\[ \\lambda P_{G-w-N(w)}(\\lambda) = \\lambda \\prod_{v\\in V_2} ((f_v+1)\\lambda+1)^{\\frac{1}{f_v + 1}} \\prod_{v\\in V_{\\ge 3}} ((d_v+1)\\lambda+1)^{\\frac{1}{d_v + 1}}. \\]",
+   "plain": "限定连通图及最大度点。印本左侧是 λ 乘以删除闭邻域所得图的独立集多项式，没有负号上标。右侧是按第二层和更远层分组的下界。以六圈、λ=1 反驳，删后剩三点路径。若补负号上标，分解本身由 low_rest_factor 给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_15": {
+   "id": "A4031.claim_15",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equation (4), p. 6",
+   "original": "On the right-hand side, the only $V_0$ contribution is $v = w$ with $d_w = \\Delta$. Dividing both sides by the $V_2$ contributions, we see that the inequality is equivalent to \\prod_{v\\in V_1}(d_v\\lambda+1)^{\\frac{1}{d_v}} + \\lambda \\prod_{v\\in V_2}\\frac{((f_v+1)\\lambda+1)^\\frac{1}{f_v + 1}}{((d_v+1)\\lambda+1)^{\\frac{1}{d_v + 1}}} \\ge ((\\Delta+1)\\lambda+1)^{\\frac{1}{\\Delta+ 1}}\\prod_{v\\in V_1} (d_v\\lambda+1)^{\\frac{1}{d_v}}.",
+   "plain": "保留印本右侧第一层乘积中的 d_v 和指数 1/d_v。afterL 即该乘积，第二层 f_v 等于删闭邻域后的度数。二点完全图、λ=1 即反例。从前一式约去因子会在右侧第一层留下 d_v+1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_16": {
+   "id": "A4031.claim_16",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Lemma A.2, r and q, p. 14",
+   "original": "\\[ r(x, y) := x\\log x+y\\log y+\\frac{xy}{x+y-1}\\log x\\log y - (x+y-1)\\log (x+y-1). \\] Let us show that, for $x,y \\ge 1$, we have $r(x, y)\\ge 0$, which is equivalent to \\[q(x)q(y)\\ge q(1)q(x+y-1)\\] where $q(t)=1+\\frac{t}{x+y-1}\\log t$.",
+   "plain": "对所有 x,y≥1，保留 r 的非负性和用相同的 x+y−1 作分母的 q 乘积比较之间的等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_17": {
+   "id": "A4031.claim_17",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Lemma A.2",
+   "original": "For $\\beta\\ge\\alpha > 0$ and $\\lambda,\\mu \\ge 0$. Then the function \\[f(x)=\\frac{((1+\\mu)^\\alpha+(1+\\lambda)^x-1)^{\\frac{1}{\\alpha x}}}{((1+\\mu)^{\\beta}+(1+\\lambda)^x-1)^{\\frac{1}{\\beta x}}}\\] is nondecreasing on $(0, \\infty)$.",
+   "plain": "任意 0<α≤β、非负 λ、μ。edgeVal 是带 1/(tx) 指数的正量。两项之比在正半轴非减，包含有活动为零和 α=β 的情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_18": {
+   "id": "A4031.claim_18",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Lemma A.2, derivative of log f and monotonicity of s, p. 14",
+   "original": "Now we return to the inequality stated in the lemma. It suffices to check that $\\log f(x)$ is nondecreasing on this interval, since clearly $f$ takes positive values. We have \\[\\frac{\\partial}{\\partial x}\\log f(x)=s(x, \\alpha)-s(x, \\beta)\\] where \\[s(x, t)=\\frac{(1+\\lambda)^x\\log (1+\\lambda)}{tx((1+\\mu)^t+(1+\\lambda)^x-1)}-\\frac{\\log((1+\\mu)^t+(1+\\lambda)^x-1)}{tx^2}.\\] Since $\\alpha\\le\\beta$, it suffices to check that the partial derivative $\\partial s /\\partial t$, which is true since \\[\\frac{\\partial s(x, t)}{\\partial t} =-\\frac{r((1+\\lambda)^x, (1+\\mu)^t)}{x^2t^2((1+\\lambda _1)^x+(1+\\mu)^t-1)} \\le 0\\] by our inequality $r(x,y) \\ge 0$ for all $x,y\\ge 1$.",
+   "plain": "保留两个非负活动，验证 log f 的导数恰是 s(x,α) 与 s(x,β) 之差，并证 s 对正实数第二变量非增。未定义的 λ₁ 导致印本偏导等式单列 skipped。slopeX_deriv 给出了从 s 的定义求出的偏导。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_19": {
+   "id": "A4031.claim_19",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Lemma A.2, derivative of p and convexity argument, p. 14",
+   "original": "where $q(t)=1+\\frac{t}{x+y-1}\\log t$. Consider the function \\[ p(\\alpha)=\\log q(c-\\alpha)+\\log q(c+\\alpha), \\] where $c=\\frac{x+y}{2}$. It suffices to check that $p'(\\alpha)$ is nonpositive when $\\alpha\\in [0, c-1]$, since, upon taking logs, the left side is at $\\alpha = \\frac{|x - y|}{2}$ and the right side is at $\\alpha = \\frac{x + y}{2} - 1$, which is larger since $x, y\\ge 1$. Taking derivative, we have \\[p'(\\alpha)=\\frac{(c-\\alpha-1)\\log(c+\\alpha)-\\log(c-\\alpha)(c+\\alpha-1)-2\\alpha\\log (c+\\alpha)\\log (c-\\alpha)}{((c-\\alpha)\\log(c-\\alpha)+2c-1)((c+\\alpha)\\log(c+\\alpha)+2c-1)}.\\] Since $c\\ge 1$ and $\\alpha\\in [0, c-1]$, it follows that the denominator in this expression is positive. Furthermore, for $\\alpha>0$ the numerator is at most \\[\\gamma(\\alpha)=(c-\\alpha-1)\\log (c+\\alpha)-(c+\\alpha-1)\\log (c-\\alpha).\\] Its second derivative is \\[ \\gamma''(\\alpha)=\\frac{2\\alpha(5c^2-\\alpha^2-2c)}{(c+\\alpha)^2(c-\\alpha)^2}>0, \\] since $c^2>\\alpha^2$ and $c^2\\ge c$. Hence, in order to verify $\\gamma(\\alpha)\\le 0$ for $0\\le \\alpha\\le c-1$, it suffices to check the endpoints. In fact $\\gamma(0)=\\gamma(c-1)=0$, so $\\gamma$ is indeed nonpositive. Hence $r(x, y)\\ge 0$ for $x, y\\ge 1$ as required.",
+   "plain": "对任意 c≥1，α 取闭区间 [0,c−1]。证明 p 的导数表达式、分母正性、分子上界以及 γ 两端为零、内点非正。γ 的二阶导数公式及严格正性按原文限于 α>0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_24": {
+   "id": "A4031.claim_24",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equation (13), p. 9",
+   "original": "Let us upper bound the right-hand side by applying H\\\"{o}lder's inequality in the form \\prod_{i = 1}^k a_i^{p_i} + \\prod_{i = 1}^k b_i^{p_i} \\le \\prod_{i = 1}^k (a_i + b_i)^{p_i}, \\quad \\text{where } \\sum_{i = 1}^k p_i = 1,",
+   "plain": "对任意有限多个非负 aᵢ,bᵢ 和总和为 1 的非负 Hölder 权重，验证完整乘积形式。取零权的因子为 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_25": {
+   "id": "A4031.claim_25",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 4, two-term Hölder estimate and equality, pp. 9–10",
+   "original": "Apply H\\\"older's inequality in the form of $a^p + b \\le (a+b)^p(1+b)^{1-p}$ for $a,b > 0$ and $p \\in [0,1]$ with $a = (1+\\mu)^{d_u}$, $b = (1+\\lambda)^{\\Delta} - 1 $ and $p = f_u/d_u$, we obtain \\emph{Equality conditions.} Suppose equality occurs in Theorem~\\ref{thm:upper-biweighted}. We still assume that $G$ is connected. Since $\\lambda, \\mu > 0$, Lemma~\\ref{lem:u-v-w-c-2} further implies that $d_u=\\Delta$ or $d_v=1$ for all $(u,v)\\in E_2$. Notice that every $v$ with $(u, v)\\in E_2$ has $d_v \\ge 2$, so $d_u = \\Delta$ for all $u \\in V_2$. To have equality in \\eqref{eq:upper-holder-app}, we must have $f_u\\in\\{0, d_u\\}$ for every $u\\in V_2\\setminus I_2$, since to attain equality in H\\\"older's inequality $a^p + b\\le (a + b)^p(1 + b)^{1 - p}$ with $a > 1$ and $b > 0$, we must have $p\\in\\{0, 1\\}$. But $e_u = d_u - f_u\\ge 1$ by definition of $V_2$, and thus $f_u = 0$ for all $u\\in V_2\\setminus I_2$, and hence $V_2 = I_2$, which implies that $G = K_{\\Delta, d_v}$ for some $v \\in V_1$.",
+   "plain": "所有 a,b>0、指数 t∈[0,1]，验证两个正实幂的比较。原文的严格取等判别限于 a>1，两个端点都能取等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_27": {
+   "id": "A4031.claim_27",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Lemma A.3",
+   "original": "Let $c_1, c_2\\ge 0$, and let $u, v, w\\ge 1$ be positive reals with $1\\le u\\le w$ and $1\\le v\\le w$. Then (1+c_1)^{(v-1)\\frac{w}{u}}c_1+\\left[(1+c_1)^{v-1}+(1+c_2)^{u}-1\\right]^{\\frac{w}{u}} \\\\ \\le \\left[(1+c_1)^v+(1+c_2)^u-1\\right]^{\\frac{w(v-1)}{uv}}((1+c_1)^v+(1+c_2)^w-1)^{\\frac{1}{v}}. Equality holds if and only if $v = 1$ or $w = u$ or $c_1c_2 = 0$.",
+   "plain": "两活动是任意非负实数，u,v,w 是满足 1≤u,v≤w 的实数。mainLeft、mainRight 给出印本两端。等号当且仅当 v=1、w=u 或 c₁c₂=0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_28": {
+   "id": "A4031.claim_28",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equation (11) and the subsequent quotient estimate, pp. 9–10",
+   "original": "Apply H\\\"older's inequality in the form of $a^p + b \\le (a+b)^p(1+b)^{1-p}$ for $a,b > 0$ and $p \\in [0,1]$ with $a = (1+\\mu)^{d_u}$, $b = (1+\\lambda)^{\\Delta} - 1 $ and $p = f_u/d_u$, we obtain (1+\\mu)^{f_u} + (1+\\lambda)^{\\Delta} - 1 \\le \\left((1+\\mu)^{d_u} + (1+\\lambda)^{\\Delta} - 1\\right)^{\\frac{f_u}{d_u}} (1+\\lambda)^{\\Delta(1 - \\frac{f_u}{d_u})}. Thus \\[ \\prod_{u\\in V_2 \\setminus I_2}\\frac{((1+\\mu)^{f_u} + (1+\\lambda)^{\\Delta} - 1)^{\\frac{1}{\\Delta}}}{((1+\\mu)^{d_u} + (1+\\lambda)^{\\Delta} - 1)^{\\frac{f_u}{d_u\\Delta}}} \\le \\prod_{u\\in V_2 \\setminus I_2} (1+\\lambda)^{1 - \\frac{f_u}{d_u}}. \\] \\emph{Equality conditions.} Suppose equality occurs in Theorem~\\ref{thm:upper-biweighted}. We still assume that $G$ is connected. Since $\\lambda, \\mu > 0$, Lemma~\\ref{lem:u-v-w-c-2} further implies that $d_u=\\Delta$ or $d_v=1$ for all $(u,v)\\in E_2$. Notice that every $v$ with $(u, v)\\in E_2$ has $d_v \\ge 2$, so $d_u = \\Delta$ for all $u \\in V_2$. To have equality in \\eqref{eq:upper-holder-app}, we must have $f_u\\in\\{0, d_u\\}$ for every $u\\in V_2\\setminus I_2$, since to attain equality in H\\\"older's inequality $a^p + b\\le (a + b)^p(1 + b)^{1 - p}$ with $a > 1$ and $b > 0$, we must have $p\\in\\{0, 1\\}$. But $e_u = d_u - f_u\\ge 1$ by definition of $V_2$, and thus $f_u = 0$ for all $u\\in V_2\\setminus I_2$, and hence $V_2 = I_2$, which implies that $G = K_{\\Delta, d_v}$ for some $v \\in V_1$.",
+   "plain": "记 u 为 d_u、f 为 f_u。对任意正度数及正活动且 0≤f≤u，验证 (11) 和取 1/Δ 次幂并相除后的逐因子界。两处等号都等价于 f=0 或 f=u。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_29": {
+   "id": "A4031.claim_29",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 4, final comparison one row at a time, p. 10",
+   "original": "by H\\\"older's inequality \\eqref{eq:upper-holder}. On the other hand, the left-hand side of \\eqref{eq:pf-upper-1} may be written as (recall that all edges in $E_1$ have $w$ as an endpoint) \\prod_{v \\in V_1} ((1+\\mu)^\\Delta + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v}} \\prod_{(u, v)\\in E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}} \\\\ \\quad = ((1+\\mu)^{\\Delta} + \\lambda)^{\\frac{|I_1|}{\\Delta}}\\prod_{(u, v)\\in E_2} ((1+\\mu)^{\\Delta} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v(d_v - 1)}}((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}}, obtained by distributing each $((1+\\mu)^\\Delta + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v}}$ factor on the left-hand side evenly over all edges of $E_2$ containing $v$, noting that the exponents add up as $\\frac{1}{\\Delta d_v} = \\sum_{u : (u,v)\\in E_2} \\frac{1}{\\Delta d_v(d_v-1)}$ for each $v \\in V_1$. It remains to show that the right-hand side of \\eqref{eq:pf-upper-rhs} is at most \\eqref{eq:pf-upper-lhs}, which would follow if for every $(u,v) \\in E_2$, ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v - 1} - 1)^{\\frac{\\Delta}{d_u}} + \\lambda (1+\\lambda)^{\\frac{\\Delta (d_v-1)}{d_u}} \\\\ \\le ((1+\\mu)^{\\Delta} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_v}}((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{\\Delta(d_v-1)}{d_ud_v}}. By Lemma~\\ref{lem:u-v-w-c-2}, this inequality holds for all reals $1 \\le d_u, d_v \\le \\Delta$ and $\\lambda,\\mu > 0$.",
+   "plain": "固定一个第一层点 v，其第二层邻点组成非空集合 S，d_v=|S|+1，k(i)=d_i。对整行验证 Hölder 和引理 A.3 的比较、右侧乘积还原以及取等迫使每个邻点的度为 Δ。单边比较的任意实数版本见 claim_27。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_30": {
+   "id": "A4031.claim_30",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Sections 2 and 4, common factors after deletion, pp. 4–5 and 8",
+   "original": "For each $v \\in V_k$, its neighbors are contained in $V_{k-1} \\cup V_{k+1}$. We write $d^+_v$ to denote the number of neighbors of $v$ contained in $V_{k+1}$. Then the terms in \\eqref{eq:upper-recursive} can be written as j(G) &= 2^{\\iso(G)} \\prod_{(u,v) \\in E} i(K_{d_u,d_v})^{1/(d_ud_v)}, \\\\ j(G-w) &= 2^{\\iso(G-w)}\\prod_{\\substack{(u,v) \\in E_2 \\\\ v \\in V_1}} i(K_{d_u,d_v^+})^{1/(d_ud_v^+)} \\prod_{(u,v) \\in E_{\\ge 3}} i(K_{d_u,d_v})^{1/(d_ud_v)}, \\text{ and} \\\\ j(G-w - N(w)) &= 2^{\\iso(G-w-N(w))}\\prod_{\\substack{(u,v) \\in E_3 \\\\ u \\in V_2}} i(K_{d_u^+,d_v})^{1/(d_u^+d_v)} \\prod_{(u,v) \\in E_{\\ge 4}} i(K_{d_u,d_v})^{1/(d_ud_v)}. Observe that the factor $\\prod_{k \\ge 4} \\prod_{(u,v) \\in E_k} i(K_{d_u,d_v})^{1/(d_ud_v)}$ is present is all three expressions. By eliminating this common factor, we see that \\eqref{eq:upper-recursive} reduces to For each $k \\ge 1$, let $I_k = \\{v \\in V_k : N(v) \\subseteq V_{k-1}\\}$, i.e., the set of vertices in $V_k$ that become isolated after we remove $V_{k-1}$ from $G$. For $u\\in V_2$, let $e_u$ be the number of its neighbors in $V_1$, and $f_u$ be the number of its neighbors in $V_3$, so that $e_u + f_u = d_u$. We have (recall we assume that $G$ is connected, so it has no isolated vertices) \\[ P_{G - w}^+(\\lambda, \\mu) = (1+\\mu)^{|I_1|} \\prod_{(u, v)\\in E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v - 1} - 1)^{\\frac{1}{d_u(d_v - 1)}}\\prod_{(u, v)\\in E_{\\ge 3}} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}} \\] and \\[ \\lambda P_{G - w - N(w)}^+(\\lambda, \\mu) = \\lambda(1+\\lambda)^{|I_2|}\\prod_{(u, v)\\in E_3} ((1+\\mu)^{f_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{f_ud_v}} \\prod_{(u, v) \\in E_{\\ge 4}} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}}. \\]",
+   "plain": "两侧权重分别为 λ、μ。以左侧最大度点为根，在原图、删根及删闭邻域三个上界中提出相同的正因子 untouched。按行合并边，最后一项保留第三层边的新旧因子之比。λ=μ=1 即计数情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_31": {
+   "id": "A4031.claim_31",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equations (9), (10), (12), pp. 8–9",
+   "original": "Dividing by $\\prod_{(u, v)\\in E_{\\ge 3}}((1+\\mu)^{d_u}+(1+\\lambda)^{d_v}-1)^{\\frac{1}{d_ud_v}}$, the inequality is equivalent to \\prod_{(u, v)\\in E_1\\cup E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}} \\\\ \\ge (1+\\mu)^{|I_1|}\\prod_{(u, v)\\in E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v - 1} - 1)^{\\frac{1}{d_u(d_v - 1)}} \\\\ \\quad + \\lambda(1+\\lambda)^{|I_2|}\\prod_{(u, v)\\in E_3} \\frac{((1+\\mu)^{f_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{f_ud_v}}}{((1+\\mu)^{d_u}+(1+\\lambda)^{d_v}-1)^{\\frac{1}{d_ud_v}}}. By Lemma~\\ref{lem:f-increasing-2}, using $f_u \\le d_u$ and $d_v \\le \\Delta$, we have \\[ \\frac{((1+\\mu)^{f_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{f_ud_v}}}{((1+\\mu)^{d_u}+(1+\\lambda)^{d_v}-1)^{\\frac{1}{d_ud_v}}} \\le \\frac{((1+\\mu)^{f_u} + (1+\\lambda)^\\Delta - 1)^{\\frac{1}{f_u\\Delta}}}{((1+\\mu)^{d_u}+(1+\\lambda)^\\Delta-1)^{\\frac{1}{d_u\\Delta}}}, \\] so \\prod_{(u, v)\\in E_3} \\frac{((1+\\mu)^{f_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{f_ud_v}}}{((1+\\mu)^{d_u}+(1+\\lambda)^{d_v}-1)^{\\frac{1}{d_ud_v}}} &\\le \\prod_{(u, v)\\in E_3} \\frac{((1+\\mu)^{f_u} + (1+\\lambda)^{\\Delta} - 1)^{\\frac{1}{f_u\\Delta}}}{((1+\\mu)^{d_u}+(1+\\lambda)^{\\Delta}-1)^{\\frac{1}{d_u\\Delta}}} \\\\ &= \\prod_{u\\in V_2 \\setminus I_2}\\frac{((1+\\mu)^{f_u} + (1+\\lambda)^{\\Delta} - 1)^{\\frac{1}{\\Delta}}}{((1+\\mu)^{d_u} + (1+\\lambda)^{\\Delta} - 1)^{\\frac{f_u}{d_u\\Delta}}}, where in the last step we use that each $u \\in V_2$ is contained in exactly $f_u$ edges of $E_3$. Thus, to prove \\eqref{eq:upper-expand-divide}, it suffices to show \\prod_{(u, v)\\in E_1\\cup E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}} \\\\ \\ge (1+\\mu)^{|I_1|}\\prod_{(u, v)\\in E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v - 1} - 1)^{\\frac{1}{d_u(d_v - 1)}} \\\\ + \\lambda (1+\\lambda)^{|I_2|}\\prod_{u\\in V_2 \\setminus I_2}\\frac{((1+\\mu)^{f_u} + (1+\\lambda)^{\\Delta} - 1)^{\\frac{1}{\\Delta}}}{((1+\\mu)^{d_u} + (1+\\lambda)^{\\Delta} - 1)^{\\frac{f_u}{d_u\\Delta}}}. We have $\\sum_{u \\in V_2 \\setminus I_2} (1 - \\frac{f_u}{d_u}) = \\sum_{u \\in V_2 \\setminus I_2} \\frac{e_u}{d_u} = \\sum_{(u,v) \\in E_2} \\frac{1}{d_u} - |I_2| $ since $e_u$ is the number of edges of $E_2$ containing $u$ as an endpoint. Thus, to prove \\eqref{eq:upper-expand-divide-2}, it suffices to show \\prod_{(u, v)\\in E_1\\cup E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}} \\\\ \\quad \\ge (1+\\mu)^{|I_1|}\\prod_{(u, v)\\in E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v - 1} - 1)^{\\frac{1}{d_u(d_v - 1)}} + \\lambda \\prod_{(u, v)\\in E_2} (1+\\lambda)^{\\frac{1}{d_u}} . ... Since both $P_G(\\lambda, \\mu)$ and $P_G^+(\\lambda,\\mu)$ factor over connected components of $G$, we may assume that $G$ is connected. Suppose $G$ has maximum degree $\\Delta \\ge 2$. Let $w$ be a vertex of degree $\\Delta$. Without loss of generality, assume that $w \\in A$. Let $V_k$ denote the set of vertices at distance exactly $k$ from $w$, e.g., $V_0 = \\{w\\}$ and $V_1 = N(w)$. Write $V_{\\ge k} = \\bigcup_{i \\ge k} V_i$. Note that $V_{2k} \\subseteq A$ and $V_{2k+1} \\subseteq B$. For each $i \\ge 1$, define $E_i \\subseteq E$ to be the set of edges of the bigraph between $V_{i-1}$ and $V_i$. Write $E_{\\ge k} = \\bigcup_{i \\ge k} E_i$. Since $G$ is a connected, $E = E_{\\ge 1}$.",
+   "plain": "连通二部图。式（9）比值中的两组乘积均明确只取 v∈R 且 v 不邻接 w。分母度数来自未删点的原图，分子用删去第一层后的度。离第二层更远的行分子分母相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_32": {
+   "id": "A4031.claim_32",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 4, per-edge Hölder bound (14), distribution (15) and equality conditions, pp. 9–10",
+   "original": "with the exponents $p_i$ being the summands of \\[\\frac{|I_1|}{\\Delta} + \\sum_{(u, v)\\in E_2}\\frac{1}{\\Delta (d_v - 1)} =1\\] (as each $v \\in V_1$ appears as an endpoint in $d_v -1$ edges of $E_2$). The right-hand-side of \\eqref{eq:pf-upper-1} equals \\[ ((1+\\mu)^\\Delta)^{\\frac{|I_1|}{\\Delta}} \\prod_{(u, v)\\in E_2} \\left(((1+\\mu)^{d_u} + (1+\\lambda)^{d_v - 1} - 1)^{\\frac{\\Delta}{d_u}}\\right)^{\\frac{1}{\\Delta(d_v-1)}} \\\\ \\qquad + \\lambda^{\\frac{|I_1|}{\\Delta}} \\prod_{(u, v)\\in E_2} \\left(\\lambda (1+\\lambda)^{\\frac{\\Delta (d_v-1)}{d_u}} \\right)^{\\frac{1}{\\Delta (d_v-1)}} \\\\ \\le \\left( (1+\\mu)^\\Delta + \\lambda \\right)^{\\frac{|I_1|}{\\Delta}} \\prod_{(u, v)\\in E_2} \\left(((1+\\mu)^{d_u} + (1+\\lambda)^{d_v - 1} - 1)^{\\frac{\\Delta}{d_u}} + \\lambda (1+\\lambda)^{\\frac{\\Delta (d_v-1)}{d_u}}\\right)^{\\frac{1}{\\Delta(d_v-1)}} \\label{eq:pf-upper-rhs} \\] by H\\\"older's inequality \\eqref{eq:upper-holder}. On the other hand, the left-hand side of \\eqref{eq:pf-upper-1} may be written as (recall that all edges in $E_1$ have $w$ as an endpoint) \\[ \\prod_{v \\in V_1} ((1+\\mu)^\\Delta  + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v}} \\prod_{(u, v)\\in E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}} \\\\ \\quad = ((1+\\mu)^{\\Delta} + \\lambda)^{\\frac{|I_1|}{\\Delta}}\\prod_{(u, v)\\in E_2} ((1+\\mu)^{\\Delta} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v(d_v - 1)}}((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}}, \\label{eq:pf-upper-lhs} \\] obtained by distributing each $((1+\\mu)^\\Delta  + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v}}$ factor on the left-hand side evenly over all edges of $E_2$ containing $v$, noting that the exponents add up as $\\frac{1}{\\Delta d_v} = \\sum_{u : (u,v)\\in E_2} \\frac{1}{\\Delta d_v(d_v-1)}$ for each $v \\in V_1$. It remains to show that the right-hand side of \\eqref{eq:pf-upper-rhs} is at most \\eqref{eq:pf-upper-lhs}, which would follow if for every $(u,v) \\in E_2$, ... \\emph{Equality conditions.} Suppose equality occurs in Theorem~\\ref{thm:upper-biweighted}. We still assume that $G$ is connected. Since $\\lambda, \\mu > 0$, Lemma~\\ref{lem:u-v-w-c-2} further implies that $d_u=\\Delta$ or $d_v=1$ for all $(u,v)\\in E_2$. Notice that every $v$ with $(u, v)\\in E_2$ has $d_v \\ge 2$, so $d_u = \\Delta$ for all $u \\in V_2$. To have equality in \\eqref{eq:upper-holder-app}, we must have $f_u\\in\\{0, d_u\\}$ for every $u\\in V_2\\setminus I_2$, since to attain equality in H\\\"older's inequality $a^p + b\\le (a + b)^p(1 + b)^{1 - p}$ with $a > 1$ and $b > 0$, we must have $p\\in\\{0, 1\\}$. But $e_u = d_u - f_u\\ge 1$ by definition of $V_2$, and thus $f_u = 0$ for all $u\\in V_2\\setminus I_2$, and hence $V_2 = I_2$, which implies that $G = K_{\\Delta, d_v}$ for some $v \\in V_1$. ... Since both $P_G(\\lambda, \\mu)$ and $P_G^+(\\lambda,\\mu)$ factor over connected components of $G$, we may assume that $G$ is connected. Suppose $G$ has maximum degree $\\Delta \\ge 2$. Let $w$ be a vertex of degree $\\Delta$. Without loss of generality, assume that $w \\in A$. Let $V_k$ denote the set of vertices at distance exactly $k$ from $w$, e.g., $V_0 = \\{w\\}$ and $V_1 = N(w)$. Write $V_{\\ge k} = \\bigcup_{i \\ge k} V_i$. Note that $V_{2k} \\subseteq A$ and $V_{2k+1} \\subseteq B$. For each $i \\ge 1$, define $E_i \\subseteq E$ to be the set of edges of the bigraph between $V_{i-1}$ and $V_i$. Write $E_{\\ge k} = \\bigcup_{i \\ge k} E_i$. Since $G$ is a connected, $E = E_{\\ge 1}$.",
+   "plain": "取连通二部图、正活动 p=λ、q=μ 与左侧最大度点 w，Δ≥2。T 为第一层，S(v) 为 v 除 w 外的邻点，大小为 dᵥ−1，空行恰为 I₁。逐边按 1/(Δ(dᵥ−1)) 分配，I₁ 项权重为 |I₁|/Δ。A、B 是式（14）前两项，C 是含 E₂ 各边括号和的乘积，E 是式（15）重分配后的乘积。证明权重和为 1，A+B≤C≤E，且 E 等于原积。若定理 1.6 取等，第二层点的度为 Δ，没有第三层邻点，全图为完全二部图。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_33": {
+   "id": "A4031.claim_33",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equation (8), p. 8",
+   "original": "Since both $P_G(\\lambda, \\mu)$ and $P_G^+(\\lambda,\\mu)$ factor over connected components of $G$, we may assume that $G$ is connected. Suppose $G$ has maximum degree $\\Delta \\ge 2$. Let $w$ be a vertex of degree $\\Delta$. Without loss of generality, assume that $w \\in A$. Let $V_k$ denote the set of vertices at distance exactly $k$ from $w$, e.g., $V_0 = \\{w\\}$ and $V_1 = N(w)$. Write $V_{\\ge k} = \\bigcup_{i \\ge k} V_i$. Note that $V_{2k} \\subseteq A$ and $V_{2k+1} \\subseteq B$. For each $i \\ge 1$, define $E_i \\subseteq E$ to be the set of edges of the bigraph between $V_{i-1}$ and $V_i$. Write $E_{\\ge k} = \\bigcup_{i \\ge k} E_i$. Since $G$ is a connected, $E = E_{\\ge 1}$. By considering independent sets of $G$ containing $v$ and those not containing $v$, we have \\[ P_G(\\lambda, \\mu) = P_{G - w}(\\lambda, \\mu) + \\lambda P_{G - w - N(w)}(\\lambda, \\mu). \\] By induction, it suffices to prove that P_G^+(\\lambda, \\mu) \\ge P_{G - w}^+(\\lambda, \\mu) + \\lambda P_{G - w - N(w)}^+(\\lambda, \\mu).",
+   "plain": "式（8）在连通二部图上取左侧最大度点 w，度至少为 2。对任意正活动，原图的上界至少为删 w 的上界与删去 w 及其邻点的上界乘 λ 之和。两个删除图的上界都计入相应的孤立点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_34": {
+   "id": "A4031.claim_34",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 4, induction including isolated vertices, pp. 7–10",
+   "original": "For a bigraph $G = (A, B, E)$, where $E \\subseteq A \\times B$, recall $ P_G(\\lambda, \\mu) = \\sum_{I\\in\\mathcal{I}(G)} \\lambda^{|I \\cap A|} \\mu^{|I \\cap B|}$. Let $\\iso_A(G)$ and $\\iso_B(G)$ denote the number of isolated vertices of $G$ lying in $A$ and $B$ respectively. Set \\[ P_G^+(\\lambda, \\mu) := (1+\\lambda)^{\\iso_A(G)} (1+\\mu)^{\\iso_B(G)} \\prod_{(u,v) \\in E} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1 )^{1/(d_ud_v)}. \\] We use the notation convention that $u \\in A$ and $v \\in B$ (this is consistent with $(u,v) \\in E$ as $E \\subseteq A \\times B$ is a set of ordered pairs). Our aim is to prove Theorem~\\ref{thm:upper-biweighted}, which says that $P_G(\\lambda, \\mu) \\le P_G^+(\\lambda, \\mu)$ for all bigraphs $G$ and weights $\\lambda, \\mu > 0$. Suppose $G$ has maximum degree $\\Delta \\ge 2$. Let $w$ be a vertex of degree $\\Delta$. Without loss of generality, assume that $w \\in A$. Let $V_k$ denote the set of vertices at distance exactly $k$ from $w$, e.g., $V_0 = \\{w\\}$ and $V_1 = N(w)$. Write $V_{\\ge k} = \\bigcup_{i \\ge k} V_i$. Note that $V_{2k} \\subseteq A$ and $V_{2k+1} \\subseteq B$. For each $i \\ge 1$, define $E_i \\subseteq E$ to be the set of edges of the bigraph between $V_{i-1}$ and $V_i$. Write $E_{\\ge k} = \\bigcup_{i \\ge k} E_i$. Since $G$ is a connected, $E = E_{\\ge 1}$. By considering independent sets of $G$ containing $v$ and those not containing $v$, we have \\[ P_G(\\lambda, \\mu) = P_{G - w}(\\lambda, \\mu) + \\lambda P_{G - w - N(w)}(\\lambda, \\mu). \\] The inequality is strict for all connected $G$ except for complete bipartite graphs. Since the inequality factors over connected components, we see that equality occurs for a general graph $G$ if and only if $G$ is a disjoint union of complete bipartite graphs. This completes the proof of Theorem~\\ref{thm:upper-biweighted}.",
+   "plain": "允许两侧有孤立点。对任一左点证明双权递推、含各自孤立点因子的上界和取等判据。threeStep 指每条三步游走的首尾相邻，等价于各非平凡分量为完全二部图。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_35": {
+   "id": "A4031.claim_35",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.6",
+   "original": "Let $G = (A, B, E)$ be a bigraph without isolated vertices. Let $d_v$ denote the degree of vertex $v$ in $G$. Let $\\lambda, \\mu > 0$. Then \\[ P_G(\\lambda,\\mu) \\le \\prod_{\\substack{uv \\in E \\\\ u \\in A, v\\in B}} ((1+\\lambda)^{d_v} + (1+\\mu)^{d_u}-1)^{1/(d_ud_v)}. \\] Equality holds if and only if $G$ is a disjoint union of complete bipartite graphs.",
+   "plain": "任意指定两岸且无孤立点的有限二部图，两个正活动可不同。每条边恰取一次，λ 的指数是右端点度，μ 的指数是左端点度。取等当且仅当图为完全二部图的不交并。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_36": {
+   "id": "A4031.claim_36",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 2, unweighted double-cover inequality, p. 4",
+   "original": "In~\\cite{Zhao10}, Theorem~\\ref{thm:kahn-zhao}, the upper bound on the number of independent sets in a regular graph, was reduced to bipartite graphs via a \\emph{bipartite swapping trick} (later elaborated in~\\cite{Zhao11}). It was shown that $i(G)^2 \\le i(G \\times K_2)$.",
+   "plain": "第 4 页的无权式。第 7 页另一个印刷式在加权双覆盖一侧也平方，保存在 proofStep3837_36。更强的单次幂估计由 swap_weighted_base 给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_37": {
+   "id": "A4031.claim_37",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 2, reduction by the bipartite double cover, p. 4",
+   "original": "Let $\\iso(G)$ denote the number of isolated vertices in $G$. Set \\[ j(G) := 2^{\\iso(G)} \\prod_{uv \\in E(G)} i(K_{d_u,d_v})^{1/(d_ud_v)}. \\] Theorem~\\ref{thm:upper} then says that $i(G) \\le j(G)$ for all graphs $G$. In~\\cite{Zhao10}, Theorem~\\ref{thm:kahn-zhao}, the upper bound on the number of independent sets in a regular graph, was reduced to bipartite graphs via a \\emph{bipartite swapping trick} (later elaborated in~\\cite{Zhao11}). It was shown that $i(G)^2 \\le i(G \\times K_2)$. Here $\\times$ denotes the graph tensor product. The graph $G \\times K_2$ is also known as the \\emph{bipartite double cover} of $G$, and it has vertices $V(G) \\times \\{0,1\\}$, and an edge between $(u,0)$ and $(v,1)$ for every $uv \\in E(G)$. It is easy to see that $j(G)^2 = j(G \\times K_2)$, since lifting $G$ to its bipartite double cover $G \\times K_2$ preserves degrees. Thus it suffices to show that $i(G \\times K_2) \\le  j(G \\times K_2)$, which reduces to proving $i(G) \\le j(G)$ for all bipartite graphs $G$.",
+   "plain": "G 为任意有限图，D 为它的二部双覆盖。明确保留 D 的二部划分、两份顶点的度、i(G)²≤i(D) 与 j(G)²=j(D)。因而只要二部图 D 满足 i(D)≤j(D)，即可推出 i(G)≤j(G)。这里 j=ub(·,1) 含孤立点因子，ub_one 核对定义。第 44 条另证一般图上的结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_38": {
+   "id": "A4031.claim_38",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Complete bipartite factors, pp. 2–3",
+   "original": "i(G) \\le \\prod_{uv \\in E(G)} i(K_{d_u,d_v})^{1/(d_u d_v)} = \\prod_{uv \\in E(G)} (2^{d_u} + 2^{d_v} - 1)^{1/(d_ud_v)}. P_G(\\lambda) \\le \\prod_{uv \\in E(G)} P_{K_{d_v,d_u}}(\\lambda)^{1/(d_ud_v)} = \\prod_{uv \\in E(G)} ((1+\\lambda)^{d_u} + (1+\\lambda)^{d_v}-1)^{1/(d_ud_v)}.",
+   "plain": "对任意两岸大小 a,b，分别计算完全二部图独立集总数和任意实参的独立集多项式，两岸都为空时仍成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_39": {
+   "id": "A4031.claim_39",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.5",
+   "original": "Let $G$ be graph without isolated vertices. Let $d_v$ the degree of vertex $v$ in $G$. Let $\\lambda > 0$. Then \\[ P_G(\\lambda) \\le \\prod_{uv \\in E(G)} P_{K_{d_v,d_u}}(\\lambda)^{1/(d_ud_v)} = \\prod_{uv \\in E(G)} ((1+\\lambda)^{d_u} + (1+\\lambda)^{d_v}-1)^{1/(d_ud_v)}. \\] Equality holds if and only if $G$ is a disjoint union of complete bipartite graphs.",
+   "plain": "任意无孤点有限图和正活动。按任取的顶点全序让每条无向边只出现一次，保留完全二部图多项式、展开乘积及完全二部图不交并的等号判别。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_39",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_40": {
+   "id": "A4031.claim_40",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.2",
+   "original": "Let $G$ be a graph without isolated vertices. Let $d_v$ the degree of vertex $v$ in $G$. Then \\[ i(G) \\le \\prod_{uv \\in E(G)} i(K_{d_u,d_v})^{1/(d_u d_v)} = \\prod_{uv \\in E(G)} (2^{d_u} + 2^{d_v} - 1)^{1/(d_ud_v)}. \\] Equality holds if and only if $G$ is a disjoint union of complete bipartite graphs.",
+   "plain": "任意无孤点有限图，逐边比较独立集数。保留完全二部图独立集数形式、底数为 2 的展开和等号充要条件，包含第 1 节所引 Kahn 猜想。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_41": {
+   "id": "A4031.claim_41",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equation (1), p. 3",
+   "original": "Theorem~\\ref{thm:kahn-zhao} was extended by Galvin and Tetali~\\cite{GT04} (along with the same reduction by Zhao \\cite{Zhao10}) to $P_G(\\lambda)$, showing that for every $n$-vertex $d$-graph graph $G$, and parameter $\\lambda > 0$, we have P_G(\\lambda) \\le P_{K_{d,d}}(\\lambda)^{n/(2d)} = (2(1+\\lambda)^d - 1)^{n/(2d)}.",
+   "plain": "沿用上文 d 正则图的语境。式中 2d 为分母，定义域要求 d>0。对每个正活动给出完全二部图多项式的界和展开，精确取等条件另见辅助定理 weightedRegularSharp_holds。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_41",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_42": {
+   "id": "A4031.claim_42",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.1",
+   "original": "Let $G$ be an $n$-vertex $d$-regular graph. Then \\[ i(G) \\le i(K_{d,d})^{n/(2d)} = (2^{d+1} - 1)^{n/(2d)}. \\] Equality holds if and only if $G$ is a disjoint union of $K_{d,d}$'s.",
+   "plain": "任意 n 顶点 d 正则图。按 n/(2d) 的定义域取 d>0，保留两种等价的上界写法，等号恰为若干 K_{d,d} 的不交并。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_43": {
+   "id": "A4031.claim_43",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Exponential normalization after Theorem 1.1, p. 1",
+   "original": "Note that $i(G \\sqcup H) = i(G) i(H)$, where $G \\sqcup H$ denotes a disjoint union of two graphs. If we exponentially normalize the number of independent sets as $i(G)^{1/|V(G)|}$, then the theorem says that among $d$-regular graphs, this quantity is maximized by $G = K_{d,d}$, as well as disjoint unions of copies of $K_{d,d}$.",
+   "plain": "有顶点的正度正则图，取顶点数倒数次幂作归一化。证明与 K_{d,d} 的比较及全体取等图的描述。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_44": {
+   "id": "A4031.claim_44",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Global j and the fugacity bound with isolated vertices, pp. 4 and 12",
+   "original": "Let $\\iso(G)$ denote the number of isolated vertices in $G$. Set \\[ j(G) := 2^{\\iso(G)} \\prod_{uv \\in E(G)} i(K_{d_u,d_v})^{1/(d_ud_v)}. \\] Theorem~\\ref{thm:upper} then says that $i(G) \\le j(G)$ for all graphs $G$. In~\\cite{Zhao10}, Theorem~\\ref{thm:kahn-zhao}, the upper bound on the number of independent sets in a regular graph, was reduced to bipartite graphs via a \\emph{bipartite swapping trick} (later elaborated in~\\cite{Zhao11}). It was shown that $i(G)^2 \\le i(G \\times K_2)$. Here $\\times$ denotes the graph tensor product. The graph $G \\times K_2$ is also known as the \\emph{bipartite double cover} of $G$, and it has vertices $V(G) \\times \\{0,1\\}$, and an edge between $(u,0)$ and $(v,1)$ for every $uv \\in E(G)$. It is easy to see that $j(G)^2 = j(G \\times K_2)$, since lifting $G$ to its bipartite double cover $G \\times K_2$ preserves degrees. Thus it suffices to show that $i(G \\times K_2) \\le j(G \\times K_2)$, which reduces to proving $i(G) \\le j(G)$ for all bipartite graphs $G$. Similarly, starting with Theorem~\\ref{thm:upper-weighted}, which says \\[ \\sum_{I\\in\\mathcal{I}(G)} \\lambda^{|I|} \\le (1+\\lambda)^{\\iso(G)} \\prod_{uv \\in E(G)} ((1+\\lambda)^{d_u} + (1+\\lambda)^{d_v}-1)^{1/(d_ud_v)}, \\]",
+   "plain": "对任意有限图，jCount 明写 2 的孤立点数次幂和逐边因子。证明总数界及双覆盖恒等式，并给正活动时含 (1+λ) 孤立点因子的完整乘积界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_45": {
+   "id": "A4031.claim_45",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equation (2), pp. 4–5",
+   "original": "In~\\cite{Zhao10}, Theorem~\\ref{thm:kahn-zhao}, the upper bound on the number of independent sets in a regular graph, was reduced to bipartite graphs via a \\emph{bipartite swapping trick} (later elaborated in~\\cite{Zhao11}). It was shown that $i(G)^2 \\le i(G \\times K_2)$. Here $\\times$ denotes the graph tensor product. The graph $G \\times K_2$ is also known as the \\emph{bipartite double cover} of $G$, and it has vertices $V(G) \\times \\{0,1\\}$, and an edge between $(u,0)$ and $(v,1)$ for every $uv \\in E(G)$. It is easy to see that $j(G)^2 = j(G \\times K_2)$, since lifting $G$ to its bipartite double cover $G \\times K_2$ preserves degrees. Thus it suffices to show that $i(G \\times K_2) \\le j(G \\times K_2)$, which reduces to proving $i(G) \\le j(G)$ for all bipartite graphs $G$. where $G-w$ denotes $G$ with the vertex $w$ deleted (along with all edges incident to $w$), and $G - w - N(w)$ denotes $G$ with $w$ and all neighbors of $w$ deleted. The recurrence relation follows from noting that $i(G-w)$ counts the number of independent sets of $G$ not containing $w$, and $i(G - w - N(w))$ counts the number of independent sets of $G$ containing $w$. Applying induction, it suffices to show that, for if $w$ is a maximum degree vertex of $G$, then j(G - w) + j(G - w - N(w)) \\le j(G). This inequality was conjectured by Galvin and Zhao~\\cite{GZ11}, with a computer-assisted proof\\footnote{Ad-hoc tricks were used in \\cite{GZ11} to handle maximum degree 5 graphs, due to computational limitations.} when $G$ has maximum degree at most 4. Here we prove the above inequality for all $G$ and an arbitrary maximum degree vertex $w$. Let $V_k$ denote the the set of vertices at distance exactly $k$ from the vertex $w$. So in particular $V_0 = \\{w\\}$ and $V_1 = N(w)$. Since $G$ is assumed bipartite, there are no edges within each $V_k$. Let $E_k$ denote the edges between $V_{k-1}$ and $V_k$. Write $E_{\\ge k} := \\bigcup_{i \\ge k} E_i$. We have $E = E_{\\ge 1}$ since $G$ is connected. See Figure~\\ref{fig:setup}.",
+   "plain": "限定连通的二部图，取任意最大度点 w。两个子图都按删除后的度数及孤点数重算 j。省去连通性仍成立的形式保留为辅助声明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_45",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_46": {
+   "id": "A4031.claim_46",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Factorization over components, pp. 1, 4, 6 and 8",
+   "original": "Note that $i(G \\sqcup H) = i(G) i(H)$, where $G \\sqcup H$ denotes a disjoint union of two graphs. If we exponentially normalize the number of independent sets as $i(G)^{1/|V(G)|}$, then the theorem says that among $d$-regular graphs, this quantity is maximized by $G = K_{d,d}$, as well as disjoint unions of copies of $K_{d,d}$. We use induction on the number of vertices of $G$. Also, since both $i(G)$ and $j(G)$ factor over connected components of $G$, we may assume that $G$ is connected. Since both $P_G(\\lambda, \\mu)$ and $P_G^+(\\lambda,\\mu)$ factor over connected components of $G$, we may assume that $G$ is connected.",
+   "plain": "两个不交又没有跨边的部分，核验独立集计数、j、正活动下的独立集多项式和下界的乘法公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_47": {
+   "id": "A4031.claim_47",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Equations (14) and (15), pp. 9–10",
+   "original": "with the exponents $p_i$ being the summands of \\[\\frac{|I_1|}{\\Delta} + \\sum_{(u, v)\\in E_2}\\frac{1}{\\Delta (d_v - 1)} =1\\] (as each $v \\in V_1$ appears as an endpoint in $d_v -1$ edges of $E_2$). The right-hand-side of \\eqref{eq:pf-upper-1} equals ((1+\\mu)^\\Delta)^{\\frac{|I_1|}{\\Delta}} \\prod_{(u, v)\\in E_2} \\left(((1+\\mu)^{d_u} + (1+\\lambda)^{d_v - 1} - 1)^{\\frac{\\Delta}{d_u}}\\right)^{\\frac{1}{\\Delta(d_v-1)}} \\\\ \\qquad + \\lambda^{\\frac{|I_1|}{\\Delta}} \\prod_{(u, v)\\in E_2} \\left(\\lambda (1+\\lambda)^{\\frac{\\Delta (d_v-1)}{d_u}} \\right)^{\\frac{1}{\\Delta (d_v-1)}} \\\\ \\le \\left( (1+\\mu)^\\Delta + \\lambda \\right)^{\\frac{|I_1|}{\\Delta}} \\prod_{(u, v)\\in E_2} \\left(((1+\\mu)^{d_u} + (1+\\lambda)^{d_v - 1} - 1)^{\\frac{\\Delta}{d_u}} + \\lambda (1+\\lambda)^{\\frac{\\Delta (d_v-1)}{d_u}}\\right)^{\\frac{1}{\\Delta(d_v-1)}} by H\\\"older's inequality \\eqref{eq:upper-holder}. On the other hand, the left-hand side of \\eqref{eq:pf-upper-1} may be written as (recall that all edges in $E_1$ have $w$ as an endpoint) \\prod_{v \\in V_1} ((1+\\mu)^\\Delta + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v}} \\prod_{(u, v)\\in E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}} \\\\ \\quad = ((1+\\mu)^{\\Delta} + \\lambda)^{\\frac{|I_1|}{\\Delta}}\\prod_{(u, v)\\in E_2} ((1+\\mu)^{\\Delta} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v(d_v - 1)}}((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}}, obtained by distributing each $((1+\\mu)^\\Delta + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v}}$ factor on the left-hand side evenly over all edges of $E_2$ containing $v$, noting that the exponents add up as $\\frac{1}{\\Delta d_v} = \\sum_{u : (u,v)\\in E_2} \\frac{1}{\\Delta d_v(d_v-1)}$ for each $v \\in V_1$. It remains to show that the right-hand side of \\eqref{eq:pf-upper-rhs} is at most \\eqref{eq:pf-upper-lhs}, which would follow if for every $(u,v) \\in E_2$,",
+   "plain": "以 T 表示 V₁，各 S(v) 表示 E₂ 中与 v 相连的点，k 是其度数。pack 将空行 I₁ 与每条边的幂分开存放，保留权重和、(14) 两项的还原、Hölder 比较及 (15) 两种展开相等，允许有空行。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_48": {
+   "id": "A4031.claim_48",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Remark following Theorem 1.2, p. 2",
+   "original": "A vertex version of this inequality, i.e., $i(G) \\le \\prod_{v \\in V(G)} i(K_{d_v,d_v})^{1/(2d_v)}$, is false, e.g., for a path on 4 vertices, as $8 \\not\\le \\sqrt{63}$.",
+   "plain": "逐点类比不是普遍上界。保留文中的四顶点路径，验证无孤点、独立集数为 8、逐点乘积为 √63 及严格违反，并否定对所有无孤点图的全称命题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_48",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_49": {
+   "id": "A4031.claim_49",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Distance layers and edge partition, Sections 2 and 4, pp. 5 and 8",
+   "original": "Let $V_k$ denote the the set of vertices at distance exactly $k$ from the vertex $w$. So in particular $V_0 = \\{w\\}$ and $V_1 = N(w)$. Since $G$ is assumed bipartite, there are no edges within each $V_k$. Let $E_k$ denote the edges between $V_{k-1}$ and $V_k$. Write $E_{\\ge k} := \\bigcup_{i \\ge k} E_i$. We have $E = E_{\\ge 1}$ since $G$ is connected. See Figure~\\ref{fig:setup}. For each $v \\in V_k$, its neighbors are contained in $V_{k-1} \\cup V_{k+1}$. We write $d^+_v$ to denote the number of neighbors of $v$ contained in $V_{k+1}$. Then the terms in \\eqref{eq:upper-recursive} can be written as Suppose $G$ has maximum degree $\\Delta \\ge 2$. Let $w$ be a vertex of degree $\\Delta$. Without loss of generality, assume that $w \\in A$. Let $V_k$ denote the set of vertices at distance exactly $k$ from $w$, e.g., $V_0 = \\{w\\}$ and $V_1 = N(w)$. Write $V_{\\ge k} = \\bigcup_{i \\ge k} V_i$. Note that $V_{2k} \\subseteq A$ and $V_{2k+1} \\subseteq B$. For each $i \\ge 1$, define $E_i \\subseteq E$ to be the set of edges of the bigraph between $V_{i-1}$ and $V_i$. Write $E_{\\ge k} = \\bigcup_{i \\ge k} E_i$. Since $G$ is a connected, $E = E_{\\ge 1}$. By considering independent sets of $G$ containing $v$ and those not containing $v$, we have For each $k \\ge 1$, let $I_k = \\{v \\in V_k : N(v) \\subseteq V_{k-1}\\}$, i.e., the set of vertices in $V_k$ that become isolated after we remove $V_{k-1}$ from $G$. For $u\\in V_2$, let $e_u$ be the number of its neighbors in $V_1$, and $f_u$ be the number of its neighbors in $V_3$, so that $e_u + f_u = d_u$.",
+   "plain": "指定二部图左侧的根。距离零层、第一层、偶奇层归属、每层独立性、边只跨相邻层以及邻点数拆分均按图距离证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_49",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_50": {
+   "id": "A4031.claim_50",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 2, sentence beginning In other words, p. 5",
+   "original": "Let $V_k$ denote the the set of vertices at distance exactly $k$ from the vertex $w$. So in particular $V_0 = \\{w\\}$ and $V_1 = N(w)$. Since $G$ is assumed bipartite, there are no edges within each $V_k$. Let $E_k$ denote the edges between $V_{k-1}$ and $V_k$. Write $E_{\\ge k} := \\bigcup_{i \\ge k} E_i$. We have $E = E_{\\ge 1}$ since $G$ is connected. See Figure~\\ref{fig:setup}. where $I_k$ is the set vertices in $V_k$ that become isolated once we delete $V_{k-1}$ from $G$. In other words, $V_k$ is the set of vertices whose neighborhood is contained in $V_{k-1}$. Thus the inequality \\eqref{eq:upper-recursive} only depends on the subgraph of $G$ induced by $V_0 \\cup V_1 \\cup V_2 \\cup V_3$, which is a more tractable problem.\\footnote{This is in fact a finite problem if we fix the maximum degree of $G$. This observation led to the approach in \\cite{GZ11}.} We prove the above inequality by carefully analyzing the quantities $i(K_{a,b})^{1/(ab)}$, including some judicious applications of H\\\"older's inequality.",
+   "plain": "上一句给出 I_k 的定义，下一句印为 V_k，故按 V_k 写成相等。连通二部图四点路径的第二个点为最大度根，第一层含第三个点，其邻居并不都在零层。这一反例连把右侧限定在本层后也成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "refute_claim_50",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_51": {
+   "id": "A4031.claim_51",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Exponent distribution over the incident E2 edges in (15), p. 10",
+   "original": "by H\\\"older's inequality \\eqref{eq:upper-holder}. On the other hand, the left-hand side of \\eqref{eq:pf-upper-1} may be written as (recall that all edges in $E_1$ have $w$ as an endpoint) \\[ \\prod_{v \\in V_1} ((1+\\mu)^\\Delta  + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v}} \\prod_{(u, v)\\in E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}} \\\\ \\quad = ((1+\\mu)^{\\Delta} + \\lambda)^{\\frac{|I_1|}{\\Delta}}\\prod_{(u, v)\\in E_2} ((1+\\mu)^{\\Delta} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v(d_v - 1)}}((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}}, \\label{eq:pf-upper-lhs} \\] obtained by distributing each $((1+\\mu)^\\Delta  + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v}}$ factor on the left-hand side evenly over all edges of $E_2$ containing $v$, noting that the exponents add up as $\\frac{1}{\\Delta d_v} = \\sum_{u : (u,v)\\in E_2} \\frac{1}{\\Delta d_v(d_v-1)}$ for each $v \\in V_1$.",
+   "plain": "明确量化有 E₂ 关联边的第一层点。I₁ 的叶子单列 1/Δ，见 firstLayerSplit_proof。按紧随其后的 for each 逐字包含叶点的原式由四点路径反驳，保留为辅助命题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_52": {
+   "id": "A4031.claim_52",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 2, cancellation and reduced inequality (2) in the proof of Theorem 1.2, pp. 4–5",
+   "original": "j(G - w) + j(G - w - N(w)) \\le j(G). Observe that the factor $\\prod_{k \\ge 4} \\prod_{(u,v) \\in E_k} i(K_{d_u,d_v})^{1/(d_ud_v)}$ is present is all three expressions. By eliminating this common factor, we see that \\eqref{eq:upper-recursive} reduces to 2^{|I_1|}\\prod_{\\substack{(u,v) \\in E_2 \\\\ v \\in V_1}} i(K_{d_u,d_v^+})^{1/(d_ud_v^+)} \\prod_{(u,v) \\in E_3} i(K_{d_u,d_v})^{1/(d_ud_v)} + 2^{|I_2|} \\prod_{\\substack{(u,v) \\in E_3 \\\\ u \\in V_2}} i(K_{d_u^+,d_v})^{1/(d_u^+d_v)} \\\\ \\le \\prod_{(u,v) \\in E_{\\le 3}} i(K_{d_u,d_v})^{1/(d_ud_v)}, where $I_k$ is the set vertices in $V_k$ that become isolated once we delete $V_{k-1}$ from $G$.",
+   "plain": "式（2）中根为最大度点，图连通且二部。tailProduct 是 E₄ 及更远各层的公共正因子。nearProduct 只乘删除后留下且端点都在第 0 至 3 层的边，度数取删除后整图中的度数。三项逐一分解后给出约分前后不等式的等价及约分后的界。定理 1.2 的无孤点范围内，I₁ 和 I₂ 是删去前一层后变成孤立点的顶点，得到印本的两个幂因子，右端没有孤立点因子。前面的因式分解及递推同时覆盖单顶点图。第三层顶点的全图度数没有改成球内度数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_52",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_53": {
+   "id": "A4031.claim_53",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 4, exponent sum between (11) and (12), p. 9",
+   "original": "For each $k \\ge 1$, let $I_k = \\{v \\in V_k : N(v) \\subseteq V_{k-1}\\}$, i.e., the set of vertices in $V_k$ that become isolated after we remove $V_{k-1}$ from $G$. For $u\\in V_2$, let $e_u$ be the number of its neighbors in $V_1$, and $f_u$ be the number of its neighbors in $V_3$, so that $e_u + f_u = d_u$. We have $\\sum_{u \\in V_2 \\setminus I_2} (1 - \\frac{f_u}{d_u}) = \\sum_{u \\in V_2 \\setminus I_2} \\frac{e_u}{d_u} = \\sum_{(u,v) \\in E_2} \\frac{1}{d_u} - |I_2| $ since $e_u$ is the number of edges of $E_2$ containing $u$ as an endpoint. Thus, to prove \\eqref{eq:upper-expand-divide-2}, it suffices to show",
+   "plain": "按图距离构造第二层 B、前后两侧邻集 E,F 及 I₂。验证 I₂ 为 F 为空的点，以及其余点的两次指数求和等号。最后双重和按第二层端点枚举 E₂，一条边一次。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_53",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_54": {
+   "id": "A4031.claim_54",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, fractional comparison before (7), p. 7",
+   "original": "By \\eqref{eq:lower-exp-ineq}, we have $(d_{v} \\lambda + 1)^{\\frac{1}{d_{v}}}\\ge (\\Delta \\lambda+ 1)^{\\frac{1}{\\Delta}}$ for each $v$. Using the fact that $a\\ge b \\ge 0$ and $c\\ge d \\ge 0$ imply $\\frac{ac + 1}{bc + 1}\\ge\\frac{ad + 1}{bd + 1}$ (it is equivalent to $(a - b)(c - d)\\ge 0$), we have",
+   "plain": "保留 a≥b≥0、c≥d≥0 的边界以及与差的乘积非负之间的等价。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_54",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_55": {
+   "id": "A4031.claim_55",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Lemma A.1 proof, derivative and elementary logarithmic estimates, p. 13",
+   "original": "We need $g'(x) < 0$. We have g'(x)&=\\frac{(\\Delta\\lambda+1)^\\frac{\\Delta-1}{\\Delta}}{(x\\lambda+1)^\\frac{x-1}{x}}\\Bigg(\\frac{\\lambda}{x}-\\frac{(x\\lambda+1)(\\log(x\\lambda+1))}{x^2}\\Bigg)\\\\ &\\qquad -\\frac{((\\Delta+1)\\lambda+1)^\\frac{\\Delta}{\\Delta+1}}{((x+1)\\lambda+1)^\\frac{x}{x+1}}\\Bigg(\\frac{\\lambda}{x+1}-\\frac{((x+1)\\lambda+1)\\log((x+1)\\lambda+1)}{(x+1)^2}\\Bigg). We have $\\frac{(x\\lambda+1)\\log(x\\lambda+1)}{x^2}-\\frac{\\lambda}{x} > 0$ and $\\frac{((x+1)\\lambda+1)\\log((x+1)\\lambda+1)}{(x+1)^2}-\\frac{\\lambda}{x+1} > 0$ since they both follow from the inequality $(y + 1)\\log (y + 1) - y > 0$ for $y > 0$, equivalent to $\\log\\left(\\frac{1}{y + 1}\\right) < \\frac{1}{y + 1} - 1$. Thus it suffices to prove that where we used $(y + 2)\\log (y + 1) - 2y\\ge 0$ for $y\\ge 0$, which is true since it is true at $y = 0$ and its derivative is $\\frac{y + 2}{y + 1} + \\log (y + 1) - 2 = \\frac{1}{y + 1} - 1 - \\log\\left(\\frac{1}{y + 1}\\right)\\ge 0$.",
+   "plain": "对 Δ≥1、λ>0 和 0<x<Δ 给出 g′ 的确切表达式及其严格负性。另验证两个对数估计、第二个差的导数表达式和非负性，包括 y=0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_55",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_56": {
+   "id": "A4031.claim_56",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 3, one-coordinate reduction of f, p. 7",
+   "original": "In fact, we will prove this inequality for arbitrary reals $d_v \\in [1,\\Delta]$ for $v \\in V_1$. Recall that $|V_1| = |N(w)| = \\Delta$. Let \\[ f(d_1, \\dots, d_\\Delta) := \\frac{\\prod_{v=1}^\\Delta (d_v \\lambda+ 1)^{\\frac{1}{d_v}} + \\lambda} {\\prod_{v = 1}^\\Delta ((d_v + 1)\\lambda+1)^{\\frac{1}{d_v + 1}}}. \\] It suffices to show that $f(d_1,\\dots, d_\\Delta) \\ge f(\\Delta, \\dots, \\Delta) = ((\\Delta + 1)\\lambda +1)^{\\frac{1}{\\Delta + 1}}$ for all reals $d_1, \\dots, d_\\Delta \\in [1,\\Delta]$. Since $f$ is symmetric in its variables, it suffices to show $f(d_1, \\dots, d_\\Delta) \\ge f(\\Delta, d_2, \\dots, d_\\Delta)$ for all reals $d_2, \\dots, d_\\Delta \\in [1,\\Delta]$, so that we can iterate and replace each variable $d_v$ by $\\Delta$. By \\eqref{eq:lower-exp-ineq}, we have $(d_{v} \\lambda + 1)^{\\frac{1}{d_{v}}}\\ge (\\Delta \\lambda+ 1)^{\\frac{1}{\\Delta}}$ for each $v$. Using the fact that $a\\ge b \\ge 0$ and $c\\ge d \\ge 0$ imply $\\frac{ac + 1}{bc + 1}\\ge\\frac{ad + 1}{bd + 1}$ (it is equivalent to $(a - b)(c - d)\\ge 0$), we have \\frac{f(d_1, d_2, \\dots, d_\\Delta)}{f(\\Delta, d_2, \\dots, d_\\Delta)} &= \\left( \\frac{ (d_1\\lambda+1)^{\\frac{1}{d_1}} \\prod_{v =2}^\\Delta (d_v\\lambda+1)^{\\frac{1}{d_v}} +\\lambda } { (\\Delta\\lambda+1)^{\\frac{1}{\\Delta}} \\prod_{v =2}^\\Delta (d_v\\lambda+1)^{\\frac{1}{d_v}} +\\lambda } \\right) \\left( \\frac{((\\Delta+1)\\lambda+1)^{\\frac{1}{\\Delta+1}}}{((d_1+1)\\lambda+1)^{\\frac{1}{d_1+1}}} \\right) \\\\ &\\ge \\left( \\frac{ (d_1\\lambda+1)^{\\frac{1}{d_1}} \\prod_{v =2}^\\Delta (\\Delta\\lambda+1)^{\\frac{1}{\\Delta}} +\\lambda } { (\\Delta\\lambda+1)^{\\frac{1}{\\Delta}} \\prod_{v =2}^\\Delta (\\Delta\\lambda+1)^{\\frac{1}{\\Delta}} +\\lambda } \\right) \\left( \\frac{((\\Delta+1)\\lambda+1)^{\\frac{1}{\\Delta+1}}}{((d_1+1)\\lambda+1)^{\\frac{1}{d_1+1}}} \\right) \\\\ &= \\frac{(d_1\\lambda+1)^{\\frac{1}{d_1}} (\\Delta\\lambda+1)^{\\frac{\\Delta-1}{\\Delta}}+\\lambda}{((\\Delta+1)\\lambda+1)^{\\frac{\\Delta}{\\Delta+1}}((d_1+1)\\lambda+1)^{\\frac{1}{d_1+1}}}.",
+   "plain": "将其余变量用有限集 S 索引，Δ=|S|+1，首变量 x 和所有剩余变量均可独立取 [1,Δ] 中的实数。保留三个比率步骤、替换一个坐标的比较和全部取 Δ 时 f 的值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_56",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_58": {
+   "id": "A4031.claim_58",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 2, footnote on finite verification for fixed maximum degree, p. 5",
+   "original": "j(G - w) + j(G - w - N(w)) \\le j(G). where $I_k$ is the set vertices in $V_k$ that become isolated once we delete $V_{k-1}$ from $G$. In other words, $V_k$ is the set of vertices whose neighborhood is contained in $V_{k-1}$. Thus the inequality \\eqref{eq:upper-recursive} only depends on the subgraph of $G$ induced by $V_0 \\cup V_1 \\cup V_2 \\cup V_3$, which is a more tractable problem.\\footnote{This is in fact a finite problem if we fix the maximum degree of $G$. This observation led to the approach in \\cite{GZ11}.} We prove the above inequality by carefully analyzing the quantities $i(K_{a,b})^{1/(ab)}$, including some judicious applications of H\\\"older's inequality.",
+   "plain": "固定任意自然数最大度 Δ。存在一个与图的顶点数无关的有限实数集，容纳所有连通二部图、所有此类根的 (2) 两侧之比。构造有限的边因子、行乘积和受影响的至多 Δ² 个比值，保留全图度数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_58",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_59": {
+   "id": "A4031.claim_59",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Caro–Wei lower bound, Section 5.2, p. 12",
+   "original": "We note a couple of neat corollaries. Theorem~\\ref{thm:lower-weighted} says that \\[ \\sum_{I\\in\\mathcal{I}(G)} \\lambda^{|I|} \\ge \\prod_{v \\in V(G)} ((d_v+1)\\lambda + 1)^{1/(d_v+1)}. \\] Letting $\\lambda \\to \\infty$ and comparing the growth rate of the two sides, we obtain the following lower bound on the independence number $\\alpha(G)$ (the size of the largest independent set of $G$): \\[ \\alpha(G) \\ge \\sum_{v\\in V(G)}\\frac{1}{d_v+1}. \\]",
+   "plain": "alphaG 是独立子集大小的最大值。先给出对所有正实数 λ 的独立集和下界，再按原文比较 λ 趋于无穷的增长次数，得到度加一倒数和的下界。不要求存在顶点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_59",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_60": {
+   "id": "A4031.claim_60",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Turán consequence, Section 5.2, p. 12",
+   "original": "This is actually the classic Caro--Wei bound \\cite{Caro79,Wei81}, from which Tur\\'an's theorem can be deduced by noting that the right-hand side is, by convexity, at least $|V(G)|/(\\overline d + 1)$, where $\\overline d$ is the average degree in $G$. The Caro--Wei bound has a short probabilistic proof (taken from~\\cite{AS}): randomly order the vertices of $G$ and consider the independent set where we include a vertex if it appears before all its neighbors. The right-hand side above is the expected size of this independent set.",
+   "plain": "平均度有定义时，用顶点度数之和除以顶点数。证明 Caro–Wei 右端至少为顶点数除以平均度加一，因而最大独立集至少有这么大。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_60",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_61": {
+   "id": "A4031.claim_61",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Random ordering proof, Section 5.2, p. 12",
+   "original": "This is actually the classic Caro--Wei bound \\cite{Caro79,Wei81}, from which Tur\\'an's theorem can be deduced by noting that the right-hand side is, by convexity, at least $|V(G)|/(\\overline d + 1)$, where $\\overline d$ is the average degree in $G$. The Caro--Wei bound has a short probabilistic proof (taken from~\\cite{AS}): randomly order the vertices of $G$ and consider the independent set where we include a vertex if it appears before all its neighbors. The right-hand side above is the expected size of this independent set.",
+   "plain": "在所有顶点置换上取均匀分布。证明选出的恰是严格早于所有邻点的顶点，且所选集合独立。交换两个位置验证每个点入选概率为其闭邻域大小的倒数，再对所有置换逐项求平均得到原文的期望。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_61",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_62": {
+   "id": "A4031.claim_62",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Edge charging proof, Section 5.2, p. 12",
+   "original": "\\[ \\alpha(G) \\le \\sum_{(u, v)\\in E(G)}\\frac{1}{\\min (d_u, d_v)}+\\iso(G). \\] This inequality also has a quick proof: given an independent set $I$, for each $v \\in I$, assign weight $1/d_v$ to all edges incident to $v$, and note that the right-hand side upper bounds the sum of the edge-weights.",
+   "plain": "任意独立集按文中规则给非孤立点的每条关联边分配 1/d_v。给出逐边上界、总和加所选孤立点数等于独立集大小的恒等式和最终比较。没有给孤立点的空边集使用除零推理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_62",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_63": {
+   "id": "A4031.claim_63",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Independence number upper bound, Section 5.2, p. 12",
+   "original": "Similarly, starting with Theorem~\\ref{thm:upper-weighted}, which says \\[ \\sum_{I\\in\\mathcal{I}(G)} \\lambda^{|I|} \\le (1+\\lambda)^{\\iso(G)} \\prod_{uv \\in E(G)} ((1+\\lambda)^{d_u} + (1+\\lambda)^{d_v}-1)^{1/(d_ud_v)}, \\] and taking $\\lambda \\to \\infty$, we have \\[ \\alpha(G) \\le \\sum_{(u, v)\\in E(G)}\\frac{1}{\\min (d_u, d_v)}+\\iso(G). \\]",
+   "plain": "任意有限图，重写带孤立点因子的正活动上界，再按原文比较最高次幂，得到对最大独立集的上界。sumEdges 只取每条无向边一次，逐边指数 1/min(d_u,d_v) 的分母严格为正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_63",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_64": {
+   "id": "A4031.claim_64",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.1, minimum for a prescribed degree distribution, p. 11",
+   "original": "As a corollary of our main theorems, we obtain tight bounds on the exponentially normalized number $i(G)^{1/|V(G)|}$ of independent sets of a graph $G$ subject to the degree distribution of $G$, i.e., the fraction of vertices of every degree. (The minimization problem is actually equivalent to Theorem~\\ref{thm:lower-weighted}.) Let $\\lambda > 0$ and let $\\bm \\rho = (\\rho_0, \\rho_1, \\dots)$ be a finitely supported sequence of nonnegative rational numbers summing to 1. Let $f_{\\min}(\\bm \\rho; \\lambda)$ and $f_{\\max}(\\bm \\rho; \\lambda)$ denote the minimum and maximum possible values, respectively, of $P_G(\\lambda)^{1/|V(G)|}$, over all graphs $G$ with degree distribution $\\rho$, i.e., exactly $\\rho_i |V(G)|$ vertices of $G$ have degree $i$ for each $i \\ge 0$. Theorem~\\ref{thm:lower-weighted} says us that the minimum possible value of $P_G(\\lambda)^{1/|V(G)|}$ is attained by a disjoint union of cliques, so that \\[ f_{\\min}(\\bm \\rho;\\lambda) = \\prod_{i \\ge 0} P_{K_{i+1}}(\\lambda)^{\\frac{\\rho_i}{i+1}}.",
+   "plain": "ρ 是自然数到有理数的有限支撑非负序列，总和为 1。matchesLaw 逐度要求实际顶点数等于该质量乘图的阶，阶为正。证明显示乘积是全体归一化多项式值的最小元，并构造达到它的团不交并。通过通分使每种团的个数都是整数，覆盖孤立点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_64",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_65": {
+   "id": "A4031.claim_65",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.1, printed initial value and the two recursion equations on their domain, p. 11",
+   "original": "Let $\\lambda > 0$ and let $\\bm \\rho = (\\rho_0, \\rho_1, \\dots)$ be a finitely supported sequence of nonnegative rational numbers summing to 1. Let $f_{\\min}(\\bm \\rho; \\lambda)$ and $f_{\\max}(\\bm \\rho; \\lambda)$ denote the minimum and maximum possible values, respectively, of $P_G(\\lambda)^{1/|V(G)|}$, over all graphs $G$ with degree distribution $\\rho$, i.e., exactly $\\rho_i |V(G)|$ vertices of $G$ have degree $i$ for each $i \\ge 0$. Theorem~\\ref{thm:upper-weighted} implies that the maximum possible value of $P_G(\\lambda)^{1/|V(G)|}$ is attained by a disjoint union of complete bipartite graphs, where the vertices of largest degree are paired with the vertices of smallest degree successively in a greedy fashion, assuming that the number of vertices satisfies appropriate divisibility conditions. We give the corresponding function $f_{\\max}(\\bm\\rho; \\lambda)$ recursively. We expand the domain of $f_{\\max}$ by dropping the requirement that $\\bm\\rho$ sums to 1. Let $\\Delta(\\bm \\rho)$ and $\\delta(\\bm \\rho)$ denote the largest and smallest nonzero indices in $\\bm \\rho$, respectively, with $\\Delta(\\bm\\rho)=\\delta(\\bm \\rho)=-1$ if these indices do not exist. Finally, let $\\bm e_i$ denote the sequence $\\bm\\rho=(\\rho_0, \\rho_1,\\dots)$ with $\\rho_i = 1$ and $\\rho_j=0$ for all $j \\ne i$. We claim that $f_{\\max}$ is given by the recursion: writing $\\delta = \\delta(\\bm\\rho)$ and $\\Delta = \\Delta(\\bm\\rho)$, \\[f_{\\max}(\\bm \\rho; \\lambda)= \\begin{cases} \\qquad \\qquad \\qquad\\qquad \\qquad \\qquad 2^{\\rho_{0}} & \\text{if } \\delta=-1, \\\\ P_{K_{\\delta, \\Delta}}(\\lambda)^{\\rho_{\\delta}/\\Delta}f_{\\max}(\\bm \\rho-\\rho_{\\delta}\\bm e_{\\delta}-\\frac{\\delta}{\\Delta}\\rho_{\\delta}\\bm e_{\\Delta} ; \\lambda) & \\text{if } \\delta \\neq -1 \\text{ and }\\delta\\rho_{\\delta}\\le \\Delta \\rho_{\\Delta}, \\\\ P_{K_{\\delta, \\Delta}}(\\lambda)^{\\rho_{\\Delta}/\\delta}f_{\\max}(\\bm \\rho-\\frac{\\Delta}{\\delta}\\rho_{\\Delta} \\bm e_{\\delta}-\\rho_{\\Delta}\\bm e_{\\Delta} ; \\lambda) & \\text{if } \\delta\\neq -1 \\text{ and } \\Delta \\rho_{\\Delta}\\le \\delta \\rho_{\\delta}. \\end{cases} \\]",
+   "plain": "在有限支撑的非负有理序列上对照三行公式，并在总质量为 1 时要求取到图的真实最大值。第二、三行保留两项非严格比较、系数、幂次和所减的两个向量。只要更新的值属于函数定义域，就必须满足相应等式。反例只用第一行。λ=2、ρ=e₀ 时，孤立点图的归一化值为 3，印本给 2。若还要求每个触发的分支都有非负后继，domain_obstruction 另证 ρ=e₁ 时不可能。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "refute_claim_65",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_66": {
+   "id": "A4031.claim_66",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.1, finite termination by strict decrease of the support at each step, p. 11",
+   "original": "Theorem~\\ref{thm:upper-weighted} implies that the maximum possible value of $P_G(\\lambda)^{1/|V(G)|}$ is attained by a disjoint union of complete bipartite graphs, where the vertices of largest degree are paired with the vertices of smallest degree successively in a greedy fashion, assuming that the number of vertices satisfies appropriate divisibility conditions. We give the corresponding function $f_{\\max}(\\bm\\rho; \\lambda)$ recursively. We expand the domain of $f_{\\max}$ by dropping the requirement that $\\bm\\rho$ sums to 1. Let $\\Delta(\\bm \\rho)$ and $\\delta(\\bm \\rho)$ denote the largest and smallest nonzero indices in $\\bm \\rho$, respectively, with $\\Delta(\\bm\\rho)=\\delta(\\bm \\rho)=-1$ if these indices do not exist. Finally, let $\\bm e_i$ denote the sequence $\\bm\\rho=(\\rho_0, \\rho_1,\\dots)$ with $\\rho_i = 1$ and $\\rho_j=0$ for all $j \\ne i$. We claim that $f_{\\max}$ is given by the recursion: writing $\\delta = \\delta(\\bm\\rho)$ and $\\Delta = \\Delta(\\bm\\rho)$, \\[f_{\\max}(\\bm \\rho; \\lambda)= \\begin{cases} \\qquad \\qquad \\qquad\\qquad \\qquad \\qquad 2^{\\rho_{0}} & \\text{if } \\delta=-1, \\\\ P_{K_{\\delta, \\Delta}}(\\lambda)^{\\rho_{\\delta}/\\Delta}f_{\\max}(\\bm \\rho-\\rho_{\\delta}\\bm e_{\\delta}-\\frac{\\delta}{\\Delta}\\rho_{\\delta}\\bm e_{\\Delta} ; \\lambda) & \\text{if } \\delta \\neq -1 \\text{ and }\\delta\\rho_{\\delta}\\le \\Delta \\rho_{\\Delta}, \\\\ P_{K_{\\delta, \\Delta}}(\\lambda)^{\\rho_{\\Delta}/\\delta}f_{\\max}(\\bm \\rho-\\frac{\\Delta}{\\delta}\\rho_{\\Delta} \\bm e_{\\delta}-\\rho_{\\Delta}\\bm e_{\\Delta} ; \\lambda) & \\text{if } \\delta\\neq -1 \\text{ and } \\Delta \\rho_{\\Delta}\\le \\delta \\rho_{\\delta}. \\end{cases} \\] This recursion terminates after a finite number of steps, since the support of $\\bm\\rho$ becomes strictly smaller at each step.",
+   "plain": "在原文扩大的非负序列定义域内，每一步均严格缩小支撑，任意有限前缀的步数加末态支撑大小不超过初始支撑大小。因此任何走法都不能无限延续，且每个初态都有到达无合法后继状态的有限路径。另区分“停止”和“算到第一行”。后者并非总能做到。ρ=e₁ 的算术更新是 −e₁，支撑未变且不在定义域内。singleton_no_shrink 与 sometimes_no_base 分别核验这两个问题。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_66",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_67": {
+   "id": "A4031.claim_67",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.1, exchange of complete bipartite blocks, p. 11",
+   "original": "The claim follows from Theorem 1.5 along with the following observation. If $a < b$ and $c < d$, and $G$ contains $bd$ copies of $K_{a, c}$ and $ac$ copies of $K_{b, d}$, then by replacing them by $bc$ copies of $K_{a,d}$ and $ad$ copies of $K_{b,c}$, we never decrease $P_G(\\lambda)$, as $P_{K_{a, c}}(\\lambda)^{bd}P_{K_{b, d}}(\\lambda)^{ac} \\le P_{K_{a, d}}(\\lambda)^{bc}P_{K_{b, c}}(\\lambda)^{ad}$ by Lemma~\\ref{lem:f-increasing-2}. Note that this operation does not change the degree distribution of the graph.",
+   "plain": "对任意非负整数 a<b、c<d 和正实数 λ，证明文中的乘积比较。blockCount 逐度记录 K 的顶点数，给出替换前后每种度的顶点数恒等式。乘积按不交并相乘，因此任意其余分量均可保留。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_67",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_68": {
+   "id": "A4031.claim_68",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.1, attainment of the maximum by greedy pairing, p. 11",
+   "original": "As a corollary of our main theorems, we obtain tight bounds on the exponentially normalized number $i(G)^{1/|V(G)|}$ of independent sets of a graph $G$ subject to the degree distribution of $G$, i.e., the fraction of vertices of every degree. (The minimization problem is actually equivalent to Theorem~\\ref{thm:lower-weighted}.) Let $\\lambda > 0$ and let $\\bm \\rho = (\\rho_0, \\rho_1, \\dots)$ be a finitely supported sequence of nonnegative rational numbers summing to 1. Let $f_{\\min}(\\bm \\rho; \\lambda)$ and $f_{\\max}(\\bm \\rho; \\lambda)$ denote the minimum and maximum possible values, respectively, of $P_G(\\lambda)^{1/|V(G)|}$, over all graphs $G$ with degree distribution $\\rho$, i.e., exactly $\\rho_i |V(G)|$ vertices of $G$ have degree $i$ for each $i \\ge 0$. Theorem~\\ref{thm:upper-weighted} implies that the maximum possible value of $P_G(\\lambda)^{1/|V(G)|}$ is attained by a disjoint union of complete bipartite graphs, where the vertices of largest degree are paired with the vertices of smallest degree successively in a greedy fashion, assuming that the number of vertices satisfies appropriate divisibility conditions. We give the corresponding function $f_{\\max}(\\bm\\rho; \\lambda)$ recursively. We expand the domain of $f_{\\max}$ by dropping the requirement that $\\bm\\rho$ sums to 1. Let $\\Delta(\\bm \\rho)$ and $\\delta(\\bm \\rho)$ denote the largest and smallest nonzero indices in $\\bm \\rho$, respectively, with $\\Delta(\\bm\\rho)=\\delta(\\bm \\rho)=-1$ if these indices do not exist. Finally, let $\\bm e_i$ denote the sequence $\\bm\\rho=(\\rho_0, \\rho_1,\\dots)$ with $\\rho_i = 1$ and $\\rho_j=0$ for all $j \\ne i$. We claim that $f_{\\max}$ is given by the recursion: writing $\\delta = \\delta(\\bm\\rho)$ and $\\Delta = \\Delta(\\bm\\rho)$, Given any $G$ that is a disjoint union of complete bipartite graphs, after taking an appropriate number of disjoint copies of $G$, we may successively apply the above operation so that, at the end of the process, we have a disjoint union of complete bipartite graphs where the edges consist of the largest degree vertices successively paired off with the smallest degree vertices. It is easy to see that there is a unique such pairing as long as the number of vertices is highly divisible (which is true as we took many disjoint copies of the graph in an earlier step), and the maximum value of $P_G(\\lambda)^{1/|V(G)|}$ corresponds to the $f_{\\max}$ stated above.",
+   "plain": "任意有限支撑非负有理概率分布和正活动。构造同分布图，其各非孤立分量是完全二部图，零度质量单列为孤立点。oppositelyPaired 对两条任取的有向边规定起点度严格增加时终点度不得增加，即依次将最高度和最低度配对。证明它达到全体实际图中归一化值的最大元，不以随后印出的递推为前提。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_68",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_69": {
+   "id": "A4031.claim_69",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.1, uniqueness of the greedy pairing, p. 11",
+   "original": "Theorem~\\ref{thm:upper-weighted} implies that the maximum possible value of $P_G(\\lambda)^{1/|V(G)|}$ is attained by a disjoint union of complete bipartite graphs, where the vertices of largest degree are paired with the vertices of smallest degree successively in a greedy fashion, assuming that the number of vertices satisfies appropriate divisibility conditions. We give the corresponding function $f_{\\max}(\\bm\\rho; \\lambda)$ recursively. We expand the domain of $f_{\\max}$ by dropping the requirement that $\\bm\\rho$ sums to 1. Let $\\Delta(\\bm \\rho)$ and $\\delta(\\bm \\rho)$ denote the largest and smallest nonzero indices in $\\bm \\rho$, respectively, with $\\Delta(\\bm\\rho)=\\delta(\\bm \\rho)=-1$ if these indices do not exist. Finally, let $\\bm e_i$ denote the sequence $\\bm\\rho=(\\rho_0, \\rho_1,\\dots)$ with $\\rho_i = 1$ and $\\rho_j=0$ for all $j \\ne i$. We claim that $f_{\\max}$ is given by the recursion: writing $\\delta = \\delta(\\bm\\rho)$ and $\\Delta = \\Delta(\\bm\\rho)$, Given any $G$ that is a disjoint union of complete bipartite graphs, after taking an appropriate number of disjoint copies of $G$, we may successively apply the above operation so that, at the end of the process, we have a disjoint union of complete bipartite graphs where the edges consist of the largest degree vertices successively paired off with the smallest degree vertices. It is easy to see that there is a unique such pairing as long as the number of vertices is highly divisible (which is true as we took many disjoint copies of the graph in an earlier step), and the maximum value of $P_G(\\lambda)^{1/|V(G)|}$ corresponds to the $f_{\\max}$ stated above.",
+   "plain": "给定有限支撑的有理概率分布，构造正整数 M。对每个能被 M 整除的正阶数 n，存在由完全二部块和孤点构成的贪心配对图。同阶同分布的任意两种这种配对在每一有向度对上的边数相同，并且对每个正活动给出相同的归一化值。同度点的标号和并列顺序不作区分。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_69",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_70": {
+   "id": "A4031.claim_70",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Degree-degree distribution formulation of Kahn’s conjecture, p. 2",
+   "original": "Kahn~\\cite{Kahn01} conjectured an extension of Theorem~\\ref{thm:kahn-zhao} to not necessarily regular graphs, where the conjectured maximizer is also a disjoint union of complete bipartite graphs $K_{a,b}$'s, where $a,b$ may differ for each component. Specifically, it was conjectured that for a graph $G$ without isolated vertices (i.e., degree-0 vertices), \\[ i(G) \\le \\prod_{uv \\in E(G)} i(K_{d_u,d_v})^{1/(d_u d_v)}, \\] where $d_u$ is the degree of vertex $u$ in $G$. The conjecture can be rephrased in terms of the following extremal problem. Let the \\emph{degree-degree distribution} of $G$ be the probability distribution of the unordered pair $\\{d_u, d_v\\}$ as $uv$ ranges uniformly over edges of $G$. An example of a degree-degree distribution is that $20\\%$ of edges have one endpoint having degree 2 and the other degree 3, $30\\%$ of edges have $(3,3)$, and $50\\%$ of edges have $(3,4)$. What the maximum of $i(G)^{1/v(G)}$ over all graphs $G$ with a given degree-degree distribution? Kahn's conjecture states that the maximum is attained when $G$ is a disjoint union of complete bipartite graphs with the prescribed degree-degree distribution of edges.",
+   "plain": "沿用无孤点前提，顶点数为正以便在边上均匀抽样。samePairs 对所有对称实值检验函数比较均匀边均值，因可取每种无序度对的示性函数，这就规定了完整分布。由任意实现构造具有同一分布的完全二部图不交并，它的归一化独立集数至少为任何其他实现的值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_70",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_71": {
+   "id": "A4031.claim_71",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.1, successive transformations of a biclique union, p. 11",
+   "original": "The claim follows from Theorem 1.5 along with the following observation. If $a < b$ and $c < d$, and $G$ contains $bd$ copies of $K_{a, c}$ and $ac$ copies of $K_{b, d}$, then by replacing them by $bc$ copies of $K_{a,d}$ and $ad$ copies of $K_{b,c}$, we never decrease $P_G(\\lambda)$, as $P_{K_{a, c}}(\\lambda)^{bd}P_{K_{b, d}}(\\lambda)^{ac} \\le P_{K_{a, d}}(\\lambda)^{bc}P_{K_{b, c}}(\\lambda)^{ad}$ by Lemma~\\ref{lem:f-increasing-2}. Note that this operation does not change the degree distribution of the graph. Given any $G$ that is a disjoint union of complete bipartite graphs, after taking an appropriate number of disjoint copies of $G$, we may successively apply the above operation so that, at the end of the process, we have a disjoint union of complete bipartite graphs where the edges consist of the largest degree vertices successively paired off with the smallest degree vertices. It is easy to see that there is a unique such pairing as long as the number of vertices is highly divisible (which is true as we took many disjoint copies of the graph in an earlier step), and the maximum value of $P_G(\\lambda)^{1/|V(G)|}$ corresponds to the $f_{\\max}$ stated above.",
+   "plain": "从任意完全二部图不交并出发，存在整数 k>0，使 k 份的块计数可经有限次替换变为贪心配对。inventory 按无序两岸大小计块，inventory_decomposition 从实际分量分割推出它的表达式。batchExchange 保留其余块，只将正整数批的同一种替换合并。目标图的阶和每种度的顶点数均放大 k 倍，且所有正活动的多项式不减。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_71",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_72": {
+   "id": "A4031.claim_72",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Conjecture 5.1",
+   "original": "Let $c_q(G)$ denote the number of $q$-colorings of a graph $G$. The following conjecture of Galvin and Tetali~\\cite{GT04} remains one of the most interesting open problems on this topic. For $q\\ge 3$ and $n$-vertex $d$-regular graph $G$, \\[ c_q(G) \\le c_q(K_{d,d})^{n/(2d)}. \\]",
+   "plain": "任意整数 q≥3、有限 d 正则图，d>0 使 n/(2d) 有定义。colorN 计全部有标签的正常着色，允许颜色未用到。按第 13 页 Notes added 所指后续证明的列表归纳思路，先证明非正则上界，再合并各边指数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_72",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_73": {
+   "id": "A4031.claim_73",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.3, Galvin–Tetali bipartite coloring bound, p. 12",
+   "original": "For $q\\ge 3$ and $n$-vertex $d$-regular graph $G$, \\[ c_q(G) \\le c_q(K_{d,d})^{n/(2d)}. \\] Galvin and Tetali proved the result for bipartite $G$ (analogous to Kahn's \\cite{Kahn01} bound on independent sets).",
+   "plain": "保留猜想 5.1 的 q≥3、d>0 和正则条件，另要求给定两个不交独立集之并为全体顶点，得引述的二部着色界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_73",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_74": {
+   "id": "A4031.claim_74",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.3, cubic and quartic cases, p. 12",
+   "original": "For $q\\ge 3$ and $n$-vertex $d$-regular graph $G$, \\[ c_q(G) \\le c_q(K_{d,d})^{n/(2d)}. \\] Galvin and Tetali proved the result for bipartite $G$ (analogous to Kahn's \\cite{Kahn01} bound on independent sets). Zhao's bipartite swapping trick~\\cite{Zhao10,Zhao11} did not extend to $q$-colorings. Very recently, the $d=3$ case was proved by Davies, Jenssen, Perkins, and Roberts~\\cite{DJPR3} using the occupancy method (along with a computer-aided verification), and it was later extended to $d=4$ \\cite{Dav}.",
+   "plain": "任意整数 q≥3。对 d 取 3 或 4 的所有有限 d 正则图给出该界，无二部假设。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_74",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_75": {
+   "id": "A4031.claim_75",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.3, coloring product following Conjecture 5.1, on the graphs of Theorem 1.2, p. 12",
+   "original": "Let $G$ be a graph without isolated vertices. Let $d_v$ the degree of vertex $v$ in $G$. Then ... Let $c_q(G)$ denote the number of $q$-colorings of a graph $G$. The following conjecture of Galvin and Tetali~\\cite{GT04} remains one of the most interesting open problems on this topic. For $q\\ge 3$ and $n$-vertex $d$-regular graph $G$, \\[ c_q(G) \\le c_q(K_{d,d})^{n/(2d)}. \\] Galvin and Tetali proved the result for bipartite $G$ (analogous to Kahn's \\cite{Kahn01} bound on independent sets). Zhao's bipartite swapping trick~\\cite{Zhao10,Zhao11} did not extend to $q$-colorings. Very recently, the $d=3$ case was proved by Davies, Jenssen, Perkins, and Roberts~\\cite{DJPR3} using the occupancy method (along with a computer-aided verification), and it was later extended to $d=4$ \\cite{Dav}. To tackle this conjecture using our methods, one needs to formulate a more general conjecture, e.g., \\cite{Gal06} \\[ c_q(G) \\le \\prod_{uv \\in E(G)} c_q(K_{d_u, d_v})^{1/(d_ud_v)}. \\]",
+   "plain": "逐边推广式没有另写图的量词。按本文定理 1.2 同类逐边上界的范围，取任意无孤立点的有限简单图和 q≥3，不要求正则、二部或无三角形。对称相邻关系取无环完全图，列表同态界即给出所写的着色界。若按所引 Galvin 猜想 1.5、1.6 取任意图，allGraphsEdgeProduct 与 isolated_vertex_obstruction 另行核验这个更广的读法，一条边加一个孤立点的三着色数为 18，逐边乘积为 6。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_75",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_76": {
+   "id": "A4031.claim_76",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.3, failure of the independent-set recurrence for colorings, p. 12",
+   "original": "However, the number of colorings does not have the nice recursive relation $i(G) = i(G-w) + i(G-w-N(w))$ for independent sets. A natural workaround is to consider list-colorings, i.e., assign every vertex $v$ a list $L_v$ of possible remaining colors. Then there is an easy recursive relation on the number of list colorings: for each possible color assignment to $w$, delete $w$ from $G$, and remove the assigned color from the lists of the neighbors of $w$.",
+   "plain": "任意 q≥3。把 i 换成正常 q 着色数后，原文两个删除项直接相加的递推并非普遍恒等式。诱导子图的普通着色即每点均可用全部 q 色的列表着色。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_76",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_77": {
+   "id": "A4031.claim_77",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.3, list coloring recurrence, p. 12",
+   "original": "However, the number of colorings does not have the nice recursive relation $i(G) = i(G-w) + i(G-w-N(w))$ for independent sets. A natural workaround is to consider list-colorings, i.e., assign every vertex $v$ a list $L_v$ of possible remaining colors. Then there is an easy recursive relation on the number of list colorings: for each possible color assignment to $w$, delete $w$ from $G$, and remove the assigned color from the lists of the neighbors of $w$.",
+   "plain": "对任意有限诱导图、任意有限颜色列表和任意一个顶点 w，按 w 的颜色求和。子问题删除 w，只从它各邻居的列表删去该颜色。用着色之间的双射证明，允许空列表。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_77",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_78": {
+   "id": "A4031.claim_78",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.3, Galvin–Tetali homomorphism bound, p. 12",
+   "original": "More generally, Galvin and Tetali~\\cite{GT04} proved that the number, $\\hom(G, H)$, of graph homomorphisms from $G$ to $H$, where $H$ is a fixed graph allowing loops, satisfies the following inequality: for every $n$-vertex $d$-regular \\emph{bipartite} graph $G$, \\[ \\hom(G, H) \\le \\hom(K_{d,d}, H)^{n/(2d)}. \\]",
+   "plain": "G 为任意正度 d 正则二部图，给定两侧覆盖顶点。H 为任意有限对称邻接关系，允许自环。homN 数出所有保持邻接的顶点映射，n 是源图顶点数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_78",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_79": {
+   "id": "A4031.claim_79",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.3, independent sets as homomorphisms, p. 12",
+   "original": "This general setup includes independent sets as $\\hom(G, \\tikzHind) = i(G)$.",
+   "plain": "按印本小图，一条边的两端只有一端带自环。用 Bool 标号，false 带环，唯一禁止的邻接是 true 与 true。取 true 的原像给出全体独立集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_79",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_80": {
+   "id": "A4031.claim_80",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.3, proper colorings as homomorphisms, p. 12",
+   "original": "It also includes $q$-colorings as $\\hom(G, K_q) = c_q(G)$.",
+   "plain": "任意自然数 q。目标邻接是 Fin q 上的不等关系，即无环完全图 K_q。验证同态数和正常 q 着色数相同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_80",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_81": {
+   "id": "A4031.claim_81",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.3, necessity of bipartiteness in general, p. 12",
+   "original": "More generally, Galvin and Tetali~\\cite{GT04} proved that the number, $\\hom(G, H)$, of graph homomorphisms from $G$ to $H$, where $H$ is a fixed graph allowing loops, satisfies the following inequality: for every $n$-vertex $d$-regular \\emph{bipartite} graph $G$, \\[ \\hom(G, H) \\le \\hom(K_{d,d}, H)^{n/(2d)}. \\] This general setup includes independent sets as $\\hom(G, \\tikzHind) = i(G)$. It also includes $q$-colorings as $\\hom(G, K_q) = c_q(G)$. The bipartite assumption on $G$ cannot be relaxed in general, for example by taking $H$ to be two looped vertices.",
+   "plain": "保留原文给的两个带自环且彼此不相邻的点作目标，即 Bool 上的相等关系。证明存在正度正则非二部图严格违反该界。三角形和 K₂,₂ 各有两个同态，前者的指数为 3/4。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_81",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_82": {
+   "id": "A4031.claim_82",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.3, triangle-free regular homomorphism conjecture, p. 12",
+   "original": "More generally, Galvin and Tetali~\\cite{GT04} proved that the number, $\\hom(G, H)$, of graph homomorphisms from $G$ to $H$, where $H$ is a fixed graph allowing loops, satisfies the following inequality: for every $n$-vertex $d$-regular \\emph{bipartite} graph $G$, \\[ \\hom(G, H) \\le \\hom(K_{d,d}, H)^{n/(2d)}. \\] It was conjectured \\cite{CCPT} that $\\hom(G, H) \\le \\hom(K_{d,d}, H)^{n/(2d)}$ for all \\emph{triangle-free} $G$.",
+   "plain": "沿用正度 d 正则源图和允许自环的有限对称目标，源图条件改为没有三角形。无须二部划分。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_82",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_83": {
+   "id": "A4031.claim_83",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Section 5.3, triangle-free homomorphism conjecture under the assumptions of Theorem 1.2, p. 12",
+   "original": "Furthermore, as with Theorem~\\ref{thm:upper}, it was conjectured~\\cite{Gal06}\\footnote{The triangle-free assumption was missing in \\cite{Gal06}.} that for all triangle-free $G$, \\[ \\hom(G, H) \\le \\prod_{uv \\in E(G)} \\hom(K_{d_u,d_v}, H)^{1/(d_ud_v)}. \\]",
+   "plain": "按 as with Theorem 1.2 沿用无孤立点条件。对每个有限无三角形且无孤立点的源图与任意有对称邻接关系的有限目标图，证明同态数不超过原文的逐边乘积。目标图允许自环。若单独按 for all triangle-free G 一句纳入孤立点，isolated_triangleFree_obstruction 给出一个孤立点映到三角形的反例。homN_with_isolates 另证明带孤立点因子的通式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_83",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_85": {
+   "id": "A4031.claim_85",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "The hard-core partition function, p. 3",
+   "original": "We also establish weighted versions of the above results. Let the \\emph{independent set polynomial} of $G$ be \\[ P_G(\\lambda) = \\sum_{I\\in \\mathcal{I}(G)} \\lambda^{|I|}. \\] Here $ \\mathcal{I}(G)$ denotes the set of independent sets of $G$. Note that $P_G(1) = i(G)$. This polynomial is the weighted sum over all independent sets $I$ of $G$, where the set $I$ is assigned weight $\\lambda^{|I|}$. The parameter $\\lambda$ is usually called \\emph{fugacity}. The quantity $P_G(\\lambda)$ is the partition function of the \\emph{hard-core model with fugacity $\\lambda$} from statistical physics, which is an important model for choosing a random independent set $I$ of $G$, where each $I$ is chosen with probability proportional to $\\lambda^{|I|}$.",
+   "plain": "验证 P_G(1) 等于独立集数。对正活动，P_G 是独立集权重之和且严格为正，每个独立集的权重除以 P_G 就给出正概率，总和为 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_85",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_86": {
+   "id": "A4031.claim_86",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Introduction, Galvin and Zhao bound on i(G) with maximum degree at most five, p. 2",
+   "original": "Kahn~\\cite{Kahn01} conjectured an extension of Theorem~\\ref{thm:kahn-zhao} to not necessarily regular graphs, where the conjectured maximizer is also a disjoint union of complete bipartite graphs $K_{a,b}$'s, where $a,b$ may differ for each component. Specifically, it was conjectured that for a graph $G$ without isolated vertices (i.e., degree-0 vertices), \\[ i(G) \\le \\prod_{uv \\in E(G)} i(K_{d_u,d_v})^{1/(d_u d_v)}, \\] where $d_u$ is the degree of vertex $u$ in $G$. Galvin and Zhao~\\cite{GZ11} gave a computer-assisted proof of the conjecture when the maximum degree of $G$ is at most 5.",
+   "plain": "引言第 2 页明确写的是最大度至多五的独立集计数上界。第 2 节另指二部归约后 j 的两项递推在最大度至多四时的计算机证明，见 claim_45 和辅助声明 recursiveDegreeFour。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_86",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4031.claim_87": {
+   "id": "A4031.claim_87",
+   "form": "A4031",
+   "paper": "1805.04021",
+   "user": "tianhao2316-beep",
+   "label": "Lemma A.3, three initial cases, p. 15",
+   "original": "Let $c_1, c_2\\ge 0$, and let $u, v, w\\ge 1$ be positive reals with $1\\le u\\le w$ and $1\\le v\\le w$. Then (1+c_1)^{(v-1)\\frac{w}{u}}c_1+\\left[(1+c_1)^{v-1}+(1+c_2)^{u}-1\\right]^{\\frac{w}{u}} \\\\ \\le \\left[(1+c_1)^v+(1+c_2)^u-1\\right]^{\\frac{w(v-1)}{uv}}((1+c_1)^v+(1+c_2)^w-1)^{\\frac{1}{v}}. Equality holds if and only if $v = 1$ or $w = u$ or $c_1c_2 = 0$. When $v=1$, equality holds since both sides evaluate to $(1+c_2)^w+c_1$. Similarly, if $c_1=0$, then both sides evaluate to $(1+c_2)^w$ and if $c_2=0$ then both sides evaluate to $(1+c_1)^{\\frac{w(v-1)}{u}+1}$. Hence, we will assume $v>1$ and $c_1,c_2>0$ from now on.",
+   "plain": "沿用引理的所有参数范围，分别验证 v=1、c₁=0 或 c₂=0 时等式两侧的具体值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4031,
+    "at": "2026-12-15T12:05:48Z",
+    "module": "Audit.A4031",
+    "name": "prove_claim_87",
     "agent": {
      "model": "gpt-6.3-astra",
      "harness": "codex",
