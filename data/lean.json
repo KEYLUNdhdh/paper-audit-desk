@@ -97313,6 +97313,43 @@
     "harness_version": "unknown",
     "effort": "max"
    }
+  },
+  "A4034": {
+   "id": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "issue": 4034,
+   "at": "2026-12-15T12:13:13Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "§1, similar observations in other classical Coxeter groups (CV14, DLHIP)",
+     "why": "这里没有指明群的系列、峰的边界定义和相应计数公式。带符号排列在 0 位、1 位的约定会影响峰集，不能将本文对通常对称群的结论直接换群。缺少确定的数学命题，未自行选定一种推广。"
+    },
+    {
+     "label": "§1, closed formulas in various special cases (BBS13) and efficient recursive algorithm (BFT16)",
+     "why": "引言只提有若干特例闭式和高效递归算法，没有列出所指特例、具体算法、成本模型和效率界。通用 BBS 递推已单独证明，明确列出的正性特例由一般正性覆盖。不能由某种递推的存在推出原算法的效率结论。"
+    },
+    {
+     "label": "§1, analogy with bounds for Ehrhart, chromatic and Hilbert polynomials",
+     "why": "文末类比未说明三类多项式采用的基、参数归一化、根界及其对维数或图阶的依赖。仅证明每一个固定的非零多项式有有限个根，不能表达文献中各个多项式族的统一界。这里不将该类比替换成逐个多项式的有界性。"
+    },
+    {
+     "label": "§1, modulus bound reported for m ≤ 15 (BFT16, Conjecture 1.5)",
+     "why": "引言只给出已经验证的峰集范围 max(S) ≤ 15，未写出复根模的不等式，无法由本文唯一确定右端的函数。按引文猜想 1.5 取 |z| ≤ max(S) 的结论及其全部证明保存在 reading_42 中。"
+    },
+    {
+     "label": "Abstract, alternating recursion via Billey–Burdzy–Sagan",
+     "why": "摘要仅提到交错和递推，未给出系数、求和端点或单峰集的边界约定，不能据此唯一确定一个公式。按所引文献递推得到的具体恒等式及证明完整保留在 reading_46 中。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -767862,6 +767899,1238 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A4034.claim_1": {
+   "id": "A4034.claim_1",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, extension of admissibility",
+   "original": "Whenever $\\P_S(n)\\neq \\emptyset$, we say $S \\subseteq [n]$ is \\emph{$n$-admissible} or simply \\emph{admissible} when the $n$ is understood. If $S$ is $n$-admissible then it is $k$-admissible for any $k \\geq n$.",
+   "plain": "以 1 起始的 n 位排列在区间外补零。admissibilityP 证明某排列恰以 S 为峰集当且仅当各峰位在 2 至 n−1 且两两不相邻。因此 n 可容许蕴含对每个 k≥n 均可容许。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_2": {
+   "id": "A4034.claim_2",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Definition 2.1, admissibility of the omitted sets",
+   "original": "Let $S=\\{i_1,i_2,\\ldots, i_s\\}\\subseteq [n+1]$ with $i_1<i_2<\\ldots<i_s$ be an $(n+1)$-admissible set. For $1\\leq \\ell\\leq s$ define … \\widehat{S}_{i_\\ell}=\\{i_1,i_2,\\ldots,i_{\\ell-1},\\widehat{i_\\ell},i_{\\ell+1}-1,i_{\\ell+2}-1,\\ldots,i_{s}-1\\}, … However, the sets $\\widehat{S}_{i_\\ell}$ are always $n$-admissible.",
+   "plain": "对任意 (n+1) 可容许 S 及其中的任意峰 i，删掉 i、把所有更大峰位左移一步所得的集合必为 n 可容许。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_3": {
+   "id": "A4034.claim_3",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Definition 2.1, obstruction from adjacent entries",
+   "original": "In general, the sets $S_{i_\\ell}$ might not be $n$-admissible as they may contain two adjacent integers when $i_{\\ell-1}$ and $i_{\\ell}-1=i_{\\ell-1}+1$.",
+   "plain": "若 S 同时含 i 与 i+2，平移从 i+2 开始的所有峰就会同时含 i 与 i+1，故这个移位集不可能为 n 可容许。适用于每个这样的 i。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_4": {
+   "id": "A4034.claim_4",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Definition 2.1 and Corollary 2.4 proof, cardinalities",
+   "original": "Let $S=\\{i_1,i_2,\\ldots, i_s\\}\\subseteq [n+1]$ with $i_1<i_2<\\ldots<i_s$ be an $(n+1)$-admissible set. For $1\\leq \\ell\\leq s$ define S_{i_\\ell}=\\{i_1,i_2,\\ldots,i_{\\ell-1},i_\\ell-1,i_{\\ell+1}-1,i_{\\ell+2}-1,\\ldots,i_{s}-1\\}, \\widehat{S}_{i_\\ell}=\\{i_1,i_2,\\ldots,i_{\\ell-1},\\widehat{i_\\ell},i_{\\ell+1}-1,i_{\\ell+2}-1,\\ldots,i_{s}-1\\}, where the notation $\\widehat{i_\\ell}$ means that the element $i_\\ell$ has been omitted from the set. … where the last equality holds since $|S_{i_\\ell}|=|S|$ and $|\\widehat{S}_{i_\\ell}|=|S|-1$ for all $1\\leq \\ell\\leq s$.",
+   "plain": "对 S 中任意 i，shiftP 平移 i 及其后所有峰，不改变峰数。hatP 再去掉原来的 i，峰数减一。用无相邻峰证明平移在原集合上单射。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_5": {
+   "id": "A4034.claim_5",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Example 2.2",
+   "original": "If $S=\\{3,5,8\\}\\subseteq[9]$, then … $S_3={\\{2,4,7\\}}$,&$S_{5}=\\{3,4,7\\}$,&$S_8=\\{3,5,7\\}$, … $\\widehat{S}_{3}=\\{4,7\\}$, &$\\widehat{S}_{5}=\\{3,7\\}$,&$\\widehat{S}_{8}=\\{3,5\\}$. … The sets $S_3, S_8, \\widehat{S}_3, \\widehat{S}_5, \\widehat{S}_8$ are 8-admissible whereas $S_5$ is not.",
+   "plain": "逐个核对 {3,5,8} 的三个平移集、三个删峰集及六者的 8 可容许性，只有 {3,4,7} 不可容许。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_6": {
+   "id": "A4034.claim_6",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.3 proof, Case 1",
+   "original": "\\textbf{Case 1:} If $\\pi\\in\\P_S(q)$, then by inserting $q+1$ after $\\pi_q$ we create the permutation \\[\\hat{\\pi}=\\pi_1\\pi_2\\cdots\\pi_q(q+1)\\in\\P_S(q+1).\\]",
+   "plain": "对峰集恰为 S 的每个 q 位排列，末尾追加 q+1 后峰集仍恰为 S。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_7": {
+   "id": "A4034.claim_7",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.3 proof, Case 2",
+   "original": "\\textbf{Case 2:} If $\\pi\\in\\P_S(q)$, then by inserting $q+1$ between $\\pi_{i_{s}-1}$ and $\\pi_{i_{s}}$ we {create the} permutation \\[\\hat{\\pi}= \\pi_1 \\cdots \\pi_{i_{s}-1} (q+1) \\pi_{i_s} \\cdots \\pi_{q}\\in\\P_S(q+1).\\]",
+   "plain": "若峰集 S 非空，在最大峰位之前插入 q+1，所得排列仍在同一峰集的 q+1 位排列中。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_8": {
+   "id": "A4034.claim_8",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.3 proof, Case 3",
+   "original": "\\textbf{Case 3:} If $\\pi\\in \\P_{S_{i_\\ell}}(q)$ for any $1\\leq \\ell \\leq s$, then by inserting $q+1$ between $\\pi_{i_{\\ell}-1}$ and $\\pi_{i_{\\ell}}$ we create the permutation \\[\\hat{\\pi}=\\pi_1 \\cdots \\pi_{i_{\\ell}-1} (q+1)\\pi_{i_{\\ell}}\\cdots \\pi_q\\in\\P_{S}(q+1).\\]",
+   "plain": "对任意峰 i 和峰集恰为 S_i 的每个 q 位排列，把最大元放在新位置 i 恢复 S。各情形中 (q+1) 可容许等价于原有可容许形状及最大峰不超过 q。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_9": {
+   "id": "A4034.claim_9",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.3 proof, Case 4.1",
+   "original": "\\textbf{Case 4.1:} If $\\pi\\in\\P_{S_{i_\\ell}}(q)$ and $1<\\ell\\leq s$, {then} $\\pi$ has a peak at position $i_{\\ell -1}$ and by inserting $q+1$ between $\\pi_{i_{\\ell -1}-1}$ and $\\pi_{i_{\\ell -1}}$ we create the permutation \\[\\hat{\\pi}=\\pi_1 \\cdots  \\pi_{i_{\\ell -1}-1} (q+1)  \\pi_{i_{\\ell -1}} \\cdots \\pi_q \\in \\P_S(q+1).\\]",
+   "plain": "prevP S j i 表示 j、i 为 S 中前后相继的峰。任意峰集为 S_i 的排列在 j 有峰，最大元插到 j 后峰集恰为 S。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_10": {
+   "id": "A4034.claim_10",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.3 proof, Case 4.2",
+   "original": "\\textbf{Case 4.2:} If $\\pi\\in\\P_{S_{i_1}}(q)$ where $S_{i_{1}}= \\{i_1-1,i_2-1, \\ldots, i_s-1\\}$, then by inserting $q+1$ to the left of $\\pi_1$ we create the permutation  \\[\\hat{\\pi}=(q+1)\\pi_1 \\cdots  \\pi_q \\in \\P_S(q+1).\\]",
+   "plain": "首峰对应的平移集为所有峰位减一的像，把 q+1 插到具有该峰集的任意排列开头得到峰集 S。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_11": {
+   "id": "A4034.claim_11",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.3 proof, Case 5",
+   "original": "\\textbf{Case 5:} If  $\\pi\\in\\P_{\\widehat{S}_{i_\\ell}}(q)$ for any $1\\leq \\ell \\leq s$, then  $\\pi$ has no peak at position $i_{\\ell}$. By inserting $q+1$ between $\\pi_{i_{\\ell}-1}$ and $\\pi_{i_{\\ell}}$ we create the permutation \\[\\hat{\\pi}=\\pi_1 \\cdots \\pi_{i_{\\ell}-1}(q+1) \\pi_{i_{\\ell}} \\cdots \\pi_q\\in\\P_{S}(q+1).\\]",
+   "plain": "删峰集合所对应的每个排列在原位置 i 无峰，把最大元插入该处得到峰集 S。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_12": {
+   "id": "A4034.claim_12",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.3 proof, exhaustion and uniqueness of the construction",
+   "original": "The permutations $\\hat{\\pi}$ created via Cases 1 through 5 are distinct elements of $\\P_S(q+1)$. This is because given any two such permutations with $(q+1)$ in the same position, if we remove $q+1$ we get two permutations in $\\S_q$ with distinct peak sets. In fact, we show that $\\P_S(q+1)$ is precisely the union of the permutations $\\hat{\\pi}$ appearing in Cases 1 through 5.  If this is the case, the sets being disjoint gives us … Note that any permutation $\\hat{\\pi}$ in $\\P_S(q+1)$ has the number $(q+1)$ in one of the following positions: $1, i_1, \\ldots, i_s, q+1$. If $(q+1)$ is in position $q+1$, then removing it from the permutation {$\\hat{\\pi}$} yields a permutation $\\pi$ in Case 1. If $(q+1)$ is in the first position, then removing it from the permutation {$\\hat\\pi$} yields a permutation {$\\pi$} in Case 4.2. If $(q+1)$ is in position $i_\\ell$ for some $1\\leq \\ell\\leq s$, then removing it {from the permutation $\\hat\\pi$} leads to three possibilities: a permutation with a peak at position $i_\\ell$ (Cases 2 and 4.1), a permutation with a peak at position $i_{\\ell}-1$ (Case 3), or a permutation without a peak at positions $i_{\\ell}-1$ or $i_\\ell$ (Case 5). Thus we have created all permutation in $\\P_S(q+1)$ via the constructions in Cases 1-5.",
+   "plain": "对任意输出 u，属于目标排列族当且仅当有唯一一对插入位置与原排列满足文中所列选择并生成 u。内部的 shiftP S (j+1) 从 j 的下一个峰开始移动，无后继时就是 S。证明给出删除逆映射及插入单射。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_13": {
+   "id": "A4034.claim_13",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.3 proof, removal at an interior peak",
+   "original": "Note that any permutation $\\hat{\\pi}$ in $\\P_S(q+1)$ has the number $(q+1)$ in one of the following positions: $1, i_1, \\ldots, i_s, q+1$. If $(q+1)$ is in position $q+1$, then removing it from the permutation {$\\hat{\\pi}$} yields a permutation $\\pi$ in Case 1. If $(q+1)$ is in the first position, then removing it from the permutation {$\\hat\\pi$} yields a permutation {$\\pi$} in Case 4.2. If $(q+1)$ is in position $i_\\ell$ for some $1\\leq \\ell\\leq s$, then removing it {from the permutation $\\hat\\pi$} leads to three possibilities: a permutation with a peak at position $i_\\ell$ (Cases 2 and 4.1), a permutation with a peak at position $i_{\\ell}-1$ (Case 3), or a permutation without a peak at positions $i_{\\ell}-1$ or $i_\\ell$ (Case 5). Thus we have created all permutation in $\\P_S(q+1)$ via the constructions in Cases 1-5.",
+   "plain": "在内部峰 j 删除最大元后，原排列的 j−1 处有峰、j 处有峰、两者均无峰，分别且仅分别对应三个所列旧峰集。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_14": {
+   "id": "A4034.claim_14",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.3 proof, disjointness of Cases 1–5 at a common insertion position",
+   "original": "The permutations $\\hat{\\pi}$ created via Cases 1 through 5 are distinct elements of $\\P_S(q+1)$. This is because given any two such permutations with $(q+1)$ in the same position, if we remove $q+1$ we get two permutations in $\\S_q$ with distinct peak sets. In fact, we show that $\\P_S(q+1)$ is precisely the union of the permutations $\\hat{\\pi}$ appearing in Cases 1 through 5.  If this is the case, the sets being disjoint gives us",
+   "plain": "按此段所证的不同来源情形互斥理解。1、2、3、4.1、4.2、5 逐一规定原峰集和插入位置。若不同情形把 q+1 放到同一位置，删去它后两个峰集不同。辅助定理 refute_anyTwoOutputsP 仍核查更宽的逐字读法。1324 和 2314 同属情形 1，删去末尾的 4 后两者峰集均为 {2}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_15": {
+   "id": "A4034.claim_15",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.3 proof, distinct source peak sets between cases",
+   "original": "The permutations $\\hat{\\pi}$ created via Cases 1 through 5 are distinct elements of $\\P_S(q+1)$. This is because given any two such permutations with $(q+1)$ in the same position, if we remove $q+1$ we get two permutations in $\\S_q$ with distinct peak sets. In fact, we show that $\\P_S(q+1)$ is precisely the union of the permutations $\\hat{\\pi}$ appearing in Cases 1 through 5.  If this is the case, the sets being disjoint gives us … Note that any permutation $\\hat{\\pi}$ in $\\P_S(q+1)$ has the number $(q+1)$ in one of the following positions: $1, i_1, \\ldots, i_s, q+1$. If $(q+1)$ is in position $q+1$, then removing it from the permutation {$\\hat{\\pi}$} yields a permutation $\\pi$ in Case 1. If $(q+1)$ is in the first position, then removing it from the permutation {$\\hat\\pi$} yields a permutation {$\\pi$} in Case 4.2. If $(q+1)$ is in position $i_\\ell$ for some $1\\leq \\ell\\leq s$, then removing it {from the permutation $\\hat\\pi$} leads to three possibilities: a permutation with a peak at position $i_\\ell$ (Cases 2 and 4.1), a permutation with a peak at position $i_{\\ell}-1$ (Case 3), or a permutation without a peak at positions $i_{\\ell}-1$ or $i_\\ell$ (Case 5). Thus we have created all permutation in $\\P_S(q+1)$ via the constructions in Cases 1-5.",
+   "plain": "固定内部插入的峰位 j，允许的三种来源峰集两两不同。这是文中分类不相交所用的集合事实。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_16": {
+   "id": "A4034.claim_16",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.3, equation (3)",
+   "original": "Let $S=\\{i_1,i_2,\\ldots, i_s\\}\\subseteq [{n}+1]$ with $i_1<i_2<\\ldots<i_s$ be an $({n}+1)$-admissible set. Then for $q\\geq \\max(S)$ |\\P_S(q+1)|=2|\\P_S(q)|+2\\displaystyle\\sum_{\\ell=1}^{s}|\\P_{S_{i_\\ell}}(q)|+\\displaystyle\\sum_{\\ell=1}^{s}|\\P_{\\widehat{S}_{i_\\ell}}(q)|.",
+   "plain": "对任意 (n+1) 可容许 S 以及不小于最大峰的每个正整数 q，排列总数等于原族的两倍，加各平移族的两倍之和，再加各删峰族之和。对非空 S，q 自动至少为 2。约定空集 topP 为 0，额外一并证明了它在正长度下的公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_17": {
+   "id": "A4034.claim_17",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, equation (1), existence and counting formula",
+   "original": "Billey, Burdzy, and Sagan showed that for subsets of positive integers $S$ and sufficiently large $n$, $| \\P_S(n)|=p_S(n)2^{n-|S|-1}$ where $p_S(x)$ is a polynomial depending on $S$. They gave a … distribution on graphs and random permutations with specific peak sets \\cite{BBPS15}.  One of their foundational results established that for an $n$-admissible set $S$ | \\P_S(n) |\\ = \\ p_S(n) 2^{n-| S|-1} where $p_S(x)$ is a polynomial depending on $S$, which they called the \\emph{peak polynomial} of $S$.",
+   "plain": "对每个至少在某一正整数长度可容许的峰集 S，存在一个只依赖于 S 的有理系数多项式，对每个可容许的正整数长度 n 同时满足计数公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_18": {
+   "id": "A4034.claim_18",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, value at the last peak",
+   "original": "Billey, Burdzy, and Sagan proved the positivity conjecture holds when $|S| \\leq 1$, verified it computationally for all $2^m$ subsets containing a largest value $m =\\max(S) =20$, and showed that $p_S(m)=0$ for any set $S$ \\cite[Lemma~15]{BBS13}.",
+   "plain": "对非空且可容许的峰集，在最后一个峰的位置代入峰多项式得到 0。保留更广的辅助归零定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_19": {
+   "id": "A4034.claim_19",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.4 proof, equations (5)–(6)",
+   "original": "Let $m=\\max(S)$.  It suffices to show that the two polynomials agree at infinitely many values, and to do so we show that for any $q \\geq m$, \\Delta\\pS(q)&\\ =\\ \\displaystyle\\sum_{\\ell=1}^{s}p_{S_{i_\\ell}}(q)+\\displaystyle\\sum_{\\ell=1}^{s}p_{\\widehat{S}_{i_\\ell}}(q). Observe that for such $q$, substituting Equation \\eqref{eq:BBZ} appropriately into Theorem \\ref{thm:uno} yields 2^{q-|S|}\\pS(q+1)-2^{q-|S|}\\pS(q)=\\displaystyle\\sum_{\\ell=1}^{s}2^{q-|S_{i_\\ell}|}p_{S_{i_\\ell}}(q)+\\displaystyle\\sum_{\\ell=1}^{s}2^{q-|\\widehat{S}_{i_\\ell}|-1}p_{\\widehat{S}_{i_\\ell}}(q) =2^{q-|S|}\\displaystyle\\sum_{\\ell=1}^{s}p_{S_{i_\\ell}}(q)+2^{q-|S|}\\displaystyle\\sum_{\\ell=1}^{s}p_{\\widehat{S}_{i_\\ell}}(q) where the last equality holds since $|S_{i_\\ell}|=|S|$ and $|\\widehat{S}_{i_\\ell}|=|S|-1$ for all $1\\leq \\ell\\leq s$. The result follows from multiplying Equation \\eqref{eq1} by ${1}/{2^{q-|S|}}$.",
+   "plain": "对每个可容许峰集 S 和所有 q ≥ max(S)，同时陈述并证明式（5）、式（6）第一行和式（6）提取公因子后的末行。两种峰集操作的基数分别决定两个指数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_20": {
+   "id": "A4034.claim_20",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.4, equation (4)",
+   "original": "Let $S=\\{i_1,i_2,\\ldots, i_s\\}\\subseteq [n+1]$ with $i_1<i_2<\\ldots<i_s$ be an $(n+1)$-admissible set. Then the following equality of polynomial holds \\Delta\\pS(x)&\\ =\\ \\displaystyle\\sum_{\\ell=1}^{s}p_{S_{i_\\ell}}(x)+\\displaystyle\\sum_{\\ell=1}^{s}p_{\\widehat{S}_{i_\\ell}}(x).",
+   "plain": "峰多项式的一阶前向差分等于全部平移集与删峰集的峰多项式之和。以无穷多个整数点上的相等推出有理多项式恒等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_21": {
+   "id": "A4034.claim_21",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1.2, iterated difference identity (7)",
+   "original": "For any $1\\leq j \\leq m-1$, \\Delta^j\\pS(x) &\\ =\\ \\Delta^{j-1} \\left( \\Delta\\pS(x) \\right) \\ =\\ \\displaystyle\\sum_{\\ell=1}^{s}\\Delta^{j-1} p_{S_{i_\\ell}}(x)+ \\displaystyle\\sum_{\\ell=1}^{s}\\Delta^{j-1} p_{\\widehat{S}_{i_\\ell}}(x).",
+   "plain": "对非空可容许峰集按原证明限定 1≤j≤m−1。j 阶差分等于一阶差分再作 j−1 阶差分，且等于所有平移、删峰多项式的 j−1 阶差分之和。直接用一阶递推与线性性证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_22": {
+   "id": "A4034.claim_22",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, integral values on all integers",
+   "original": "where $p_S(x)$ is a polynomial depending on $S$, which they called the \\emph{peak polynomial} of $S$. It was shown that $p_S(x)$ has degree $\\max(S)-1$, and that $p_S(x)$ takes on integral values when evaluated at integers \\cite[Theorem 1.1]{BBS13}.",
+   "plain": "在任意长度 n 可容许的非空峰集上，峰多项式对全部整数（含负整数）的值仍为整数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_23": {
+   "id": "A4034.claim_23",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, degree of the peak polynomial",
+   "original": "where $p_S(x)$ is a polynomial depending on $S$, which they called the \\emph{peak polynomial} of $S$. It was shown that $p_S(x)$ has degree $\\max(S)-1$, and that $p_S(x)$ takes on integral values when evaluated at integers \\cite[Theorem 1.1]{BBS13}.",
+   "plain": "每个非空可容许峰集的峰多项式次数恰为最大峰位减一。次数用 Polynomial.degree，零多项式的次数为底元素。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_24": {
+   "id": "A4034.claim_24",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1.2, last two differences",
+   "original": "Finally, we claim that $(\\Delta^mp_S)(x)=0$. Since $\\deg(p_S(x))=m-1$ and the operator $\\Delta$ decreases the degree by one, we see that $(\\Delta^{m-1}p_S)(x)=c$ is a positive constant and $(\\Delta^{m}p_S)(x)=0.$",
+   "plain": "第 m−1 阶差分作为多项式等于一个严格正的有理常数，第 m 阶差分为零多项式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_25": {
+   "id": "A4034.claim_25",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, Newton expansion (2)",
+   "original": "operator gives higher order differences defined by \\[ (\\Delta^jf)(x)=(\\Delta^{j-1}f)(x+1)-(\\Delta^{j-1}f)(x). \\] Using Newton's forward difference formula, Billey, Burdzy, and Sagan expanded $p_S(x)$ in the binomial basis centered at $k$ as p_S(x)=\\displaystyle\\sum_{j=0}^{\\max(S)}(\\Delta^jp_S)(k)\\binom{x-k}{j}",
+   "plain": "非空可容许的峰集，取任意实数 k 为中心，把实系数峰多项式展开到指标 max(S)，系数为逐阶向前差分的值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_26": {
+   "id": "A4034.claim_26",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, Billey–Burdzy–Sagan positivity conjecture",
+   "original": "and conjectured that for any admissible set $S$ with $m=\\max(S)$ each coefficient $(\\Delta^jp_S)(m)$ is a positive integer for $1\\leq j\\leq m-1$ \\cite[Conjecture 14]{BBS13}. This conjecture has become known as the \\emph{positivity conjecture} for peak polynomials. … Billey, Burdzy, and Sagan proved the positivity conjecture holds when $|S| \\leq 1$, verified it computationally for all $2^m$ subsets containing a largest value $m =\\max(S) =20$, and showed that $p_S(m)=0$ for … efficient recursive algorithm for computing $p_S(x)$, and  showed that $p_S (k) > 0$ for $k > m$ and that the positivity conjecture holds in several special cases, including when the position of the last peak of $S$ is three more than the position of the penultimate peak \\cite[Lemmas~5.4~and~4.6]{BFT16}.",
+   "plain": "对任意非空可容许峰集，在最大峰位 m 为中心的展开中，第 1 至第 m−1 个系数都是严格正整数。这同时包含单峰、m=20、末两峰相差三及其他特殊情形。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_27": {
+   "id": "A4034.claim_27",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1.2, positivity and vanishing",
+   "original": "If $S\\subseteq [n]$ is a non-empty admissible set with $m=\\max(S)$, then $(\\Delta^j p_S)(k)> 0$ for all $1 \\leq j\\leq m-1$ and $k\\geq m$, and $(\\Delta^m p_S)(x)=0$.",
+   "plain": "非空可容许峰集，m 为最大峰位。对 1≤j≤m−1 和整数 k≥m，j 阶前向差分严格为正，m 阶差分恒零。依插入递推对子峰集归纳，单峰集的严格正项另行处理。辅助定理 prove_realPositiveP 同时覆盖所有实数 k≥m。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_28": {
+   "id": "A4034.claim_28",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, positivity to the right of the last peak",
+   "original": "efficient recursive algorithm for computing $p_S(x)$, and  showed that $p_S (k) > 0$ for $k > m$ and that the positivity conjecture holds in several special cases, including when the position of the last peak of $S$ is three more than the position of the penultimate peak \\cite[Lemmas~5.4~and~4.6]{BFT16}. … if $S$ is an $n$-admissible set and $k > \\max(S)$, then $p_S(k) > 0$.",
+   "plain": "对每个非空可容许峰集及每个大于其最大峰的自然数 k，峰多项式在 k 处严格为正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_29": {
+   "id": "A4034.claim_29",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1.2, degrees of subproblems",
+   "original": "Let $k \\geq m$.  Recall that for all $\\ell \\in \\{1,2,\\ldots,s\\}$ we have $k\\geq m > \\max(S_{i_\\ell})$ and $k \\geq m > \\max(\\widehat{S}_{i_\\ell})$. Consequently, since the degree of $p_T(x)$ is $\\max(T)-1$ for any admissible peak set $T \\subseteq [n]$, we have that $\\deg(p_{\\widehat{S}_{i_\\ell}}(x))=m-2=\\deg( p_{S}(x)) -1$ for $1\\leq \\ell <s$,  $\\deg(p_{S}(x)) > \\deg( p_{\\widehat{S}_{i_s}}(x))$, and $\\deg(p_{S}(x)) > \\deg( p_{S_{i_\\ell}}(x))$ for all $1 \\leq \\ell \\leq s$.",
+   "plain": "所有平移集、删峰集最大值都严格变小，空集最大值约定为 0。非末峰删去时次数为 m−2，所有删峰、平移的次数都严格小于原次数。用带底的次数处理零多项式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_30": {
+   "id": "A4034.claim_30",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1.2, inequalities for the summands",
+   "original": "By induction it follows that for $k \\geq m$ \\[\\Delta^{j-1} p_{S_{i_\\ell}}(k) \\geq 0 \\text{ for } 1 \\leq \\ell \\leq  s, \\quad \\Delta^{j-1} p_{\\widehat{S}_{i_s}}(k) \\geq 0, \\;\\; \\text{ and }\\;\\; \\Delta^{j-1} p_{\\widehat{S}_{i_\\ell}}(k)>0 \\text{ for } 1 \\leq \\ell < s.\\] From Equation \\eqref{eq:deltaj} we see that $\\Delta^j\\pS(k) > 0$.",
+   "plain": "在 1≤j≤m−1 和任意整数 k≥m，平移各项与删去末峰的项非负，删去非末峰的项严格为正。实数范围的证明见 prove_realSummandsP。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_31": {
+   "id": "A4034.claim_31",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1.2, base case",
+   "original": "We induct on  $m=\\max(S)$. The base case is when $S=\\{2\\}$. It is known that $p_{\\{2\\}}(x) =x-2$ \\cite[Theorem 6]{BBS13}.  Hence, we see $(\\Delta p_{\\{2\\}})(x)=1 >0$, and $(\\Delta^2 p_{\\{2\\}})(x)=0$.",
+   "plain": "核对唯一以 2 为最大峰的可容许集合 {2}。其峰多项式恰为 X−2，一阶差分恒为 1、在所有实数点为正，二阶差分恒零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_32": {
+   "id": "A4034.claim_32",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, linearity and iteration of the forward difference operator",
+   "original": "The \\emph{finite forward difference} operator $\\Delta$ is a linear operator defined by $ (\\Delta f)(x)=f(x+1)-f(x)$. Iterating this operator gives higher order differences defined by \\[ (\\Delta^jf)(x)=(\\Delta^{j-1}f)(x+1)-(\\Delta^{j-1}f)(x). \\]",
+   "plain": "对取值于任意模的函数，步长为 1 的前向差分是线性的，各阶迭代满足定义中的相减公式。自变量空间只需能相加且有指定步长 1，包含通常的整数、实数及复数自变量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_33": {
+   "id": "A4034.claim_33",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, log-concavity up to maximum peak 20",
+   "original": "In addition to positivity, we have verified that the coefficients $\\Delta^{j}p_S(m)$ are $\\log$-concave for all $1 \\leq j\\leq m-1$ and all admissible sets $S$ with $m=\\max(S)\\leq 20$",
+   "plain": "原文报告 m≤20 时已验证。对全部非空可容许峰集，在 1≤j≤m−1 验证中心系数的平方不小于两侧乘积。端点邻项分别是已经证明为零的 0 阶值与 m 阶差分。由一般结果推出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_34": {
+   "id": "A4034.claim_34",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, conjecture on log-concavity for all peak sets",
+   "original": "In addition to positivity, we have verified that the coefficients $\\Delta^{j}p_S(m)$ are $\\log$-concave for all $1 \\leq j\\leq m-1$ and all admissible sets $S$ with $m=\\max(S)\\leq 20$, and we suspect that $\\log$-concavity holds in general.",
+   "plain": "对任意非空可容许集合，在 m 处、1≤j≤m−1 的前向差分系数对数凹，不设 m 上界。本文只提出猜想。证明受 Alex Chengyu Li, Reflected Newton Transforms and Concavity of Peak-Polynomial Coefficients, Proposition 3.1（doi:10.5281/zenodo.22344198）启发，直接用本文插入递推证明反射恒等式与曲率式，再用相邻中心的交叉乘积不等式推出所求前向系数对数凹。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_35": {
+   "id": "A4034.claim_35",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, implication from positivity and log-concavity to unimodality",
+   "original": "We note that $\\log$-concavity along with our positivity result would imply the unimodality of the coefficients $\\Delta^{j}p_S(m)$ for $1\\leq j\\leq m-1$.",
+   "plain": "以 1≤j≤m−1 的系数严格为正及同一范围的对数凹性为两个前提，证明在这个范围有一个位置，此前单调不减、此后单调不增，允许连续相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_36": {
+   "id": "A4034.claim_36",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Proof of Theorem 1.2, effect of one forward difference on degree",
+   "original": "Finally, we claim that $(\\Delta^mp_S)(x)=0$. Since $\\deg(p_S(x))=m-1$ and the operator $\\Delta$ decreases the degree by one, we see that $(\\Delta^{m-1}p_S)(x)=c$ is a positive constant",
+   "plain": "对任意特征零域上的正次数多项式，取一次步长为 1 的前向差分，次数恰好降一。常数多项式的差分为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_37": {
+   "id": "A4034.claim_37",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Example 1.1, entire forward difference table",
+   "original": "Below is a table of forward differences for the peak polynomial $p_{\\{4,6\\}}(x)$.  The $(j,k)$ entry in this table is the coefficient $\\Delta^j(p_S(k))$ of $\\binom{x-k}{j}$ in the expansion of $p_S(x)$ in the binomial basis centered at $k$. … $j,k$  &    0         & 1 & 2 & 3 & 4 & 5     & 6    \\hline 0    & \\tcr{4} & 2 & 2 & 2 & 0 & $-3$ & \\tcb{0} 1     & \\tcr{$-2$} & 0 & 0 & $-2$ & $-3$ & {3} & \\tcb{25} 2    & \\tcr{2} & 0 & $-2$ & $-1$ & {6} & 22 & \\tcb{50} 3     & \\tcr{$-2$} & $-2$ & 1 & {7} & 16 & 28 & \\tcb{43} 4     & \\tcr{0} & 3 & {6} & 9 & 12 & 15 & \\tcb{18} 5     & \\tcr{3} & {3} & 3 & 3 & 3 & 3 & \\tcb{3} 6     & \\tcr{0} & 0 & 0 & 0 & 0 & 0 & \\tcb{0}   \\hline",
+   "plain": "valP j k 是峰集 {4,6} 的 j 阶前向差分在 k 的值。从插入递推与反射公式求对角线，逐阶恢复，核对 j、k 从 0 到 6 的全部 49 项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_38": {
+   "id": "A4034.claim_38",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Example 1.1, expansion centered at 0",
+   "original": "For example, we expand $p_{\\{4,6\\}}(x)$ in the binomial bases centered at $0$ and $6$ as p_{\\{4,6\\}}(x) & = \\tcr{4} { x \\choose 0 } \\tcr{- 2} {x \\choose 1} + \\tcr{2} { x \\choose 2}  \\tcr{- 2} { x \\choose 3}  + \\tcr{0} {x \\choose 4} + \\tcr{3} {x \\choose 5}+\\tcr{0} {x \\choose 6}",
+   "plain": "逐项代入以 0 为中心的牛顿公式，得到有理多项式恒等式，七项系数依次为 4、−2、2、−2、0、3、0，零项省写。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_39": {
+   "id": "A4034.claim_39",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Example 1.1, expansion centered at 6",
+   "original": "For example, we expand $p_{\\{4,6\\}}(x)$ in the binomial bases centered at $0$ and $6$ as … & \\hspace{-8mm}=  \\tcb{0} { x-6 \\choose 0}  + \\tcb{25} { x-6 \\choose 1}  + \\tcb{50} {x-6 \\choose 2}  + \\tcb{43} { x-6 \\choose 3}  + \\tcb{18}{ x-6 \\choose 4} + \\tcb{3} {x-6 \\choose 5}+\\tcb{0} {x-6 \\choose 6} .",
+   "plain": "逐项代入以 6 为中心的牛顿公式，七项系数为 0、25、50、43、18、3、0，仍为有理多项式恒等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_39",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_40": {
+   "id": "A4034.claim_40",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "Abstract, nonnegativity of binomial-basis coefficients",
+   "original": "recursive formula for $p_S(x)$ involving an alternating sum, and they conjectured that the coefficients of $p_S(x)$ expanded in a binomial coefficient basis centered at $\\max(S)$ are all nonnegative. In this paper we introduce a new recursive formula for $|\\P_S(n)|$ without alternating sums, and we use this recursion to prove that their conjecture is true.",
+   "plain": "以最大峰位为中心的二项基展开，所有阶的系数均非负。包括第零阶及高于次数的零项；另涵盖非法集与空集的常值约定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_41": {
+   "id": "A4034.claim_41",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, printed number of subsets with largest element 20",
+   "original": "Billey, Burdzy, and Sagan proved the positivity conjecture holds when $|S| \\leq 1$, verified it computationally for all $2^m$ subsets containing a largest value $m =\\max(S) =20$, and showed that $p_S(m)=0$ for any set $S$ \\cite[Lemma~15]{BBS13}.",
+   "plain": "按原文中带最大元 20 的子集共有 2^20 个这一直读来核对。它们是 [20] 幂集的真子集，例如空集不满足，故严格少于这个数。若 2^20 只是说枚举 [20] 的整个幂集再筛选，则不矛盾。正性本身已对所有可容许集证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "refute_claim_41",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_43": {
+   "id": "A4034.claim_43",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, Ehrhart polynomial of an integral convex polytope",
+   "original": "For a $d$-dimensional integral convex polytope $P$, recall that $i_P(n)$ is the number of integer points in the $n$-th dilation of $P$.  Ehrhart proved that $i_P(n)$ is a polynomial in $n$ of degree $d$.",
+   "plain": "任意有限非空整点族的实凸包 P，环境维数任意，仿射维数 d 取仿射包方向空间的实维数。对每个非负整数 n，nP 的整点集有限，点数由一个次数恰为 d 的有理多项式给出，包括 n=0 和 d=0。引言引用此定理，未附证明。这里对齐次锥做半开单纯锥分解，由盒内格点的高度构造多项式并验证首项非零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_44": {
+   "id": "A4034.claim_44",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, binomial expansion defining the h*-vector",
+   "original": "For a $d$-dimensional integral convex polytope $P$, recall that $i_P(n)$ is the number of integer points in the $n$-th dilation of $P$.  Ehrhart proved that $i_P(n)$ is a polynomial in $n$ of degree $d$, so classical techniques in generating functions establish that … $i_P(n) = \\sum_{j=0}^d h^*_j \\binom{n+d-j}{d}.$ … The vector $(h^*_0,h^*_1,\\ldots,h^*_d)$ is called the $h^*$-vector of $P$.",
+   "plain": "在仿射维数为 d 的任意整凸多面体上，所有 n≥0 的格点数按原式的二项式基展开。h* 作为实数列只使用 0 到 d 项，逐项验证这 d+1 个系数由计数唯一决定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4034.claim_45": {
+   "id": "A4034.claim_45",
+   "form": "A4034",
+   "paper": "1605.01708",
+   "user": "tianhao2316-beep",
+   "label": "§1, Stanley’s nonnegativity theorem for h*",
+   "original": "$i_P(n) = \\sum_{j=0}^d h^*_j \\binom{n+d-j}{d}.$ The vector $(h^*_0,h^*_1,\\ldots,h^*_d)$ is called the $h^*$-vector of $P$, and a celebrated theorem of Stanley confirms that $h^{*}_j \\geq 0$ for all $j$, \\cite[Theorem 1]{Stanley80}.",
+   "plain": "对任意仿射维数为 d 的整凸多面体以及满足所给展开式的任意实系数向量，每一个 0≤j≤d 都有 h*_j≥0。系数的符号没有放进假设。由齐次锥按高度分层计数给出非负整数表示，再由唯一性对应到原向量。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4034,
+    "at": "2026-12-15T12:13:13Z",
+    "module": "Audit.A4034",
+    "name": "prove_claim_45",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
