@@ -88324,7 +88324,26 @@
     "harness_version": "unknown",
     "effort": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Lemma 1",
+     "Theorem 2",
+     "Lemma 2",
+     "Lemma 3"
+    ],
+    "missing": [
+     "Lemma 1",
+     "Theorem 2",
+     "Lemma 2"
+    ],
+    "main": "Theorem 1",
+    "at": "2026-12-15T06:24:52Z"
+   }
   },
   "A3886": {
    "id": "A3886",
@@ -88389,7 +88408,25 @@
     "harness_version": "unknown",
     "effort": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Lemma 2",
+     "Theorem 3",
+     "Lemma 4",
+     "Lemma 5",
+     "Corollary 6",
+     "Lemma 7",
+     "Corollary 8",
+     "Corollary 9"
+    ],
+    "missing": [],
+    "main": "Theorem 3",
+    "at": "2026-12-15T06:24:52Z"
+   }
   },
   "A3888": {
    "id": "A3888",
@@ -88470,7 +88507,24 @@
     "harness_version": "unknown",
     "effort": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.1",
+     "Theorem 1.3",
+     "Lemma 2.1"
+    ],
+    "missing": [
+     "Theorem 1.1",
+     "Theorem 1.3",
+     "Lemma 2.1"
+    ],
+    "main": "Theorem 1.1",
+    "at": "2026-12-15T06:24:52Z"
+   }
   },
   "A3889": {
    "id": "A3889",
@@ -88574,7 +88628,35 @@
     "harness_signal": "AI_AGENT",
     "harness_confidence": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Proposition 3.1",
+     "Theorem 3.2",
+     "Proposition 3.3",
+     "Theorem 3.4",
+     "Theorem 4.1",
+     "Theorem 4.2",
+     "Lemma 5.1",
+     "Lemma 5.2",
+     "Lemma 5.3",
+     "Lemma 5.4",
+     "Lemma 5.5",
+     "Lemma 5.6",
+     "Lemma 5.7",
+     "Theorem 5.8",
+     "Proposition 5.9",
+     "Proposition 5.10",
+     "Corollary 5.12",
+     "Corollary 5.13"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-15T06:24:52Z"
+   }
   },
   "A3892": {
    "id": "A3892",
@@ -88595,7 +88677,21 @@
     "harness_version": "unknown",
     "effort": "high"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Lemma 1",
+     "Lemma 2",
+     "Theorem 2"
+    ],
+    "missing": [],
+    "main": "Theorem 1",
+    "at": "2026-12-15T06:24:52Z"
+   }
   },
   "A3894": {
    "id": "A3894",
@@ -687901,7 +687997,9 @@
    "ai_equiv": {
     "tries": 2,
     "errors": []
-   }
+   },
+   "judge_tries": 0,
+   "judge_error": "HTTP Error 429: Unknown Error"
   },
   "A3832.claim_3": {
    "id": "A3832.claim_3",
@@ -704767,11 +704865,33 @@
    "label": "Lemma 3 (first inequality)",
    "original": "For any positive integers a ≥ b ≥ 1, it holds that C(a,3)+C(b,3) ≤ C(a+1,3)+C(b-1,3).",
    "plain": "对任意自然数 a ≥ b ≥ 1，C(a,3)+C(b,3) ≤ C(a+1,3)+C(b-1,3)。已附证明：用 choose_succ_succ' 展开两边，化为 (b-1).choose 2 ≤ a.choose 2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3887,
+     "verdict": "ok",
+     "note": "Faithfully captures the first inequality of Lemma 3: \"For any positive integers a ≥ b ≥ 1, it holds that {a \\choose 3}+{b \\choose 3} ≤ {a+1 \\choose 3}+{b-1 \\choose 3}.\" The conditions 1 ≤ b and b ≤ a guarantee that a and b are positive integers and prevent underflow in natural-number subtraction.",
+     "readback": "For all natural numbers a and b, if 1 ≤ b and b ≤ a, then Nat.choose a 3 + Nat.choose b 3 ≤ Nat.choose (a + 1) 3 + Nat.choose (b - 1) 3.",
+     "at": "2026-12-15T06:24:52Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3887,
+    "at": "2026-12-15T06:24:52Z",
+    "module": "Audit.A3887",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -704785,7 +704905,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T06:24:52Z"
   },
   "A3887.claim_2": {
    "id": "A3887.claim_2",
@@ -704795,11 +704916,33 @@
    "label": "Lemma 3 (consequence)",
    "original": "For any positive integers a,b and any positive integer c with max(a,b) ≤ c ≤ a+b, it holds that C(a,3)+C(b,3) ≤ C(c,3)+C(a+b-c,3).",
    "plain": "对正数 a,b,c 且 max a b ≤ c ≤ a+b，C(a,3)+C(b,3) ≤ C(c,3)+C(a+b-c,3)。已附证明：把 k=c-a 或 k=c-b 个单位从较小者搬到较大者，反复用第一条不等式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3887,
+     "verdict": "ok",
+     "note": "Faithfully captures the consequence of Lemma 3: \"Consequently, for any positive integers a,b and any positive integer c with max(a,b) ≤ c ≤ a+b, it holds that {a \\choose 3}+{b \\choose 3} ≤ {c \\choose 3}+{a+b-c \\choose 3}.\" The bound c ≤ a + b ensures no underflow in a + b - c.",
+     "readback": "For all natural numbers a, b, and c, if 0 < a, 0 < b, max a b ≤ c, and c ≤ a + b, then Nat.choose a 3 + Nat.choose b 3 ≤ Nat.choose c 3 + Nat.choose (a + b - c) 3.",
+     "at": "2026-12-15T06:24:52Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3887,
+    "at": "2026-12-15T06:24:52Z",
+    "module": "Audit.A3887",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -704813,7 +704956,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T06:24:52Z"
   },
   "A3887.claim_3": {
    "id": "A3887.claim_3",
@@ -704823,12 +704967,22 @@
    "label": "Theorem 1",
    "original": "For any positive integers n,d ≥ 1, any graph on n vertices with maximum degree d has at most q·C(d+1,3)+C(r,3) triangles, where n=q(d+1)+r, 0 ≤ r ≤ d.",
    "plain": "n 个顶点、最大度 d 的图，三角形数 ≤ (n/(d+1))·C(d+1,3)+C(n%(d+1),3)。三角形用 3-团计数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3887,
+     "verdict": "ok",
+     "note": "Faithfully represents Theorem 1: \"For any positive integers n,d ≥ 1, any graph on n vertices with maximum degree d has at most q{d+1 \\choose 3}+{r \\choose 3} triangles, where n = q(d+1)+r, 0 ≤ r ≤ d.\" In Lean, n / (d + 1) gives q and n % (d + 1) gives r with 0 ≤ r ≤ d.",
+     "readback": "For all positive integers n and d, and every simple graph G on Fin n with decidable adjacency, if every vertex has degree at most d, then the number of 3-cliques in G is at most (n / (d + 1)) * Nat.choose (d + 1) 3 + Nat.choose (n % (d + 1)) 3.",
+     "at": "2026-12-15T06:24:52Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "证明要对 n 归纳并反复调用 Lemma 1（每次删去一个闭邻域）；Lemma 1 又依赖 Lemma 2 的九类诱导子图双射计数，这部分尚未形式化。已试过直接对 triangleFinset 做归纳，但 Mathlib 缺少「删去闭邻域后最大度仍 ≤ d 且三角形数可分解」的可复用引理，卡在内外两层计数上。"
+   "open": "证明要对 n 归纳并反复调用 Lemma 1（每次删去一个闭邻域）；Lemma 1 又依赖 Lemma 2 的九类诱导子图双射计数，这部分尚未形式化。已试过直接对 triangleFinset 做归纳，但 Mathlib 缺少「删去闭邻域后最大度仍 ≤ d 且三角形数可分解」的可复用引理，卡在内外两层计数上。",
+   "frozen_at": "2026-12-15T06:24:52Z"
   },
   "A3886.claim_1": {
    "id": "A3886.claim_1",
@@ -704838,11 +704992,33 @@
    "label": "Lemma 3 (Section 3.1): 1-layer perceptrons are not sufficient",
    "original": "There exist finite multisets X1 != X2 so that for any linear mapping W, sum_{x in X1} ReLU(W x) = sum_{x in X2} ReLU(W x).",
    "plain": "存在两个不同的有限多重集 X1≠X2（取 X1={e,e}, X2={2e}），使得对任意无偏置线性映射 W 与任意输出维数，逐坐标 ReLU 后求和相等：Σ ReLU(Wx) 在 X1 与 X2 上相同。证明用 ReLU(2a)=2ReLU(a)（正齐次性）与 W 的线性性。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3886,
+     "verdict": "ok",
+     "note": "The paper states: 'There exist finite multisets $X_1 \\neq X_2$ so that for any linear mapping $W$, $\\sum_{x \\in X_1} {\\rm ReLU} (Wx) = \\sum_{x \\in X_2} {\\rm ReLU} (Wx)$.' The Lean states exactly this, making the implicit ambient dimension explicit (an existential n > 0) and letting W range over all real-linear maps into every R^m with no bias term, matching the paper (whose proof 'builds on the fact that the bias term is lacking'); Multiset.map followed by .sum correctly implements the sum with multiplicity, coordinatewise. The existential is satisfiable by the paper's own witness X1 = {1,1,1,1,1}, X2 = {2,3} with n = 1, since positive homogeneity of ReLU gives 5·ReLU(W1) = 2·ReLU(W1) + 3·ReLU(W1) for every W and m. One metadata correction only: by the paper's shared theorem counter (Definition 1 is the multiset definition, Lemma 2 the WL upper bound, Theorem 3 the injectivity conditions), this result is printed as Lemma 7 in Section 5.1, not 'Lemma 3 (Section 3.1)' as the translator l",
+     "readback": "There exist a positive natural number n and two distinct finite multisets X1, X2 of vectors in R^n (elements of type Fin n → R) such that for every output dimension m and every real-linear map W : R^n → R^m, the multiset sum (with multiplicity, coordinatewise) of ReLU(W x) over x in X1 equals the same sum over x in X2, where ReLU is applied coordinatewise as max(v i, 0).",
+     "at": "2026-12-15T06:24:52Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3886,
+    "at": "2026-12-15T06:24:52Z",
+    "module": "Audit.A3886",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -704856,7 +705032,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T06:24:52Z"
   },
   "A3888.claim_1": {
    "id": "A3888.claim_1",
@@ -704866,11 +705043,33 @@
    "label": "Lemma 2.1 (i) (Scaling)",
    "original": "Let $(s_0,\\dots,s_n)$ be an attainable tuple. (Scaling) For any real $\\lambda$, $(s_0, \\lambda s_1, \\dots, \\lambda^n s_n)$ is attainable.",
    "plain": "设 (s_0,...,s_n) 是可及元组，即存在实数 y_1,...,y_n 使 s_k 等于归一化初等对称均值 s_k(y)；对任意实数 lam，新元组 (s_0, lam*s_1, ..., lam^n*s_n) 仍可及。按论文定义把可及性写成存在 witnesses y，缩放后取 lam*y_i，并用初等对称均值的齐次性证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3888,
+     "verdict": "ok",
+     "note": "The paper states: \"(i) (Scaling) For any real $\\lambda$, $(s_0, \\lambda s_1, \\dots, \\lambda^n s_n)$ is attainable.\" The Lean universally quantifies n, the attainable tuple s, and λ : ℝ (no sign or nonvanishing restriction, as printed), and produces exactly the tuple λ^k s_k, with the k = 0 slot preserved because λ^0 = 1 even for λ = 0 (which correctly yields (1,0,…,0), attainable from y = 0). The definition of attainable via existence of real y and esymmMean = (choose n k)⁻¹ · sum over k-subsets matches the paper's normalization, and the hypothesis is satisfiable (e.g. y ≡ 1 gives (1,…,1)); the out-of-range k > n case never arises since indices are Fin (n+1), so no 0⁻¹ or truncated-subtraction junk is used.",
+     "readback": "For every natural number n and every real (n+1)-tuple s : Fin (n+1) → ℝ that is attainable (i.e. there is y : Fin n → ℝ with s k = (choose n k)⁻¹ · Σ over k-element subsets of the products of the y_i for all k ≤ n), and for every real λ, the rescaled tuple k ↦ λ^k · s k is again attainable; in particular the k = 0 entry is unchanged since λ^0 = 1.",
+     "at": "2026-12-15T06:24:52Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3888,
+    "at": "2026-12-15T06:24:52Z",
+    "module": "Audit.A3888",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -704884,7 +705083,8 @@
      "harness_version": "unknown",
      "effort": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T06:24:52Z"
   },
   "A3889.claim_1": {
    "id": "A3889.claim_1",
@@ -704894,8 +705094,17 @@
    "label": "Proposition 3.1",
    "original": "A mixed graph D and its converse D^T are H-cospectral.",
    "plain": "mixed graph 用 Hermitian 邻接矩阵 H(D) 编码（Hᴴ=H）；converse Dᵀ 是弧全部反向，对应 H(Dᵀ)=H(D)ᵀ。H-同谱按特征多项式相等表达。证明用 Mathlib 的 Matrix.charpoly_transpose：转置不改变特征多项式。张量元素取自 {0,±1,±i} 的限制不影响该谱结论。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3889,
+     "verdict": "problem",
+     "note": "The paper states: \"A mixed graph $D$ and its converse $D^T$ are $H$-cospectral.\", under the global convention \"In this paper, we restrict our attention to \\emph{simple} mixed graphs without digons\" and with H-entries in {0,1,i,-i} and zero diagonal. In the Lean, `MixedGraph n` is nothing but an arbitrary Hermitian complex matrix (entries such as 2, π, or a nonzero real diagonal are allowed), so the proposition actually asserts a general linear-algebra fact about all Hermitian matrices, a strictly larger class than the paper's mixed graphs; the mixed-graph notion is not encoded at all. The remaining parts are faithful: `converse` is the transpose, matching H(D^T)=H(D)^T, and equality of characteristic polynomials is equivalent to equality of eigenvalue multisets for Hermitian matrices, so 'H-cospectral' is correctly rendered.",
+     "readback": "For every natural number n and every n×n complex matrix D bundled with a proof that it is Hermitian (Dᴴ = D), the characteristic polynomial of D equals the characteristic polynomial of D.transpose (the 'converse'); i.e. every Hermitian complex matrix has the same characteristic polynomial as its transpose, with no restriction on the entries or on the diagonal.",
+     "at": "2026-12-15T06:24:52Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -704914,7 +705123,8 @@
      "harness_signal": "AI_AGENT",
      "harness_confidence": "high"
     }
-   }
+   },
+   "notified": "2026-12-15T06:24:52Z"
   },
   "A3889.claim_2": {
    "id": "A3889.claim_2",
@@ -704924,11 +705134,35 @@
    "label": "Lemma 5.4",
    "original": "For x,y,z in {0,±i}, let H(x,y,z) be the given 4x4 matrix. The rank of H is equal to 2 if and only if either x=y=z=0, or one of x,y,z is 0, another i and the remaining -i.",
    "plain": "把 x,y,z 取值编码为 Fin 3（0、i、-i）。先证明一般事实：该 4×4 矩阵秩为 2 当且仅当 x+y+z=0（用 mulVecLin 的核维数：s=0 时核由两个自由参数给出，s≠0 时核为零）。再对 27 种取值逐一验证 s=0 等价于全 0 或 {0,i,-i} 各一个。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3889,
+     "verdict": "ok",
+     "note": "Paper: \"The rank of $H$ is equal to $2$ if and only if either $x=y=z=0$, or one of $x,y,z$ is equal to $0$, another one to $i$ and the remaining one to $-i$.\" The Lean matrix H4 reproduces the printed array entry for entry, including the signs -y, -x, -z in positions (2,4), (3,2), (4,3); tv is surjective onto {0,±i}, so quantifying over Fin 3 triples covers exactly the paper's domain {0,±i}^3. The right-hand side lists all six permutations of (0,i,-i) plus the all-zero case, which is precisely the printed condition, and Matrix.rank over ℂ is the intended rank; no division, subtraction or sInf defaults are involved.",
+     "readback": "For all indices a,b,c in Fin 3, whose associated values tv a, tv b, tv c run over {0, i, -i} (0↦0, 1↦i, 2↦-i), the rank over ℂ of the 4×4 matrix [[0,1,1,1],[1,0,x,-y],[1,-x,0,z],[1,y,-z,0]] with x=tv a, y=tv b, z=tv c equals 2 if and only if x=y=z=0, or (x,y,z) is one of the six permutations of (0, i, -i) (exactly one entry 0, one i, one -i).",
+     "at": "2026-12-15T06:24:52Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3889,
+    "at": "2026-12-15T06:24:52Z",
+    "module": "Audit.A3889",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "Zinczinc67",
@@ -704944,7 +705178,8 @@
      "harness_signal": "AI_AGENT",
      "harness_confidence": "high"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T06:24:52Z"
   },
   "A3892.claim_1": {
    "id": "A3892.claim_1",
@@ -704954,11 +705189,21 @@
    "label": "Theorem 1",
    "original": "Theorem 1. (Upper bound on the response time at a FIFO system) Consider a FIFO system as in Section II, i.e., one that offers a rate-latency service curve with parameters (R,T), and where, as soon as a packet starts to be transmitted, it is transmitted at a constant rate c >= R. Assume that the total input is packetized and has an arrival curve alpha. For a packet of length l, the response time is upper bounded by: delta_l = delta - l*(1/R - 1/c), where delta is the network calculus bound, given in Eq. (1).",
    "plain": "对任意一个忠实于第 II 节的 FIFO 系统（结构 FIFOsysExt）：提供参数 R、T 的 rate-latency 服务曲线 beta(t)=max(0,R(t-T))，线路速率 c>=R，包一旦被选中就以恒定速率 c 无抢占传输完（D_n=Q_n+l_n/c）；包按到达顺序编号（A_n<=A_{n+1}，即 hAmono），FIFO 意味着 Q_n<=Q_{n+1}（即 hQmono）；输入是包化的（hIpacket：对任意 s，取最小的 m 使 s<=A_m，此时更早到达的包到达时间都 <s 且 I(s) 恰为这些包长之和），且有到达曲线 alpha（单调凹表示，hmaxplus 为论文式(5) 的 max-plus 表示）。对任意包 n：响应时间 D_n-A_n（作为 EReal）不超过 delta - l_n*(1/R-1/c)，其中 delta=T+sup_{t>=0}(alpha(t)/R - t) 用 EReal 上确界表示，容纳无穷情形。此处按印刷版 Theorem 1 陈述，不附加超出原文的假设。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3892,
+     "verdict": "ok",
+     "note": "The paper says \"For a packet of length $l$, the response time is upper bounded by: $\\Delta_l= \\Delta- l (\\frac{1}{R} - \\frac{1}{c} )$\" with \"$\\Delta = T+ \\sup_{t\\geq 0}\\{ \\frac{\\alpha(t)}{R}-t \\}$\"; the Lean term Δ + (l n/c − l n/R) is exactly this, with the correct sign and with l = l n the length of the packet of interest. The 0-based Lean indices are consistently shifted (hO, hIpacket, hmaxplus all match Eq. (8) and O(Q_n)=Σ_{i<n} l_i after the shift), c≥R and R,c>0 are present so no division by zero occurs, and EReal lets Δ=∞ be covered as the paper's parenthetical remark allows. The hypotheses are inhabited (e.g. c=R=1, T=0, l k=1, A k=Q k=k, alpha t=1+t), so the claim is not vacuous.",
+     "readback": "For every model system S (transmission rate c>0, service rate R>0 with R≤c, latency T, strictly positive packet lengths l k, nonnegative nondecreasing arrival times A and start-of-transmission times Q, O(Q n)=l 0+…+l (n−1), the rate–latency service-curve property, packetized input, plus a nondecreasing alpha obeying the max-plus arrival constraint Σ_{k=m}^{n−1} l k + l n ≤ alpha⁺(A n − A m) for all m ≤ n) and for every packet index n, the response time D n − A n, taken in EReal, is at most Δ + (l n/c − l n/R), where Δ = T + sup_{t≥0}(alpha t / R − t).",
+     "at": "2026-12-15T06:24:52Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T06:24:52Z"
   },
   "A3892.claim_2": {
    "id": "A3892.claim_2",
@@ -704968,11 +705213,21 @@
    "label": "Lemma 1",
    "original": "Lemma 1. If a FIFO system has (i) beta as a service curve, and (ii) packetized input, then for every packet n, there exists a packet index m <= n such that, beta(Q_n - A_m) <= sum_{k=m}^{n-1} l_k, where l_k is the length of the kth packet.",
    "plain": "对任意提供 beta(t)=max(0,R(t-T)) 服务曲线、且输入包化的 FIFO 系统（结构 FIFOsys，含第 II 节全部约定：包按到达顺序编号 A_n<=A_{n+1}（hAmono）、FIFO 顺序 Q_n<=Q_{n+1}（hQmono）、Q_n 非负、I(s) 由最小索引刻画），对每个包 n，存在包下标 m<=n 使 beta(Q_n-A_m) <= sum_{k=m}^{n-1} l_k。Q_n 是包 n 被选中传输的时刻，A_m 是包 m 的到达时刻，l_k 是第 k 个包长度。此处 m 是论文证明中取满足 s<=A_m 的最小包索引，I(s)=sum_{k<m} l_k；0-based 计数下 sum_{k=m}^{n-1} 记为 Finset.Ico m n 求和。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3892,
+     "verdict": "ok",
+     "note": "Printed: \"for every packet $n$, there exists a packet index $m \\leq n $ such that, $\\beta(Q_n - A_m) \\leq \\sum_{k = m}^{n-1} l_{k}$\". Finset.Ico m n is exactly {m,…,n−1}, the bound m ≤ n is non-strict as printed, and the empty-sum-equals-0 convention used in the proof is automatic for Finset sums. beta is the printed rate–latency curve max(0,R(t−T)); the service-curve and packetized-input hypotheses (i),(ii) are fields hserv and hIpacket, and the structure is inhabited, so nothing is vacuous.",
+     "readback": "For every FIFO system S of the model (service curve beta R T, packetized input, FIFO order, O(Q n) equal to the bits of the preceding packets) and every packet index n, there exists an index m with m ≤ n such that max(0, R·(Q n − A m − T)) ≤ Σ_{k=m}^{n−1} l k, the sum being empty (0) when m = n.",
+     "at": "2026-12-15T06:24:52Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T06:24:52Z"
   },
   "A3892.claim_3": {
    "id": "A3892.claim_3",
@@ -704982,11 +705237,21 @@
    "label": "Lemma 2",
    "original": "Lemma 2. If f(.) is a wide-sense increasing function and f+(.) is its right-limit, then for any R > 0: sup_{t>=0}(f+(t) - R*t) = sup_{t>=0}(f(t) - R*t).",
    "plain": "对任意单调不减（wide-sense increasing）函数 f 与 R>0，记 f+(t)=inf_{s>t} f(s) 为 f 的右极限，则 sup_{t>=0}(f+(t)-R*t) = sup_{t>=0}(f(t)-R*t)。上确界用 EReal（允许无穷）。right-limit 在 Lean 里定义为 sInf (f '' Ioi t)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3892,
+     "verdict": "ok",
+     "note": "Printed: \"If $f(.)$ is a wide-sense increasing function and $f^+(.)$ is its right-limit, then for any $R>0$: $\\sup_{t \\geq 0}(f^+(t)-Rt) = \\sup_{t \\geq 0}(f(t)-Rt)$.\" Monotone f is wide-sense increasing, and for such f the right limit is indeed inf_{s>t} f(s) = sInf (f '' Ioi t); the image is nonempty and bounded below by f t, so the sInf ∅ / unbounded-below junk value cannot occur. The sup index type {t // 0 ≤ t} is nonempty, R>0 is strict as printed, and EReal correctly accommodates an infinite supremum.",
+     "readback": "For every nondecreasing function f : ℝ → ℝ and every real R with R > 0, the supremum over t ≥ 0 of (inf_{s>t} f(s) − R·t) equals the supremum over t ≥ 0 of (f(t) − R·t), both suprema being taken in EReal so that the value +∞ is allowed.",
+     "at": "2026-12-15T06:24:52Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null
+   "result": null,
+   "frozen_at": "2026-12-15T06:24:52Z"
   },
   "A3894.claim_1": {
    "id": "A3894.claim_1",
