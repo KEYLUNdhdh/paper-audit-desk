@@ -349097,13 +349097,42 @@
     }
    },
    "frozen_at": "2026-12-13T13:56:49Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "In equation (2.4), the second line inserts an extraneous factor \\(\\frac1\\lambda-s-1\\) beside \\(\\Gamma(\\frac1\\lambda-s)\\). This contradicts the first line, since the second line should contain \\(\\Gamma(\\frac1\\lambda-s-1)\\), not that factor times \\(\\Gamma(\\frac1\\lambda-s)\\); deleting the factor restores the correct difference formula. The error occurs in an intermediate calculation supporting Theorem 2.2, whose stated difference equation is correct and unaffected, as are the paper's main contributions.",
+      "provider": "step",
+      "model": "step-5"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "lambda = 1/4, s = 1, 1/lambda = 4\nGamma_lambda(s+1) = Gamma_lambda(2) = 8/3\nmiddle expression in printed (2.17) = 16/3\nratio middle / Gamma_lambda(s+1) = 2 (= 1/lambda-s-1 = 2)\nThe two exact rational values differ, so the printed equality fails at this instance.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nimport math\n\n# Paper (2.16)-(2.17), second line of (2.17):\n# Gamma_lambda(s) = lambda^(-s) * Gamma(s) * Gamma(1/lambda - s) / Gamma(1/lambda)\n# Printed claim:\n# Gamma_lambda(s+1)\n#   = s*lambda^(-s) / (lambda*(1/lambda-s-1))\n#     * Gamma(s)*(1/lambda-s-1)*Gamma(1/lambda-s)/Gamma(1/lambda)\n#\n# Counterexample instance from the Lean refutation of claim_7:\nlam = Fraction(1, 4)   # lambda\ns = Fraction(1, 1)     # s\ninv_lam = 1 / lam      # 1/lambda = 4\n\ndef gamma_int(n: int) -> Fraction:\n    \"\"\"Gamma(n) = (n-1)! for positive integer n, exactly.\"\"\"\n    assert n > 0 and Fraction(n) == n\n    return Fraction(math.factorial(n - 1), 1)\n\ndef gamma_lambda(z: Fraction) -> Fraction:\n    \"\"\"Degenerate gamma by (2.16); here all Gamma arguments are positive integers.\"\"\"\n    assert z == int(z) and inv_lam - z == int(inv_lam - z)\n    return lam ** (-int(z)) * gamma_int(int(z)) * gamma_int(int(inv_lam - z)) / gamma_int(int(inv_lam))\n\n# Left-hand side: Gamma_lambda(s+1) = Gamma_lambda(2)\nlhs = gamma_lambda(s + 1)\n\n# Right-hand side: exactly the printed second line of (2.17), the middleLine expression.\nassert inv_lam - s - 1 == int(inv_lam - s - 1)\nrhs = (s * lam ** (-int(s)) / (lam * (inv_lam - s - 1))\n       * gamma_int(int(s)) * (inv_lam - s - 1) * gamma_int(int(inv_lam - s))\n       / gamma_int(int(inv_lam)))\n\nprint(f\"lambda = {lam}, s = {s}, 1/lambda = {inv_lam}\")\nprint(f\"Gamma_lambda(s+1) = Gamma_lambda(2) = {lhs}\")\nprint(f\"middle expression in printed (2.17) = {rhs}\")\nprint(f\"ratio middle / Gamma_lambda(s+1) = {rhs / lhs} (= 1/lambda-s-1 = {inv_lam - s - 1})\")\nprint(\"The two exact rational values differ, so the printed equality fails at this instance.\")\nprint(\"CONFIRMED\" if lhs != rhs else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:53:34Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:53:34Z"
    }
   },
   "A3268.claim_8": {
@@ -709896,7 +709925,7 @@
     "tries": 1
    },
    "frozen_at": "2026-12-15T03:40:27Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -709904,6 +709933,35 @@
    "ai_equiv": {
     "tries": 3,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The error is in the unproved Concluding remark that strongly regular graphs satisfy condition (ii) of Theorem 3. For an SRG, the common-neighbour assertion is true, but the discriminant expression equals l(n−1), rather than being strictly greater; the boundary case C₅ with (k,l)=(0,1) is refuted in the formalisation. This is a single inequality-symbol slip, and the main theorem is unaffected: its equality characterization correctly uses ≤ in (i) and > in (ii), so the boundary SRGs are covered by (i).",
+      "provider": "step",
+      "model": "step-5"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Graph: cycle C5 on vertices 0,1,2,3,4\nn=5, degrees=[2, 2, 2, 2, 2], Delta=2\nConnected: True\nd-regular with d=2: True\nStrongly regular with k=0 (adjacent pairs) and l=1 (non-adjacent pairs): True\nCommon-neighbour counts:\n  - 0 1 1 0\n  0 - 0 1 1\n  1 0 - 0 1\n  1 1 0 - 0\n  0 1 1 0 -\ncoeffA = k+1-l = 0\nLeft side  Delta^2 - Delta*(k-l+1) = 2^2 - 2*(0) = 4\nRight side l*(n-1) = 1*(5-1) = 4\nPrinted condition (ii) requires left > right: 4 > 4 is False\nThe two sides are equal, so the strict inequality required by (ii) fails,\nalthough C5 is a connected strongly regular graph satisfying the\ncommon-neighbour condition in (ii) with k=0, l=1.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom collections import deque\n\n# Counterexample from the Lean refutation: the 5-cycle C5,\n# with strongly regular parameters n=5, d=2, k=0, l=1.\nn = 5\nd_param = 2\nk = 0\nl = 1\n\n# Vertices 0,1,2,3,4; edges of the cycle C5.\nadj = [set() for _ in range(n)]\nfor i in range(n):\n    j = (i + 1) % n\n    adj[i].add(j)\n    adj[j].add(i)\n\ndegrees = [len(adj[i]) for i in range(n)]\nDelta = max(degrees)\n\ndef common_neighbors(i, j):\n    return len(adj[i] & adj[j])\n\n# Connectedness by BFS from vertex 0.\nseen = {0}\nq = deque([0])\nwhile q:\n    u = q.popleft()\n    for v in adj[u]:\n        if v not in seen:\n            seen.add(v)\n            q.append(v)\nconnected = (seen == set(range(n)))\n\n# Verify that C5 is strongly regular with parameters (n,d,k,l)=(5,2,0,1):\n# d-regular, adjacent distinct vertices have k common neighbours,\n# non-adjacent distinct vertices have l common neighbours.\nis_regular = all(deg == d_param for deg in degrees)\nsrg_ok = True\nfor i in range(n):\n    for j in range(n):\n        if i == j:\n            continue\n        expected = k if j in adj[i] else l\n        if common_neighbors(i, j) != expected:\n            srg_ok = False\n\n# Both sides of the printed inequality in condition (ii), exactly:\n#   Delta^2 - Delta*(k-l+1) > l*(n-1)\ncoeffA = Fraction(k + 1 - l, 1)          # k-l+1\ncoeffB = Fraction((n - 1) * l, 1)        # l*(n-1)\nlhs = Fraction(Delta * Delta, 1) - Fraction(Delta, 1) * coeffA\nrhs = coeffB\ninequality_holds = lhs > rhs\n\nprint(\"Graph: cycle C5 on vertices 0,1,2,3,4\")\nprint(f\"n={n}, degrees={degrees}, Delta={Delta}\")\nprint(f\"Connected: {connected}\")\nprint(f\"d-regular with d={d_param}: {is_regular}\")\nprint(f\"Strongly regular with k={k} (adjacent pairs) and l={l} (non-adjacent pairs): {srg_ok}\")\nprint(f\"Common-neighbour counts:\")\nfor i in range(n):\n    row = []\n    for j in range(n):\n        row.append(\"-\" if i == j else str(common_neighbors(i, j)))\n    print(\"  \" + \" \".join(row))\nprint(f\"coeffA = k+1-l = {coeffA}\")\nprint(f\"Left side  Delta^2 - Delta*(k-l+1) = {Delta}^2 - {Delta}*({coeffA}) = {lhs}\")\nprint(f\"Right side l*(n-1) = {l}*({n}-1) = {rhs}\")\nprint(f\"Printed condition (ii) requires left > right: {lhs} > {rhs} is {inequality_holds}\")\nprint(\"The two sides are equal, so the strict inequality required by (ii) fails,\")\nprint(\"although C5 is a connected strongly regular graph satisfying the\")\nprint(\"common-neighbour condition in (ii) with k=0, l=1.\")\n\nif connected and is_regular and srg_ok and k <= l and not inequality_holds:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:53:34Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:53:34Z"
    }
   },
   "A3835.claim_53": {
@@ -726652,7 +726710,7 @@
     }
    },
    "frozen_at": "2026-12-15T05:56:34Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 2,
     "errors": [
@@ -726662,6 +726720,35 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Theorem 2 states the radius as sqrt(n(m-n)/n), whereas the projection-matrix calculation and the paper's subsequent description in Figure 15 give the correct value sqrt(n(m-n)/m). The Lean counterexample uses m=2, n=1 and the projection diag(1,0), for which the squared detraced norm is 1/2, not 1. Thus the main theorem is misstated only by a denominator slip; the intended isometric embedding and the paper's main packing results survive unchanged.",
+      "provider": "step",
+      "model": "step-5"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "m=2, n=1, P=Q=diag(1,0)\nbar(P) = P - (n/m)I = [[Fraction(1, 2), Fraction(0, 1)], [Fraction(0, 1), Fraction(-1, 2)]]\nactual ||bar(P)||^2 = 1/2\nprinted radius^2 = n(m-n)/n = 1\nThe two exact values differ, so the printed radius fails on this instance.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Theorem 2 instance from the Lean refutation: m=2, n=1,\n# P = Q = diag(1,0), the projection matrix of a 1-plane in R^2.\nm, n = 2, 1\nP = [[Fraction(1), Fraction(0)],\n     [Fraction(0), Fraction(0)]]\nQ = [[Fraction(1), Fraction(0)],\n     [Fraction(0), Fraction(0)]]\n\ndef transpose(A):\n    return [list(row) for row in zip(*A)]\n\ndef mul(A, B):\n    return [[sum(A[i][k] * B[k][j] for k in range(m)) for j in range(m)]\n            for i in range(m)]\n\ndef trace(A):\n    return sum(A[i][i] for i in range(m))\n\ndef detraced(A):\n    # bar(P) = P - (n/m) I\n    c = Fraction(n, m)\n    return [[A[i][j] - (c if i == j else Fraction(0)) for j in range(m)]\n            for i in range(m)]\n\ndef frob_sq(A):\n    return sum(A[i][j] * A[i][j] for i in range(m) for j in range(m))\n\n# Hypotheses in the printed statement: symmetric idempotent, trace n.\nfor name, A in ((\"P\", P), (\"Q\", Q)):\n    assert transpose(A) == A, f\"{name} is not symmetric\"\n    assert mul(A, A) == A, f\"{name} is not idempotent\"\n    assert trace(A) == n, f\"{name} does not have trace n\"\n\n# Printed Theorem 2 claims embedding on a sphere of radius\n# sqrt(n(m-n)/n), i.e. ||bar(P)||^2 should equal n(m-n)/n.\nactual_sq = frob_sq(detraced(P))\nclaimed_sq = Fraction(n * (m - n), n)\n\nprint(f\"m={m}, n={n}, P=Q=diag(1,0)\")\nprint(f\"bar(P) = P - (n/m)I = {detraced(P)}\")\nprint(f\"actual ||bar(P)||^2 = {actual_sq}\")\nprint(f\"printed radius^2 = n(m-n)/n = {claimed_sq}\")\nprint(\"The two exact values differ, so the printed radius fails on this instance.\")\nprint(\"CONFIRMED\" if actual_sq != claimed_sq else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:53:34Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:53:34Z"
    }
   },
   "A3882.claim_2": {
