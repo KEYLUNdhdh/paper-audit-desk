@@ -13,10 +13,12 @@
 模型走 OpenAI 兼容的 chat/completions 接口：
 - 判断类主模型（review / judge / differ / main / cover / appeal / misformal / screen）：优先 Step（若可用），
   无 Step 或 402 时用百炼强模型（STRONG_MODEL，默认 qwen4-max，复用 BACKUP_API_KEY）；
-- 免费池（OpenRouter FREE_API_KEY、OpenCode OPENCODE_API_KEY、Meta Model API META_API_KEY）：轮询分摊，
-  用于第二票交叉判断（judge / differ / confirmed misformal 严格要求两家不同模型，绝不回退到同家族）与先试活；
+- 免费池（OpenRouter FREE_API_KEY）：用于第二票交叉判断（judge / differ / confirmed misformal 严格要求两家不同模型，
+  绝不回退到同家族）与先试活；
 - 试错类保底（second / equiv / hunt / recompute，结果由 Lean 内核或 Python 沙箱核对）：百炼轻量模型（BACKUP_MODEL，默认 qwen3.8-flash）。
-- 可选第二家强模型（PEER_MODEL=glm-5.4 可直接复用 BACKUP_API_KEY，或单独配 PEER_API_KEY）：独立于 Qwen 家族，免费池限流/停服后可无缝顶上第二票。
+- 第二家强模型（百炼上的 PEER_MODEL，默认 glm-5.4，复用 BACKUP_API_KEY）：独立于 Qwen 家族，免费池限流/停服后顶上第二票。
+  2026-12-15 删掉了总失败的渠道：OpenCode（失败 8536 次、成功 706 次）、没配过密钥的 Meta Model API、
+  撞了花费上限的 Google AI Studio（原来单独配 PEER_API_KEY 接在 peer 上），以及和 peer 同一个模型的 peer_alt。
 Lean 和 Python 都用 LEAN_SANDBOX 前缀（单独的系统用户、断网、环境里没有密钥）运行。
 """
 import copy, gzip, io, json, os, random, re, shlex, subprocess, sys, tarfile, tempfile, threading, time, urllib.error, urllib.request
@@ -52,18 +54,13 @@ PROVIDERS = dict(
     strong=('BACKUP_API_KEY', 'BACKUP_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'STRONG_MODEL', 'qwen4-max'),
     # 免费池（多渠道轮询 + 限流/出错即时切换）：没配对应密钥的直接跳过
     free=('FREE_API_KEY', 'FREE_BASE_URL', 'https://openrouter.ai/api/v1', 'FREE_MODEL', 'meta/muse-ember-1.1:free'),
-    opencode=('OPENCODE_API_KEY', 'OPENCODE_BASE_URL', 'https://opencode.ai/zen/v1', 'OPENCODE_MODEL', 'muse-ember-1.1-free'),
-    meta=('META_API_KEY', 'META_BASE_URL', 'https://api.meta.ai/v1', 'META_MODEL', 'muse-ember-1.1'),
-    # 可选第二家强模型：配了 PEER_API_KEY，或配了 PEER_MODEL 且有 BACKUP_API_KEY（复用百炼 Key，如 glm-5.4，与 Qwen 不同开发方）时启用
-    peer=('PEER_API_KEY', 'PEER_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'PEER_MODEL', 'glm-5.4'),
-    # 第二家强模型的兜底：百炼上的 glm-5.4（智谱，和 Qwen、muse 都不是一家），复用 BACKUP_API_KEY。
-    # peer 换成别家（如 Gemini）后撞了花费上限、Step 额度也用完时，定性的第二票、第三票还有独立的一家可用，不至于整批卡住
-    peer_alt=('BACKUP_API_KEY', 'BACKUP_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'PEER_ALT_MODEL', 'glm-5.4'),
+    # 第二家强模型：百炼上的 glm-5.4（智谱，和 Qwen、muse 都不是一家），复用 BACKUP_API_KEY
+    peer=('BACKUP_API_KEY', 'BACKUP_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'PEER_MODEL', 'glm-5.4'),
     # 试错类轻量模型（百炼，默认 qwen3.8-flash；配成 MiniMax 等其他模型时，限流会自动秒切 backup_alt）
     backup=('BACKUP_API_KEY', 'BACKUP_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'BACKUP_MODEL', 'qwen3.8-flash'),
     backup_alt=('BACKUP_API_KEY', 'BACKUP_BASE_URL', 'https://dashscope.aliyuncs.com/compatible-mode/v1', 'BACKUP_FALLBACK_MODEL', 'qwen3.8-flash'),
 )
-FREE_PROVIDERS = ('free', 'opencode', 'meta')
+FREE_PROVIDERS = ('free',)
 # 按活的类型分档：判断类高推理、长超时；试错类有内核/沙箱兜底，低推理、短超时、快切提吞吐
 PROFILES = dict(
     judge=dict(effort='high', timeout=480),
@@ -76,12 +73,9 @@ PROFILES = dict(
 PROVIDER_CONCURRENCY = dict(
     strong=3,
     peer=3,
-    peer_alt=3,
     backup=8,
     backup_alt=8,
     free=4,
-    opencode=4,
-    meta=4,
     step=4,
 )
 # 只有 HTTP 402 或明确的余额不足/欠费文案才整轮熔断；429 先按状态码走冷却，哪怕文案带 quota 字样也不熔断（花费上限除外，见 SPEND_CAP_BODY）
@@ -159,10 +153,6 @@ def _provider_auth(provider):
     key_env, base_env, base_default, model_env, _ = PROVIDERS[provider]
     api_key = os.environ.get(key_env)
     base_url = os.environ.get(base_env) or base_default
-    # peer 在没单独配 PEER_API_KEY 时，只要显式指定了 PEER_MODEL（如百炼上的 glm-5.4）就可复用 BACKUP_API_KEY
-    if not api_key and provider == 'peer' and os.environ.get(model_env) and os.environ.get('BACKUP_API_KEY'):
-        api_key = os.environ['BACKUP_API_KEY']
-        base_url = os.environ.get(base_env) or os.environ.get('BACKUP_BASE_URL') or base_default
     return api_key, base_url
 
 
@@ -196,7 +186,7 @@ def model_family(provider, model=None):
 
 
 def _free_rotation():
-    """已配置的免费渠道，每次调用轮转起点，把并发均摊到 OpenRouter / OpenCode / Meta。"""
+    """已配置的免费渠道，每次调用轮转起点，现在只剩 OpenRouter 一个。"""
     global _RR
     avail = [p for p in FREE_PROVIDERS if configured(p)]
     if len(avail) <= 1:
@@ -409,7 +399,7 @@ def review_llm(prompt):
 
 
 def free_llm(prompt, effort=None, profile='judge'):
-    """判断类另一家模型：优先免费池（OpenRouter / OpenCode / Meta 轮询），再可选第二家强模型、百炼强模型、Step；不用 flash。"""
+    """判断类另一家模型：优先免费池（OpenRouter），再第二家强模型、百炼强模型、Step；不用 flash。"""
     order = _free_rotation() + ([p for p in ('peer', 'strong', 'step') if configured(p)] or ['step'])
     return _call_order(order, prompt, effort=effort, profile=profile)
 
@@ -427,7 +417,7 @@ def second_opinion(prompt, exclude=None, effort=None, profile='judge'):
     exs = [e for e in (exclude if isinstance(exclude, list) else [exclude]) if (e or {}).get('provider')]
     ex_ps = {e['provider'] for e in exs}
     ex_fams = {model_family(e['provider'], e.get('model')) for e in exs}
-    raw = _free_rotation() + [p for p in ('peer', 'peer_alt', 'step', 'strong') if configured(p)]
+    raw = _free_rotation() + [p for p in ('peer', 'step', 'strong') if configured(p)]
     cands = [p for p in raw if p not in ex_ps and model_family(p) not in ex_fams]
     who = '、'.join(f'{e["provider"]}/{e["model"]}' if e.get('model') else e['provider'] for e in exs) or '?'
     msg = f'缺少第二家独立模型渠道（前面的票用了 {who}），留到下一轮重试'
@@ -648,7 +638,8 @@ def review_prompt(f, claims, fetch=None, prefix='', s=None):
         checklist=', '.join(f'"{k}": true or false' for k in lean_desk.CHECKLIST), claims=', '.join(names),
         items='\n'.join(f'- {k}: {v}' for k, v in lean_desk.CHECKLIST.items()), pid=f['paper'], version=f['version'],
         labels='; '.join(f'{n} = {c["label"]}' for n, c in zip(names, claims)), lean=lean,
-        paper=_prune_paper(paper_source(f['paper'], f['version'], fetch)))
+        # 审写法要看陈述、定义和正文里的常设条件（「本节总假设 p 是奇素数」），不看证明：只折叠证明，正文叙述全留
+        paper=_prune_paper(paper_source(f['paper'], f['version'], fetch), drop_proofs=True))
 
 
 COVER_PROMPT = """You count the results of an arXiv paper for a paper-audit desk. Someone formalised some results of this paper in
@@ -692,7 +683,7 @@ def cover(s, fid, fetch=None, ask=None):
     reply = ask_json(ask or llm, COVER_PROMPT.format(
         all_labels='; '.join(str(c['label']) for c in claims) or 'none',
         skipped='; '.join(f'{k.get("label")} (reason: {str(k.get("why") or "")[:300]})' for k in f.get('skipped') or []) or 'none',
-        lean=lean, pid=f['paper'], version=f['version'], paper=_prune_paper(paper_source(f['paper'], f['version'], fetch))))
+        lean=lean, pid=f['paper'], version=f['version'], paper=_prune_paper(paper_source(f['paper'], f['version'], fetch), drop_proofs=True)))
     results = [str(x)[:80] for x in reply.get('results') or [] if str(x).strip()][:300]
     res = dict(kind='cover', form=fid)
     if results:
@@ -728,7 +719,7 @@ def main_theorem(s, fid, fetch=None, ask=None):
     f = s['forms'][fid]
     results = (f.get('coverage') or {}).get('results') or []
     reply = ask_json(ask or llm, MAIN_PROMPT.format(results='; '.join(results), pid=f['paper'], version=f['version'],
-                                                    paper=_prune_paper(paper_source(f['paper'], f['version'], fetch))))
+                                                    paper=_prune_paper(paper_source(f['paper'], f['version'], fetch), drop_proofs=True)))
     return dict(kind='main', form=fid, main=main_of(results, reply.get('main')))
 
 
@@ -1187,7 +1178,7 @@ def chain(ask):
 def equiv_chain(ask, retry_round=0):
     """等价证明专用模型链（Lean 4 证明由内核严格核对，既需要推理能力又要分散限流）：
     - 首轮（retry_round == 0，包含新写完第二版和 tries==0 首次试等价）：先分散到高速低价/免费多渠道
-      （MiniMax + qwen3.8-flash + OpenRouter/OpenCode/Meta，5 路分摊不挤占强模型），不行立刻升级到强模型（qwen4-max / glm-5.4 1:1 分摊）；
+      （MiniMax + qwen3.8-flash + OpenRouter，分摊不挤占强模型），不行立刻升级到强模型（qwen4-max / glm-5.4 1:1 分摊）；
     - 复试（retry_round >= 1，高速模型已试过未过）：优先强模型 1:1 轮询（受单渠道并发闸门保护），
       强模型满槽或 429 时立即快切到免费池 + 高速备选，绝不睡死空等。"""
     if ask:
@@ -2065,7 +2056,8 @@ def differ(s, cid, fetch=None, ask=None):
     a = _lean_statements(ma, target_claims={cid.split('.')[1]})
     b = strip_comments(lean_check.module_path(mb).read_text(encoding='utf-8'))
     prompt = DIFFER_PROMPT.format(pid=c['paper'], version=f['version'], label=c['label'], ma=f'{ma}.{cid.split(".")[1]}',
-                                  mb=f'{mb}.claim_1', a=a, b=b, paper=_prune_paper(paper_source(c['paper'], f['version'], fetch)))
+                                  mb=f'{mb}.claim_1', a=a, b=b,
+                                  paper=_prune_paper(paper_source(c['paper'], f['version'], fetch), drop_proofs=True))
     verdicts, exclude = [], None
     for idx in range(2):
         who = ask if ask else (llm if idx == 0 else (lambda p, ex=exclude: second_opinion(p, ex)))
@@ -2225,18 +2217,46 @@ def solution_source(c):
     return strip_comments(path.read_text(encoding='utf-8')) if path.exists() else ''
 
 
+def _held_key(c):
+    """存下的票对应哪一份反例：反例换了（撤下后别人重新证伪），旧票作废。"""
+    r = c.get('result') or {}
+    return f'{r.get("module", "")}.{r.get("name", "")}'
+
+
 def judge(s, cid, fetch=None, ask=None, run=None, latest=None):
-    """Lean 确认的问题过自动关卡：两次定性（必须两家不同模型）、核对最新版、Python 重算、事实说明。"""
+    """自动关卡。已经投出的定性票（不含第三票）在后面任何一步出错时都交回去存着（judge_held），下一轮接着投，
+    不重抽：否则「判轻就定档、判重遇错就重来」会让结果越重试越轻。重新定性（已有 judge）不存。"""
+    c = s['claims'][cid]
+    held = c.get('judge_held') if not c.get('judge') else None
+    votes = list(held['votes']) if held and held.get('key') == _held_key(c) else []
+    try:
+        return _judge(s, cid, votes, fetch=fetch, ask=ask, run=run, latest=latest)
+    except Exception as e:  # noqa: BLE001
+        kept = [v for v in votes if not v.get('tiebreak')][:2]
+        if kept and not c.get('judge'):
+            return dict(kind='judge', claim=cid, error=str(e)[:300], held=dict(votes=kept, key=_held_key(c)))
+        raise
+
+
+def _judge(s, cid, votes, fetch=None, ask=None, run=None, latest=None):
+    """Lean 确认的问题过自动关卡：定性（第一票判实质性才请另一家模型确认）、核对最新版、Python 重算、事实说明。"""
     other, run = ask or free_llm, run or run_python
     c = s['claims'][cid]
     f = s['forms'][c['form']]
-    paper = paper_source(c['paper'], f['version'], fetch)
-    lean = strip_comments(lean_check.module_path(f'Audit.{c["form"]}').read_text(encoding='utf-8'))
+    # 定性要看这条错误影不影响主定理的证明、重算要按正文的定义：原文全留（只去掉文献表和注释）；
+    # Lean 只留这条命题用到的部分（以前给整份 Lean）
+    paper = _prune_paper(paper_source(c['paper'], f['version'], fetch))
+    lean = _lean_statements(f'Audit.{c["form"]}', target_claims={cid.split('.')[1]})
     proof = solution_source(c)
     main = (f.get('coverage') or {}).get('main') or 'not identified; decide from the abstract and introduction'
     args = dict(pid=c['paper'], version=f['version'], label=c['label'], lean=lean, proof=proof, paper=paper, main=main)
-    votes, exclude = [], None
+    # votes 里可能已经有上一轮存下的票（见 judge）：接着投，第二票照样排除第一票的渠道和家族
+    exclude = {k: votes[0].get(k) for k in ('provider', 'model')} if votes else None
     for idx, prompt in enumerate(SEVERITY_PROMPTS):
+        if idx < len(votes):
+            if idx == 0 and votes[0]['severity'] != '实质性' and not c.get('judge'):
+                break
+            continue
         who = ask if ask else (llm if idx == 0 else (lambda p, ex=exclude: second_opinion(p, ex)))
         r, meta = ask_json_meta(who, prompt.format(**args))
         if idx == 0 and not ask:
@@ -2244,7 +2264,11 @@ def judge(s, cid, fetch=None, ask=None, run=None, latest=None):
         votes.append(dict(severity=severity_of(r.get('severity')),
                           reason=str(r.get('reason', ''))[:800],
                           provider=meta.get('provider', ''), model=meta.get('model', '')))
-    agree = votes[0]['severity'] == votes[1]['severity']
+        if idx == 0 and votes[0]['severity'] != '实质性' and not c.get('judge'):
+            break   # 第一票判笔误或轻微就采用：这两档积分一样、也不说论文主线错了；只有判实质性才要另一家确认。
+            #         重新定性（已经有定性的）不省：那是要改掉以前两家都同意的结果，照旧两票
+    single = len(votes) == 1
+    agree = single or votes[0]['severity'] == votes[1]['severity']
     severity = votes[0]['severity']
     if not agree:   # 两次不一致：第三次看过两边的理由、对照原文再判，三票取中间那档（以前按较轻的记，推导错了的也记成了笔误）
         # 第三票换一家：前两票的渠道和同家族模型都排除，免得第一票的模型看着自己的理由再投一次、等于它说了算
@@ -2256,14 +2280,15 @@ def judge(s, cid, fetch=None, ask=None, run=None, latest=None):
                           provider=meta.get('provider', ''), model=meta.get('model', ''), tiebreak=True))
         severity = middle([v['severity'] for v in votes])
     if c.get('judge'):   # 重新定性（两档时代的实质性、以前不一致按较轻记的）：只重判定性，版本和重算沿用原来的结果
-        return dict(kind='judge', claim=cid, severity=severity, agree=agree, tiebreak=not agree, reasons=votes, scale=3, rejudge=True)
+        return dict(kind='judge', claim=cid, severity=severity, agree=agree, tiebreak=not agree, reasons=votes, scale=3, rejudge=True,
+                    single=single)
     # 版本
     newest = (latest or lean_desk.arxiv_latest)(c['paper'])
     version = dict(latest=newest, ok=newest == f['version'])
     if not version['ok']:
         r = ask_json(other, VERSION_PROMPT.format(latest=newest, pid=c['paper'], version=f['version'], label=c['label'],
                                                  original=str(c.get('original') or '')[:3000],
-                                                 paper=paper_source(c['paper'], newest, fetch)))
+                                                 paper=_prune_paper(paper_source(c['paper'], newest, fetch), drop_proofs=True)))
         version.update(ok=r.get('unchanged') is True, quote=str(r.get('quote', ''))[:1500])
         if not version['ok']:
             version['corrected_in'] = newest
@@ -2290,7 +2315,8 @@ def judge(s, cid, fetch=None, ask=None, run=None, latest=None):
     fact = got.get('fact', '')
     if len(fact) > 300 or any(w in fact for w in BANNED_WORDS):
         fact = ''
-    return dict(kind='judge', claim=cid, severity=severity, agree=agree, tiebreak=not agree, reasons=votes, scale=3, version=version,
+    return dict(kind='judge', claim=cid, severity=severity, agree=agree, tiebreak=not agree, reasons=votes, scale=3, single=single,
+                version=version,
                 recompute=dict(ok=bool(v.get('ok')), output=got.get('output', '')[-2000:], script=got.get('code', '')[:20000]),
                 fact=fact)
 

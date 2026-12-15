@@ -1226,11 +1226,14 @@ def apply_ai(s, v, write=False):
         c['judge_tries'] = c.get('judge_tries', 0) + n
         if v.get('error'):
             c['judge_error'] = str(v['error'])[:300]
+            if v.get('held') and not c.get('judge'):
+                c['judge_held'] = v['held']   # 已经投出的定性票存下来，下一轮接着投，不重抽
             return notes
         if not confirmed(c, s) or c.get('judge'):
             return notes
         c.pop('judge_error', None)
-        j = {k: v.get(k) for k in ('severity', 'agree', 'tiebreak', 'reasons', 'scale', 'version', 'recompute', 'fact')}
+        c.pop('judge_held', None)
+        j = {k: v.get(k) for k in ('severity', 'agree', 'tiebreak', 'single', 'reasons', 'scale', 'version', 'recompute', 'fact')}
         j['at'] = ci.now()
         j['passed'] = bool((j.get('recompute') or {}).get('ok') and (j.get('version') or {}).get('ok'))
         if j['passed']:
@@ -1240,9 +1243,11 @@ def apply_ai(s, v, write=False):
             c['severity'] = j['severity']
         ver = j.get('version') or {}
         if j['passed']:
-            msg = (f'`{c["id"]}` 通过了自动关卡：定性为{c["severity"]}' + ('' if j.get('agree') else '（前两次判断不一致，第三家模型看过两边理由后再判，三票取中间那档）') +
+            msg = (f'`{c["id"]}` 通过了自动关卡：定性为{c["severity"]}' +
+                   ('（第一次判断不是实质性，直接采用，没再请另一家模型）' if j.get('single') else '' if j.get('agree') else '（前两次判断不一致，第三家模型看过两边理由后再判，三票取中间那档）') +
                    f'；arXiv 最新版 {ver.get("latest")} 没有改这条；按论文定义写的 Python 重算确认了反例。'
-                   f'已公示，进了问题页。有异议请开 `misformal {c["id"]}`，这条会先撤下，等审计台 AI 复核。')
+                   f'已公示，进了问题页。觉得形式化写错了请开 `misformal {c["id"]}`，这条会先撤下，等审计台 AI 复核；'
+                   f'觉得定性判错了，可以开 `[异议] ` issue。')
         elif ver.get('corrected_in'):
             msg = f'`{c["id"]}` 在 arXiv {ver["corrected_in"]} 里已经改了，记为「已在 {ver["corrected_in"]} 改正」，不进展示厅。'
         else:
@@ -1299,7 +1304,8 @@ def apply_rejudge(s, c, v, n):
     two_level = (j.get('scale') or 2) < 3
     key = 'two_level' if two_level else 'milder_split'
     j[key] = {k: j.get(k) for k in ('severity', 'agree', 'reasons')}
-    j.update(severity=v['severity'], agree=bool(v.get('agree')), tiebreak=bool(v.get('tiebreak')), reasons=v.get('reasons'),
+    j.update(severity=v['severity'], agree=bool(v.get('agree')), tiebreak=bool(v.get('tiebreak')), single=bool(v.get('single')),
+             reasons=v.get('reasons'),
              scale=3, rejudged_at=ci.now())
     old = c.get('severity', '实质性')
     if c.get('severity_by') == 'maintainer' or v['severity'] == old:

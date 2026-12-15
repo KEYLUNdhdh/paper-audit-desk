@@ -117,7 +117,7 @@ class Helpers(unittest.TestCase):
             if provider == 'free' and 'boom' in prompt:
                 raise OSError('429')
             return provider
-        clean = {'FREE_API_KEY': 'x', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'BACKUP_API_KEY': '', 'STEP_API_KEY': ''}
+        clean = {'FREE_API_KEY': 'x', 'BACKUP_API_KEY': '', 'STEP_API_KEY': ''}
         with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, clean):
             self.assertEqual(ai_desk.free_llm('ok'), 'free')
             self.assertEqual(ai_desk.free_llm('boom'), 'step')          # 免费模型出错就用 Step
@@ -151,7 +151,7 @@ class Helpers(unittest.TestCase):
             return FakeResp(json.dumps({'choices': [{'message': {'content': 'from-bailian'}}]}).encode())
 
         env = {'STEP_API_KEY': 's', 'STEP_BASE_URL': '', 'BACKUP_API_KEY': 'b', 'BACKUP_BASE_URL': '',
-               'FREE_API_KEY': '', 'OPENCODE_API_KEY': '', 'META_API_KEY': ''}
+               'FREE_API_KEY': ''}
         with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open), mock.patch.dict(os.environ, env):
             self.assertEqual(ai_desk.llm('p1'), 'from-bailian')
             self.assertIn('step', ai_desk.DEAD)
@@ -169,7 +169,7 @@ class Helpers(unittest.TestCase):
         self.assertIn('dashscope', hits[0])
 
     def test_free_pool_round_robin_failover_and_chain_prefers_bailian(self):
-        """多个免费渠道轮询分摊，出错即时切下一个，全挂切百炼再切 Step；chain 两档（免费池 → 百炼）不烧 Step。"""
+        """免费池（只剩 OpenRouter）出错即时切下一个，挂了切百炼 glm、百炼强模型、再切 Step；chain 两档（免费池 → 百炼）不烧 Step。"""
         ai_desk.reset_providers()
         used = []
 
@@ -177,20 +177,23 @@ class Helpers(unittest.TestCase):
             used.append(provider)
             if provider == 'free' and 'free_down' in prompt:
                 raise RuntimeError('HTTP 429 free: rate limit')
-            if provider in ('free', 'opencode', 'meta') and 'all_free_down' in prompt:
+            if provider == 'free' and 'all_free_down' in prompt:
                 raise RuntimeError('free gone')
+            if provider == 'peer' and 'peer_down' in prompt:
+                raise RuntimeError('peer down')
             if provider == 'strong' and 'strong_down' in prompt:
                 raise RuntimeError('strong down')
             if provider == 'backup' and 'backup_down' in prompt:
                 raise RuntimeError('backup down')
             return provider
 
-        env = {'FREE_API_KEY': 'f', 'OPENCODE_API_KEY': 'o', 'META_API_KEY': 'm', 'BACKUP_API_KEY': 'b', 'STEP_API_KEY': 's'}
+        env = {'FREE_API_KEY': 'f', 'BACKUP_API_KEY': 'b', 'STEP_API_KEY': 's'}
         with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, env):
             got3 = [ai_desk.free_llm('ok') for _ in range(3)]
-            self.assertEqual(set(got3), {'free', 'opencode', 'meta'})   # 三个免费渠道轮询
-            self.assertEqual(ai_desk.free_llm('all_free_down'), 'strong')   # 判断类兜底走百炼强模型，不走 flash
-            self.assertEqual(ai_desk.free_llm('all_free_down strong_down'), 'step')
+            self.assertEqual(set(got3), {'free'})   # 免费池只剩 OpenRouter（OpenCode、Meta 已删）
+            self.assertEqual(ai_desk.free_llm('all_free_down'), 'peer')   # 另一家先走百炼上的 glm（和 qwen 不是一家）
+            self.assertEqual(ai_desk.free_llm('all_free_down peer_down'), 'strong')   # 再走百炼强模型，不走 flash
+            self.assertEqual(ai_desk.free_llm('all_free_down peer_down strong_down'), 'step')
             # chain 保持两档：免费池 → 百炼 flash（不烧 Step，也不拖成 3 档 9 次编译）
             self.assertEqual(len(ai_desk.chain(None)), 2)
             used.clear()
@@ -217,20 +220,20 @@ class Helpers(unittest.TestCase):
             bodies.append((req.full_url, payload))
             if 'openrouter' in req.full_url:
                 raise urllib.error.HTTPError(req.full_url, 429, 'Too Many Requests', {}, io.BytesIO(b'rate limit'))
-            if 'api.meta.ai' in req.full_url and 'reasoning_effort' in payload:
+            if 'stepfun' in req.full_url and 'reasoning_effort' in payload:
                 raise urllib.error.HTTPError(req.full_url, 400, 'Bad Request', {},
                                              io.BytesIO(b'{"error": {"message": "Unknown parameter: reasoning_effort"}}'))
-            return FakeResp(json.dumps({'choices': [{'message': {'content': 'meta-ok'}}]}).encode())
+            return FakeResp(json.dumps({'choices': [{'message': {'content': 'step-ok'}}]}).encode())
 
-        env = {'FREE_API_KEY': 'f', 'OPENCODE_API_KEY': '', 'META_API_KEY': 'm', 'BACKUP_API_KEY': '', 'STEP_API_KEY': ''}
+        env = {'FREE_API_KEY': 'f', 'BACKUP_API_KEY': '', 'STEP_API_KEY': 's', 'STEP_BASE_URL': ''}
         with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open), \
                 mock.patch.object(ai_desk.time, 'sleep') as slp, mock.patch.dict(os.environ, env):
-            self.assertEqual(ai_desk.free_llm('hi'), 'meta-ok')
+            self.assertEqual(ai_desk.free_llm('hi'), 'step-ok')
             self.assertFalse(slp.called)                            # 429 有备选渠道：直接快切，不 sleep
             self.assertIn('free', ai_desk.COOLDOWN)
-            self.assertIn('meta', ai_desk.NO_EFFORT)
+            self.assertIn('step', ai_desk.NO_EFFORT)
             bodies.clear()
-            self.assertEqual(ai_desk.free_llm('hi2'), 'meta-ok')    # free 还在冷却，直接走 meta 且不再带 reasoning_effort
+            self.assertEqual(ai_desk.free_llm('hi2'), 'step-ok')    # free 还在冷却，直接走 step 且不再带 reasoning_effort
             self.assertEqual(len(bodies), 1)
             self.assertNotIn('reasoning_effort', bodies[0][1])
 
@@ -449,6 +452,47 @@ class OneShot(base.FlowBase):
         self.sweep(model)
         self.assertFalse(any('Two reviewers classified' in p for p in model.prompts))
         self.assertFalse(self.claim('A10.claim_2')['judge']['tiebreak'])
+
+    def test_light_first_vote_stops_after_one_vote(self):
+        """第一票判笔误或轻微就停，不请第二家（省一半定性调用）；判实质性才要第二家确认。"""
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        model = Model(review={'claim_2': REVIEW_OK}, severity=('minor', 'substantive'))
+        _, notes = self.sweep(model)
+        c = self.claim('A10.claim_2')
+        self.assertEqual(sum('MISPRINT' in p for p in model.prompts), 1)
+        self.assertEqual((c['severity'], c['judge']['single'], c['judge']['agree']), ('轻微', True, True))
+        self.assertEqual(len(c['judge']['reasons']), 1)
+        self.assertTrue(any('没再请另一家模型' in n['text'] for n in notes))
+        self.assertFalse(lean_desk.needs_rejudge(c))   # 单票不算「两次不一致」，不会被拉去重判
+
+    def test_substantive_first_vote_gets_a_second_family(self):
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        model = Model(review={'claim_2': REVIEW_OK}, severity=('substantive', 'substantive'))
+        self.sweep(model)
+        c = self.claim('A10.claim_2')
+        self.assertEqual(sum('MISPRINT' in p for p in model.prompts), 2)
+        self.assertEqual((c['severity'], c['judge']['single'], c['judge']['agree']), ('实质性', False, True))
+
+    def test_votes_survive_a_later_failure_and_expire_with_the_refutation(self):
+        """两票都投完、版本核对出错：两票存下，下一轮不重投；换了反例，存的票作废。"""
+        self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)
+        model = Model(review={'claim_2': REVIEW_OK}, severity=('substantive', 'substantive'))
+
+        def bad_latest(pid):
+            raise RuntimeError('HTTP 429 arxiv: slow down')
+
+        self.sweep(model, latest=bad_latest)
+        c = self.claim('A10.claim_2')
+        self.assertIsNone(c.get('judge'))
+        self.assertEqual([v['severity'] for v in c['judge_held']['votes']], ['实质性', '实质性'])
+        s = lean_desk.state()
+        votes = []
+        with mock.patch.object(ai_desk, '_judge', lambda s, cid, v, **k: votes.append(list(v)) or {}):
+            ai_desk.judge(s, 'A10.claim_2')
+            self.assertEqual(len(votes[-1]), 2)                     # 接着投，不重抽
+            s['claims']['A10.claim_2']['result']['module'] = 'Audit.S99'
+            ai_desk.judge(s, 'A10.claim_2')
+            self.assertEqual(votes[-1], [])                         # 反例换了：旧票作废
 
     def test_minor_does_not_count_as_found_problem(self):
         """轻微（作者本意不成立，但不影响主定理）：不算「找到问题」，和笔误一样单列、按笔误那档计分。"""
@@ -1275,12 +1319,12 @@ class ReliabilityAndFastSharding(base.FlowBase):
                     req.full_url, 429, 'Too Many Requests', {},
                     io.BytesIO(b'{"error": {"message": "Rate limit quota exhausted for free tier"}}'),
                 )
-            return FakeResp(json.dumps({'choices': [{'message': {'content': 'meta-ok'}}]}).encode())
+            return FakeResp(json.dumps({'choices': [{'message': {'content': 'step-ok'}}]}).encode())
 
-        env = {'FREE_API_KEY': 'f', 'OPENCODE_API_KEY': '', 'META_API_KEY': 'm', 'BACKUP_API_KEY': '', 'STEP_API_KEY': ''}
+        env = {'FREE_API_KEY': 'f', 'BACKUP_API_KEY': '', 'STEP_API_KEY': 's', 'STEP_BASE_URL': ''}
         with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open), \
                 mock.patch.object(ai_desk.time, 'sleep'), mock.patch.dict(os.environ, env):
-            self.assertEqual(ai_desk.free_llm('hi'), 'meta-ok')
+            self.assertEqual(ai_desk.free_llm('hi'), 'step-ok')
         self.assertIn('free', ai_desk.COOLDOWN)
         self.assertNotIn('free', ai_desk.DEAD)
 
@@ -1298,7 +1342,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
         self.assertIn('strong', ai_desk.DEAD)
 
     def test_429_spending_cap_trips_dead_and_is_reported(self):
-        """Google AI Studio 的月度花费上限回 429：额度用完，整轮熔断并记进 auth_errors，不再每次都撞（2026-12-15 线上一轮失败 500 次）。"""
+        """花费上限回 429（以前接的 Google AI Studio 就是这样，2026-12-15 线上一轮失败 500 次）：额度用完，整轮熔断并记进 auth_errors。"""
         import urllib.error
         ai_desk.reset_providers()
         body = (b'[{"error": {"code": 429, "message": "Your project has exceeded its monthly spending cap. '
@@ -1310,7 +1354,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
             raise urllib.error.HTTPError(req.full_url, 429, 'Too Many Requests', {}, io.BytesIO(body))
 
         with mock.patch.object(ai_desk.urllib.request, 'urlopen', cap_open), mock.patch.object(ai_desk.time, 'sleep'), \
-                mock.patch.dict(os.environ, {'PEER_API_KEY': 'g', 'PEER_BASE_URL': 'https://generativelanguage.googleapis.com/v1beta/openai'}):
+                mock.patch.dict(os.environ, {'BACKUP_API_KEY': 'b'}):
             with self.assertRaises(RuntimeError):
                 ai_desk.call('peer', 'hi')
         self.assertEqual(len(n), 1)                       # 不重试
@@ -1337,7 +1381,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
                                              io.BytesIO(b'{"error": {"message": "Invalid API key"}}'))
             return FakeResp(json.dumps({'choices': [{'message': {'content': 'strong-ok'}}]}).encode())
 
-        env = {'FREE_API_KEY': 'bad', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'BACKUP_API_KEY': 'b', 'STEP_API_KEY': '', 'PEER_API_KEY': ''}
+        env = {'FREE_API_KEY': 'bad', 'BACKUP_API_KEY': 'b', 'STEP_API_KEY': ''}
         with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open), mock.patch.dict(os.environ, env):
             self.assertEqual(ai_desk.free_llm('hi'), 'strong-ok')
         self.assertIn('free', ai_desk.DEAD)
@@ -1378,8 +1422,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
                     '{"fact": "按论文引理 2，在 n=4 时，n^2 应小于 10，实际是 16。"}\n```')
 
         env = {'STEP_API_KEY': '', 'BACKUP_API_KEY': 'b', 'FREE_API_KEY': 'f',
-               'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': '',
-               'PEER_ALT_MODEL': 'qwen3.8-flash'}   # 百炼兜底也配成 Qwen：真没有第二家
+               'PEER_MODEL': 'qwen3.8-flash'}   # 百炼上的第二家也配成 Qwen：真没有第二家
         out_defer = Path(self.tmp.name) / 'defer'
         with mock.patch.object(ai_desk, 'call', fake_call_only_bailian), mock.patch.dict(os.environ, env):
             res = ai_desk.sweep(out_defer, fetch=lambda url: PAPER, run=lambda code: (0, 'CONFIRMED\n'),
@@ -1392,6 +1435,10 @@ class ReliabilityAndFastSharding(base.FlowBase):
         self.assertIn('缺少第二家独立模型渠道', res['results'][0]['error'])
         self.assertIsNone(self.claim('A10.claim_2').get('judge'))
         self.assertEqual(self.claim('A10.claim_2').get('judge_tries'), 0)
+        # 第一票（strong 判实质性）存下来，下一轮只补第二票，不重抽第一票
+        self.assertEqual(self.claim('A10.claim_2')['judge_held'],
+                         dict(votes=[dict(severity='实质性', reason='Wrong bound.', provider='strong', model='qwen4-max')],
+                              key='Audit.A10.refute_claim_2'))
         usage = ci.load('ai_usage.json', [])[-1]
         self.assertEqual(usage['deferred'], {'judge': 1})
         self.assertEqual(usage['backlog']['judge'], 1)
@@ -1416,8 +1463,9 @@ class ReliabilityAndFastSharding(base.FlowBase):
         self.assertTrue(j['passed'] and j['agree'])
         self.assertEqual([(r['provider'], r['model']) for r in j['reasons']],
                          [('strong', 'qwen4-max'), ('free', 'meta/muse-ember-1.1:free')])
-        self.assertEqual(calls_seen[:2], [('strong', 'high'), ('free', 'high')])
-        self.assertEqual(calls_seen[2][1], 'low')   # recompute 用 trial 档低 effort
+        self.assertEqual(calls_seen[:1], [('free', 'high')])   # 第一票沿用上一轮存下的 strong，只补第二票
+        self.assertEqual(calls_seen[1][1], 'low')   # recompute 用 trial 档低 effort
+        self.assertNotIn('judge_held', self.claim('A10.claim_2'))
         usage = ci.load('ai_usage.json', [])[-1]
         self.assertNotIn('deferred', usage)
         self.assertEqual(usage['backlog']['judge'], 0)
@@ -1442,8 +1490,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
 
         # 只有百炼、没有第二家模型：differ 不判，记 deferred，不扣 ai_differ tries
         env_one = {'STEP_API_KEY': '', 'BACKUP_API_KEY': 'b', 'FREE_API_KEY': '',
-                   'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': '',
-                   'PEER_ALT_MODEL': 'qwen3.8-flash'}
+                   'PEER_MODEL': 'qwen3.8-flash'}
         seen = []
 
         def fake_call(provider, prompt, effort='high'):
@@ -1471,31 +1518,26 @@ class ReliabilityAndFastSharding(base.FlowBase):
         self.assertEqual([(v['provider'], v['model']) for v in verdicts],
                          [('strong', 'qwen4-max'), ('free', 'meta/muse-ember-1.1:free')])
 
-    def test_third_vote_falls_back_to_bailian_glm_when_peer_and_step_are_out(self):
-        """线上 2026-12-15：前两票是 qwen 和 muse，peer（Gemini）撞了花费上限、Step 额度用完，第三票没有别家可用，
-        定性整批卡住。百炼上的 glm-5.4（智谱）复用 BACKUP_API_KEY 兜底，第三票照常投。"""
+    def test_third_vote_uses_bailian_glm_when_step_is_out(self):
+        """Google 渠道删掉以后：第三票（前两票是 qwen 和 muse）、Step 额度用完时，走百炼上的 glm-5.4。"""
         seen = []
 
         def fake_call(provider, prompt, effort='high'):
             seen.append(provider)
-            if provider == 'peer':
-                ai_desk.DEAD.add('peer')
-                raise RuntimeError('HTTP 429 peer: Your project has exceeded its monthly spending cap.')
             return 'ok'
 
-        env = {'STEP_API_KEY': 's', 'BACKUP_API_KEY': 'b', 'FREE_API_KEY': 'f', 'OPENCODE_API_KEY': '', 'META_API_KEY': '',
-               'PEER_API_KEY': 'g', 'PEER_MODEL': 'gemini-4-hydrogen', 'PEER_ALT_MODEL': '', 'STRONG_MODEL': 'qwen4-max'}
+        env = {'STEP_API_KEY': 's', 'BACKUP_API_KEY': 'b', 'FREE_API_KEY': 'f', 'PEER_MODEL': '', 'STRONG_MODEL': 'qwen4-max'}
         votes = [dict(provider='strong', model='qwen4-max'), dict(provider='free', model='meta/muse-ember-1.1:free')]
         ai_desk.reset_providers()
         ai_desk.DEAD.add('step')   # 账单显示 Step 额度用完，开工前熔断
         try:
             with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, env):
                 self.assertEqual(ai_desk.second_opinion('p', votes), 'ok')
-                self.assertEqual(ai_desk._TLS.last_call, dict(provider='peer_alt', model='glm-5.4'))
-                self.assertEqual(ai_desk.model_family('peer_alt'), 'zai')
+                self.assertEqual(ai_desk._TLS.last_call, dict(provider='peer', model='glm-5.4'))
+                self.assertEqual(ai_desk.model_family('peer'), 'zai')
         finally:
             ai_desk.reset_providers()
-        self.assertEqual(seen, ['peer', 'peer_alt'])   # 不碰 qwen、muse 和熔断的 Step
+        self.assertEqual(seen, ['peer'])   # 不碰 qwen、muse 和熔断的 Step
 
     def test_peer_reuses_bailian_key_only_across_different_families(self):
         self._confirmed_claim()
@@ -1510,8 +1552,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
 
         # 同家族（PEER_MODEL=qwen3.7-max，同为 alibaba）必须被拒绝，不能自投
         env_same = {'STEP_API_KEY': '', 'BACKUP_API_KEY': 'b', 'FREE_API_KEY': '',
-                    'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': 'qwen3.7-max',
-                    'PEER_ALT_MODEL': 'qwen3.7-max'}
+                    'PEER_MODEL': 'qwen3.7-max'}
         with mock.patch.object(ai_desk, 'call', fake_call), mock.patch.dict(os.environ, env_same):
             res_same = ai_desk.sweep(None, fetch=lambda url: PAPER, run=lambda code: (0, 'CONFIRMED\n'),
                                      latest=lambda pid: 'v2', workers=1, lane='fast')
@@ -1551,7 +1592,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
             return FakeResp(json.dumps({'choices': [{'message': {'content': text}}]}).encode())
 
         env = {'STEP_API_KEY': 's', 'STEP_BASE_URL': '', 'BACKUP_API_KEY': 'b', 'BACKUP_BASE_URL': '',
-               'FREE_API_KEY': '', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'PEER_API_KEY': ''}
+               'FREE_API_KEY': ''}
         out = Path(self.tmp.name) / 'nostep'
         with mock.patch.object(ai_desk.urllib.request, 'urlopen', fake_open), \
                 mock.patch.object(ai_desk, 'usage', return_value=dict(total=100, used=100, cost_currency='CNY')), \
@@ -1892,8 +1933,8 @@ class ReliabilityAndFastSharding(base.FlowBase):
         # DESK_AI_TRIAL_PAID_FIRST=1 时 chain 优先百炼 backup，不撞免费池
         ai_desk.reset_providers()
         used = []
-        env = {'FREE_API_KEY': 'f', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'BACKUP_API_KEY': 'b',
-               'STEP_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': '', 'DESK_AI_TRIAL_PAID_FIRST': '1'}
+        env = {'FREE_API_KEY': 'f', 'BACKUP_API_KEY': 'b',
+               'STEP_API_KEY': '', 'PEER_MODEL': '', 'DESK_AI_TRIAL_PAID_FIRST': '1'}
         with mock.patch.object(ai_desk, 'call', lambda p, pr, effort='high': used.append(p) or p), \
                 mock.patch.dict(os.environ, env):
             asks = ai_desk.chain(None)
@@ -2067,9 +2108,9 @@ class ReliabilityAndFastSharding(base.FlowBase):
         # 3) 百炼主试错模型（MiniMax）限流冷却时，自动瞬切同平台 backup_alt（qwen3.8-flash）
         ai_desk.reset_providers()
         used = []
-        env = {'FREE_API_KEY': '', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'BACKUP_API_KEY': 'b',
+        env = {'FREE_API_KEY': '', 'BACKUP_API_KEY': 'b',
                'BACKUP_MODEL': 'MiniMax/MiniMax-M3.1-Flash', 'BACKUP_FALLBACK_MODEL': 'qwen3.8-flash',
-               'STEP_API_KEY': '', 'PEER_API_KEY': '', 'PEER_MODEL': '', 'DESK_AI_TRIAL_PAID_FIRST': '1'}
+               'STEP_API_KEY': '', 'PEER_MODEL': '', 'DESK_AI_TRIAL_PAID_FIRST': '1'}
         with mock.patch.object(ai_desk, 'call', lambda p, pr, effort='high': used.append(p) or p), \
                 mock.patch.dict(os.environ, env):
             ai_desk.COOLDOWN['backup'] = time.time() + 60
@@ -2135,7 +2176,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
     def test_equiv_chain_escalates_to_strong_models_on_retry(self):
         ai_desk.reset_providers()
         seen = []
-        env = {'FREE_API_KEY': 'f', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'BACKUP_API_KEY': 'b',
+        env = {'FREE_API_KEY': 'f', 'BACKUP_API_KEY': 'b',
                'BACKUP_MODEL': 'MiniMax/MiniMax-M3.1-Flash', 'BACKUP_FALLBACK_MODEL': 'qwen3.8-flash',
                'STRONG_MODEL': 'qwen4-max', 'PEER_MODEL': 'glm-5.4', 'STEP_API_KEY': ''}
         with mock.patch.object(ai_desk, 'call', lambda p, pr, effort='high': seen.append((p, effort)) or p), \
@@ -2172,7 +2213,7 @@ class ReliabilityAndFastSharding(base.FlowBase):
         # 2) review_llm 与 paid_trial 按 2:1 主动分摊并发
         ai_desk.reset_providers()
         seen_rev, seen_trial = [], []
-        env = {'FREE_API_KEY': '', 'OPENCODE_API_KEY': '', 'META_API_KEY': '', 'BACKUP_API_KEY': 'b',
+        env = {'FREE_API_KEY': '', 'BACKUP_API_KEY': 'b',
                'BACKUP_MODEL': 'MiniMax/MiniMax-M3.1-Flash', 'BACKUP_FALLBACK_MODEL': 'qwen3.8-flash',
                'STRONG_MODEL': 'qwen4-max', 'PEER_MODEL': 'glm-5.4', 'STEP_API_KEY': '',
                'DESK_AI_TRIAL_PAID_FIRST': '1'}
