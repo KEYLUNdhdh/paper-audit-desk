@@ -67894,8 +67894,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 0,
-    "error": "已到本轮时长上限"
+    "tries": 0
    },
    "coverage": {
     "results": [
@@ -83775,7 +83774,8 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 0
+    "tries": 0,
+    "error": "已到本轮时长上限"
    },
    "coverage": {
     "results": [
@@ -316194,9 +316194,38 @@
     }
    },
    "frozen_at": "2026-12-13T13:32:46Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The refuted statement is the strict power-product inequality used at the end of the proof of Theorem 4.1 (the display concluding '\\prod\\prod(\\sum_\\ell\\lambda_{i\\ell}/\\lambda_{ij})^{\\lambda_{ij}}\\cdots>1\\times1=1', i.e. \\prod\\alpha_i^{\\alpha_i}\\prod\\beta_j^{\\beta_j}/(\\prod\\lambda_{ij}^{\\lambda_{ij}})^2>1). Lean's refute_claim_26 shows it fails only for the degenerate 1×1 grid (m=n=1, \\lambda_{11}=1), where the ratio equals exactly 1, while prove_claim_27 establishes the strict inequality whenever 1<m or 1<n and equality precisely when m=n=1; the non-strict version and the factorisation identity hold in general. Thus Theorem 4.1's substantive content (complete monotonicity of [\\ln f]'', the Bernstein property, the \\rho<2 conclusions, and the multinomial/beta inequalities of Section 5) surviv",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "m = 1, n = 1\nlambda_11 = 1 (> 0)\nalpha_1 = sum_j lambda_1j = 1\nbeta_1  = sum_i lambda_i1 = 1\nprod_i alpha_i^alpha_i = 1\nprod_j beta_j^beta_j = 1\nprod_ij lambda_ij^lambda_ij = 1\nP = numerator / (denominator_base)^2 = 1 / (1)^2 = 1\nPrinted strict inequality P > 1 holds: False\nHence for m=n=1, lambda_11=1 the printed statement fails: P = 1, not > 1.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom math import prod\n\n# Counterexample from the Lean refutation of claim_26:\n# m = n = 1 and L 0 0 = 1.\n# Paper definitions in Theorem 4.1 (rho = 2):\n#   alpha_i = sum_j lambda_ij,  beta_j = sum_i lambda_ij\n#   P = (prod_i alpha_i^alpha_i * prod_j beta_j^beta_j)\n#       / (prod_i prod_j lambda_ij^lambda_ij)^2\n# Printed claim: P > 1 x 1 = 1.\n\nm, n = 1, 1\nlam = [[Fraction(1, 1)]]  # lambda_11 = 1, positive\n\ndef power_self(a: Fraction) -> Fraction:\n    # Exact a^a for the rational values used here.\n    # In this instance every base is 1, so 1^1 = 1 exactly.\n    if a == 1:\n        return Fraction(1, 1)\n    # Integer-exponent fallback, exact for integer-valued a.\n    if a.denominator == 1:\n        return a ** int(a) if a >= 0 else Fraction(1, 1) / (a ** int(-a))\n    raise ValueError(\"non-integer exponent would need transcendental arithmetic\")\n\nalpha = [sum(lam[i][j] for j in range(n)) for i in range(m)]\nbeta = [sum(lam[i][j] for i in range(m)) for j in range(n)]\n\nnumerator = prod(power_self(a) for a in alpha) * prod(power_self(b) for b in beta)\ndenominator_base = prod(power_self(lam[i][j]) for i in range(m) for j in range(n))\nP = numerator / (denominator_base ** 2)\n\nprint(f\"m = {m}, n = {n}\")\nprint(f\"lambda_11 = {lam[0][0]} (> 0)\")\nprint(f\"alpha_1 = sum_j lambda_1j = {alpha[0]}\")\nprint(f\"beta_1  = sum_i lambda_i1 = {beta[0]}\")\nprint(f\"prod_i alpha_i^alpha_i = {prod(power_self(a) for a in alpha)}\")\nprint(f\"prod_j beta_j^beta_j = {prod(power_self(b) for b in beta)}\")\nprint(f\"prod_ij lambda_ij^lambda_ij = {denominator_base}\")\nprint(f\"P = numerator / (denominator_base)^2 = {numerator} / ({denominator_base})^2 = {P}\")\nprint(f\"Printed strict inequality P > 1 holds: {P > 1}\")\nprint(\"Hence for m=n=1, lambda_11=1 the printed statement fails: P = 1, not > 1.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:06:47Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:06:47Z"
    }
   },
   "A3235.claim_27": {
@@ -316637,13 +316666,42 @@
     }
    },
    "frozen_at": "2026-12-13T13:32:46Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is the final display in the proof of Theorem 3.1, where the left-hand sums carry x while the right-hand double sums carry an unrelated y (and the 'equality' sum_i h(x/ν_i) = h(y/Σ_j μ_ij) is meaningless unless y=x); the Lean counterexample (m=n=1, x=2, y=1) only exploits this x/y mismatch. The authors' own argument — super-additivity of h(1/x) giving h(x/ν_i) ≥ Σ_j h(x/μ_ij) — shows the intended chain is with a single variable x, and that version is proved in Lean (claim_3), matching the stated inequality (3.2) of Theorem 3.1 with ≥. Hence this is a symbol slip in the proof text, not a false intended result; Theorem 4.1, which uses (3.2) only via the nonnegativity of the kernel for ρ≤2, is unaffected.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "m = 1, n = 1\nmu = [['1']]\nnu = ['1'], tau = ['1']\nx = 2, y = 1\nh(1) = 1/(e-1)   = 0.581976706869\nh(2) = 1/(e^2-1) = 0.156517642750\nLeft side   sum h(x/nu_i)+sum h(x/tau_j) = 2*h(2) = 0.313035285499\nMiddle      sum_ij h(y/mu_ij)+sum_ji h(y/mu_ij) = 2*h(1) = 1.163953413739\nRight side  2*sum_ij h(y/mu_ij) = 2*h(1) = 1.163953413739\nFirst inequality  Left >= Middle : 0.3130352854993313 >= 1.163953413738653 is False\nSecond inequality Middle >= Right: 1.163953413738653 >= 1.163953413738653 is True\nHere Left = 2/(e^2-1) < 2/(e-1) = Middle = Right, because exp(2)-1 > exp(1)-1 > 0, so the first '>= ' in the printed chain fails.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"\nCheck the final chain in the proof of Theorem 3.1 (Section 3)\nof arXiv:1911.05883v1, following the paper's definitions:\n\n    h(t) = 1 / (exp(t) - 1)\n    nu_i = sum_j mu_ij\n    tau_j = sum_i mu_ij\n\nPrinted final chain:\n    sum_i h(x/nu_i) + sum_j h(x/tau_j)\n        >= sum_i sum_j h(y/mu_ij) + sum_j sum_i h(y/mu_ij)\n        >= 2 sum_i sum_j h(y/mu_ij)\n\nCounterexample instance from the Lean refutation of claim_34:\n    m = n = 1, mu_11 = 1, x = 2, y = 1.\nThen nu_1 = tau_1 = mu_11 = 1, so the left side is 2*h(2),\nwhile the middle and right sides are both 2*h(1).\nSince h is strictly decreasing on (0, inf), 2*h(2) < 2*h(1),\nso the first inequality in the chain fails.\n\"\"\"\n\nimport math\nfrom fractions import Fraction\n\n\ndef h(t: Fraction) -> float:\n    \"\"\"Paper's function h(t) = 1/(exp(t)-1), for t > 0.\"\"\"\n    return 1.0 / (math.exp(float(t)) - 1.0)\n\n\ndef main() -> None:\n    # Exact rational parameters (arguments to h are exact Fractions;\n    # exp itself is evaluated in floating point).\n    m = n = 1\n    mu = [[Fraction(1, 1)]]          # mu_11 = 1\n    x = Fraction(2, 1)\n    y = Fraction(1, 1)\n\n    # Row sums nu_i and column sums tau_j, as in the paper.\n    nu = [sum(mu[i][j] for j in range(n)) for i in range(m)]\n    tau = [sum(mu[i][j] for i in range(m)) for j in range(n)]\n\n    print(f\"m = {m}, n = {n}\")\n    print(f\"mu = {[[str(v) for v in row] for row in mu]}\")\n    print(f\"nu = {[str(v) for v in nu]}, tau = {[str(v) for v in tau]}\")\n    print(f\"x = {x}, y = {y}\")\n    print(f\"h(1) = 1/(e-1)   = {h(Fraction(1)):.12f}\")\n    print(f\"h(2) = 1/(e^2-1) = {h(Fraction(2)):.12f}\")\n\n    # Left side: sum_i h(x/nu_i) + sum_j h(x/tau_j)\n    left = sum(h(x / nu[i]) for i in range(m)) + sum(h(x / tau[j]) for j in range(n))\n\n    # Middle: sum_i sum_j h(y/mu_ij) + sum_j sum_i h(y/mu_ij)\n    double_ij = sum(h(y / mu[i][j]) for i in range(m) for j in range(n))\n    double_ji = sum(h(y / mu[i][j]) for j in range(n) for i in range(m))\n    middle = double_ij + double_ji\n\n    # Right side: 2 * sum_i sum_j h(y/mu_ij)\n    right = 2.0 * double_ij\n\n    print(f\"Left side   sum h(x/nu_i)+sum h(x/tau_j) = 2*h(2) = {left:.12f}\")\n    print(f\"Middle      sum_ij h(y/mu_ij)+sum_ji h(y/mu_ij) = 2*h(1) = {middle:.12f}\")\n    print(f\"Right side  2*sum_ij h(y/mu_ij) = 2*h(1) = {right:.12f}\")\n\n    first_holds = left >= middle\n    second_holds = middle >= right\n    print(f\"First inequality  Left >= Middle : {left} >= {middle} is {first_holds}\")\n    print(f\"Second inequality Middle >= Right: {middle} >= {right} is {second_holds}\")\n    print(\"Here Left = 2/(e^2-1) < 2/(e-1) = Middle = Right, \"\n          \"because exp(2)-1 > exp(1)-1 > 0, so the first '>= ' in the printed chain fails.\")\n\n    if not (first_holds and second_holds):\n        print(\"CONFIRMED\")\n    else:\n        print(\"NOT CONFIRMED\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:06:47Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:06:47Z"
    }
   },
   "A3235.claim_35": {
@@ -327432,13 +327490,42 @@
     }
    },
    "frozen_at": "2026-12-13T13:32:46Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted claim is the display in the proof of Theorem 4 (label th:9): after stating ∑_{k}C(3n,3k+1)x^{3k+1} = (1/3)∑_j ω^{2j}(1+ω^j x)^{3n}, the paper says 'by setting x=-1' but prints the right-hand side still as (1/3)∑_j ω^{2j}(1+ω^j)^{3n} instead of (1-ω^j)^{3n}. The authors' own next line, (1/3)(ω²(-3√-3)^n + ω(3√-3)^n) = 3^{n-1}(ω²(-√-3)^n+ω(√-3)^n), uses (1-ω)^3 = -3√-3, i.e. exactly x=-1, and the Lean development proves that corrected identity (powersL / claim_86) as well as the resulting congruences W_{9n}≡(-1)^n, W_{9n+3}≡(-1)^{n-1}, W_{9n+6}≡(-1)^{n-1}8 mod 27 (claim_14). So a single '+' should be '−'; the intended statement is true and Theorem 4 and the paper's main contributions are unaffected.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n = 1, N = 3n = 3\nomega = (-1/2)+(1/2)*sqrt(-3)\nLHS terms binom(3n,3k+1)*(-1)^(k-1) for k=0..n-1: [-3]\nLHS = sum_{k=0}^{n-1} binom(3n,3k+1)*(-1)^(k-1) = -3\nRHS = (1/3)*sum_{j=0}^2 omega^(2j)*(1+omega^j)^(3n) = (3)+(0)*sqrt(-3)\nThe preceding filter identity has (1+omega^j*x)^(3n); setting x=-1 gives (1-omega^j)^(3n), not (1+omega^j)^(3n) as printed.\nLHS as element of Q(sqrt(-3)) = (-3)+(0)*sqrt(-3)\nThey differ: LHS is -3 while RHS is 3, so the printed identity fails at n=1.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom math import comb\n\n# Elements of Q(sqrt(-3)) represented as (a, b) = a + b*sqrt(-3), with a,b in Q.\n# D = sqrt(-3), D^2 = -3.  omega = (-1 + D)/2 as in the paper.\ndef add(x, y):\n    return (x[0] + y[0], x[1] + y[1])\n\ndef mul(x, y):\n    return (x[0] * y[0] - 3 * x[1] * y[1],\n            x[0] * y[1] + x[1] * y[0])\n\ndef pow_elem(x, e):\n    r = (Fraction(1), Fraction(0))\n    for _ in range(e):\n        r = mul(r, x)\n    return r\n\ndef scale(x, c):\n    return (x[0] * c, x[1] * c)\n\nZERO = (Fraction(0), Fraction(0))\nONE = (Fraction(1), Fraction(0))\nomega = (Fraction(-1, 2), Fraction(1, 2))  # (-1+sqrt(-3))/2\n\ndef fmt(x):\n    return f\"({x[0]})+({x[1]})*sqrt(-3)\"\n\n# Instance used in the Lean refutation of claim_27: n = 1.\nn = 1\nN = 3 * n\n\n# Printed left-hand side:\n# sum_{k=0}^{n-1} binom(3n, 3k+1) (-1)^{k-1}\nlhs = 0\nterms = []\nfor k in range(n):\n    c = comb(N, 3 * k + 1)\n    sign = -((-1) ** k)  # (-1)^{k-1} = (-1)^{k+1}\n    term = c * sign\n    terms.append(term)\n    lhs += term\n\n# Printed right-hand side:\n# (1/3) * sum_{j=0}^2 omega^{2j} (1+omega^j)^{3n}\nrhs = ZERO\nfor j in range(3):\n    oj = pow_elem(omega, j)\n    term = mul(pow_elem(oj, 2), pow_elem(add(ONE, oj), N))\n    rhs = add(rhs, term)\nrhs = scale(rhs, Fraction(1, 3))\n\nprint(f\"n = {n}, N = 3n = {N}\")\nprint(f\"omega = {fmt(omega)}\")\nprint(f\"LHS terms binom(3n,3k+1)*(-1)^(k-1) for k=0..n-1: {terms}\")\nprint(f\"LHS = sum_{{k=0}}^{{n-1}} binom(3n,3k+1)*(-1)^(k-1) = {lhs}\")\nprint(f\"RHS = (1/3)*sum_{{j=0}}^2 omega^(2j)*(1+omega^j)^(3n) = {fmt(rhs)}\")\nprint(\"The preceding filter identity has (1+omega^j*x)^(3n); \"\n      \"setting x=-1 gives (1-omega^j)^(3n), not (1+omega^j)^(3n) as printed.\")\nprint(f\"LHS as element of Q(sqrt(-3)) = {fmt((Fraction(lhs), Fraction(0)))}\")\nif (Fraction(lhs), Fraction(0)) != rhs:\n    print(\"They differ: LHS is -3 while RHS is 3, so the printed identity fails at n=1.\")\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:06:47Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:06:47Z"
    }
   },
   "A3244.claim_28": {
@@ -578093,11 +578180,33 @@
    "label": "Lasso convexity, uniqueness and continuity · p.27 · aos183_xiv.tex lines 1963-1970",
    "original": "The remainder of this section concerns the LARS--Lasso relationship.\nNow $\\widehat \\bbeta = \\widehat \\bbeta (t)$ will indicate a Lasso\nsolution (\\ref{eqn1.5}), and likewise $\\widehat \\bmu = \\widehat \\bmu (t) =\nX \\widehat \\bbeta(t)$. Because $S(\\widehat \\bbeta)$ and $T(\\widehat\n\\bbeta)$ are both convex functions of $\\widehat \\bbeta$, with $S$\nstrictly convex, standard results show that $\\widehat \\bbeta(t)$ and\n$\\widehat \\bmu(t)$ are unique and continuous functions of $t$.",
    "plain": "任意 t≥0 同时含最小解存在、唯一、系数与拟合的连续性，写出平方损失严格凸和一范数凸。正预算闭球紧，零预算可行，满列秩给严格凸性。预测连续后经单射线性映射恢复系数连续。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3651,
+     "verdict": "ok",
+     "note": "Paper: \"Because $S(\\widehat \\bbeta)$ and $T(\\widehat \\bbeta)$ are both convex functions of $\\widehat \\bbeta$, with $S$ strictly convex, standard results show that $\\widehat \\bbeta(t)$ and $\\widehat \\bmu(t)$ are unique and continuous functions of $t$.\" The Lean reproduces convexity of both functions, strict convexity only for distinct endpoints and interior r, uniqueness for all t ≥ 0 (not a finite sample), and continuity of both β̂ and μ̂. Strict convexity of S in β needs the linear independence that lrDesign carries, which is the paper's standing assumption; the mean-0/unit-length conventions of (1.1) are also present.",
+     "readback": "For every n, m, every design X whose columns are centered, of unit length and linearly independent (lrDesign includes injectivity of b ↦ Xb), and every centered response y: the absolute norm T is convex along every segment b + r(w−b) with r ∈ [0,1], the squared error S is convex along the same segment and strictly convex whenever b ≠ w and 0 < r < 1; moreover for every t ≥ 0 there is exactly one Lasso solution b, and any family b(t) that is a Lasso solution for every t ≥ 0 is continuous on [0,∞), as is its prediction vector Xb(t).",
+     "at": "2026-12-15T12:06:47Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3651,
+    "at": "2026-12-15T12:06:47Z",
+    "module": "Audit.A3651",
+    "name": "prove_claim_70",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -578111,7 +578220,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T12:06:47Z"
   },
   "A3651.claim_71": {
    "id": "A3651.claim_71",
@@ -578121,11 +578231,33 @@
    "label": "Maximum correlation along a Lasso face · p.29 · aos183_xiv.tex lines 2137-2159",
    "original": "Note that\n(\\ref{eqn5.20}) implies\nthat the maximum absolute correlation $\\widehat C(t)$ equals $\\widehat\nC(t_0) - A_{\\mathcal A}^2 (t - t_0)$, so that $\\widehat C(t)$ is a\npiecewise linear decreasing function of the Lasso parameter $t$.\n\\end{pf}\nThe Lasso solution $\\widehat \\bbeta(t)$ occurs on the surface of the\ndiamond-shaped convex polytope\n\\begin{equation}\n{\\mathcal D} (t) = \\Bigl\\{\\bbeta \\dvtx\n\\sum \\vert \\beta_j \\vert \\leq t \\Bigr\\},\n\\end{equation}\n${\\mathcal D}(t)$ increasing with $t$. Lemma~\\ref{lem:lem4} says that,\nfor $t \\in\n{\\mathcal T}$, $\\widehat \\bbeta(t)$ moves linearly along edge ${\\mathcal A}$\nof the polytope, the edge having $\\beta_j = 0$ for $j \\notin {\\mathcal\n  A}$. Moreover the regression estimates $\\widehat \\bmu(t)$ move in\nthe LARS equiangular direction ${\\bf u}_{\\mathcal A}$, (\\ref{eqn2.6}). It remains\nto show that ``${\\mathcal A}$'' changes according to the rules of Theorem\n1, which is the purpose of the next three lemmas.",
    "plain": "半开常支撑区间内最大相关按斜率 −A_A² 从左结点下降，系数恰在 l1 球表面。系数和拟合均写出同一线段，左端允许支撑改变，活动列之外为零。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3651,
+     "verdict": "ok",
+     "note": "Paper: \"Note that (5.20) implies that the maximum absolute correlation $\\widehat C(t)$ equals $\\widehat C(t_0) - A_{\\mathcal A}^2 (t - t_0)$, so that $\\widehat C(t)$ is a piecewise linear decreasing function of the Lasso parameter $t$\", together with \"${\\mathcal D}(t)$ increasing with $t$\" and \"the edge having $\\beta_j = 0$ for $j \\notin {\\mathcal A}$\". The Lean's a is exactly A_A (gram plus a²Σz = 1), the base point is L = inf T as printed, the decrease is strict, and the affine formulas match (5.20)/(5.21) after substituting w_A = A_A G^{-1}1. Binding of the constraint is legitimate because lrFace caps R by the OLS absolute norm, as the paper's bracketed remark in Lemma 4's proof requires.",
+     "readback": "For any standardized full-rank design and centered y, on any interval [L,R) where the Lasso solutions are feasible and the nonzero set is the constant set I on (L,R) (with R not exceeding the OLS absolute norm), and for any t in (L,R), any signs s agreeing with the current correlations on I, any z and a > 0 satisfying the equiangular normalisation (G z = 1 on I, z off I zero, a²·Σz = 1, so a = A_A), and any C, D that are the maximal absolute correlations at t_0 = L and at t: D = C − a²(t−L), D < C, the Lasso constraint binds (Σ|b(t)| = t), the T-balls are nested (T v ≤ L implies T v ≤ t), b(t) vanishes off I, and both β̂ and μ̂ move affinely from their t_0 values along S_A w_A resp. u_A with the factor A_A(t−L).",
+     "at": "2026-12-15T12:06:47Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3651,
+    "at": "2026-12-15T12:06:47Z",
+    "module": "Audit.A3651",
+    "name": "prove_claim_71",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -578139,7 +578271,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T12:06:47Z"
   },
   "A3651.claim_72": {
    "id": "A3651.claim_72",
@@ -578149,12 +578282,22 @@
    "label": "Figure 8, twelve knots and tangent at 1000 · p.30 · aos183_xiv.tex lines 2257-2270",
    "original": "\\begin{figure}[b]\n\\includegraphics{183f08.eps}\n\\caption{Plot of $S$ versus $T$\n    for Lasso applied to diabetes data; points indicate the $12$\n    modified LARS steps of Figure~\\textup{\\ref{fig1}};\ntriangle is $(T, S)$ boundary\n    point at $t = 1000$; dashed arrow is tangent at $t = 1000$,\n    negative slope $R_t$, \\textup{(\\ref{eqn5.39})}.\nThe $(T, S)$ curve is a decreasing,\n    convex, quadratic spline.}\n\\label{fig7}\n\\end{figure}",
    "plain": "第 30 页图 8 用原响应量纲和原系数横轴，Lasso 有十二步。逐结点取对应解，损失随预算为递减凸二次样条，t=1000 处斜率为 −2C。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3651,
+     "verdict": "ok",
+     "note": "Caption: \"points indicate the $12$ modified LARS steps of Figure~1; triangle is $(T, S)$ boundary point at $t = 1000$; dashed arrow is tangent at $t = 1000$, negative slope $R_t$ ... The $(T, S)$ curve is a decreasing, convex, quadratic spline.\" The step count 12 (not 10), the boundary point at t = 1000 and the slope −2Ĉ are all asserted, and the design/response are centered and column-standardised as in (1.1). The embedded archive reproduces the printed rows (first six and last two checked) exactly, except that variable 9 is stored at full precision (4.8598, 3.8918, 4.6728, …) where Table 1 displays the rounded 4.9, 3.9, 4.7; this is the table's display rounding of the same measurements, not a different data set.",
+     "readback": "There exists a Lasso-modified LARS run on the encoded 442×10 diabetes design and centered response, and every such run has exactly 12 steps and admits a global Lasso path b(t) (t ≥ 0) whose value at the absolute norm of each step's coefficient vector equals that step's vector; the path satisfies T(b(1000)) = 1000, the (T,S) curve on [0, Σ|b_12|] is convex, decreasing and a finite quadratic spline with S' = −2Ĉ and S'' = 2A_A², and at t = 1000 the maximal absolute correlation C is positive and dS/dT = −2C (the tangent of negative slope R_1000).",
+     "at": "2026-12-15T12:06:47Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "尚未核实十二个结点与全部区间的精确轨迹、样条拼接及 t=1000 的切线。"
+   "open": "尚未核实十二个结点与全部区间的精确轨迹、样条拼接及 t=1000 的切线。",
+   "frozen_at": "2026-12-15T12:06:47Z"
   },
   "A3651.claim_73": {
    "id": "A3651.claim_73",
@@ -578164,12 +578307,22 @@
    "label": "Convex quadratic spline and derivatives · p.31 · aos183_xiv.tex lines 2323-2331",
    "original": "Figure~\\ref{fig7} shows the $(T, S)$ curve corresponding to the Lasso estimates\nin Figure~\\ref{fig1}. The arrow indicates the tangent to the curve at $t =\n1000$, which has downward slope $R_{1000}$. The argument above relies\non the fact that $R_t({\\bf d})$ cannot be greater than $R_t$, or else\nthere would be $(T, S)$ values lying below the optimal curve. Using\nLemmas 3 and 4 it can be shown that the $(T, S)$ curve is always\nconvex, as in Figure~\\ref{fig7}, being a quadratic spline with $\\dot S (T) = -2\n\\widehat C(T)$ and $\\ddot S (T) = 2 A_{\\mathcal A}^2$.",
    "plain": "从 0 至 OLS 有效上界，有限个区段覆盖，逐段二次、总体凸非增，闭区间相对导数 −2C，非零支撑恒定的开区间二阶导数 2A²。auxDisplay73 保存凸性和单个区间上的完整局部证明，未替代全局样条命题。已证明凸性、固定非零支撑区间上的二次公式及一二阶导数。尚缺有限个此类区间覆盖整段及结点导数匹配。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3651,
+     "verdict": "ok",
+     "note": "Paper: \"Using Lemmas 3 and 4 it can be shown that the $(T, S)$ curve is always convex, as in Figure~7, being a quadratic spline with $\\dot S (T) = -2 \\widehat C(T)$ and $\\ddot S (T) = 2 A_{\\mathcal A}^2$.\" The Lean states this for all design matrices (not just the diabetes example), over the whole effective range [0, Σ|β̄_j|], with the gauge (∑_{j∈A} g_j)^{-1/2} correctly realising A_A; the decreasing part matches the Figure 8 caption. Endpoint derivatives are taken within the closed interval, so no two-sided differentiability is smuggled in at the knots.",
+     "readback": "For every n, m, every design with at least one column, centered unit-length columns and every subset of columns independent, every centered y, every full OLS vector p (all correlations zero) and every family b(t) that solves the Lasso for all t ≥ 0, the risk curve f(t) = ||y − Xb(t)||² on [0, Σ|p_j|] is convex and antitone, admits a finite partition 0 = t_0 < … < t_N = Σ|p| into constant-support Lasso arcs on each of which f is a quadratic polynomial, has one-sided derivative −2Ĉ(t) at every t in the closed interval, and has second derivative 2A_A² at every interior point of any such arc.",
+     "at": "2026-12-15T12:06:47Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "已证明凸性、固定非零支撑区间上的二次公式及一二阶导数。尚缺有限个此类区间覆盖整段及结点导数匹配。"
+   "open": "已证明凸性、固定非零支撑区间上的二次公式及一二阶导数。尚缺有限个此类区间覆盖整段及结点导数匹配。",
+   "frozen_at": "2026-12-15T12:06:47Z"
   },
   "A3651.claim_74": {
    "id": "A3651.claim_74",
@@ -578179,8 +578332,17 @@
    "label": "Equation (5.43), lower bound and equality · p.32 · aos183_xiv.tex lines 2406-2424",
    "original": "Lemma~\\ref{lem:lem7} has an important consequence. Suppose that ${\\mathcal A}$ is the\ncurrent active set for the Lasso, as in (\\ref{eqn5.21}), and that ${\\mathcal A}\n\\subseteq {\\mathcal A}_{10}$. Then Lemma~\\ref{lem:lem2} says that\n$L({\\bf d})$ is~$\\geq\nA_{\\mathcal A}$, and (\\ref{eqn5.46}) gives\n\\begin{equation}\\label{eqn5.51}\n\\Delta S \\geq -2 \\widehat C \\cdot \\Delta T + A_{\\mathcal A}^2 \\cdot\n(\\Delta T)^2,\n\\end{equation}\nwith equality if {\\bf d} is chosen to give the equiangular vector\n${\\bf u}_{\\mathcal A}$, $d_{\\mathcal A} = S_{\\mathcal A} w_{\\mathcal A}$, $d_{{\\mathcal\n    A}^c} = 0$. The Lasso operates to minimize $S(T)$ so we want\n$\\Delta S$ to be as negative as possible.  Lemma~\\ref{lem:lem7} says that if the\nsupport of {\\bf d} is not confined to ${\\mathcal A}_{10}$,\nthen $\\dot S(0)$\nexceeds the optimum value $-2 \\widehat C$; if it is confined, then\n$\\dot S(0) = -2 \\widehat C$ but $\\ddot S(0)$ exceeds the minimum value\n$2 A_{\\mathcal A}$ unless $d_{\\mathcal A}$ is proportional to $S_{\\mathcal A}\nw_{\\mathcal A}$ as in (\\ref{eqn5.21}).",
    "plain": "对零系数位的方向施加翻向后非负条件，以带符号方向和为正分母，保留式 (5.43) 的平方、取等方向及末句印作 2A 的二阶比较。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3651,
+     "verdict": "problem",
+     "note": "Paper: \"Suppose that ${\\mathcal A}$ is the current active set for the Lasso ... and that ${\\mathcal A} \\subseteq {\\mathcal A}_{10}$. Then Lemma~2 says that $L({\\bf d})$ is $\\geq A_{\\mathcal A}$, and (5.46) gives $\\Delta S \\geq -2\\widehat C\\cdot\\Delta T + A_{\\mathcal A}^2\\cdot(\\Delta T)^2$\", and later \"${\\ddot S}(0)$ exceeds the minimum value $2 A_{\\mathcal A}$ unless $d_{\\mathcal A}$ is proportional to $S_{\\mathcal A} w_{\\mathcal A}$\". The Lean silently adds the hypothesis supp d ⊆ A for the bound, whereas the printed text only assumes A ⊆ A_10 and applies the bound to directions confined to A_10 (the printed inference L(d) ≥ A_A is exactly the questionable step being repaired). It also replaces Ṡ(0) and S̈(0), defined in (5.18) as −2ĉ'd and 2d'X'Xd, by their d_+-normalised versions while keeping the printed constant 2A_A, so the final comparison 2A_A < 2L(d)² mixes the printed (misprinted, unsquared) constant with a rescaled second derivative rather than reproducing either consistent ",
+     "readback": "At a Lasso breakpoint b with maximal correlation C, for any set A contained in A_10 that is equiangular for the sign-flipped design (gauge K = A_A), and any direction d whose components on zero coordinates have the sign-oriented direction nonnegative and with L = Σ_j orientation(c_j) d_j > 0: (a) if additionally the support of d is contained in A, then for all small z > 0 the increments satisfy ΔS ≥ −2CΔT + K²(ΔT)², with equality when d equals the equiangular direction v; (b) if some support index lies outside A_10 then −2ĉ'd/L > −2C; (c) if the whole support lies in A_10 then −2ĉ'd/L = −2C and, unless d_A is proportional to S_A w_A, 2K < 2‖X(d/L)‖².",
+     "at": "2026-12-15T12:06:47Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -578197,7 +578359,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-15T12:06:47Z"
   },
   "A3651.claim_75": {
    "id": "A3651.claim_75",
@@ -578207,11 +578370,33 @@
    "label": "Constraint 1 · p.33 · aos183_xiv.tex lines 2440-2450",
    "original": "\\begin{con}\n${\\mathcal A}_1 \\subseteq {\\mathcal A}$. This\nfollows from Lemma~\\ref{lem:lem4} since for sufficiently small $\\gamma$ the\nsubsequent Lasso coefficients (\\ref{eqn5.21}),\n\\begin{equation}\n\\widehat \\beta_{\\mathcal A} (\\gamma) = \\widehat \\beta_{\\mathcal A} + \\gamma\nS_{\\mathcal A} w_{\\mathcal A},\n\\end{equation}\nwill have $\\widehat \\beta_j (\\gamma) \\ne  0,  j \\in {\\mathcal\n A}_1$.\n\\end{con}",
    "plain": "在任意有效常支撑开区间，左端非零列继续非零并包含在该支撑内，同时保留原坐标系数轨迹。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3651,
+     "verdict": "ok",
+     "note": "Paper: \"${\\mathcal A}_1 \\subseteq {\\mathcal A}$. This follows from Lemma~4 since for sufficiently small $\\gamma$ the subsequent Lasso coefficients (5.21), $\\widehat\\beta_{\\mathcal A}(\\gamma) = \\widehat\\beta_{\\mathcal A} + \\gamma S_{\\mathcal A} w_{\\mathcal A}$, will have $\\widehat\\beta_j(\\gamma) \\ne 0, j \\in {\\mathcal A}_1$.\" The inclusion is in the printed direction (support at t_0 inside the new active set), the base point is the infimum L which lrFace makes a genuine Lasso solution, and lrAngle forces a = A_A so the affine formula is exactly (5.21). Asserting nonvanishing for all t in the open interval rather than only small γ is harmless here because the support is constant on that interval by hypothesis.",
+     "readback": "On any constant-support Lasso face with left endpoint L = t_0 and nonzero set I on (L,R), for every t in (L,R) and every sign vector s matching the current correlations on I and every equiangular pair (z,a) with a = A_A, the set of indices with b(L)_j ≠ 0 is contained in I, the coefficient vector follows the affine rule b(t) = b(L) + A_A(t−L)·S_A w_A, and every coordinate that is nonzero at t_0 stays nonzero at t.",
+     "at": "2026-12-15T12:06:47Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3651,
+    "at": "2026-12-15T12:06:47Z",
+    "module": "Audit.A3651",
+    "name": "prove_claim_75",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -578225,7 +578410,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T12:06:47Z"
   },
   "A3651.claim_76": {
    "id": "A3651.claim_76",
@@ -692949,7 +693135,7 @@
     }
    },
    "frozen_at": "2026-12-15T00:00:09Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -692957,6 +693143,35 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The false claim is the appendix remark (Appendix 'Code 0', three-fold symmetry) that {XX, XZ, ZX, ZZ} is a basis of the abelianized two-qubit Pauli group; as the Lean refutation shows, these four vectors sum to zero (XX·XZ·ZX = ZZ, essentially the corner-product identity of Code 0), so the printed list is linearly dependent. The intended content of the remark — that the three-fold symmetry is represented by a symplectic matrix S with S^T λ S = λ, and that rotation cycles the corner operators — is verified true in the same Lean file (haahProveCodeZeroPrintedSymplectic, haahProveCodeZeroPrintedSymmetry), so the intended statement is true and the printed text differs only by a wrong symbol in the basis list (a single replacement, e.g. ZZ→YY, yields a genuine basis). This is an illustrative as",
+      "provider": "peer",
+      "model": "glm-5.4"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Printed set: ['XX', 'XZ', 'ZX', 'ZZ']\n  XX -> (1, 0, 1, 0)\n  XZ -> (1, 0, 0, 1)\n  ZX -> (0, 1, 1, 0)\n  ZZ -> (0, 1, 0, 1)\nSum over F_2 of XX+XZ+ZX+ZZ = (0, 0, 0, 0)\nCoefficients of this relation are (1,1,1,1), all nonzero, yet the sum is the zero vector.\nHence the four vectors are linearly dependent.\nRank over F_2 of {XX,XZ,ZX,ZZ} = 3\nDimension of abelianised P_2 = 4\nSpan dimension is 3 not 4, so the span is not all of P_2\nand the set is not a basis (a basis would require rank 4).\nCONFIRMED\n",
+     "script": "# Independent check of the printed claim for Code 0 in arXiv:1101.1962v2:\n# \"the basis for P_2 as {XX, XZ, ZX, ZZ}\"\n#\n# Paper definition (Code 0 appendix): abelianised Pauli operators on\n# 2 qubits form a 4-dimensional vector space over F_2, phases ignored,\n# product = addition of binary vectors.\n# For one qubit write a Pauli as (x-component, z-component):\n#   I = (0,0), X = (1,0), Z = (0,1), Y = (1,1).\n# A 2-qubit Pauli is the concatenation for qubit 1 and qubit 2,\n# hence a vector in F_2^4.  A basis must be linearly independent\n# (equivalently rank 4 and span all of F_2^4).\n\ndef pauli_vec(name):\n    # name: two letters, e.g. \"XX\", \"XZ\", \"ZX\", \"ZZ\"\n    comp = {'I': (0, 0), 'X': (1, 0), 'Z': (0, 1), 'Y': (1, 1)}\n    v = []\n    for ch in name:\n        v.extend(comp[ch])\n    return tuple(v)\n\nprinted = [\"XX\", \"XZ\", \"ZX\", \"ZZ\"]\nvectors = [pauli_vec(s) for s in printed]  # tuples over F_2, length 4\n\nprint(\"Printed set:\", printed)\nfor s, v in zip(printed, vectors):\n    print(f\"  {s} -> {v}\")\n\n# Sum (over F_2) of all four vectors, computed with exact integers mod 2.\ntotal = tuple(sum(v[i] for v in vectors) % 2 for i in range(4))\nprint(\"Sum over F_2 of XX+XZ+ZX+ZZ =\", total)\nprint(\"Coefficients of this relation are (1,1,1,1), all nonzero,\",\n      \"yet the sum is the zero vector.\")\nprint(\"Hence the four vectors are linearly dependent.\")\n\n# Rank over F_2 by exact Gaussian elimination on integer bitmasks.\nmasks = []\nfor v in vectors:\n    m = 0\n    for i, b in enumerate(v):\n        if b:\n            m |= (1 << i)\n    masks.append(m)\n\nrank = 0\nbasis = []\nfor m in masks:\n    x = m\n    for b in basis:\n        # eliminate highest set bit of b from x\n        hb = b.bit_length() - 1\n        if (x >> hb) & 1:\n            x ^= b\n    if x:\n        basis.append(x)\n        basis.sort(key=lambda y: y.bit_length(), reverse=True)\n        rank += 1\n\nprint(\"Rank over F_2 of {XX,XZ,ZX,ZZ} =\", rank)\nprint(\"Dimension of abelianised P_2 =\", 4)\nprint(\"Span dimension is\", rank, \"not 4, so the span is not all of P_2\")\nprint(\"and the set is not a basis (a basis would require rank 4).\")\n\nif total == (0, 0, 0, 0) and rank < 4:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:06:47Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:06:47Z"
    }
   },
   "A3818.claim_16": {
@@ -697366,7 +697581,7 @@
     }
    },
    "frozen_at": "2026-12-15T01:21:44Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -697374,6 +697589,35 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Eq. (38) in §II.B is printed as Pr[|N_{|w_k>}(|r>) - (ω_k+Δ'_k)mn| < δ mn] < 2e^{-2δ²mn}, but the two one-sided Chernoff bounds immediately preceding it (Pr[X-μN < -a] < e^{-2a²/N} and Pr[X-μN > a] < e^{-2a²/N}) combine to bound the *deviation* event, i.e. the inner inequality must be '>' (or the outer one reversed). The authors' own next sentence — 'If we take δ₂=(d+1)δ₁, then by Chernoff's bound, for every ε there are sufficiently large mn so that |r> is δ₂-typical with probability 1-ε' — and the subsequent Schumacher-compression/Hausladen arguments use exactly the corrected direction, and the Lean refutation only exploits the printed '<' via a deterministic channel where the central-window probability is 1. This is a single inequality-direction slip; Lemma 1 and Theorem 1 (C_E = max qua",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "x = (0, 0), rho = [Fraction(1, 1)], delta1 = 1, N = mn = 2\nx in supported frequency window: True\noutput frequency mean = sum_i P(x_i,j) = 2\ny = (0, 0): count_j(y) = 2, weight = 1, |count-mean| = 0, in central window: True\nLHS (central-window probability) = 1 = 1.0\nRHS = 2*exp(-2*delta^2*mn) = 2*exp(-4) ~= 0.03663127777746836\nexact lower bound exp(4) > 71/3 > 2, hence 2*exp(-4) < 1\nprinted statement claims LHS < RHS, i.e. 1 < 2*exp(-4) ~= 0.03663127777746836: False\nLHS = 1 but RHS = 2*exp(-4) < 1, so the printed strict inequality fails on this instance.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom itertools import product\nimport math\n\n# Instance from the Lean refutation, following the paper's definitions:\n# d = out = 1, m = 1, n = 2 (so mn = 2), delta_1 = delta = 1\n# P(0|0) = 1, rho(0) = 1, x = (0,0), j = 0\nd = 1\nout = 1\nm = 1\nn = 2\nN = m * n\ndelta = Fraction(1, 1)\ndelta1 = Fraction(1, 1)\n\n# P[i][y] as exact fractions\nP = [[Fraction(1, 1)]]          # P[0][0] = 1\nrho = [Fraction(1, 1)]          # rho[0] = 1\nx = (0, 0)\nj = 0\n\ndef freq_count(word, a):\n    return sum(1 for v in word if v == a)\n\n# Check x is in the supported frequency window for rho, width delta1:\n# for a with rho[a] > 0: |count_a(x) - rho[a]*N| < delta1*N\n# for a with rho[a] == 0: count_a(x) == 0\nin_window = True\nfor a in range(d):\n    c = freq_count(x, a)\n    if rho[a] == 0:\n        if c != 0:\n            in_window = False\n    else:\n        if not (abs(Fraction(c) - rho[a] * N) < delta1 * N):\n            in_window = False\nprint(f\"x = {x}, rho = {rho}, delta1 = {delta1}, N = mn = {N}\")\nprint(f\"x in supported frequency window: {in_window}\")\nassert in_window\n\n# Output frequency mean: sum_i P(x_i, j)\nmean = sum(P[x[i]][j] for i in range(N))\nprint(f\"output frequency mean = sum_i P(x_i,j) = {mean}\")\n\n# Left-hand side of Eq.(38) as formalised:\n# sum_y [ |count_j(y) - mean| < delta*N ] * prod_i P(x_i, y_i)\nlhs = Fraction(0, 1)\nfor y in product(range(out), repeat=N):\n    cnt = freq_count(y, j)\n    weight = Fraction(1, 1)\n    for i in range(N):\n        weight *= P[x[i]][y[i]]\n    inside = abs(Fraction(cnt) - mean) < delta * N\n    print(f\"y = {y}: count_j(y) = {cnt}, weight = {weight}, \"\n          f\"|count-mean| = {abs(Fraction(cnt)-mean)}, in central window: {inside}\")\n    if inside:\n        lhs += weight\n\nprint(f\"LHS (central-window probability) = {lhs} = {float(lhs)}\")\n\n# Right-hand side: 2*exp(-2*delta^2*N) = 2*exp(-4)\nrhs_float = 2.0 * math.exp(-2.0 * float(delta) ** 2 * N)\nprint(f\"RHS = 2*exp(-2*delta^2*mn) = 2*exp(-4) ~= {rhs_float}\")\n\n# Rigorous exact check that RHS < 1, i.e. 2*exp(-4) < 1, i.e. exp(4) > 2:\n# exp(4) > 1 + 4 + 4^2/2! + 4^3/3! (all further terms positive), computed exactly.\nexp4_lower = sum(Fraction(4 ** k, math.factorial(k)) for k in range(4))\nprint(f\"exact lower bound exp(4) > {exp4_lower} > 2, hence 2*exp(-4) < 1\")\n\nprinted_claims_lhs_lt_rhs = lhs < 2 * math.exp(-2.0 * float(delta) ** 2 * N)\nprint(f\"printed statement claims LHS < RHS, i.e. 1 < 2*exp(-4) ~= {rhs_float}: {printed_claims_lhs_lt_rhs}\")\n\nif lhs == 1 and exp4_lower > 2:\n    print(\"LHS = 1 but RHS = 2*exp(-4) < 1, so the printed strict inequality fails on this instance.\")\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:06:47Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:06:47Z"
    }
   },
   "A3828.claim_22": {
@@ -721152,13 +721396,42 @@
     }
    },
    "frozen_at": "2026-12-15T06:54:54Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "Theorem 2 prints the embedding sphere radius as $\\sqrt{n(m-n)/n}$ (and the preceding line $\\|\\bar{\\sP}\\|^2 = n(m-n)/n$), but the surrounding text — the paragraph after Eq. (32), the Figure 15 caption ('sphere of radius $\\sqrt{n(m-n)/m}$'), the abstract, and the simplex/orthoplex bounds (Eq. 40, Eq. 41) which are derived from this radius — all use $n(m-n)/m$. The Lean refutation only breaks the third conjunct at $m=2,n=1$, where $\\|P-\\tfrac12 I\\|^2 = 1/2 = n(m-n)/m$, not $n(m-n)/n = 1$; the isometry and distance parts of the main theorem are untouched. Hence this is a single-symbol slip ($n$ for $m$ in a denominator), and the intended main theorem is true and is what the paper actually uses.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "m=2, n=1\nP = [[Fraction(1, 1), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1)]]\nP symmetric: True, idempotent: True, trace: 1\nbarP = P - (n/m)I = [[Fraction(1, 2), Fraction(0, 1)], [Fraction(0, 1), Fraction(-1, 2)]]\nactual ||barP||^2 = 1/2\nprinted radius^2 = n(m-n)/n = 1\nd_c^2 = n - trace(PQ) = 0, (1/2)||P-Q||^2 = 0\nThe printed radius squared differs from the actual ||barP||^2.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Theorem 2 (Section 5): for an n-plane projection matrix Pbar,\n# ||Pbar||^2 is claimed to be the square of the printed radius\n# sqrt(n(m-n)/n), i.e. n(m-n)/n.\n# Counterexample instance from the Lean refutation: m=2, n=1,\n# P = Q = [[1,0],[0,0]].\n\nm = 2\nn = 1\n\nP = [[Fraction(1), Fraction(0)],\n     [Fraction(0), Fraction(0)]]\nQ = [[Fraction(1), Fraction(0)],\n     [Fraction(0), Fraction(0)]]\n\ndef transpose(A):\n    return [[A[j][i] for j in range(len(A))] for i in range(len(A[0]))]\n\ndef matmul(A, B):\n    return [[sum(A[i][k] * B[k][j] for k in range(len(B)))\n             for j in range(len(B[0]))] for i in range(len(A))]\n\ndef trace(A):\n    return sum(A[i][i] for i in range(len(A)))\n\ndef sub(A, B):\n    return [[A[i][j] - B[i][j] for j in range(len(A[0]))] for i in range(len(A))]\n\ndef frob_sq(A):\n    return sum(A[i][j] * A[i][j] for i in range(len(A)) for j in range(len(A[0])))\n\n# Verify P is a valid orthogonal projection of rank n: symmetric, idempotent, trace n.\nassert transpose(P) == P, \"P not symmetric\"\nassert matmul(P, P) == P, \"P not idempotent\"\nassert trace(P) == Fraction(n), \"trace(P) != n\"\nassert transpose(Q) == Q and matmul(Q, Q) == Q and trace(Q) == Fraction(n)\n\n# barP = P - (n/m) I\nshift = Fraction(n, m)\nI = [[Fraction(1 if i == j else 0) for j in range(m)] for i in range(m)]\nbarP = [[P[i][j] - shift * I[i][j] for j in range(m)] for i in range(m)]\n\nactual_sq = frob_sq(barP)                      # ||barP||^2, exact\nprinted_sq = Fraction(n * (m - n), n)          # (sqrt(n(m-n)/n))^2 as printed\n\n# Also check the distance identity for P=Q (it holds, 0=0);\n# the failure is in the radius.\ndc_sq = Fraction(n) - trace(matmul(P, Q))      # d_c^2 = n - trace(PQ)\ndist_sq = Fraction(1, 2) * frob_sq(sub(P, Q))  # (1/sqrt2 * ||P-Q||)^2\n\nprint(f\"m={m}, n={n}\")\nprint(f\"P = {P}\")\nprint(f\"P symmetric: {transpose(P) == P}, idempotent: {matmul(P,P) == P}, trace: {trace(P)}\")\nprint(f\"barP = P - (n/m)I = {barP}\")\nprint(f\"actual ||barP||^2 = {actual_sq}\")\nprint(f\"printed radius^2 = n(m-n)/n = {printed_sq}\")\nprint(f\"d_c^2 = n - trace(PQ) = {dc_sq}, (1/2)||P-Q||^2 = {dist_sq}\")\nprint(\"The printed radius squared differs from the actual ||barP||^2.\" \n      if actual_sq != printed_sq else \"They agree.\")\n\nif actual_sq != printed_sq:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:06:47Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:06:47Z"
    }
   },
   "A3894.claim_3": {
@@ -741398,9 +741671,38 @@
     }
    },
    "frozen_at": "2026-12-15T11:13:43Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The flagged text is the §1 sentence reporting that Billey–Burdzy–Sagan \"verified it computationally for all $2^m$ subsets containing a largest value $m=\\max(S)=20$\"; the number of subsets of [20] whose maximum is 20 is 2^19, not 2^20 (the Lean refutation shows the filtered powerset is a proper subset of the full powerset of card 2^20). The authors' intended assertion — that the conjecture was checked for every subset with max 20 — is true and is exactly what the surrounding discussion (and the later log-concavity check for max(S) ≤ 20) uses; only the exponent/constant is slipped (2^m for 2^{m-1}, i.e. counting all subsets of [m] rather than those containing m). This is a counting slip in a historical remark about prior computational evidence, and Theorem 1.2 (the main positivity theorem) a",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "m = 20\nGround set [20] has 20 elements; total subsets = 1048576\nPrinted number of subsets with largest element 20: 2^20 = 1048576\nEnumerated number of subsets of [20] containing 20: 524288\nBy the free-choice argument this is 2^19 = 524288\nSubsets of [20] not containing 20 (e.g. the empty set): 524288\nPrinted value equals actual value? False\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"\nCheck the printed count in Section 1 of arXiv:1605.01708v1:\n\n    \"... verified it computationally for all 2^m subsets containing\n     a largest value m = max(S) = 20 ...\"\n\nInterpreted following the paper's definitions:\n  - the ground set is [20] = {1, 2, ..., 20},\n  - S ranges over subsets of [20],\n  - \"containing a largest value m = max(S) = 20\" means 20 in S\n    (equivalently max(S) = 20).\n\nPrinted value for m = 20:  2^20\nActual value:             number of subsets of [20] containing 20.\n\nA subset containing 20 is determined by an arbitrary subset of the\nremaining 19 elements {1, ..., 19}, so the actual count is 2^19.\nThis program enumerates them explicitly (524288 subsets) and compares.\n\"\"\"\n\ndef main() -> None:\n    m = 20\n    ground = list(range(1, m + 1))          # [20] = {1,...,20}\n    others = list(range(1, m))             # {1,...,19}: free choices\n    printed = 2 ** m                       # printed claim: 2^20\n\n    # Enumerate every subset of [20] containing 20, by bitmask over others.\n    actual = 0\n    for mask in range(1 << len(others)):\n        subset = {m}\n        for i, value in enumerate(others):\n            if (mask >> i) & 1:\n                subset.add(value)\n        # Verify by the paper's criterion: largest element is exactly 20.\n        assert max(subset) == m\n        assert m in subset\n        assert subset.issubset(set(ground))\n        actual += 1\n\n    # A concrete check that not every subset of [20] contains 20\n    # (e.g. the empty set and {1}), so the count cannot be 2^20.\n    total_subsets = 1 << len(ground)\n    without_m = total_subsets - actual\n\n    print(f\"m = {m}\")\n    print(f\"Ground set [20] has {len(ground)} elements; total subsets = {total_subsets}\")\n    print(f\"Printed number of subsets with largest element 20: 2^{m} = {printed}\")\n    print(f\"Enumerated number of subsets of [20] containing {m}: {actual}\")\n    print(f\"By the free-choice argument this is 2^{m-1} = {2 ** (m - 1)}\")\n    print(f\"Subsets of [20] not containing {m} (e.g. the empty set): {without_m}\")\n    print(f\"Printed value equals actual value? {printed == actual}\")\n\n    if printed != actual:\n        print(\"CONFIRMED\")\n    else:\n        print(\"NOT CONFIRMED\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:06:47Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:06:47Z"
    }
   },
   "A3923.claim_43": {
