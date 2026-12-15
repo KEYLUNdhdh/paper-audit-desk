@@ -676003,11 +676003,45 @@
     }
    },
    "frozen_at": "2026-12-14T23:04:39Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
-   "second_redone": "2026-12-15T02:09:51Z"
+   "second_redone": "2026-12-15T02:09:51Z",
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The refuted statement is the §11 (\"Tensor nonnegative definiteness is NP-hard\") construction s_{ijkl}=a_{ij} if i=k and j=l (0 otherwise), which the paper asserts is \"symmetric since a_{ij}=a_{ji}\" and then uses to claim S is Gramian iff A is completely positive; the Lean refutations (hlRefutePrintedQuarticIsSymmetric, hlRefutePrintedQuarticGramEquivalence) show the array is not symmetric and, since Gramian forces symmetry, the equivalence fails (e.g. A=all ones). This is not a mere symbol slip: symmetrising the array repairs symmetry but destroys the entrywise argument, and (x_1^2+x_2^2)^2 is not a sum of fourth powers of linear forms, so the Gramian half of Theorem 11.4 and its corollary about sums of fourth powers lose their proof. However the paper's headline contributions — the abstra",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "轻微",
+      "reason": "In §11 (Theorem thm:nonneg) the tensor defined by s_ijkl=a_ij if i=k,j=l else 0 is claimed symmetric via a_ij=a_ji and Grammian iff A is completely positive. This is false: for n=2 and A all-ones, A is completely positive but s_0101=1 while s_0011=0, so the tensor is not symmetric and cannot be Grammian. The nonnegative-definiteness part survives because its quartic sum_ij a_ij x_i^2 x_j^2 still captures copositivity, and the Grammian NP-hardness can be repaired with the symmetrised, off-diagonally rescaled tensor, so the paper's main NP-hardness claims are not ultimately lost.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v5",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n = 2, A = [[1,1],[1,1]] is symmetric\nA is completely positive: B=[[1],[1]], B*B^T = [['1', '1'], ['1', '1']]\ns_0101 = 1\ns_0011 = 0\nrequired symmetry s_ijkl = s_ikjl gives 1 = 0: False\nGrammian would require s_0101 = s_0011, but 1 != 0; so tensor is not Grammian while A is completely positive\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Paper section 11 (Tensor nonnegative definiteness):\n# For symmetric A=[a_ij], define the 4-tensor\n#   s_ijkl = a_ij if i=k and j=l, else 0.\n# It is claimed to be symmetric, and Grammian iff A is completely positive.\n# Grammian means s_ijkl = sum_p w_ip w_jp w_kp w_lp for some w.\n# Such a sum is invariant under permuting the four indices.\n\nn = 2\n# Counterexample instance from the formalisation: A_ij = 1 for all i,j.\nA = [[Fraction(1) for _ in range(n)] for _ in range(n)]\n\ndef T(i, j, k, l):\n    return A[i][j] if (i == k and j == l) else Fraction(0)\n\n# A is symmetric.\nassert all(A[i][j] == A[j][i] for i in range(n) for j in range(n))\nprint(\"n = 2, A = [[1,1],[1,1]] is symmetric\")\n\n# A is completely positive: r=1, B = [[1],[1]] >= 0, and B B^T = A.\nB = [[Fraction(1)], [Fraction(1)]]\nassert all(B[i][p] >= 0 for i in range(n) for p in range(1))\nBBt = [[sum(B[i][p] * B[j][p] for p in range(1)) for j in range(n)] for i in range(n)]\nassert BBt == A\nprint(\"A is completely positive: B=[[1],[1]], B*B^T =\", [[str(x) for x in row] for row in BBt])\n\n# Compute the two tensor entries compared by the symmetry\n# s_ijkl = s_ikjl (swap the 2nd and 3rd indices), at (i,j,k,l)=(0,1,0,1).\nlhs = T(0, 1, 0, 1)   # i=k and j=l, so A_01 = 1\nrhs = T(0, 0, 1, 1)   # i != k, so 0\nprint(f\"s_0101 = {lhs}\")\nprint(f\"s_0011 = {rhs}\")\nprint(f\"required symmetry s_ijkl = s_ikjl gives {lhs} = {rhs}: {lhs == rhs}\")\n\n# Any Grammian tensor sum_p w_ip w_jp w_kp w_lp is unchanged by\n# swapping indices, so it would require lhs == rhs. Hence this tensor\n# is not Grammian, although A is completely positive.\n# Therefore the printed equivalence \"Grammian iff completely positive\"\n# fails on this instance (and the claimed symmetry also fails).\nprint(\"Grammian would require s_0101 = s_0011, but 1 != 0; \"\n      \"so tensor is not Grammian while A is completely positive\")\n\nprint(\"CONFIRMED\" if (lhs != rhs and BBt == A) else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T05:02:13Z",
+    "passed": true,
+    "publish_at": "2026-12-15T05:02:13Z"
+   }
   },
   "A3816.claim_70": {
    "id": "A3816.claim_70",
