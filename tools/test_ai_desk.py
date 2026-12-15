@@ -1070,6 +1070,24 @@ class OneShot(base.FlowBase):
         res, _ = self.sweep(Model())
         self.assertNotIn('cover', [r['kind'] for r in res['results']])   # 清点过就不再清点
 
+    def test_cover_with_no_results_stops_despite_old_transient_error(self):
+        """模型正常回复但清点不出结论时，覆盖掉旧的临时报错，不再轮轮重来（2026-12-15 A2670 补清点了 160 多轮）。"""
+        self.act('formalise 2501.00001', base.FORM, 'alice', 10)
+        self.sweep(Model(review={'claim_1': REVIEW_OK, 'claim_2': REVIEW_OK}))
+        s = lean_desk.state()
+        s['forms']['A10'].pop('coverage')
+        s['forms']['A10']['ai_cover'] = dict(tries=163, error='HTTP 402 step: Budget pool quota has been exhausted.')
+        ci.save(lean_desk.STATE, s)
+        lean_desk.sync(s)
+        empty = Model()
+        empty.coverage = dict(results=[], missing=[])                  # 回复里没有任何结论
+        res, _ = self.sweep(empty)
+        self.assertIn('cover', [r['kind'] for r in res['results']])
+        rec = lean_desk.state()['forms']['A10']['ai_cover']
+        self.assertFalse(lean_desk.transient(rec['error']))
+        res, _ = self.sweep(empty)
+        self.assertNotIn('cover', [r['kind'] for r in res['results']])   # 不再重来
+
     def test_limits_from_environment(self):
         for n in (10, 11):
             self.act(f'formalise 2501.0000{n - 9}', base.FORM.replace('2501.00001', f'2501.0000{n - 9}'), f'u{n}', n)
@@ -1439,6 +1457,11 @@ class ReliabilityAndFastSharding(base.FlowBase):
         self.assertIn('free', ai_desk.DEAD)
         self.assertIn('free', ai_desk.AUTH_ERRORS)
         self.assertIn('HTTP 401', ai_desk.AUTH_ERRORS['free'])
+        self.assertEqual(ai_desk.FAILS['free'], {'HTTP 401': 1})   # 失败按原因记数，记进 ai_usage
+        self.assertEqual(ai_desk.fail_reason(RuntimeError('HTTP 429 peer: Throttling')), 'HTTP 429 限流')
+        self.assertEqual(ai_desk.fail_reason(RuntimeError('HTTP 503 peer: busy')), 'HTTP 5xx 服务器出错')
+        self.assertEqual(ai_desk.fail_reason(TimeoutError('The read operation timed out')), '超时')
+        self.assertEqual(ai_desk.fail_reason(ValueError('空回复')), '空回复')
 
     def _confirmed_claim(self):
         self.act('formalise 2501.00001', ONE_SHOT, 'alice', 10)

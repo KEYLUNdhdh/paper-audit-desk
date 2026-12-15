@@ -1131,9 +1131,16 @@ def apply_ai(s, v, write=False):
         if not f:
             return notes
         f.setdefault('ai_cover', dict(tries=0))['tries'] += n
-        if v.get('error') or not v.get('coverage') or (f.get('coverage') or {}).get('results'):
-            if v.get('error'):
-                f['ai_cover']['error'] = v['error']
+        if v.get('error'):
+            f['ai_cover']['error'] = v['error']
+            return notes
+        if not v.get('coverage'):
+            # 模型正常回复了、但论文里清点不出编号结论（例如工程类论文）：记成不可重试的结论。
+            # 以前不覆盖旧的 402 报错，旧报错一直算「临时故障」，同一份 A2670 被补清点了 160 多轮（2026-12-15）
+            f['ai_cover']['error'] = '模型没从论文里清点出编号结论'
+            return notes
+        f['ai_cover'].pop('error', None)
+        if (f.get('coverage') or {}).get('results'):
             return notes
         f['coverage'] = dict(v['coverage'], at=ci.now())
         frac, missing = ci.coverage(f)
@@ -1732,6 +1739,12 @@ def ai_record(out):
         for v in batches:
             for k, msg in (v.get('auth_errors') or {}).items():
                 auth_errors[k] = str(msg)[:300]
+        fails = {}   # 各渠道失败按原因合并（限流、超时、HTTP 4xx…），查某个渠道为什么总失败
+        for v in batches:
+            for k, why in (v.get('fails') or {}).items():
+                acc = fails.setdefault(k, {})
+                for r, n in (why or {}).items():
+                    acc[str(r)[:60]] = acc.get(str(r)[:60], 0) + int(n or 0)
         deferred = {}
         for r in all_results:
             if '缺少第二家独立模型渠道' in str(r.get('error') or ''):
@@ -1753,6 +1766,8 @@ def ai_record(out):
             row['deferred'] = deferred
         if auth_errors:
             row['auth_errors'] = auth_errors
+        if fails:
+            row['fails'] = fails
         if any(v.get('budget_reached') for v in batches):
             row['budget_reached'] = True
         if len(batches) > 1:

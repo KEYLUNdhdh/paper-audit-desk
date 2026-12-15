@@ -109,6 +109,7 @@ CALLS_LOCK = threading.Lock()
 TOKENS = {}                 # {渠道: {model, host, calls, prompt, completion, no_usage}}：按渠道记 token，给维护者按账单算钱
                             # （渠道名只是代号：peer、backup 可能被仓库变量改成别的模型，以 model、host 为准）
 DEAD = set()                # 本轮已熔断的渠道（401/402/403 或明确余额不足/欠费）
+FAILS = {}                  # {provider: {原因: 次数}}：每次失败按原因分类计数，记进 ai_usage，好查某个渠道为什么总失败
 AUTH_ERRORS = {}            # {provider: 'HTTP 401/403 ...' 或 '额度用完 ...'}，渠道不可用单独记进 ai_usage，让 mine 和首页能看到
 COOLDOWN = {}               # {provider: 解封时间戳}
 NO_EFFORT = set()           # 不接受 reasoning_effort 字段的渠道（例如 Meta Model API）
@@ -128,6 +129,7 @@ def reset_providers():
     with CALLS_LOCK:
         DEAD.clear()
         AUTH_ERRORS.clear()
+        FAILS.clear()
         COOLDOWN.clear()
         NO_EFFORT.clear()
         _PROVIDER_SEMS.clear()
@@ -357,6 +359,9 @@ def _call_order(order, prompt, effort=None, allow_cooled=True, profile='judge', 
             last_err = e
             with CALLS_LOCK:
                 CALLS[p + '_failed'] = CALLS.get(p + '_failed', 0) + 1
+                why = FAILS.setdefault(p, {})
+                k = fail_reason(e)
+                why[k] = why.get(k, 0) + 1
             return None, False
         finally:
             sem.release()
@@ -403,6 +408,22 @@ def _call_order(order, prompt, effort=None, allow_cooled=True, profile='judge', 
         _TLS.fast_fail = prev_fast
         _TLS.timeout = prev_timeout
     raise last_err or RuntimeError(empty_msg or f'没有可用的模型渠道（{", ".join(order)} 已熔断、冷却或并发已满）')
+
+
+def fail_reason(e):
+    """把一次失败归成几类（只记类别，不记接口返回的原文）：限流、超时、请求被拒（4xx 带状态码）、服务器出错、网络、空回复、其他。"""
+    msg = str(e)
+    m = re.search(r'HTTP (?:Error )?(\d{3})', msg)
+    if m:
+        code = m.group(1)
+        return 'HTTP 429 限流' if code == '429' else ('HTTP 5xx 服务器出错' if code.startswith('5') else f'HTTP {code}')
+    if isinstance(e, TimeoutError) or re.search(r'timed out|[Tt]imeout|时长上限', msg):
+        return '超时'
+    if '空回复' in msg:
+        return '空回复'
+    if re.search(r'urlopen error|Connection|Remote end closed|IncompleteRead', msg):
+        return '网络'
+    return '其他：' + type(e).__name__
 
 
 def llm(prompt, effort=None, profile='judge'):
@@ -2634,6 +2655,7 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
     deadline = started + budget if budget and budget > 0 else None
     CALLS.clear()
     TOKENS.clear()
+    FAILS.clear()
     reset_providers()
     _PAPER_CACHE.clear()
     # 账单已经显示 Step 额度耗尽：开工前直接熔断，整轮一次都不撞 Step
@@ -2728,6 +2750,8 @@ def sweep(out, fetch=None, ask=None, check=None, check_sol=None, run=None, lates
                  tokens={k: dict(v) for k, v in TOKENS.items()})
         if AUTH_ERRORS:
             d['auth_errors'] = dict(AUTH_ERRORS)
+        if FAILS:
+            d['fails'] = {k: dict(v) for k, v in FAILS.items()}
         deferred = {}
         for r in res_list:
             if '缺少第二家独立模型渠道' in str(r.get('error') or ''):
