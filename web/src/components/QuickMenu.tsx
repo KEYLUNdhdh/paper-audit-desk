@@ -1,6 +1,6 @@
-import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
+import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { AUDIT_STANDARD, GITHUB, LEAN_PROCESS, SITE } from '../lib/site'
 import { useSelectionRail } from '../lib/useSelectionRail'
 import { earlyPapers, problemStages } from '../lib/stats'
@@ -22,7 +22,8 @@ export const NAV = [
 
 type Section = typeof NAV[number]
 type Props = { show: OpenLibrary }
-const narrow = window.matchMedia('(max-width: 900px)')
+// 半屏窗口（约 700–900px）仍放得下六个链接，只有手机宽度才收进菜单。
+const narrow = window.matchMedia('(max-width: 640px)')
 function subscribe(notify: () => void) {
   narrow.addEventListener('change', notify)
   return () => narrow.removeEventListener('change', notify)
@@ -126,97 +127,17 @@ function MenuLinks({ section, active, show, close }: Props & { section: Section;
   }
 }
 
-function DesktopNav(props: Props) {
-  const { pathname, key } = useLocation()
+// 顶栏只放六个直达链接：不挂下拉，子页面在各页内部导航。
+function DesktopNav() {
+  const { pathname } = useLocation()
   const rail = useSelectionRail(pathname)
-  const [open, setOpen] = useState('')
-  const timer = useRef<number>(0)
-  const pressed = useRef('')
-  const close = () => {
-    window.clearTimeout(timer.current)
-    pressed.current = ''
-    setOpen('')
-  }
-  useEffect(() => {
-    close()
-    return () => window.clearTimeout(timer.current)
-  }, [key])
-  useEffect(() => {
-    if (!open) return
-    const outside = (event: Event) => {
-      if (!(event.target instanceof Element) || !event.target.closest('.desk-nav')) close()
-    }
-    const escape = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== 'Escape') return
-      const trigger = document.getElementById('menu-' + open)
-      if (trigger?.parentElement?.contains(document.activeElement)) trigger.focus()
-      close()
-    }
-    document.addEventListener('pointerdown', outside)
-    document.addEventListener('focusin', outside)
-    document.addEventListener('keydown', escape)
-    window.addEventListener('blur', close)
-    return () => {
-      document.removeEventListener('pointerdown', outside)
-      document.removeEventListener('focusin', outside)
-      document.removeEventListener('keydown', escape)
-      window.removeEventListener('blur', close)
-    }
-  }, [open])
-
-  function onKeys(e: KeyboardEvent<HTMLDivElement>, id: string) {
-    if (e.altKey || e.metaKey || e.ctrlKey || !['ArrowDown', 'ArrowUp'].includes(e.key)) return
-    e.preventDefault()
-    window.clearTimeout(timer.current)
-    const links = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('.menu-links a,.menu-links button'))
-    const i = links.indexOf(document.activeElement as HTMLElement)
-    const step = e.key === 'ArrowDown' ? 1 : -1
-    setOpen(id)
-    requestAnimationFrame(() => links[i === -1 ? (step > 0 ? 0 : links.length - 1) : (i + step + links.length) % links.length]?.focus())
-  }
-
   return (
-    <nav className="desk-nav" ref={rail} aria-label="主导航"
-      onPointerLeave={e => {
-        if (e.pointerType !== 'mouse' || e.currentTarget.querySelector('.menu-links :focus-visible')) return
-        window.clearTimeout(timer.current)
-        timer.current = window.setTimeout(close, 155)
-      }}>
+    <nav className="desk-nav" ref={rail} aria-label="主导航">
       {NAV.map(item => (
-        <div key={item.id} className="nav-slot" data-rail-current={pathname === item.to ? '' : undefined}
-          onPointerEnter={e => {
-            if (e.pointerType !== 'mouse') return
-            window.clearTimeout(timer.current)
-            if (open === item.id) return
-            timer.current = window.setTimeout(() => {
-              pressed.current = ''
-              setOpen(item.id)
-            }, open ? 50 : 105)
-          }}
-          onPointerLeave={e => { if (e.pointerType === 'mouse') window.clearTimeout(timer.current) }}
-          onKeyDown={e => onKeys(e, item.id)}
-          onFocus={e => {
-            if (e.target.matches(':focus-visible') && open && open !== item.id) close()
-          }}>
+        <div key={item.id} className="nav-slot" data-rail-current={pathname === item.to ? '' : undefined}>
           <NavLink to={item.to} end className="nav-link" onClick={() => {
-            close()
             if (pathname === item.to) window.scrollTo({ top: 0 })
           }}>{item.label}</NavLink>
-          <button id={'menu-' + item.id} type="button" className="nav-disclosure"
-            aria-label={item.title + '菜单'} aria-expanded={open === item.id}
-            aria-controls={'menu-items-' + item.id} onClick={() => {
-              window.clearTimeout(timer.current)
-              if (pressed.current === item.id || (open === item.id && !window.matchMedia('(hover:hover)').matches)) return close()
-              pressed.current = item.id
-              setOpen(item.id)
-            }}>
-            <ChevronDown size={13} strokeWidth={1.6} />
-          </button>
-          <div className="nav-drop" id={'menu-items-' + item.id} inert={open !== item.id}>
-            <div className="menu-links">
-              <MenuLinks {...props} section={item} active={open === item.id} close={close} />
-            </div>
-          </div>
         </div>
       ))}
     </nav>
@@ -308,5 +229,5 @@ function MobileNav(props: Props) {
 
 export default function QuickMenu(props: Props) {
   const mobile = useSyncExternalStore(subscribe, () => narrow.matches)
-  return mobile ? <MobileNav {...props} /> : <DesktopNav {...props} />
+  return mobile ? <MobileNav {...props} /> : <DesktopNav />
 }

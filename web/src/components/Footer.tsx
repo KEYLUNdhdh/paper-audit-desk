@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowUp, ArrowUpRight } from 'lucide-react'
+import GroupBadge from './GroupBadge'
 import { AUDIT_STANDARD, GITHUB, LEAN_PROCESS, SITE } from '../lib/site'
 import { useInView } from '../lib/useInView'
 import { useData } from '../lib/useData'
@@ -48,7 +49,7 @@ export default function Footer({ show }: { show: OpenLibrary }) {
         </div>
         <div className="footer-base">
           <span>© {new Date().getFullYear()} Paper Audit Desk · Apache-2.0</span>
-          <span>交流 QQ 群 832636034</span>
+          <GroupBadge className="footer-group" />
           <button type="button" onClick={() => {
             document.getElementById('main')?.focus({ preventScroll: true })
             window.scrollTo({ top: 0 })

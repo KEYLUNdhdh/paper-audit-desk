@@ -943,7 +943,7 @@ const CLAIM_DRAWER_STATE = `(() => {
 
 const CLICK_CLAIM_COPY = "(() => { const d = document.querySelector('dialog.dialog-panel[open]'); if (!d) return false; const btn = Array.from(d.querySelectorAll('button')).find(b => b.textContent.includes('复制这段 prompt')); if (!btn) return false; btn.click(); return true; })()";
 
-const CLICK_QQ = `(() => { const btn = document.querySelector('header button[aria-label="复制 QQ 群号 832636034"]'); if (!btn) return false; window.__copiedText = ''; btn.click(); return true; })()`;
+const CLICK_QQ = `(() => { const btn = document.querySelector('footer button[aria-label="复制 QQ 群号 832636034"]'); if (!btn) return false; window.__copiedText = ''; btn.click(); return true; })()`;
 
 const CLICK_SCORE_RULES = "(() => { const btn = Array.from(document.querySelectorAll('#rank button')).find(b => b.textContent.trim() === '计分规则' && b.getAttribute('aria-haspopup') === 'dialog'); if (!btn) return false; btn.focus(); btn.click(); return true; })()";
 
@@ -973,12 +973,12 @@ const CLAIMS_DRAWER_STATE = `(() => {
 })()`;
 
 const HEADER_STATE = `(() => {
-  const qq = document.querySelector('header button[aria-label="复制 QQ 群号 832636034"]');
+  const qq = document.querySelector('footer button[aria-label="复制 QQ 群号 832636034"]');
   return {
     qq: !!qq,
     qqLabel: qq ? (qq.getAttribute('aria-label') || '') : '',
     qqText: qq ? qq.textContent.replace(/\\s+/g, ' ').trim() : '',
-    github: !!document.querySelector('header a[href^="https://github.com/"]'),
+    github: !!document.querySelector('footer a[href^="https://github.com/"]'),
     themeBtn: !!document.querySelector('header button[aria-label^="切换到"]'),
     scrollProgress: !!document.querySelector('header .scroll-progress'),
     copied: window.__copiedText || '',
@@ -2716,10 +2716,11 @@ async function suiteTheme() {
 async function suiteHeader() {
   await goPath('', READY_HOME, '页头测试进入首页');
   const d = await evaluate(HEADER_STATE);
-  check('页头有 QQ 群号复制按钮（aria-label「复制 QQ 群号 832636034」）',
+  // 顶栏去掉下拉后，QQ 群号复制和 GitHub 仓库链接放在页脚。
+  check('页脚有 QQ 群号复制按钮（aria-label「复制 QQ 群号 832636034」）',
     d.qq === true && d.qqLabel === '复制 QQ 群号 832636034',
     { label: d.qqLabel });
-  check('页头还有 GitHub 仓库与主题切换按钮',
+  check('页脚有 GitHub 仓库链接，页头有主题切换按钮',
     d.github === true && d.themeBtn === true,
     { github: d.github, themeBtn: d.themeBtn });
   check('页头有 .scroll-progress 滚动进度线', d.scrollProgress === true, d.scrollProgress);
@@ -3012,36 +3013,39 @@ async function suiteMobile() {
         rows);
     }
 
-    // 桌面只测顶栏的六个链接及实际展开的菜单，隐藏的下拉面板允许宽于触发按钮。
-    for (const width of [1024, 820, 390]) {
+    // 半屏以上顶栏直接放六个链接、不挂下拉也没有「目录」；手机宽度才收进全屏菜单。
+    for (const width of [1024, 820, 700, 390]) {
       await cdp.send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: false });
       await goPath('results', READY_LEAN_PAGE, width + 'px 论文页就绪');
-      const mobile = width <= 900;
-      const trigger = mobile ? '.menu-trigger' : '.nav-disclosure';
+      const mobile = width <= 640;
+      const trigger = mobile ? '.menu-trigger' : '.desk-nav .nav-link';
       await waitFor('导航适配 ' + width + 'px', async () => evaluate("!!document.querySelector('" + trigger + "')"), NAV_TIMEOUT);
-      if (mobile) await evaluate("document.querySelector('.menu-trigger').click()");
-      await evaluate("document.querySelector('#menu-papers').click()");
-      await waitFor('论文库菜单展开', async () => evaluate('!!document.querySelector("#menu-items-papers:not([inert]) .saved-trigger")'), NAV_TIMEOUT);
-      await sleep(450);
+      if (mobile) {
+        await evaluate("document.querySelector('.menu-trigger').click()");
+        await evaluate("document.querySelector('#menu-papers').click()");
+        await waitFor('论文库菜单展开', async () => evaluate('!!document.querySelector("#menu-items-papers:not([inert]) .saved-trigger")'), NAV_TIMEOUT);
+        await sleep(450);
+      }
       const nav = await evaluate(`(() => {
         const box = selector => document.querySelector(selector)?.getBoundingClientRect();
         const dialog = box('.quick-menu[open]');
-        const list = box('#menu-items-papers');
         const buttons = box('.menu-actions');
         const slots = Array.from(document.querySelectorAll('.desk-nav .nav-link'));
         const rail = box('.desk-nav');
+        const bar = box('.global-bar');
         return {
-          noOverflow: document.documentElement.scrollWidth <= innerWidth + 1 && list.left >= 0 && list.right <= innerWidth + 1,
+          noOverflow: document.documentElement.scrollWidth <= innerWidth + 1,
           primary: slots.map(a => a.textContent.trim()).join('|'),
           inRail: slots.every(a => a.offsetWidth && a.getBoundingClientRect().left >= rail.left - 1 && a.getBoundingClientRect().right <= rail.right + 1),
-          dropdown: !dialog && list.top >= 40 && list.top <= box('.desk-band').bottom + 2,
+          oneLine: slots.every(a => a.getBoundingClientRect().height <= bar.height + 1 && a.getClientRects().length === 1),
+          drops: document.querySelectorAll('header .nav-drop, header .nav-disclosure').length,
+          me: (document.querySelector('header .user-tool')?.offsetWidth || 0) > 0,
+          contents: document.querySelectorAll('header .journal-contents').length,
           full: dialog?.width === innerWidth && dialog?.height === innerHeight && buttons.bottom <= innerHeight,
           groups: document.querySelectorAll('.menu-row').length,
-          visible: document.querySelectorAll('header nav [aria-expanded="true"]').length,
-          hidden: document.querySelectorAll('header nav [inert]').length,
         };
       })()`);
-      check(width + 'px 导航不溢出，只有一个分组展开', nav.noOverflow && nav.visible === 1 && nav.hidden === 5, nav);
+      check(width + 'px 导航不溢出，顶栏没有目录按钮', nav.noOverflow && nav.contents === 0, nav);
       if (mobile) {
         check(width + 'px 显示全屏菜单和底部操作', nav.full && nav.groups === 6, nav);
         await evaluate("document.querySelector('#menu-findings').click()");
@@ -3049,9 +3053,8 @@ async function suiteMobile() {
           await evaluate(`document.querySelector('#menu-items-papers').inert && !document.querySelector('#menu-items-findings').inert`));
         await evaluate("document.querySelector('.menu-heading button').click()");
       } else {
-        check(width + 'px 桌面顶栏六个链接均可见，菜单在顶栏下方展开',
-          nav.primary === NAV_NAMES && nav.inRail && nav.dropdown, nav);
-        await evaluate("document.querySelector('#menu-papers').click()");
+        check(width + 'px 顶栏六个链接和「我的」均可见、不换行、没有下拉',
+          nav.primary === NAV_NAMES && nav.inRail && nav.oneLine && nav.drops === 0 && nav.me, nav);
       }
     }
     await cdp.send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: false });

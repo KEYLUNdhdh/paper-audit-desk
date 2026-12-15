@@ -9,7 +9,6 @@ import Library, { LibraryTrigger, type LibraryScope, type OpenLibrary } from '..
 import BrandMark from '../components/BrandMark'
 import { NextChapter } from '../components/Chapter'
 import Footer from '../components/Footer'
-import Contents from '../components/Contents'
 import QuickMenu, { NAV } from '../components/QuickMenu'
 import ThemePanel from '../components/ThemePanel'
 import ScrollProgress from '../components/ScrollProgress'
@@ -66,7 +65,6 @@ export default function AppShell() {
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
             <ThemePanel theme={theme} select={select} />
-            <Contents key={location.pathname} path={location.pathname}>目录</Contents>
             <NavLink to="/user" className="user-tool" aria-label="我的" title="个人得分和正在领的论文">
               {me ? <Avatar user={me} size={24} /> : <UserRound size={16} />}
               <span>我的审计</span>

@@ -1,47 +1,16 @@
-/* Page names stay direct links. The adjacent arrow is a separate disclosure
-   for touch and keyboard users, with no backdrop over the page. */
+/* 顶栏六个页面都是直达链接，没有下拉。 */
 .desk-band .global-bar { gap:12px; padding-inline:clamp(20px,4.4vw,84px); }
 .desk-band .global-bar .desk-wordmark { font-size:20px; letter-spacing:-.035em; }
 .desk-band .global-bar .desk-mark { width:27px; }
 .desk-band .desk-nav { margin-left:auto; gap:clamp(10px,1.65vw,30px); }
 .desk-band .nav-slot { position:relative; display:flex; align-items:center; height:100%; }
 .desk-band .nav-link { font-size:1rem; }
-.desk-band .nav-disclosure {
-  width:24px; height:40px; margin-right:-4px;
-  display:grid; place-items:center; opacity:.68;
-}
-.nav-disclosure svg { transition:transform .2s var(--turn-ease); }
-.nav-disclosure[aria-expanded=true] svg { transform:rotate(-180deg); }
-.desk-band .nav-slot:has([aria-expanded=true]) .nav-link { color:inherit; }
 .desk-band .desk-nav[data-rail]::before {
   bottom:10px; height:1.5px; width:1px;
   transform-origin:left center;
   transform:translateX(var(--rail-x)) scaleX(calc(var(--rail-width) - 20));
 }
-.nav-drop {
-  position:absolute; top:calc(50% + 29px); left:-18px;
-  width:max-content; max-height:calc(100dvh - var(--bar-height) - 10px);
-  overflow:auto; overscroll-behavior:contain;
-  color:var(--ink); background:var(--bg); border-radius:13px;
-  border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);
-  box-shadow:0 6px 28px rgb(15 24 23 / 7%),0 2px 6px rgb(15 24 23 / 4%);
-  transition:opacity .15s ease-out, transform .21s var(--turn-ease), visibility 0s;
-}
-.dark .nav-drop { background:var(--surface); }
-.nav-drop[inert] { visibility:hidden; transition-delay:0s,0s,.15s; transform:translateY(-7px); opacity:0; pointer-events:none; }
-.nav-drop .menu-links { display:flex; padding:10px 0; }
-.nav-drop .menu-links > div { width:12.75rem; padding:0 8px; }
-.nav-drop .menu-links > div + div { border-left:1px solid var(--line); }
 .menu-links h3 { font-size:.875rem; line-height:1.45; font-weight:430; color:var(--dim); }
-.nav-drop .menu-links h3 { padding:5px 11px 8px; }
-.nav-drop .menu-links :is(button,a) {
-  width:100%; padding:0 11px; min-height:40px; border-radius:7px;
-  display:flex; align-items:center; justify-content:space-between; gap:8px;
-  font-size:.9675rem; font-weight:460; line-height:1.45; text-align:left;
-  transition:background-color .14s,color .14s;
-}
-.nav-drop .menu-links :is(button,a):is(:hover,:focus-visible) { background:var(--surface-2); }
-.nav-drop [aria-current=page] { color:var(--primary); }
 .menu-count { color:var(--dim); font-variant-numeric:tabular-nums; font-size:.9375rem; }
 .desk-band .global-bar .library-trigger {
   width:36px; min-width:36px; padding:0; margin-left:4px; border-radius:50%;
@@ -71,7 +40,6 @@
   .desk-band .desk-nav { gap:8px; }
   .desk-band .desk-tools .user-tool span { display:none; }
   .desk-band .desk-tools .user-tool { min-width:40px; padding-inline:0; justify-content:center; }
-  .desk-nav .nav-slot:nth-last-child(2) .nav-drop { left:auto; right:-12px; }
 }
 @media (max-width:900px) {
   html { --bar-height:68px; scroll-padding-top:84px; }
@@ -80,16 +48,27 @@
     flex-wrap:nowrap; gap:2px;
   }
   .desk-band .global-bar .desk-tools { gap:2px; }
-  .desk-band .global-bar .library-trigger { margin-left:auto; }
   .desk-band .global-bar .menu-trigger { order:5; margin:0 -8px 0 4px; }
   .desk-band .global-bar :is(.tool-btn,.tool-chip),.desk-band .journal-contents .folio { min-width:40px; min-height:44px; }
-  .desk-band .desk-tools .user-tool,.desk-band .theme-toggle { display:none; }
   .desk-band .journal-contents .folio { font-size:.9rem; padding:0 4px; gap:3px; border:none; justify-content:center; }
   .desk-band #contents-list { position:fixed; top:calc(var(--bar-height) - 6px); right:18px; }
   .desk-band .global-bar .desk-wordmark { font-size:1.1875rem; }
   .global-bar .menu-trigger { border-radius:8px; }
   .desk-band .global-bar .menu-trigger svg { flex:none; }
   .desk-band .desk-wordmark .desk-mark { display:block; }
+}
+/* 半屏窗口：六个链接仍在顶栏，收紧间距。 */
+@media (min-width:641px) and (max-width:900px) {
+  .desk-band .global-bar { padding-inline:16px; }
+  .desk-band .desk-nav { gap:clamp(6px,1.4vw,14px); }
+  .desk-band .nav-link { font-size:.9375rem; }
+  .desk-band .global-bar .library-trigger { margin-left:2px; }
+  .desk-band .desk-tools .user-tool span { display:none; }
+  .desk-band .desk-tools .user-tool { min-width:40px; padding-inline:0; justify-content:center; }
+}
+@media (max-width:640px) {
+  .desk-band .global-bar .library-trigger { margin-left:auto; }
+  .desk-band .desk-tools .user-tool,.desk-band .theme-toggle { display:none; }
 }
 @media(max-width:370px) {
   .desk-band .global-bar { padding-inline:12px; gap:0; }
