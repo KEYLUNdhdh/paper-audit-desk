@@ -732,7 +732,10 @@ def duty_rows(lean, duties, user):
     u, claims, forms, rows = user.lower(), lean.get('claims', {}), lean.get('forms', {}), []
     for cid, d in sorted(duties.items()):
         sid = cid.split('.')[0] + 's' + cid.split('_')[-1]
-        if str(d.get('user', '')).lower() != u or sid in forms or plus_days(d.get('at') or now(), 1) < now():
+        # 已有第二版要看是谁写的：审计台 AI 以前写的、判不出的旧第二版（lean_desk.replaceable_second）照样派人重写，
+        # 不能因为它在就把复核藏起来（2026-12-15 线上：派了 3 条，mine 一条都看不到）
+        done = sid in forms and str(forms[sid].get('user', '')).lower() != 'desk-ai'
+        if str(d.get('user', '')).lower() != u or done or plus_days(d.get('at') or now(), 1) < now():
             continue
         rows.append(dict(claim=cid, paper=d.get('paper'), status='duty', since=d.get('at'), until=plus_days(d['at'], 1),
                          next=f'python3 desk.py second {cid} second.lean --wait --json',

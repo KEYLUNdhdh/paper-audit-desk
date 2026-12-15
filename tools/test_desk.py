@@ -837,6 +837,16 @@ class Mine(unittest.TestCase):
         self.assertEqual(r['next'], 'python3 desk.py second A1.claim_2 second.lean --wait --json')
         self.assertEqual(r['todo'][1]['next'], 'python3 desk.py equiv A3.claim_1 A3s1.claim_1 equiv.lean --wait --json')
 
+    def test_duty_on_claim_with_old_ai_second_is_still_listed(self):
+        """审计台 AI 以前写的、判不出的旧第二版会派人重写：复核要列出来，不能因为第二版文件在就藏起来。"""
+        claims = {'A1.claim_2': dict(id='A1.claim_2', form='A1', paper='1', label='Lemma 2', status='refuted', user='x',
+                                     differ=dict(outcome='unclear')),
+                  'A1s2.claim_1': dict(id='A1s2.claim_1', form='A1s2', paper='1', status='second', user='desk-ai', equiv=[])}
+        forms = {'A1': dict(paper='1', user='x', issue=1), 'A1s2': dict(id='A1s2', paper='1', user='desk-ai', second_of='A1.claim_2')}
+        duties = {'A1.claim_2': dict(user='me', at=desk.now(), paper='1')}
+        rows = desk.duty_rows(dict(claims=claims, forms=forms), duties, 'me')
+        self.assertEqual([(r['claim'], r['status']) for r in rows], [('A1.claim_2', 'duty')])
+
     def test_says_what_to_do_next(self):
         cl = lambda cid, status, **kw: dict(id=cid, form='A1', paper='1', label=cid, status=status, user='Me', **kw)
         claims = {

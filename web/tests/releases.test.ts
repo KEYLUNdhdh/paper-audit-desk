@@ -61,6 +61,17 @@ describe('公开仓库数据同步', () => {
     await expect(nextRelease(initial(), second)).rejects.toThrow()
   })
 
+  it('命题「谁负责」数据（owners.json）可以缺省；有了就同步，格式不对就拒收', async () => {
+    expect(allowedPath('data/owners.json')).toBe(true)
+    const owners = JSON.stringify({ schema: 1, owners: { 'A1.claim_1': ['bob', 'duty'] }, says: { duty: '复核' } })
+    await github({ [overview]: summary(second) })
+    expect((await nextRelease(initial(), second)).files['data/owners.json']).toBeUndefined()
+    await github({ [overview]: summary(second), 'data/owners.json': owners })
+    expect((await nextRelease(initial(), second)).files['data/owners.json']).toBe(owners)
+    await github({ [overview]: summary(second), 'data/owners.json': '{"owners":[]}' })
+    await expect(nextRelease(initial(), second)).rejects.toThrow()
+  })
+
   it('同一提交只查询分支，不重复下载论文文件和目录', async () => {
     const current = { ...initial(), revision }
     const requests = await github({})

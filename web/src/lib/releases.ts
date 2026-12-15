@@ -8,11 +8,11 @@ const git = 'https://api.github.com/repos/' + repo + '/git/'
 const datasets = [
   'activity', 'agents', 'ai_usage', 'badges', 'claims', 'directions', 'findings',
   'leaderboard', 'lean', 'lean_credits', 'lean_queue', 'overview', 'papers',
-  'progress', 'proposals', 'submissions', 'tasks',
+  'owners', 'progress', 'proposals', 'submissions', 'tasks',
 ] satisfies DataName[]
 const paths = new Set(datasets.map(name => 'data/' + name + '.json'))
 // 新加的数据文件在机器人第一次写出之前 main 上没有：允许缺省，页面自己显示「还在生成」。
-const optional = new Set(['data/progress.json'])
+const optional = new Set(['data/progress.json', 'data/owners.json'])
 export type Files = Record<string, string>
 export interface Release { revision?: string; hashes: Files; files: Files }
 
@@ -35,6 +35,7 @@ export function validDataset(path: string, v: unknown) {
         && Object.values(v.claims).every(row => object(row) && text(row.id) && text(row.paper) && text(row.form))
     case 'data/claims.json': return object(v) && Object.values(v).every(object)
     case 'data/progress.json': return object(v) && object(v.users) && object(v.kinds) && Array.isArray(v.stages)
+    case 'data/owners.json': return object(v) && object(v.owners) && object(v.says)
     case 'data/activity.json': return object(v) && object(v.users)
     case 'data/agents.json':
       return object(v) && [v.models, v.harnesses, v.matrix].every(list => Array.isArray(list) && list.every(object))

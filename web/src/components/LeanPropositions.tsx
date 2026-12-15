@@ -2,7 +2,7 @@ import { useVisitState } from '../lib/useVisit'
 import { useRowMotion } from '../lib/useRowMotion'
 import { useSelectionRail } from '../lib/useSelectionRail'
 import { NoMatch } from './Panel'
-import { useDeferredValue, useMemo, useRef, useState, type CSSProperties } from 'react'
+import { createContext, useContext, useDeferredValue, useMemo, useRef, useState, type CSSProperties } from 'react'
 import Drawer from './Drawer'
 import { ArrowRight, Check, ChevronDown, CircleCheck, Clock3, Files, List, ScanSearch, Send, Rows3, SlidersHorizontal } from 'lucide-react'
 import { Link, useSearchParams } from 'react-router-dom'
@@ -14,7 +14,7 @@ import MathText from './MathText'
 import PaperLink from './PaperLink'
 import { str } from '../lib/format'
 import { isLeanDone } from '../lib/desk'
-import { arxivUrl, issueUrl, newIssueUrl } from '../lib/site'
+import { arxivUrl, issueUrl, newIssueUrl, userPath } from '../lib/site'
 import {
   filterLeanEntries,
   type LeanFilter,
@@ -27,7 +27,8 @@ import {
   searchLeanEntries,
   type LeanFormEntry,
 } from '../lib/lean'
-import type { LeanClaim, LeanData, LeanFormSkipped } from '../lib/types'
+import type { LeanClaim, LeanData, LeanFormSkipped, OwnersData } from '../lib/types'
+import { claimOwner, type ClaimOwner } from '../lib/owners'
 
 const PAGE_SIZE = 20
 const all = { key: 'all', name: '全部记录', unit: '份', Icon: Files } as const
@@ -39,8 +40,12 @@ const filters = [
 ] as const
 const densityKey = 'desk.lean.compact'
 
-export default function LeanPropositions({ lean, titles, published, loading = false, emptyPaper }: {
+/** 命题「谁负责」：后端 data/owners.json（lean_desk.claim_owners），没加载到就不显示。 */
+const OwnerCtx = createContext<OwnersData | null>(null)
+
+export default function LeanPropositions({ lean, titles, published, loading = false, emptyPaper, owners }: {
   emptyPaper?: React.ReactNode
+  owners?: OwnersData | null
   lean?: LeanData | null
   titles: Record<string, string>
   published: ReadonlySet<string>
@@ -94,6 +99,7 @@ export default function LeanPropositions({ lean, titles, published, loading = fa
 
   if (loading && !lean) return <Skeleton rows={5} height={88} />
   return (
+    <OwnerCtx.Provider value={owners ?? null}>
     <section id="lean" aria-label="Lean 命题列表" data-density={compact ? 'compact' : 'comfortable'}>
       <button className="phone-filter" type="button" aria-haspopup="dialog" aria-expanded={choosing}
         onClick={() => setChoosing(true)}>
@@ -192,6 +198,7 @@ export default function LeanPropositions({ lean, titles, published, loading = fa
         <p className="paper-option-note">按提交记录统计份数，按 Lean 命题统计条数。</p>
       </Drawer>
     </section>
+    </OwnerCtx.Provider>
   )
 }
 
@@ -318,6 +325,7 @@ function ClaimBody({ entry, lean, byClaim, hasEvidence }: LeanFormRowProps) {
 }
 
 function ClaimRow({ claim, lean }: { claim: LeanClaim; lean?: LeanData | null }) {
+  const owner = claimOwner(useContext(OwnerCtx), claim.id)
   return (
     <li className="border-b border-line pb-3 last:border-0 last:pb-0">
       <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
@@ -327,6 +335,7 @@ function ClaimRow({ claim, lean }: { claim: LeanClaim; lean?: LeanData | null })
         </span>
         <Tag tag={leanStatusTag(claim, lean)} className="shrink-0" />
       </div>
+      {owner && <OwnerLine owner={owner} />}
       {claim.plain && (
         <p className="mt-1 text-sm leading-6 text-dim">
           <MathText text={str(claim.plain)} />
@@ -347,6 +356,18 @@ function ClaimRow({ claim, lean }: { claim: LeanClaim; lean?: LeanData | null })
         ))}
       </div>
     </li>
+  )
+}
+
+function OwnerLine({ owner }: { owner: ClaimOwner }) {
+  return (
+    <p className="mt-1 text-xs leading-5 text-dim" data-claim-owner={owner.code}>
+      谁负责：{owner.who
+        ? owner.ai ? <span className="text-ink">审计台 AI</span>
+          : <Link className="link-quiet text-ink" to={userPath(owner.who)}>@{owner.who}</Link>
+        : <span className="text-ink">还没人接</span>}
+      <span> · {owner.say}</span>
+    </p>
   )
 }
 

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { fmtInt } from '../lib/format'
 import MathText from './MathText'
-import type { ProgressData, ProgressPaper, ProgressRow, ProgressTone, ProgressUser } from '../lib/types'
+import type { ProgressData, ProgressDuty, ProgressPaper, ProgressRow, ProgressTone, ProgressUser } from '../lib/types'
 import '../styles/progress.css'
 
 /**
@@ -74,6 +74,7 @@ export default function MyProgress({ data, user, isMe }: { data: ProgressData | 
   if (!data || !data.kinds || !data.stages) {
     return <p className="py-4 text-base text-dim">进度数据还在生成，稍后刷新再看。</p>
   }
+  const duties = me?.duties || []
   if (!me || !tones) {
     return (
       <p className="py-4 text-base text-dim">
@@ -91,6 +92,8 @@ export default function MyProgress({ data, user, isMe }: { data: ProgressData | 
 
   return (
     <div className="my-progress" data-my-progress={me.user}>
+      {duties.length > 0 && <Duties duties={duties} who={who} />}
+      {me.papers.length > 0 && <>
       <div className="mp-summary">
         <p className="mp-headline">
           {isMe ? '你' : '@' + user + ' '}一共在做 <b className="num">{fmtInt(me.papers.length)}</b> 篇论文，{total ? <>已交上来的拆成了 <b className="num">{fmtInt(total)}</b> 条可以检查的结论，已经完成 <b className="num">{percent}%</b>。</> : '还没有交上来的结论。'}
@@ -147,11 +150,41 @@ export default function MyProgress({ data, user, isMe }: { data: ProgressData | 
         </button>
       )}
 
+      </>}
+
       <details className="mp-agent">
         <summary>给 AI 用的命令</summary>
         <p>让你的 AI 运行 <code>python3 desk.py mine --json</code>，能拿到同一份清单，每条都带下一步要运行的命令。这页和它用的是同一套判定。</p>
       </details>
     </div>
+  )
+}
+
+/** 交一份审一份：派给这个人的复核，排在进度最上面（和 desk.py mine 的 todo 前几条同一份）。 */
+function Duties({ duties, who }: { duties: ProgressDuty[]; who: string }) {
+  const pending = duties.filter((d) => d.k === 'duty').length
+  return (
+    <section className="mp-duties" data-mp-duties={duties.length} aria-label="派给你的复核">
+      <h3 className="mp-h3">派给{who}的复核 <span className="num text-dim">{duties.length}</span></h3>
+      <p className="mp-note">
+        交一份审一份：{pending ? <>{who}被派了 <b className="num">{pending}</b> 条别人的结论，只照论文原文再写一版 Lean（不看原版），一天内交。</> : null}
+        交了第二版的，再证明它和原版等价，证出来就算复核完成、拿复核分。
+      </p>
+      <ul className="mp-duty-list">
+        {duties.map((d) => (
+          <li key={d.id} data-duty={d.k}>
+            <span className="mp-dot" data-tone="todo" aria-hidden="true" />
+            <Link to={'/results?paper=' + encodeURIComponent(d.paper)} state={{ fromList: '我的进度' }} className="link-quiet">
+              <span className="num text-xs text-dim">{d.of || d.id}</span>
+              {d.label ? <span> {d.label}</span> : null}
+              {d.title ? <span className="text-dim"> · <MathText text={d.title} /></span> : null}
+            </Link>
+            <span className="mp-why">{d.k === 'duty' ? '照原文盲写第二版' : '证明第二版和原版等价'}{d.until ? <>，<span className="num">{d.until.slice(5, 16).replace('T', ' ')}</span> 前交（UTC）</> : null}</span>
+            <code className="mp-duty-cmd">{d.next}</code>
+          </li>
+        ))}
+      </ul>
+    </section>
   )
 }
 

@@ -739,6 +739,7 @@ const USER_STATE = `(() => {
     tiles: prog ? Array.from(prog.querySelectorAll('.mp-tile-value')).map(el => flat(el.textContent)) : [],
     stations: prog ? Array.from(prog.querySelectorAll('.mp-pipeline .mp-node')).map(el => flat(el.textContent)) : [],
     papers: prog ? Array.from(prog.querySelectorAll('[data-progress-paper]')).map(el => el.getAttribute('data-progress-paper')) : [],
+    duties: prog ? Array.from(prog.querySelectorAll('[data-duty]')).map(el => el.getAttribute('data-duty')) : [],
   };
   const dialog = document.querySelector('dialog.dialog-panel[open]');
   const dialogNav = dialog ? dialog.querySelector('[role="navigation"]') : null;
@@ -2486,6 +2487,8 @@ async function suiteUser() {
       check('「进度」论文列表按 progress.json 顺序，先显示前 10 篇',
         p.papers.join('|') === mine.papers.slice(0, 10).map(x => x.paper).join('|'),
         { shown: p.papers, expected: mine.papers.slice(0, 10).map(x => x.paper) });
+      check('「进度」最上面的「派给你的复核」= progress.json 的 duties（旧数据没有就不显示）',
+        p.duties.join('|') === (mine.duties || []).map(d => d.k).join('|'), { shown: p.duties, expected: (mine.duties || []).map(d => d.k) });
     }
   }
 
@@ -2836,6 +2839,29 @@ async function suiteLegacy() {
     legacyUser.path === USER_PATH && legacyUser.search === '?u=' + encodeURIComponent(expected.userName)
       && legacyUser.hash === '' && legacyUser.profile === expected.userName,
     legacyUser);
+
+  {
+    // 命题列表的「谁负责」只翻译 data/owners.json（lean_desk.claim_owners）：挑一篇有负责人的论文，打开那份形式化看。
+    const prog = existsSync(join(ROOT, 'data', 'owners.json')) ? readData('owners') : null;
+    const lean = readData('lean');
+    const owned = prog && prog.owners ? Object.keys(prog.owners).find(id => lean.claims[id]) : null;
+    if (owned) {
+      const paper = lean.claims[owned].paper;
+      const ids = Object.keys(prog.owners).filter(id => (lean.claims[id] || {}).paper === paper);
+      await goUrl(appUrl + 'results?paper=' + encodeURIComponent(paper));
+      const form = lean.claims[owned].form;
+      const o = await waitFor('命题列表的「谁负责」', async () => {
+        // 命题要展开那份形式化才渲染（LeanFormRow 懒加载）
+        const s = await evaluate("(() => { const d = Array.from(document.querySelectorAll('#lean details')).find(x => (x.querySelector(':scope > summary')?.textContent || '').includes(" + JSON.stringify(form) + ")); if (d && !d.open) d.open = true; return Array.from(document.querySelectorAll('#lean [data-claim-owner]'), el => ({ code: el.getAttribute('data-claim-owner'), text: el.textContent.trim() })); })()");
+        return s.length ? s : null;
+      }, 20000);
+      check('命题列表「谁负责」：代码都来自 owners.json，文案是 says 的说明，条数不超过这篇的 owners',
+        o.length <= ids.length && o.every(x => prog.says[x.code] && x.text.startsWith('谁负责：') && x.text.includes(prog.says[x.code])),
+        { shown: o.slice(0, 3), owners: ids.length });
+    } else {
+      check('还没有 data/owners.json（机器人第一次写出之前）：命题列表不显示「谁负责」', true, null);
+    }
+  }
 
   // 旧 HashRouter 地址（#/…）：入口脚本在 React 挂载前 replaceState 成正式路径，地址栏不留 #。
   await goUrl(appUrl + '#/results?paper=2210.12249');
