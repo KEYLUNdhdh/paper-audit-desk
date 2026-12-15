@@ -90803,6 +90803,43 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A4007": {
+   "id": "A4007",
+   "paper": "math/9201305",
+   "user": "ff66ccff",
+   "issue": 4007,
+   "at": "2026-12-15T11:02:13Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem (Introduction), full generating function AD(n;x,q) = ∏_{k=0}^{n-1} (1+xq^{2k+1})^{n-k}",
+     "why": "秩 r(T) 在原文里靠高度函数定义：H_T 是图 G 顶点上的整数标记，满足边界循环条件 (i) 与合法条件 (ii)，h_T = (H_T - H_{T_min})/4，r(T) = Σ_v h_T(v)。本文件没有形式化 H_T、T_min、T_max 与 r(T)，所以带 q 的生成函数写不出。（其计数推论 AD(n)=2^{n(n+1)/2} 与竖直块分布也已用 Aztec 菱形铺法定义写好，但本次没能在时限内证明，按 open ≤ 1/3 的规则未列入 claims。）"
+    },
+    {
+     "label": "Section 4: W(a_1,...,a_n) = ∏_{1≤i<j≤n} (a_j-a_i)/(j-i) (formula (genform))",
+     "why": "W 由带端点半权的递归求和 (recrel) 定义，要先形式化 Σ*（sumstar）算子及其延拓（∑*_{i=r}^r = 0、r>s 时取负），再把 W 定义成整数列表上的函数；本文件没有定义 Σ* 与 W，故这一条以及依赖它的 W(1,...,n)=1、单调三角形双射都没写入。"
+    },
+    {
+     "label": "Section 4: the part of the Aztec diamond above the path Π has 2^{m(m+1)/2} W(a_1,...,a_m) tilings",
+     "why": "依赖未形式化的 W，以及沿图 G 的路径 Π 所围区域的铺法计数；W 与 Π 的定义都缺。"
+    },
+    {
+     "label": "Section 6 Lemma: domino shuffling is an involution on the odd-deficient tilings of an infinite checkerboard",
+     "why": "奇缺铺法是整平面无限棋盘上的部分铺法，需要在无限图上定义部分匹配、偶/奇格子染色与 shuffle S(d) 的移动方向；本文件只在有限 Aztec 菱形上定义了铺法，没有无限棋盘部分铺法的机制。"
+    },
+    {
+     "label": "Section 7: square-ice partition function Z = c^{n^2} under Aztec boundary conditions",
+     "why": "需要形式化六顶点模型的冰构型、六种顶点类型计数、Boltzmann 权与配分函数；Mathlib 没有六顶点/方冰模型的定义。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -722334,6 +722371,34 @@
    ],
    "reports": [],
    "result": null
+  },
+  "A4007.claim_1": {
+   "id": "A4007.claim_1",
+   "form": "A4007",
+   "paper": "math/9201305",
+   "user": "ff66ccff",
+   "label": "Section 3: N_+(A) = N_-(A) + n",
+   "original": "On the other hand, $N_+(A) = N_-(A)+n$ for all $A \\in \\cA_n$",
+   "plain": "对任意 n 与任意 n×n 交替符号矩阵 A（每个元素是 1、-1 或 0，每行每列之和为 1，且每行每列的非零元素依次交替变号），A 中 +1 的个数 N_+(A) 等于 -1 的个数 N_-(A) 加 n。证明：把所有元素求和，按行和得 n，按每种取值拆开得 N_+ − N_−。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 4007,
+    "at": "2026-12-15T11:02:13Z",
+    "module": "Audit.A4007",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
