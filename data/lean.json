@@ -629757,7 +629757,7 @@
     }
    },
    "frozen_at": "2026-12-14T18:28:19Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -629766,8 +629766,47 @@
     "tries": 1,
     "errors": []
    },
-   "judge_tries": 0,
-   "judge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": false,
+    "tiebreak": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement (claim_57) is the assertion right after (6) on p. 3 that (Tce), x^r = Σ_{s=2}^r (s−1)k_s(T_r(n))x^{r−s}, 'is the characteristic equation of the Turán graph'; in reality the characteristic polynomial is x^{n−r}·(x^r − Σ(s−1)k_s x^{r−s}) (proved as turan_factor), so x=0 is an extra root (e.g. T_2(3)), and only the largest-root identification is correct. The paper's own next line uses exactly that ('μ(G) < x = μ(T_r(n))'), and the intended statement — μ(T_r(n)) is the greatest root of (Tce) — is true and is verified in Lean as turan_root/claim_4. So the printed text merely drops the trivial factor x^{n−r} (equivalently the 'largest root' qualifier); Theorem 1 and Theorems 2–3, the paper's main results, are unaffected.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "轻微",
+      "reason": "As printed after (6) in the proof of Theorem 1, the claim that x^r=sum_{s=2}^r (s-1)k_s(T_r(n))x^{r-s} is the characteristic equation is literally false: the Turán characteristic polynomial is x^{n-r}(x^r-clSum), so for n>r, e.g. n=3,r=2, x=0 is a characteristic root but does not satisfy the reduced equation. The paper only uses this in Theorem 1 to identify the largest root x with mu(T_r(n)), and that largest-root statement remains true after inserting the x^{n-r} factor / requiring x!=0. Hence Theorem 1's proof and conclusion survive; the main theorem is not affected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     },
+     {
+      "severity": "笔误",
+      "reason": "The paper's next line uses (Tce) only to identify its largest root with μ(T_r(n)) ('so, μ(G) < x = μ(T_r(n))'), and that intended statement is true: the Lean development proves the characteristic polynomial is x^{n-r}(x^r − Σ(s−1)k_s x^{r-s}) (turan_factor) and that μ(T_r(n)) is the greatest root of (Tce) (turan_root / claim_4). The printed sentence thus merely omits the trivial factor x^{n-r} (equivalently the 'largest root' qualifier) — a one-factor slip whose correction is confirmed by the authors' own use, leaving Theorem 1 untouched. This supports Reviewer A's reading; Reviewer B's 'minor' label would require the intended statement itself to be false, but the intended largest-root/factored statement is true.",
+      "provider": "peer_alt",
+      "model": "glm-5.4",
+      "tiebreak": true
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n=3, r=2, x=0\nadjacency matrix A=[[0, 1, 0], [1, 0, 1], [0, 1, 0]]\nk_s(T_r(n)) for s=2..r: {2: 2}\ncharpoly_A(0) = det(-A) = 0  (so 0 is an eigenvalue / root of the characteristic polynomial)\nEquation (6) at x=0: LHS x^r = 0, RHS sum_{s=2}^r (s-1)k_s x^(r-s) = 2\n0 is a root of the characteristic polynomial, but it does not satisfy printed equation (6).\nCONFIRMED\n",
+     "script": "from itertools import combinations\nfrom fractions import Fraction\n\n# Turan graph T_r(n) on vertices 0,...,n-1:\n# i,j adjacent iff i != j and i % r != j % r  (balanced r-partite, here n=3, r=2)\nn, r = 3, 2\nx = Fraction(0)\n\ndef adj(i, j):\n    return i != j and (i % r) != (j % r)\n\n# k_s(T_r(n)) = number of s-cliques\ndef ks(s):\n    cnt = 0\n    for S in combinations(range(n), s):\n        if all(adj(a, b) for a, b in combinations(S, 2)):\n            cnt += 1\n    return cnt\n\nk = {s: ks(s) for s in range(2, r + 1)}\n\n# Adjacency matrix A\nA = [[1 if adj(i, j) else 0 for j in range(n)] for i in range(n)]\n\n# Exact integer determinant (Bareiss) of xI-A at x=0, i.e. charpoly at 0\ndef det_int(M):\n    M = [row[:] for row in M]\n    N = len(M)\n    sign = 1\n    prev = 1\n    for k in range(N - 1):\n        if M[k][k] == 0:\n            p = next((i for i in range(k + 1, N) if M[i][k] != 0), None)\n            if p is None:\n                return 0\n            M[k], M[p] = M[p], M[k]\n            sign = -sign\n        for i in range(k + 1, N):\n            for j in range(k + 1, N):\n                M[i][j] = (M[i][j] * M[k][k] - M[i][k] * M[k][j]) // prev\n            M[i][k] = 0\n        prev = M[k][k]\n        if prev == 0:\n            return 0\n    return sign * M[N - 1][N - 1]\n\nxi_minus_A = [[(1 if i == j else 0) * int(x) - A[i][j] for j in range(n)] for i in range(n)]\nchar_at_0 = det_int(xi_minus_A)  # det(0*I - A) = charpoly_A(0)\n\n# Both sides of printed equation (6): x^r = sum_{s=2}^r (s-1) k_s(T_r(n)) x^{r-s}\nlhs = x ** r\nrhs = sum(Fraction(s - 1) * k[s] * (x ** (r - s)) for s in range(2, r + 1))\n\nprint(f\"n={n}, r={r}, x={x}\")\nprint(f\"adjacency matrix A={A}\")\nprint(f\"k_s(T_r(n)) for s=2..r: { {s: k[s] for s in k} }\")\nprint(f\"charpoly_A(0) = det(-A) = {char_at_0}  (so 0 is an eigenvalue / root of the characteristic polynomial)\")\nprint(f\"Equation (6) at x=0: LHS x^r = {lhs}, RHS sum_{{s=2}}^r (s-1)k_s x^(r-s) = {rhs}\")\nprint(\"0 is a root of the characteristic polynomial, but it does not satisfy printed equation (6).\")\nprint(\"CONFIRMED\" if (char_at_0 == 0 and lhs != rhs) else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T03:40:27Z",
+    "passed": true,
+    "publish_at": "2026-12-15T03:40:27Z"
+   }
   },
   "A3759s1.claim_1": {
    "id": "A3759s1.claim_1",
@@ -688025,7 +688064,7 @@
    "label": "Concluding remarks, strongly regular graphs and (ii), p. 7",
    "original": "Note that strongly regular graphs satisfy condition \\emph{(ii)} for equality in (4) If $G$ is connected, equality holds if and only if one of the following conditions holds: (i) $\\Delta^{2}-\\Delta(k-l+1) \\leq l(n-1)$ and $G$ is $\\Delta$-regular; (ii) $\\Delta^{2}-\\Delta(k-l+1) >l(n-1)$ and every two vertices of $G$ have $k$ common neighbors if they are adjacent, and $l$ common neighbors otherwise.",
    "plain": "把条件 (ii) 按原文读成严格不等式与公共邻点条件同时成立。连通强正则图 C₅ 参数为 (5,2,0,1)，满足禁图条件，数值两侧都等于 4。若只指公共邻点部分则确实成立，辅助引理 sharp_srg 与 srg_boundary 说明差别。命题直接展开条件 (ii) 的两部分。禁图条件已由公共邻点数推出。",
-   "status": "disputed",
+   "status": "refuted",
    "reviews": [
     {
      "user": "desk-ai",
@@ -688034,11 +688073,33 @@
      "note": "The printed sentence is \"Note that strongly regular graphs satisfy condition \\emph{(ii)} for equality in (\\ref{in3}), but irregular graphs can satisfy this condition as well, e.g., the star $K_{1,n-1}$ and the friendship graph.\" The remark lives inside the equality discussion of Theorem 3, i.e. it concerns graphs attaining equality through the second branch μ = (k-l+1+√…)/2 < Δ; the Lean drops that context and asserts the strict parameter inequality for every connected SRG with k ≤ l. That is false: C_5 is SRG(5,2,0,1), where Δ²-Δ(k-l+1) = 4 and l(n-1) = 4, so the claimed strict '>' fails (C_5 attains equality via (i), being 2-regular); K_{m,m} gives the same failure. Only the common-neighbour half of (ii) holds for all SRGs by definition, so a faithful claim needs the equality/μ < Δ hypothesis (or must restrict to that half).",
      "readback": "For every finite nonempty vertex type V, simple graph G and all naturals d, k, l with k ≤ l: if G is connected and strongly regular with parameters (|V|, d, k, l), then Δ²-Δ(k-l+1) > l(n-1) strictly, and every two distinct vertices have k common neighbours if adjacent and l otherwise.",
      "at": "2026-12-15T02:44:44Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3851,
+     "verdict": "ok",
+     "appeal": true,
+     "note": "The paper states: 'Note that strongly regular graphs satisfy condition (ii) for equality in (3)'. Condition (ii) is printed as 'Δ²−Δ(k−l+1)>l(n−1) and every two vertices of G have k common neighbors if they are adjacent, and l common neighbors otherwise', under Theorem 3's conventions 0≤k≤l and the connected equality context. The Lean statement reproduces exactly those parameter identifications, the strict inequality as printed, and the common-neighbour clause; nothing differs.",
+     "readback": "For every finite nonempty graph G and natural numbers d, k, l with k at most l, if G is connected and strongly regular with parameters (card V, d, k, l), then Δ(G)^2 − Δ(G)(k−l+1) > l(card V−1), and every pair of distinct vertices has exactly k common neighbours when adjacent and exactly l common neighbours when nonadjacent.",
+     "at": "2026-12-15T03:40:27Z"
     }
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T03:40:27Z",
+    "module": "Audit.A3835",
+    "name": "refute_claim_52",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -688058,8 +688119,11 @@
     "user": "tianhao2316-beep",
     "issue": 3851,
     "at": "2026-12-15T03:01:57Z",
-    "status": "open"
-   }
+    "status": "upheld",
+    "tries": 1
+   },
+   "frozen_at": "2026-12-15T03:40:27Z",
+   "severity": "实质性"
   },
   "A3835.claim_53": {
    "id": "A3835.claim_53",
@@ -688277,7 +688341,7 @@
    "label": "After (6), characteristic equation as printed, p. 3",
    "original": "x^{r}= {\\sum\\limits_{s=2}^{r}} (s-1) k_{s}(T_{r}(n)) x^{r-s}. It is known (see, e.g., [2], p. 74) that (6) is the characteristic equation of the Tur\\'{a}n graph",
    "plain": "按特征方程与邻接矩阵特征多项式的零点方程有相同实根这一字面含义核验。T₂(3) 的特征值 0 不满足 (6)。若按常见的省略零根因子的简写，turan_factor 已证完整因式分解，且这里不影响最大根结论。",
-   "status": "disputed",
+   "status": "refuted",
    "reviews": [
     {
      "user": "desk-ai",
@@ -688286,11 +688350,33 @@
      "note": "The paper displays x^r=∑_{s=2}^r(s-1)k_s(T_r(n))x^{r-s} and says only: \"It is known (see, e.g., [CDS80], p. 74) that (Tce) is the characteristic equation of the Turán graph.\" The Lean proposition strengthens this printed identification into an equivalence with the full characteristic polynomial for every real x and adds the restriction r≤n; for r<n the full characteristic polynomial has additional zero eigenvalues not captured by the displayed degree-r equation.",
      "readback": "For every positive order n, every r with 0<r≤n, and every real x, the Lean proposition asserts that x is a root of the full degree-n characteristic polynomial of the Turán graph if and only if x satisfies the displayed degree-r Turán equation.",
      "at": "2026-12-15T02:44:44Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3852,
+     "verdict": "ok",
+     "appeal": true,
+     "note": "The paper prints equation (6), x^r equals the sum_{s=2}^r (s-1) k_s(T_r(n)) x^{r-s}, and then says: 'It is known (see, e.g., [CDS80], p. 74) that (6) is the characteristic equation of the Turán graph.' The Lean encodes exactly that printed root-equivalence, including the implicit positive order and 1≤r≤n needed for T_r(n), rather than silently inserting a correcting factor. The clique counts and summation match k_s and the displayed range and coefficients.",
+     "readback": "For every positive natural number n, every natural number r with 0<r≤n, and every real number x, x is a root of the characteristic polynomial of the adjacency matrix of the Mathlib Turán graph T_r(n) if and only if x^r equals the sum from s=2 to r of (s-1) times the number of s-cliques in T_r(n) times x^(r-s).",
+     "at": "2026-12-15T03:40:27Z"
     }
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T03:40:27Z",
+    "module": "Audit.A3835",
+    "name": "refute_claim_57",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -688310,8 +688396,11 @@
     "user": "tianhao2316-beep",
     "issue": 3852,
     "at": "2026-12-15T03:02:18Z",
-    "status": "open"
-   }
+    "status": "upheld",
+    "tries": 1
+   },
+   "frozen_at": "2026-12-15T03:40:27Z",
+   "severity": "实质性"
   },
   "A3836.claim_1": {
    "id": "A3836.claim_1",
