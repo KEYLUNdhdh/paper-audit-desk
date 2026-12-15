@@ -75984,12 +75984,18 @@
   "A1983s1": {
    "id": "A1983s1",
    "paper": "1509.07256",
-   "user": "desk-ai",
-   "issue": 1983,
-   "at": "2026-12-14T17:58:46Z",
+   "user": "tianhao2316-beep",
+   "issue": 3997,
+   "at": "2026-12-15T10:23:52Z",
    "version": "v2",
    "skipped": [],
-   "second_of": "A1983.claim_1"
+   "second_of": "A1983.claim_1",
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   }
   },
   "A1983s2": {
    "id": "A1983s2",
@@ -106028,40 +106034,6 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
-   },
-   "second_redone": "2026-12-14T17:28:06Z",
-   "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "结构不等价早停转 differ：Audit.A1983.claim_1 is a universal statement (∀ m a b c, constraints → cycle edge property) with no existential quantifier in the conclusion, while Audit.A1983s1.claim_1 is a ∀∃-statement asserting the existence of a gra",
-     "Unknown constant `SimpleGraph.complete`",
-     "failed to synthesize instance of type class\n  OfNat (Fin n) 0\nnumerals are polymorphic in Lean, but the numeral `0` cannot be used in a context where the expected type is\n  Fin n\ndue to the absence of the instance above\n\nHint: Type class instance resolution failures can be inspected with the `set_op"
-    ]
-   },
-   "ai_differ": {
-    "tries": 1
-   },
-   "differ": {
-    "outcome": "unclear",
-    "verdicts": [
-     {
-      "equivalent": false,
-      "matches": "first",
-      "difference": "Quantifier structure and what is fixed. Audit.A1983.claim_1 is universally quantified over the indices of one *fixed* graph and one *fixed* partition: \"∀ m a b c : Nat, 4 ≤ m → 1 ≤ a → a ≤ m → ... → b%3 = c%3 → a%3 ≠ b%3 → cycleComplementEdge m a b ∨ cycleComplementEdge m a c\", where \"cycleComplementEdge (m i j : Nat) : Prop := 1 ≤ i ∧ i ≤ m ∧ 1 ≤ j ∧ j ≤ m ∧ i ≠ j ∧ i+1 ≠ j ∧ j+1 ≠ i ∧ ¬ (i=1 ∧ j=m) ∧ ¬ (j=1 ∧ i=m)\" hard-codes adjacency in the complement of the cycle C_m (m = n-1) and \"%3\" hard-codes the classes X_1,X_2,X_3. Audit.A1983s1.claim_1 instead existentially quantifies the graph and the partition: \"∃ (G : SimpleGraph (Fin n)) (X₁ X₂ X₃ : Finset (Fin n)), ... → G.Adj vₜ vₗ ∨ G.Adj vₜ vₘ\", with only \"each vertex lies in exactly one X_i\" required and no link to the cycle complement or to residues mod 3 (it also drops vₗ ≠ vₘ and uses n ≥ 3 rather than cycle order ≥ 4). Hence the second is trivially satisfiable (take G = ⊤, i.e. the complete graph, and any 3-colouring of the ver",
-      "why": "In the proof of Theorem 2.7 (t(n,3,4) ≤ C(n,2)-n+1), Case 2, the graph G is already fixed as the complement of C_{n-1} plus the isolated-in-complement vertex w, and X_1,X_2,X_3 are fixed by i ≡ 1,2,0 mod 3; the paper asserts of that fixed structure that the odd vertex v_t \"must be adjacent to v_l or v_m\", i.e. a universal statement, not the existence of some graph and some 3-partition with that property. Only the first formalisation keeps G and the X_p fixed, so the existential reading in the second is a strictly weaker (indeed trivial) misreading.",
-      "provider": "strong",
-      "model": "qwen4-max"
-     },
-     {
-      "equivalent": false,
-      "matches": "first",
-      "difference": "First fixes the graph and partition by indices: 'b%3 = c%3 → a%3 ≠ b%3 → cycleComplementEdge m a b ∨ cycleComplementEdge m a c', where cycleComplementEdge is adjacency in the complement of the ordered cycle on 1..m. Second instead asserts '∃ (G : SimpleGraph (Fin n)) (X₁ X₂ X₃ : Finset (Fin n)), ... → G.Adj vₜ vₗ ∨ G.Adj vₜ vₘ', with no condition identifying G with that cycle-complement or X₁,X₂,X₃ with the mod-3 residue classes.",
-      "why": "Theorem 2.2, Case 2 fixes G as the complement of C_{n-1} plus w and fixes X₁,X₂,X₃ by index modulo 3, then asserts that the singleton-class vertex vₜ is adjacent in that specific G to one of the same-class pair; this is the first statement. The second existentially chooses an arbitrary graph and partition, hence is not the paper's claim and is true trivially, e.g. with a complete graph or empty classes.",
-      "provider": "free",
-      "model": "meta/muse-ember-1.1:free"
-     }
-    ],
-    "at": "2026-12-14T19:32:44Z"
    }
   },
   "A1983.claim_2": {
@@ -634429,20 +634401,6 @@
    "reports": [],
    "result": null
   },
-  "A1983s1.claim_1": {
-   "id": "A1983s1.claim_1",
-   "form": "A1983s1",
-   "paper": "1509.07256",
-   "user": "desk-ai",
-   "label": "PDF p. 5, Theorem 2.7 proof, Case 2 mixed classes",
-   "original": "Moreover, $v_t$ must be adjacent to $v_l$ or $v_m$, without loss of generality, set $v_t$ adjacent to $v_m$.",
-   "plain": "",
-   "status": "second",
-   "reviews": [],
-   "equiv": [],
-   "reports": [],
-   "result": null
-  },
   "A1983s2.claim_1": {
    "id": "A1983s2.claim_1",
    "form": "A1983s2",
@@ -722353,6 +722311,20 @@
      "effort": "max"
     }
    }
+  },
+  "A1983s1.claim_1": {
+   "id": "A1983s1.claim_1",
+   "form": "A1983s1",
+   "paper": "1509.07256",
+   "user": "tianhao2316-beep",
+   "label": "PDF p. 5, Theorem 2.7 proof, Case 2 mixed classes",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
