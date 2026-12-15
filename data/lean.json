@@ -76864,12 +76864,18 @@
   "A1746s2": {
    "id": "A1746s2",
    "paper": "2102.03960",
-   "user": "desk-ai",
-   "issue": 1746,
-   "at": "2026-12-14T17:58:46Z",
+   "user": "jingyi0818",
+   "issue": 4000,
+   "at": "2026-12-15T10:31:34Z",
    "version": "v2",
    "skipped": [],
-   "second_of": "A1746.claim_2"
+   "second_of": "A1746.claim_2",
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   }
   },
   "A3759s49": {
    "id": "A3759s49",
@@ -99060,40 +99066,6 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
-   },
-   "second_redone": "2026-12-14T17:28:06Z",
-   "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "Tactic `introN` failed: There are no additional binders or `let` bindings in the goal to introduce\n\nh : Audit.A1746.claim_2\nhsimple : Audit.A1746.simpleAdj adj4\nhbip : Audit.A1746.isBipartite adj4\nhdeg : ∀ (i : Fin 4), Audit.A1746.vertexDegree adj4 i = 2\nhspec : (0 • 1 - Audit.A1746.somborMat adj4).",
-     "failed to synthesize\n  Decidable\n    (graph4.Adj ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨0, ⋯⟩) →\n      (fun i => decide (↑i % 2 = 0)) ((fun i => i) ⟨0, ⋯⟩) ≠ (fun i => decide (↑i % 2 = 0)) ((fun i => i) ⟨0, ⋯⟩))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostic",
-     "failed to synthesize\n  Decidable\n    (graph4.Adj ((fun i => i) ⟨0, ⋯⟩) ((fun i => i) ⟨1, ⋯⟩) →\n      (fun i => decide (↑i % 2 = 0)) ((fun i => i) ⟨0, ⋯⟩) ≠ (fun i => decide (↑i % 2 = 0)) ((fun i => i) ⟨1, ⋯⟩))\n\nHint: Additional diagnostic information may be available using the `set_option diagnostic"
-    ]
-   },
-   "ai_differ": {
-    "tries": 1
-   },
-   "differ": {
-    "outcome": "unclear",
-    "verdicts": [
-     {
-      "equivalent": true,
-      "matches": "both",
-      "difference": "",
-      "why": "Both encode the paper's formula for a bipartite graph: det(xI-S) equals sum_{k=0}^{floor(n/2)} (-1)^k b_k x^{n-2k}, with b_0=1 and b_k the sum over k-matchings of products of d_i^2+d_j^2. The second statement's extra bValue assertions are immediate from its definition, and Bool adjacency correspond to SimpleGraph adjacency, so there is no logical difference.",
-      "provider": "free",
-      "model": "meta/muse-ember-1.1:free"
-     },
-     {
-      "equivalent": true,
-      "matches": "both",
-      "difference": "none — the only extra text in the second statement, `bValue G 0 = 1 ∧ (∀ k : ℕ, 1 ≤ k → k ≤ n / 2 → bValue G k = ∑ M ∈ matchingsOf G k, ∏ p ∈ M, soValueEdge G p)`, is a definitional triviality: `bValue` is *defined* as `∑ M ∈ matchingsOf G k, ∏ p ∈ M, soValueEdge G p`, and `matchingsOf G 0 = {∅}` gives the empty product 1, so both conjuncts are provable from the definitions and add no hypothesis. The remaining parts coincide: first `(x • 1 - somborMat adj).det = matchingPolynomial adj (somborSquare adj) x` with `((List.range (n/2+1)).map (fun k => (-1 : ℝ)^k * (matchingWeight adj weight k : ℝ) * x^(n-2*k))).sum`, second `Matrix.det (x • 1 - somborMat G) = ∑ k ∈ Finset.range (n / 2 + 1), (-1 : ℝ) ^ k * bValue G k * x ^ (n - 2 * k)`; `simpleAdj adj` (irreflexive + symmetric Bool matrix) is exactly `SimpleGraph (Fin n)`, `isBipartite adj` is literally `∃ c : Fin n → Bool, ∀ i j, G.Adj i j → c i ≠ c j`, degrees, edge sets (i<j), the disjointness condition on matchings, the weight d_i²+d_j²",
-      "why": "The paper states φ_SO(G,x)=|xI−S(G)|=Σ_{k=0}^{⌊n/2⌋}(−1)^k b(S(G),k)x^{n−2k} with b(0)=1 and b(k) the sum of SO-values (d_i²+d_j²) over all k-matchings, for bipartite simple G; both Lean statements say exactly this, the second merely restating the k=0 and 1≤k≤⌊n/2⌋ normalisations that its own definition of bValue already satisfies. The failed equivalence proofs are an encoding obstacle (List-based recursive matching enumeration versus Finset powersetCard, and Bool-matrix versus SimpleGraph), not a semantic difference.",
-      "provider": "strong",
-      "model": "qwen4-max"
-     }
-    ],
-    "at": "2026-12-14T20:03:10Z"
    }
   },
   "A1748.claim_1": {
@@ -635544,20 +635516,6 @@
    "reports": [],
    "result": null
   },
-  "A1746s2.claim_1": {
-   "id": "A1746s2.claim_1",
-   "form": "A1746s2",
-   "paper": "2102.03960",
-   "user": "desk-ai",
-   "label": "Bipartite Sombor characteristic polynomial, PDF pp. 11–12",
-   "original": "",
-   "plain": "",
-   "status": "second",
-   "reviews": [],
-   "equiv": [],
-   "reports": [],
-   "result": null
-  },
   "A3759s49.claim_1": {
    "id": "A3759s49.claim_1",
    "form": "A3759s49",
@@ -722269,6 +722227,20 @@
    "paper": "1509.07256",
    "user": "tianhao2316-beep",
    "label": "PDF p. 9, edge-count equality in Theorem 2.11 proof",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A1746s2.claim_1": {
+   "id": "A1746s2.claim_1",
+   "form": "A1746s2",
+   "paper": "2102.03960",
+   "user": "jingyi0818",
+   "label": "Bipartite Sombor characteristic polynomial, PDF pp. 11–12",
    "original": "",
    "plain": "",
    "status": "second",
