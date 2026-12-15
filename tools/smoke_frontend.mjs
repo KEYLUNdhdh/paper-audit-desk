@@ -425,7 +425,7 @@ const READY_ARCHIVE = "location.pathname === " + JSON.stringify(BASE + 'results'
 const READY_FINDINGS = at('findings') + " && document.querySelectorAll('details[id^=\"paper-\"]').length > 0 && (() => { const h = " + HISTORY_DETAILS_JS + "; return !!h && h.querySelectorAll('details').length > 0; })()";
 const READY_COMMUNITY = at('community') + " && document.querySelectorAll('#rank a[href^=\"" + BASE + "user?u=\"]').length > 0 && document.querySelectorAll('#pioneers a[href^=\"https://github.com/\"]').length > 0 && document.querySelectorAll('#help article').length === 7 && !!document.getElementById('claims') && document.querySelectorAll('#rank [data-score-breakdown]').length >= 5";
 const READY_USER = at('user') + " && !!document.querySelector('[data-user-page]') && document.querySelectorAll('#people button[data-user]').length > 0";
-const READY_DEEP = at('results', '?paper=2210.12249') + " && Array.from(document.querySelectorAll('main button')).some(b => b.textContent.includes('看它在旧流程档案里的报告'))";
+const readyDeep = id => at('results', '?paper=' + id) + " && Array.from(document.querySelectorAll('main button')).some(b => b.textContent.includes('看它在旧流程档案里的报告'))";
 const READY_FINDINGS_DEEP = at('findings', '?paper=2210.12249') + " && (() => { const el = document.getElementById('paper-2210.12249'); return !!el && el.open === true; })()";
 
 const ROUTES = [
@@ -1482,13 +1482,15 @@ async function suiteDeepLink() {
       && filtered.papers.includes(leanPaper) && filtered.notice === false,
     filtered);
 
+  // 这篇从数据推（expected.archivePaper），不写死：写死的 2210.12249 后来被人写成了 Lean，整组超时。
+  const ap = expected.archivePaper;
   // ?paper=<没有 Lean、在旧档案里的论文>：提示「还没有人写成 Lean」+ 按钮打开旧档案报告抽屉（档案仍折叠）。
   await goPath('findings', READY_FINDINGS, '深链测试前切到 findings');
-  await goPath('results?paper=2210.12249', READY_DEEP, '论文页 ?paper 深链（无 Lean）');
+  await goPath('results?paper=' + ap, readyDeep(ap), '论文页 ?paper 深链（无 Lean）');
   const noLean = await evaluate(NO_LEAN_STATE);
-  check('?paper=2210.12249（没有 Lean）显示「还没有人写成 Lean」和「看它在旧流程档案里的报告 →」按钮，Lean 列表为空',
-    noLean.button === true && noLean.notice.includes('2210.12249') && noLean.notice.includes('还没有人写成 Lean')
-      && noLean.query === '2210.12249' && noLean.rows === 0 && noLean.empty === true && noLean.archiveOpen === false,
+  check('?paper=' + ap + '（没有 Lean）显示「还没有人写成 Lean」和「看它在旧流程档案里的报告 →」按钮，Lean 列表为空',
+    noLean.button === true && noLean.notice.includes(ap) && noLean.notice.includes('还没有人写成 Lean')
+      && noLean.query === ap && noLean.rows === 0 && noLean.empty === true && noLean.archiveOpen === false,
     noLean);
   const clicked = await evaluate(CLICK_ARCHIVE_REPORT);
   const report = await waitFor('旧档案报告抽屉加载', async () => {
@@ -1496,8 +1498,8 @@ async function suiteDeepLink() {
     return s.open && s.reportLen > 500 ? s : null;
   }, 30000);
   check('点「看它在旧流程档案里的报告 →」打开报告抽屉，URL 带 archive 参数且档案仍折叠',
-    clicked === true && report.open && report.text.includes('2210.12249')
-      && report.path === RESULTS_PATH && report.search === '?paper=2210.12249&archive=2210.12249' && report.hash === ''
+    clicked === true && report.open && report.text.includes(ap)
+      && report.path === RESULTS_PATH && report.search === '?paper=' + ap + '&archive=' + ap && report.hash === ''
       && (await evaluate("!!document.querySelector('details#archive[open]')")) === false,
     { path: report.path, search: report.search, hash: report.hash, text: report.text.slice(0, 180) });
   check('旧档案报告抽屉内审计报告已渲染', report.reportLen > 500, { reportLen: report.reportLen, title: report.title });
@@ -1505,21 +1507,21 @@ async function suiteDeepLink() {
   await evaluate(CLOSE_DRAWER);
   const closedBack = await waitFor('旧档案报告抽屉关闭', async () => {
     const s = await evaluate(DRAWER_STATE);
-    return !s.open && s.path === RESULTS_PATH && s.search === '?paper=2210.12249' && s.hash === '' ? s : null;
+    return !s.open && s.path === RESULTS_PATH && s.search === '?paper=' + ap && s.hash === '' ? s : null;
   }, DRAWER_CLOSE_TIMEOUT);
   check('关闭旧档案报告抽屉后只清除 archive 参数（保留 ?paper）',
-    closedBack.path === RESULTS_PATH && closedBack.search === '?paper=2210.12249' && closedBack.hash === '',
+    closedBack.path === RESULTS_PATH && closedBack.search === '?paper=' + ap && closedBack.hash === '',
     { path: closedBack.path, search: closedBack.search, hash: closedBack.hash });
 
   // ?archive=<编号> 直接深链：档案折叠着也打开报告抽屉。
   await goPath('findings', READY_FINDINGS, '?archive 深链前切到 findings');
-  await goPath('results?archive=2210.12249', "!!document.querySelector('dialog.dialog-panel[open]')", '论文页 ?archive 深链');
+  await goPath('results?archive=' + ap, "!!document.querySelector('dialog.dialog-panel[open]')", '论文页 ?archive 深链');
   const direct = await waitFor('?archive 深链报告加载', async () => {
     const s = await evaluate(DRAWER_STATE);
     return s.open && s.reportLen > 500 ? s : null;
   }, 30000);
   check('?archive 深链在档案折叠时直接打开报告抽屉',
-    direct.open && direct.text.includes('2210.12249') && (await evaluate("!!document.querySelector('details#archive[open]')")) === false,
+    direct.open && direct.text.includes(ap) && (await evaluate("!!document.querySelector('details#archive[open]')")) === false,
     direct.text.slice(0, 180));
   await evaluate(CLOSE_DRAWER);
   const closed = await waitFor('?archive 深链抽屉关闭', async () => {
@@ -2513,10 +2515,18 @@ async function suiteUser() {
   await evaluate("document.getElementById('heat')?.scrollIntoView({ block: 'center', behavior: 'auto' }); 1");
   await sleep(200);
   const cellClicked = await evaluate(CLICK_HEAT_TODAY);
+  // 仍偶发被滚动收掉：没出提示就每秒重新滚进视口再点一次（先查有没有提示，有了就不再点，不会把它点掉）
+  let lastClick = Date.now();
   const tipped = await waitFor('点热力图格子出现 .heat-tip', async () => {
     const s = await evaluate(USER_STATE);
-    return s.tip ? s : null;
-  }, 5000);
+    if (s.tip) return s;
+    if (Date.now() - lastClick > 1000) {
+      await evaluate("document.getElementById('heat')?.scrollIntoView({ block: 'center', behavior: 'auto' }); 1");
+      await evaluate(CLICK_HEAT_TODAY);
+      lastClick = Date.now();
+    }
+    return null;
+  }, 8000);
   check('点热力图格子显示 .heat-tip 提示',
     cellClicked === true && tipped.tip.length > 0, tipped.tip);
   check('.heat-tip 文案含当天得分（「得 N 分」或「没有得分」）与北京日期',
@@ -2762,15 +2772,16 @@ async function suiteReducedMotion() {
 }
 
 async function suiteLegacy() {
+  const ap = expected.archivePaper;
   // 旧 results.html?paper=… 迁移到 /results?paper=…：这篇没有 Lean，页面给出「看它在旧流程档案里的报告 →」按钮，点开是旧报告抽屉。
-  await goUrl(appUrl + 'results.html?paper=2210.12249');
+  await goUrl(appUrl + 'results.html?paper=' + ap);
   const legacyResults = await waitFor('旧 results.html 迁移', async () => {
     const s = await evaluate("(() => ({ path: location.pathname, search: location.search, hash: location.hash, button: Array.from(document.querySelectorAll('main button')).some(b => b.textContent.includes('看它在旧流程档案里的报告')), query: document.querySelector('#lean input[type=search]')?.value ?? null }))()");
-    return s.path === RESULTS_PATH && s.search === '?paper=2210.12249' && s.hash === '' && s.button ? s : null;
+    return s.path === RESULTS_PATH && s.search === '?paper=' + ap && s.hash === '' && s.button ? s : null;
   }, 20000);
   check('旧 results.html?paper=… 迁移到 /results?paper=…（地址不带 #，Lean 搜索框带上论文号，出现旧档案报告按钮）',
-    legacyResults.path === RESULTS_PATH && legacyResults.search === '?paper=2210.12249' && legacyResults.hash === ''
-      && legacyResults.query === '2210.12249' && legacyResults.button === true,
+    legacyResults.path === RESULTS_PATH && legacyResults.search === '?paper=' + ap && legacyResults.hash === ''
+      && legacyResults.query === ap && legacyResults.button === true,
     legacyResults);
   const legacyClicked = await evaluate(CLICK_ARCHIVE_REPORT);
   const legacyReport = await waitFor('旧 results.html 抽屉报告', async () => {
@@ -2778,7 +2789,7 @@ async function suiteLegacy() {
     return s.open && s.reportLen > 500 ? s : null;
   }, 30000);
   check('旧 results.html 迁移后点按钮打开旧档案报告抽屉且报告正常',
-    legacyClicked === true && legacyReport.reportLen > 500 && legacyReport.text.includes('2210.12249'),
+    legacyClicked === true && legacyReport.reportLen > 500 && legacyReport.text.includes(ap),
     { reportLen: legacyReport.reportLen, path: legacyReport.path, search: legacyReport.search });
   await evaluate(CLOSE_DRAWER);
   await waitFor('旧 results.html 抽屉关闭', async () => !(await evaluate(DRAWER_STATE)).open, DRAWER_CLOSE_TIMEOUT);
@@ -3044,6 +3055,12 @@ function buildExpected() {
   const leanCredits = readData('lean_credits');
 
   const known = new Set(papers.map(p => p.id));
+  // 深链 / 旧地址测试用的论文：在旧流程档案里、还没有 Lean、报告原文超过 1000 字（抽屉断言渲染后正文 > 500）、标题带公式（抽屉有 KaTeX 断言）。
+  const leanPaperSet = new Set(Object.values(lean.forms || {}).map(f => f.paper));
+  const reportLen = id => { const f = join(ROOT, 'reports', id + '.md'); return existsSync(f) ? readFileSync(f, 'utf8').length : 0; };
+  const archivePaper = (papers.find(p => !String(p.id).includes('/') && !leanPaperSet.has(p.id)
+    && String(p.title || '').includes('$') && reportLen(p.id) > 1000) || {}).id || '';
+  if (!archivePaper) throw new Error('数据里找不到「旧档案里、还没有 Lean、报告和标题公式都有」的论文，深链测试没法挑样本');
   const peerOnly = new Set(
     submissions
       .filter(s => s.status !== 'rejected' && !known.has(s.paper))
@@ -3250,7 +3267,7 @@ function buildExpected() {
 
   return {
     // 看板读数顺序：已审 / 写成 Lean / 找到问题 / 等人来领 / 参与者 / 先驱者。
-    readouts: [fmt(pool.audited), fmt(overview.statements), fmt(stages.total), fmt(pool.open), fmt(activeUsers.size), fmt(pioneersCount)],
+    readouts: [fmt(auditedSet.size), fmt(overview.statements), fmt(stages.total), fmt(pool.open), fmt(activeUsers.size), fmt(pioneersCount)],
     auditedListed: (overview.audited || []).length,
     participants: activeUsers.size,
     pioneersCount,
@@ -3304,6 +3321,7 @@ function buildExpected() {
     leanFirstId: leanFirst.id,
     leanFirstIssue: leanFirst.issue,
     leanFirstPaper: leanFirst.paper,
+    archivePaper,
     leanFirstClaims: leanFirst.allSkipped ? 0 : leanFirst.claims.length,
     leanFirstSkipped: leanFirst.skipped || 0,
     leanFirstAllSkipped: !!leanFirst.allSkipped,
