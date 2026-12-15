@@ -88847,6 +88847,35 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3895": {
+   "id": "A3895",
+   "paper": "1803.01422",
+   "user": "jingyi0818",
+   "issue": 3895,
+   "at": "2026-12-15T06:02:32Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Theorem (thm:ideal), gradient formula grad h(W) = (e^{W circ W})^T circ 2W",
+     "why": "论文对 grad 使用的是解析/数值记号，没有给出 Frechet 导数意义下的严格定义；grad h(W) 中 circ 的逐元素乘积与矩阵转置的组合虽可用 Mathlib 写出，但论文未指明 h 的定义域拓扑与可微性假设，无法照印刷版忠实写出一条 Prop 而不引入论文没有的意思。避免在 Lean 里改写原文含义，故跳过。"
+    },
+    {
+     "label": "Theorem (thm:ideal), desiderata (a)-(d)",
+     "why": "(a) 已由 claim_1 的刻画部分覆盖；(b) h 量化 DAG-ness、(c) h is smooth、(d) h 及其导数易计算 都是描述性性质，论文没有给出可判定的数学定义（何谓易计算、如何量化），无法照印刷版忠实写成 Prop，故跳过。"
+    },
+    {
+     "label": "Proposition (dual ascent convergence)",
+     "why": "该条是引用 Nemirovski 1999 的 Corollary 11.2.1，原文说 for rho large enough and starting point alpha_0 near alpha^* 时线性收敛，但 rho、alpha^star、更新式 dual-ascent 均未在本论文中给出严格定义（散见前文且含未形式化的步长与损失假设）。无法照印刷版忠实写出一条自足的 Prop，故跳过。"
+    }
+   ],
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -704789,6 +704818,48 @@
      "effort": "max"
     }
    }
+  },
+  "A3895.claim_1": {
+   "id": "A3895.claim_1",
+   "form": "A3895",
+   "paper": "1803.01422",
+   "user": "jingyi0818",
+   "label": "Theorem (thm:ideal)",
+   "original": "A matrix W in R^{d x d} is a DAG if and only if h(W) = tr(e^{W circ W}) - d = 0, where circ is the Hadamard product and e^A is the matrix exponential of A.",
+   "plain": "对每个自然数 d 和每个实矩阵 W：把 W 非零元置一得到邻接矩阵 adj(W)，所定义的图无环（采用论文自证的等价刻画：邻接矩阵所有正长度幂的对角元为零），当且仅当矩阵 e^{W逐元素平方} 的迹等于 d。采用论文正文的读法：W 是 DAG 指 adj(W) 无环；无环用论文 Proposition 2 证明中明确写的等价刻画 has no cycles iff (B^k)_{ii}=0 for all k>=1 来形式化。只形式化刻画等式部分；Moreover 的梯度公式与 desiderata 因论文用解析记号 grad 而未给出可在 Mathlib 忠实重述的严格定义，放入 skipped。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3895.claim_2": {
+   "id": "A3895.claim_2",
+   "form": "A3895",
+   "paper": "1803.01422",
+   "user": "jingyi0818",
+   "label": "Proposition (prop:traceinv)",
+   "original": "Suppose B in {0,1}^{d x d} and rho(B) < 1. Then B is a DAG if and only if tr (I - B)^{-1} = d.",
+   "plain": "对每个自然数 d 和每个二值矩阵 B：若 B 的谱半径（复化矩阵谱在复平面上的模上确界）小于 1，则 B 无环（邻接矩阵所有正长度幂对角元为零）当且仅当矩阵 (I-B) 的逆的迹等于 d。谱半径用 Mathlib 的 spectralRadius 在复化矩阵上表达（返回 ENNReal），逆用矩阵的 ring 逆。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3895.claim_3": {
+   "id": "A3895.claim_3",
+   "form": "A3895",
+   "paper": "1803.01422",
+   "user": "jingyi0818",
+   "label": "Proposition (prop:matrixexp)",
+   "original": "A binary matrix B in {0,1}^{d x d} is a DAG if and only if tr e^{B} = d.",
+   "plain": "对每个自然数 d 和每个二值矩阵 B：B 无环（邻接矩阵所有正长度幂对角元为零）当且仅当矩阵 e^B 的迹等于 d。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
