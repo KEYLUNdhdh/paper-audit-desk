@@ -92098,6 +92098,31 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A4014": {
+   "id": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "issue": 4014,
+   "at": "2026-12-15T11:38:25Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "§5, proof after (5), multinomial expansion inside the n-th derivative",
+     "why": "按印刷版末因子为 i_r 而非 i_r!。原式允许 i_r=0，特别是 k=0 时唯一的元组全零，分子为 1，分母为 0。通常复数除法没有此值，用 Lean 的零逆元会擅自补值。仅跳过这一行的原式，前面的二项式展开和后面的总公式分别核对。辅助引理 expProductRuleL 说明补全阶乘后如何继续推导。"
+    },
+    {
+     "label": "§5, proof after (5), line with two binomial factors following differentiation",
+     "why": "印刷版该行只有 k 和各 i_j 的求和，却在末尾两个二项式中使用未绑定的 ℓ。上一行的求和作用域已经结束，改为全称量词或补上外层求和给出的命题不同，不能把其中一种当作原式。辅助引理 expandedMomentsL 依前文补回双重求和，随后的换序及最终恒等式均逐条证明。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -740368,6 +740393,2078 @@
     "at": "2026-12-15T11:21:05Z",
     "module": "Audit.A4012",
     "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_1": {
+   "id": "A4014.claim_1",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1 (i)",
+   "original": "\\item[\\rm (i)](Recurrence formula) … We have $W_0=1$ and … W_{3 n}=-\\sum_{k=0}^{n-1}\\binom{3 n}{3 k}W_{3 k}\\quad(n\\ge 1).",
+   "plain": "W 由原文指数生成级数定义。对全部正整数 n，将逆级数相乘取系数，证明初值及递推。整数值由 intL_cast 与较小下标的强归纳得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_2": {
+   "id": "A4014.claim_2",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Conjecture 1",
+   "original": "If $3 n\\equiv 3 m\\pmod{2\\cdot 3^k}$, then $W_{3 n}\\equiv W_{3 m}\\pmod{3^{k+1}}$.",
+   "plain": "对所有非负整数 k、n、m 证明所预测的蕴涵，含 k=0。论文未给证明。对 a(n)=(-1)^n W_{3n} 用二项变换证明任意阶有限差分的整除性，继而对步长 3^j 归纳，得 3^(j+2) 整除 a(n+3^j)−a(n)。用前提保证同奇偶并消去公因子 3。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_3": {
+   "id": "A4014.claim_3",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Equation (2), Stern’s congruence",
+   "original": "E_{2 n}\\equiv E_{2 m}\\pmod{2^k}\\Longleftrightarrow 2 n\\equiv 2 m\\pmod{2^k}\\,.",
+   "plain": "对任意非负 n、m、k 证明两个方向。E 也由逆生成级数定义，偶数下标差分的 2 进整除性给出提升及逆向的必要条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_4": {
+   "id": "A4014.claim_4",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§3, failure of the proposed analogue of (2)",
+   "original": "In the case of the Lemer-Euler numbers, the following is predicted. … W_{3 n}\\equiv W_{3 m}\\pmod{3^k}\\Longleftrightarrow 3 n\\equiv 3 m\\pmod{3^k}\\,. … But unfortunately this does not hold.",
+   "plain": "作者断言类比的双向律不成立。取 n=0、m=1、k=1，右边成立而 1 与 −1 模 3 不同余，因此得到所述否定。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_5": {
+   "id": "A4014.claim_5",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 2, modulo 3²",
+   "original": "&\\{W_{3 n}\\pmod{3^2}\\}_{n=0}^\\infty=1,\\overline{8,1}\\quad\\hbox{(period $2$)}\\,,",
+   "plain": "从 n=0 的 1 开始，对任意后续下标给出原表循环值，并证明最小正周期 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_6": {
+   "id": "A4014.claim_6",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 2, modulo 3³",
+   "original": "&\\{W_{3 n}\\pmod{3^3}\\}_{n=0}^\\infty=1,\\overline{\\overleftrightarrow{26, 19, 26}, \\overleftrightarrow{1, 8, 1}}\\quad\\hbox{(period $6$)}\\,,",
+   "plain": "先证一般周期律，再逐项核对长度 6 的代表表及最小正周期。包含初项 1，之后依次循环两个长度 3 的回文块。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_7": {
+   "id": "A4014.claim_7",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 2, modulo 3⁴",
+   "original": "&\\{W_{3 n}\\pmod{3^4}\\}_{n=0}^\\infty =1,\\overline{\\overleftrightarrow{80, 19, 26, 28, 62, 28, 26, 19, 80}, \\overleftrightarrow{1, 62, 55, 53, 19, 53, 55, 62, 1}}\\quad\\hbox{(period $2\\cdot 3^2$)}\\,,",
+   "plain": "对所有 n 证明余数恰为给出的无限序列，两个长度 9 的区块从 n=1 起循环，且 18 为最小正周期。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_8": {
+   "id": "A4014.claim_8",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 2, modulo 3⁵",
+   "original": "&\\{W_{3 n}\\pmod{3^5}\\}_{n=0}^\\infty=1,\\overleftarrow{242, 19, 188, 109, 62, 28, 107, 19, 80, 82, 224, 217, 53}, &\\quad\\overrightarrow{181, 53, 217, 224, 82, 80, 19, 107, 28, 62, 109, 188, 19, 242}, &\\quad\\overleftarrow{1, 224, 55, 134, 181, 215, 136, 224, 163, 161, 19, 26, 190, 62, 190, 26, 19, 161, } &\\quad\\overrightarrow{163, 224, 136, 215, 181, 134, 55, 224, 1}\\quad\\hbox{(period $2\\cdot3^3$)}\\,.",
+   "plain": "原表跨四行。以提升公式覆盖所有下标、以 Newton 展开给出模 243 的多项式值，逐项核对两个长度 27 的区块并排除更短正周期。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_9": {
+   "id": "A4014.claim_9",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Remark after Proposition 2",
+   "original": "For $k\\ge 6$, the palindromic property does not hold for $\\{W_{3 n}\\pmod{3^k}\\}_{n=0}^\\infty$.",
+   "plain": "回文性按命题 2 的双箭头解释。第零项为 1，整个序列从第零项起以 2b 为周期，表中初始 1 后两段各长 b 且分别回文。对每个 k≥6 否定存在这样的正整数 b，不预设周期长度。模 243 的最小周期给出 54 整除 2b，再用模 729 的第零项排除余数 54、108，最后比较第 2 项与第 b−1 项。辅助定理另保留对给定块长的两段分别失效。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_10": {
+   "id": "A4014.claim_10",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 1 (Lucas’s Theorem)",
+   "original": "If $p$ is a prime and $m$ and $n$ are non-negative integers with base $p$ representations $m=m_r p^r+\\cdots+m_1 p+m_0$ and $n=n_r p^r+\\cdots+n_1 p+n_0$, respectively, then … \\binom{m}{n}=\\binom{m_r p^r+\\cdots+m_1 p+m_0}{n_r p^r+\\cdots+n_1 p+n_0}\\equiv\\prod_{i=0}^r\\binom{m_i}{n_i}\\pmod p\\,.",
+   "plain": "任意素数 p、非负整数 m,n 和足够容纳两数的 r+1 位，允许前导零。第 i 位由除以 p^i 后再对 p 取余定义。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_11": {
+   "id": "A4014.claim_11",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, Lucas reduction",
+   "original": "By Lucas's Theorem, we have for $\\ell=0,1,2$ … \\binom{9 n}{9 k+3\\ell}\\equiv\\binom{3 n}{3 k+\\ell}\\pmod 3\\,.",
+   "plain": "对 n、k 非负，ℓ=0,1,2，去掉两个下标的末位零，得到模 3 的二项系数同余。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_13": {
+   "id": "A4014.claim_13",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4, first display as printed",
+   "original": "For $n\\ge 0$, we have … W_{9 n}\\equiv(-1)^n,\\quad W_{9 n+3}=(-1)^{n-1},\\quad W_{9 n+6}\\equiv(-1)^{n-1}8\\pmod{3^3}\\,.",
+   "plain": "保留两侧同余号和中间的普通等号。所有 n≥0，(-1)^{n−1} 写成 −(-1)^n，含 n=0。n=1 时中间要求 W₁₂=1，而递推给出 315523。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_14": {
+   "id": "A4014.claim_14",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, three induction ranges and their initial values",
+   "original": "When $n=0$, we know that $W_0=1$, $W_3=-1$ and $W_6=19\\equiv -8\\pmod{27}$. … By Theorem \\ref{prop:ex3} (i) together with the proof of Theorem \\ref{th:congmod3}, for $n\\ge 3$, we have … W_{9 n}&=-\\sum_{k=0}^{3 n-1}\\binom{9 n}{3 k}W_{3 k}\\\\ … &\\equiv (-1)^{n}-0-0=(-1)^n\\pmod{3^3}\\,. … When $n=1$, we have $W_9=-1513\\equiv -1\\pmod{3^3}$. … When $n=2$, we have $W_{18}=105261234643\\equiv 1\\pmod{3^3}$. … By Theorem \\ref{prop:ex3} (i), for $n\\ge 2$, we have … W_{9 n+3}&=-\\sum_{k=0}^{3 n+1}\\binom{9 n+3}{3 k}W_{3 k}\\\\ … &\\equiv -0+(-1)^{n-1}-0 … =(-1)^{n-1}\\pmod{3^3}\\,. … When $n=1$, we have $W_{12}=315523\\equiv 1\\pmod{3^3}$. … By Theorem \\ref{prop:ex3} (i), for $n\\ge 2$, we have … W_{9 n+6}&=-\\sum_{k=0}^{3 n+1}\\binom{9 n+6}{3 k}W_{3 k}\\\\ … &\\equiv -0-0+(-1)^{n-1}8 … =(-1)^{n-1}8\\pmod{3^3}\\,. … When $n=1$, we have $W_{15}=-136085041\\equiv 8\\pmod{3^3}$.",
+   "plain": "第 1、2、3 组分别按证明段 n≥3、n≥2、n≥2 量化。把同段逐项计算的 W₀、W₃、W₆、W₉、W₁₈、W₁₂、W₁₅ 及所写同余分开列出。按递推和 Pascal 恒等式归纳证明，定理正文的等号仍由第 13 条另验。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_15": {
+   "id": "A4014.claim_15",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4, in particular",
+   "original": "In particular, for $m\\ge 0$, … &W_{18 m}\\equiv 1,\\quad W_{18 m+3}\\equiv -1,\\quad W_{18 m+6}\\equiv -8\\,, &W_{18 m+9}\\equiv -1,\\quad W_{18 m+12}\\equiv 1,\\quad W_{18 m+15}\\equiv 8\\pmod{3^3}\\,.",
+   "plain": "六个模 27 同余对所有 m≥0 同时成立。分别将偶、奇参数代入证明中得到的三类同余。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_16": {
+   "id": "A4014.claim_16",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 2 proof, nine congruences modulo 3⁴",
+   "original": "&W_{27 n}\\equiv(-1)^n,\\quad W_{27 n+3}\\equiv(-1)^{n-1}, &W_{27 n+6}\\equiv W_{27 n+24}\\equiv(-1)^n 19,\\quad W_{27 n+15}\\equiv(-1)^{n-1}19, &W_{27 n+9}\\equiv W_{27 n+21}\\equiv(-1)^n 26, &W_{27 n+12}\\equiv W_{27 n+18}\\equiv(-1)^n 28\\pmod{3^4}\\,.",
+   "plain": "对所有非负 n 逐一保留下标 27n 加 0,3,…,24 的九个同余，相等的两组仍分别验证。将九类余数代回递推，按模 27 筛选二项式和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_20": {
+   "id": "A4014.claim_20",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, W_{9n+3} recurrence as printed",
+   "original": "By Theorem \\ref{prop:ex3} (i), for $n\\ge 2$, we have … W_{9 n+3}=-\\sum_{k=0}^{3 n+1}\\binom{9 n+3}{3 k}W_{3 k}",
+   "plain": "保留包括 k=3n+1 的闭上界。n=2 时完整卷积等于零，W₂₁ 却非零。下一行的三段求和另作验证。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "refute_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_21": {
+   "id": "A4014.claim_21",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, standalone congruence after W₁₅",
+   "original": "When $n=1$, we have $W_{15}=-136085041\\equiv 8\\pmod{3^3}$. … W_{9 n+6}\\equiv-1-24-3\\equiv -1\\pmod{3^3}\\,.",
+   "plain": "紧随 n=1 的计算之后，保留下一行的变量 n 和两道同余。就在上文的 n=1，W₁₅ 模 27 是 8，和 −28 的余数不同。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "refute_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_22": {
+   "id": "A4014.claim_22",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 2 proof, nine binomial sums modulo 3⁴",
+   "original": "&\\sum_{k=0}^n\\binom{27 n}{27 k}(-1)^k\\equiv \\begin{cases} 0&\\text{if $n=1$ or $n\\ge 3$} -18&\\text{if $n=2$}, \\end{cases} &\\sum_{k=0}^{n-1}\\binom{27 n}{27 k+3}(-1)^{k-1}\\equiv \\begin{cases} -9&\\text{if $n=1$} 0&\\text{if $n\\ge 2$}, \\end{cases} &\\sum_{k=0}^n\\binom{27 n}{27 k+6}(-1)^k 19\\equiv \\begin{cases} 36&\\text{if $n=1$} 0&\\text{if $n\\ge 2$}, \\end{cases} &\\sum_{k=0}^{n-1}\\binom{27 n}{27 k+9}(-1)^{k}26\\equiv \\begin{cases} -3&\\text{if $n=1$} 9&\\text{if $n=2$} 0&\\text{if $n\\ge 3$}, \\end{cases} &\\sum_{k=0}^n\\binom{27 n}{27 k+12}(-1)^k 28\\equiv \\begin{cases} 45&\\text{if $n=1$} 0&\\text{if $n\\ge 2$}, \\end{cases} &\\sum_{k=0}^{n-1}\\binom{27 n}{27 k+15}(-1)^{k-1}19\\equiv \\begin{cases} 36&\\text{if $n=1$} 0&\\text{if $n\\ge 2$}, \\end{cases} &\\sum_{k=0}^n\\binom{27 n}{27 k+18}(-1)^k 28\\equiv \\begin{cases} 3&\\text{if $n=1$} 9&\\text{if $n=2$} 0&\\text{if $n\\ge 3$}, \\end{cases} &\\sum_{k=0}^{n-1}\\binom{27 n}{27 k+21}(-1)^{k}26\\equiv \\begin{cases} -36&\\text{if $n=1$} 0&\\text{if $n\\ge 2$}, \\end{cases} &\\sum_{k=0}^{n-1}\\binom{27 n}{27 k+24}(-1)^{k}19\\equiv \\begin{cases} 9&\\text{if $n=1$} 0&\\text{if $n\\ge 2$} \\end{cases} \\pmod{3^4}\\,.",
+   "plain": "逐组保留 27k+j、各自的乘数、符号、末项到 n 或到 n−1 的差别及全部正 n 分段。先算 n=1,2；从总上标 81 起，Pascal 递推使所有余数类的交替和持续被 81 整除。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_23": {
+   "id": "A4014.claim_23",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§1, cubic roots of unity",
+   "original": "where $\\omega=\\frac{-1+\\sqrt{-3}}{2}$ and $\\omega^2=\\bar\\omega=\\frac{-1-\\sqrt{-3}}{2}$ are the cubic roots of unity.",
+   "plain": "取 √−3=i√3，证明其平方为 −3，ω 是本原三次单位根且平方为所列共轭。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_24": {
+   "id": "A4014.claim_24",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§3, seven displayed roots-of-unity filters for 3n, 3n+1 and 3n+2",
+   "original": "\\sum_{k=0}^n\\binom{3 n}{3 k}x^{3 k}=\\frac{1}{3}\\sum_{j=0}^2(1+\\omega^j x)^{3 n}\\,, … \\sum_{k=0}^n\\binom{3 n+1}{3 k}x^{3 k}=\\frac{1}{3}\\sum_{j=0}^2(1+\\omega^j x)^{3 n+1}\\,, … \\sum_{k=0}^n\\binom{3 n+1}{3 k+1}x^{3 k+1}=\\frac{1}{3}\\sum_{j=0}^2\\omega^{2 j}(1+\\omega^j x)^{3 n+1}\\,, … \\sum_{k=0}^{n-1}\\binom{3 n+1}{3 k+2}x^{3 k+2}=\\frac{1}{3}\\sum_{j=0}^2\\omega^j(1+\\omega^j x)^{3 n+1}\\,, … \\sum_{k=0}^n\\binom{3 n+2}{3 k}x^{3 k}=\\frac{1}{3}\\sum_{j=0}^2(1+\\omega^j x)^{3 n+2}\\,, … \\sum_{k=0}^n\\binom{3 n+2}{3 k+1}x^{3 k+1}=\\frac{1}{3}\\sum_{j=0}^2\\omega^{2 j}(1+\\omega^j x)^{3 n+2}\\,, … \\sum_{k=0}^n\\binom{3 n+2}{3 k+2}x^{3 k+2}=\\frac{1}{3}\\sum_{j=0}^2\\omega^j(1+\\omega^j x)^{3 n+2}\\,,",
+   "plain": "按原文顺序逐式列出七个等式，参数是任意自然数 n 与复数 x。指数 3n 写一式，3n+1 和 3n+2 各写三式。第 4 式上界是 n−1，n=0 时为空和，其余上界是 n。对单位根求和后逐式专门化。另两行缺少 x，按印刷式单独检验。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_25": {
+   "id": "A4014.claim_25",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, filter for 3k+1 as printed",
+   "original": "\\sum_{k=0}^{n-1}\\binom{3 n}{3 k+1}x^{3 k+1}=\\frac{1}{3}\\sum_{j=0}^2\\omega^{2 j}(1+\\omega^j)^{3 n}\\,,",
+   "plain": "右侧按印刷版没有 x，原样取对应均值在 1 处的值。取 n=1、x=0，左侧为零，右侧为 3。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "refute_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_28": {
+   "id": "A4014.claim_28",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, complex expansion at x=−1",
+   "original": "\\sum_{k=0}^{n-1}\\binom{3 n}{3 k+1}(-1)^{k-1}=\\frac{1}{3}\\sum_{j=0}^2\\omega^{2 j}(1+\\omega^j)^{3 n} … =\\frac{1}{3}\\bigl(\\omega^2(-3\\sqrt{-3})^n+\\omega(3\\sqrt{-3})^n\\bigr) … \\sum_{k=0}^n\\binom{3 n+1}{3 k}(-1)^{k}=\\frac{1}{3}\\sum_{j=0}^2(1-\\omega^j)^{3 n+1} =\\frac{1}{3}\\big((-3\\sqrt{-3})^n(1-\\omega)+(3\\sqrt{-3})^n(1-\\omega^2)\\bigr)\\,. … \\sum_{k=0}^n\\binom{3 n+1}{3 k+1}(-1)^{k-1}=\\frac{1}{3}\\sum_{j=0}^2\\omega^{2 j}(1-\\omega^j)^{3 n+1} =\\frac{1}{3}\\big(\\omega^2(-3\\sqrt{-3})^n(1-\\omega)+\\omega(3\\sqrt{-3})^n(1-\\omega^2)\\bigr) … \\sum_{k=0}^{n-1}\\binom{3 n+1}{3 k+2}(-1)^{k-1}8=-\\frac{8}{3}\\sum_{j=0}^2\\omega^j(1-\\omega^j)^{3 n+1} =-\\frac{8}{3}\\big(\\omega(-3\\sqrt{-3})^n(1-\\omega)+\\omega^2(3\\sqrt{-3})^n(1-\\omega^2)\\bigr) … \\sum_{k=0}^n\\binom{3 n+2}{3 k}(-1)^{k}=\\frac{1}{3}\\sum_{j=0}^2(1-\\omega^j)^{3 n+2} =\\frac{1}{3}\\big((-3\\sqrt{-3})^n(1-\\omega)^2+(3\\sqrt{-3})^n(1-\\omega^2)^2\\bigr) … \\sum_{k=0}^n\\binom{3 n+2}{3 k+1}(-1)^{k-1}=\\frac{1}{3}\\sum_{j=0}^2\\omega^{2 j}(1-\\omega^j)^{3 n+2} =\\frac{1}{3}\\big(\\omega^2(-3\\sqrt{-3})^n(1-\\omega)^2+\\omega(3\\sqrt{-3})^n(1-\\omega^2)^2\\bigr)",
+   "plain": "对应 3n 的 3k+1 类、3n+1 的三类和 3n+2 的前两类。令 N=3n+b>0，按 (1−ω)^3=−3√−3 及共轭式展开。r=2 的公式两边同乘 −8 即文中形式。含误印的连等及各最终式另外核对。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_29": {
+   "id": "A4014.claim_29",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Equation (1)",
+   "original": "\\sum_{k=0}^n\\binom{3 n}{3 k}(-1)^k=\\frac{1}{3}\\sum_{j=0}^2(1-\\omega^j)^{3 n} =3^{n-1}\\bigl((-\\sqrt{-3})^{n}+(\\sqrt{-3})^{n}\\bigr)\\,.",
+   "plain": "按证明开头 n>0 的范围，验证交替和、根均值和最后复数闭式三者相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_30": {
+   "id": "A4014.claim_30",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3 proof, odd and even cases",
+   "original": "Hence, if $n$ is odd positive, then … \\sum_{k=0}^n\\binom{3 n}{3 k}(-1)^k=0\\,, … and if $n=2 n'$ is even positive, then … \\sum_{k=0}^n\\binom{3 n}{3 k}(-1)^k=2(-1)^{n'}3^{3 n'-1}\\equiv 0\\pmod 9\\,.",
+   "plain": "对所有正奇数 n 得到零，对所有正偶数 n=2q 保留精确值和模 9 的结论。每增大总上标 6，两个非零根项同乘 −27。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_31": {
+   "id": "A4014.claim_31",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3",
+   "original": "For any non-negative integer $n$, we have … W_{3n}\\in \\mathbb{Z}\\quad {\\rm and}\\quad … W_{3 n}\\equiv(-1)^n\\pmod 9\\,.",
+   "plain": "每个非负 n，证明由有理逆级数得到的 (3n)! 倍系数确为整数，并按原文在递推中逐项代入交替和，对 n 强归纳得模 9 的同余。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_32": {
+   "id": "A4014.claim_32",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Corollary of Theorem 3",
+   "original": "From Theorem \\ref{th:congmod3}, for $m\\ge 0$, we have … W_{6 m}\\equiv 1\\quad\\hbox{and}\\quad W_{6 m+3}\\equiv -1\\pmod{3^2}\\,.",
+   "plain": "分别代入 2m 和 2m+1 得到两个模 9 的同余，包含 m=0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_38": {
+   "id": "A4014.claim_38",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, N=3n+2, 3k parity formula",
+   "original": "\\sum_{k=0}^n\\binom{3 n+2}{3 k}(-1)^{k}=\\begin{cases} (-1)^{\\frac{n+1}{2}}3^{\\frac{3 n+1}{2}}&\\text{$n$ is odd}; (-1)^{\\frac{n}{2}}3^{\\frac{3}{2}n}&\\text{$n$ is even}. \\end{cases}",
+   "plain": "任意奇数 n=2q+1 或偶数 n=2q，分别为 −9 和 1 乘 (−27)^q。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_38",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_39": {
+   "id": "A4014.claim_39",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, N=3n+2, 3k+1 parity formula",
+   "original": "\\sum_{k=0}^n\\binom{3 n+2}{3 k+1}(-1)^{k-1}=\\begin{cases} 0&\\text{$n$ is odd}; (-1)^{\\frac{n}{2}-1}2\\cdot 3^{\\frac{3}{2}n}&\\text{$n$ is even}. \\end{cases}",
+   "plain": "奇数分支为零，偶数分支为 −2(−27)^q。n=0 时 (−1)^{−1}=−1，未用自然数截断。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_39",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_42": {
+   "id": "A4014.claim_42",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§1, first terms of A002115",
+   "original": "and its subsequence of the absolute values of its non-zero elements $\\{\\mathcal W_{3 n}\\}_{n\\ge 0}$, where $\\mathcal W_n:=(-1)^n W_{n}$, is recorded in \\cite[A002115]{oeis}: … 1, 1, 19, 1513, 315523, 136085041, 105261234643, 132705221399353, … 254604707462013571, 705927677520644167681, 2716778010767155313771539, \\dots\\,.",
+   "plain": "仅检验文中逐项印出的前十一项绝对值。数值由生成函数的递推推出。全序列的符号、递推和同余均单独对所有下标证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_43": {
+   "id": "A4014.claim_43",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, splitting W_{9n}",
+   "original": "By Theorem \\ref{prop:ex3} (i) together with the proof of Theorem \\ref{th:congmod3}, for $n\\ge 3$, we have W_{9 n}=-\\sum_{k=0}^{3 n-1}\\binom{9 n}{3 k}W_{3 k} =-\\sum_{k=0}^{n-1}\\binom{9 n}{9 k}W_{9 k}-\\sum_{k=0}^{n-1}\\binom{9 n}{9 k+3}W_{9 k+3}-\\sum_{k=0}^{n-1}\\binom{9 n}{9 k+6}W_{9 k+6} &\\equiv (-1)^{n}-0-0=(-1)^n\\pmod{3^3}\\,.",
+   "plain": "对每个 n≥3，把递推分成三组负和，依顺序证明各组模 27 分别同余于 (−1)^n、0、0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_44": {
+   "id": "A4014.claim_44",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, three sums giving W_{9n+3}",
+   "original": "By Theorem \\ref{prop:ex3} (i), for $n\\ge 2$, we have … =-\\sum_{k=0}^{n}\\binom{9 n+3}{9 k}W_{9 k}-\\sum_{k=0}^{n-1}\\binom{9 n+3}{9 k+3}W_{9 k+3}-\\sum_{k=0}^{n-1}\\binom{9 n+3}{9 k+6}W_{9 k+6} &\\equiv -0+(-1)^{n-1}-0 =(-1)^{n-1}\\pmod{3^3}\\,.",
+   "plain": "对每个 n≥2 检查后两行的三组负和及各自模 27 的值。第一组到 n，另两组到 n−1。印刷版上一行额外一项已经单独反驳。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_45": {
+   "id": "A4014.claim_45",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, splitting W_{9n+6}",
+   "original": "By Theorem \\ref{prop:ex3} (i), for $n\\ge 2$, we have W_{9 n+6}=-\\sum_{k=0}^{3 n+1}\\binom{9 n+6}{3 k}W_{3 k} =-\\sum_{k=0}^{n}\\binom{9 n+6}{9 k}W_{9 k}-\\sum_{k=0}^{n}\\binom{9 n+6}{9 k+3}W_{9 k+3}-\\sum_{k=0}^{n-1}\\binom{9 n+6}{9 k+6}W_{9 k+6} &\\equiv -0-0+(-1)^{n-1}8 =(-1)^{n-1}8\\pmod{3^3}\\,.",
+   "plain": "对每个 n≥2，第一、二组到 n，第三组到 n−1。验证分拆等式及三组负和各自的模 27 余数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_45",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_46": {
+   "id": "A4014.claim_46",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 3 (i)(a)",
+   "original": "For $m\\ge 1$, define the incomplete Lehmer-Euler numbers … W_{3 n,\\le m}=-\\sum_{k=\\max\\{n-m,0\\}}^{n-1}\\binom{3 n}{3 k}W_{3 k,\\le m}\\quad(n\\ge 1) … with $W_{0,\\le m}=1$.",
+   "plain": "m≥1，给出初值及所有正 n 的上截断递推。自然数的 n−m 正好表示 max(n−m,0)，半开区间的右端是 n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_47": {
+   "id": "A4014.claim_47",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 3 (i)(b)",
+   "original": "For $m\\ge 1$, define the incomplete Lehmer-Euler numbers … W_{3 n,\\ge m}=-\\sum_{k=0}^{n-m}\\binom{3 n}{3 k}W_{3 k,\\ge m}\\quad(n\\ge m) … with $W_{0,\\ge m}=1$ and $W_{3,\\ge m}=\\cdots=W_{3 m-3,\\ge m}=0$.",
+   "plain": "m≥1，验证下截断初值、1≤n<m 的零项，以及 n≥m 时从 k=0 到 n−m 的全部项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_48": {
+   "id": "A4014.claim_48",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§4, reduction to W",
+   "original": "When $m\\to\\infty$, $W_n=W_{n,\\le\\infty}$, and when $m=1$, $W_n=W_{n,\\ge 1}$. Hence, both incomplete numbers are reduced to the original Lehmer-Euler numbers.",
+   "plain": "每个固定 n，上截断在 m≥⌊n/3⌋ 时已经恒等于 W_n，因而极限为 W_n。下截断 m=1 时恒等于 W_n。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_48",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_49": {
+   "id": "A4014.claim_49",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§1, zeros and sign",
+   "original": "Note that $W_n=0$ if and only if $3\\nmid n$, and $(-1)^n W_{3 n}>0$.",
+   "plain": "全体非负 n，W_n=0 当且仅当 3 不整除 n，并且 (−1)^n W_{3n} 严格为正。对逆级数带符号的系数递推，利用连续两项的阶乘比和交替和估计归纳。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_49",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_50": {
+   "id": "A4014.claim_50",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§4, simultaneous zeros",
+   "original": "Moreover, note that $W_{n,\\le m}=W_{n,\\ge m}=0$ if and only if $3\\nmid n$.",
+   "plain": "按连等的合取解释。两种不完全数同时为零当且仅当 3 不整除下标。上截断在三的倍数处符号严格交替。下截断单独可以提前为零，如 m=2、下标 3，见命题 3(i)(b)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_50",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_51": {
+   "id": "A4014.claim_51",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1 (ii)",
+   "original": "For $n\\ge 1$, we have … W_{3 n}=(3 n)!\\sum_{k=1}^n(-1)^k\\sum_{i_1+\\cdots+i_k=n\\atop i_1,\\dots,i_k\\ge 1}\\frac{1}{(3 i_1)!\\cdots(3 i_k)!}\\,.",
+   "plain": "对所有 n≥1，先按有序分拆的长度 k=1,…,n 求和。finsuppAntidiag 将 k 个指定位置上的和限制为 n，逐项要求正，权为对应阶乘积的倒数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_52": {
+   "id": "A4014.claim_52",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 3 (ii)(a)",
+   "original": "For $n,m\\ge 1$,  we have the following: … W_{3 n,\\le m}=(3 n)!\\sum_{k=1}^n(-1)^k\\sum_{i_1+\\cdots+i_k=n\\atop 1\\le i_1,\\dots,i_k\\le m}\\frac{1}{(3 i_1)!\\cdots(3 i_k)!}\\,.",
+   "plain": "任意正 n,m，用同一有序分拆求和，但各位置恰限于 1 至 m。由截断逆级数的几何展开得出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_52",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_53": {
+   "id": "A4014.claim_53",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 3 (ii)(b)",
+   "original": "For $n,m\\ge 1$,  we have the following: … W_{3 n,\\ge m}=(3 n)!\\sum_{k=1}^n(-1)^k\\sum_{i_1+\\cdots+i_k=n\\atop i_1,\\dots,i_k\\ge m}\\frac{1}{(3 i_1)!\\cdots(3 i_k)!}\\,.",
+   "plain": "任意正 n,m，各位置至少为 m。若 n<m 没有分拆，空和自动给出零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_53",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_54": {
+   "id": "A4014.claim_54",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2",
+   "original": "For $n\\ge 1$, we have … W_{3n}=(3 n)!\\sum_{t_1+2 t_2+\\cdots+n t_n=n}\\binom{t_1+\\cdots+t_n}{t_1,\\dots,t_n} \\prod_{l=1}^{n}\\left(\\frac{-1}{(3l)!}\\right)^{t_l}\\,.",
+   "plain": "对 n≥1，令 t_l 为分拆中 l 的出现次数。piAntidiag 按总数 k=∑t_l 无重无漏分层，强制 ∑l t_l=n。多项式系数 Nat.multinomial 给出总数的阶乘除以各次数阶乘之积。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_54",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_55": {
+   "id": "A4014.claim_55",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 4, upper restriction",
+   "original": "For $n\\ge m\\ge 1$, we have … W_{3n,\\le m}=(3 n)!\\sum_{t_1+2 t_2+\\cdots+m t_m=n}\\binom{t_1+\\cdots+t_m}{t_1,\\dots,t_m} \\prod_{l=1}^{m}\\left(\\frac{-1}{(3l)!}\\right)^{t_l}",
+   "plain": "n≥m≥1，Trudi 和仅使用 1,…,m 的次数变量。通过截断到 n 次项和多项式定理证明带符号的显式式子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_55",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_56": {
+   "id": "A4014.claim_56",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 4, lower restriction",
+   "original": "For $n\\ge m\\ge 1$, we have … W_{3n,\\ge m}=(3 n)!\\sum_{m t_m+(m+1)t_{m+1}+\\cdots+n t_n=n}\\binom{t_m+t_{m+1}+\\cdots+t_n}{t_m,t_{m+1},\\dots,t_n} \\prod_{l=m}^{n}\\left(\\frac{-1}{(3l)!}\\right)^{t_l}\\,.",
+   "plain": "n≥m≥1，次数变量仅有 m,…,n；权重、总次数、多项式系数和加权和均按原式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_56",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_57": {
+   "id": "A4014.claim_57",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1 (iii)",
+   "original": "For $n\\ge 1$, we have … W_{3n}=(-1)^{n}(3 n)!\\left| \\begin{array}{ccccc} \\frac{1}{3!}&1&0&& \\frac{1}{6!}&\\frac{1}{3!}&&& \\vdots&\\vdots&\\ddots&1&0 \\frac{1}{(3 n-3)!}&\\frac{1}{(3 n-6)!}&\\cdots&\\frac{1}{3!}&1 \\frac{1}{(3 n)!}&\\frac{1}{(3 n-3)!}&\\cdots&\\frac{1}{6!}&\\frac{1}{3!} \\end{array} \\right|\\,.",
+   "plain": "对 n≥1，零基矩阵 (i,j) 在 j≤i+1 时为 1/(3(i+1−j))!，否则为零。逆卷积给出第一列的线性组合；沿第一列展开，余子式是单位下三角矩阵。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_57",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_58": {
+   "id": "A4014.claim_58",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 3 (iii)(a)",
+   "original": "For $n\\ge m\\ge 1$, we have the following: … W_{3 n,\\le m}=(-1)^n(3 n)!\\left|\\begin{array}{cc} \\underbrace{ \\begin{array}{ccc} \\frac{1}{3!}&1&0 \\vdots&&\\ddots \\frac{1}{(3 m)!}&& 0&\\ddots& &&\\ddots &&0 \\end{array} }_{n-m} \\underbrace{ \\begin{array}{ccc} && \\ddots&& &\\ddots& &\\ddots&0 &&1 \\frac{1}{(3 m)!}&\\cdots&\\frac{1}{3!} \\end{array} }_{m} \\end{array} \\right|\\,.",
+   "plain": "n≥m≥1。保留超对角线 1，下面各条带仅当 i+1−j≤m 时保留阶乘倒数。行列式公式由同一卷积证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_58",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_59": {
+   "id": "A4014.claim_59",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 3 (iii)(b)",
+   "original": "For $n\\ge m\\ge 1$, we have the following: … W_{3 n,\\ge m}=(-1)^n(3 n)!\\left|\\begin{array}{cc} \\underbrace{ \\begin{array}{ccc} 0&1&0 \\vdots&&\\ddots 0&& \\frac{1}{(3 m)!}&\\ddots& \\vdots&&\\ddots \\frac{1}{(3 n)!}&\\cdots&\\frac{1}{(3 m)!} \\end{array} }_{n-m+1} \\underbrace{ \\begin{array}{ccc} && \\ddots&& &\\ddots& &\\ddots&0 &&1 0&\\cdots&0 \\end{array} }_{m-1} \\end{array} \\right|\\,.",
+   "plain": "n≥m≥1。保留超对角线 1，正差 i+1−j 仅从 m 起保留阶乘倒数。行列式前的符号和阶乘不变。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_59",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_60": {
+   "id": "A4014.claim_60",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Proposition 1",
+   "original": "For $n\\ge 1$, we have … \\frac{(-1)^n}{(3 n)!}=\\left|\\begin{array}{ccccc} \\frac{W_3}{3!}&1&0&& \\frac{W_6}{6!}&\\frac{W_3}{3!}&&& \\vdots&\\vdots&\\ddots&1&0 \\frac{W_{3 n-3}}{(3 n-3)!}&\\frac{W_{3 n-6}}{(3 n-6)!}&\\cdots&\\frac{W_3}{3!}&1 \\frac{W_{3 n}}{(3 n)!}&\\frac{W_{3 n-3}}{(3 n-3)!}&\\cdots&\\frac{W_6}{6!}&\\frac{W_3}{3!} \\end{array}\\right|\\,.",
+   "plain": "对所有正 n，将矩阵各条带的系数换成 W_{3i}/(3i)!，证明行列式恰等于 (−1)^n/(3n)!。将原级数和逆级数交换使用同一反演证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_60",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_61": {
+   "id": "A4014.claim_61",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§5, (5), higher-order generating functions",
+   "original": "For positive integers $r$ and $\\alpha$, the {\\it generalized Lehmer-Euler numbers} of order $\\alpha$, which is denoted by $W_{r,n}^{(\\alpha)}$ is defined by \\sum_{n=0}^\\infty W_{r,n}^{(\\alpha)}\\frac{t^n}{n!}=\\left(\\frac{r}{\\sum_{j=0}^{r-1}e^{\\zeta^j t}}\\right)^\\alpha=\\left(\\sum_{l=0}^\\infty\\frac{t^{r l}}{(r l)!}\\right)^{-\\alpha}\\,, … where $\\zeta=\\zeta_r$ is the primitive $r$-th root of unity.",
+   "plain": "对任意正整数 r、α 和任一本原 r 次单位根，证明高阶数列的指数生成函数等于两种表达式。先用单位根求和得到只留 r 的倍数次项的级数，再对其逆取 α 次幂。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_61",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_62": {
+   "id": "A4014.claim_62",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§1, defining generating functions",
+   "original": "\\sum_{n=0}^\\infty W_n\\frac{t^n}{n!}=\\frac{3}{e^{t}+e^{\\omega t}+e^{\\omega^2 t}}=\\left(\\sum_{l=0}^\\infty\\frac{t^{3l}}{(3l)!}\\right)^{-1}, … \\sum_{n=0}^\\infty E_n\\frac{t^n}{n!}=\\frac{2}{e^t+e^{-t}}=\\frac{1}{\\cosh t}=\\left(\\sum_{l=0}^\\infty\\frac{t^{2l}}{(2l)!}\\right)^{-1},",
+   "plain": "对所有阶同时证明两组复系数形式幂级数恒等式。Euler 式的分母平均值即 cosh 的泰勒级数，系数在奇次为零、偶次为阶乘倒数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_62",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_63": {
+   "id": "A4014.claim_63",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§5, specialization following (5)",
+   "original": "Hence, when $r=3$ and $\\alpha=1$, $W_n=W_{1,n}^{(1)}$ is the original Lehmer-Euler number.",
+   "plain": "依原式保留右侧首下标 1，左侧为引言的普通 W。代入 n=1，右侧是 exp(−t) 的一次导数 −1，左侧为 0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "refute_claim_63",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_64": {
+   "id": "A4014.claim_64",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§5, negative binomial series",
+   "original": "(1+w)^{-\\alpha}=\\sum_{l=0}^\\infty\\binom{\\alpha+l-1}{l}(-w)^l\\quad(|w|<1)\\,,",
+   "plain": "对所有正整数 α 和模小于 1 的复数 w，证明整列负二项式级数收敛至给出的值，含 w=0。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_64",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_65": {
+   "id": "A4014.claim_65",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§5, differentiation and truncation",
+   "original": "putting 1+w=\\frac{1}{r}\\sum_{j=0}^{r-1}e^{\\zeta^j t}\\,, … &W_{r,n}^{(\\alpha)} =\\left.\\frac{d^n}{d t^n}\\left(\\frac{r}{\\sum_{j=0}^{r-1}e^{\\zeta^j t}}\\right)^\\alpha\\right|_{t=0} =\\sum_{l=0}^n\\binom{\\alpha+l-1}{l}\\left.\\frac{d^n}{d t^n}\\left(1-\\frac{1}{r}\\sum_{j=0}^{r-1}e^{\\zeta^j t}\\right)^l\\right|_{t=0}",
+   "plain": "任取 r、α>0，本原根和 n≥0。证明高阶数是 0 点的 n 阶复导数，且可截到 ℓ=n。用乘积求导公式建立截断泰勒系数与幂级数的对应，验证分母在 0 非零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_65",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_66": {
+   "id": "A4014.claim_66",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§5, explicit formula for general order",
+   "original": "&W_{r,n}^{(\\alpha)} … =\\sum_{k=0}^n\\left(-\\frac{1}{r}\\right)^k\\binom{\\alpha+k-1}{k}\\binom{\\alpha+n}{n-k}\\sum_{i_1+i_2+\\cdots+i_r=k\\atop i_1,i_2,\\dots,i_r\\ge 0}\\frac{k!}{i_1!i_2!\\dots i_r!}\\left(\\sum_{j=1}^r\\zeta^{j-1}i_j\\right)^n\\,.",
+   "plain": "对所有 r、α≥1、n≥0 和本原根，用总和为 k 的全部非负 r 元组做内层多项式求和。把 j=1,…,r 改用 0,…,r−1 编号，根的指数随之变成 j。依次展开、求导、换序并合并二项式和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_66",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_67": {
+   "id": "A4014.claim_67",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§5, specialization to order one",
+   "original": "When $\\alpha=1$, the generalized Lehmer-Euler numbers $W_{r,n}$ are reduced as … W_{r,n}=\\sum_{k=0}^n\\left(-\\frac{1}{r}\\right)^k\\binom{n+1}{n-k}\\sum_{i_1+i_2+\\cdots+i_r=k\\atop i_1,i_2,\\dots,i_r\\ge 0}\\frac{k!}{i_1!i_2!\\dots i_r!}\\left(\\sum_{j=1}^r\\zeta^{j-1}i_j\\right)^n\\,.",
+   "plain": "对一切正 r 和非负 n，将 α=1 代入一般显式公式，化去值为 1 的二项式系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_67",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_68": {
+   "id": "A4014.claim_68",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§5, specialization to r=3 as printed",
+   "original": "If $r=3$, we have an expression of the Lehmer-Euler numbers of higher-order: … W_n=\\sum_{k=0}^n\\left(-\\frac{1}{3}\\right)^k\\binom{\\alpha+n}{n-k}\\binom{\\alpha+k-1}{k}\\sum_{i_1+i_2+i_3=k\\atop i_1,i_2,i_3\\ge 0}\\frac{k!}{i_1!i_2!i_3!}\\left(i_1+i_2\\omega+i_3\\omega^2\\right)^n\\,.",
+   "plain": "保留左侧没有阶数标记的普通 W 和右侧的任意正 α。取 α=2、n=3，普通值为 −1，右侧为 −2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "refute_claim_68",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_69": {
+   "id": "A4014.claim_69",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§5, (6), higher-order Euler numbers",
+   "original": "If $r=2$, we have an expression of the Euler numbers of higher-order (\\cite{Luo05}): … E_n^{(\\alpha)}=\\sum_{k=0}^n\\left(-\\frac{1}{2}\\right)^k\\binom{\\alpha+n}{n-k}\\binom{\\alpha+k-1}{k}\\sum_{j=0}^k\\binom{k}{j}(k-2 j)^n\\,.",
+   "plain": "任意正阶 α 和非负 n。取 r=2、本原根 −1，把有序对 (k−j,j) 的多项式系数化成二项式系数，k−2j 在复数中计算，保留负值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_69",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_70": {
+   "id": "A4014.claim_70",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§5, inner binomial expansion under differentiation",
+   "original": "&W_{r,n}^{(\\alpha)} … =\\sum_{l=0}^n\\binom{\\alpha+l-1}{l}\\left.\\frac{d^n}{d t^n}\\sum_{k=0}^l\\binom{l}{k}\\left(-\\frac{1}{r}\\sum_{j=0}^{r-1}e^{\\zeta^j t}\\right)^k\\right|_{t=0}",
+   "plain": "对所有允许的 r、α、n、本原根，在每个 ℓ 的 n 阶导数内按二项式定理把幂展开成 k 从 0 到 ℓ 的完整和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_70",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_71": {
+   "id": "A4014.claim_71",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§5, interchanging the two finite sums",
+   "original": "&W_{r,n}^{(\\alpha)} … =\\sum_{k=0}^n\\left(-\\frac{1}{r}\\right)^k\\binom{\\alpha+k-1}{k}\\sum_{i_1+i_2+\\cdots+i_r=k\\atop i_1,i_2,\\dots,i_r\\ge 0}\\frac{k!}{i_1!i_2!\\dots i_r!}\\left(\\sum_{j=1}^r\\zeta^{j-1}i_j\\right)^n &\\qquad\\times\\sum_{l=0}^{n-k}\\binom{\\alpha+k+l-1}{l}",
+   "plain": "交换 ℓ、k 次序并平移 ℓ，证明任意 r、α、n 及本原根下，内和为从 0 到 n−k 的所列二项式系数之和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_71",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_72": {
+   "id": "A4014.claim_72",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§6, (7) and the first three polynomials",
+   "original": "For a complex number $x$ and a non-negative integer $k$, the polynomial sequence $\\Delta(x,k)$ is defined by \\Delta(x,k+1)=(x+1)(2 x+1)\\Delta(x+1,k)-x^2\\Delta(x,k)\\quad(k\\ge 0) … with $\\Delta(x,0)=1$. By using the recurrence relation in (\\ref{def:polyseq}), we have \\Delta(x,1)=x^2+3 x+1\\,, \\Delta(x,2)=x^4+10 x^3+25 x^2+20 x+5\\,, \\Delta(x,3)=x^6+21 x^5+140 x^4+385 x^3+490 x^2+287 x+61\\,.",
+   "plain": "以 Δ(x,0)=1 及 (7) 定义函数，在整个复数域展开 k=1、2、3 三个多项式，逐个核对系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_72",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_73": {
+   "id": "A4014.claim_73",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§6, (10), recurrence and boundary conditions",
+   "original": "(see, e.g., \\cite{Riordan}). It follows from (\\ref{def:cfn1}) and (\\ref{gf:cfn1}) that t(n,k)=t(n-2,k-2)-\\frac{(n-2)^2}{4}t(n-2,k) … with $t(n,0)=0$ ($n>0$), $t(n,n)=1$ ($n\\ge 0$) and $t(n,k)=0$ ($n+k$ is odd, $k>n$ or $k<0$).",
+   "plain": "第一类中心阶乘数在任意 n≥2、k≥0 的递推及完整初边值。以 n+2 表示左侧行号，k−2 在整数中计算，负列为零，同时证明正行第零列、主对角线、奇偶和越界条件。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_73",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_74": {
+   "id": "A4014.claim_74",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§6, (13), recurrence and boundary conditions",
+   "original": "(see, e.g., \\cite{Riordan}). It follows from (\\ref{def:cfn2}) and (\\ref{gf:cfn2}) that T(n,k)=T(n-2,k-2)+\\frac{k^2}{4}T(n-2,k) … with $T(n,0)=0$ ($n>0$), $T(n,n)=1$ ($n\\ge 0$) and $T(n,k)=0$ ($n+k$ is odd, $k>n$ or $k<0$).",
+   "plain": "第二类的非负列递推及全部初边值。把行号写为 n+2，保留正的 k²/4 系数，负列用整数下标处理，奇偶、上界与对角条件均单列。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_74",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_75": {
+   "id": "A4014.claim_75",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§6, (12), second-kind generating function",
+   "original": "and its exponential generating function is given by … (e^{\\frac{x}{2}}-e^{-\\frac{x}{2}})^k=k!\\sum_{n=k}^\\infty T(n,k)\\frac{x^n}{n!}\\,.",
+   "plain": "任意非负 k，两个指数级数之差的 k 次幂等于第二类数的指数生成函数乘 k!，把 n<k 处系数明确置零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_75",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_76": {
+   "id": "A4014.claim_76",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§6, (8), first-kind expansion",
+   "original": "The central factorial numbers $t(n,k)$ of the first kind (also known as the Stirling numbers of the first kind with level $2$ \\cite{KRV1}) are given by the formula … x\\left(x+\\frac{n}{2}-1\\right)\\left(x+\\frac{n}{2}-2\\right)\\cdots\\left(x-\\frac{n}{2}+1\\right)=\\sum_{k=0}^\\infty t(n,k)x^k",
+   "plain": "对每个非负 n，用首因子 X 及余下 n−1 个移位因子定义中心阶乘，约定零阶为 1。证明展开式及所有 k>n 的系数为零，故有限和与原无穷和一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_76",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_77": {
+   "id": "A4014.claim_77",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§6, (11), second-kind expansion",
+   "original": "The central factorial numbers $T(n,k)$ of the second kind (also known as the Stirling numbers of the second kind with level $2$ \\cite{KRV2}) are given by the formula … x^n=\\sum_{k=0}^\\infty T(n,k)x\\left(x+\\frac{k}{2}-1\\right)\\left(x+\\frac{k}{2}-2\\right)\\cdots\\left(x-\\frac{k}{2}+1\\right)",
+   "plain": "以同一中心阶乘为基展开任意 Xⁿ。除 0 到 n 的整个等式外，也证明高于 n 的第二类系数全为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_77",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_78": {
+   "id": "A4014.claim_78",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§6, (9), first-kind generating function",
+   "original": "and its exponential generating function is given by … \\left(2\\log\\left(\\frac{x}{2}+\\sqrt{\\frac{x^2}{4}+1}\\right)\\right)^k=k!\\sum_{n=k}^\\infty t(n,k)\\frac{x^n}{n!}\\,.",
+   "plain": "任意非负 k，在复系数形式幂级数环中使用常数项为 1 的平方根和常数项为 0 的对数。通过两类换基互逆和复合代入，证明 2 log(X/2+√(1+X²/4)) 的 k 次幂恒等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_78",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_79": {
+   "id": "A4014.claim_79",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Remark after Theorem 5, (14)",
+   "original": "When $k=0$, the identity in Theorem \\ref{th:eu-cfn2} is reduced to … E_{2 n}=\\sum_{j=0}^n\\frac{(-1)^{j}(2 j)!}{2^j}T(2 n,2 j)\\,.",
+   "plain": "任意 n≥0 的 k=0 式。把 Euler 生成函数展开成半角指数之差的偶次幂，并用 (12) 取系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_79",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_80": {
+   "id": "A4014.claim_80",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 5",
+   "original": "For non-negative integers $n$ and $k$, we have … E_{2 n+2 k}=\\sum_{j=0}^n\\frac{(-1)^{j-k}(2 j)!\\Delta(j,k)}{2^j}T(2 n,2 j)\\,.",
+   "plain": "任取非负 n、k，将 E_{2n+2k} 表成 j=0 到 n 的第二类中心阶乘数加权和。指数 j−k 是整数，故保留 j<k 的符号。由 (14) 出发，依论文对 k 归纳。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_80",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_81": {
+   "id": "A4014.claim_81",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Remark after Theorem 5, (15)",
+   "original": "When $n=0$, it is reduced to … E_{2 k}=(-1)^k\\Delta(0,k)\\,.",
+   "plain": "在定理 5 中令 n=0，对任意非负 k 化简为 E_{2k}=(−1)^k Δ(0,k)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_81",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_82": {
+   "id": "A4014.claim_82",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 6",
+   "original": "For a complex number $x$ and a non-negative integer $k$, the polynomial sequence $\\Delta(x,k)$ is defined by … For a non-negative integer $n$, we have … \\sum_{j=0}^n(-4)^{n-j}t(2 n+1,2 j+1)\\Delta(x,j)=(x+1)(x+2)\\cdots(x+2 n)\\,.",
+   "plain": "对所有复数 x 和所有非负 n，左边是第一类中心阶乘数及 Δ 的加权和，右边是从 x+1 到 x+2n 的乘积。由原文的两条递推对 n 归纳，零阶为空积。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_82",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_83": {
+   "id": "A4014.claim_83",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Remark after Theorem 6",
+   "original": "When $x=0$, by (\\ref{eq:e2k}), it is reduced to … \\sum_{j=0}^n 4^{n-j}t(2 n+1,2 j+1)E_{2 j}=(-1)^n(2 n)!\\,.",
+   "plain": "令 x=0，以 (15) 改写 Δ(0,j)，对任意非负 n 得到包含 Euler 偶数项与第一类中心阶乘数的等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_83",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_85": {
+   "id": "A4014.claim_85",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "§4, (3) and (4), incomplete generating functions",
+   "original": "For $m\\ge 1$, define the incomplete Lehmer-Euler numbers $W_{n,\\le m}$ and $W_{n,\\ge m}$ by \\sum_{n=0}^\\infty W_{n,\\le m}\\frac{t^n}{n!}=\\frac{1}{1+\\sum_{l=1}^m\\frac{t^{3 l}}{(3 l)!}} … and … \\sum_{n=0}^\\infty W_{n,\\ge m}\\frac{t^n}{n!}=\\frac{1}{1+\\sum_{l=m}^\\infty\\frac{t^{3 l}}{(3 l)!}}\\,,",
+   "plain": "任意正截断参数 m，两类不完全数的整个指数生成函数分别为上截断与下截断分母的逆。下截断只取 3 的倍数且商至少为 m 的次数，常数 1 单独加回。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_85",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_86": {
+   "id": "A4014.claim_86",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, final complex values for 3n",
+   "original": "\\sum_{k=0}^{n-1}\\binom{3 n}{3 k+1}(-1)^{k-1}=\\frac{1}{3}\\sum_{j=0}^2\\omega^{2 j}(1+\\omega^j)^{3 n} … =\\frac{1}{3}\\bigl(\\omega^2(-3\\sqrt{-3})^n+\\omega(3\\sqrt{-3})^n\\bigr) … =3^{n-1}\\bigl(\\omega^2(-\\sqrt{-3})^n+\\omega(\\sqrt{-3})^n\\bigr)\\,. … \\sum_{k=0}^{n-1}\\binom{3 n}{3 k+2}(-1)^{k-1}8=-\\frac{8}{3}\\sum_{j=0}^2\\omega^{j}(1+\\omega^j)^{3 n} … =-8\\cdot 3^{n-1}\\bigl(\\omega(-\\sqrt{-3})^n+\\omega^2(\\sqrt{-3})^n\\bigr)\\,.",
+   "plain": "对所有正 n 证明 3k+1、3k+2 两组交替和最终的复数表达式，保留第二组的因子 8。前面代入步骤的印刷式另按原样检查。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_86",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_87": {
+   "id": "A4014.claim_87",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4 proof, final complex values for 3n+1 and 3n+2",
+   "original": "\\sum_{k=0}^n\\binom{3 n+1}{3 k+1}(-1)^{k-1}=\\frac{1}{3}\\sum_{j=0}^2\\omega^{2 j}(1-\\omega^j)^{3 n+1} … =\\frac{1}{3}\\big((\\omega^2-1)(-3\\sqrt{-3})^n+(\\omega-1)(3\\sqrt{-3})^n\\bigr)\\,. … \\sum_{k=0}^{n-1}\\binom{3 n+1}{3 k+2}(-1)^{k-1}8=-\\frac{8}{3}\\sum_{j=0}^2\\omega^j(1-\\omega^j)^{3 n+1} … =-\\frac{8}{3}\\big((\\omega-\\omega^2)(-3\\sqrt{-3})^n+(\\omega^2-\\omega)(3\\sqrt{-3})^n\\bigr)\\,. … \\sum_{k=0}^n\\binom{3 n+2}{3 k}(-1)^{k}=\\frac{1}{3}\\sum_{j=0}^2(1-\\omega^j)^{3 n+2} … =-\\big(\\omega(-3\\sqrt{-3})^n+\\omega^2(3\\sqrt{-3})^n\\bigr)\\,. … \\sum_{k=0}^n\\binom{3 n+2}{3 k+1}(-1)^{k-1}=\\frac{1}{3}\\sum_{j=0}^2\\omega^{2 j}(1-\\omega^j)^{3 n+2} … =-\\big((-3\\sqrt{-3})^n+(3\\sqrt{-3})^n\\bigr)\\,. … \\sum_{k=0}^n\\binom{3 n+2}{3 k+2}(-1)^{k-1}8=-\\frac{8}{3}\\sum_{j=0}^2\\omega^j(1-\\omega^j)^{3 n+2} … =8\\big(\\omega^2(-3\\sqrt{-3})^n+\\omega(3\\sqrt{-3})^n\\bigr)\\,.",
+   "plain": "分别核对 3n+1 的两组、3n+2 的三组末行复数表达式。由单位根分解和立方关系化简，对所有 n≥0 同时成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_87",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4014.claim_88": {
+   "id": "A4014.claim_88",
+   "form": "A4014",
+   "paper": "2501.01178",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3 proof, last congruence chain",
+   "original": "By induction with Theorem \\ref{prop:ex3} (i), for $n>0$, we have … W_{3 n}\\equiv(-1)^n-\\sum_{k=0}^{n}\\binom{3 n}{3 k}(-1)^k \\equiv(-1)^n\\pmod 9\\,.",
+   "plain": "对每个正 n，按原文将递推中的 W_{3k} 换成其模 9 的交替符号，再把 k=n 的一项补回。整个交替和模 9 为零，故两道同余均成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4014,
+    "at": "2026-12-15T11:38:25Z",
+    "module": "Audit.A4014",
+    "name": "prove_claim_88",
     "agent": {
      "model": "gpt-6.3-astra",
      "harness": "codex",

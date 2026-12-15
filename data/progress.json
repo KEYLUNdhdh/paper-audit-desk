@@ -21302,9 +21302,9 @@
   "tianhao2316-beep": {
    "user": "tianhao2316-beep",
    "points": 338,
-   "todo": 170,
-   "wait": 872,
-   "done": 1818,
+   "todo": 151,
+   "wait": 885,
+   "done": 1879,
    "act_papers": 13,
    "claimed": 1,
    "papers": [
@@ -22461,120 +22461,6 @@
        "why": "The §3 display is only \"$\\sum_{k=0}^n\\binom{3 n}{3 k}x^{3 k}=\\frac{1}{3}\\sum_{j=0}^2(1+\\omega^j x)^{3 n}$\", i.e. exponent 3n and residue r = 0. The Lean instead quantifies over arbitrary N and r < 3, thereby asserting cases with 3 ∤ N that this printed line never states, and it inserts the hypothesi"
       },
       {
-       "id": "A3921.claim_12",
-       "k": "disputed",
-       "label": "Theorem 4 proof, claim for arbitrary powers",
-       "why": "The printed paper only asserts the mod-27 result in Theorem 4: \"$W_{9 n}\\equiv(-1)^n,\\quad W_{9 n+3}=(-1)^{n-1},\\quad W_{9 n+6}\\equiv(-1)^{n-1}8\\pmod{3^3}$.\" The Lean statement extends the Lucas reduction to arbitrary powers 3^l for all sufficiently large n, which is not printed and is false in gene"
-      },
-      {
-       "id": "A3921.claim_17",
-       "k": "disputed",
-       "label": "Theorem 4 proof, higher-power assertion for W_{9n}",
-       "why": "The printed Theorem 4 states only \"W_{9 n}\\equiv(-1)^n,\\quad W_{9 n+3}=(-1)^{n-1},\\quad W_{9 n+6}\\equiv(-1)^{n-1}8\\pmod{3^3}\" for n≥0, and in the source provided its proof is marked omitted. No printed assertion with a modulus 3^{(3n₀-1)/2} growing with an auxiliary n₀ appears, so this stronger high"
-      },
-      {
-       "id": "A3921.claim_18",
-       "k": "disputed",
-       "label": "Theorem 4 proof, higher-power assertion for W_{9n+3}",
-       "why": "The printed Theorem 4 states only \"W_{9 n}\\equiv(-1)^n,\\quad W_{9 n+3}=(-1)^{n-1},\\quad W_{9 n+6}\\equiv(-1)^{n-1}8\\pmod{3^3}\" for n≥0, and its proof is marked omitted in the source. The Lean claim adds an unprinted auxiliary quantifier n₀, the condition n≥n₀, and a growing modulus 3^{(3n₀+1)/2} that"
-      },
-      {
-       "id": "A3921.claim_19",
-       "k": "disputed",
-       "label": "Theorem 4 proof, higher-power assertion for W_{9n+6}",
-       "why": "The printed Theorem 4 states only \"W_{9 n}\\equiv(-1)^n,\\quad W_{9 n+3}=(-1)^{n-1},\\quad W_{9 n+6}\\equiv(-1)^{n-1}8\\pmod{3^3}\" for n≥0, and its proof is marked omitted in the source. The Lean claim adds an unprinted auxiliary quantifier n₀, the condition n≥n₀, and a growing modulus 3^{(3n₀+1)/2} that"
-      },
-      {
-       "id": "A3921.claim_20",
-       "k": "disputed",
-       "label": "Theorem 4 proof, W_{9n+3} recurrence as printed",
-       "why": "The only printed recurrence is Theorem 1(i): \"W_{3 n}=-\\sum_{k=0}^{n-1}\\binom{3 n}{3 k}W_{3 k}\\quad(n\\ge 1)\". Instantiating it at 3N = 9n+3 (N = 3n+1) the sum must run over k = 0,…,3n, i.e. range (3*n+1); the Lean uses range (3*n+2), so the term k = 3n+1 contributes binom(9n+3,9n+3)·W_{9n+3} = W_{9n"
-      },
-      {
-       "id": "A3921.claim_21",
-       "k": "disputed",
-       "label": "Theorem 4 proof, standalone congruence after W₁₅",
-       "why": "Theorem 4 as printed says \"W_{9 n+6}\\equiv(-1)^{n-1}8\\pmod{3^3}\", i.e. W_{9n+6} ≡ 8 or 19 mod 27, whereas −1−24−3 = −28 ≡ 26 mod 27; already W_6 = 19 ≢ 26, so the first conjunct fails for every n (the second conjunct −28 ≡ −1 is trivially true). The Theorem 4 proof is \"% [proof omitted]\" in the sour"
-      },
-      {
-       "id": "A3921.claim_22",
-       "k": "disputed",
-       "label": "Proposition 2 proof, nine binomial sums modulo 3⁴",
-       "why": "Proposition 2 is printed only as the four periodic sequences (\"\\{W_{3 n}\\pmod{3^4}\\}_{n=0}^\\infty=1,\\overline{\\dots}\\quad\\hbox{(period $2\\cdot 3^2$)}\") and its proof is \"% [proof omitted]\"; none of these nine binomial sums, their upper limits (k ≤ n versus k ≤ n−1), the multipliers, or the exception"
-      },
-      {
-       "id": "A3921.claim_24",
-       "k": "disputed",
-       "label": "§3, seven displayed roots-of-unity filters for 3n, 3n+1 and 3n+2",
-       "why": "All seven Lean identities are the standard roots-of-unity filter and are mathematically correct (ω^{−jr} written as ω^{2j} for r=1 and ω^{j} for r=2; the shorter range for (3n+1,2) only drops a zero binomial). But §3 of the supplied source contains no such displays — after \"By using Lemma \\ref{Lucas"
-      },
-      {
-       "id": "A3921.claim_25",
-       "k": "disputed",
-       "label": "Theorem 4 proof, filter for 3k+1 as printed",
-       "why": "The two sides use different arguments: filteredL (3*n) 1 x versus complexMeanL (3*n) 1 1. For n = 1 the left side is 3x while the right side is (1/3)(8 − ω − ω²) = 3, so the universally quantified statement is false for every x ≠ 1 (e.g. x = 0). The Theorem 4 proof is \"% [proof omitted]\" in the sour"
-      },
-      {
-       "id": "A3921.claim_26",
-       "k": "disputed",
-       "label": "Theorem 4 proof, filter for 3k+2 as printed",
-       "why": "The source only gives Theorem 4 ('For $n\\ge 0$, we have $W_{9 n}\\equiv(-1)^n,\\dots\\pmod{3^3}$') followed by '% [proof omitted]', so no printed filter line is available to compare with. Independently, the Lean is not an identity: the left side depends on the universally quantified x while the right s"
-      },
-      {
-       "id": "A3921.claim_27",
-       "k": "disputed",
-       "label": "Theorem 4 proof, p. 5, 3k+1 substitution, all three equalities",
-       "why": "Again the source prints only Theorem 4's statement and '% [proof omitted]', so the substitution line cannot be matched to print. Mathematically the alternating sum is the filter at x = −1, since (−1)^{3k+1} = (−1)^{k+1}, and (1−ω)^3 = −3i√3, (1−ω²)^3 = 3i√3 give exactly the stated right-hand side; t"
-      },
-      {
-       "id": "A3921.claim_33",
-       "k": "disputed",
-       "label": "Theorem 4 proof, N=3n, 3k+1 parity formula",
-       "why": "The source gives Theorem 4 (\"For $n\\ge 0$, we have $W_{9 n}\\equiv(-1)^n,\\ W_{9 n+3}=(-1)^{n-1},\\ W_{9 n+6}\\equiv(-1)^{n-1}8\\pmod{3^3}$\") followed immediately by \"% [proof omitted]\", so no parity formula for N=3n, 3k+1 is printed at all and nothing can be matched as printed. Worse, the second conjunc"
-      },
-      {
-       "id": "A3921.claim_34",
-       "k": "disputed",
-       "label": "Theorem 4 proof, N=3n, 3k+2 parity formula",
-       "why": "After Theorem 4 (\"For $n\\ge 0$, we have $W_{9 n}\\equiv(-1)^n,\\quad W_{9 n+3}=(-1)^{n-1},\\quad W_{9 n+6}\\equiv(-1)^{n-1}8\\pmod{3^3}$\") the source only has \"% [proof omitted]\"; the printed paper contains no such binomial-sum identity, so this is a translator-supplied intermediate step that cannot be c"
-      },
-      {
-       "id": "A3921.claim_35",
-       "k": "disputed",
-       "label": "Theorem 4 proof, N=3n+1, 3k parity formula",
-       "why": "Again the only printed text near Theorem 4 is its statement plus \"% [proof omitted]\", so there is no printed 'N=3n+1, 3k parity formula' to compare with. The identities themselves check out (q=0: C(4,0)−C(4,3)=1−4=−3 and C(1,0)=1; the truncated range ⌊N/3⌋+1 only omits binomials that are zero), but "
-      },
-      {
-       "id": "A3921.claim_36",
-       "k": "disputed",
-       "label": "Theorem 4 proof, N=3n+1, 3k+1 parity formula",
-       "why": "The paper prints Theorem 4's congruences and then \"% [proof omitted]\", so this parity formula is nowhere in the printed text. Moreover the first conjunct is false: at q = 0, S_1(4) = C(4,1) − C(4,4) = 4 − 1 = 3, hence −S_1(4) = −3, while the Lean asserts +3·(−27)^0 = 3 (the correct value is −3·(−27)"
-      },
-      {
-       "id": "A3921.claim_37",
-       "k": "disputed",
-       "label": "Theorem 4 proof, N=3n+1, 3k+2 parity formula",
-       "why": "The only printed statement in this part of the paper is Theorem 4: \"For $n\\ge 0$, we have $W_{9 n}\\equiv(-1)^n,\\quad W_{9 n+3}=(-1)^{n-1},\\quad W_{9 n+6}\\equiv(-1)^{n-1}8\\pmod{3^3}$\"; the proof itself is \"% [proof omitted]\", so the line could only be checked directly. The even branch is right (N=1,7"
-      },
-      {
-       "id": "A3921.claim_40",
-       "k": "disputed",
-       "label": "Theorem 4 proof, N=3n+2 complex equality chain",
-       "why": "Only Theorem 4 is printed here (\"For $n\\ge 0$, we have $W_{9 n}\\equiv(-1)^n,\\quad W_{9 n+3}=(-1)^{n-1},\\quad W_{9 n+6}\\equiv(-1)^{n-1}8\\pmod{3^3}$\"), the proof being \"% [proof omitted]\", so I checked the chain itself. Links (a) and (c) are correct, but in (b) the powers of ω are interchanged: the fi"
-      },
-      {
-       "id": "A3921.claim_41",
-       "k": "disputed",
-       "label": "Theorem 4 proof, N=3n+2, 3k+2 parity formula",
-       "why": "The printed anchor is Theorem 4, \"For $n\\ge 0$, we have $W_{9 n}\\equiv(-1)^n,\\quad W_{9 n+3}=(-1)^{n-1},\\quad W_{9 n+6}\\equiv(-1)^{n-1}8\\pmod{3^3}$\" (proof \"% [proof omitted]\"). The odd branch is right (N=5: sum 9, -8·9=-72), but the even branch has the wrong sign: for N=2 the sum is C(2,2)=1 so -8·"
-      },
-      {
-       "id": "A3921.claim_84",
-       "k": "disputed",
-       "label": "Theorem 4 proof, p. 5, 3k+2 substitution, both equalities",
-       "why": "The relevant printed congruence context is Theorem 4: 'W_{9n}\\equiv(-1)^n,\\quad W_{9n+3}=(-1)^{n-1},\\quad W_{9n+6}\\equiv(-1)^{n-1}8\\pmod{3^3}.' But the Lean chain fails already at n=2: its alternating sum is -72, whereas -8*complexMeanL 6 2 1 is -168, so the first equality and hence the printed chai"
-      },
-      {
        "id": "A3306.claim_27",
        "k": "misformal_suspected",
        "label": "Theorem 4 proof, substitution for 3k+1",
@@ -22615,6 +22501,376 @@
        "id": "A3921.claim_63",
        "k": "pending",
        "label": "§5, specialization following (5)"
+      },
+      {
+       "id": "A4014.claim_1",
+       "k": "pending",
+       "label": "Theorem 1 (i)"
+      },
+      {
+       "id": "A4014.claim_10",
+       "k": "pending",
+       "label": "Lemma 1 (Lucas’s Theorem)"
+      },
+      {
+       "id": "A4014.claim_11",
+       "k": "pending",
+       "label": "Theorem 4 proof, Lucas reduction"
+      },
+      {
+       "id": "A4014.claim_13",
+       "k": "pending",
+       "label": "Theorem 4, first display as printed"
+      },
+      {
+       "id": "A4014.claim_14",
+       "k": "pending",
+       "label": "Theorem 4 proof, three induction ranges and their initial values"
+      },
+      {
+       "id": "A4014.claim_15",
+       "k": "pending",
+       "label": "Theorem 4, in particular"
+      },
+      {
+       "id": "A4014.claim_16",
+       "k": "pending",
+       "label": "Proposition 2 proof, nine congruences modulo 3⁴"
+      },
+      {
+       "id": "A4014.claim_2",
+       "k": "pending",
+       "label": "Conjecture 1"
+      },
+      {
+       "id": "A4014.claim_20",
+       "k": "pending",
+       "label": "Theorem 4 proof, W_{9n+3} recurrence as printed"
+      },
+      {
+       "id": "A4014.claim_21",
+       "k": "pending",
+       "label": "Theorem 4 proof, standalone congruence after W₁₅"
+      },
+      {
+       "id": "A4014.claim_22",
+       "k": "pending",
+       "label": "Proposition 2 proof, nine binomial sums modulo 3⁴"
+      },
+      {
+       "id": "A4014.claim_23",
+       "k": "pending",
+       "label": "§1, cubic roots of unity"
+      },
+      {
+       "id": "A4014.claim_24",
+       "k": "pending",
+       "label": "§3, seven displayed roots-of-unity filters for 3n, 3n+1 and 3n+2"
+      },
+      {
+       "id": "A4014.claim_25",
+       "k": "pending",
+       "label": "Theorem 4 proof, filter for 3k+1 as printed"
+      },
+      {
+       "id": "A4014.claim_28",
+       "k": "pending",
+       "label": "Theorem 4 proof, complex expansion at x=−1"
+      },
+      {
+       "id": "A4014.claim_29",
+       "k": "pending",
+       "label": "Equation (1)"
+      },
+      {
+       "id": "A4014.claim_3",
+       "k": "pending",
+       "label": "Equation (2), Stern’s congruence"
+      },
+      {
+       "id": "A4014.claim_30",
+       "k": "pending",
+       "label": "Theorem 3 proof, odd and even cases"
+      },
+      {
+       "id": "A4014.claim_31",
+       "k": "pending",
+       "label": "Theorem 3"
+      },
+      {
+       "id": "A4014.claim_32",
+       "k": "pending",
+       "label": "Corollary of Theorem 3"
+      },
+      {
+       "id": "A4014.claim_38",
+       "k": "pending",
+       "label": "Theorem 4 proof, N=3n+2, 3k parity formula"
+      },
+      {
+       "id": "A4014.claim_39",
+       "k": "pending",
+       "label": "Theorem 4 proof, N=3n+2, 3k+1 parity formula"
+      },
+      {
+       "id": "A4014.claim_4",
+       "k": "pending",
+       "label": "§3, failure of the proposed analogue of (2)"
+      },
+      {
+       "id": "A4014.claim_42",
+       "k": "pending",
+       "label": "§1, first terms of A002115"
+      },
+      {
+       "id": "A4014.claim_43",
+       "k": "pending",
+       "label": "Theorem 4 proof, splitting W_{9n}"
+      },
+      {
+       "id": "A4014.claim_44",
+       "k": "pending",
+       "label": "Theorem 4 proof, three sums giving W_{9n+3}"
+      },
+      {
+       "id": "A4014.claim_45",
+       "k": "pending",
+       "label": "Theorem 4 proof, splitting W_{9n+6}"
+      },
+      {
+       "id": "A4014.claim_46",
+       "k": "pending",
+       "label": "Proposition 3 (i)(a)"
+      },
+      {
+       "id": "A4014.claim_47",
+       "k": "pending",
+       "label": "Proposition 3 (i)(b)"
+      },
+      {
+       "id": "A4014.claim_48",
+       "k": "pending",
+       "label": "§4, reduction to W"
+      },
+      {
+       "id": "A4014.claim_49",
+       "k": "pending",
+       "label": "§1, zeros and sign"
+      },
+      {
+       "id": "A4014.claim_5",
+       "k": "pending",
+       "label": "Proposition 2, modulo 3²"
+      },
+      {
+       "id": "A4014.claim_50",
+       "k": "pending",
+       "label": "§4, simultaneous zeros"
+      },
+      {
+       "id": "A4014.claim_51",
+       "k": "pending",
+       "label": "Theorem 1 (ii)"
+      },
+      {
+       "id": "A4014.claim_52",
+       "k": "pending",
+       "label": "Proposition 3 (ii)(a)"
+      },
+      {
+       "id": "A4014.claim_53",
+       "k": "pending",
+       "label": "Proposition 3 (ii)(b)"
+      },
+      {
+       "id": "A4014.claim_54",
+       "k": "pending",
+       "label": "Theorem 2"
+      },
+      {
+       "id": "A4014.claim_55",
+       "k": "pending",
+       "label": "Proposition 4, upper restriction"
+      },
+      {
+       "id": "A4014.claim_56",
+       "k": "pending",
+       "label": "Proposition 4, lower restriction"
+      },
+      {
+       "id": "A4014.claim_57",
+       "k": "pending",
+       "label": "Theorem 1 (iii)"
+      },
+      {
+       "id": "A4014.claim_58",
+       "k": "pending",
+       "label": "Proposition 3 (iii)(a)"
+      },
+      {
+       "id": "A4014.claim_59",
+       "k": "pending",
+       "label": "Proposition 3 (iii)(b)"
+      },
+      {
+       "id": "A4014.claim_6",
+       "k": "pending",
+       "label": "Proposition 2, modulo 3³"
+      },
+      {
+       "id": "A4014.claim_60",
+       "k": "pending",
+       "label": "Proposition 1"
+      },
+      {
+       "id": "A4014.claim_61",
+       "k": "pending",
+       "label": "§5, (5), higher-order generating functions"
+      },
+      {
+       "id": "A4014.claim_62",
+       "k": "pending",
+       "label": "§1, defining generating functions"
+      },
+      {
+       "id": "A4014.claim_63",
+       "k": "pending",
+       "label": "§5, specialization following (5)"
+      },
+      {
+       "id": "A4014.claim_64",
+       "k": "pending",
+       "label": "§5, negative binomial series"
+      },
+      {
+       "id": "A4014.claim_65",
+       "k": "pending",
+       "label": "§5, differentiation and truncation"
+      },
+      {
+       "id": "A4014.claim_66",
+       "k": "pending",
+       "label": "§5, explicit formula for general order"
+      },
+      {
+       "id": "A4014.claim_67",
+       "k": "pending",
+       "label": "§5, specialization to order one"
+      },
+      {
+       "id": "A4014.claim_68",
+       "k": "pending",
+       "label": "§5, specialization to r=3 as printed"
+      },
+      {
+       "id": "A4014.claim_69",
+       "k": "pending",
+       "label": "§5, (6), higher-order Euler numbers"
+      },
+      {
+       "id": "A4014.claim_7",
+       "k": "pending",
+       "label": "Proposition 2, modulo 3⁴"
+      },
+      {
+       "id": "A4014.claim_70",
+       "k": "pending",
+       "label": "§5, inner binomial expansion under differentiation"
+      },
+      {
+       "id": "A4014.claim_71",
+       "k": "pending",
+       "label": "§5, interchanging the two finite sums"
+      },
+      {
+       "id": "A4014.claim_72",
+       "k": "pending",
+       "label": "§6, (7) and the first three polynomials"
+      },
+      {
+       "id": "A4014.claim_73",
+       "k": "pending",
+       "label": "§6, (10), recurrence and boundary conditions"
+      },
+      {
+       "id": "A4014.claim_74",
+       "k": "pending",
+       "label": "§6, (13), recurrence and boundary conditions"
+      },
+      {
+       "id": "A4014.claim_75",
+       "k": "pending",
+       "label": "§6, (12), second-kind generating function"
+      },
+      {
+       "id": "A4014.claim_76",
+       "k": "pending",
+       "label": "§6, (8), first-kind expansion"
+      },
+      {
+       "id": "A4014.claim_77",
+       "k": "pending",
+       "label": "§6, (11), second-kind expansion"
+      },
+      {
+       "id": "A4014.claim_78",
+       "k": "pending",
+       "label": "§6, (9), first-kind generating function"
+      },
+      {
+       "id": "A4014.claim_79",
+       "k": "pending",
+       "label": "Remark after Theorem 5, (14)"
+      },
+      {
+       "id": "A4014.claim_8",
+       "k": "pending",
+       "label": "Proposition 2, modulo 3⁵"
+      },
+      {
+       "id": "A4014.claim_80",
+       "k": "pending",
+       "label": "Theorem 5"
+      },
+      {
+       "id": "A4014.claim_81",
+       "k": "pending",
+       "label": "Remark after Theorem 5, (15)"
+      },
+      {
+       "id": "A4014.claim_82",
+       "k": "pending",
+       "label": "Theorem 6"
+      },
+      {
+       "id": "A4014.claim_83",
+       "k": "pending",
+       "label": "Remark after Theorem 6"
+      },
+      {
+       "id": "A4014.claim_85",
+       "k": "pending",
+       "label": "§4, (3) and (4), incomplete generating functions"
+      },
+      {
+       "id": "A4014.claim_86",
+       "k": "pending",
+       "label": "Theorem 4 proof, final complex values for 3n"
+      },
+      {
+       "id": "A4014.claim_87",
+       "k": "pending",
+       "label": "Theorem 4 proof, final complex values for 3n+1 and 3n+2"
+      },
+      {
+       "id": "A4014.claim_88",
+       "k": "pending",
+       "label": "Theorem 3 proof, last congruence chain"
+      },
+      {
+       "id": "A4014.claim_9",
+       "k": "pending",
+       "label": "Remark after Proposition 2"
       },
       {
        "id": "A3244.claim_12",
@@ -22752,319 +23008,14 @@
        "label": "§5, specialization to r=3 as printed"
       },
       {
-       "id": "A3921.claim_1",
-       "k": "proved_wait",
-       "label": "Theorem 1 (i)"
-      },
-      {
-       "id": "A3921.claim_10",
-       "k": "proved_wait",
-       "label": "Lemma 1 (Lucas’s Theorem)"
-      },
-      {
-       "id": "A3921.claim_11",
-       "k": "proved_wait",
-       "label": "Theorem 4 proof, Lucas reduction"
-      },
-      {
        "id": "A3921.claim_13",
        "k": "refuted_wait",
        "label": "Theorem 4, first display as printed"
       },
       {
-       "id": "A3921.claim_14",
-       "k": "proved_wait",
-       "label": "Theorem 4 proof, three induction ranges and their initial values"
-      },
-      {
-       "id": "A3921.claim_15",
-       "k": "proved_wait",
-       "label": "Theorem 4, in particular"
-      },
-      {
-       "id": "A3921.claim_16",
-       "k": "proved_wait",
-       "label": "Proposition 2 proof, nine congruences modulo 3⁴"
-      },
-      {
-       "id": "A3921.claim_2",
-       "k": "proved_wait",
-       "label": "Conjecture 1"
-      },
-      {
-       "id": "A3921.claim_23",
-       "k": "proved_wait",
-       "label": "§1, cubic roots of unity"
-      },
-      {
-       "id": "A3921.claim_28",
-       "k": "proved_wait",
-       "label": "Theorem 4 proof, complex expansion at x=−1"
-      },
-      {
-       "id": "A3921.claim_29",
-       "k": "proved_wait",
-       "label": "Equation (1)"
-      },
-      {
-       "id": "A3921.claim_3",
-       "k": "proved_wait",
-       "label": "Equation (2), Stern’s congruence"
-      },
-      {
-       "id": "A3921.claim_30",
-       "k": "proved_wait",
-       "label": "Theorem 3 proof, odd and even cases"
-      },
-      {
-       "id": "A3921.claim_31",
-       "k": "proved_wait",
-       "label": "Theorem 3"
-      },
-      {
-       "id": "A3921.claim_32",
-       "k": "proved_wait",
-       "label": "Corollary of Theorem 3"
-      },
-      {
-       "id": "A3921.claim_38",
-       "k": "proved_wait",
-       "label": "Theorem 4 proof, N=3n+2, 3k parity formula"
-      },
-      {
-       "id": "A3921.claim_39",
-       "k": "proved_wait",
-       "label": "Theorem 4 proof, N=3n+2, 3k+1 parity formula"
-      },
-      {
-       "id": "A3921.claim_4",
-       "k": "proved_wait",
-       "label": "§3, failure of the proposed analogue of (2)"
-      },
-      {
-       "id": "A3921.claim_42",
-       "k": "proved_wait",
-       "label": "§1, first terms of A002115"
-      },
-      {
-       "id": "A3921.claim_43",
-       "k": "proved_wait",
-       "label": "Theorem 4 proof, splitting W_{9n}"
-      },
-      {
-       "id": "A3921.claim_44",
-       "k": "proved_wait",
-       "label": "Theorem 4 proof, three sums giving W_{9n+3}"
-      },
-      {
-       "id": "A3921.claim_45",
-       "k": "proved_wait",
-       "label": "Theorem 4 proof, splitting W_{9n+6}"
-      },
-      {
-       "id": "A3921.claim_46",
-       "k": "proved_wait",
-       "label": "Proposition 3 (i)(a)"
-      },
-      {
-       "id": "A3921.claim_47",
-       "k": "proved_wait",
-       "label": "Proposition 3 (i)(b)"
-      },
-      {
-       "id": "A3921.claim_48",
-       "k": "proved_wait",
-       "label": "§4, reduction to W"
-      },
-      {
-       "id": "A3921.claim_49",
-       "k": "proved_wait",
-       "label": "§1, zeros and sign"
-      },
-      {
-       "id": "A3921.claim_5",
-       "k": "proved_wait",
-       "label": "Proposition 2, modulo 3²"
-      },
-      {
-       "id": "A3921.claim_50",
-       "k": "proved_wait",
-       "label": "§4, simultaneous zeros"
-      },
-      {
-       "id": "A3921.claim_51",
-       "k": "proved_wait",
-       "label": "Theorem 1 (ii)"
-      },
-      {
-       "id": "A3921.claim_52",
-       "k": "proved_wait",
-       "label": "Proposition 3 (ii)(a)"
-      },
-      {
-       "id": "A3921.claim_53",
-       "k": "proved_wait",
-       "label": "Proposition 3 (ii)(b)"
-      },
-      {
-       "id": "A3921.claim_54",
-       "k": "proved_wait",
-       "label": "Theorem 2"
-      },
-      {
-       "id": "A3921.claim_55",
-       "k": "proved_wait",
-       "label": "Proposition 4, upper restriction"
-      },
-      {
-       "id": "A3921.claim_56",
-       "k": "proved_wait",
-       "label": "Proposition 4, lower restriction"
-      },
-      {
-       "id": "A3921.claim_57",
-       "k": "proved_wait",
-       "label": "Theorem 1 (iii)"
-      },
-      {
-       "id": "A3921.claim_58",
-       "k": "proved_wait",
-       "label": "Proposition 3 (iii)(a)"
-      },
-      {
-       "id": "A3921.claim_64",
-       "k": "proved_wait",
-       "label": "§5, negative binomial series"
-      },
-      {
-       "id": "A3921.claim_65",
-       "k": "proved_wait",
-       "label": "§5, differentiation and truncation"
-      },
-      {
-       "id": "A3921.claim_66",
-       "k": "proved_wait",
-       "label": "§5, explicit formula for general order"
-      },
-      {
-       "id": "A3921.claim_67",
-       "k": "proved_wait",
-       "label": "§5, specialization to order one"
-      },
-      {
        "id": "A3921.claim_68",
        "k": "refuted_wait",
        "label": "§5, specialization to r=3 as printed"
-      },
-      {
-       "id": "A3921.claim_69",
-       "k": "proved_wait",
-       "label": "§5, (6), higher-order Euler numbers"
-      },
-      {
-       "id": "A3921.claim_7",
-       "k": "proved_wait",
-       "label": "Proposition 2, modulo 3⁴"
-      },
-      {
-       "id": "A3921.claim_70",
-       "k": "proved_wait",
-       "label": "§5, inner binomial expansion under differentiation"
-      },
-      {
-       "id": "A3921.claim_71",
-       "k": "proved_wait",
-       "label": "§5, interchanging the two finite sums"
-      },
-      {
-       "id": "A3921.claim_72",
-       "k": "proved_wait",
-       "label": "§6, (7) and the first three polynomials"
-      },
-      {
-       "id": "A3921.claim_73",
-       "k": "proved_wait",
-       "label": "§6, (10), recurrence and boundary conditions"
-      },
-      {
-       "id": "A3921.claim_74",
-       "k": "proved_wait",
-       "label": "§6, (13), recurrence and boundary conditions"
-      },
-      {
-       "id": "A3921.claim_75",
-       "k": "proved_wait",
-       "label": "§6, (12), second-kind generating function"
-      },
-      {
-       "id": "A3921.claim_76",
-       "k": "proved_wait",
-       "label": "§6, (8), first-kind expansion"
-      },
-      {
-       "id": "A3921.claim_77",
-       "k": "proved_wait",
-       "label": "§6, (11), second-kind expansion"
-      },
-      {
-       "id": "A3921.claim_78",
-       "k": "proved_wait",
-       "label": "§6, (9), first-kind generating function"
-      },
-      {
-       "id": "A3921.claim_79",
-       "k": "proved_wait",
-       "label": "Remark after Theorem 5, (14)"
-      },
-      {
-       "id": "A3921.claim_8",
-       "k": "proved_wait",
-       "label": "Proposition 2, modulo 3⁵"
-      },
-      {
-       "id": "A3921.claim_80",
-       "k": "proved_wait",
-       "label": "Theorem 5"
-      },
-      {
-       "id": "A3921.claim_81",
-       "k": "proved_wait",
-       "label": "Remark after Theorem 5, (15)"
-      },
-      {
-       "id": "A3921.claim_82",
-       "k": "proved_wait",
-       "label": "Theorem 6"
-      },
-      {
-       "id": "A3921.claim_83",
-       "k": "proved_wait",
-       "label": "Remark after Theorem 6"
-      },
-      {
-       "id": "A3921.claim_85",
-       "k": "proved_wait",
-       "label": "§4, (3) and (4), incomplete generating functions"
-      },
-      {
-       "id": "A3921.claim_86",
-       "k": "proved_wait",
-       "label": "Theorem 4 proof, final complex values for 3n"
-      },
-      {
-       "id": "A3921.claim_87",
-       "k": "proved_wait",
-       "label": "Theorem 4 proof, final complex values for 3n+1 and 3n+2"
-      },
-      {
-       "id": "A3921.claim_88",
-       "k": "proved_wait",
-       "label": "Theorem 3 proof, last congruence chain"
-      },
-      {
-       "id": "A3921.claim_9",
-       "k": "proved_wait",
-       "label": "Remark after Proposition 2"
       },
       {
        "id": "A3244.claim_1",
@@ -23785,18 +23736,323 @@
        "id": "A3306.claim_9",
        "k": "proved",
        "label": "Remark after Proposition 2"
+      },
+      {
+       "id": "A3921.claim_1",
+       "k": "proved",
+       "label": "Theorem 1 (i)"
+      },
+      {
+       "id": "A3921.claim_10",
+       "k": "proved",
+       "label": "Lemma 1 (Lucas’s Theorem)"
+      },
+      {
+       "id": "A3921.claim_11",
+       "k": "proved",
+       "label": "Theorem 4 proof, Lucas reduction"
+      },
+      {
+       "id": "A3921.claim_14",
+       "k": "proved",
+       "label": "Theorem 4 proof, three induction ranges and their initial values"
+      },
+      {
+       "id": "A3921.claim_15",
+       "k": "proved",
+       "label": "Theorem 4, in particular"
+      },
+      {
+       "id": "A3921.claim_16",
+       "k": "proved",
+       "label": "Proposition 2 proof, nine congruences modulo 3⁴"
+      },
+      {
+       "id": "A3921.claim_2",
+       "k": "proved",
+       "label": "Conjecture 1"
+      },
+      {
+       "id": "A3921.claim_23",
+       "k": "proved",
+       "label": "§1, cubic roots of unity"
+      },
+      {
+       "id": "A3921.claim_28",
+       "k": "proved",
+       "label": "Theorem 4 proof, complex expansion at x=−1"
+      },
+      {
+       "id": "A3921.claim_29",
+       "k": "proved",
+       "label": "Equation (1)"
+      },
+      {
+       "id": "A3921.claim_3",
+       "k": "proved",
+       "label": "Equation (2), Stern’s congruence"
+      },
+      {
+       "id": "A3921.claim_30",
+       "k": "proved",
+       "label": "Theorem 3 proof, odd and even cases"
+      },
+      {
+       "id": "A3921.claim_31",
+       "k": "proved",
+       "label": "Theorem 3"
+      },
+      {
+       "id": "A3921.claim_32",
+       "k": "proved",
+       "label": "Corollary of Theorem 3"
+      },
+      {
+       "id": "A3921.claim_38",
+       "k": "proved",
+       "label": "Theorem 4 proof, N=3n+2, 3k parity formula"
+      },
+      {
+       "id": "A3921.claim_39",
+       "k": "proved",
+       "label": "Theorem 4 proof, N=3n+2, 3k+1 parity formula"
+      },
+      {
+       "id": "A3921.claim_4",
+       "k": "proved",
+       "label": "§3, failure of the proposed analogue of (2)"
+      },
+      {
+       "id": "A3921.claim_42",
+       "k": "proved",
+       "label": "§1, first terms of A002115"
+      },
+      {
+       "id": "A3921.claim_43",
+       "k": "proved",
+       "label": "Theorem 4 proof, splitting W_{9n}"
+      },
+      {
+       "id": "A3921.claim_44",
+       "k": "proved",
+       "label": "Theorem 4 proof, three sums giving W_{9n+3}"
+      },
+      {
+       "id": "A3921.claim_45",
+       "k": "proved",
+       "label": "Theorem 4 proof, splitting W_{9n+6}"
+      },
+      {
+       "id": "A3921.claim_46",
+       "k": "proved",
+       "label": "Proposition 3 (i)(a)"
+      },
+      {
+       "id": "A3921.claim_47",
+       "k": "proved",
+       "label": "Proposition 3 (i)(b)"
+      },
+      {
+       "id": "A3921.claim_48",
+       "k": "proved",
+       "label": "§4, reduction to W"
+      },
+      {
+       "id": "A3921.claim_49",
+       "k": "proved",
+       "label": "§1, zeros and sign"
+      },
+      {
+       "id": "A3921.claim_5",
+       "k": "proved",
+       "label": "Proposition 2, modulo 3²"
+      },
+      {
+       "id": "A3921.claim_50",
+       "k": "proved",
+       "label": "§4, simultaneous zeros"
+      },
+      {
+       "id": "A3921.claim_51",
+       "k": "proved",
+       "label": "Theorem 1 (ii)"
+      },
+      {
+       "id": "A3921.claim_52",
+       "k": "proved",
+       "label": "Proposition 3 (ii)(a)"
+      },
+      {
+       "id": "A3921.claim_53",
+       "k": "proved",
+       "label": "Proposition 3 (ii)(b)"
+      },
+      {
+       "id": "A3921.claim_54",
+       "k": "proved",
+       "label": "Theorem 2"
+      },
+      {
+       "id": "A3921.claim_55",
+       "k": "proved",
+       "label": "Proposition 4, upper restriction"
+      },
+      {
+       "id": "A3921.claim_56",
+       "k": "proved",
+       "label": "Proposition 4, lower restriction"
+      },
+      {
+       "id": "A3921.claim_57",
+       "k": "proved",
+       "label": "Theorem 1 (iii)"
+      },
+      {
+       "id": "A3921.claim_58",
+       "k": "proved",
+       "label": "Proposition 3 (iii)(a)"
+      },
+      {
+       "id": "A3921.claim_64",
+       "k": "proved",
+       "label": "§5, negative binomial series"
+      },
+      {
+       "id": "A3921.claim_65",
+       "k": "proved",
+       "label": "§5, differentiation and truncation"
+      },
+      {
+       "id": "A3921.claim_66",
+       "k": "proved",
+       "label": "§5, explicit formula for general order"
+      },
+      {
+       "id": "A3921.claim_67",
+       "k": "proved",
+       "label": "§5, specialization to order one"
+      },
+      {
+       "id": "A3921.claim_69",
+       "k": "proved",
+       "label": "§5, (6), higher-order Euler numbers"
+      },
+      {
+       "id": "A3921.claim_7",
+       "k": "proved",
+       "label": "Proposition 2, modulo 3⁴"
+      },
+      {
+       "id": "A3921.claim_70",
+       "k": "proved",
+       "label": "§5, inner binomial expansion under differentiation"
+      },
+      {
+       "id": "A3921.claim_71",
+       "k": "proved",
+       "label": "§5, interchanging the two finite sums"
+      },
+      {
+       "id": "A3921.claim_72",
+       "k": "proved",
+       "label": "§6, (7) and the first three polynomials"
+      },
+      {
+       "id": "A3921.claim_73",
+       "k": "proved",
+       "label": "§6, (10), recurrence and boundary conditions"
+      },
+      {
+       "id": "A3921.claim_74",
+       "k": "proved",
+       "label": "§6, (13), recurrence and boundary conditions"
+      },
+      {
+       "id": "A3921.claim_75",
+       "k": "proved",
+       "label": "§6, (12), second-kind generating function"
+      },
+      {
+       "id": "A3921.claim_76",
+       "k": "proved",
+       "label": "§6, (8), first-kind expansion"
+      },
+      {
+       "id": "A3921.claim_77",
+       "k": "proved",
+       "label": "§6, (11), second-kind expansion"
+      },
+      {
+       "id": "A3921.claim_78",
+       "k": "proved",
+       "label": "§6, (9), first-kind generating function"
+      },
+      {
+       "id": "A3921.claim_79",
+       "k": "proved",
+       "label": "Remark after Theorem 5, (14)"
+      },
+      {
+       "id": "A3921.claim_8",
+       "k": "proved",
+       "label": "Proposition 2, modulo 3⁵"
+      },
+      {
+       "id": "A3921.claim_80",
+       "k": "proved",
+       "label": "Theorem 5"
+      },
+      {
+       "id": "A3921.claim_81",
+       "k": "proved",
+       "label": "Remark after Theorem 5, (15)"
+      },
+      {
+       "id": "A3921.claim_82",
+       "k": "proved",
+       "label": "Theorem 6"
+      },
+      {
+       "id": "A3921.claim_83",
+       "k": "proved",
+       "label": "Remark after Theorem 6"
+      },
+      {
+       "id": "A3921.claim_85",
+       "k": "proved",
+       "label": "§4, (3) and (4), incomplete generating functions"
+      },
+      {
+       "id": "A3921.claim_86",
+       "k": "proved",
+       "label": "Theorem 4 proof, final complex values for 3n"
+      },
+      {
+       "id": "A3921.claim_87",
+       "k": "proved",
+       "label": "Theorem 4 proof, final complex values for 3n+1 and 3n+2"
+      },
+      {
+       "id": "A3921.claim_88",
+       "k": "proved",
+       "label": "Theorem 3 proof, last congruence chain"
+      },
+      {
+       "id": "A3921.claim_9",
+       "k": "proved",
+       "label": "Remark after Proposition 2"
       }
      ],
      "stages": [
       0,
-      26,
+      81,
       0,
-      92,
-      144
+      31,
+      205
      ],
-     "todo": 22,
-     "wait": 96,
-     "done": 144,
+     "todo": 3,
+     "wait": 109,
+     "done": 205,
      "act": true
     },
     {
