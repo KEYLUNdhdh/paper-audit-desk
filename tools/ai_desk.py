@@ -31,6 +31,10 @@ import lean_desk  # noqa: E402
 SOURCE_LIMIT = 600_000      # 论文源文件最多给这么多字符
 ATTEMPTS = 3                # 盲写第二版、证等价、写重算脚本各最多试几次（报错会交给下一次）
 TRIES = 3                   # 同一件事最多跨几轮巡检重试
+# 交一份审一份（lean_desk.PEER_SECOND）：第二版和等价由参与者交；审计台 AI 只做不调模型的自动等价，
+# 不再用大模型写第二版、证等价、找反例，token 只花在有争议的地方（两版对不上的裁判、misformal、自动关卡）。
+LLM_EQUIV = not lean_desk.PEER_SECOND
+AI_HUNT = not lean_desk.PEER_SECOND
 LIMITS = dict(review=36, misformal=18, main=40, cover=40, hunt=32, second=160, proved=80, differ=24, judge=24, screen=40)   # 每轮巡检最多做多少件（按多片并发放大，DESK_AI_LIMITS 可覆盖）
 # proved：second 的名额里至少留几件给证明成立的命题（最多留一半）。证伪的排在前面，2026-12-12 时审计包里 46 条证明一条都没轮到
 WORKERS = 4                 # 每类活同时做几件（DESK_AI_WORKERS 可改）；模型调用并发，Lean 编译最多同时 LEAN_JOBS 个（lean_check）
@@ -1511,6 +1515,7 @@ def _run_equiv_batch(s, items, asks, check_sol_batch=None, check_sol=None, auto_
     check_sol = check_sol or lean_check.check_solution
     solved = {}
     pending = list(items)
+    auto_equiv = auto_equiv or not LLM_EQUIV
     if auto_equiv and pending and not _past_deadline():
         auto_rs = _map_deadline(
             pending,
@@ -1526,6 +1531,8 @@ def _run_equiv_batch(s, items, asks, check_sol_batch=None, check_sol=None, auto_
         pending = next_pending
         if not pending:
             return solved
+    if not LLM_EQUIV:
+        return solved   # 剩下的由调用方逐条 _run_equiv，同样不调模型
 
     def build_pairs(cur_items):
         # 收集每个 Audit.A<n> 用到的目标命题，去重且只放精简后的声明
@@ -1647,6 +1654,8 @@ def _run_equiv(s, cid, sid, asks, second_src, check_sol, attempts=ATTEMPTS, auto
         auto = _try_auto_equiv(s, cid, sid, second_src, check_sol)
         if auto and auto.get('ok'):
             return auto
+    if not LLM_EQUIV:   # 交一份审一份：证不出就等参与者交 equiv，不调大模型
+        return dict(ok=False, attempts=0, errors=['不调模型的自动等价没证出，等参与者交 equiv'], auto_only=True)
     ma, mb = f'Audit.{s["claims"][cid]["form"]}', f'Audit.{sid}'
     cname = cid.split('.')[1]
     goal = f'{ma}.{cname} ↔ {mb}.claim_1'
@@ -2404,14 +2413,14 @@ def todo(s):
              and _retryable(f.get('ai_review')) and f['id'] in pending]
     seconds = [c for c in active_sec if (
         _retryable(c.get('ai_equiv')) if lean_desk.second_id(c['id']) in s['forms']   # 第二版有了，重试等价
-        else _retryable(c.get('ai_second')))]
+        else (LLM_EQUIV and _retryable(c.get('ai_second'))))]   # 交一份审一份：新的第二版等参与者交
     alive = {c['form'] for c in claims if c['status'] in ('frozen', 'proved', 'refuted')}
     covers = [f for f in s['forms'].values() if f.get('user') != lean_desk.AI_USER and not f.get('second_of')
               and not f.get('all_skipped') and f['id'] in alive and not (f.get('coverage') or {}).get('results')
               and _retryable(f.get('ai_cover'))]
     hunts = _cap_hunts(s, [c for c in claims if c['status'] == 'frozen' and not c.get('result') and not c.get('attached')
                            and c.get('user') != lean_desk.AI_USER and c['form'] not in sup and not (c.get('ai_hunt') or {}).get('holds')
-                           and _retryable(c.get('ai_hunt'), HUNT_TRIES)])
+                           and _retryable(c.get('ai_hunt'), HUNT_TRIES)]) if AI_HUNT else []
     judges = [c for c in claims if lean_desk.confirmed(c, s) and not c.get('judge') and not c.get('checked')
               and (c.get('judge_tries', 0) < TRIES or lean_desk.transient(c.get('judge_error')))]
     judges += lean_desk.rejudge_todo(s, TRIES)   # 两档时代定的实质性问题、以前不一致按较轻记的：重新定性一次
@@ -2421,9 +2430,17 @@ def todo(s):
     seconds = newest([c for c in seconds if c['status'] == 'refuted']) + newest([c for c in seconds if c['status'] == 'proved'])   # 证伪的先做
     differs = [c for c in active_sec if not c.get('differ')
                and lean_desk.second_id(c['id']) in s['forms'] and not _retryable(c.get('ai_equiv'))
-               and _retryable(c.get('ai_differ'))]
+               and _retryable(c.get('ai_differ')) and peer_grace_over(s, c)]
     differs = newest([c for c in differs if c['status'] == 'refuted']) + newest([c for c in differs if c['status'] == 'proved'])
     return newest(forms) + [('appeal', c) for c in appeals], seconds, oldest_first(judges), newest(hunts), newest(covers), differs
+
+
+def peer_grace_over(s, c):
+    """参与者交的第二版：留 PEER_GRACE_HOURS 给大家证等价，过了还没证出才交审计台 AI 裁判。审计台 AI 以前写的第二版不用等。"""
+    f = s['forms'].get(lean_desk.second_id(c['id'])) or {}
+    if not LLM_EQUIV and (f.get('user') or '').lower() != lean_desk.AI_USER:
+        return lean_desk._hours_since(f.get('at')) >= lean_desk.PEER_GRACE_HOURS
+    return True
 
 
 def pick_seconds(seconds, limits):

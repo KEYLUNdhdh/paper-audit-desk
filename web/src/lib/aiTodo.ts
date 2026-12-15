@@ -6,6 +6,9 @@ import type { AiUsageRow, LeanData, Proposal } from './types'
  */
 const AI_USER = 'desk-ai'
 const TRIES = 3 // 同一件事最多跨几轮巡检重试
+/** 交一份审一份（与 tools/lean_desk.py 的 PEER_SECOND 一致）：第二版由参与者交，AI 不再写第二版、找反例，只做不调模型的自动等价和裁判。 */
+export const PEER_SECOND = true
+const PEER_GRACE_HOURS = 48 // 参与者的第二版交上来后，留给大家证等价的时间；过了才裁判（lean_desk.PEER_GRACE_HOURS）
 const HUNT_TRIES = 3 // 找反例：没做完的最多试三轮；AI 判断成立的不再试
 const HUNT_PER_PAPER = 5 // 与 ai_desk._cap_hunts 一致，已用掉的名额也算在内
 /** 没有巡检记录时的默认每轮配额，和 ai_desk.py 的 LIMITS 一致。 */
@@ -79,6 +82,13 @@ export interface AiTodoModel {
 
 const tries = (x: Rec | undefined, k = 'tries') => Number((x || {})[k] || 0)
 const lower = (v: unknown) => String(v || '').toLowerCase()
+
+function equivalent(c: Rec, claims: Record<string, Rec>): boolean {
+  return (c.equiv || []).some((e: Rec) => {
+    const d = claims[e.other]
+    return d && d.status !== 'retired' && lower(d.user) !== lower(c.user)
+  })
+}
 
 function confirmed(c: Rec, claims: Record<string, Rec>): boolean {
   if (c.status !== 'refuted') return false
@@ -159,6 +169,7 @@ export function buildAiTodo(
   lean: LeanData | null | undefined,
   usage?: AiUsageRow[] | null,
   proposals?: Proposal[] | null,
+  { peerSecond = PEER_SECOND, now = Date.now() }: { peerSecond?: boolean; now?: number } = {},
 ): AiTodoModel {
   const claims = (lean?.claims || {}) as Record<string, Rec>
   const forms = (lean?.forms || {}) as Record<string, Rec>
@@ -241,7 +252,7 @@ export function buildAiTodo(
   // 第二版与等价：证伪的命题，和审计包里干净最新版上证明成立的命题，还差独立第二版等价的；证伪的先做
   const needsSecond = (c: Rec) => c.status === 'refuted' || (c.status === 'proved' && !!(forms[c.form] || {}).package)
   const activeSecond = (c: Rec) => {
-    if (!needsSecond(c) || (c.equiv || []).length) return false
+    if (!needsSecond(c) || equivalent(c, claims)) return false
     if (c.status === 'proved') return !superseded.has(c.form) && !dirty.has(c.form)
     if (c.status === 'refuted' && superseded.has(c.form)) {
       const f = forms[c.form] || {}
@@ -249,11 +260,18 @@ export function buildAiTodo(
     }
     return true
   }
-  const secondAll = cs.filter(activeSecond)
+  // 交一份审一份：没有第二版的等参与者交，不算 AI 待办
+  const secondAll = cs.filter(activeSecond).filter((c) => !peerSecond || !!forms[secondId(c.id)])
   const second = secondAll.filter((c) => (forms[secondId(c.id)] ? tries(c.ai_equiv) : tries(c.ai_second)) < TRIES)
+  const graceOver = (c: Rec) => {
+    const f = forms[secondId(c.id)] || {}
+    if (!peerSecond || lower(f.user) === AI_USER) return true
+    const t0 = Date.parse(String(f.at || ''))
+    return !Number.isFinite(t0) || now - t0 >= PEER_GRACE_HOURS * 3600e3
+  }
   // 两版哪里不同：等价试满还没证出的，两家模型对照原文判断是哪一版读错了（differ()）。是第二版的后续，并进第二版这一类
   const differAll = secondAll.filter((c) => !c.differ
-    && !!forms[secondId(c.id)] && tries(c.ai_equiv) >= TRIES)
+    && !!forms[secondId(c.id)] && tries(c.ai_equiv) >= TRIES && graceOver(c))
   const differ = differAll.filter((c) => tries(c.ai_differ) < TRIES)
 
   const issueOf = (x: Rec) => Number(x.issue || (x.result || {}).issue || forms[x.form]?.issue || 0)
@@ -321,7 +339,9 @@ export function buildAiTodo(
   const secondCap = effectivePerRound('slow', 'second', limits.second)
   const differCap = effectivePerRound('slow', 'differ', limits.differ)
   const secondStage: TodoStage = {
-    ...stage('slow', 'second', '第二版与等价', '已证伪的命题和审计包里证明成立的命题，AI 盲写独立第二版并证明等价；等价试满没证出的，两家模型对照原文判断哪一版读错了',
+    ...stage('slow', 'second', '第二版与等价', peerSecond
+      ? '第二版由参与者交（交一份审一份）：AI 先试一次不调模型的自动等价；参与者的第二版 48 小时没人证出、或 AI 以前写的第二版证不出的，两家模型对照原文判断哪一版读错了'
+      : '已证伪的命题和审计包里证明成立的命题，AI 盲写独立第二版并证明等价；等价试满没证出的，两家模型对照原文判断哪一版读错了',
       [...secondItems, ...differItems], secondAll.length, limits.second, true),
     rounds: Math.max(roundsOf(secondItems.length, secondCap), roundsOf(differItems.length, differCap)),
     ...(differAll.length ? { sub: { label: '两版不同、判谁读错', count: differItems.length, limit: differCap } } : {}),
@@ -337,8 +357,8 @@ export function buildAiTodo(
     stage('slow', 'cover', '补清点覆盖率', '早期的形式化，补清点论文里哪些结论没编码', cover.map(fromForm), coverAll.length, limits.cover),
     stage('slow', 'main', '补标主定理', '清点过的形式化，补标哪条是论文的主定理（算分要用）',
       main.map((f) => ({ ...fromForm(f), label: `${((f.coverage || {}).results || []).length} 条结论` })), mainAll.length, limits.main),
-    { ...stage('slow', 'hunt', '冻结命题找反例', '已冻结、还没人证明或证伪的命题，AI 试着证伪', hunt.map((c) => fromClaim(c)), hunt.length + huntExhausted, limits.hunt),
-      holds: huntHolds.length },
+    ...(peerSecond ? [] : [{ ...stage('slow', 'hunt', '冻结命题找反例', '已冻结、还没人证明或证伪的命题，AI 试着证伪', hunt.map((c) => fromClaim(c)), hunt.length + huntExhausted, limits.hunt),
+      holds: huntHolds.length }]),
     secondStage,
   ]
 

@@ -1,7 +1,8 @@
 name: lean
 # 审计台的 Lean 流程（docs/LEAN_PROCESS.md）。Lean 文件是不可信代码：编译只在没有权限、没有 token 的 job 里，
 # 用单独的系统用户、断网运行；结论（verdict.json）交给有写权限的 job 记录，记录前核对 issue 内容没被改过。
-# 审计台 AI 在 desk-ai.yml（快车道：审核、自动关卡）和 desk-ai-slow.yml（慢车道：找反例、第二版和等价）里：这里每跑完一次，两条车道各巡检一轮。
+# 审计台 AI 在 desk-ai.yml（快车道：审核、自动关卡）和 desk-ai-slow.yml（慢车道：不调模型的自动等价、两版对不上时的裁判）里：这里每跑完一次，两条车道各巡检一轮。
+# 第二版由参与者交（second A<n>.claim_k，派活见 duty），等价也由参与者交（equiv）。
 on:
   issues:
     types: [opened]
@@ -13,7 +14,8 @@ jobs:
     if: >-
       github.event_name == 'issues' && (startsWith(github.event.issue.title, 'formalise ')
       || startsWith(github.event.issue.title, 'prove ') || startsWith(github.event.issue.title, 'refute ')
-      || startsWith(github.event.issue.title, 'solve ') || startsWith(github.event.issue.title, 'equiv '))
+      || startsWith(github.event.issue.title, 'solve ') || startsWith(github.event.issue.title, 'equiv ')
+      || startsWith(github.event.issue.title, 'second '))
     runs-on: ubuntu-latest
     permissions: {}
     timeout-minutes: 60
@@ -74,12 +76,12 @@ jobs:
           DESK_AI_HUNT_PAUSE: ${{ vars.DESK_AI_HUNT_PAUSE }}
         run: python3 tools/trigger_desk_ai.py both
 
-  # 审核（review A<n>）和形式化错误报告（misformal A<n>.claim_k）不需要编译
+  # 审核（review A<n>）、形式化错误报告（misformal A<n>.claim_k）、领复核（duty）不需要编译
   review:
     if: >-
       github.event_name == 'issues' && (startsWith(github.event.issue.title, 'review A')
       || startsWith(github.event.issue.title, 'misformal ') || startsWith(github.event.issue.title, 'appeal ')
-      || startsWith(github.event.issue.title, 'stuck '))
+      || startsWith(github.event.issue.title, 'stuck ') || github.event.issue.title == 'duty')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions: { contents: write, issues: write, actions: write }
@@ -94,9 +96,9 @@ jobs:
         with:
           app-id: '${{ vars.DESK_APP_ID }}'
           app-key: '${{ secrets.DESK_APP_KEY }}'
-          run: "python3 tools/lean_desk.py ${{ startsWith(github.event.issue.title, 'review') && 'review' || startsWith(github.event.issue.title, 'appeal') && 'appeal' || startsWith(github.event.issue.title, 'stuck') && 'stuck' || 'misformal' }} && (python3 tools/activity.py || true)"
+          run: "python3 tools/lean_desk.py ${{ startsWith(github.event.issue.title, 'review') && 'review' || startsWith(github.event.issue.title, 'appeal') && 'appeal' || startsWith(github.event.issue.title, 'stuck') && 'stuck' || github.event.issue.title == 'duty' && 'duty' || 'misformal' }} && (python3 tools/activity.py || true)"
           message: "lean: ${{ github.event.issue.title }}"
-          close: "${{ startsWith(github.event.issue.title, 'review') || startsWith(github.event.issue.title, 'stuck') }}"
+          close: "${{ startsWith(github.event.issue.title, 'review') || startsWith(github.event.issue.title, 'stuck') || github.event.issue.title == 'duty' }}"
       - name: wake desk-ai
         if: success()
         continue-on-error: true

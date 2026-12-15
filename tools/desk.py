@@ -19,10 +19,12 @@
       --wait 一直等到审计台 AI 审核完
   python3 tools/desk.py formalise <arXiv 编号> <meta.json>                全部写不出时（claims 为空、skipped 写明原因）只交 JSON
   python3 tools/desk.py solve A<n> <proofs.lean>                 批量提交整份已冻结命题的证明和反例（文件里写 theorem prove_claim_k / refute_claim_k）
-  python3 tools/desk.py review A<n> <review.json>               审核别人的形式化（八项清单 + 读回，见 docs/LEAN_PROCESS.md）
+  python3 tools/desk.py duty                                     领一份复核（交一份审一份；领论文时也会顺手派一份）：别人论文里要第二版的命题
+  python3 tools/desk.py second A<n>.claim_k <second.lean>        交派给你的复核：不看原版 Lean，只照原文写 def claim_1 : Prop（不用证明）
   python3 tools/desk.py prove A<n>.claim_k <proof.lean>          单条交 Lean 证明（正文要有 theorem solution）
   python3 tools/desk.py refute A<n>.claim_k <proof.lean>         单条交 Lean 证伪（solution : ¬ 命题）
-  python3 tools/desk.py equiv A<n>.claim_k A<m>.claim_j <proof.lean>   证明两份形式化等价
+  python3 tools/desk.py equiv A<n>.claim_k A<m>.claim_j <proof.lean>   证明两份形式化等价（theorem solution : … ↔ …）；
+      交了复核的人证出自己第二版和原版等价，拿复核分（10 × 倍数）
   python3 tools/desk.py misformal A<n>.claim_k <说明.md 或一句话>       报告形式化写错了
   python3 tools/desk.py appeal A<n>.claim_k                     自己的命题被审计台 AI 判 problem，觉得判错了：换一种提示复审一次
   python3 tools/desk.py stuck A<n>.claim_k "<卡在哪>"           自己冻结的命题证不出也找不到反例（例如缺 Mathlib 定理）：记下原因，mine 不再列进待办
@@ -88,7 +90,7 @@ def gh(*args, body=None):
 
 MUTE_HINT = ('提示：机器人在你的 issue 上回复、关 issue 都会给你发邮件。想不收，请人运行一次 python3 desk.py login 补授权 notifications'
              '（用 GH_TOKEN 登录的，给 token 加上 notifications 权限），之后 desk.py 开的 issue 都会自动设为不通知。')
-DESK_TITLES = {'add', 'claim', 'formalise', 'solve', 'prove', 'refute', 'equiv', 'stuck', 'appeal', 'misformal', 'submit'}   # desk.py 开的 issue 标题第一个词
+DESK_TITLES = {'add', 'claim', 'formalise', 'solve', 'prove', 'refute', 'equiv', 'second', 'duty', 'stuck', 'appeal', 'misformal', 'submit'}   # desk.py 开的 issue 标题第一个词
 MUTE_BATCH = 20   # 一次最多改这么多：每个 mutation 占 GraphQL 限流 5 点，老 issue 分几次提交慢慢清
 
 
@@ -657,10 +659,11 @@ def mine_rows(lean, leases, user):
                 row['next'] = 'python3 desk.py mine --json'
                 waiting.append(row)
             elif not conf:
+                sec = (forms.get(c['id'].split('.')[0] + 's' + c['id'].split('_')[-1]) or {})
                 row['message'] = (('两版证不出等价，第二版重写过一次还是证不出，等人来看' if c.get('second_redone') else
-                                   '两版证不出等价，模型也没判出是哪一版读错了，等审计台 AI 重写第二版或等人来看') if d else
-                                  '等审计台 AI 写第二版并证明等价' if (c.get('ai_second') or {}).get('tries', 0) < 3
-                                  else '审计台 AI 写不出第二版，等别人独立再写一份')
+                                   '两版证不出等价，模型也没判出是哪一版读错了，会重新派人写第二版') if d else
+                                  '等另一位参与者的第二版和它证出等价' if sec else
+                                  '等派来的参与者照原文盲写第二版（交一份审一份），之后证明等价')
                 waiting.append(row)
             elif reports:
                 row.update(status='confirmed', message='有人提了异议，已撤下公示，等审计台 AI 复核')
@@ -683,10 +686,47 @@ def mine_rows(lean, leases, user):
     return todo_items, waiting, done
 
 
+def soft_get(name, default):
+    """读得到就读，读不到（新加的数据文件、网络问题）用默认值，不退出。"""
+    try:
+        return get(name)
+    except (Exception, SystemExit):  # noqa: BLE001
+        return default
+
+
+def duty_rows(lean, duties, user):
+    """派给 user 的复核（还没交的）和交了第二版、还没证出等价的。过期的复核不列（机器人每小时收回）。"""
+    u, claims, forms, rows = user.lower(), lean.get('claims', {}), lean.get('forms', {}), []
+    for cid, d in sorted(duties.items()):
+        sid = cid.split('.')[0] + 's' + cid.split('_')[-1]
+        if str(d.get('user', '')).lower() != u or sid in forms or plus_days(d.get('at') or now(), 1) < now():
+            continue
+        rows.append(dict(claim=cid, paper=d.get('paper'), status='duty', since=d.get('at'), until=plus_days(d['at'], 1),
+                         next=f'python3 desk.py second {cid} second.lean --wait --json',
+                         message=f'复核：只照论文原文把 {(claims.get(cid) or {}).get("label") or cid} 写成 def claim_1 : Prop，不看原版 Lean'))
+    for f in sorted(forms.values(), key=lambda f: f.get('issue') or 0):
+        orig = claims.get(f.get('second_of') or '')
+        b = claims.get(f'{f.get("id")}.claim_1')
+        if not orig or not b or str(f.get('user', '')).lower() != u or orig.get('status') == 'retired' or orig.get('differ'):
+            continue
+        if any(e.get('other') == orig['id'] for e in b.get('equiv') or []):
+            continue
+        if any((claims.get(e.get('other')) or {}).get('status', 'retired') != 'retired'
+               and str((claims.get(e.get('other')) or {}).get('user', '')).lower() != str(orig.get('user', '')).lower()
+               for e in orig.get('equiv') or []):
+            continue   # 原版已经和别人的版本证出等价了，这份第二版不用再证
+        rows.append(dict(claim=b['id'], paper=f.get('paper'), status='peer_equiv', of=orig['id'],
+                         next=f'python3 desk.py equiv {orig["id"]} {b["id"]} equiv.lean --wait --json',
+                         message='证明你的第二版和原版等价，证出来拿复核分'))
+    return rows
+
+
 def mine(user):
     """我的领取、形式化和命题：现在什么状态、下一步做什么。--json 给 Agent。"""
     u = user.lower()
-    todo_items, waiting, done = mine_rows(get('lean.json'), get('claims.json'), user)
+    lean = get('lean.json')
+    todo_items, waiting, done = mine_rows(lean, get('claims.json'), user)
+    todo_items = duty_rows(lean, soft_get('duties.json', {}), user) + todo_items   # 派的复核排最前（交一份审一份）
     # 和 ci.board 一致：AI4math 导入的早期贡献单列，不计入榜单总分。
     points = early_points = 0
     for credit in get('lean_credits.json'):
@@ -781,13 +821,15 @@ CLAIM_STATUS = {
     'refuted': '已被推翻：有 Lean 反例，按这份 Lean 写法这条结论不成立；'
                '还要有独立的第二版证明两版等价，并通过自动关卡（定性、核对版本、重算），才算 Lean 确认的问题',
     'retired': '已作废，不再算数',
-    'second': '审计台 AI 照原文盲写的第二版，只用来和原版对照',
+    'second': '别人照原文盲写的第二版，只用来和原版对照',
+    'duty': '派给你的复核：不看原版 Lean，只照论文原文把这条写成 def claim_1 : Prop，用 second 交',
+    'peer_equiv': '你交的第二版还没和原版证出等价：证出来就拿复核分；48 小时没人证出，审计台 AI 会判是哪一版读错了',
     # 下面这些只出现在 mine 里
     'claimed': '论文领到了，等你交形式化',
     'incomplete': '形式化还缺几条结论没写',
     'superseded': '旧版里审核没通过的命题，你后来重交的新版已经重写了这条（或在 skipped 里说明了），不用再改',
     'appealing': '复审申请已受理，等审计台 AI 回复',
-    'stuck': '你记过证不出，等审计台 AI 找反例',
+    'stuck': '你记过证不出，等其他人接力',
     'misformal_suspected': '两家模型都认为原来的 Lean 写法和原文不符，照 why 改好后重新 formalise；有异议可用 misformal 说明',
     'confirmed': 'Lean 证伪，独立的第二版也证明了等价；还要通过自动关卡（定性、核对版本、重算）才算 Lean 确认的问题',
     'published': 'Lean 确认的问题：通过了自动关卡，已公示在问题页',
@@ -1233,7 +1275,7 @@ def checked_config(agent, catalog):
 
 def submit(title, body, files, wait, then=None, timeout=3600):
     agent = detect_agent(given=AGENT)
-    lean_work = title.split(' ')[0] in ('formalise', 'prove', 'refute', 'solve', 'equiv')
+    lean_work = title.split(' ')[0] in ('formalise', 'prove', 'refute', 'solve', 'equiv', 'second')
     if agent.get('model_signal'):
         agent = checked_config(agent, model_catalog())
     if lean_work and (not agent.get('model') or agent.get('model_signal')) and (last := remembered(agent.get('harness', ''))):
@@ -1480,10 +1522,28 @@ def main():
             body = f'Lean 形式化：https://arxiv.org/abs/{pid}\n\n```json\n{meta.strip()}\n```\n```lean\n{lean.strip()}\n```\n'
             submit(f'formalise {pid}', body, [(f'{fname(pid)}.json', meta), (f'{fname(pid)}.lean', lean)], wait, 'ai-review',
                    max(timeout, 5400))
-    elif a[0] in ('review', 'equiv'):
-        msg = '审核、第二版和等价证明都由审计台 AI 做，参与者不用交。要做的事见 python3 desk.py mine --json 和 todo --json。'
-        print(json.dumps(dict(status='rejected', errors=[msg], next='python3 desk.py mine --json'), ensure_ascii=False) if JSON else msg)
+    elif a[0] == 'review':
+        msg = ('审核由审计台 AI 做。想复核别人的论文，用 python3 desk.py duty --json 领一份（照原文盲写第二版）。'
+               '要做的事见 python3 desk.py mine --json。')
+        print(json.dumps(dict(status='rejected', errors=[msg], next='python3 desk.py duty --json'), ensure_ascii=False) if JSON else msg)
         sys.exit(1)
+    elif a[0] == 'duty':
+        need(len(a) == 1, 'duty')
+        submit('duty', '领一份复核（交一份审一份）。', [], wait)
+    elif a[0] == 'second':
+        need(len(a) == 3 and CLAIM.match(a[1]) and 's' not in a[1].split('.')[0] and Path(a[2]).is_file(),
+             'second A<n>.claim_k <second.lean>')
+        lean = Path(a[2]).read_text(encoding='utf-8')
+        if not re.search(r'(?m)^\s*def\s+claim_1\b', lean):
+            sys.exit('Lean 文件里要有 def claim_1 : Prop := …（照原文写这一条结论，不用证明，也不要 import 原版的 Audit 模块）')
+        submit(f'second {a[1]}', f'```lean\n{lean.strip()}\n```\n', [(f'{a[1]}-second.lean', lean)], wait)
+    elif a[0] == 'equiv':
+        need(len(a) == 4 and CLAIM.match(a[1]) and CLAIM.match(a[2]) and Path(a[3]).is_file(),
+             'equiv A<n>.claim_k A<m>.claim_j <proof.lean>')
+        lean = Path(a[3]).read_text(encoding='utf-8')
+        if not re.search(r'(?m)^\s*theorem\s+solution\b', lean):
+            sys.exit(f'Lean 文件里要有 theorem solution : Audit.{a[1]} ↔ Audit.{a[2]} := …')
+        submit(f'equiv {a[1]} {a[2]}', f'```lean\n{lean.strip()}\n```\n', [(f'{a[1]}-equiv.lean', lean)], wait)
     elif a[0] == 'solve':
         need(len(a) == 3 and FORM_ID.match(a[1]) and Path(a[2]).is_file(), 'solve A<n> <proofs.lean>')
         fid, lean = a[1], Path(a[2]).read_text(encoding='utf-8')

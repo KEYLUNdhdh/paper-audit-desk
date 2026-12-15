@@ -761,6 +761,26 @@ class Mine(unittest.TestCase):
             self.assertEqual('warning' in r, warned)
             self.assertEqual(r['status'], 'ok')
 
+    def test_duty_comes_first_then_equiv_of_own_second(self):
+        """交一份审一份：派给我的复核排在最前；交了第二版还没证等价的，提示交 equiv。过期的、别人的不列。"""
+        claims = {'A1.claim_2': dict(id='A1.claim_2', form='A1', paper='1', label='Lemma 2', status='refuted', user='x'),
+                  'A3.claim_1': dict(id='A3.claim_1', form='A3', paper='3', label='Thm 1', status='refuted', user='y'),
+                  'A3s1.claim_1': dict(id='A3s1.claim_1', form='A3s1', paper='3', status='second', user='me', equiv=[])}
+        forms = {'A1': dict(paper='1', user='x', issue=1), 'A3': dict(paper='3', user='y', issue=3),
+                 'A3s1': dict(id='A3s1', paper='3', user='me', issue=5, second_of='A3.claim_1')}
+        duties = {'A1.claim_2': dict(user='Me', at=desk.now(), paper='1'),
+                  'A9.claim_1': dict(user='me', at='2026-01-01T00:00:00Z', paper='9'),
+                  'A8.claim_1': dict(user='other', at=desk.now(), paper='8')}
+        data = {'lean.json': dict(claims=claims, forms=forms), 'claims.json': {}, 'lean_credits.json': [], 'duties.json': duties}
+        buf = io.StringIO()
+        with mock.patch.object(desk, 'get', lambda name: data[name]), mock.patch.object(desk, 'JSON', True), \
+                mock.patch.object(desk, 'has_scope', return_value=None), redirect_stdout(buf):
+            desk.mine('me')
+        r = json.loads(buf.getvalue())
+        self.assertEqual([(x['claim'], x['status']) for x in r['todo']], [('A1.claim_2', 'duty'), ('A3s1.claim_1', 'peer_equiv')])
+        self.assertEqual(r['next'], 'python3 desk.py second A1.claim_2 second.lean --wait --json')
+        self.assertEqual(r['todo'][1]['next'], 'python3 desk.py equiv A3.claim_1 A3s1.claim_1 equiv.lean --wait --json')
+
     def test_says_what_to_do_next(self):
         cl = lambda cid, status, **kw: dict(id=cid, form='A1', paper='1', label=cid, status=status, user='Me', **kw)
         claims = {

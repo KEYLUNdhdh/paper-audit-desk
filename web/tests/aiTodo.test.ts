@@ -48,7 +48,7 @@ const laned: AiUsageRow[] = [
 ]
 
 describe('buildAiTodo', () => {
-  const m = buildAiTodo(lean, usage)
+  const m = buildAiTodo(lean, usage, undefined, { peerSecond: false })
   const by = Object.fromEntries(m.stages.map((s) => [s.key, s]))
 
   it('sorts work into the same queues as the sweep', () => {
@@ -85,7 +85,7 @@ describe('buildAiTodo', () => {
   })
 
   it('estimates each lane from its own rounds once lanes exist', () => {
-    const l = buildAiTodo(lean, laned)
+    const l = buildAiTodo(lean, laned, undefined, { peerSecond: false })
     expect(l.lanes[0].minutesPerRound).toBe(3)
     expect(l.lanes[0].costPerRound).toBe(2)
     expect(l.lanes[1].minutesPerRound).toBe(60)
@@ -106,7 +106,7 @@ describe('buildAiTodo', () => {
       forms: { A10: form },
       claims: { ...Object.fromEntries(claims.map((c) => [c.id, c])), 'A11.claim_1': { id: 'A11.claim_1', form: 'A11', paper: 'q', status: 'frozen' } },
     }
-    const hunt = buildAiTodo(data, usage).stages.find((s) => s.key === 'hunt')!
+    const hunt = buildAiTodo(data, usage, undefined, { peerSecond: false }).stages.find((s) => s.key === 'hunt')!
     expect(hunt.items.map((i) => i.id).sort()).toEqual(['A10.claim_7', 'A10.claim_8', 'A11.claim_1'])
     expect(hunt.gaveUp).toBe(1)
     expect(hunt.holds).toBe(1)
@@ -120,7 +120,7 @@ describe('buildAiTodo', () => {
     // A5 的第二版已写、等价试满 → 判两版不同
     extra.forms.A5s1 = { id: 'A5s1', paper: '2401.00005', user: 'desk-ai', second_of: 'A5.claim_1' }
     extra.claims['A5.claim_1'] = { ...extra.claims['A5.claim_1'], ai_equiv: { tries: 3 } }
-    const x = buildAiTodo(extra as unknown as LeanData, usage)
+    const x = buildAiTodo(extra as unknown as LeanData, usage, undefined, { peerSecond: false })
     const b = Object.fromEntries(x.stages.map((s) => [s.key, s]))
     expect(b.review.items.map((i) => [i.id, i.tag])).toEqual([['A2', undefined], ['A4.claim_3', '申诉']])
     expect(b.review.sub).toEqual({ label: '复审申诉', count: 1 })
@@ -135,7 +135,7 @@ describe('buildAiTodo', () => {
     const claim = extra.claims['A1.claim_1']
     claim.ai_equiv = { tries: 3 }
     claim.ai_differ = { tries: 3 }
-    const stage = buildAiTodo(extra as unknown as LeanData, usage).stages.find((s) => s.key === 'second')!
+    const stage = buildAiTodo(extra as unknown as LeanData, usage, undefined, { peerSecond: false }).stages.find((s) => s.key === 'second')!
     expect(stage.items.map((item) => item.id)).toEqual(['A5.claim_1'])
     expect(stage.gaveUp).toBe(1)
   })
@@ -146,7 +146,7 @@ describe('buildAiTodo', () => {
     extra.claims['A4.claim_3'].reports = [{ issue: 30, status: 'open' }, { issue: 50, status: 'closed' }]
     extra.claims['A4.claim_4'].reports = [{ issue: 20, status: 'open' }]
     extra.claims['A4.claim_4'].ai_misformal = { tries: 3 }
-    const mf = buildAiTodo(extra as unknown as LeanData, usage).stages.find((s) => s.key === 'misformal')!
+    const mf = buildAiTodo(extra as unknown as LeanData, usage, undefined, { peerSecond: false }).stages.find((s) => s.key === 'misformal')!
     expect(mf.items.map((i) => i.id)).toEqual(['A4.claim_3', 'A1.claim_2'])
     expect(mf.gaveUp).toBe(1)
   })
@@ -158,14 +158,14 @@ describe('buildAiTodo', () => {
       { id: '2501.00003', status: 'pending', issue: 7 },
       { id: '2501.00004', status: 'accepted' },
     ]
-    const p = buildAiTodo(lean, usage, props).stages.find((s) => s.key === 'screen')!
+    const p = buildAiTodo(lean, usage, props, { peerSecond: false }).stages.find((s) => s.key === 'screen')!
     expect(p.items.map((x) => x.id)).toEqual(['2501.00002', '2501.00003'])
     expect(p.gaveUp).toBe(1)
     expect(p.limit).toBe(30)
   })
 
   it('copes with no data', () => {
-    const e = buildAiTodo(null, null)
+    const e = buildAiTodo(null, null, null, { peerSecond: false })
     expect(e.total).toBe(0)
     expect(e.lanes.every((l) => l.rounds === 0 && l.minutesPerRound == null)).toBe(true)
     expect(e.cost).toBeNull()
@@ -176,13 +176,13 @@ describe('buildAiTodo', () => {
       ...laned,
       { at: '2026-12-12T01:00:00Z', lane: 'fast', seconds: 30, auth_errors: { free: 'HTTP 401: invalid key' } },
     ]
-    const b = buildAiTodo(lean, broken)
+    const b = buildAiTodo(lean, broken, undefined, { peerSecond: false })
     expect(b.authErrors).toEqual([{ provider: 'free', error: 'HTTP 401: invalid key', lane: 'fast', at: '2026-12-12T01:00:00Z' }])
     const recovered: AiUsageRow[] = [
       ...broken,
       { at: '2026-12-12T01:20:00Z', lane: 'fast', seconds: 25 },
     ]
-    expect(buildAiTodo(lean, recovered).authErrors).toEqual([])
+    expect(buildAiTodo(lean, recovered, undefined, { peerSecond: false }).authErrors).toEqual([])
   })
 
   it('estimates rounds from actual saturated throughput instead of theoretical limit', () => {
@@ -198,7 +198,7 @@ describe('buildAiTodo', () => {
       { at: '2026-12-13T08:00:00Z', lane: 'slow', seconds: 2400, limits: { second: 160, differ: 24 }, done: { second: 25 }, budget_reached: true, backlog: { second: 200, equiv: 10 } },
       { at: '2026-12-13T09:00:00Z', lane: 'slow', seconds: 2400, limits: { second: 160, differ: 24 }, done: { second: 25 }, budget_reached: true, backlog: { second: 180, equiv: 10 } },
     ]
-    const res = buildAiTodo(bigLean as unknown as LeanData, realistic)
+    const res = buildAiTodo(bigLean as unknown as LeanData, realistic, undefined, { peerSecond: false })
     const sec = res.stages.find((s) => s.key === 'second')!
     expect(sec.limit).toBe(25)
     expect(sec.rounds).toBe(Math.ceil(102 / 25))
@@ -213,7 +213,7 @@ describe('buildAiTodo', () => {
     dup.claims['A7.claim_1'] = { id: 'A7.claim_1', form: 'A7', paper: '2401.00007', user: 'frank', label: 'T1', status: 'proved', reviews: [], equiv: [], result: { issue: 7 } }
     dup.claims['A7.claim_2'] = { id: 'A7.claim_2', form: 'A7', paper: '2401.00007', user: 'frank', label: 'T2', status: 'refuted', reviews: [], equiv: [], result: { issue: 7 } }
     dup.claims['A7.claim_3'] = { id: 'A7.claim_3', form: 'A7', paper: '2401.00007', user: 'frank', label: 'T3', status: 'disputed', reviews: [] }
-    const res = buildAiTodo(dup as unknown as LeanData, usage)
+    const res = buildAiTodo(dup as unknown as LeanData, usage, undefined, { peerSecond: false })
     const secIds = res.stages.find((s) => s.key === 'second')!.items.map((x) => x.id)
     expect(secIds).toContain('A6.claim_1')     // 干净新版进 second
     expect(secIds).not.toContain('A5.claim_1') // 被覆盖旧版不进 second
@@ -223,5 +223,31 @@ describe('buildAiTodo', () => {
 
   it('formats Beijing time', () => {
     expect(bjTime('2026-12-11T17:08:25Z')).toBe('12-12 01:08')
+  })
+})
+
+describe('peer second mode (交一份审一份)', () => {
+  it('drops hunts, leaves seconds without a version to participants, and waits 48h before judging a participant second', () => {
+    const now = Date.parse('2026-12-15T12:00:00Z')
+    const data = {
+      forms: {
+        A1: { id: 'A1', paper: '1', user: 'alice' },
+        A1s1: { id: 'A1s1', paper: '1', user: 'bob', second_of: 'A1.claim_1', at: '2026-12-15T00:00:00Z' },
+        A2: { id: 'A2', paper: '2', user: 'carol' },
+      },
+      claims: {
+        'A1.claim_1': { id: 'A1.claim_1', form: 'A1', paper: '1', user: 'alice', status: 'refuted', equiv: [], ai_equiv: { tries: 3 } },
+        'A1s1.claim_1': { id: 'A1s1.claim_1', form: 'A1s1', paper: '1', user: 'bob', status: 'second', equiv: [] },
+        'A2.claim_1': { id: 'A2.claim_1', form: 'A2', paper: '2', user: 'carol', status: 'refuted', equiv: [] },
+        'A2.claim_2': { id: 'A2.claim_2', form: 'A2', paper: '2', user: 'carol', status: 'frozen', reviews: [] },
+      },
+    } as unknown as LeanData
+    const keys = (m: ReturnType<typeof buildAiTodo>) => m.lanes[1].stages.map((s) => s.key)
+    const m = buildAiTodo(data, [], null, { now })
+    expect(keys(m)).toEqual(['cover', 'main', 'second'])
+    const second = m.stages.find((s) => s.key === 'second')!
+    expect(second.items).toEqual([])   // A2 等参与者写第二版；A1 的第二版还在 48 小时宽限期内
+    const later = buildAiTodo(data, [], null, { now: now + 48 * 3600e3 }).stages.find((s) => s.key === 'second')!
+    expect(later.items.map((i) => [i.id, i.tag])).toEqual([['A1.claim_1', '判两版不同']])
   })
 })

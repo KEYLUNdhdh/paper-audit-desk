@@ -21,7 +21,8 @@ const credits: LeanCredit[] = [
 
 describe('score rules', () => {
   it('lists the unified rules first and keeps the historical kinds', () => {
-    expect(SCORE_KINDS.slice(0, 5).map((k) => k.kind)).toEqual(['audit', 'main', 'problem', 'problem_misprint', 'correct'])
+    expect(SCORE_KINDS.slice(0, 6).map((k) => k.kind)).toEqual(['audit', 'main', 'problem', 'problem_misprint', 'peer', 'correct'])
+    expect(SCORE_KINDS.find((k) => k.kind === 'peer')).toMatchObject({ label: '复核', unit: '篇', base: 10 })
     expect(SCORE_KINDS.find((k) => k.kind === 'problem')).toMatchObject({ label: '找到问题', unit: '篇', base: 30 })
     expect(SCORE_KINDS.find((k) => k.kind === 'audit')).toMatchObject({ label: '审完一篇', unit: '篇', base: 20 })
     // 指出形式化写错 2026-12-13 起不计分，之前的明细作为旧分项照常显示
@@ -31,9 +32,9 @@ describe('score rules', () => {
     }
   })
 
-  it('publishes four per-paper rules, all times the fame multiplier', () => {
-    expect(SCORE_RULES).toHaveLength(4)
-    expect(SCORE_RULES.map((r) => r.points)).toEqual(['20 × 倍数', '+30 × 倍数', '+30 × 倍数', '+5 × 倍数'])
+  it('publishes five per-paper rules, all times the fame multiplier', () => {
+    expect(SCORE_RULES).toHaveLength(5)
+    expect(SCORE_RULES.map((r) => r.points)).toEqual(['20 × 倍数', '+30 × 倍数', '+30 × 倍数', '+5 × 倍数', '+10 × 倍数'])
   })
 
   it('keeps FAME_EXAMPLES consistent with bountyOf up to 50', () => {

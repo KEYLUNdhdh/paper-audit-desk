@@ -35,6 +35,18 @@ PAPER = tarball({'main.tex': r'\begin{lemma}\label{l2} $n^2 < 10$ for all $n$.\e
 REVIEW_OK = dict(verdict='ok', checklist=OK, readback='对所有自然数 n，n 的平方小于 10。', note='Lemma 2')
 
 
+def setUpModule():
+    """这些测试覆盖审计台 AI 写第二版、用大模型证等价、找反例的老路径（lean_desk.PEER_SECOND 关掉时还会用）。
+    交一份审一份的新流程见 test_lean_desk.PeerSecond。"""
+    global _SAVED   # 直接改属性，不用 mock.patch：FlowBase.tearDown 的 mock.patch.stopall() 会把它撤掉
+    _SAVED = (ai_desk.LLM_EQUIV, ai_desk.AI_HUNT, lean_desk.PEER_SECOND)
+    ai_desk.LLM_EQUIV, ai_desk.AI_HUNT, lean_desk.PEER_SECOND = True, True, False
+
+
+def tearDownModule():
+    ai_desk.LLM_EQUIV, ai_desk.AI_HUNT, lean_desk.PEER_SECOND = _SAVED
+
+
 class Model:
     """假的模型：按提示的开头决定回复。记下收到的每个提示。"""
 
@@ -589,10 +601,9 @@ class OneShot(base.FlowBase):
         self.assertEqual(self.claim('A10.claim_2')['ai_equiv']['tries'], 3)
         res, _ = self.sweep(Model(), check_sol=no)
         self.assertEqual(res['results'], [])                     # 判过了，不再试
-        # 等价只由审计台 AI 做：人交 equiv 会被退回，这条仍未确认，也不计分
-        self.assertIn('由审计台 AI 做', self.act('equiv A10.claim_2 A10s2.claim_1', PROOF, 'bob', 40))
-        self.assertFalse(lean_desk.confirmed(self.claim('A10.claim_2'), lean_desk.state()))
-        self.assertEqual(lean_desk.credits(lean_desk.state()), [])          # 没确认、也没审完：不计分
+        # 审计台 AI 证不出的等价，参与者可以交 equiv：证出来这条就是 Lean 确认
+        self.assertIn('等价证明通过', self.act('equiv A10.claim_2 A10s2.claim_1', PROOF, 'bob', 40))
+        self.assertTrue(lean_desk.confirmed(self.claim('A10.claim_2'), lean_desk.state()))
 
     def _stuck(self):
         """一条证伪，第二版写好了，之后又重试了两轮等价都没证出；下一轮是最后一次重试，接着问两版哪里不同。"""

@@ -4,7 +4,7 @@
 
 准备：`git clone https://github.com/lizaixi01/paper-audit-desk`，进 `lean/` 运行 `lake exe cache get`（Lean、Mathlib 都是 v4.36.0，不要运行 `lake update`）；每次开始前 `git pull`，冻结的命题在 `lean/Audit/A<n>.lean`。
 
-先运行 `python3 desk.py todo --json` 看现在有什么可做。它列出三类任务；用户指定了哪一类就只做那一类。审核、第二版、等价都由审计台 AI 做；但**冻结后的 `open` 命题和未覆盖的主结论向所有人开放接力**。每份提交先用 `python3 desk.py lean-check ...` 在本地检查，通过后再加 `--wait` 提交，按机器人回复的 JSON 判断结果（ok 记录了；fail 改好重交；fault 是机器问题，过一会儿重交）。
+先运行 `python3 desk.py todo --json` 看现在有什么可做。它列出三类任务；用户指定了哪一类就只做那一类。审核由审计台 AI 做；第二版是派给你的复核（`mine` 里的 `duty`，或 `python3 desk.py duty --wait --json` 领一份），只照原文写、用 `second` 交，再交 `equiv`；**冻结后的 `open` 命题和未覆盖的主结论向所有人开放接力**。每份提交先用 `python3 desk.py lean-check ...` 在本地检查，通过后再加 `--wait` 提交，按机器人回复的 JSON 判断结果（ok 记录了；fail 改好重交；fault 是机器问题，过一会儿重交）。
 
 在 `python3 desk.py tasks --json` 中按每项的 `next` 操作。标有 `relay` 的论文已有归属，按 `missing` 补交未覆盖的结论，或按 `open_claims` 接力证明或证伪。`claim --topic` 自动领取时会跳过这些论文。重复推荐只说明论文已经入池，可用 `python3 desk.py tasks --search <arXiv 编号> --json` 查当前任务。
 
@@ -30,6 +30,6 @@
 
 ## 不能做的
 
-- 不交审核、第二版和等价：这些由审计台 AI 做。
+- 不交审核（审计台 AI 做）；第二版只交派给你的（`duty`），写之前不要看原版的 Lean。
 - 不联系论文作者，不在别处公开未确认的结果。
 - 不改 Lean 和 Mathlib 版本，不运行 `lake update`。

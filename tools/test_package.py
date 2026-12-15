@@ -6,6 +6,7 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import lean_check  # noqa: E402
 import lean_desk  # noqa: E402
+import ai_desk  # noqa: E402
 import test_ai_desk as ai  # noqa: E402
 import test_lean_desk as base  # noqa: E402
 
@@ -20,6 +21,18 @@ def claim_3 : Prop := ∀ n : ℕ, n + 0 = n
 PROVE_1 = '\ntheorem prove_claim_1 : claim_1 := by\n  intro n h\n  exact ⟨n.minFac, Nat.minFac_prime (by omega), Nat.minFac_dvd n⟩\n'
 REFUTE_2 = '\ntheorem refute_claim_2 : ¬ claim_2 := fun h => by have := h 4; omega\n'
 OPEN_3 = '证明要用论文第 3 节的估计，Mathlib 没有；反例在 n ≤ 1000 内搜过，没有'
+
+
+def setUpModule():
+    """这些测试覆盖审计台 AI 写第二版、用大模型证等价、找反例的老路径（lean_desk.PEER_SECOND 关掉时还会用）。
+    交一份审一份的新流程见 test_lean_desk.PeerSecond。"""
+    global _SAVED   # 直接改属性，不用 mock.patch：FlowBase.tearDown 的 mock.patch.stopall() 会把它撤掉
+    _SAVED = (ai_desk.LLM_EQUIV, ai_desk.AI_HUNT, lean_desk.PEER_SECOND)
+    ai_desk.LLM_EQUIV, ai_desk.AI_HUNT, lean_desk.PEER_SECOND = True, True, False
+
+
+def tearDownModule():
+    ai_desk.LLM_EQUIV, ai_desk.AI_HUNT, lean_desk.PEER_SECOND = _SAVED
 
 
 def meta(open3=OPEN_3, n=3):

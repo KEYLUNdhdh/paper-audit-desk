@@ -6,6 +6,9 @@ issue 标题                                  做什么
   prove A<n>.claim_k / refute A<n>.claim_k  对冻结的命题交 Lean 证明或证伪（theorem solution），最先通过的算数
   equiv A<n>.claim_k A<m>.claim_j           证明两份独立形式化等价（theorem solution : … ↔ …）
   misformal A<n>.claim_k                    报告命题形式化写错了（审计台 AI 复核，判不一致就作废；维护者也可 /retire）
+  duty                                      领一份复核（交一份审一份）：派给你别人论文里要第二版的命题
+  second A<n>.claim_k                       交派给你的复核：只看原文盲写一版（def claim_1 : Prop），存成 A<n>s<k>
+  equiv A<n>.claim_k A<n>s<k>.claim_1       证明两份独立形式化等价（谁都能交；第二版证出等价，第二版的作者拿复核分）
 维护者在全部跳过的 formalise issue 下评论 /unformalisable（确认移出待领池）、/freeze claim_k（推翻 AI 的 problem，冻结这条）；
 在上述 issue 下评论：/retire（作废这条命题）、/misprint、/minor 或 /substantive（给证伪定性：笔误 / 轻微 / 实质性；机器人同时查 arXiv 最新版，没有新版本就记为 L2、进展示厅）、
 /checked（有新版本时，维护者核对新版没改这条后手工补上）。
@@ -27,7 +30,15 @@ import lean_check  # noqa: E402
 
 STATE = 'lean.json'
 PACKAGE = True   # 审计包规则：支持先交纯陈述过审冻结，再用 solve A<n> 批量补证明/反例（也可在 formalise 时顺手附带）；逐条审核冻结
-AI_USER = 'desk-ai'   # 审计台自己运行的 AI（tools/ai_desk.py）：审核、盲写第二版；不计分
+AI_USER = 'desk-ai'   # 审计台自己运行的 AI（tools/ai_desk.py）：审核、裁判；不计分
+# 交一份审一份（2026-12-15）：第二版由派来的参与者盲写，审计台 AI 不再写第二版、不再用大模型证等价，
+# 它的 token 只花在有争议的地方（两版对不上时当裁判、misformal、证伪的自动关卡）。
+PEER_SECOND = True
+DUTIES = 'duties.json'   # 派出去的复核：{原版命题: {user, at, issue, paper}}
+DUTY_HOURS = 24          # 派的活多久没交收回，再派给别人
+DUTY_BATCH = 3           # 一次派几条（同一篇论文的，读一篇原文就能做完）
+DUTY_MAX = 9             # 每人手里最多几条没交的复核
+PEER_GRACE_HOURS = 48    # 第二版交上来后留给参与者证等价的时间；过了还没证出，才交审计台 AI 裁判
 CHECKLIST = {
     'quantifiers': '量词的顺序和范围与原文一致；原文说对所有 n，不能只在几个 n 上检查',
     'bounds': '严格 / 非严格不等号、边界与原文一致',
@@ -50,9 +61,11 @@ TITLES = [
     ('misformal', re.compile(rf'^misformal\s+{CLAIM}\s*$')),
     ('appeal', re.compile(rf'^appeal\s+{CLAIM}\s*$')),
     ('stuck', re.compile(rf'^stuck\s+{CLAIM}\s*$')),
+    ('second', re.compile(rf'^second\s+{CLAIM}\s*$')),
+    ('duty', re.compile(r'^duty\s*$')),
 ]
 STUCK_MIN = 10   # stuck 的原因至少这么多字：要写出卡在哪
-OPEN = ('pending', 'disputed', 'frozen', 'proved', 'refuted', 'second')   # 没作废的；second = 审计台 AI 盲写的第二版，只用来证等价
+OPEN = ('pending', 'disputed', 'frozen', 'proved', 'refuted', 'second')   # 没作废的；second = 别人照原文盲写的第二版，只用来证等价
 
 
 def result_tag(kind, status, **extra):
@@ -216,6 +229,25 @@ def precheck(kind, groups, user, s, src=None):
                 if c['status'] != 'frozen':
                     return f'{cid} 现在是 {c["status"]}，只有已冻结（frozen）的命题才能提交证明或反例'
         return None
+    if kind == 'second':
+        cid = f'A{groups[0]}.{groups[1]}'
+        c = s['claims'].get(cid)
+        if not c or 's' in groups[0]:
+            return f'没有 {cid} 这条原版命题'
+        if second_id(cid) in s['forms'] and not replaceable_second(s, c):
+            return f'{cid} 已经有第二版了（{second_id(cid)}.claim_1）'
+        if ci.equivalent(c, s['claims']) or not needs_second(c, s):
+            return f'{cid} 现在不需要第二版（{c["status"]}）'
+        d = ci.load(DUTIES, {}).get(cid)   # 不用 load_duties：检查到记录之间刚好过期的，留 2 小时余量
+        if not d or d['user'].lower() != user.lower() or _hours_since(d.get('at')) >= DUTY_HOURS + 2:
+            return f'{cid} 的复核没有派给你（或者超过 {DUTY_HOURS} 小时收回了）。先运行 python3 desk.py duty --json 领一份'
+        if not peer_eligible(s, c, user):
+            return '你写过、证过或报告过这篇论文里的命题（看过原版 Lean），不能当它的复核人（第二版要独立）'
+        if src is not None and not re.search(r'\bdef\s+claim_1\b', src):
+            return '第二版里要有 def claim_1 : Prop（只写这一条命题，不要证明）'
+        if src is not None and copied_original(c, src):
+            return '第二版和原版的 Lean 一模一样（只改了名字或空白）。复核要不看原版、只照论文原文自己写'
+        return None
     goal, ids = goal_of(kind, groups)
     for i in ids:
         if i not in s['claims']:
@@ -227,10 +259,11 @@ def precheck(kind, groups, user, s, src=None):
         if c['status'] != 'frozen':
             return f'{ids[0]} 还没冻结（现在是 {c["status"]}），先要有人审核通过'
     if kind == 'equiv':
-        return '等价证明由审计台 AI 做（证伪后它会盲写第二版并证明等价，证不出会换模型重试），参与者不用交 equiv'
         d = s['claims'][ids[1]]
         if c['form'] == d['form']:
             return '两条命题来自同一份形式化，不算独立'
+        if c['user'].lower() == d['user'].lower():
+            return '两份形式化出自同一个人，不算独立（等价要证在两个人各自写的版本之间）'
         if c['paper'] != d['paper']:
             return '两条命题不是同一篇论文的'
         if c['status'] == 'retired' or d['status'] == 'retired':
@@ -265,6 +298,8 @@ def check(out):
                 res.update(lean_check.check_formalisation(it['number'], src, [c['name'] for c in meta['claims']]))
         elif kind == 'solve':
             res.update(lean_check.check_batch_solution(it['number'], f'A{groups[0]}', src))
+        elif kind == 'second':   # 和审计台 AI 以前写的第二版同一种检查：模块 Audit.A<n>s<k>，只有 claim_1
+            res.update(lean_check.check_formalisation(second_id(f'A{groups[0]}.{groups[1]}')[1:], src, ['claim_1']))
         elif kind in ('prove', 'refute', 'equiv'):
             goal, ids = goal_of(kind, groups)
             mods = sorted({f'Audit.{i.split(".")[0]}' for i in ids})
@@ -335,7 +370,7 @@ def record(out):
         reply(f'形式化通过 Lean 检查，编号 **{fid}**，共 {len(meta["claims"])} 条：{names}。\n\n'
                f'下一步全部自动：审计台 AI 审核（只看原文和 Lean）；通过的命题冻结，附带的证伪、证明同时生效；'
                f'还没附证明/反例的冻结命题，审核通过后可以用 `python3 desk.py solve {fid} proofs.lean --wait --json` 一次批量提交。'
-               f'被证伪的命题由 AI 盲写第二版并证明等价，再自动定性、核对版本、重算反例，通过后公示（进问题页）。结果回复在这里。',
+               f'证明和证伪的命题会派给另一位参与者照原文盲写第二版并证明等价；证伪的再自动定性、核对版本、重算反例，通过后公示（进问题页）。结果回复在这里。',
               'ok', id=fid, claims=[f'{fid}.{c["name"]}' for c in meta['claims']])
     elif kind == 'solve':
         fid = f'A{groups[0]}'
@@ -357,10 +392,12 @@ def record(out):
             items.append(f'`{cid}`（{c["label"]}，{"证伪" if k == "refute" else "证明"}）')
         all_ids = [f'{fid}.{cname}' for _, cname in extra]
         reply(f'批量证明/证伪通过（**{fid}**，共 {len(extra)} 条，只用标准公理）：' + '、'.join(items) + '。\n\n'
-               + ('证伪与证明的命题将由审计台 AI 自动盲写第二版、证明等价，证伪通过自动关卡后当场公示（进问题页）。'
+               + ('证伪与证明的命题会派给另一位参与者照原文盲写第二版、证明等价；证伪通过自动关卡后当场公示（进问题页）。'
                   if refuted_ids or proved_ids else ''),
               'ok', form=fid, claims=all_ids, proved=proved_ids, refuted=refuted_ids, module=f'Sub.S{n}',
               next='python3 desk.py mine --json')
+    elif kind == 'second':
+        record_second(it, f'A{groups[0]}.{groups[1]}', imports, body, agent, s)
     else:
         goal, ids = goal_of(kind, groups)
         lean_check.module_path(f'Sub.S{n}').parent.mkdir(parents=True, exist_ok=True)
@@ -376,8 +413,8 @@ def record(out):
                 reply(f'Lean 证伪通过：`{ids[0]}`（{c["label"]}）不成立，内核核对了 `solution : {goal}`，只用标准公理。\n\n'
                        + ('这条已经有独立的第二版并证明等价，是 **Lean 确认**。接着自动定性、核对版本、重算反例，通过后公示（进问题页）。'
                           if confirmed(c, s) else
-                          '要记为 **Lean 确认**，还要一份独立的第二版并证明两版等价：审计台 AI 会不看这份 Lean、只按原文盲写第二版，'
-                          '并自己尝试证明等价，结果回复在这里。之后自动定性、核对版本、重算反例，通过后公示（进问题页）。')
+                          '要记为 **Lean 确认**，还要一份独立的第二版并证明两版等价：会派给另一位参与者，不看这份 Lean、只按原文盲写第二版，'
+                          '再证明等价，结果回复在这里。之后自动定性、核对版本、重算反例，通过后公示（进问题页）。')
                        + '\n\n这只说明论文里这条结论按冻结的形式化是错的；是否属于笔误、作者本意如何，还要人工核实。',
                       'ok', claims=ids, module=f'Sub.S{n}')
             else:
@@ -388,7 +425,7 @@ def record(out):
             c['equiv'].append(dict(other=ids[1], user=it['user'], issue=n, at=now))
             d['equiv'].append(dict(other=ids[0], user=it['user'], issue=n, at=now))
             reply(f'等价证明通过：`{ids[0]}` ↔ `{ids[1]}`。' + ('两份形式化出自不同的人，算独立的双人形式化。'
-                                                             if c['user'] != d['user'] else '但两份形式化是同一个人写的，不算独立。'),
+                                                             if c['user'].lower() != d['user'].lower() else '但两份形式化是同一个人写的，不算独立。'),
                   'ok', claims=ids, module=f'Sub.S{n}', independent=c['user'] != d['user'])
     ci.save(STATE, s)
     if kind == 'formalise':   # 交了就释放领取，不用等 24 小时过期
@@ -548,6 +585,170 @@ def second_id(cid):
     return f'{fid}s{name.split("_")[1]}'
 
 
+def _hours_since(at):
+    try:
+        t0 = datetime.strptime(at, '%Y-%m-%dT%H:%M:%SZ').replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        return 1e9
+    return (datetime.now(timezone.utc) - t0).total_seconds() / 3600
+
+
+def load_duties(s=None):
+    """派出去、还没交也没过期的复核。给了 s 就顺手去掉已经不需要的（第二版有了、已等价、命题作废）。"""
+    duties = ci.load(DUTIES, {})
+    out = {}
+    for cid, d in duties.items():
+        if _hours_since(d.get('at')) >= DUTY_HOURS:
+            continue
+        if s is not None:
+            c = s['claims'].get(cid)
+            if not c or (second_id(cid) in s['forms'] and not replaceable_second(s, c)) or ci.equivalent(c, s['claims']) \
+                    or not needs_second(c, s):
+                continue
+        out[cid] = d
+    return out
+
+
+def peer_eligible(s, c, user, leases=None):
+    """能不能当这条命题的复核人：没写过、没证过、没报告过、没证过等价这篇论文里的命题（看过原版 Lean 就不算盲写），
+    不是这篇的领取人，没写坏过这条的第二版，也不是审计台 AI。"""
+    u = (user or '').lower()
+    if not u or u == AI_USER or u in [x.lower() for x in c.get('second_authors', [])]:
+        return False
+    lease = (ci.load('claims.json', {}) if leases is None else leases).get(c['paper']) or {}
+    if lease.get('status') == 'claimed' and (lease.get('user') or '').lower() == u:
+        return False
+    for f in s['forms'].values():
+        if f.get('paper') == c['paper'] and not f.get('second_of') and (f.get('user') or '').lower() == u:
+            return False
+    for x in s['claims'].values():
+        if x['paper'] != c['paper']:
+            continue
+        def own_second(cl, who):   # 第二版的作者给自己的第二版证等价，是复核流程本身，不算看过别人的
+            f = s['forms'].get((cl or {}).get('form')) or {}
+            return bool(f.get('second_of')) and (f.get('user') or '').lower() == (who or '').lower()
+        seen = [(x.get('result') or {}).get('user')] + [r.get('user') for r in x.get('reports') or []] \
+            + [e.get('user') for e in x.get('equiv') or []
+               if not (own_second(x, e.get('user')) or own_second(s['claims'].get(e.get('other')), e.get('user')))]
+        if u in [(v or '').lower() for v in seen]:
+            return False
+    return True
+
+
+def replaceable_second(s, c):
+    """审计台 AI 以前写的第二版，重写过一次还是证不出等价、两家模型也判不出哪版错（differ=unclear）：
+    交一份审一份以后换一位参与者再写一次，交上来覆盖 AI 那版。"""
+    sid = second_id(c['id'])
+    f, b = s['forms'].get(sid) or {}, s['claims'].get(f'{sid}.claim_1') or {}
+    return (PEER_SECOND and (f.get('user') or '').lower() == AI_USER and (c.get('differ') or {}).get('outcome') == 'unclear'
+            and not ci.equivalent(c, s['claims']) and not b.get('equiv'))   # 和别的命题证过等价的不动，免得 Sub 里的证明失效
+
+
+def _norm_lean(text):
+    text = re.sub(r'/-.*?-/', ' ', text, flags=re.S)
+    text = re.sub(r'--[^\n]*', ' ', text)
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def _claim_def(src, name):
+    """取出 def <name> 到下一个顶层声明之前的文字。"""
+    m = re.search(rf'(?m)^\s*(?:noncomputable\s+)?def\s+{name}\b(.*?)(?=^\s*(?:noncomputable\s+)?(?:def|theorem|lemma|abbrev|structure|inductive|instance|end|namespace|section|set_option|private|open|variable|example|attribute|#\w+)\b|\Z)',
+                  src, re.S)
+    return _norm_lean(m.group(1)) if m else None
+
+
+def copied_original(c, src):
+    """第二版的 claim_1 和原版的 claim_k 去掉注释、空白后一字不差：明显是抄的（盲写只能靠参与者自觉，这里挡最省事的抄法）。"""
+    path = lean_check.module_path(f'Audit.{c["form"]}')
+    if not path.exists():
+        return False
+    a = _claim_def(path.read_text(encoding='utf-8'), c['id'].split('.')[1])
+    b = _claim_def(src, 'claim_1')
+    return bool(a) and a == b
+
+
+def duty_pool(s, duties):
+    """等人盲写第二版的命题：证伪的先派（要它才能确认问题），同类里先证出来的先派。"""
+    xs = [c for c in active_second_claims(s) if (second_id(c['id']) not in s['forms'] or replaceable_second(s, c))
+          and c['id'] not in duties]
+    return sorted(xs, key=lambda c: (c['status'] != 'refuted', (c.get('result') or {}).get('at') or '', c['id']))
+
+
+def assign_duties(s, duties, user, issue, k=DUTY_BATCH):
+    """给 user 派最多 k 条同一篇论文的复核，原地写进 duties，返回派到的命题。手里已经有 DUTY_MAX 条就不再派。"""
+    have = sum(1 for d in duties.values() if d['user'].lower() == user.lower())
+    k = min(k, DUTY_MAX - have)
+    if k <= 0:
+        return []
+    leases = ci.load('claims.json', {})
+    pool = [c for c in duty_pool(s, duties) if peer_eligible(s, c, user, leases)]
+    if not pool:
+        return []
+    got = [c for c in pool if c['paper'] == pool[0]['paper']][:k]
+    for c in got:
+        duties[c['id']] = dict(user=user, at=ci.now(), issue=issue, paper=c['paper'])
+    return got
+
+
+def duty_text(s, got):
+    """派活的说明：只给论文、编号和原文摘录，不给原版的 Lean（要盲写）。"""
+    lines = []
+    for c in got:
+        v = (s['forms'].get(c['form']) or {}).get('version') or ''
+        quote = str(c.get('original') or '').strip().replace('\n', ' ')
+        lines.append(f'- `{c["id"]}`：https://arxiv.org/abs/{c["paper"]}{v} 的 {c["label"]}'
+                     + (f'（原作者摘的原文，只作定位，以论文为准：{quote[:300]}）' if quote else ''))
+    cmd = f'python3 desk.py second {got[0]["id"]} second.lean --wait --json'
+    return ('顺手复核一份（交一份审一份）：不看别人的 Lean，只照论文原文把下面的结论各写成一个 `def claim_1 : Prop`（不用证明），'
+            f'每条单独交：`{cmd}`。之后证明你的版本和原版等价（`python3 desk.py equiv …`，命令在交完的回复里），'
+            f'证出来就拿复核分（10 × 倍数）。{DUTY_HOURS} 小时内没交会收回派给别人，不扣分。\n\n' + '\n'.join(lines))
+
+
+def duty():
+    """duty issue：主动多领一份复核。"""
+    it = ci.issue()
+    s = state()
+    duties = load_duties(s)
+    got = assign_duties(s, duties, it['user'], it['number'])
+    if not got:
+        have = [cid for cid, d in duties.items() if d['user'].lower() == it['user'].lower()]
+        msg = (f'你手里还有 {len(have)} 条没交的复核：{"、".join(have)}，先交了再领。' if len(have) >= DUTY_MAX else
+               '现在没有能派给你的复核（要第二版的命题都派出去了，或者都是你写过、证过的论文）。过一会儿再来。')
+        reply(msg, 'rejected', errors=[msg], duties=have, next='python3 desk.py mine --json')
+        return
+    ci.save(DUTIES, duties)
+    reply(duty_text(s, got), 'ok', duties=[c['id'] for c in got],
+          next=f'python3 desk.py second {got[0]["id"]} second.lean --wait --json')
+
+
+def record_second(it, cid, imports, body, agent, s):
+    """记下参与者交的复核（第二版）：存成 Audit.A<n>s<k>，和审计台 AI 以前写的第二版同一个位置、同一种记法。"""
+    c, sid, n = s['claims'][cid], second_id(cid), it['number']
+    if sid in s['forms']:   # 覆盖审计台 AI 以前写的、判不出的第二版（replaceable_second）
+        s['claims'].pop(f'{sid}.claim_1', None)
+        for k in ('differ', 'second_redone'):   # 参与者的版本重新算：判不出时还能再派一个人写一次
+            c.pop(k, None)
+    lean_check.module_path(f'Audit.{sid}').parent.mkdir(parents=True, exist_ok=True)
+    lean_check.module_path(f'Audit.{sid}').write_text(lean_check.wrap(f'Audit.{sid}', imports, body), encoding='utf-8')
+    f = s['forms'][c['form']]
+    s['forms'][sid] = dict(id=sid, paper=c['paper'], user=it['user'], issue=n, at=ci.now(), version=f.get('version'),
+                           skipped=[], second_of=cid, agent=agent)
+    b = f'{sid}.claim_1'
+    s['claims'][b] = dict(id=b, form=sid, paper=c['paper'], user=it['user'], label=c['label'], original='', plain='',
+                          status='second', reviews=[], equiv=[], reports=[], result=None)
+    for k in ('ai_equiv', 'ai_differ'):
+        c.pop(k, None)
+    duties = ci.load(DUTIES, {})
+    if duties.pop(cid, None) is not None:
+        ci.save(DUTIES, duties)
+    cmd = f'python3 desk.py equiv {cid} {b} equiv.lean --wait --json'
+    reply(f'复核收到，第二版编号 **{b}**（{c["label"]}）。\n\n'
+          f'下一步：证明你的版本和原版等价（`theorem solution : Audit.{cid} ↔ Audit.{b}`），交 `{cmd}`。'
+          f'等价证出来，这条就是两个人独立形式化、Lean 核对一致，你拿复核分。'
+          f'{PEER_GRACE_HOURS} 小时内没人证出等价，审计台 AI 会对照原文判是哪一版读错了。', 'ok',
+          claims=[b], of=cid, next=cmd)
+
+
 def progress(issue, cid, text):
     """不需要提交者做什么的进度（第二版、等价）：不发评论（每条一封邮件），由 tools/issue_notes.py 写进 issue 正文里
     一块按命题编号覆盖的进度区，改正文不发通知。返回 (issue 号, 回复, 命题编号)。"""
@@ -571,6 +772,10 @@ def add_ai_equiv(s, c, sid, e, write, last):
         notes.append(progress(c['result']['issue'], c['id'], f'审计台 AI 没看 `{c["id"]}` 的 Lean，按原文盲写了第二版 `{b}`，并证明了两版等价'
                               f'（内核核对）。' + ('这条的证明现在生效（算进「审完一篇」，是主定理的另加分）。' if c['status'] == 'proved'
                                                  else '这条现在是 Lean 确认，接着自动定性、核对版本、重算反例。')))
+    elif last and PEER_SECOND and (s['forms'].get(sid) or {}).get('user', '').lower() != AI_USER:
+        notes.append(progress(c['result']['issue'], c['id'], f'不调模型的自动等价没证出 `{c["id"]}` 和第二版 `{b}` 等价。'
+                              f'等第二版的作者或其他人交 `equiv {c["id"]} {b}`；{PEER_GRACE_HOURS} 小时内没人证出，'
+                              '审计台 AI 会对照原文判是哪一版读错了。'))
     elif last:
         notes.append(progress(c['result']['issue'], c['id'], f'审计台 AI 换了模型、每次从头开始又试了几轮，还是没证出 `{c["id"]}` 和第二版 `{b}` 等价。'
                               + ('这条的证明不计分：多半是命题比原文弱（少了条件、换成了特例），或者某一版读错了原文。'
@@ -580,8 +785,11 @@ def add_ai_equiv(s, c, sid, e, write, last):
 
 
 def redo_second(s, c, write):
-    """删掉审计台 AI 写的第二版，之后的巡检重新盲写一次（每条只重写一次，记在 second_redone）。"""
+    """删掉第二版，重新盲写一次（每条只重写一次，记在 second_redone）。交一份审一份时重新派给另一个参与者。"""
     sid = second_id(c['id'])
+    author = (s['forms'].get(sid) or {}).get('user')
+    if author and author.lower() != AI_USER:   # 写坏过的人不再派同一条
+        c.setdefault('second_authors', []).append(author)
     if write:
         path = lean_check.module_path(f'Audit.{sid}')
         if path.exists():
@@ -600,12 +808,12 @@ def redo_unclear(s, write=False):
     for c in active_second_claims(s):   # 被新版覆盖的旧提交不会再写第二版：不动，免得删了却不重写
         d = c.get('differ') or {}
         sid = second_id(c['id'])
-        if d.get('outcome') != 'unclear' or c.get('second_redone') or c.get('equiv') or sid not in s['forms']:
+        if d.get('outcome') != 'unclear' or c.get('second_redone') or ci.equivalent(c, s['claims']) or sid not in s['forms']:
             continue
         issue = (c.get('result') or {}).get('issue') or s['forms'][c['form']].get('issue')
         redo_second(s, c, write)
         notes.append(progress(issue, c['id'], f'审计台 AI 写的第二版 `{sid}.claim_1` 和 `{c["id"]}` 一直证不出等价，两家模型对照原文也没有一致地指出是哪一版读错了。'
-                                             '已删掉第二版，之后的巡检会重新盲写一次。'))
+                                             '已删掉第二版，' + ('会重新派给一位参与者盲写。' if PEER_SECOND else '之后的巡检会重新盲写一次。')))
     return notes
 
 
@@ -618,7 +826,7 @@ def apply_differ(s, c, v, n, write):
     if v.get('error'):
         info['error'] = str(v['error'])[:300]
         return notes
-    if c.get('equiv') or c.get('differ') or sid not in s['forms']:
+    if ci.equivalent(c, s['claims']) or c.get('differ') or sid not in s['forms']:
         return notes
     vs = v.get('verdicts') or []
     agree = len(vs) >= 2 and not any(x.get('equivalent') for x in vs)
@@ -631,19 +839,20 @@ def apply_differ(s, c, v, n, write):
     if outcome == 'unclear' and not c.get('second_redone'):
         # 第二版读错了、意见不一、说不清：都先重写一次第二版（以前只有两家都说第二版错才重写，说不清的一直停着没人看）
         redo_second(s, c, write)
-        notes.append(progress(issue, c['id'], f'审计台 AI 写的第二版 `{b}` 和 `{c["id"]}` 一直证不出等价。两家模型分别对照原文，{why}'
-                                             + (f'（{gist[:400]}）' if gist else '') + '。已删掉第二版，之后的巡检会重新盲写一次。'))
+        notes.append(progress(issue, c['id'], f'第二版 `{b}` 和 `{c["id"]}` 一直证不出等价。两家模型分别对照原文，{why}'
+                                             + (f'（{gist[:400]}）' if gist else '') + '。已删掉第二版，'
+                                             + ('会重新派给另一个人盲写。' if PEER_SECOND else '之后的巡检会重新盲写一次。')))
         return notes
     c['differ'] = dict(outcome=outcome, verdicts=vs, at=ci.now())
     if outcome == 'original':
-        notes.append((issue, f'`{c["id"]}` 和审计台 AI 盲写的第二版 `{b}` 证不出等价。两家模型分别对照原文，'
+        notes.append((issue, f'`{c["id"]}` 和独立盲写的第二版 `{b}` 证不出等价。两家模型分别对照原文，'
                              f'都认为是原来的形式化和原文不符：{gist[:600]}\n\n这条的' +
                       ('证伪不会被确认，不进问题页，也不计分。' if c['status'] == 'refuted' else '证明不计分。') +
                       '觉得模型判错了，可以开 `misformal` 说明；同意的话照原文改好后重新 `formalise` 这篇论文。' +
                       result_tag('ai-differ', 'original', claims={c['id']: c['status']}, why={c['id']: gist[:500]},
                                  next='python3 desk.py mine --json', message='照 why 改好后重新 formalise')))
     else:
-        notes.append(progress(issue, c['id'], f'`{c["id"]}` 和审计台 AI 重写过的第二版 `{b}` 还是证不出等价。两家模型对照原文，{why}'
+        notes.append(progress(issue, c['id'], f'`{c["id"]}` 和重写过的第二版 `{b}` 还是证不出等价。两家模型对照原文，{why}'
                                              + (f'（{gist[:400]}）' if gist else '') + '。这条停在「未确认」，等人来看。'))
     return notes
 
@@ -792,7 +1001,7 @@ def apply_ai(s, v, write=False):
             if eq_n > 0 and not eq_obj.get('ok') and eq_obj.get('early_differ'):
                 info['tries'] = max(info['tries'], 3)   # 强模型轮次失败且结构明显不等价：提前进双模型 differ，省掉第 3 轮空转
             info['errors'] = eq_errs   # 留着给人看卡在哪
-            if v.get('error') or not needs_second(c, s) or sid not in s['forms'] or c.get('equiv'):
+            if v.get('error') or not needs_second(c, s) or sid not in s['forms'] or ci.equivalent(c, s['claims']):
                 return notes
             notes += add_ai_equiv(s, c, sid, eq_obj, write, last=info['tries'] >= 3)
             return notes
@@ -1165,7 +1374,7 @@ def active_second_claims(s):
                 latest_refuted.add((str(f.get('user') or '').lower(), f['paper'], str(c.get('label') or '').strip().lower()))
     out = []
     for c in s['claims'].values():
-        if not needs_second(c, s) or c.get('equiv'):
+        if not needs_second(c, s) or ci.equivalent(c, s['claims']):
             continue
         if c['status'] == 'proved':
             if c['form'] in sup or c['form'] in dirty:
@@ -1236,7 +1445,8 @@ def revive_stale(s, limit=3):
     for c in active_sec:
         sid = second_id(c['id'])
         if sid not in forms:
-            _revive_rec(c.get('ai_second'), 'second', allow_escalate=True)
+            if not PEER_SECOND:   # 交一份审一份：第二版由参与者交，不复活 AI 写第二版
+                _revive_rec(c.get('ai_second'), 'second', allow_escalate=True)
         else:
             # equiv 只复活误扣满次数的临时/时长上限项；真实证不出的保留进 differ
             _revive_rec(c.get('ai_equiv'), 'equiv', allow_escalate=False)
@@ -1283,7 +1493,7 @@ def _ai_backlog(s):
     active_sec = active_second_claims(s)
     second = sum(
         1 for c in active_sec
-        if second_id(c['id']) not in forms and _ai_retryable(c.get('ai_second'))
+        if second_id(c['id']) not in forms and _ai_retryable(c.get('ai_second')) and not PEER_SECOND
     )
     equiv = sum(
         1 for c in active_sec
@@ -1393,7 +1603,7 @@ def appeal():
 
 def stuck():
     """形式化者试过、证不出也找不到反例（例如缺 Mathlib 的某条定理）：给冻结的命题记下卡在哪（写进 open，和 formalise 时写的 open 是一回事）。
-    这不是审计结论，不计分，也不挡别人：审计台 AI 照样找反例，形式化者以后证出来照常 prove / refute。
+    这不是审计结论，不计分，也不挡别人：其他人照样可以接力，形式化者以后证出来照常 prove / refute。
     只是让 mine 不再把它列进待办，参与者的 Agent 就不会一遍遍重试同一条做不了的题。再交一次覆盖原因。"""
     it = ci.issue()
     kind, groups = parse_title(it['title'])
@@ -1415,7 +1625,7 @@ def stuck():
     c['open'] = why_text[:2000]
     c['stuck'] = dict(user=it['user'], issue=it['number'], at=ci.now(), agent=agents.agent_of(it['body']))
     ci.save(STATE, s)
-    reply(f'已记下 `{cid}` 证不出的原因。`mine` 不再把它列进待办；其他人或审计台 AI 可以继续接力证明或找反例，'
+    reply(f'已记下 `{cid}` 证不出的原因。`mine` 不再把它列进待办；其他人可以继续接力证明或找反例，'
           f'你以后证出来或找到反例，照常 `prove` / `refute {cid}`。', 'ok', claims=[cid])
 
 
@@ -1694,6 +1904,15 @@ def credits(s, mult=lambda paper: 1):
         # 一篇论文只算一次「找到错」：有实质性的就不再算笔误；轻微问题（不影响主定理）按笔误那档算
         kind = 'problem' if substantive_settled(c) else 'problem_misprint'
         award(kind, c, round(P[kind] * m), r)
+    # 复核（交一份审一份）：派来盲写的第二版和原版证出等价，第二版的作者每篇论文记一次
+    for f in s['forms'].values():
+        if not f.get('second_of') or ai(f.get('user')):
+            continue
+        b, orig = s['claims'].get(f'{f["id"]}.claim_1'), s['claims'].get(f['second_of'])
+        if b and orig and orig['status'] != 'retired' and any(e['other'] == orig['id'] for e in b.get('equiv', [])):
+            m = mult(f['paper'])
+            once(once_rows, tagged(dict(user=f['user'], kind='peer', paper=f['paper'], ref=b['id'], mult=m,
+                                        points=max(1, round(P['peer'] * m))), f))
     # 同一篇论文找到实质性问题后，笔误不再另算
     found = {(r['user'].lower(), r['paper']) for r in once_rows.values() if r['kind'] == 'problem'}
     out = [r for r in once_rows.values() if not (r['kind'] == 'problem_misprint' and (r['user'].lower(), r['paper']) in found)]
@@ -1709,10 +1928,10 @@ PROGRESS_KINDS = {
     'disputed': (1, 'todo', 'AI 审核没通过，要按意见改好重交'),
     'appealing': (1, 'wait', '申请了复审，等 AI 回复'),
     'frozen': (2, 'todo', '写法通过了，下一步：证明它成立，或找反例推翻它'),
-    'stuck': (2, 'wait', '证不出来，已交给其他人和 AI 接力'),
+    'stuck': (2, 'wait', '证不出来，已交给其他人接力'),
     'misformal_suspected': (3, 'todo', 'AI 认为 Lean 写法和原文意思不一样，要重写'),
-    'proved_wait': (3, 'wait', '已经证明成立，等独立的第二版核对后计分'),
-    'refuted_wait': (3, 'wait', '找到了反例，等独立的第二版核对'),
+    'proved_wait': (3, 'wait', '已经证明成立，等另一位参与者独立写第二版、证出等价后计分'),
+    'refuted_wait': (3, 'wait', '找到了反例，等另一位参与者独立写第二版、证出等价'),
     'confirmed_wait': (3, 'wait', '第二版核对通过，已先记基础分，等最后的自动检查定性'),
     'reported': (3, 'wait', '有人提了异议，等 AI 复核'),
     'proved': (4, 'good', '证明成立'),
@@ -1721,7 +1940,7 @@ PROGRESS_KINDS = {
     'confirmed': (4, 'neutral', '找到反例，但没进公示（新版论文已改正，或没过自动检查）'),
     'done': (4, 'neutral', '已结束'),
 }
-PROGRESS_SKIP = ('retired', 'second', 'superseded')   # 作废的、被自己新版取代的旧版打回、审计台 AI 的第二版不算进个人进度
+PROGRESS_SKIP = ('retired', 'second', 'superseded')   # 作废的、被自己新版取代的旧版打回、第二版不算进个人进度
 
 
 def progress_kind(row, bucket):
@@ -1835,7 +2054,7 @@ if __name__ == '__main__':
         except OSError as e:   # 读 Gist 或附件时网络出错、被 GitHub 限流（urllib 的错误都是 OSError）：回复提交者，不要整个 job 崩掉没人回
             reply(f'读取提交内容时网络出错（{str(e)[:200]}），不算你的问题，也不扣分。过一会儿重新开同样的 issue。',
                   'fault', errors=[f'读取提交出错：{str(e)[:200]}'])
-    elif cmd in ('review', 'misformal', 'appeal', 'stuck', 'maintain'):
+    elif cmd in ('review', 'misformal', 'appeal', 'stuck', 'maintain', 'duty'):
         globals()[cmd]()
     elif cmd == 'ai_record':
         ai_record(sys.argv[2])

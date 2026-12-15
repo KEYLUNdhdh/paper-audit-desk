@@ -46,17 +46,18 @@ STATUS_ZH = {
     'refuted': '已被推翻：有 Lean 反例，按这份 Lean 写法这条结论不成立；'
                '还要有独立的第二版证明两版等价，并通过自动关卡（定性、核对版本、重算），才算 Lean 确认的问题',
     'retired': '已作废，不再算数',
-    'second': '审计台 AI 照原文盲写的第二版，只用来和原版对照',
+    'second': '别人照原文盲写的第二版，只用来和原版对照',
 }
 MAX_ADDS_PER_DAY = 100  # 每人每天（UTC）最多推荐几篇：只防脚本失控刷满待审区，正常推荐碰不到
 # Lean 分（L2，见 AUDIT_STANDARD.md 和 docs/LEAN_PROCESS.md）：比线索分严格，按件计。明细在 data/lean_credits.json。
 LEAN_POINTS = dict(
     # 统一积分（2026-12-12）：按篇给分，每项都乘知名度倍数（ci.fame）；每人每篇论文每项只算一次。
-    # 人只做领取、形式化、提交；审核、第二版、等价是审计台 AI 做的，不计分。全部历史按这套规则重算。
+    # 全部历史按这套规则重算。2026-12-15 起第二版交给参与者（交一份审一份），加一项复核分。
     audit=20,           # 审完一篇论文：覆盖全部结论（审计台 AI 清点），没证完的（open）不超过三分之一，其余都证明或证伪
     main=30,            # 证出论文的主定理（审计台 AI 指出哪条是主定理；证明要过第二版等价）
-    problem=30,         # 找到论文的错：自己写的命题被确认有问题（冻结 + 自己的 Lean 反例 + 审计台 AI 盲写的第二版证明等价）
+    problem=30,         # 找到论文的错：自己写的命题被确认有问题（冻结 + 自己的 Lean 反例 + 别人盲写的第二版证明等价）
     problem_misprint=5, # 找到错的基础档：Lean 确认后、定性之前先记这档；判为笔误或轻微就停在这档，判为实质性补到 problem（只升不降）
+    peer=10,            # 复核：派给你的命题照原文盲写第二版，并和原版证出等价（每人每篇一次）
 )
 # 指出别人的形式化写错了（misformal 被采纳、命题作废）：核对形式化交给审计台 AI 的审核、第二版和等价，2026-12-13 起不再计分。
 # 之前的报告（以报告时间为准，北京时间 2026-12-13 零点以前）保留旧分，显示为「指出形式化写错（旧）」；报告照收，只是不加分。
@@ -859,11 +860,23 @@ def claim():
                  '形式化时务必把它们写进去（照原文写，不要为了能证伪而改写；确实没法忠实写出的放进 skipped 并说明原因），'
                  'label 用论文里的编号：\n\n' + '\n'.join(f'- {l}' for l in labels) + '\n\n')
     until = later(LEASE_HOURS / 24)
+    duty_ids, duty_note = [], ''
+    try:   # 交一份审一份：领论文时顺手派一份别人论文的复核（派不到就算了，不影响领取）
+        import lean_desk
+        if lean_desk.PEER_SECOND:
+            duties = lean_desk.load_duties(lean)
+            got = lean_desk.assign_duties(lean, duties, it['user'], it['number'])
+            if got:
+                save(lean_desk.DUTIES, duties)
+                duty_ids, duty_note = [c['id'] for c in got], '\n\n' + lean_desk.duty_text(lean, got)
+    except Exception as e:  # noqa: BLE001
+        print(f'派复核失败：{e!r}', file=sys.stderr)
     say(tag(f'已领取 `{pid}`，有效期 {LEASE_HOURS} 小时（到 {until[:16]} UTC）。'
         f'领取期间只有你能形式化这篇；交了形式化之后，这篇一直归你。\n\n'
         f'论文：https://arxiv.org/abs/{pid}{version or ""}' + (f'（照这一版 {version} 形式化，版本由审计台记下，meta.json 不用写）' if version else '') + f'\n\n{extra}'
         f'做法：`python3 desk.py prompt {pid}` 拿 Lean 形式化提示词，写好后 '
-        f'`python3 desk.py formalise {pid} meta.json claims.lean --wait` 提交（规则见 docs/LEAN_PROCESS.md）。', 'ok', paper=pid, until=until, version=version,
+        f'`python3 desk.py formalise {pid} meta.json claims.lean --wait` 提交（规则见 docs/LEAN_PROCESS.md）。' + duty_note,
+            'ok', paper=pid, until=until, version=version, duties=duty_ids,
             next=f'python3 desk.py prompt {pid} --json',
             message=f'形式化后运行 python3 desk.py formalise {pid} meta.json claims.lean --wait --json'), quiet=True)
 
@@ -1082,6 +1095,9 @@ def expire():
         del claims[k]
     gone += release_formalised(claims, load('lean.json', {}))  # 兜底：交了形式化但当时没释放的
     save('claims.json', claims)
+    import lean_desk
+    if os.path.exists(os.path.join(DATA, lean_desk.DUTIES)):   # 过期、已经交了的复核收回，再派给别人
+        save(lean_desk.DUTIES, lean_desk.load_duties(lean_desk.state()))
     try:  # 顺手给新推荐、还没取到引用数的论文补上（取不到就下次再试）
         import citations
         citations.main()

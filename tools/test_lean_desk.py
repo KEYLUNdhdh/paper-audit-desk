@@ -73,7 +73,7 @@ class FlowBase(unittest.TestCase):
                 return '\n'.join(lines)
             if cmd:
                 getattr(lean_desk, cmd)()
-            elif kind in ('formalise', 'prove', 'refute', 'solve', 'equiv'):
+            elif kind in ('formalise', 'prove', 'refute', 'solve', 'equiv', 'second'):
                 lean_desk.check(self.out)
                 lean_desk.record(self.out)
             else:
@@ -107,13 +107,13 @@ class Flow(FlowBase):
         self.assertIn('没有通过 Lean 检查', self.act('refute A10.claim_2', '```lean\nimport Mathlib\n```', 'alice', 14))
         self.ok = True
         msg = self.act('refute A10.claim_2', '```lean\nimport Mathlib\ntheorem solution : True := trivial\n```', 'alice', 15)
-        self.assertIn('审计台 AI 会不看这份 Lean', msg)
+        self.assertIn('不看这份 Lean', msg)
         self.assertIn('已经被证伪', self.act('refute A10.claim_2', '```lean\nimport Mathlib\n```', 'alice', 16))
         s = lean_desk.state()
         self.assertFalse(lean_desk.confirmed(self.claim('A10.claim_2'), s))
-        # 全篇已覆盖且无待接力 open 命题：别人不能再形式化，也不能交等价证明
+        # 全篇已覆盖且无待接力 open 命题：别人不能再形式化；同一份形式化里的两条不能证等价
         self.assertIn('已经由 `alice`', self.act('formalise 2501.00001', FORM, 'erin', 19))
-        self.assertIn('由审计台 AI 做', self.act('equiv A10.claim_2 A10.claim_1', '```lean\nimport Mathlib\n```', 'frank', 21))
+        self.assertIn('同一份形式化', self.act('equiv A10.claim_2 A10.claim_1', '```lean\nimport Mathlib\n```', 'frank', 21))
         # 审计台 AI 盲写第二版并证明等价 → Lean 确认
         s = lean_desk.state()
         s['forms']['A10s2'] = dict(id='A10s2', paper='2501.00001', user=lean_desk.AI_USER, issue=10, version='v1', skipped=[], second_of='A10.claim_2')
@@ -360,7 +360,7 @@ class Flow(FlowBase):
 
     def test_equiv_rules(self):
         self.act('formalise 2501.00001', FORM, 'alice', 10)
-        self.assertIn('由审计台 AI 做', self.act('equiv A10.claim_1 A10.claim_2', '```lean\nimport Mathlib\n```', 'b', 11))
+        self.assertIn('同一份形式化', self.act('equiv A10.claim_1 A10.claim_2', '```lean\nimport Mathlib\n```', 'b', 11))
         env = dict(ISSUE_TITLE='review A10', ISSUE_BODY='', ISSUE_USER='b', ISSUE_NUMBER='12', COMMENT='')
         with mock.patch.dict(os.environ, env):
             lean_desk.review()
@@ -799,3 +799,137 @@ class Notify(unittest.TestCase):
         self.assertEqual(lean_desk.notify(s), [])     # 同一次判定只通知一次
         s['claims']['A1.claim_1']['reviews'].append(dict(user='zhang', issue=30, verdict='problem', note='y', at='t2'))
         self.assertEqual(len(lean_desk.notify(s)), 1)  # 新的判定再通知
+
+
+SECOND = '```lean\nimport Mathlib\n\ndef claim_1 : Prop := ∀ m : ℕ, m * m < 10\n```'
+COPIED = '```lean\nimport Mathlib\n\n-- 照抄\ndef claim_1 : Prop :=\n  ∀ n : ℕ, n ^ 2 < 10\n```'
+PROOF = '```lean\nimport Mathlib\ntheorem solution : True := trivial\n```'
+
+
+class PeerSecond(FlowBase):
+    """交一份审一份：第二版派给别的参与者盲写，等价由参与者证，审计台 AI 不再写第二版。"""
+
+    def refuted(self):
+        """alice 交形式化，AI 审核冻结，alice 证伪 claim_2：这条要第二版。"""
+        self.act('formalise 2501.00001', FORM, 'alice', 10)
+        self.act('review A10', review_body(claim_1=dict(OK_REVIEW), claim_2=dict(OK_REVIEW)), 'x', 11)
+        self.act('refute A10.claim_2', PROOF, 'alice', 12)
+        self.assertEqual(self.claim('A10.claim_2')['status'], 'refuted')
+
+    def test_duty_second_equiv_and_peer_credit(self):
+        self.refuted()
+        # 自己的论文不派给自己
+        self.assertIn('没有能派给你的复核', self.act('duty', '', 'alice', 20, cmd='duty'))
+        msg = self.act('duty', '', 'bob', 21, cmd='duty')
+        self.assertIn('A10.claim_2', msg)
+        self.assertNotIn('∀ n', msg)   # 只给原文和编号，不给原版 Lean
+        self.assertEqual(ci.load(lean_desk.DUTIES, {})['A10.claim_2']['user'], 'bob')
+        # 只收派给你的
+        self.assertIn('没有派给你', self.act('second A10.claim_2', SECOND, 'carol', 22))
+        self.assertIn('def claim_1', self.act('second A10.claim_2', '```lean\nimport Mathlib\n```', 'bob', 23))
+        self.assertIn('一模一样', self.act('second A10.claim_2', COPIED, 'bob', 23))
+        msg = self.act('second A10.claim_2', SECOND, 'bob', 24)
+        self.assertIn('A10s2.claim_1', msg)
+        self.assertIn('equiv A10.claim_2 A10s2.claim_1', msg)
+        s = lean_desk.state()
+        self.assertEqual((s['forms']['A10s2']['user'], s['forms']['A10s2']['second_of']), ('bob', 'A10.claim_2'))
+        self.assertTrue((Path(self.tmp.name) / 'lean/Audit/A10s2.lean').exists())
+        self.assertEqual(ci.load(lean_desk.DUTIES, {}), {})
+        self.assertIn('已经有第二版', self.act('second A10.claim_2', SECOND, 'bob', 25))
+        # 还没证等价：不确认，没有复核分
+        self.assertFalse(lean_desk.confirmed(self.claim('A10.claim_2'), lean_desk.state()))
+        self.assertFalse([r for r in lean_desk.credits(lean_desk.state()) if r['kind'] == 'peer'])
+        # bob 证出等价：Lean 确认，bob 拿复核分（每篇一次），alice 拿找到问题的基础分
+        self.assertIn('算独立的双人形式化', self.act('equiv A10.claim_2 A10s2.claim_1', PROOF, 'bob', 26))
+        s = lean_desk.state()
+        self.assertTrue(lean_desk.confirmed(self.claim('A10.claim_2'), s))
+        rows = {(r['user'], r['kind']): r['points'] for r in lean_desk.credits(s)}
+        self.assertEqual(rows[('bob', 'peer')], ci.LEAN_POINTS['peer'])
+        self.assertEqual(rows[('alice', 'problem_misprint')], ci.LEAN_POINTS['problem_misprint'])
+
+    def test_people_who_saw_the_lean_cannot_review(self):
+        self.refuted()
+        self.act('prove A10.claim_1', PROOF, 'dave', 13)    # 非审计包规则下证明不要第二版；dave 看过这篇的 Lean
+        self.assertIn('没有能派给你的复核', self.act('duty', '', 'dave', 20, cmd='duty'))
+        # 派给 dave 也不收（手工塞的派活）
+        ci.save(lean_desk.DUTIES, {'A10.claim_2': dict(user='dave', at=ci.now(), issue=1, paper='2501.00001')})
+        self.assertIn('不能当它的复核人', self.act('second A10.claim_2', SECOND, 'dave', 21))
+
+    def test_duty_expires_and_goes_to_someone_else(self):
+        self.refuted()
+        ci.save(lean_desk.DUTIES, {'A10.claim_2': dict(user='bob', at='2026-01-01T00:00:00Z', issue=1, paper='2501.00001')})
+        self.assertIn('没有派给你', self.act('second A10.claim_2', SECOND, 'bob', 20))
+        self.assertIn('A10.claim_2', self.act('duty', '', 'carol', 21, cmd='duty'))
+
+    def test_claim_also_assigns_a_duty(self):
+        self.refuted()
+        ci.save('tasks.json', [dict(id='2501.00009')])
+        with mock.patch.dict(os.environ, dict(ISSUE_TITLE='claim 2501.00009', ISSUE_BODY='', ISSUE_USER='bob', ISSUE_NUMBER='30')):
+            ci.claim()
+        msg = (Path(self.tmp.name) / 'comment.md').read_text(encoding='utf-8')
+        self.assertIn('已领取', msg)
+        self.assertIn('交一份审一份', msg)
+        self.assertIn('"duties": ["A10.claim_2"]', msg)
+
+    def test_desk_ai_only_auto_equivs_peer_seconds_and_waits_before_judging(self):
+        import ai_desk
+        self.refuted()
+        s = lean_desk.state()
+        _, seconds, _, hunts, _, differs = ai_desk.todo(s)
+        self.assertEqual((seconds, hunts), ([], []))   # 不再用大模型写第二版、找反例
+        self.act('duty', '', 'bob', 20, cmd='duty')
+        self.act('second A10.claim_2', SECOND, 'bob', 21)
+        s = lean_desk.state()
+        self.assertEqual([c['id'] for c in ai_desk.todo(s)[1]], ['A10.claim_2'])   # 自动等价可以试
+        e = ai_desk._run_equiv(s, 'A10.claim_2', 'A10s2', [lambda *a, **k: self.fail('不该调模型')], '',
+                               lambda *a: dict(ok=False, errors=['x']))
+        self.assertFalse(e['ok'])
+        s['claims']['A10.claim_2']['ai_equiv'] = dict(tries=3)
+        self.assertEqual(ai_desk.todo(s)[5], [])   # 宽限期内不裁判
+        s['forms']['A10s2']['at'] = '2026-01-01T00:00:00Z'
+        self.assertEqual([c['id'] for c in ai_desk.todo(s)[5]], ['A10.claim_2'])
+
+    def test_equiv_between_same_persons_versions_is_refused_and_does_not_block(self):
+        self.refuted()
+        self.act('formalise 2501.00001', FORM, 'alice', 20)   # alice 重交一份新版
+        self.assertIn('同一个人', self.act('equiv A20.claim_2 A10.claim_2', PROOF, 'mallory', 21))
+        self.assertIn('A10.claim_2', self.act('duty', '', 'bob', 22, cmd='duty'))
+
+    def test_misformal_reporter_and_lease_holder_cannot_review(self):
+        self.refuted()
+        s = lean_desk.state()
+        s['claims']['A10.claim_1']['reports'].append(dict(user='rita', status='rejected'))
+        ci.save(lean_desk.STATE, s)
+        ci.save('claims.json', {'2501.00001': dict(status='claimed', user='lena', at=ci.now(), issue=3)})
+        self.assertIn('没有能派给你的复核', self.act('duty', '', 'rita', 20, cmd='duty'))
+        self.assertIn('没有能派给你的复核', self.act('duty', '', 'lena', 21, cmd='duty'))
+
+    def test_unclear_ai_second_is_reassigned_and_overwritten(self):
+        self.refuted()
+        s = lean_desk.state()
+        s['forms']['A10s2'] = dict(id='A10s2', paper='2501.00001', user=lean_desk.AI_USER, issue=10, version='v2', skipped=[],
+                                   second_of='A10.claim_2', at='2026-01-01T00:00:00Z')
+        s['claims']['A10s2.claim_1'] = dict(id='A10s2.claim_1', form='A10s2', paper='2501.00001', user=lean_desk.AI_USER,
+                                            label='Lemma 2', original='', plain='', status='second', reviews=[], equiv=[],
+                                            reports=[], result=None)
+        s['claims']['A10.claim_2'].update(differ=dict(outcome='unclear'), second_redone='2026-01-02T00:00:00Z')
+        ci.save(lean_desk.STATE, s)
+        self.assertIn('A10.claim_2', self.act('duty', '', 'bob', 20, cmd='duty'))
+        self.assertIn('A10s2.claim_1', self.act('second A10.claim_2', SECOND, 'bob', 21))
+        s = lean_desk.state()
+        self.assertEqual(s['forms']['A10s2']['user'], 'bob')
+        self.assertNotIn('differ', s['claims']['A10.claim_2'])
+        self.assertNotIn('second_redone', s['claims']['A10.claim_2'])   # 参与者的版本判不出时还能再派一次
+
+    def test_copy_check_stops_before_set_option(self):
+        orig = 'import Mathlib\n\ndef claim_1 : Prop := ∀ n : ℕ, n < n + 1\n\nset_option maxHeartbeats 400000 in\ntheorem x : True := trivial\n'
+        self.assertEqual(lean_desk._claim_def(orig, 'claim_1'), ': Prop := ∀ n : ℕ, n < n + 1')
+
+    def test_third_party_equiv_on_a_second_counts_as_seeing_the_original(self):
+        self.refuted()
+        self.act('duty', '', 'bob', 20, cmd='duty')
+        self.act('second A10.claim_2', SECOND, 'bob', 21)
+        self.act('equiv A10.claim_2 A10s2.claim_1', PROOF, 'eve', 22)   # eve 替 bob 证：她看过原版
+        s = lean_desk.state()
+        self.assertFalse(lean_desk.peer_eligible(s, s['claims']['A10.claim_1'], 'eve', {}))
+        self.assertTrue(lean_desk.peer_eligible(s, s['claims']['A10.claim_1'], 'bob', {}))
