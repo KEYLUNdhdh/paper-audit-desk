@@ -75780,12 +75780,18 @@
   "A1727s2": {
    "id": "A1727s2",
    "paper": "2312.16138",
-   "user": "desk-ai",
-   "issue": 1727,
-   "at": "2026-12-14T17:58:46Z",
+   "user": "jingyi0818",
+   "issue": 3961,
+   "at": "2026-12-15T08:50:56Z",
    "version": "v2",
    "skipped": [],
-   "second_of": "A1727.claim_2"
+   "second_of": "A1727.claim_2",
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   }
   },
   "A3558s6": {
    "id": "A3558s6",
@@ -97063,40 +97069,6 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
-   },
-   "second_redone": "2026-12-14T17:28:06Z",
-   "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "unexpected token '⟩'; expected ')', ',' or ':'",
-     "Type mismatch\n  decide_eq_true_eq\nhas type\n  (decide ?m.36 = true) = ?m.36\nbut is expected to have type\n  adj i j = true ↔ G.Adj i j",
-     "Function expected at\n  G.loopless\nbut this term has type\n  Std.Irrefl G.Adj\n\nNote: Expected a function because this term is being applied to the argument\n  u"
-    ]
-   },
-   "ai_differ": {
-    "tries": 1
-   },
-   "differ": {
-    "outcome": "unclear",
-    "verdicts": [
-     {
-      "equivalent": true,
-      "matches": "both",
-      "difference": "",
-      "why": "Both encode Claim 3.3 faithfully: ω(G)=ω≥2 (cliqueOrder adj size / cliqueNum G = om, plus 2≤ω), c(e) as the largest clique through each edge (localCliqueOrder / edgeCliqueOrder, only used on edges), z in the simplex, F_G(z)≤1, and equality iff G[supp z] is complete ω-partite with all ω classes nonempty (surjective part on {u // z u ≠ 0} vs a total colouring c with ∀ k, ∃ a, z a ≠ 0 ∧ c a = k) — these two equality predicates are inter-derivable since supp z ≠ ∅ and ω ≥ 2. The failed equivalence attempts are due to representation, not content: Bool adjacency + simpleAdj vs Mathlib SimpleGraph, sup-of-cards clique numbers vs the existence/maximality pair, and a subtype surjection vs a total Fin om colouring.",
-      "provider": "strong",
-      "model": "qwen4-max"
-     },
-     {
-      "equivalent": true,
-      "matches": "both",
-      "difference": "none",
-      "why": "Both formalise omega as omega(G)>=2, c(e) as the maximum clique-cardinality through e, z in the simplex, and equality iff supp(z) is complete omega-partite with omega nonempty parts. That exact-part reading is forced by the paper's cited Motzkin-Straus equality statement; the Bool/existential versus SimpleGraph/supremum encodings of adjacency, omega, and c(e) are propositionally identical.",
-      "provider": "free",
-      "model": "meta/muse-ember-1.1:free"
-     }
-    ],
-    "at": "2026-12-14T20:03:10Z"
    }
   },
   "A1728.claim_1": {
@@ -633434,20 +633406,6 @@
    "reports": [],
    "result": null
   },
-  "A1727s2.claim_1": {
-   "id": "A1727s2.claim_1",
-   "form": "A1727s2",
-   "paper": "2312.16138",
-   "user": "desk-ai",
-   "label": "Claim 3.3, PDF p. 4",
-   "original": "",
-   "plain": "",
-   "status": "second",
-   "reviews": [],
-   "equiv": [],
-   "reports": [],
-   "result": null
-  },
   "A3558s6.claim_1": {
    "id": "A3558s6.claim_1",
    "form": "A3558s6",
@@ -718696,6 +718654,20 @@
    "original": "Finite-set version: M=C(n+d,n)-1 finite sets S_i in R^n: hypersurface degree ≤d with each S_i at most half points in {p>0} and at most half in {p<0}.",
    "plain": "以实数不等式 (filter card:ℝ) ≤ (S_i.card)/2 编码（原文 half 为实半）。",
    "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A1727s2.claim_1": {
+   "id": "A1727s2.claim_1",
+   "form": "A1727s2",
+   "paper": "2312.16138",
+   "user": "jingyi0818",
+   "label": "Claim 3.3, PDF p. 4",
+   "original": "",
+   "plain": "",
+   "status": "second",
    "reviews": [],
    "equiv": [],
    "reports": [],
