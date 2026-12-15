@@ -108977,7 +108977,7 @@
     }
    },
    "frozen_at": "2026-12-11T09:51:02Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -108986,6 +108986,35 @@
     "errors": [
      "不调模型的自动等价没证出，等参与者交 equiv"
     ]
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "Proposition 11 (labelled \\label{pro2}) asserts that ρ(A(G)) ≤ ρ(A_α(G)) ≤ Δ and that ρ(A_α(G)) = Δ forces α = 1 or G regular; the Lean refutation uses G = K_2 ∪ K_1 with α = 1/2, where ρ(A_{1/2}) = 1 = Δ although G is irregular and α ≠ 1, so the equality clause genuinely fails whenever a disconnected graph has a Δ-regular component. The two inequalities themselves are fine, and adding the hypothesis that G is connected (as in Proposition 3 of [Nik16], of which this is stated to be a corollary) repairs it; every use in the paper — in Proposition 12's proof for the path P_n and in the proof of Theorem 3 for a connected G — is on connected graphs. Theorem 1, the main result, is proved via Corollary 9 on Bethe trees and does not depend on Proposition 11, so the main theorem and contributions a",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Graph: n=3, edge 0-1 only, degrees=[Fraction(1, 1), Fraction(1, 1), Fraction(0, 1)], Delta=1, alpha=1/2\nA_alpha = [[Fraction(1, 2), Fraction(1, 2), Fraction(0, 1)], [Fraction(1, 2), Fraction(1, 2), Fraction(0, 1)], [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]]\ncharpoly(A_alpha) = 1*lambda^3 + -1*lambda^2 = lambda^2*(lambda-1), eigenvalues 0,0,1, so rho(A_alpha(G))=1\ncharpoly(A) = 1*lambda^3 + -1*lambda, so rho(A(G))=1\nInequalities rho(A)<=rho(A_alpha)<=Delta: 1 <= 1 <= 1 holds.\nEquality case: rho(A_alpha)=1 == Delta=1, but alpha==1 is False, and G regular (all degrees == Delta) is False (degrees [Fraction(1, 1), Fraction(1, 1), Fraction(0, 1)]).\nThus rho(A_alpha)=Delta with alpha!=1 and G not regular: the printed 'either alpha=1, or G is regular' fails.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom itertools import permutations\n\n# Graph from the Lean refutation: vertices 0,1,2, single edge 0-1.\nn = 3\nedges = {(0, 1), (1, 0)}\nadj = [[Fraction(1 if (i, j) in edges else 0) for j in range(n)] for i in range(n)]\ndegrees = [sum(row) for row in adj]\nDelta = max(degrees)\nalpha = Fraction(1, 2)\n\n# A_alpha = alpha*D + (1-alpha)*A  (paper definition, exactly over Fraction)\nAalpha = [[Fraction(0) for _ in range(n)] for _ in range(n)]\nfor i in range(n):\n    for j in range(n):\n        Aalpha[i][j] += (1 - alpha) * adj[i][j]\n        if i == j:\n            Aalpha[i][j] += alpha * degrees[i]\n\n# Polynomials as coeff lists low->high over Fraction.\ndef pmul(p, q):\n    r = [Fraction(0)] * (len(p) + len(q) - 1)\n    for i, a in enumerate(p):\n        for j, b in enumerate(q):\n            r[i + j] += a * b\n    return trim(r)\n\ndef trim(p):\n    while len(p) > 1 and p[-1] == 0:\n        p.pop()\n    return p\n\ndef charpoly(M):\n    # det(lambda I - M) via permutation expansion, exact.\n    total = [Fraction(0)]\n    for perm in permutations(range(n)):\n        # sign of permutation\n        inv = sum(1 for i in range(n) for j in range(i + 1, n) if perm[i] > perm[j])\n        sign = Fraction(-1 if inv % 2 else 1)\n        term = [sign]\n        for i in range(n):\n            j = perm[i]\n            if i == j:\n                factor = [-M[i][j], Fraction(1)]  # lambda - Mii\n            else:\n                factor = [-M[i][j]]\n            term = pmul(term, factor)\n        if len(term) > len(total):\n            total += [Fraction(0)] * (len(term) - len(total))\n        for k, c in enumerate(term):\n            total[k] += c\n    return trim(total)\n\ndef fmt(poly):\n    terms = []\n    for k, c in enumerate(poly):\n        if c == 0:\n            continue\n        mon = \"\" if k == 0 else (\"lambda\" if k == 1 else f\"lambda^{k}\")\n        terms.append(f\"{c}*{mon}\" if mon else f\"{c}\")\n    return \" + \".join(reversed(terms)) if terms else \"0\"\n\ncp_alpha = charpoly(Aalpha)\ncp_adj = charpoly(adj)\n# lambda^2*(lambda-1) = lambda^3 - lambda^2 ; lambda*(lambda^2-1)=lambda^3-lambda\nexpected_alpha = [Fraction(0), Fraction(0), Fraction(-1), Fraction(1)]\nexpected_adj = [Fraction(0), Fraction(-1), Fraction(0), Fraction(1)]\nassert cp_alpha == expected_alpha, cp_alpha\nassert cp_adj == expected_adj, cp_adj\n\n# Roots are read off the verified factorisations:\n# A_alpha eigenvalues {0,0,1} -> spectral radius max|r| = 1\n# A eigenvalues {-1,0,1} -> spectral radius 1\nrho_alpha = Fraction(1)\nrho_adj = Fraction(1)\nis_regular = all(d == Delta for d in degrees)\n\nprint(f\"Graph: n={n}, edge 0-1 only, degrees={degrees}, Delta={Delta}, alpha={alpha}\")\nprint(f\"A_alpha = {Aalpha}\")\nprint(f\"charpoly(A_alpha) = {fmt(cp_alpha)} = lambda^2*(lambda-1), eigenvalues 0,0,1, so rho(A_alpha(G))={rho_alpha}\")\nprint(f\"charpoly(A) = {fmt(cp_adj)}, so rho(A(G))={rho_adj}\")\nprint(f\"Inequalities rho(A)<=rho(A_alpha)<=Delta: {rho_adj} <= {rho_alpha} <= {Delta} holds.\")\nprint(f\"Equality case: rho(A_alpha)={rho_alpha} == Delta={Delta}, but alpha==1 is {alpha == 1}, \"\n      f\"and G regular (all degrees == Delta) is {is_regular} (degrees {degrees}).\")\nprint(\"Thus rho(A_alpha)=Delta with alpha!=1 and G not regular: the printed 'either alpha=1, or G is regular' fails.\")\nprint(\"CONFIRMED\" if (rho_alpha == Delta and alpha != 1 and not is_regular) else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T09:03:34Z",
+    "passed": true,
+    "publish_at": "2026-12-15T09:03:34Z"
    }
   },
   "A2192.claim_10": {
