@@ -90629,6 +90629,39 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3887": {
+   "id": "A3887",
+   "paper": "1912.01600",
+   "user": "Zinczinc67",
+   "issue": 3887,
+   "at": "2026-12-15T05:41:46Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Lemma 1",
+     "why": "原文：任意图 G 中存在顶点 v，使其闭邻域相交的三角形数 |T_{N[v]}| ≤ C(d(v)+1,3)。证明需用 Lemma 2 的恒等式 6Σ|T_{N[v]}|+|W(G)|=Σd(v)^3 与 |W(G)|≥Σd(v) 做平均，再用鸽巢原理；核心的 4-元组九类诱导子图双射尚未形式化，故写不出内核可查的证明，放入 skipped 并说明原因。"
+    },
+    {
+     "label": "Theorem 2",
+     "why": "原文：固定 t≥3，n 个顶点、最大度 d 的图，t-团数 ≤ q·C(d+1,t)+C(r,t)，其中 n=q(d+1)+r，0≤r≤d。论文明确说它由 Theorem 1 联合 Gan–Loh–Sudakov [9] 的结果推出，而 [9] 的证明不在本文中；Mathlib 无该外部定理，无法在包内给出内核可查证明，故放入 skipped。"
+    },
+    {
+     "label": "Lemma 2",
+     "why": "原文：任意图 G 满足 6Σ_v|T_{N[v]}|+|W(G)|=Σ_v d(v)^3，其中 W(G)={(x,u,v,w):ux,vx,wx∈E, uv,uw,vw∉E}。证明要把 Σ={(x,u,v,w):ux,vx,wx∈E} 按 Figure 1 的九类诱导子图逐一建立与 Ω⊔W 的双射（各类出现次数 0/2/6/12/18/24 不同），并注意 4-元组允许重复顶点；工作量很大且 Mathlib 无现成计数定理，写不出内核可查证明，故放入 skipped。"
+    },
+    {
+     "label": "Conjecture (Gan-Loh-Sudakov)",
+     "why": "这是论文引言里未编号的猜想，与已写成 claim_3 的 Theorem 1 是同一条命题（论文正文即「we fully resolve the Gan-Loh-Sudakov conjecture」），已覆盖，不重复计。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -705770,6 +705803,77 @@
      "effort": "max"
     }
    }
+  },
+  "A3887.claim_1": {
+   "id": "A3887.claim_1",
+   "form": "A3887",
+   "paper": "1912.01600",
+   "user": "Zinczinc67",
+   "label": "Lemma 3 (first inequality)",
+   "original": "For any positive integers a ≥ b ≥ 1, it holds that C(a,3)+C(b,3) ≤ C(a+1,3)+C(b-1,3).",
+   "plain": "对任意自然数 a ≥ b ≥ 1，C(a,3)+C(b,3) ≤ C(a+1,3)+C(b-1,3)。已附证明：用 choose_succ_succ' 展开两边，化为 (b-1).choose 2 ≤ a.choose 2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3887,
+    "at": "2026-12-15T05:41:46Z",
+    "module": "Audit.A3887",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3887.claim_2": {
+   "id": "A3887.claim_2",
+   "form": "A3887",
+   "paper": "1912.01600",
+   "user": "Zinczinc67",
+   "label": "Lemma 3 (consequence)",
+   "original": "For any positive integers a,b and any positive integer c with max(a,b) ≤ c ≤ a+b, it holds that C(a,3)+C(b,3) ≤ C(c,3)+C(a+b-c,3).",
+   "plain": "对正数 a,b,c 且 max a b ≤ c ≤ a+b，C(a,3)+C(b,3) ≤ C(c,3)+C(a+b-c,3)。已附证明：把 k=c-a 或 k=c-b 个单位从较小者搬到较大者，反复用第一条不等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3887,
+    "at": "2026-12-15T05:41:46Z",
+    "module": "Audit.A3887",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3887.claim_3": {
+   "id": "A3887.claim_3",
+   "form": "A3887",
+   "paper": "1912.01600",
+   "user": "Zinczinc67",
+   "label": "Theorem 1",
+   "original": "For any positive integers n,d ≥ 1, any graph on n vertices with maximum degree d has at most q·C(d+1,3)+C(r,3) triangles, where n=q(d+1)+r, 0 ≤ r ≤ d.",
+   "plain": "n 个顶点、最大度 d 的图，三角形数 ≤ (n/(d+1))·C(d+1,3)+C(n%(d+1),3)。三角形用 3-团计数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "证明要对 n 归纳并反复调用 Lemma 1（每次删去一个闭邻域）；Lemma 1 又依赖 Lemma 2 的九类诱导子图双射计数，这部分尚未形式化。已试过直接对 triangleFinset 做归纳，但 Mathlib 缺少「删去闭邻域后最大度仍 ≤ d 且三角形数可分解」的可复用引理，卡在内外两层计数上。"
   }
  }
 }
