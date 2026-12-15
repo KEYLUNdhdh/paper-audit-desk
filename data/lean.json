@@ -90457,6 +90457,58 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3989": {
+   "id": "A3989",
+   "paper": "1810.00826",
+   "user": "Zinczinc67",
+   "issue": 3989,
+   "at": "2026-12-15T09:39:32Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Lemma 2",
+     "original": "Let G1 and G2 be any two non-isomorphic graphs. If a graph neural network maps G1 and G2 to different embeddings, the Weisfeiler-Lehman graph isomorphism test also decides G1 and G2 are not isomorphic.",
+     "why": "需要 Mathlib 中没有的图神经网络邻域聚合方案、图嵌入和 Weisfeiler-Lehman 同构测试定义；证明依赖 WL 测试与 GNN 判别能力的外部理论，无法忠实写出一般非同构图 G1、G2 的命题并证明。"
+    },
+    {
+     "label": "Theorem 3",
+     "original": "Let A be a GNN. With a sufficient number of GNN layers, A maps graphs WL decides non-isomorphic to different embeddings if aggregation/update functions and graph-level readout are injective.",
+     "why": "需要 GNN 层数、邻域聚合、多重集上的 injective 函数与 WL 判别等定义，Mathlib 均无；『足够层数』是非构造性渐近条件，无法在包内忠实形式化并证明一般图结论。"
+    },
+    {
+     "label": "Lemma 4",
+     "original": "Assume the input feature space X is countable. Let g^(k) be the function parameterized by the k-th GNN layer; the range of g^(k) is countable for all k.",
+     "why": "需要可数特征空间、有界大小多重集上的层函数以及可数性跨层传播的形式化；Mathlib 虽 countable 类型，但缺少 GNN 层参数化与多重集值域的现成框架，无法给出内核可查证明。"
+    },
+    {
+     "label": "Lemma 5",
+     "original": "Assume X is countable. There exists f:X→R^n so that h(X)=sum_{x in X} f(x) is unique for each multiset X of bounded size, and any multiset function decomposes as phi(sum f(x)).",
+     "why": "这是 deep multisets 的普适性定理，论文附录用 Zaheer 等人的结果推广到多重集；Mathlib 没有该多重集普适逼近/分解定理，无法构造一般可数 X 的 f 与 phi。"
+    },
+    {
+     "label": "Corollary 6",
+     "original": "Assume X is countable. There exists f:X→R^n so that for infinitely many epsilon including all irrationals, h(c,X)=(1+epsilon)f(c)+sum_X f(x) is unique for each pair (c,X), and any g decomposes accordingly.",
+     "why": "依赖 Lemma 5 的多重集普适性与对无理 epsilon 的选取；Mathlib 缺少相应多重集分解定理与 GIN 聚合形式化，无法忠实写出一般可数 X 的结论。"
+    },
+    {
+     "label": "Corollary 8",
+     "original": "Assume X is countable. There exists f:X→R^n so that for h(X)=(1/|X|)sum_X f(x), h(X1)=h(X2) iff X1 and X2 have the same distribution.",
+     "why": "需要 Lemma 5 构造的 f、多重集『相同分布』的精确定义（X2=(S,k·m)）以及量词 k∈N≥1 的形式化；Mathlib 无 corresponding multiset distribution 框架，无法证明一般可数 X。"
+    },
+    {
+     "label": "Corollary 9",
+     "original": "Assume X is countable. Then there exists f:X→R^∞ so that for h(X)=max_{x in X} f(x), h(X1)=h(X2) iff X1 and X2 have the same underlying set.",
+     "why": "需要取值于 R^∞ 的无限维特征映射与逐坐标上确界，并证明其刻画多重集的 underlying set；Mathlib 缺少该构造与多重集底层集合等价的现成结果，无法忠实写出并证明。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -720931,6 +720983,34 @@
     "issue": 3987,
     "at": "2026-12-15T09:39:11Z",
     "module": "Audit.A3987",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
+  },
+  "A3989.claim_1": {
+   "id": "A3989.claim_1",
+   "form": "A3989",
+   "paper": "1810.00826",
+   "user": "Zinczinc67",
+   "label": "Lemma 7",
+   "original": "There exist finite multisets X_1 != X_2 so that for any linear mapping W, sum_{x in X_1} ReLU(Wx) = sum_{x in X_2} ReLU(Wx).",
+   "plain": "取论文附录中的具体反例：X₁={1,1,1,1,1}、X₂={2,3}。对任意有限输出维数 m 和任意线性映射 W:ℝ→ₗ[ℝ](Fin m→ℝ)，逐坐标证明 Σ ReLU(Wx) 相等。因为 W(c)=c•W(1)，标量化为 5·max(a,0)=max(2a,0)+max(3a,0)，按 a≥0 / a<0 两种情况即可。采用一维正特征，正是论文附录的构造；未把 W  weaken 成固定矩阵。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3989,
+    "at": "2026-12-15T09:39:32Z",
+    "module": "Audit.A3989",
     "name": "prove_claim_1",
     "agent": {
      "model": "unknown",
