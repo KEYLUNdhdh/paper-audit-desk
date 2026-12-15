@@ -43,6 +43,7 @@ runs:
           echo "推送冲突，第 $i 次重来"; sleep $(( (RANDOM % 3) + 1 ))
           [ "$i" = 25 ] && { echo '重试 25 次仍然冲突'; exit 1; }
         done
+        touch "$RUNNER_TEMP/desk-pushed"   # 记下了：下面的兜底步骤据此决定是补发回复还是报 fault
         [ -n "$NUM" ] || exit 0
         # 成功的结果（comment.quiet）追加到 issue 正文：改正文不发通知。正文太长等原因改不了，就退回发评论。
         # 出错、被拒照常发评论，提交者会收到邮件。desk.py status 两处都读，正文只认最后由机器人改过的。
@@ -57,5 +58,40 @@ runs:
         elif [ -f comment.md ]; then
           gh issue comment "$NUM" --body-file comment.md
         fi
+        touch "$RUNNER_TEMP/desk-replied"
         [ -n "${{ inputs.label }}" ] && gh issue edit "$NUM" --add-label "${{ inputs.label }}" || true
+        [ "${{ inputs.close }}" = "true" ] && gh issue close "$NUM" || true
+    # 兜底：上一步失败（推送重试用完、命令崩了、job 超时被取消）时，提交者不能什么回复都收不到。
+    # 已经推上去、只是回复没发出 → 把原回复补发成评论；没推上去 → 回复 fault（机器问题，可重交，desk.py status 退出码 2）。
+    - if: always()
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        NUM: ${{ github.event.issue.number }}
+        TITLE: ${{ github.event.issue.title }}
+        EVENT: ${{ github.event_name }}
+      run: |
+        [ -n "$NUM" ] || exit 0
+        [ -f "$RUNNER_TEMP/desk-replied" ] && exit 0
+        if [ -f "$RUNNER_TEMP/desk-pushed" ]; then   # 已经记下了：有原回复就补发，没有就不说话，绝不报 fault
+          [ -f comment.md ] && gh issue comment "$NUM" --body-file comment.md
+          exit 0
+        fi
+        # 维护者评论（/freeze、/accept…）触发的 job 在提交者原来的 issue 上：不能发 desk-result，
+        # 否则会盖掉那份提交原来的结论（desk.py status 取最后一条），也不能关 issue。只提醒重发命令。
+        if [ "$EVENT" != issues ]; then
+          gh issue comment "$NUM" --body '机器人没能执行刚才的命令（推送冲突、出错或超时，是机器问题），什么都没改。请过一会儿重新评论一次同样的命令。'
+          exit 0
+        fi
+        python3 - > fault.md <<'PY'
+        import json, os
+        kind = (os.environ.get('TITLE') or '').split(' ', 1)[0] or None
+        tag = json.dumps({'kind': kind, 'status': 'fault',
+                          'errors': ['机器人没能把结果写进 main（推送冲突重试用完、记录出错或超时）'],
+                          'next': 'python3 desk.py mine --json'}, ensure_ascii=False)
+        print('这次没能记下（推送冲突、记录出错或超时，是机器问题），不算你的问题，也不扣分。'
+              '先运行 `python3 desk.py mine --json` 确认确实没记上，再过一会儿重新运行原来那条 desk.py 命令即可。'
+              f'\n\n<!-- desk-result {tag} -->')
+        PY
+        gh issue comment "$NUM" --body-file fault.md
         [ "${{ inputs.close }}" = "true" ] && gh issue close "$NUM" || true
