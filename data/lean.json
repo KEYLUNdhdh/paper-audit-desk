@@ -90112,6 +90112,33 @@
    "version": "v5",
    "skipped": [],
    "second_of": "A3522.claim_5"
+  },
+  "A3847": {
+   "id": "A3847",
+   "paper": "1605.02541",
+   "user": "gengmj",
+   "issue": 3847,
+   "at": "2026-12-15T02:29:37Z",
+   "version": "v2",
+   "skipped": [
+    {
+     "label": "Lemma 1",
+     "why": "原文明确标注为 Györfi et al. (2002) 教科书 Lemma 9.1 的引用与记号改写，是外部教科书结果，而非本文自己的编号研究结论。"
+    },
+    {
+     "label": "Theorem 1",
+     "why": "原文明确标注为 Györfi et al. (2002) 教科书 Theorem 9.1 的引用与记号改写，是外部教科书结果，而非本文自己的编号研究结论。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.1-sol",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -689724,6 +689751,171 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3847.claim_1": {
+   "id": "A3847.claim_1",
+   "form": "A3847",
+   "paper": "1605.02541",
+   "user": "gengmj",
+   "label": "Proposition 1",
+   "original": "\\begin{prop}\\label{Proposition:J:finite}\n$J(m)<\\infty$ for all $m$ if and only if\n\\begin{enumerate}\n\\item $\\mathbb{P}(T=0)=0$,\n\\item and\n  \\begin{align}\n    \\label{eq:condition:MAPE}\n\\sum_{k=1}^\\infty k\\mathbb{P}\\left(T\\in\\left]\\frac{1}{k+1},\\frac{1}{k}\\right]\\right)&<\\infty,&\n\\sum_{k=1}^\\infty k\\mathbb{P}\\left(T\\in\\left[-\\frac{1}{k},-\\frac{1}{k+1}\\right[\\right)<\\infty. \n%\\sum_{k=1}^\\infty k\\mathbb{P}\\left(T\\in\\left]\\frac{1}{k+1},\\frac{1}{k}\\right]\\right)<\\infty.     \n  \\end{align}\n\\end{enumerate}\nIf any of those conditions is not fulfilled, then $J(m)=\\infty$ for all $m\\neq\n0$.\n\\end{prop}",
+   "plain": "MAPE 常数预测风险处处有限，当且仅当零点无概率质量且正负两侧的加权区间概率级数均收敛；任一条件失败时，每个非零预测的风险均为无穷。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3847,
+    "at": "2026-12-15T02:29:37Z",
+    "module": "Audit.A3847",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3847.claim_2": {
+   "id": "A3847.claim_2",
+   "form": "A3847",
+   "paper": "1605.02541",
+   "user": "gengmj",
+   "label": "Proposition 2",
+   "original": "\\begin{prop}\\label{Proposition:J:asminimum}\nUnder the conditions of Proposition \\ref{Proposition:J:finite}, $J$ is convex\nand has at least one global minimum. \n\\end{prop}",
+   "plain": "在命题 1 的条件下，常数预测的期望 MAPE 是凸函数，并且存在全局最小点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3847,
+    "at": "2026-12-15T02:29:37Z",
+    "module": "Audit.A3847",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3847.claim_3": {
+   "id": "A3847.claim_3",
+   "form": "A3847",
+   "paper": "1605.02541",
+   "user": "gengmj",
+   "label": "Proposition 3",
+   "original": "\\begin{prop}\\label{prop:covering:infinite}\n  Let $G$ be an arbitrary class of models with $\\|G\\|<\\infty$ and let\n  $Y_L>0$. Let $\\|.\\|^{Y_L}_{\\infty}$ denote the supremum norm on $H(G,l_{MAPE})$\n  defined by\\footnote{Notice that while we make explicit here the dependence\n    of the supremum norm on the support on which it is calculated, we will not\n    do that in the rest of the paper to avoid cluttered notations. This\n    restriction will be clear from the context.  }\n\\[\n\\|h\\|^{Y_L}_{\\infty}=\\sup_{x\\in\\mathbb{R}^d,y\\in ]-\\infty,-Y_L]\\cup[Y_L,\\infty[}h(x,y).\n\\]\nLet $\\epsilon>0$, then\n\\[\n\\mathcal{N}(\\epsilon,H(G,l_{MAPE}),\\|.\\|^{Y_L}_\\infty)\\leq\n  \\mathcal{N}(\\epsilon Y_L,H(G,l_{MAE}),\\|.\\|_{\\infty}).\n\\]\n\\end{prop}",
+   "plain": "对于一致有界的模型类和正的响应下界，MAPE 损失类的受限上确界覆盖数不超过半径乘以该下界的 MAE 损失类覆盖数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3847,
+    "at": "2026-12-15T02:29:37Z",
+    "module": "Audit.A3847",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3847.claim_4": {
+   "id": "A3847.claim_4",
+   "form": "A3847",
+   "paper": "1605.02541",
+   "user": "gengmj",
+   "label": "Proposition 4",
+   "original": "\\begin{prop}\\label{prop:covering:lp}\nLet $G$ be an arbitrary class of models and $D_n$ a data set such that\n$\\forall i$, $Y_i\\neq 0$, then for all $p\\geq 1$, \n\\[\n  \\mathcal{N}(\\epsilon,H(G,l_{MAPE}),\\|.\\|_{p,D_n})\\leq\n  \\mathcal{N}(\\epsilon\\min_{1\\leq i\\leq N}|Y_i|,H(G,l_{MAE}),\\|.\\|_{p,D_n}).\n\\]\n\\end{prop}",
+   "plain": "在响应均非零的非空有限样本上，MAPE 损失类的经验 Lp 覆盖数不超过半径乘以最小响应绝对值后的 MAE 损失类覆盖数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3847,
+    "at": "2026-12-15T02:29:37Z",
+    "module": "Audit.A3847",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3847.claim_5": {
+   "id": "A3847.claim_5",
+   "form": "A3847",
+   "paper": "1605.02541",
+   "user": "gengmj",
+   "label": "Proposition 5",
+   "original": "\\begin{prop}\\label{prop:vc:dim}\nLet $G$ be an arbitrary class of models. We have\n\\[\nVC_{dim}(H^+(G,l_{MAPE}))\\leq VC_{dim}(H^+(G,l_{MAE})).\n\\]  \n\\end{prop}",
+   "plain": "任意模型类的 MAPE 阈值损失类 VC 维不超过对应的 MAE 阈值损失类 VC 维，包括响应为零的点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3847,
+    "at": "2026-12-15T02:29:37Z",
+    "module": "Audit.A3847",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3847.claim_6": {
+   "id": "A3847.claim_6",
+   "form": "A3847",
+   "paper": "1605.02541",
+   "user": "gengmj",
+   "label": "Theorem 2",
+   "original": "\\begin{theorem}\\label{theorem:consistency-mape}\nLet $Z=(X,Y)$ be a random pair taking values in\n$\\mathbb{R}^d\\times\\mathbb{R}$ such that $|Y|\\geq Y_L>0$ almost surely ($Y_L$\nis a fixed real number). Let $(Z_n)_{n\\geq 1}=(X_n,Y_n)_{n\\geq 1}$ be a series\nof independent copies of $Z$. \n\nLet $(G_n)_{n\\geq 1}$ be a series of classes of measurable functions from\n$\\mathbb{R}^d$ to $\\mathbb{R}$, such that:\n\\begin{enumerate}\n\\item $G_{n}\\subset G_{n+1}$;\n\\item $\\bigcup_{n\\geq 1}G_n$ is dense in\nthe set of $L^1(\\mu)$ functions from $\\mathbb{R}^d$ to $\\mathbb{R}$ for any\nprobability measure $\\mu$;\n\\item for all $n$, $V_n=VC_{dim}(H^+(G_n,l_{MAPE}))<\\infty$;\n\\item for all $n$, $\\|G_n\\|_{\\infty}<\\infty$.\n\\end{enumerate}\nIf in addition\n\\[\n\\lim_{n\\rightarrow\\infty}\\frac{V_n\\|G_n\\|_{\\infty}^2\\log \\|G_n\\|_{\\infty}}{n}=0,\n\\]\nand there is $\\delta>0$ such that \n\\[\n\\lim_{n\\rightarrow\\infty}\\frac{n^{1-\\delta}}{\\|G_n\\|_{\\infty}^2}=\\infty,\n\\]\nthen $L_{MAPE}(\\widehat{g}_{l_{MAPE},G_n,D_n})$ converges almost surely to\n$L^*_{MAPE}$. \n\\end{theorem}",
+   "plain": "对于绝对响应几乎处处有正下界的独立同分布样本，递增、普遍 L1 稠密、逐类一致有界且 VC 维有限的模型类若满足原文两项增长极限，则其经验 MAPE 最小化预测器的总体风险几乎必然趋于最优可测预测风险。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "Theorem 2 尚未附无条件 Lean 证明。原文证明依赖未在陈述中显式列出的经验过程可测性/Pollard 可容许性（或模型类可分性）假设：在 ZFC 中，对任意不可数可测函数族 G_n（即使满足有限 VC 维与一致有界），经验风险上确界事件不一定可测，且在连续统假设下可由良序链构造 VC 维为 1 的 Sierpiński 型反例；此外还需形式化 Györfi et al. (2002) Theorem 9.1 的对称化尾界与 Theorem 9.4 的 VC-覆盖数界再结合 Borel–Cantelli 引理。"
   }
  }
 }
