@@ -423,6 +423,9 @@ export interface OwnersData {
   says: Record<string, string>
 }
 
+/** data/duties.json（tools/lean_desk.py DUTIES）：派出去、还没交的复核，按命题编号。租期 DUTY_HOURS 小时，过期的机器人每小时收回。 */
+export type DutiesData = Record<string, { user: string; at: string; issue?: number; paper?: string }>
+
 export interface DataMap {
   activity: ActivityData
   overview: Overview
@@ -442,6 +445,7 @@ export interface DataMap {
   ai_usage: AiUsageRow[]
   progress: ProgressData
   owners: OwnersData
+  duties: DutiesData
 }
 
 export type DataName = keyof DataMap

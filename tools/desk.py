@@ -664,7 +664,7 @@ def mine_rows(lean, leases, user):
             todo_items.append(row)
         elif st == 'pending':
             row['message'] = ('有人在复核（照原文独立写一版）' if c['id'].split('.')[0] + 's' + c['id'].split('_')[-1] in forms else
-                              '等另一位参与者复核：照原文独立写一版、证出两版一致就冻结；72 小时没人接由审计台 AI 审核')
+                              '等另一位参与者复核：照原文独立写一版、证出两版一致就冻结；24 小时没人接由审计台 AI 审核')
             waiting.append(row)
         elif st == 'refuted' or (st == 'proved' and form.get('package') and form is latest.get(c['paper'])):
             j = c.get('judge') or {}
@@ -851,7 +851,7 @@ BODY_SEP = '\n\n---\n\n**审计台机器人**：'   # 和 .github/actions/commit
 EXIT = {'ok': 0, 'fail': 1, 'rejected': 1, 'fault': 2, 'pending': 3, 'unknown': 4}
 # 状态码的白话：mine、status 的输出里放在 meaning。前 8 个和 tools/ci.py 的 STATUS_ZH 一致（机器人回复用那份）。
 CLAIM_STATUS = {
-    'pending': '等复核：另一位参与者照原文独立写一版、证出两版一致就冻结（72 小时没人接由审计台 AI 审核）',
+    'pending': '等复核：另一位参与者照原文独立写一版、证出两版一致就冻结（24 小时没人接由审计台 AI 审核）',
     'disputed': '审核没通过（原因见 why），照 why 改好后重交',
     'frozen': '审核通过，Lean 写法定下来了；还没人证明它成立，也没人推翻它',
     'proved': '已证明成立：有 Lean 证明，按这份 Lean 写法这条结论成立',

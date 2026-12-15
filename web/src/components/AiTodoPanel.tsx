@@ -25,9 +25,10 @@ export default function AiTodoPanel({ ready = true }: { ready?: boolean }) {
 }
 
 function AiTodoBody() {
-  const { data, loading, error, retry } = useData(['lean', 'ai_usage', 'proposals'], ['lean'])
+  const { data, loading, error, retry } = useData(['lean', 'ai_usage', 'proposals', 'duties'], ['lean'])
   const lean = data.lean
-  const m = useMemo(() => buildAiTodo(lean, data.ai_usage, data.proposals), [lean, data.ai_usage, data.proposals])
+  const m = useMemo(() => buildAiTodo(lean, data.ai_usage, data.proposals, { duties: data.duties }),
+    [lean, data.ai_usage, data.proposals, data.duties])
   const [open, setOpen] = useState<string | null>(null)
 
   if (loading && !lean) return <Skeleton rows={4} height={56} />

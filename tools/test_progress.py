@@ -151,7 +151,7 @@ class DutiesAndOwners(unittest.TestCase):
         self.assertEqual(lean_desk.claim_owners(s, duties)['owners']['A2.claim_1'], ['desk-ai', 'differ'])
         s['claims']['A2.claim_1']['differ'] = dict(outcome='unclear')   # 裁判判完停住：不说 AI 在判
         self.assertNotIn('A2.claim_1', lean_desk.claim_owners(s, duties)['owners'])
-        s['forms']['A1']['at'] = '2026-01-01T00:00:00Z'        # 72 小时没人接：AI 兜底审核；已派出的照旧是复核人
+        s['forms']['A1']['at'] = '2026-01-01T00:00:00Z'        # 24 小时没人接：AI 兜底审核；已派出的照旧是复核人
         o = lean_desk.claim_owners(s, duties)['owners']
         self.assertEqual((o['A1.claim_1'], o['A1.claim_2']), (['Bob', 'duty'], ['desk-ai', 'fallback']))
 

@@ -253,7 +253,7 @@ describe('peer second mode (交一份审一份)', () => {
 })
 
 describe('peer freeze mode (冻结也交给复核)', () => {
-  it('reviews a form only after 72h without a participant second, and lists pending claims with a second for auto-equiv', () => {
+  it('reviews a form only after 24h without a participant second, and lists pending claims with a second for auto-equiv', () => {
     const now = Date.parse('2026-12-15T12:00:00Z')
     const lean = (formAt: string, withSecond: boolean, secondAt = '2026-12-15T00:00:00Z') => ({
       forms: {
@@ -270,8 +270,13 @@ describe('peer freeze mode (冻结也交给复核)', () => {
     expect(review(lean('2026-12-15T00:00:00Z', false)).items).toEqual([])
     expect(review(lean('2026-12-10T00:00:00Z', false)).items.map((i) => i.id)).toEqual(['A1'])
     expect(review(lean('2026-12-10T00:00:00Z', true)).items).toEqual([])
-    // 第二版也交上来超过 72 小时还没冻结（证不出等价、裁判判不出）：AI 兜底审核
+    // 第二版也交上来超过 24 小时还没冻结（证不出等价、裁判判不出）：AI 兜底审核
     expect(review(lean('2026-12-10T00:00:00Z', true, '2026-12-11T00:00:00Z')).items.map((i) => i.id)).toEqual(['A1'])
     expect(second(lean('2026-12-15T00:00:00Z', true)).items.map((i) => i.id)).toEqual(['A1.claim_1'])
+    // 派出去、还在租期里的复核：不兜底；租期过了才兜底（同 lean_desk.review_due_forms）
+    const withDuty = (at: string) => buildAiTodo(lean('2026-12-10T00:00:00Z', false), [], null,
+      { now, duties: { 'A1.claim_1': { at } } }).stages.find((s) => s.key === 'review')!.items.map((i) => i.id)
+    expect(withDuty('2026-12-15T02:00:00Z')).toEqual([])
+    expect(withDuty('2026-12-14T02:00:00Z')).toEqual(['A1'])
   })
 })

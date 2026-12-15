@@ -8,11 +8,11 @@ const git = 'https://api.github.com/repos/' + repo + '/git/'
 const datasets = [
   'activity', 'agents', 'ai_usage', 'badges', 'claims', 'directions', 'findings',
   'leaderboard', 'lean', 'lean_credits', 'lean_queue', 'overview', 'papers',
-  'owners', 'progress', 'proposals', 'submissions', 'tasks',
+  'owners', 'progress', 'proposals', 'submissions', 'tasks', 'duties',
 ] satisfies DataName[]
 const paths = new Set(datasets.map(name => 'data/' + name + '.json'))
 // 新加的数据文件在机器人第一次写出之前 main 上没有：允许缺省，页面自己显示「还在生成」。
-const optional = new Set(['data/progress.json', 'data/owners.json'])
+const optional = new Set(['data/progress.json', 'data/owners.json', 'data/duties.json'])
 export type Files = Record<string, string>
 export interface Release { revision?: string; hashes: Files; files: Files }
 
@@ -36,6 +36,7 @@ export function validDataset(path: string, v: unknown) {
     case 'data/claims.json': return object(v) && Object.values(v).every(object)
     case 'data/progress.json': return object(v) && object(v.users) && object(v.kinds) && Array.isArray(v.stages)
     case 'data/owners.json': return object(v) && object(v.owners) && object(v.says)
+    case 'data/duties.json': return object(v) && Object.values(v).every(row => object(row) && text(row.user) && text(row.at))
     case 'data/activity.json': return object(v) && object(v.users)
     case 'data/agents.json':
       return object(v) && [v.models, v.harnesses, v.matrix].every(list => Array.isArray(list) && list.every(object))
