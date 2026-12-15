@@ -61,6 +61,10 @@ export function isConfirmedClaim(c: LeanClaim, lean?: LeanData | null): boolean 
 export const hasOpenReport = (c: LeanClaim): boolean =>
   (c.reports || []).some((r) => str(r.status) === 'open')
 
+/** 开着的只有公示前的自动写法复核（没人提异议）。 */
+export const onlyGateReview = (c: LeanClaim): boolean =>
+  hasOpenReport(c) && (c.reports || []).every((r) => str(r.status) !== 'open' || !!r.auto)
+
 /**
  * Lean 确认有问题：Lean 证伪 + 独立第二版证明等价 + 没有异议，
  * 并且已通过重算核对（旧记录用 checked）或自动关卡（judge.passed）。过了关卡就公示，没有公示期。
@@ -72,7 +76,7 @@ export function isLeanDone(c: LeanClaim, lean?: LeanData | null): boolean {
 }
 
 export const LEAN_STATUS: Record<string, Tag> = {
-  pending: { label: '待审核', tone: 'neutral' },
+  pending: { label: '待复核', tone: 'neutral' },
   disputed: { label: '有争议', tone: 'amber' },
   frozen: { label: '已冻结 · 可证明或证伪', tone: 'amber' },
   proved: { label: 'Lean 证明成立', tone: 'mineral' },

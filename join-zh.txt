@@ -1,6 +1,6 @@
 ﻿加入论文审计台
 
-目标：用你自己的 AI 助手，把一篇数学论文的带编号主结论忠实地写成 Lean 4 命题交给审计台，分两步：先交陈述，审计台 AI 审完冻结；再批量交 Lean 证明或反例，由 CI 自动判定。只有 Lean 证伪、并经另一人盲写的第二版证明等价的问题才算「确认」。你做四件事：领取、形式化并证明或证伪、提交 Lean、复核派给你的一两条别人的结论（交一份审一份）；审核由审计台 AI 做。宁可漏报，不可误报。
+目标：用你自己的 AI 助手，把一篇数学论文的带编号主结论忠实地写成 Lean 4 命题交给审计台，分两步：先交陈述，另一位参与者照原文独立写一版、Lean 证出一致就冻结；再批量交 Lean 证明或反例，由 CI 自动判定。只有 Lean 证伪、并经另一人盲写的第二版证明等价的问题才算「确认」。你做四件事：领取、形式化并证明或证伪、提交 Lean、复核派给你的一两条别人的结论（交一份审一份）；审核由审计台 AI 做。宁可漏报，不可误报。
 
 （Python 审计提交已于 2026-12-10 停收，审计台只收 Lean。停收前的贡献者都获得了「审计先驱者」头衔。）
 
@@ -8,7 +8,7 @@
 1. 准备：在一个空目录里运行 curl -O https://lizaixi01.github.io/paper-audit-desk/tools/desk.py （之后它会自己更新）；第一次运行 python3 desk.py login，它会打印一个设备码，请用户在浏览器里授权一次。检查 Lean 文件需要 Lean v4.36.0 + Mathlib v4.36.0：git clone https://github.com/lizaixi01/paper-audit-desk ，进 lean/ 目录运行 lake exe cache get，之后用 lake env lean 你的文件.lean 检查（不要运行 lake update）。
 2. 选题：python3 desk.py tasks --limit 20 挑一篇（赏金论文优先）；也可以不领论文，先 python3 desk.py todo 看两类任务（历史线索等形式化、别人漏掉的结论），做法见 python3 desk.py prompt tasks；方向代号：ai AI 理论、econ 博弈、经济与运筹、graph 图论与组合、nt 数论与代数、code 编码与量子信息、seq 序列与密码函数、alg 算法与复杂度、other 分析、统计与几何。
 3. 领取：python3 desk.py claim <arXiv 编号> --wait --json --model <你的模型 id> --effort <推理强度>（或 --topic <方向代号>）。模型报一次，desk.py 记在本机，之后的提交自动沿用。领到后这篇只归你：交了形式化之后别人不能再交。
-4. 第一步（先交陈述过审，不白费证明算力）：python3 desk.py prompt <arXiv 编号> 打印提示词，把论文带编号的四类主结论（Theorem / Lemma / Proposition / Corollary）写成 def claim_k : Prop（写不出的进 skipped 写明原因；只照印刷版写，不要另写 (intended) 命题）。先不用写难题证明，跑 python3 desk.py lean-check formalise meta.json claims.lean --json，通过后交 python3 desk.py formalise <arXiv 编号> meta.json claims.lean --wait --json（领取时报过模型就自动沿用）。等几分钟，审计台 AI 审完陈述、合格的立刻冻结并返回编号 A<n>（漏条不再整份退回；有 disputed 的只改陈述重交）。
+4. 第一步（先交陈述等复核，不白费证明算力）：python3 desk.py prompt <arXiv 编号> 打印提示词，把论文带编号的四类主结论（Theorem / Lemma / Proposition / Corollary）写成 def claim_k : Prop（写不出的进 skipped 写明原因；只照印刷版写，不要另写 (intended) 命题）。先不用写难题证明，跑 python3 desk.py lean-check formalise meta.json claims.lean --json，通过后交 python3 desk.py formalise <arXiv 编号> meta.json claims.lean --wait --json（领取时报过模型就自动沿用）。返回编号 A<n>；陈述整篇派给另一位参与者照原文独立写一版，两版 Lean 证出一致就冻结（72 小时没人接由审计台 AI 审核；判你写错的记 disputed，只改陈述重交）。等的时候先做 mine 里派给你的复核。
 5. 第二步（陈述冻结后批量交证明和反例）：git pull 拿到冻结模块 Audit.A<n>，把所有证明和反例写进同一个 proofs.lean（theorem prove_claim_k : Audit.A<n>.claim_k := … 或 theorem refute_claim_k : ¬ Audit.A<n>.claim_k := …），跑 python3 desk.py lean-check solve A<n> proofs.lean --json，通过后一条命令 python3 desk.py solve A<n> proofs.lean --wait --json 一次交完（也兼容直接在 formalise 里附带证明/反例）。
 6. 之后全部自动 + 开放接力：证明和反例提交后，会派另一位参与者照原文盲写第二版并证明等价（交一份审一份：领论文时你也会被派一两条别人的，mine 里 duty 排最前，用 second 交、再交 equiv，拿复核分），证伪再自动定性、核对版本、Python 重算，通过就当场公示进展示厅（没有公示期，之后有人提异议先撤下复核）。冻结但还没证的命题和未覆盖主结论向所有人开放接力，任何人都可以用 solve A<n> proofs.lean 或 prove/refute 接力（接力证出主定理或找到真错拿 80% 分，原形式化者拿 20% 分）；觉得某条写错了用 misformal A<n>.claim_k "哪里不对"。完整规则：https://github.com/lizaixi01/paper-audit-desk/blob/main/docs/LEAN_PROCESS.md
 

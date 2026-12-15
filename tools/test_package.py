@@ -27,12 +27,12 @@ def setUpModule():
     """这些测试覆盖审计台 AI 写第二版、用大模型证等价、找反例的老路径（lean_desk.PEER_SECOND 关掉时还会用）。
     交一份审一份的新流程见 test_lean_desk.PeerSecond。"""
     global _SAVED   # 直接改属性，不用 mock.patch：FlowBase.tearDown 的 mock.patch.stopall() 会把它撤掉
-    _SAVED = (ai_desk.LLM_EQUIV, ai_desk.AI_HUNT, lean_desk.PEER_SECOND)
-    ai_desk.LLM_EQUIV, ai_desk.AI_HUNT, lean_desk.PEER_SECOND = True, True, False
+    _SAVED = (ai_desk.LLM_EQUIV, ai_desk.AI_HUNT, lean_desk.PEER_SECOND, lean_desk.PEER_FREEZE)
+    ai_desk.LLM_EQUIV, ai_desk.AI_HUNT, lean_desk.PEER_SECOND, lean_desk.PEER_FREEZE = True, True, False, False
 
 
 def tearDownModule():
-    ai_desk.LLM_EQUIV, ai_desk.AI_HUNT, lean_desk.PEER_SECOND = _SAVED
+    ai_desk.LLM_EQUIV, ai_desk.AI_HUNT, lean_desk.PEER_SECOND, lean_desk.PEER_FREEZE = _SAVED
 
 
 def meta(open3=OPEN_3, n=3):

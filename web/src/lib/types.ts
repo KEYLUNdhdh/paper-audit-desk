@@ -218,6 +218,8 @@ export interface LeanReport {
   issue?: Num
   at?: string
   status?: string
+  /** 公示前审计台 AI 自动开的写法复核（靠复核冻结的证伪），不是有人提异议。 */
+  auto?: boolean
 }
 
 /** 审计台 AI 的自动关卡：版本核对、Python 重算、定性，通过后当场公示（publish_at 是公示时间）。 */

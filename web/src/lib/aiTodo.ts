@@ -8,6 +8,9 @@ const AI_USER = 'desk-ai'
 const TRIES = 3 // 同一件事最多跨几轮巡检重试
 /** 交一份审一份（与 tools/lean_desk.py 的 PEER_SECOND 一致）：第二版由参与者交，AI 不再写第二版、找反例，只做不调模型的自动等价和裁判。 */
 export const PEER_SECOND = true
+/** 冻结也交给复核（lean_desk.PEER_FREEZE）：待审命题等参与者写第二版、证等价；72 小时没人接才轮到 AI 审核。 */
+export const PEER_FREEZE = true
+const REVIEW_FALLBACK_HOURS = 72 // lean_desk.REVIEW_FALLBACK_HOURS
 const PEER_GRACE_HOURS = 48 // 参与者的第二版交上来后，留给大家证等价的时间；过了才裁判（lean_desk.PEER_GRACE_HOURS）
 const HUNT_TRIES = 3 // 找反例：没做完的最多试三轮；AI 判断成立的不再试
 const HUNT_PER_PAPER = 5 // 与 ai_desk._cap_hunts 一致，已用掉的名额也算在内
@@ -169,7 +172,8 @@ export function buildAiTodo(
   lean: LeanData | null | undefined,
   usage?: AiUsageRow[] | null,
   proposals?: Proposal[] | null,
-  { peerSecond = PEER_SECOND, now = Date.now() }: { peerSecond?: boolean; now?: number } = {},
+  { peerSecond = PEER_SECOND, peerFreeze = PEER_FREEZE && peerSecond, now = Date.now() }:
+    { peerSecond?: boolean; peerFreeze?: boolean; now?: number } = {},
 ): AiTodoModel {
   const claims = (lean?.claims || {}) as Record<string, Rec>
   const forms = (lean?.forms || {}) as Record<string, Rec>
@@ -184,9 +188,12 @@ export function buildAiTodo(
 
   // ---- 快车道：等着回复的人在等的活 ----
   // 审核：有待审命题、AI 还没审过的形式化
+  // 交一份审一份（lean_desk.review_due_forms）：只有交上来超过 72 小时、还有待审命题没人交第二版的，才轮到 AI 兜底审核
+  const hoursSince = (at: unknown) => { const t0 = Date.parse(String(at || '')); return Number.isFinite(t0) ? (now - t0) / 3600e3 : Infinity }
   const reviewAll = fs.filter((f) => human(f)
-    && (byForm.get(f.id) || []).some((c) => c.status === 'pending')
-    && !(byForm.get(f.id) || []).some((c) => (c.reviews || []).some((r: Rec) => r.user === AI_USER)))
+    && (byForm.get(f.id) || []).some((c) => c.status === 'pending' && !(c.reviews || []).some((r: Rec) => r.user === AI_USER)
+      && (!peerFreeze || (hoursSince(f.at) >= REVIEW_FALLBACK_HOURS
+        && (!forms[secondId(c.id)] || hoursSince(forms[secondId(c.id)].at) >= REVIEW_FALLBACK_HOURS)))))
   const review = reviewAll.filter((f) => tries(f.ai_review) < TRIES)
   // 申诉和审核共用 review 配额，排在审核后面（todo() 的 forms + appeals）
   const appealAll = cs.filter((c) => (c.appeal || {}).status === 'open')
@@ -251,8 +258,15 @@ export function buildAiTodo(
 
   // 第二版与等价：证伪的命题，和审计包里干净最新版上证明成立的命题，还差独立第二版等价的；证伪的先做
   const needsSecond = (c: Rec) => c.status === 'refuted' || (c.status === 'proved' && !!(forms[c.form] || {}).package)
+    || (peerFreeze && c.status === 'pending' && human(c) && !(forms[c.form] || {}).second_of && !superseded.has(c.form))
+  // 待审命题只认和派来的盲写第二版证出的等价（lean_desk.blind_equivalent）
+  const blindEquivalent = (c: Rec) => {
+    const b = claims[secondId(c.id) + '.claim_1']
+    return !!b && (forms[secondId(c.id)] || {}).second_of === c.id && b.status !== 'retired' && lower(b.user) !== lower(c.user)
+      && (c.equiv || []).some((e: Rec) => e.other === b.id)
+  }
   const activeSecond = (c: Rec) => {
-    if (!needsSecond(c) || equivalent(c, claims)) return false
+    if (!needsSecond(c) || (c.status === 'pending' ? blindEquivalent(c) : equivalent(c, claims))) return false
     if (c.status === 'proved') return !superseded.has(c.form) && !dirty.has(c.form)
     if (c.status === 'refuted' && superseded.has(c.form)) {
       const f = forms[c.form] || {}
@@ -329,7 +343,9 @@ export function buildAiTodo(
   }
 
   const reviewStage: TodoStage = {
-    ...stage('fast', 'review', '审核新提交', '大家交的形式化：逐条对照原文，冻结或标为有争议；提交者申诉的命题换一家模型再看一次',
+    ...stage('fast', 'review', '审核新提交', peerFreeze
+      ? '交上来 72 小时还没人复核的形式化：AI 兜底逐条对照原文，冻结或标为有争议；提交者申诉的命题换一家模型再看一次'
+      : '大家交的形式化：逐条对照原文，冻结或标为有争议；提交者申诉的命题换一家模型再看一次',
       [...newest(review.map(fromForm)), ...newest(appeal.map((c) => fromClaim(c, '申诉')))],
       reviewAll.length + appealAll.length, limits.review, true),
     ...(appealAll.length ? { sub: { label: '复审申诉', count: appeal.length } } : {}),

@@ -275,7 +275,7 @@ export default function User() {
                     <summary>得分构成</summary>
                     <p><span className="sr-only">得分构成：</span>{partsText}</p>
                   </details>
-                ) : <p className="mt-4 text-sm leading-6 text-dim">还没有 Lean 得分：形式化要审核冻结之后才算分。</p>}
+                ) : <p className="mt-4 text-sm leading-6 text-dim">还没有 Lean 得分：形式化要冻结之后才算分。</p>}
               </section>
             )}
 

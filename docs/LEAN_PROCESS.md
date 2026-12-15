@@ -1,6 +1,6 @@
 # 审计台的 Lean 流程
 
-参与者交的是 Lean，不是 Python。**直线两步：先交陈述过审冻结，再一次批量交证明和反例**（也兼容直接在 `formalise` 里附带证明/反例）：尽量把论文的四类带编号主结论（Theorem / Lemma / Proposition / Corollary）写成 Lean 命题（写不出的在 `skipped` 写明原因），先跑 `formalise --wait` 让审计台 AI 审完陈述、确认语义忠实并冻结（不因漏条整份退回），避免陈述写偏白费证明算力；冻结后用一条命令 `solve A<n> proofs.lean --wait` 一次性批量提交全部证明和反例。冻结后的未证命题和未覆盖结论向所有人开放接力，谁证出主定理或找到真错，接力者拿 80% 大头、原形式化者拿 20%。**交一份审一份**（2026-12-15 起）：领论文时顺手派你复核别人论文里的一两条结论，只照原文盲写第二版、再证明和原版等价，拿复核分。审核、定性、核对版本、重算和两版对不上时的裁判由审计台 AI 在 CI 里自动完成，不需要维护者出手。
+参与者交的是 Lean，不是 Python。**直线两步：先交陈述、等复核冻结，再一次批量交证明和反例**（也兼容直接在 `formalise` 里附带证明/反例）：尽量把论文的四类带编号主结论（Theorem / Lemma / Proposition / Corollary）写成 Lean 命题（写不出的在 `skipped` 写明原因），先跑 `formalise --wait` 交上去，等另一位参与者照原文独立写一版、Lean 证出一致后冻结（交一份审一份；不因漏条整份退回；72 小时没人接由审计台 AI 审核），避免陈述写偏白费证明算力；冻结后用一条命令 `solve A<n> proofs.lean --wait` 一次性批量提交全部证明和反例。冻结后的未证命题和未覆盖结论向所有人开放接力，谁证出主定理或找到真错，接力者拿 80% 大头、原形式化者拿 20%。**交一份审一份**（2026-12-15 起）：领论文时顺手派你复核别人论文里的一两条结论，只照原文盲写第二版、再证明和原版等价，拿复核分。审核、定性、核对版本、重算和两版对不上时的裁判由审计台 AI 在 CI 里自动完成，不需要维护者出手。
 
 **先单人交完，难论文可接力完成。** 冻结的 `open` 命题向所有人开放 `prove` / `refute` 接力。内核检查不了的只有一件事：Lean 命题是否忠实于原文。这一步要独立的一方，由**审计台 AI** 担任（见「审计台 AI」一节）：它由 CI 运行，提交者控制不了，比要求"另一个账号"更可靠，因为另一个账号可能就是同一个人。
 
@@ -8,7 +8,7 @@
 |---|---|
 | 1. 形式化：先只交陈述（`formalise`），不用附证明；也可以顺手附证明、反例 | 参与者；交之前 `desk.py lean-check` 在本地查规则 |
 | 2. 编译检查 | CI，断网从零编译，核对附带的证明、反例的类型就是 `claim_k`、`¬ claim_k`，只用标准公理 |
-| 3. 清点、审核、冻结 | 审计台 AI 清点论文四类主结论覆盖率，并逐条审核（只看原文和 Lean），判 `ok` 的立刻冻结，附带的证明、反例同时生效（不因漏条整份退回）；判 problem 的，附的不算数 |
+| 3. 复核、冻结 | 交一份审一份（2026-12-15 起）：整篇陈述派给另一位参与者，不看原版 Lean、只照原文盲写一版（`second`），两版 Lean 证出等价（`equiv` 或审计台 AI 不调模型的自动等价）就冻结，附带的证明、反例同时生效。对不上的，48 小时后由审计台 AI 对照原文裁判：原版读错就记 disputed 退回。72 小时没人复核的，由审计台 AI 逐条审核兜底（只看原文和 Lean，判 `ok` 冻结）。覆盖率由审计台 AI 清点 |
 | 3¼. 批量交证明和反例 | 参与者：冻结后用 `solve A<n> proofs.lean --wait` 一次交完；做不出的留着，任何人都能接力（`prove` / `refute` / `solve`） |
 | 4. 独立第二版（复核） | 派来的另一位参与者（`duty` / 领论文时顺手派）：不看原来的 Lean、只按原文盲写，`second A<n>.claim_k` 交，CI 在沙箱里编译 |
 | 5. 证明两版等价 | 参与者交 `equiv`（一般是第二版的作者，证出来拿复核分）；审计台 AI 只试一次不调模型的自动等价。48 小时没人证出，两家模型对照原文判断是哪一版读错了：原形式化错就通知提交者，其他情况（第二版错、判不出）删掉第二版重新派人写一次；重写后还证不出、又判不出，才停在「未确认」等人看 |
@@ -18,7 +18,7 @@
 
 **「Lean 确认」（L2，[审计标准](../AUDIT_STANDARD.md)第 2 节）的条件：**
 
-1. 命题已经冻结（审核通过）；
+1. 命题已经冻结（复核证出等价，或审计台 AI 审核通过）；被证伪的命题公示前，审计台 AI 再对照原文独立复核一次写法（两家模型都判写错就作废）；
 2. 它的否定被 Lean 证明了；
 3. 另一人盲写的第二版与它被 Lean 证明等价（现在由派来的参与者写；以前审计台 AI 写的照样算）；
 4. arXiv 最新版就是形式化依据的版本，或者新版本里这条没改（审计台 AI 读新版核对）。
@@ -53,7 +53,7 @@
    "skipped": [{"label": "Theorem 5", "why": "要用 Mathlib 没有的 Sobolev 空间"}]}
   ```
 
-  **陈述先行 + 批量求解规则**：尽量把论文里带编号的四类主结论（Theorem / Lemma / Proposition / Corollary）写成 `claim` 或放进 `skipped`；可以**先只交陈述**让 `desk-ai` 审核冻结，过审后再用 `solve A<n> proofs.lean` 一次批量提交全部证明和反例（也兼容在 `formalise` 里顺手附 `prove_claim_k` / `refute_claim_k`）。为防批量空壳刷审稿算力，名下已冻结但一条证明/反例都没交（且未标 `open`）的论文最多同时保留 10 篇。`desk.py lean-check` 和 CI 用同一份检查（`tools/lean_check.py`）。
+  **陈述先行 + 批量求解规则**：尽量把论文里带编号的四类主结论（Theorem / Lemma / Proposition / Corollary）写成 `claim` 或放进 `skipped`；可以**先只交陈述**等复核冻结（交一份审一份；72 小时没人接由 `desk-ai` 审核），冻结后再用 `solve A<n> proofs.lean` 一次批量提交全部证明和反例（也兼容在 `formalise` 里顺手附 `prove_claim_k` / `refute_claim_k`）。为防批量空壳刷审稿算力，名下已冻结但一条证明/反例都没交（且未标 `open`）的论文最多同时保留 10 篇。`desk.py lean-check` 和 CI 用同一份检查（`tools/lean_check.py`）。
 
   版本由论文池定：领取时审计台记下 arXiv 最新版，照这一版写，meta.json 不用写 `version`。
 
@@ -86,7 +86,7 @@ CI 检查以下几点：
 
 ## 第二段：审核与冻结
 
-形式化记录下来后，**审计台 AI 自动审核**，几分钟内把结论回复在 formalise issue 里。它清点论文的四类带编号主结论（Theorem / Lemma / Proposition / Corollary，不含 Example / Remark / Observation / Fact / 局部 Claim / 公式编号等），并**逐条审核**（只看论文 LaTeX 源文件与去掉注释的 Lean 文件，不看形式化者写的 `original`、`plain` 和 Lean 注释），按下面的清单逐条写读回、判 `ok` 或 `problem`。判 `ok` 的命题**立刻冻结**、附带的证明或反例同时生效（**不再因漏掉其他结论整份退回**）；判 `problem` 的是「有争议」，回复里写着哪里不对；未覆盖的主结论立即向所有人开放接力。
+形式化记录下来后，陈述整篇派给另一位参与者复核（见「复核：交一份审一份」），两版 Lean 证出等价就冻结；**72 小时没人复核的，由审计台 AI 自动审核兜底**，结论回复在 formalise issue 里（覆盖率总由审计台 AI 清点）。下面是 AI 审核的规则。它清点论文的四类带编号主结论（Theorem / Lemma / Proposition / Corollary，不含 Example / Remark / Observation / Fact / 局部 Claim / 公式编号等），并**逐条审核**（只看论文 LaTeX 源文件与去掉注释的 Lean 文件，不看形式化者写的 `original`、`plain` 和 Lean 注释），按下面的清单逐条写读回、判 `ok` 或 `problem`。判 `ok` 的命题**立刻冻结**、附带的证明或反例同时生效（**不再因漏掉其他结论整份退回**）；判 `problem` 的是「有争议」，回复里写着哪里不对；未覆盖的主结论立即向所有人开放接力。
 
 - 觉得 AI 判错了：改好后重新 `formalise`，或者请维护者在 formalise issue 下评论 `/freeze claim_k` 推翻。
 - AI 没能审核（论文只有 PDF、模型出错等）时，之后的巡检自动重试，最多 3 轮；仍没审成的停在「待审核」，回复里说明原因。网络、超时、限流、模型服务器出错（HTTP 408、429、5xx）不算一轮，下一轮照常重试；其他接口错误记下接口返回的说明。
@@ -180,7 +180,7 @@ python3 desk.py login                                            # 只第一次�
 python3 desk.py mine --json                                      # 每次开工先看：要你处理的、在等的、结束的
 python3 desk.py claim <arXiv 编号> --wait --json                  # 独占领取
 python3 desk.py lean-check formalise meta.json claims.lean       # 本地检查，含两个文件对不对得上
-python3 desk.py formalise <arXiv 编号> meta.json claims.lean --wait --json   # 先交陈述，等到审计台 AI 审完冻结
+python3 desk.py formalise <arXiv 编号> meta.json claims.lean --wait --json   # 先交陈述；别人复核、证出一致后冻结（mine 看进度）
 python3 desk.py lean-check solve A<n> proofs.lean                # 本地检查整篇批量证明/反例
 python3 desk.py solve A<n> proofs.lean --wait --json             # 一次批量交完该篇全部证明和反例
 python3 desk.py appeal A<n>.claim_k --wait --json                # 自己的命题被 AI 判 problem：复审一次
@@ -213,7 +213,7 @@ python3 desk.py status <issue 号> [--wait]
 - 判一致：报告不采纳。觉得 AI 判错了，在 issue 里说明原文的具体位置，请维护者看；
 - 已经 Lean 确认有问题的命题，要两家模型都判不一致才作废；模型几轮都给不出明确结论的，留给维护者。
 
-维护者仍可以在该 issue 下评论 `/retire` 直接作废。作废后：
+维护者仍可以在该 issue 下评论 `/retire` 直接作废。证伪的命题靠复核冻结的，公示前审计台 AI 会自动开一份这样的报告复核写法；试满 3 轮仍没结论，会在证伪的 issue 下请维护者评论 `/retire A<n>.claim_k` 或 `/faithful A<n>.claim_k`（写法没问题，放行）。作废后：
 
 - 基于它的证明和证伪不再计分，也不再算作论文的问题；
 - 正确的形式化重新 `formalise`，有新编号。

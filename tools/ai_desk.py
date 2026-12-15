@@ -2408,7 +2408,7 @@ def todo(s):
     claims = s['claims'].values()
     sup = lean_desk.superseded_forms(s)
     active_sec = lean_desk.active_second_claims(s)
-    pending = lean_desk.pending_review_forms(s)
+    pending = lean_desk.review_due_forms(s)
     forms = [f for f in s['forms'].values() if f.get('user') != lean_desk.AI_USER
              and _retryable(f.get('ai_review')) and f['id'] in pending]
     seconds = [c for c in active_sec if (
@@ -2427,11 +2427,14 @@ def todo(s):
     appeals = [c for c in claims if (c.get('appeal') or {}).get('status') == 'open' and _retryable(c.get('appeal'))]
     newest = lambda xs: sorted(xs, key=lambda x: (-(x.get('issue') or (x.get('result') or {}).get('issue') or 0), x.get('id', '')))
     appeals = sorted(appeals, key=lambda c: (-((c.get('appeal') or {}).get('issue') or 0), c['id']))
-    seconds = newest([c for c in seconds if c['status'] == 'refuted']) + newest([c for c in seconds if c['status'] == 'proved'])   # 证伪的先做
+    # 证伪的先做；再做等冻结的（PR2：交了的人在等）；证明成立的最后
+    seconds = (newest([c for c in seconds if c['status'] == 'refuted']) + newest([c for c in seconds if c['status'] == 'pending'])
+               + newest([c for c in seconds if c['status'] == 'proved']))
     differs = [c for c in active_sec if not c.get('differ')
                and lean_desk.second_id(c['id']) in s['forms'] and not _retryable(c.get('ai_equiv'))
                and _retryable(c.get('ai_differ')) and peer_grace_over(s, c)]
-    differs = newest([c for c in differs if c['status'] == 'refuted']) + newest([c for c in differs if c['status'] == 'proved'])
+    differs = (newest([c for c in differs if c['status'] == 'refuted']) + newest([c for c in differs if c['status'] == 'pending'])
+               + newest([c for c in differs if c['status'] == 'proved']))
     return newest(forms) + [('appeal', c) for c in appeals], seconds, oldest_first(judges), newest(hunts), newest(covers), differs
 
 

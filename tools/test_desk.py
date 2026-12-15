@@ -989,7 +989,7 @@ class Pair(unittest.TestCase):
 
 class WaitForReview(unittest.TestCase):
     def test_status_wait_resumes_review_after_submitting_without_wait(self):
-        for kind, followup in [('formalise', 'ai-review'), ('appeal', 'ai-appeal')]:
+        for kind, followup in [('appeal', 'ai-appeal')]:   # formalise 不再等 AI 审核：冻结要等参与者复核
             with self.subTest(kind=kind):
                 first = dict(kind=kind, status='ok', claims=['A42.claim_1'])
                 final = dict(kind=followup, status='ok', claims={'A42.claim_1': 'frozen'})

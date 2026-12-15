@@ -44,7 +44,7 @@ const HELPS: Array<{
   {
     icon: FileCode,
     title: 'Lean 形式化',
-    text: '把论文的结论写成 Lean 命题，冻结后再交证明或反例。审计台会审核提交的内容、独立重写命题并验证等价。',
+    text: '把论文的结论写成 Lean 命题，冻结后再交证明或反例。交一份审一份：另一位参与者照原文独立重写命题、Lean 验证两版等价，审计台 AI 只处理对不上的。',
     href: SITE + '/prompt/lean-zh.md',
     label: '看 Lean 提示词',
   },
@@ -362,7 +362,7 @@ function ScoreRules() {
   return (
     <div className="max-w-2xl">
       <p className="text-base leading-7 text-dim">
-        按篇计分：每人每篇论文每项只算一次，报告形式化错误不再加分。「找到问题」在审计台 AI 独立写的那一版和你的命题对上时先记 5 分基础分，自动关卡定性为实质性后补到 30 分；只升不降，不会先给高分再扣回。审核和再写一版都由审计台 AI 做，不计分。全部历史已按这套规则重算（2026-12-12）。
+        按篇计分：每人每篇论文每项只算一次，报告形式化错误不再加分。「找到问题」在别人独立写的那一版和你的命题对上时先记 5 分基础分，自动关卡定性为实质性后补到 30 分；只升不降，不会先给高分再扣回。复核别人的论文（独立写一版并证出等价）记复核分。全部历史已按这套规则重算（2026-12-12）。
       </p>
       <table className="mt-5 w-full table-fixed border-collapse text-xs">
         <colgroup>

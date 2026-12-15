@@ -39,7 +39,7 @@ RECOMMEND_POINTS = 5
 # 命题状态码的白话（机器人回复里跟在状态码后面）。tools/desk.py 有同一份 CLAIM_STATUS，test_desk 核对两边一致。
 # refuted 没确认前只说「按这份 Lean 写法不成立」，不说论文错了（AUDIT_STANDARD：Lean 确认才算）。
 STATUS_ZH = {
-    'pending': '等审计台 AI 审核',
+    'pending': '等复核：另一位参与者照原文独立写一版、证出两版一致就冻结（72 小时没人接由审计台 AI 审核）',
     'disputed': '审核没通过（原因见 why），照 why 改好后重交',
     'frozen': '审核通过，Lean 写法定下来了；还没人证明它成立，也没人推翻它',
     'proved': '已证明成立：有 Lean 证明，按这份 Lean 写法这条结论成立',

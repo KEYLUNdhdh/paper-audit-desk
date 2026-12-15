@@ -1,6 +1,6 @@
 import type { LeanClaim, LeanData, LeanForm } from './types'
 import { bool, num, paperQuery, str, term } from './format'
-import { hasOpenReport, isConfirmedClaim, isLeanDone, LEAN_STATUS, type Tag } from './desk'
+import { hasOpenReport, isConfirmedClaim, isLeanDone, LEAN_STATUS, onlyGateReview, type Tag } from './desk'
 import { REPO } from './site'
 
 export interface LeanKpis {
@@ -35,6 +35,7 @@ export function leanStatusTag(claim: LeanClaim, lean?: LeanData | null): Tag {
   if (isLeanDone(claim, lean)) return { label: 'Lean 确认有问题', tone: 'vermilion' }
   if (isConfirmedClaim(claim, lean)) {
     const judge = claim.judge
+    if (onlyGateReview(claim)) return { label: 'Lean 确认 · 公示前 AI 复核写法', tone: 'amber' }
     if (hasOpenReport(claim)) return { label: 'Lean 确认 · 有异议，已撤下公示', tone: 'amber' }
     if (judge?.version?.corrected_in) return { label: '已在 ' + str(judge.version.corrected_in) + ' 改正', tone: 'neutral' }
     if (judge) return { label: 'Lean 确认 · 自动关卡没通过', tone: 'neutral' }

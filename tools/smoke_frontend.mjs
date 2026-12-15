@@ -1950,10 +1950,10 @@ async function suiteJoin() {
     d.copyButtons === 3 && d.labels.length === 3
       && d.labels[0] === '复制 AI 参与 prompt' && d.labels[1] === '复制任务 prompt' && d.labels[2] === '复制给 AI 的推荐 prompt',
     d.labels);
-  check('join「交了之后会怎样」流程 4 条（你的 AI 领一篇 / 你的 AI 写成 Lean / 审计台 AI 检查 / 确认问题）',
+  check('join「交了之后会怎样」流程 4 条（你的 AI 领一篇 / 你的 AI 写成 Lean / 别人复核 / 确认问题）',
     d.flow.length === 4 && d.flow[0].title.indexOf('你的 AI 领一篇') === 0
       && d.flow[1].title.indexOf('你的 AI 写成 Lean') === 0
-      && d.flow[2].title.indexOf('审计台 AI 检查') === 0
+      && d.flow[2].title.indexOf('别人复核') === 0
       && d.flow[3].title.indexOf('确认问题') === 0,
     d.flow.map(f => f.title));
   check('join 不再放赏金榜，hero 和方向说明里各有一个去「论文」页赏金榜（#/results?section=bounty）的链接',
