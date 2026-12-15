@@ -90662,6 +90662,71 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3886": {
+   "id": "A3886",
+   "paper": "1810.00826",
+   "user": "Zinczinc67",
+   "issue": 3886,
+   "at": "2026-12-15T05:42:19Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Lemma 1 (theorem:upper): any aggregation-based GNN is at most as powerful as the WL test",
+     "why": "结论关于任意基于邻域聚合的图神经网络 A:G→R^d 与 1-WL 同构检验的判别力比较。Mathlib 没有图神经网络、邻域聚合层、WL 顶点细化/重标记过程的定义，也没有可表达 'A 把 G1,G2 映到不同嵌入 ⇒ WL 判定非同构' 的形式框架；忠实写出需要先自建整个 GNN/WL 语义，故放进 skipped。"
+    },
+    {
+     "label": "Theorem 2 (theorem:condition): injective aggregate/update and readout attain WL power",
+     "why": "结论断言：若聚合/更新 f,φ 与图级 readout 都是单射，则 GNN 能把 WL 判为非同构的图映到不同嵌入。依赖 Mathlib 中不存在的 GNN 层迭代 h_v^(k)=φ(h_v^(k-1),f({...}))、多重集上的单射函数与 WL 判别关系，无法忠实写成 Prop，故 skipped。"
+    },
+    {
+     "label": "Lemma (theorem:countability): countability propagates across GNN layers",
+     "why": "结论：输入特征空间 X 可数时，GNN 第 k 层函数 g^(k) 的值域（节点隐特征空间）对所有 k 也可数。依赖未定义的 GNN 层参数化 g^(k) 及 '定义在有界大小多重集上' 的前提；Mathlib 无 GNN 层概念，无法忠实写出，故 skipped。"
+    },
+    {
+     "label": "Lemma (theorem:sum): sum aggregators are universal injective multiset functions",
+     "why": "结论：X 可数时存在 f:X→R^n 使 h(X)=Σ_{x∈X} f(x) 对有界大小多重集唯一（单射），且任意多重集函数 g 可分解为 g(X)=φ(Σ_{x∈X} f(x))。构造依赖从可数集到 R^n 的特定编码与 Zaheer et al. 2017 的 deep-sets 表示定理，Mathlib 没有可数多重集到 R^n 的这类注入编码或其通用分解框架，故 skipped。"
+    },
+    {
+     "label": "Corollary 1 (lemma:gin-wl): GIN update (1+eps)f(c)+Σf(x) is unique and universal",
+     "why": "结论：X 可数时对无穷多个 eps（含全体无理数），h(c,X)=(1+eps)f(c)+Σ_{x∈X} f(x) 对 (c,X) 唯一，且任意此类函数可分解。同样依赖 Mathlib 缺失的可数多重集单射编码与通用表示定理，且需对 eps 的无理数集合做量词刻画，无法忠实写出，故 skipped。"
+    },
+    {
+     "label": "Corollary 2 (theorem:mean): mean aggregator captures the distribution of a multiset",
+     "why": "结论：X 可数时存在 f:X→R^n 使 h(X)=(1/|X|)Σ f(x) 满足 h(X1)=h(X2) 当且仅当 X1=(S,m)、X2=(S,k·m) 同分布。论文中 '同分布' 用非形式化的 (S,m)/(S,k·m) 记号，且需要专门的单射编码使均值恰好识别比例；Mathlib 无此框架，忠实写出会改变原意，故 skipped。"
+    },
+    {
+     "label": "Corollary 3 (theorem:max-pooling): max aggregator captures the underlying set",
+     "why": "结论：X 可数时存在 f:X→R^∞ 使 h(X)=max_{x∈X} f(x) 满足 h(X1)=h(X2) 当且仅当 X1,X2 有相同的底层集合。依赖 R^∞（可数无穷维实空间）上的逐坐标 max 与可数集到二进制指示向量的注入编码；Mathlib 没有 R^∞ 这一对象及相应编码定理，强行改写会弱化原意，故 skipped。"
+    },
+    {
+     "label": "Lemma 5",
+     "original": "Assume X is countable. There exists f:X→R^n so that h(X)=sum_{x in X} f(x) is unique for each multiset X of bounded size, and any multiset function decomposes as phi(sum f(x)).",
+     "why": "原文的多重集定义为二元组 (S,m:S→ℕ≥1)，且 g 取遍所有 multiset function；Mathlib 的 Multiset 表示与此不同，没有该二元组上的函数论域，也没有把任意多重集函数分解为 phi(sum f) 的框架。存在量词中 n 的取值依赖 bounded size 且原文未明确，无法在 Mathlib 中逐字写出这一存在性命题。"
+    },
+    {
+     "label": "Corollary 6",
+     "original": "Assume X is countable. There exists f:X→R^n so that for infinitely many epsilon including all irrationals, h(c,X)=(1+epsilon)f(c)+sum_X f(x) is unique for each pair (c,X), and any g decomposes accordingly.",
+     "why": "原文论域是 (c,X) 其中 X 为上述二元组多重集，且要求对无穷多 ε（含所有无理数）成立；Mathlib 没有这种二元组多重集上的点对函数论域，也无法表达『对无穷多 ε 包括全部无理数』这一量词，命题无法忠实写出。"
+    },
+    {
+     "label": "Corollary 8",
+     "original": "Assume X is countable. There exists f:X→R^n so that for h(X)=(1/|X|)sum_X f(x), h(X1)=h(X2) iff X1 and X2 have the same distribution.",
+     "why": "原文用 X1=(S,m)、X2=(S,k·m) 定义『相同分布』，k∈ℕ≥1；Mathlib 没有与原文二元组定义一致的多重集分布谓词，也无法写出 |X2|≥|X1| 下该 iff 的精确论域，故不能忠实形式化。"
+    },
+    {
+     "label": "Corollary 9",
+     "original": "Assume X is countable. Then there exists f:X→R^∞ so that for h(X)=max_{x in X} f(x), h(X1)=h(X2) iff X1 and X2 have the same underlying set.",
+     "why": "原文要求 f:X→ℝ∞（可数无限维向量）并逐坐标取 max；Mathlib 没有 ℝ∞ 类型，也没有与该极限空间一致的 max 聚合记号，因此 f 的存在性命题无法忠实写出。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -705874,6 +705939,34 @@
    "reports": [],
    "result": null,
    "open": "证明要对 n 归纳并反复调用 Lemma 1（每次删去一个闭邻域）；Lemma 1 又依赖 Lemma 2 的九类诱导子图双射计数，这部分尚未形式化。已试过直接对 triangleFinset 做归纳，但 Mathlib 缺少「删去闭邻域后最大度仍 ≤ d 且三角形数可分解」的可复用引理，卡在内外两层计数上。"
+  },
+  "A3886.claim_1": {
+   "id": "A3886.claim_1",
+   "form": "A3886",
+   "paper": "1810.00826",
+   "user": "Zinczinc67",
+   "label": "Lemma 3 (Section 3.1): 1-layer perceptrons are not sufficient",
+   "original": "There exist finite multisets X1 != X2 so that for any linear mapping W, sum_{x in X1} ReLU(W x) = sum_{x in X2} ReLU(W x).",
+   "plain": "存在两个不同的有限多重集 X1≠X2（取 X1={e,e}, X2={2e}），使得对任意无偏置线性映射 W 与任意输出维数，逐坐标 ReLU 后求和相等：Σ ReLU(Wx) 在 X1 与 X2 上相同。证明用 ReLU(2a)=2ReLU(a)（正齐次性）与 W 的线性性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3886,
+    "at": "2026-12-15T05:42:19Z",
+    "module": "Audit.A3886",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "high"
+    }
+   }
   }
  }
 }
