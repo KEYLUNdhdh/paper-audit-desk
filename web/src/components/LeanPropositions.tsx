@@ -10,6 +10,7 @@ import SearchInput from './SearchInput'
 import Pagination from './Pagination'
 import Skeleton from './Skeleton'
 import Tag from './Tag'
+import SealBadge from './SealBadge'
 import MathText from './MathText'
 import PaperLink from './PaperLink'
 import { str } from '../lib/format'
@@ -90,6 +91,18 @@ export default function LeanPropositions({ lean, titles, published, loading = fa
   const query = useDeferredValue(q)
   const kpis = useMemo(() => leanKpis(lean), [lean])
   const entries = useMemo(() => leanFormEntries(lean, titles), [lean, titles])
+  const formStats = useMemo(() => {
+    const map = new Map<string, FormStats>()
+    for (const claim of Object.values(lean?.claims || {})) {
+      if (!claim.form || str(claim.status) === 'retired') continue
+      let rec = map.get(claim.form)
+      if (!rec) { rec = { total: 0, proved: 0, frozen: 0 }; map.set(claim.form, rec) }
+      rec.total += 1
+      if (str(claim.status) === 'proved') rec.proved += 1
+      else if (str(claim.status) === 'frozen') rec.frozen += 1
+    }
+    return map
+  }, [lean])
   const filtered = useMemo(() => filterLeanEntries(entries, filter, lean), [entries, filter, lean])
   const hits = useMemo(() => {
     const matches = searchLeanEntries(filtered, query)
@@ -171,7 +184,8 @@ export default function LeanPropositions({ lean, titles, published, loading = fa
             </div>
           )}
           {pageRows.map(entry => (
-            <LeanFormRow key={entry.id} entry={entry} lean={lean} byClaim={byClaim}
+            <LeanFormRow key={entry.id} entry={entry} lean={lean} byClaim={byClaim} filter={filter}
+              stats={formStats.get(entry.id)}
               hasEvidence={published.has(entry.paper) && entry.claims.some(c => isLeanDone(c, lean))} />
           ))}
           {!pageRows.length && (emptyPaper ? (
@@ -211,14 +225,18 @@ export default function LeanPropositions({ lean, titles, published, loading = fa
   )
 }
 
+type FormStats = { total: number; proved: number; frozen: number }
+
 type LeanFormRowProps = {
   entry: LeanFormEntry
   lean?: LeanData | null
   byClaim: boolean
+  filter: LeanFilter
+  stats?: FormStats
   hasEvidence: boolean
 }
 
-function LeanFormRow({ entry, lean, byClaim, hasEvidence }: LeanFormRowProps) {
+function LeanFormRow({ entry, lean, byClaim, filter, stats, hasEvidence }: LeanFormRowProps) {
   // null means never opened. Keep the typeset body through the collapse
   // animation, but don't build every formula and action during navigation.
   const [expanded, setExpanded] = useVisitState<boolean | null>('form:' + entry.id, null)
@@ -226,6 +244,14 @@ function LeanFormRow({ entry, lean, byClaim, hasEvidence }: LeanFormRowProps) {
   // 三处都 stopPropagation：它们是 <summary> 里的链接，不能被当成「展开/收起」。
   const issueLabel = 'GitHub issue #' + entry.issue + '：这份形式化的提交与讨论'
   const paperLabel = '在 arXiv 打开 ' + entry.paper
+  const allProved = !!stats && stats.total > 0 && stats.proved === stats.total
+  const inlineSeal = allProved && filter !== 'frozen'
+    ? <SealBadge variant="mineral" label="Lean 证毕" inline />
+    : filter === 'proved'
+      ? <SealBadge variant="mineral" label="Lean 已证" inline />
+      : filter === 'frozen'
+        ? <SealBadge variant="open" label="待证明" inline />
+        : null
   return (
     <details className="group border-b border-line" open={expanded ?? false} onToggle={e => setExpanded(e.currentTarget.open)}>
       <summary>
@@ -261,6 +287,7 @@ function LeanFormRow({ entry, lean, byClaim, hasEvidence }: LeanFormRowProps) {
         <span className="lean-author">
           <span className="num">{entry.version}</span>
           {entry.user && <span>@{entry.user}</span>}
+          {inlineSeal}
         </span>
         <span className="claim-count">{entry.allSkipped ? '整篇跳过' : entry.claims.length + ' 条命题'}</span>
         <ChevronDown className="lean-chevron" size={16} />
@@ -273,16 +300,26 @@ function LeanFormRow({ entry, lean, byClaim, hasEvidence }: LeanFormRowProps) {
           {!byClaim && entry.form.skipped?.map(s => [s.label, s.why].join(' ')).join(' ')}
         </span>
       ) : (
-        <ClaimBody entry={entry} lean={lean} byClaim={byClaim} hasEvidence={hasEvidence} />
+        <ClaimBody entry={entry} lean={lean} byClaim={byClaim} filter={filter} stats={stats} hasEvidence={hasEvidence} />
       )}
     </details>
   )
 }
 
-function ClaimBody({ entry, lean, byClaim, hasEvidence }: LeanFormRowProps) {
+function ClaimBody({ entry, lean, byClaim, filter, stats, hasEvidence }: LeanFormRowProps) {
   const skipped = byClaim ? [] : entry.form.skipped || []
   const notices = leanFormNotices(entry.form, entry.allSkipped)
   const text = useContext(TextCtx)
+  const visibleProved = entry.claims.filter(c => str(c.status) === 'proved').length
+  const visibleFrozen = entry.claims.filter(c => str(c.status) === 'frozen').length
+  const provedCount = stats ? stats.proved : visibleProved
+  const frozenCount = stats ? stats.frozen : visibleFrozen
+  const totalCount = stats ? stats.total : entry.claims.length
+  const showProofStrip = visibleProved > 0 && provedCount > 0 && totalCount > 0
+  const showOpenStrip = !showProofStrip && visibleFrozen > 0 && (filter === 'frozen' || !hasEvidence)
+  const fullProved = provedCount === totalCount
+  const dispFrozen = frozenCount > 0 ? frozenCount : visibleFrozen
+  const dispTotal = totalCount > 0 ? totalCount : entry.claims.length
   return (
     <div className="claim-body border-t border-line px-1 py-3">
       {text.pending && <p className="lean-text-pending mb-2 text-xs text-dim" role="status">白话说明和跳过的结论还在加载…</p>}
@@ -294,8 +331,33 @@ function ClaimBody({ entry, lean, byClaim, hasEvidence }: LeanFormRowProps) {
       )}
       {hasEvidence && (
         <Link className="claim-evidence" to={'/findings?paper=' + encodeURIComponent(entry.paper)}>
+          <SealBadge variant="vermilion" label="证伪" press />
           查看公示证据 <ArrowRight size={15} aria-hidden="true" />
         </Link>
+      )}
+      {showProofStrip && (
+        <div className="pad-proof-strip">
+          <SealBadge variant="mineral" label={fullProved ? 'Lean 证毕' : 'Lean 已证'} press />
+          <span className="pad-proof-strip-note">
+            {fullProved ? (
+              <>本份形式化共 <strong>{provedCount}</strong> 条命题已由 Lean 内核证明成立</>
+            ) : (
+              <>已由 Lean 内核证明 <strong>{provedCount} / {totalCount}</strong> 条命题成立</>
+            )}
+          </span>
+        </div>
+      )}
+      {showOpenStrip && (
+        <div className="pad-open-strip">
+          <SealBadge variant="open" label="待证明" />
+          <span className="pad-open-strip-note">
+            {dispFrozen === dispTotal ? (
+              <>本份形式化共 <strong>{dispFrozen}</strong> 条命题已冻结，等待证明或证伪</>
+            ) : (
+              <>尚有 <strong>{dispFrozen} / {dispTotal}</strong> 条命题已冻结，等待证明或证伪</>
+            )}
+          </span>
+        </div>
       )}
       {entry.allSkipped ? (
         <SkippedList skipped={skipped} />

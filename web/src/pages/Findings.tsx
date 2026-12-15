@@ -7,6 +7,7 @@ import { isMinorSev, paperQuery, str } from '../lib/format'
 import ReviewRing, { StageReturn } from '../components/ReviewRing'
 import PageHero from '../components/PageHero'
 import Tag from '../components/Tag'
+import SealBadge from '../components/SealBadge'
 import SearchInput from '../components/SearchInput'
 import Pagination from '../components/Pagination'
 import EvidenceStrip from '../components/EvidenceStrip'
@@ -194,6 +195,9 @@ export default function Findings() {
                     {/* Keep the text searchable. Typeset each proof only on first open. */}
                     {openMap[f.paper] === undefined ? <span>{f.label} {f.text}</span> : (
                       <div className="evidence-body">
+                        {f.source === 'desk' && !f.misprint && (
+                          <SealBadge variant="vermilion" label="L2 证伪" corner press />
+                        )}
                         {f.kind === 'lean' && f.label && (
                           <p className="mb-2 text-sm leading-7 text-dim">线索结论：<MathText text={f.label} /></p>
                         )}

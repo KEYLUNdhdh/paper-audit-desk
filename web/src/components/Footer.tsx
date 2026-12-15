@@ -10,7 +10,7 @@ import type { OpenLibrary } from './Library'
 
 export default function Footer({ show }: { show: OpenLibrary }) {
   const { pathname } = useLocation()
-  const brand = <><BrandMark className="desk-mark" />论文审计台</>
+  const brand = <><BrandMark className="desk-mark" />论文审计台<span className="pad-wordmark-sub" aria-hidden="true">PAPER AUDIT DESK</span></>
   const [footer, visible] = useInView<HTMLElement>()
   const { data } = useData(visible ? ['overview'] : [])
   const updated = data.overview?.updated

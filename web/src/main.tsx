@@ -17,6 +17,7 @@ import './styles/introduction.css'
 import './styles/home-motion.css'
 import './styles/chapters.css'
 import './styles/menu.css'
+import './styles/vermilion-identity.css'
 import App from './app/App'
 import { startUpdates } from './lib/live'
 

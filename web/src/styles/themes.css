@@ -1,136 +1,81 @@
-/* 纸张、正文、色带和图例共用一套主题。缩略图直接复用相应颜色。 */
-/* 亮色基础值；默认工作台由 index.html 在首帧指定。 */
-:root, [data-swatch="light"] {
-  --bg: #ffffff;
-  --surface: #f5f6f6;
-  --line: #e3e5e6;
-  --ink: #111315;
-  --ink-2: #363b40;
-  --dim: #626970;
-  --band: #ffffff;
-  --band-ink: #111315;
-  --primary: #0b7162;
-  --on-primary: #ffffff;
-  --mineral: #0b7162;
-  --vermilion: #bc4c00;
-  --on-vermilion: #ffffff;
-  --amber: #805500;
-  --plot: #9be9a8;
-  --signal: #0b7162;
-  --third: #30b69a;
+/* 品牌四色双模体系：朱砂红 (#BF3A26) × 松墨黑 (#121714) × 旧纸米白 (#EFEADC) × 矿物绿 (#1F6B4A) */
+:root, [data-theme="light"], [data-swatch="light"] {
+  --bg: #efeadc;
+  --surface: #f7f4ec;
+  --surface-2: #e6dfce;
+  --panel-fill: #e8e1d1;
+  --line: #d4ccb8;
+  --ink: #121714;
+  --ink-2: #3a413c;
+  --dim: #68706a;
+  --band: #efeadc;
+  --band-ink: #121714;
+  --primary: #bf3a26;
+  --on-primary: #faf3eb;
+  --mineral: #1f6b4a;
+  --vermilion: #bf3a26;
+  --on-vermilion: #faf3eb;
+  --amber: #99610b;
+  --plot: #1f6b4a;
+  --signal: #bf3a26;
+  --third: #1f6b4a;
+  --marker: #bf3a26;
+  --marker-ink: #faf3eb;
+  --seal-bg: #bf3a26;
+  --seal-ink: #faf3eb;
+  --seal-halo: rgba(191, 58, 38, .50);
+  --seal-stamp-bg: rgba(191, 58, 38, .08);
+  --seal-stamp-mineral-bg: rgba(31, 107, 74, .09);
+  --open-ink: #6b655d;
+  --open-bg: rgba(107, 101, 93, .065);
+  --grid-major: rgba(18, 23, 20, .062);
+  --grid-minor: rgba(18, 23, 20, .024);
+  --grid-card: rgba(18, 23, 20, .036);
+  --reticle-line: rgba(191, 58, 38, .22);
+  --panel-radius: 12px;
+  --muted-cell: color-mix(in srgb, var(--ink) 40%, var(--bg));
 }
 
-[data-theme="newsprint"], [data-swatch="newsprint"] {
-  --bg: #f0eadb;
-  --surface: #f8f4ea;
-  --line: #c9bea9;
-  --ink: #1a1714;
-  --ink-2: #4a4239;
-  --dim: #655b4f;
-  --band: #1a1714;
-  --band-ink: #f0eadb;
-  --primary: #503b2a;
-  --mineral: #635343;
-  --vermilion: #9e3219;
-  --amber: #795711;
-  --plot: #635343;
-  --signal: #b23a1e;
-  --third: #af9273;
-}
-
-[data-theme="dark"], [data-swatch="dark"] {
-  --bg: #0b0d0e;
-  --surface: #121516;
-  --line: #292e30;
-  --ink: #f5f7f7;
-  --ink-2: #c6cccc;
-  --dim: #9aa3a5;
-  --band: #0b0d0e;
-  --band-ink: #f5f7f7;
-  --primary: #61e3c0;
-  --on-primary: #08201b;
-  --mineral: #61e3c0;
-  --vermilion: #ecb783;
-  --on-vermilion: #0b0d0e;
-  --amber: #e8ba81;
-  --plot: #37635d;
-  --signal: #61e3c0;
-  --third: #288974;
+[data-theme="dark"], html.dark, [data-swatch="dark"] {
+  --bg: #121714;
+  --surface: #181f1b;
+  --surface-2: #212a25;
+  --panel-fill: #1e2722;
+  --line: #2b352f;
+  --ink: #f3efe6;
+  --ink-2: #cbc6ba;
+  --dim: #939a91;
+  --band: #121714;
+  --band-ink: #f3efe6;
+  --primary: #e05a47;
+  --on-primary: #faf3eb;
+  --mineral: #4bae82;
+  --vermilion: #e05a47;
+  --on-vermilion: #faf3eb;
+  --amber: #e2aa57;
+  --plot: #4bae82;
+  --signal: #e05a47;
+  --third: #4bae82;
+  --marker: #e05a47;
+  --marker-ink: #faf3eb;
+  --seal-bg: #bf3a26;
+  --seal-ink: #faf3eb;
+  --seal-halo: rgba(224, 90, 71, .60);
+  --seal-stamp-bg: rgba(224, 90, 71, .12);
+  --seal-stamp-mineral-bg: rgba(75, 174, 130, .13);
+  --open-ink: #9ca39e;
+  --open-bg: rgba(156, 163, 158, .085);
+  --grid-major: rgba(239, 234, 220, .052);
+  --grid-minor: rgba(239, 234, 220, .020);
+  --grid-card: rgba(239, 234, 220, .030);
+  --reticle-line: rgba(224, 90, 71, .26);
+  --panel-radius: 12px;
+  --scrim: rgb(0 0 0 / 66%);
+  --muted-cell: #343a3d;
   color-scheme: dark;
 }
 
-[data-theme="mono"], [data-swatch="mono"] {
-  --bg: #fff;
-  --surface: #f4f4f4;
-  --line: #bdbdbd;
-  --ink: #0a0a0a;
-  --ink-2: #3d3d3d;
-  --dim: #595959;
-  --band: #0a0a0a;
-  --band-ink: #fff;
-  --primary: #0a0a0a;
-  --mineral: #0a0a0a;
-  --vermilion: #4a4a4a;
-  --amber: #585858;
-  --plot: #4a4a4a;
-  --signal: #8c8c8c;
-  --third: #6b6b6b;
-}
-
-[data-theme="swiss"], [data-swatch="swiss"] {
-  --bg: #f3f1ec;
-  --surface: #fbfaf7;
-  --line: #c4c1ba;
-  --ink: #111;
-  --ink-2: #3f3f3f;
-  --dim: #5e5e5e;
-  --band: #d7141a;
-  --primary: #ba101a;
-  --mineral: #b5101a;
-  --vermilion: #494949;
-  --amber: #5e5e5e;
-  --plot: #d7141a;
-  --signal: #424242;
-  --third: #808080;
-}
-
-[data-theme="forest"], [data-swatch="forest"] {
-  --bg: #eae6d6;
-  --surface: #f4f1e6;
-  --line: #bdb89f;
-  --ink: #18201a;
-  --ink-2: #3f4a40;
-  --dim: #58625a;
-  --band: #24432e;
-  --band-ink: #f4f1e6;
-  --primary: #2c6339;
-  --mineral: #2c6339;
-  --vermilion: #805006;
-  --amber: #73501b;
-  --plot: #3b7a4b;
-  --signal: #b1700a;
-  --third: #a7894d;
-}
-
-[data-theme="riso"], [data-swatch="riso"] {
-  --bg: #f7f2e8;
-  --surface: #fdfaf4;
-  --line: #d9d3c8;
-  --ink: #252a30;
-  --ink-2: #475058;
-  --dim: #61666c;
-  --band: #d6246e;
-  --primary: #005e9c;
-  --mineral: #005e9c;
-  --vermilion: #b01a58;
-  --amber: #435567;
-  --plot: #0074be;
-  --signal: #d6246e;
-  --third: #74a3c2;
-}
-
 :root {
-  --surface-2: color-mix(in srgb, var(--ink) 7%, var(--bg));
   --focus: var(--primary);
   --scrim: color-mix(in srgb, var(--ink) 33%, transparent);
   --ease-out: cubic-bezier(.2, 0, 0, 1);
@@ -142,21 +87,7 @@
   --gutter: clamp(20px, 4vw, 64px);
   --max-width: 1440px;
   --sans: "Geist Variable", "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
-  --serif: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong", "SimSun", serif;
+  --serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
   --roman: "Baskerville", "Baskerville Old Face", "Times New Roman", var(--serif);
   --mono: "Geist Mono Variable", ui-monospace, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
-}
-
-:is([data-theme="light"], [data-theme="dark"]) {
-  --marker: var(--signal);
-  --marker-ink: #102c43;
-  --muted-cell: color-mix(in srgb, var(--ink) 40%, var(--bg));
-}
-
-html.dark {
-  --scrim: rgb(0 0 0 / 66%);
-  --marker-ink: var(--on-primary);
-  --muted-cell: #343a3d;
-  --serif: var(--sans);
-  --roman: var(--sans);
 }

@@ -14,7 +14,7 @@ import { matrixGroups, states } from '../lib/matrix'
 import type { OpenLibrary } from '../components/Library'
 import PoolReader from '../components/PoolReader'
 import IssueTracker from '../components/IssueTracker'
-import PaperDeck from '../components/PaperDeck'
+import SealBadge from '../components/SealBadge'
 import { jumpToSection } from '../components/Contents'
 import { dashboardSection } from '../lib/router'
 import { useReturning } from '../lib/useVisit'
@@ -253,11 +253,6 @@ export default function Dashboard() {
         >
           <AiTodoPanel ready={!loading} />
         </Section>
-        {data.tasks && data.claims && (
-          <PaperDeck key={focus?.id || 'all'} tasks={displayed.tasks}
-            available={displayed.matrix.status.find(g => g.label === states.open)?.indices ?? []}
-            directions={dirs} claims={data.claims} />
-        )}
       </div>
     </div>
   )
@@ -272,6 +267,7 @@ function FindingRow({ finding, title }: { finding: Finding; title: string }) {
         <div className="confirmation-meta">
           <span className="num">{finding.paper}</span>
           {finding.title && <span>{finding.title}</span>}
+          <SealBadge variant="vermilion" label="证伪 · L2" />
         </div>
       </div>
       <Link className="link-quiet" to={`/findings?paper=${encodeURIComponent(finding.paper)}`}>

@@ -10,13 +10,12 @@ import BrandMark from '../components/BrandMark'
 import { NextChapter } from '../components/Chapter'
 import Footer from '../components/Footer'
 import QuickMenu, { NAV } from '../components/QuickMenu'
-import ThemePanel from '../components/ThemePanel'
 import ScrollProgress from '../components/ScrollProgress'
 import { applySeo } from '../lib/seo'
 
 export default function AppShell() {
   const me = useDefaultUser()
-  const { theme, toggle, select } = useTheme()
+  const { theme, toggle } = useTheme()
   const location = useLocation()
   const [library, setLibrary] = useState<{ scope: LibraryScope; topic?: string } | null>(null)
   const show: OpenLibrary = (scope, topic) => setLibrary({ scope, topic })
@@ -55,7 +54,7 @@ export default function AppShell() {
       <header className="desk-band sticky top-0 z-40">
         <div className="wrap global-bar">
           <Link to="/" className="desk-wordmark" onClick={() => window.scrollTo(0, 0)}>
-            <BrandMark className="desk-mark" />论文审计台
+            <BrandMark className="desk-mark" />论文审计台<span className="pad-wordmark-sub" aria-hidden="true">PAPER AUDIT DESK</span>
           </Link>
           <QuickMenu show={show} />
           <LibraryTrigger show={show} />
@@ -64,7 +63,6 @@ export default function AppShell() {
               title={theme === 'dark' ? '切换到亮色' : '切换到深色'} aria-pressed={theme === 'dark'}>
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <ThemePanel theme={theme} select={select} />
             <NavLink to="/user" className="user-tool" aria-label="我的" title="个人得分和正在领的论文">
               {me ? <Avatar user={me} size={24} /> : <UserRound size={16} />}
               <span>我的审计</span>

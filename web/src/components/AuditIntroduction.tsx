@@ -5,6 +5,7 @@ import { AUDIT_STANDARD, LEAN_PROCESS } from '../lib/site'
 import { useInView } from '../lib/useInView'
 import { usePaperDrag } from '../lib/usePaperDrag'
 import AuditIllustration from './AuditIllustration'
+import { HeroSeal } from './BrandMark'
 
 const steps = [
   {
@@ -37,13 +38,7 @@ export function AuditCover() {
   return (
     <section className="audit-cover" aria-labelledby="cover-title">
       <div className="cover-intro">
-        <svg className="cover-seal" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor"
-          strokeWidth="4.5" strokeLinejoin="round" strokeLinecap="round">
-          <path d="M5 43 32 57 59 43" />
-          <path d="M5 32 32 46 59 32" />
-          <path d="M2 20 32 5 62 20 32 35Z" stroke="none" fill="currentColor" />
-          <path d="m23 20 6 4 12-9" pathLength="1" stroke="var(--bg)" strokeWidth="3.7" />
-        </svg>
+        <HeroSeal />
         <h1 id="cover-title"><span><i>为人类最顶尖的</i><i>数学与科学真理，</i></span><wbr /><span><i>建立</i><i className="cover-key">零信任、内核级的</i><i>自动化审计</i><i>基础设施。</i></span></h1>
         <p>和 AI 一起寻找证明或反例，<span>用 Lean 检查每一步推理。</span><br />审计记录公开，任何人都能复查。</p>
         <div className="cover-actions">
