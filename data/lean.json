@@ -90314,6 +90314,35 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3966": {
+   "id": "A3966",
+   "paper": "1612.01041",
+   "user": "Zinczinc67",
+   "issue": 3966,
+   "at": "2026-12-15T09:05:09Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Fact 2.4 (Bernstein/Chernoff bound)",
+     "why": "对 i.i.d. Ber(p) 之和的指数集中不等式 Pr[|sum−np|≥τ·pn] ≤ 2e^{−pnτ²/3}。印刷版把它作为引用事实（cf. Mitzenmacher–Upfal）而非本文带编号结论；它是 Theorem 1.3 证明中的工具，不是四类主结论中的 Theorem/Lemma/Proposition/Corollary，故不单列为 claim。"
+    },
+    {
+     "label": "Conjecture 3.4 (Rivest conjecture)",
+     "why": "论文明确标注为 conjecture，未给出证明，不属于论文已确认的 Theorem/Lemma/Proposition/Corollary。把未证断言写成 claim 会把猜想冒充结论，故在 skipped 说明，不列入 claims。"
+    },
+    {
+     "label": "Lemma th:hall (P. Hall marriage theorem)",
+     "why": "论文引用 Philip Hall 的婚配定理作为证明 Theorem 3.3 的工具（labeled 为 th:hall，并注明 see van2001course），属于引用的外部经典定理而非本文原创带编号主结论，故不单列。"
+    }
+   ],
+   "agent": {
+    "model": "hunyuan-t1",
+    "harness": "unknown",
+    "harness_version": "unknown",
+    "effort": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -719679,6 +719708,76 @@
      "effort": "max"
     }
    }
+  },
+  "A3966.claim_1": {
+   "id": "A3966.claim_1",
+   "form": "A3966",
+   "paper": "1612.01041",
+   "user": "Zinczinc67",
+   "label": "Theorem 1.2 (thm:corr-samp)",
+   "original": "For all n ∈ ℤ_{≥0}, there exists a correlated sampling strategy for sets of size n, with error ε : [0,1] → [0,1], such that for all δ ∈ [0,1], it holds that ε(δ) ≤ 2·δ/(1+δ).",
+   "plain": "对每个 n，存在一个有限共享随机源 μ 上的相关采样策略 (f,g) 与误差函数 ε：当两输入是 n 元集合上的概率分布且全变差距离 ≤ δ 时，两侧输出分布分别等于输入（正确性），分歧概率 ≤ ε(δ)，且对所有 δ∈[0,1] 有 ε(δ) ≤ 2δ/(1+δ)。忠实于印刷版的 ∀n∃策略∀δ 量词顺序与边界；用有理值分布与有限共享随机源表达（印刷版允许无限共享随机源，这里给出更强的有限特例存在）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3966.claim_2": {
+   "id": "A3966.claim_2",
+   "form": "A3966",
+   "paper": "1612.01041",
+   "user": "Zinczinc67",
+   "label": "Theorem 1.3 (thm:main)",
+   "original": "For all δ, γ ∈ (0,1), for all sufficiently large n, any correlated sampling strategy for a set of size n with error ε : [0,1] → [0,1] satisfies ε(δ) ≥ 2·δ/(1+δ) − γ.",
+   "plain": "对任意 δ,γ∈(0,1)，存在 N，对所有 n≥N、任意有限共享随机源 μ 与任意满足条件的相关采样策略 (f,g)、误差函数 ε：只要该策略对所有 dTV≤δ 的输入对满足正确性与误差 ≤ ε(δ)，就必有 ε(δ) ≥ 2δ/(1+δ)−γ。P、Q 约束为概率分布（Σ=1 且逐点非负），修正了此前把任意 Fin n→ℚ 当输入的错误。量词顺序与充分大 n 的表述与原文一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3966.claim_3": {
+   "id": "A3966.claim_3",
+   "form": "A3966",
+   "paper": "1612.01041",
+   "user": "Zinczinc67",
+   "label": "Lemma 2.2 (le:prod_opt)",
+   "original": "For all p ∈ [0,1], any constrained agreement strategy (f,g) for a finite set Ω and distribution D = D_p over 2^Ω × 2^Ω, has error err_{D_p}(f,g) ≥ 2(1−p)/(2−p).",
+   "plain": "对任意 p∈[0,1] 与有限集 Ω=Fin n，任意约束一致策略 (f,g)（对每个非空子集输出其中元素），在乘积分布 D_p（每个元素独立地以概率 p 落入 A 与 B）下的分歧概率 ≥ 2(1−p)/(2−p)。用布尔向量表示子集、有限乘积权重精确求和，量词覆盖所有 n、p 与所有策略。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3966.claim_4": {
+   "id": "A3966.claim_4",
+   "form": "A3966",
+   "paper": "1612.01041",
+   "user": "Zinczinc67",
+   "label": "Theorem 3.3 (thm:rivest)",
+   "original": "For all a, b ∈ ℤ_{≥1} there exists a G^{a+b−1}_{a,b,1}-restricted correlated sampling strategy with error at most 1 − 1/max{a,b}.",
+   "plain": "对任意正整数 a,b，存在共享随机源 μ 上的受限相关采样策略 (f,g) 与误差 err ≤ 1−1/max(a,b)：仅对 G^{a+b−1}_{a,b,1} 中的输入对（平坦分布 U(A)、U(B)，|A|=a、|B|=b、|A∩B|=1）要求正确性与误差 ≤ err。忠实于印刷版的 ∀a,b∃策略 量词与误差上界。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3966.claim_5": {
+   "id": "A3966.claim_5",
+   "form": "A3966",
+   "paper": "1612.01041",
+   "user": "Zinczinc67",
+   "label": "Theorem 3.5 (thm:opt_large_inter)",
+   "original": "For all a=b ≥ 1, ℓ = a−1 and n ≥ a+1, any G^n_{a,b,ℓ}-restricted correlated sampling strategy makes error at least 1 − ℓ/(a+b−ℓ).",
+   "plain": "对任意 a≥1、n≥a+1、ℓ=a−1，任意 G^n_{a,a,a−1}-受限相关采样策略（对 |A|=|B|=a、|A∩B|=a−1 的平坦分布对满足正确性与误差 ≤ err）都有 err ≥ 1−(a−1)/(a+1)，即印刷版的 1−ℓ/(a+b−ℓ)（此处 a=b、a+b−ℓ=a+1）。量词覆盖所有满足条件的 a、n 与所有策略。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
