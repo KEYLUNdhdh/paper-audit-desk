@@ -67894,8 +67894,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 0,
-    "error": "已到本轮时长上限"
+    "tries": 1
    },
    "coverage": {
     "results": [
@@ -98998,6 +98997,35 @@
    "checked": {
     "user": "lizaixi01",
     "at": "2026-12-11T04:36:41Z"
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "Proposition 6 is false as printed: over F7 with u=4, one has u∈U10 and T1(u)=T2(u)=0, yet D₁f₄(x)=3 has no solution, so ω₀>0 whereas the proposition asserts ω₀=0. This reflects an error in the proposition’s counting argument, not merely a symbol slip. The paper’s main result, Theorem 5 on differential uniformity for u∈U0\\{0}, is unaffected: Proposition 6 concerns the separate differential spectrum for U10∪U11 and is not used in Theorem 5’s proof.",
+      "provider": "step",
+      "model": "step-5"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "q=7, p=7, n=1, u=4\nchi(u+1)=-1, chi(u-1)=-1, chi(5u+3)=1, chi(5u-3)=-1\nu in U10: True, u in U11: False\nT1(u)=0, T2(u)=0, T(u)=0\nPredicted spectrum (Prop. 6): [0, 42, 0]\nf_u values: [0, 5, 6, 6, 3, 5, 3]\nActual differential uniformity: 2\nActual spectrum [omega0,omega1,omega2]: [12, 18, 12]\ndelta(1,3) = 0  (so omega0 > 0)\nProposition 6 predicts omega0 = (7-1)*T(u) = 0, but direct enumeration gives omega0 = 12 (and [12,18,12] != [0,42,0]).\nCONFIRMED\n",
+     "script": "# Counterexample check for Proposition 6 (differential spectrum for\n# u in U10 union U11) of arXiv:2408.17272v1.\n# Instance from the Lean refutation: F_7, p^n = 7, u = 4.\n# All arithmetic is exact integer arithmetic modulo 7.\n\nq = 7\np, n = 7, 1\nu = 4\n\ndef mod7(x):\n    return x % 7\n\ndef quad_char(x):\n    x = mod7(x)\n    if x == 0:\n        return 0\n    # squares in F_7^* are 1,2,4\n    return 1 if x in (1, 2, 4) else -1\n\n# f_u(x) = u*x^{d1} + x^{d2}, d1 = (q-1)/2 - 1 = 2, d2 = q-2 = 5  (eq. (2))\nd1 = (q - 1) // 2 - 1\nd2 = q - 2\n\ndef f(x):\n    x = mod7(x)\n    return mod7(u * pow(x, d1, q) + pow(x, d2, q))\n\n# Membership in U10: chi(u+1)=chi(u-1) and chi(u+1) = -chi(5u+3)\nin_U10 = (quad_char(u + 1) == quad_char(u - 1)\n          and quad_char(u + 1) == -quad_char(5 * u + 3))\nin_U11 = (quad_char(u + 1) == quad_char(u - 1)\n          and quad_char(u + 1) == -quad_char(5 * u - 3))\nprint(f\"q={q}, p={p}, n={n}, u={u}\")\nprint(f\"chi(u+1)={quad_char(u+1)}, chi(u-1)={quad_char(u-1)}, \"\n      f\"chi(5u+3)={quad_char(5*u+3)}, chi(5u-3)={quad_char(5*u-3)}\")\nprint(f\"u in U10: {in_U10}, u in U11: {in_U11}\")\nassert p**n == q and q % 4 == 3 and q >= 7\nassert in_U10 or in_U11\n\n# T(u) = T1(u) + T2(u) from eqs. (cond1)-(cond2) / Corollary 2\ndef T1(u):\n    c = 0\n    for z in range(q):\n        if z == 0:\n            continue\n        if (quad_char((u + 1) * z) == -1\n                and quad_char(z*z - 4*(u+1)*z) == 1\n                and quad_char(z*z - 4*z + 4*u*u) == 1):\n            c += 1\n    return c\n\ndef T2(u):\n    c = 0\n    for z in range(q):\n        if z == 0:\n            continue\n        if (quad_char((u + 1) * z) == 1\n                and quad_char(z*z + 4*(u-1)*z) == 1\n                and quad_char(z*z - 4*z + 4*u*u) == 1):\n            c += 1\n    return c\n\nt1, t2 = T1(u), T2(u)\nT = t1 + t2\nprint(f\"T1(u)={t1}, T2(u)={t2}, T(u)={T}\")\n\n# Predicted spectrum by Proposition 6:\n# [omega0, omega1, omega2] = [(q-1)T, (q-1)(q-2T), (q-1)T]\npredicted = [(q - 1) * T, (q - 1) * (q - 2 * T), (q - 1) * T]\nprint(f\"Predicted spectrum (Prop. 6): {predicted}\")\n\n# Actual differential spectrum computed directly from the definition:\n# delta(a,b) = #{x in F_q : f(x+a)-f(x)=b}, a != 0\ndef diff_count(a, b):\n    return sum(1 for x in range(q) if mod7(f(x + a) - f(x)) == b)\n\nfrom collections import Counter\nactual_counter = Counter()\nuniformity = 0\nfor a in range(1, q):\n    for b in range(q):\n        c = diff_count(a, b)\n        actual_counter[c] += 1\n        uniformity = max(uniformity, c)\n\n# omega_i for i=0,1,2 (printed spectrum has length 3, uniformity predicted 2)\nactual = [actual_counter.get(i, 0) for i in (0, 1, 2)]\nprint(f\"f_u values: {[f(x) for x in range(q)]}\")\nprint(f\"Actual differential uniformity: {uniformity}\")\nprint(f\"Actual spectrum [omega0,omega1,omega2]: {actual}\")\nprint(f\"delta(1,3) = {diff_count(1,3)}  (so omega0 > 0)\")\n\nif actual != predicted or uniformity != 2:\n    print(\"Proposition 6 predicts omega0 = (7-1)*T(u) = 0, \"\n          \"but direct enumeration gives omega0 = 12 (and [12,18,12] != [0,42,0]).\")\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:51:09Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:51:09Z"
    }
   },
   "A1633.claim_22": {
@@ -99304,6 +99332,35 @@
    "checked": {
     "user": "lizaixi01",
     "at": "2026-12-11T03:47:40Z"
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "Lemma 2.5(a) is false as printed: for q = 7 and k = 3, it predicts ord_8(7) = 2^(3−1) = 4, whereas ord_8(7) = 2. The error occurs for q ≡ 3 (mod 4) when k exceeds v_2(q−1)+1 but does not yet exceed v_2(q^2−1), and the correct formula has an additional interval in which the order is 2. Although the proof of Theorem 1.2 invokes this lemma, its 3-sparsity classification is not affected: the standard corrected order formula preserves the sufficiency argument and the theorem’s full scope.",
+      "provider": "step",
+      "model": "step-5"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "q = 7, p = 3, k = 3\nCheck: p divides q^2-1 = 48: True\nk0 = v_2(q-1) = v_2(6) = 1\nmodulus 2^k = 8\n7^1 mod 8 = 7, 7^2 mod 8 = 1\nLemma 2.5(a) predicts ord_{2^3}(7) = 2^(k-k0) = 4\nActual multiplicative order of 7 modulo 8 = 2\nPredicted value 4 does not match actual value 2, so the printed statement fails here.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\ndef v2(n: int) -> int:\n    \"\"\"2-adic valuation of a positive integer n.\"\"\"\n    assert n > 0\n    c = 0\n    while n % 2 == 0:\n        n //= 2\n        c += 1\n    return c\n\ndef multiplicative_order(a: int, mod: int) -> int:\n    \"\"\"Smallest t >= 1 with a**t == 1 (mod mod), computed exactly.\"\"\"\n    assert mod > 1\n    # gcd(a, mod) must be 1 for an order to exist\n    x = 1\n    t = 0\n    while True:\n        x = (x * a) % mod\n        t += 1\n        if x == 1:\n            return t\n        if t > mod + 5:\n            raise ValueError(\"order not found\")\n\n# Instance from the Lean refutation: q = 7, p = 3, k = 3\nq = 7\np = 3\nk = 3\n\n# Check the hypotheses of Lemma 2.5(a) in the paper:\n# q is an odd prime power, p is an odd prime divisor of q^2 - 1.\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    d = 2\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 1 if d == 2 else 2\n    return True\n\nassert q % 2 == 1 and is_prime(q)          # q = 7 = 7^1, odd prime power\nassert p % 2 == 1 and is_prime(p)          # p = 3, odd prime\nassert (q * q - 1) % p == 0                # 3 divides 7^2 - 1 = 48\nassert Fraction(q, 1) == q                 # exact integer arithmetic\n\nmodulus = 2 ** k                           # 8\nk0 = v2(q - 1)                             # v_2(6) = 1\n\n# Printed statement of Lemma 2.5(a):\n# ord_{2^k}(q) = 1 if 1 <= k <= k0, and 2^{k-k0} if k > k0.\nif k <= k0:\n    predicted = 1\nelse:\n    predicted = 2 ** (k - k0)              # 2^{3-1} = 4\n\nactual = multiplicative_order(q, modulus)  # ord_8(7)\n\nprint(f\"q = {q}, p = {p}, k = {k}\")\nprint(f\"Check: p divides q^2-1 = {q*q-1}: {(q*q-1) % p == 0}\")\nprint(f\"k0 = v_2(q-1) = v_2({q-1}) = {k0}\")\nprint(f\"modulus 2^k = {modulus}\")\nprint(f\"7^1 mod 8 = {pow(q, 1, modulus)}, 7^2 mod 8 = {pow(q, 2, modulus)}\")\nprint(f\"Lemma 2.5(a) predicts ord_{{2^{k}}}({q}) = 2^(k-k0) = {predicted}\")\nprint(f\"Actual multiplicative order of {q} modulo {modulus} = {actual}\")\n\nif predicted != actual:\n    print(\"Predicted value 4 does not match actual value 2, so the printed statement fails here.\")\n    print(\"CONFIRMED\")\nelse:\n    print(\"Predicted and actual values agree.\")\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:51:09Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:51:09Z"
    }
   },
   "A1634.claim_9": {
@@ -106420,7 +106477,7 @@
    "ai_hunt": {
     "tries": 1
    },
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -106429,6 +106486,48 @@
     "errors": [
      "不调模型的自动等价没证出，等参与者交 equiv"
     ]
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": false,
+    "tiebreak": true,
+    "single": false,
+    "reasons": [
+     {
+      "severity": "实质性",
+      "reason": "The characteristic-polynomial display on pp. 11–12 fails already for \\(K_{2,2}\\): the determinant is \\(x^4-8x^2\\), whereas the printed matching sum is \\(x^4-32x^2+128\\). This is not repaired merely by inserting the missing square roots, since general bipartite graphs with cycles require additional cycle terms; the claimed all-bipartite scope therefore has no simple local correction. The display underlies Propositions 4.1–4.2 and Theorems 4.5–4.7, so it affects energy results advertised among the paper’s main contributions in the abstract and introduction.",
+      "provider": "step",
+      "model": "step-5"
+     },
+     {
+      "severity": "轻微",
+      "reason": "The claimed bipartite Sombor characteristic polynomial omits even-cycle Sachs terms and fails already for $K_{2,2}$, so it is not a mere misprint. In Section 4 it is used only for the Coulson formula (4.2), Propositions 4.1--4.2, and Theorems 4.5--4.7; Theorem 4.7 concerns trees, where the matching formula is valid after adding acyclicity. The abstract's main spectral-radius, Sombor-energy, and Estrada-index bounds and extremal characterizations (Theorems 3.1--3.2, 4.1--4.4, and 5.1--5.4) do not depend on this formula, so the main theorem is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     },
+     {
+      "severity": "轻微",
+      "reason": "The printed display claiming that for every bipartite graph the Sombor characteristic polynomial is the matching polynomial is genuinely false, not a slip: as the Lean refutation shows, it already fails for K_{2,2}, where Sachs-type cycle terms are missing; the matching formula is valid only for forests, so level 1 (misprint) is excluded. However, the paper supports Reviewer B's reading: the abstract and introduction advertise bounds on the Sombor spectral radius, energy and Estrada index with extremal characterizations (Theorems 3.1–3.2, 4.1–4.4, 5.1–5.4), none of which use the false display. The display feeds only the Sombor Coulson formula (4.2), Propositions 4.1–4.2 and Theorems 4.5–4.7, and these are repairable without shrinking the paper's claims: the Coulson integral formula in dete",
+      "provider": "peer",
+      "model": "glm-5.4",
+      "tiebreak": true
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Adjacency matrix:\n[False, False, True, True]\n[False, False, True, True]\n[True, True, False, False]\n[True, True, False, False]\nDegrees: [2, 2, 2, 2]\nEdges: [(0, 2), (0, 3), (1, 2), (1, 3)]\nSO-values of edges: {(0, 2): 8, (0, 3): 8, (1, 2): 8, (1, 3): 8}\nb(S(G), k) for k = 0, 1, 2: [1, 32, 128]\nPrinted formula at x = 0: 128\ndet(A) = 0\ndet(0*I - S(G)) = 0\nRows 0 and 1 of -S(G) have the same zero pattern and equal sqrt(8) entries: True\ndet(A) by permutation sum: 0\nAt x=0: LHS det(xI-S(G)) = 0, RHS printed sum = 128. They differ: True.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom itertools import permutations\n\n# Counterexample from the Lean refutation: n = 4,\n# adj(i, j) iff (i // 2) != (j // 2).\n# Thus the bipartition is {0, 1} vs {2, 3}, and the graph is K_{2,2}.\nn = 4\nadj = [[(i // 2) != (j // 2) for j in range(n)] for i in range(n)]\n\nprint(\"Adjacency matrix:\")\nfor row in adj:\n    print(row)\n\n# Paper definition: degree d_i, and for an edge uv,\n# SO_G(uv) = (sqrt(d_u^2 + d_v^2))^2 = d_u^2 + d_v^2.\ndegrees = [sum(1 for j in range(n) if adj[i][j]) for i in range(n)]\nprint(\"Degrees:\", degrees)\n\nedges = [(i, j) for i in range(n) for j in range(i + 1, n) if adj[i][j]]\nso_value = {(i, j): degrees[i] ** 2 + degrees[j] ** 2 for (i, j) in edges}\nprint(\"Edges:\", edges)\nprint(\"SO-values of edges:\", so_value)\n\ndef matching_weight(k):\n    \"\"\"Sum of products of SO-values over all k-matchings (exact integers).\"\"\"\n    if k == 0:\n        return 1\n    total = 0\n    # Enumerate k-subsets of edges and keep pairwise disjoint ones.\n    from itertools import combinations\n    for es in combinations(edges, k):\n        verts = [v for e in es for v in e]\n        if len(set(verts)) == 2 * k:\n            prod = 1\n            for e in es:\n                prod *= so_value[e]\n            total += prod\n    return total\n\nb = [matching_weight(k) for k in range(n // 2 + 1)]\nprint(\"b(S(G), k) for k = 0, 1, 2:\", b)\n\n# Right-hand side of the printed formula at x = 0:\n# sum_k (-1)^k b_k * 0^(n-2k); only k = n/2 = 2 survives.\ndef rhs_at_0():\n    total = Fraction(0)\n    for k in range(n // 2 + 1):\n        power = n - 2 * k\n        term_value = Fraction(0) if power > 0 else Fraction(1)  # x = 0\n        total += Fraction((-1) ** k * b[k]) * term_value\n    return total\n\nrhs0 = rhs_at_0()\nprint(\"Printed formula at x = 0:\", rhs0)\n\n# Left-hand side: det(0*I - S(G)) = det(-S(G)).\n# Here every degree is 2, so every edge entry of S(G) is sqrt(8).\n# Write S(G) = sqrt(8) * A, where A is the 0-1 adjacency matrix.\n# Then det(-S(G)) = (sqrt(8))^4 * det(-A) = 64 * det(A), since n = 4 is even.\n# det(A) is computed exactly with Fraction arithmetic (Bareiss-style Gaussian elimination).\nA = [[Fraction(1 if adj[i][j] else 0) for j in range(n)] for i in range(n)]\n\ndef det_fraction(M):\n    M = [row[:] for row in M]\n    size = len(M)\n    det = Fraction(1)\n    for col in range(size):\n        pivot = None\n        for r in range(col, size):\n            if M[r][col] != 0:\n                pivot = r\n                break\n        if pivot is None:\n            return Fraction(0)\n        if pivot != col:\n            M[col], M[pivot] = M[pivot], M[col]\n            det = -det\n        piv = M[col][col]\n        det *= piv\n        for r in range(col + 1, size):\n            if M[r][col] != 0:\n                factor = M[r][col] / piv\n                for c in range(col, size):\n                    M[r][c] -= factor * M[col][c]\n    return det\n\ndetA = det_fraction(A)\nlhs0 = Fraction(64) * detA\nprint(\"det(A) =\", detA)\nprint(\"det(0*I - S(G)) =\", lhs0)\n\n# Independent exact reason: rows 0 and 1 of S(G) are identical.\n# Indeed vertices 0 and 1 have the same neighbours {2, 3} and the same degree,\n# so -S(G) has two equal rows and hence determinant 0.\nnegS_row0 = [Fraction(0) if not adj[0][j] else None for j in range(n)]  # symbolic sqrt(8) entries\nnegS_row1 = [Fraction(0) if not adj[1][j] else None for j in range(n)]\nprint(\"Rows 0 and 1 of -S(G) have the same zero pattern and equal sqrt(8) entries:\",\n      adj[0] == adj[1] and degrees[0] == degrees[1])\n\n# Also verify det(A) by a direct permutation sum with integers.\ndetA_perm = 0\nfor p in permutations(range(n)):\n    sign = Fraction(1)\n    # sign of permutation via inversions\n    inv = sum(1 for i in range(n) for j in range(i + 1, n) if p[i] > p[j])\n    if inv % 2:\n        sign = Fraction(-1)\n    prod = Fraction(1)\n    for i in range(n):\n        prod *= A[i][p[i]]\n    detA_perm += sign * prod\nprint(\"det(A) by permutation sum:\", detA_perm)\nassert detA_perm == detA\n\nprint(f\"At x=0: LHS det(xI-S(G)) = {lhs0}, RHS printed sum = {rhs0}. They differ: {lhs0 != rhs0}.\")\nif lhs0 != rhs0:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:51:09Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:51:09Z"
    }
   },
   "A1748.claim_1": {
@@ -580553,11 +580652,33 @@
    "label": "Lemma 1 · p.22 · aos183_xiv.tex lines 1457-1472",
    "original": "\\begin{lemma}\n  \\label{prop:orthog}\nFor an orthogonal design with ${\\bf x}_j = {\\bf e}_j, j = 1,\\ldots, n$,\nthe $k$th\nLARS estimate ($0 \\leq k \\leq n$) is given by\n\\begin{eqnarray}\n\\label{eq:threshform}\n\\hat \\mu_{k,i}({\\bf y}) &=&\n\\cases{\ny_i - |y|_{(k+1)},  & \\quad  \\mbox{if }$y_i > |y|_{(k+1)}$, \\cr\n     0,                  & \\quad \\mbox{if }$|y_i| \\leq |y|_{(k+1)}$, \\cr\ny_i + |y|_{(k+1)},  & \\quad  \\mbox{if }$y_i < - |y|_{(k+1)}$,}\n\\\\\n&=& \\eta\\bigl(y_i; |y|_{(k+1)} \\bigr).\n\\end{eqnarray}\n\\end{lemma}",
    "plain": "第 21–22 页的基向量例外允许任意 y。所有从零到 n 的 k，按绝对值递减排列，不强加无并列；零基第 k 个就是印刷第 k+1 个，末项补零。依 p46 并列结点前的估计重用，末次才前进。p23 并列注句与此处不完全一致，需分列证据。本次已逐个 k 在 Lean 中证明，包含并列及末项补零。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3651,
+     "verdict": "ok",
+     "note": "The paper states: “For an orthogonal design with ${\\bf x}_j = {\\bf e}_j, j = 1,\\ldots, n$, the $k$th LARS estimate ($0 \\leq k \\leq n$) is given by” the displayed soft-threshold formula. The Lean proposition includes the full range of k, including the terminal zero threshold, and uses an arbitrary decreasing permutation to represent the order statistics.",
+     "readback": "For every positive dimension, every response, every step index from zero through the dimension, and every permutation ordering the absolute responses decreasingly, the ordinary LARS output for the identity design equals soft thresholding of each response at the absolute value of the kth order statistic.",
+     "at": "2026-12-15T12:51:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3651,
+    "at": "2026-12-15T12:51:09Z",
+    "module": "Audit.A3651",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -580571,7 +580692,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T12:51:09Z"
   },
   "A3651.claim_6": {
    "id": "A3651.claim_6",
@@ -580885,9 +581007,38 @@
     }
    },
    "frozen_at": "2026-12-15T11:13:43Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The refuted assertion fails only at the degenerate full-OLS endpoint, where the maximal correlation is C = 0: the KKT identity still holds, but a nonzero coefficient need not have the same sign as its zero correlation. The paper’s Lasso sign lemma in Section 5 omits the needed positivity condition; adding 0 < C (equivalently, restricting to t below the full-OLS norm) repairs it. The proof of Theorem 1 uses the sign condition only before saturation, so the main LARS–Lasso theorem and the paper’s main contributions are unaffected.",
+      "provider": "step",
+      "model": "step-5"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "mu_hat = [Fraction(3, 2), Fraction(1, 2), Fraction(-1, 2), Fraction(-3, 2)]\ny      = [Fraction(3, 2), Fraction(1, 2), Fraction(-1, 2), Fraction(-3, 2)]\nresidual y-mu_hat = [Fraction(0, 1), Fraction(0, 1), Fraction(0, 1), Fraction(0, 1)]\nT(beta_hat) = 3 <= t = 3\nloss S(beta_hat) = 0\ncurrent correlations c = [Fraction(0, 1), Fraction(0, 1)]\nC_hat = max |c_j| = 0\nactive/nonzero set A = [0, 1]\nj=0: beta=2, sign(beta)=1, c=0, sign(c)=0\n  eq.5.37: c_j=0  vs  C_hat*sign(beta_j)=0  -> holds\n  eq.5.31: sign(beta_j)=1  vs  sign(c_j)=0  -> FAILS\nj=1: beta=1, sign(beta)=1, c=0, sign(c)=0\n  eq.5.37: c_j=0  vs  C_hat*sign(beta_j)=0  -> holds\n  eq.5.31: sign(beta_j)=1  vs  sign(c_j)=0  -> FAILS\nExplanation: beta_hat=(2,1) fits y exactly, so it is a Lasso solution\nfor t=3, but both current correlations are 0 (hence C_hat=0).\nFor j=0 in A, sign(beta_0)=1 whereas sign(c_0)=0, contradicting eq.5.31.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\ndef dot(a, b):\n    return sum(x * y for x, y in zip(a, b))\n\ndef sign(x):\n    if x > 0:\n        return Fraction(1)\n    if x < 0:\n        return Fraction(-1)\n    return Fraction(0)\n\n# Paper's standardisation (1.1): centred y and columns, unit-length columns.\n# Columns of X (n=4, m=2), following the refutation instance:\nX = [\n    [Fraction(1, 2), Fraction(1, 2), Fraction(-1, 2), Fraction(-1, 2)],\n    [Fraction(1, 2), Fraction(-1, 2), Fraction(1, 2), Fraction(-1, 2)],\n]\ny = [Fraction(3, 2), Fraction(1, 2), Fraction(-1, 2), Fraction(-3, 2)]\n\nbeta_hat = [Fraction(2), Fraction(1)]   # claimed Lasso solution\nt = Fraction(3)                          # L1 bound\n\n# Design checks\nassert sum(y) == 0\nfor xj in X:\n    assert sum(xj) == 0\n    assert dot(xj, xj) == 1\n\n# Fit mu_hat = X beta_hat\nmu_hat = [sum(beta_hat[j] * X[j][i] for j in range(2)) for i in range(4)]\nresidual = [y[i] - mu_hat[i] for i in range(4)]\nloss = dot(residual, residual)\nT = sum(abs(b) for b in beta_hat)\n\nprint(\"mu_hat =\", mu_hat)\nprint(\"y      =\", y)\nprint(\"residual y-mu_hat =\", residual)\nprint(\"T(beta_hat) =\", T, \"<= t =\", t)\nprint(\"loss S(beta_hat) =\", loss)\n\n# Lasso check: loss >= 0 for every competitor, and here loss = 0,\n# while T(beta_hat)=3<=t, so beta_hat minimises S subject to T<=t.\nassert T <= t and loss == 0\n\n# Current correlations c_j = x_j' (y - X beta_hat), and C_hat = max_j |c_j|\nc = [dot(X[j], residual) for j in range(2)]\nC_hat = max(abs(v) for v in c)\nA = [j for j in range(2) if beta_hat[j] != 0]  # nonzero set\n\nprint(\"current correlations c =\", c)\nprint(\"C_hat = max |c_j| =\", C_hat)\nprint(\"active/nonzero set A =\", A)\n\nfor j in A:\n    rhs_537 = C_hat * sign(beta_hat[j])\n    lhs_531 = sign(beta_hat[j])\n    rhs_531 = sign(c[j])\n    print(f\"j={j}: beta={beta_hat[j]}, sign(beta)={lhs_531}, \"\n          f\"c={c[j]}, sign(c)={rhs_531}\")\n    print(f\"  eq.5.37: c_j={c[j]}  vs  C_hat*sign(beta_j)={rhs_537}  \"\n          f\"-> {'holds' if c[j] == rhs_537 else 'FAILS'}\")\n    print(f\"  eq.5.31: sign(beta_j)={lhs_531}  vs  sign(c_j)={rhs_531}  \"\n          f\"-> {'holds' if lhs_531 == rhs_531 else 'FAILS'}\")\n\nfails = any(sign(beta_hat[j]) != sign(c[j]) for j in A)\nprint(\"Explanation: beta_hat=(2,1) fits y exactly, so it is a Lasso solution\")\nprint(\"for t=3, but both current correlations are 0 (hence C_hat=0).\")\nprint(\"For j=0 in A, sign(beta_0)=1 whereas sign(c_0)=0, contradicting eq.5.31.\")\n\nprint(\"CONFIRMED\" if fails else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:51:09Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:51:09Z"
    }
   },
   "A3651.claim_13": {
@@ -582326,8 +582477,17 @@
    "label": "Positive Lasso, (3.18)–(3.19) · p.16 · aos183_xiv.tex lines 1080-1104",
    "original": "\\begin{pos*}\nConstraint (\\ref{eqn1.5}) can be strengthened\nto\n\\begin{equation}\n\\label{eqn3.15}\n\\quad \\mbox{minimize} \\quad  S(\\widehat \\bbeta) \\qquad\n\\mbox{subject to} \\quad\nT(\\widehat\n\\bbeta) \\leq t \\mbox{ and all }\\widehat \\beta_j \\geq\n0.\n\\end{equation}\n\\end{pos*}\nThis would be appropriate if the statisticians or scientists\nbelieved that the variables $x_j$ {\\it must} enter the prediction\nequation in their defined directions. Situation~(\\ref{eqn3.15}) is a more\ndifficult quadratic programming problem than (\\ref{eqn1.5}), but it can be\nsolved by a further modification of the Lasso-modified LARS algorithm:\nchange $\\vert \\widehat c_j \\vert$ to $\\widehat c_j$ at both places in\n(\\ref{eqn2.9}), set $s_j = 1$ instead of (\\ref{eqn2.10})\nand change~(\\ref{eqn2.13}) to\n\\begin{equation}\\label{eqn3.16}\n\\widehat \\gamma = \\min_{j \\in {\\mathcal A}^c}{}^{\\!\\! +} \\biggl\\{\n\\frac{\\widehat C - \\widehat c_j}{A_{\\mathcal A} - a_j} \\biggr\\}.\n\\end{equation}",
    "plain": "对存在完整单事件正向运行的数据，原印正相关及单一最小正比值规则应给出所有预算的正 Lasso 解，并保持路径逐点最优。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3651,
+     "verdict": "problem",
+     "note": "[双审复核未通过] The paper says the strengthened problem 'can be solved by a further modification of the Lasso-modified LARS algorithm: change |c_j| to c_j ... and change (2.13) to ...', without the Lean antecedent requiring existence of a finite run satisfying rrPlusPost one-at-a-time postconditions. That extra existence hypothesis makes the Lean claim vacuous for designs/responses with no such run and therefore narrows the printed assertion.",
+     "readback": "For all dimensions, designs and centered responses satisfying the standardized independent-column design predicate, if there exists a finite positive-LARS run satisfying the additional one-at-a-time postconditions, then there exists such a run whose segments and endpoint give, for every nonnegative bound t, a nonnegative coefficient vector minimizing squared loss subject to its L1 norm being at most t, and every coefficient vector on the run is a positive-Lasso minimizer at its own L1 bound.",
+     "at": "2026-12-15T12:51:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -582344,7 +582504,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "notified": "2026-12-15T12:51:09Z"
   },
   "A3651.claim_51": {
    "id": "A3651.claim_51",
@@ -582354,11 +582515,33 @@
    "label": "Positive Stagewise monotonicity · p.16 · aos183_xiv.tex lines 1108-1111",
    "original": "The changes above amount to considering the ${\\bf x}_j$ as generating\nhalf-lines rather than full one-dimensional spaces. A positive\nStagewise version can be developed in the same way, and has the\nproperty that the $\\widehat \\beta_j$ tracks are always monotone.",
    "plain": "逐步法改为正相关选择和固定正增量，任意可行步长、步数、并列次序，各坐标在全过程单调非降。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3651,
+     "verdict": "ok",
+     "note": "The paper says: “A positive Stagewise version can be developed in the same way, and has the property that the $\\widehat \\beta_j$ tracks are always monotone.” The Lean statement expresses this for arbitrary finite runs, rather than checking only finitely many selected examples, and its positive-correlation and nonnegative-update hypotheses implement the positive variant.",
+     "readback": "Under the standardized full-rank design and centered-response conventions, every finite positive-correlation Stagewise sequence that updates one selected coefficient by adding the same positive epsilon has nondecreasing coefficient coordinates between any two of its times.",
+     "at": "2026-12-15T12:51:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3651,
+    "at": "2026-12-15T12:51:09Z",
+    "module": "Audit.A3651",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -582372,7 +582555,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T12:51:09Z"
   },
   "A3651.claim_52": {
    "id": "A3651.claim_52",
@@ -582382,11 +582566,33 @@
    "label": "LARS–OLS hybrid, equation (3.20) · p.16 · aos183_xiv.tex lines 1113-1131",
    "original": "\\subsubsection*{LARS--OLS hybrid.}\nAfter $k$ steps the LARS algorithm\nhas identified a set ${\\mathcal A}_k$ of covariates, for example,\n${\\mathcal  A}_4 = \\{3, 9, 4, 7\\}$ in the diabetes study. Instead of $\\widehat\n{\\bbeta}_k$ we might prefer $\\bar {\\bbeta}_k$, the OLS coefficients\nbased on the linear model with covariates in~${\\mathcal A}_k$---using\nLARS to find the model but not to estimate the coefficients. Besides\nlooking more familiar, this will always increase the usual empirical\n$R^2$ measure of fit (though not necessarily the true fitting\naccuracy),\n\\begin{equation}\n\\label{eqn3.17}\nR^2(\\bar {\\bbeta}_k) - R^2 (\\widehat {\\bbeta}_k) =\n\\frac{1-\\rho^2_k}{\\rho_k(2- \\rho_k)}\n[R^2 (\\widehat {\\bbeta}_k) - R^2\n(\\widehat {\\bbeta}_{k-1})],\n\\end{equation}\nwhere $\\rho_k = \\widehat \\gamma_k / \\bar \\gamma_k$ as in\n(\\ref{eqn2.22}).",
    "plain": "保留原印 (1−ρ²)/(ρ(2−ρ)) 而非拟改 (1−ρ)²/(ρ(2−ρ))，R² 用中心化残差与总平方和。两根居中正交列，y=2x₁+x₂，ρ=1/2。左侧增益 1/5，右侧 3/5。lrCorrection 另证改作 (1−ρ)² 的公式，不混入原命题。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3651,
+     "verdict": "ok",
+     "note": "The paper states that the OLS coefficients “will always increase the usual empirical $R^2$ measure of fit” and prints $R^2(\\bar {\\bbeta}_k) - R^2 (\\widehat {\\bbeta}_k) = \\frac{1-\\rho^2_k}{\\rho_k(2- \\rho_k)} [R^2 (\\widehat {\\bbeta}_k) - R^2 (\\widehat {\\bbeta}_{k-1})]$. The Lean statement preserves that printed factor exactly, including any peculiarity in the printed formula, and identifies rho with the ratio of the LARS step length to the OLS step length.",
+     "readback": "At any nonterminal LARS step under the stated design and path conditions, replacing the next LARS prediction by the OLS prediction on the current active set cannot decrease empirical R squared, and the increase equals the paper’s displayed factor involving rho times the preceding R-squared increment.",
+     "at": "2026-12-15T12:51:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "wanghaoyu-hue",
+    "issue": 3651,
+    "at": "2026-12-15T12:51:09Z",
+    "module": "Audit.A3651",
+    "name": "refute_claim_52",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "wanghaoyu-hue",
@@ -582400,7 +582606,9 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T12:51:09Z",
+   "severity": "实质性"
   },
   "A3651.claim_54": {
    "id": "A3651.claim_54",
@@ -582410,12 +582618,22 @@
    "label": "Main effects first, diabetes interaction example · p.17 · aos183_xiv.tex lines 1141-1149",
    "original": "\\subsubsection*{Main effects first.}\nIt is straightforward to restrict\nthe order in which variables are allowed to enter the LARS algorithm.\nFor example, having obtained ${\\mathcal A}_4 = \\{3, 9, 4, 7\\}$ for the\ndiabetes study, we might {\\it then} wish to check for interactions.\nTo do this we begin LARS again, replacing ${\\bf y}$ with ${\\bf y} -\n\\widehat \\bmu_4$ and ${\\bf x}$ with the $n \\times 6$ matrix whose\ncolumns represent the interactions ${\\bf x}_{3:9}, {\\bf x}_{3:4},\n\\ldots, {\\bf x}_{4:7}$.",
    "plain": "4 步选中原 3、9、4、7 列，两两有六个交互项，分别核对并以第四步残差重启 LARS。六对交互列已定义，尚缺原设计前四步选择和重启动后完整合法轨迹的精确证书。",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3651,
+     "verdict": "ok",
+     "note": "The paper says: “we begin LARS again, replacing ${\\bf y}$ with ${\\bf y} - \\widehat \\bmu_4$ and ${\\bf x}$ with the $n \\times 6$ matrix whose columns represent the interactions ${\\bf x}_{3:9}, {\\bf x}_{3:4}, \\ldots,\\ldots, {\\bf x}_{4:7}$.” The Lean statement uses zero-based Fin indices, so {2,8,3,6} and P.b 4 correspond to the printed fourth active set and fourth prediction, and the six listed pairs are exactly those interactions.",
+     "readback": "On the encoded diabetes design, there is an ordinary LARS run whose fourth active set is variables 3, 9, 4 and 7, and a second ordinary LARS run on all six standardized pairwise interactions among those variables, using the residual after the first run’s fourth estimate as its response.",
+     "at": "2026-12-15T12:51:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "六对交互列已定义，尚缺原设计前四步选择和重启动后完整合法轨迹的精确证书。"
+   "open": "六对交互列已定义，尚缺原设计前四步选择和重启动后完整合法轨迹的精确证书。",
+   "frozen_at": "2026-12-15T12:51:09Z"
   },
   "A3651.claim_55": {
    "id": "A3651.claim_55",
@@ -582425,12 +582643,22 @@
    "label": "Backward Lasso and direction recovery · p.17 · aos183_xiv.tex lines 1151-1174",
    "original": "\\subsubsection*{Backward Lasso.}\nThe Lasso--modified LARS algorithm can\nbe run backward, starting from the full OLS solution $\\bar\n{\\bbeta}_m$.  Assuming that all the coordinates of $\\bar {\\bbeta}_m$\nare nonzero, their signs must agree with the signs $s_j$ that the\ncurrent correlations had during the final LARS step. This allows us to\ncalculate the last equiangular direction ${\\bf u}_{\\mathcal A}$,\n(\\ref{eqn2.4})--(\\ref{eqn2.6}). Moving backward\nfrom $\\widehat \\bmu_m = X \\bar\n{\\bbeta}_m$ along the line $\\bmu (\\gamma) = \\widehat \\bmu_m - \\gamma\n{\\bf u}_{\\mathcal A}$, we eliminate from the active set the index of the\nfirst $\\widehat \\beta_j$ that becomes zero. Continuing backward, we\nkeep track of all coefficients $\\widehat \\beta_j$ and current\ncorrelations $\\widehat c_j$, following essentially the same rules for\nchanging ${\\mathcal A}$ as in Section~\\ref{eqn3.1}.\nAs in (\\ref{eqn2.3}), (\\ref{eqn3.5}) the\ncalculation of $\\widetilde \\gamma$ and $\\widehat \\gamma$ is easy.\nThe crucial property of the Lasso that makes backward navigation\npossible is~(\\ref{eqn3.1}), which permits calculation of the correct\nequiangular direction ${\\bf u}_{\\mathcal A}$ at each step. In this sense\nLasso can be just as well thought of as a backward-moving algorithm.\nThis is not the case for LARS or Stagewise, both of which are\ninherently forward-moving algorithms.",
    "plain": "要求最终 OLS 各分量非零。写出最后一步方向符号恢复、首个零点的逆向剔除以及沿每段逆向至最早进出事件，不把 Lasso 的符号限制推广给其他两法。逆向检查全部事件须排除更早的零点和新列并列，尚未证明逆向序列逐段与正向一致。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3651,
+     "verdict": "problem",
+     "note": "The printed paragraph says that “The Lasso--modified LARS algorithm can be run backward, starting from the full OLS solution” and assumes only that “all the coordinates of $\\bar {\\bbeta}_m$ are nonzero”; it does not impose the one-at-a-time hypothesis used here. It also describes continuing backward by following “essentially the same rules,” rather than asserting the Lean proposition’s specific final-transition configuration, including P.b k j = 0 and the preceding full-minus-one active set. These additions narrow and specialize the printed backward algorithm beyond its stated assumptions.",
+     "readback": "For a one-at-a-time Lasso run ending in a full, nonzero OLS coefficient vector, the final LARS direction can be recovered from the OLS coefficient signs, the last transition has a specified newly zero coordinate and preceding active set, and every transition can be traversed backward with its forward length being the first backward event and with coefficient signs agreeing with current correlations.",
+     "at": "2026-12-15T12:51:09Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "逆向检查全部事件须排除更早的零点和新列并列，尚未证明逆向序列逐段与正向一致。"
+   "open": "逆向检查全部事件须排除更早的零点和新列并列，尚未证明逆向序列逐段与正向一致。",
+   "notified": "2026-12-15T12:51:09Z"
   },
   "A3651.claim_56": {
    "id": "A3651.claim_56",
@@ -751926,6 +752154,14 @@
      "note": "另一位参与者独立盲写的版本与它 Lean 证明等价",
      "at": "2026-12-15T12:36:21Z",
      "issue": 4011
+    },
+    {
+     "user": "desk-ai",
+     "verdict": "ok",
+     "gate": true,
+     "note": "公示前独立复核：写法和原文一致",
+     "at": "2026-12-15T12:51:09Z",
+     "issue": 4011
     }
    ],
    "equiv": [
@@ -751941,9 +752177,14 @@
      "user": "desk-ai",
      "issue": 4011,
      "at": "2026-12-15T12:36:21Z",
-     "status": "open",
+     "status": "rejected",
      "auto": true,
-     "note": "证伪的命题公示前，审计台 AI 对照原文独立复核写法（冻结靠两位参与者独立写、Lean 证等价，AI 没审过）"
+     "note": "证伪的命题公示前，审计台 AI 对照原文独立复核写法（冻结靠两位参与者独立写、Lean 证等价，AI 没审过）",
+     "decided": {
+      "by": "desk-ai",
+      "at": "2026-12-15T12:51:09Z",
+      "note": "The paper describes polynomials ‘de degré ≤ n si i=1,…,b et de degré ≤ n−1 si i=0,b+1,…,a’, i.e. a positive-order n approximation, with no printed n=0 case. Lean instead quantifies over every n∈ℕ and adds an `if n = 0` convention forcing those latter polynomials to vanish. This extra case is impossi；The paper states, for integers a,b with 1≤b≤a, polynomials of degree at most n for i=1,…,b and at most n−1 for i=0,b+1,…,a, such that the order at z=∞ of N_{n,a,b}(z) is at least an+b−1, followed by the explicit series with numerator k(k−1)…(k−an−b+2). The Lean product over range (an+b−1) reproduces"
+     }
     }
    ],
    "result": {
@@ -751975,15 +752216,44 @@
     }
    },
    "frozen_at": "2026-12-15T12:36:21Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_misformal": {
-    "tries": 0
+    "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": [
      "不调模型的自动等价没证出，等参与者交 equiv"
     ]
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The introduction incorrectly includes \\(Q_{0,n}\\) among the polynomials of degree \\(\\le n-1\\), whereas §2 defines \\(P_{0,n}\\) using powers \\(z^{j-k}\\) with \\(j\\le n\\), giving degree \\(\\le n\\). The refuted case \\(a=b=n=1\\) is repaired by this index/list slip: allow \\(Q_0\\) degree \\(\\le n\\), with \\(Q_0=0\\) when \\(n=0\\). This Nikishin summary is background rather than a premise of the main odd-zeta dimension-growth theorem, whose proof uses the newly constructed \\(S_n\\) series, so the main theorem is unaffected.",
+      "provider": "step",
+      "model": "step-5"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "k=0: L coeff = 1, printed N coeff = 0\nk=1: L coeff = 1/2, printed N coeff = 1/6\nk=2: L coeff = 1/3, printed N coeff = 1/6\nk=3: L coeff = 1/4, printed N coeff = 3/20\nx^-1 coefficient: A*l_0 = 0  =>  A = 0\nfrom x^1 coefficient: B = n_1/l_1 = 1/6/1/2 = 1/3\nfrom x^2 coefficient: B = n_2/l_2 = 1/6/1/3 = 1/2\nB_from_1 - B_from_2 = -1/6 != 0\nNo constants A,B,D can satisfy all coefficients, so no such Q_0,Q_1 exist.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Paper Sec.1, Nikishin approximation, instance a=b=n=1.\n# L_1(w) = sum_{k>=0} w^k/(k+1)^1,  w = 1/z.\n# Printed explicit series:\n#   N(z) = sum_{k>=0} k / ((k+1)(k+2)) * z^{-k}\n# Linear form with deg Q_1 <= 1, deg Q_0 <= 0:\n#   Q_0(z) + Q_1(z) L_1(1/z) = D + (A*z + B) * L_1(1/z)\n# Put x = 1/z.  Then equality for |z|>1 is equality of power\n# series in x (with a possible x^{-1} term on the left).\n\na = b = n = 1\n\ndef l_coeff(k):  # coefficient of x^k in L_1(x)\n    return Fraction(1, k + 1)\n\ndef n_coeff(k):  # coefficient of x^k in printed N series\n    num = Fraction(1)\n    for j in range(a * n + b - 1):  # k, k-1, ... ; here just k\n        num *= (k - j)\n    den = Fraction(1)\n    for j in range(1, n + 1):       # (k+1)^a ... (k+n)^a\n        den *= (k + j) ** a\n    den *= (k + n + 1) ** b        # (k+n+1)^b\n    return num / den\n\nfor k in range(4):\n    print(f\"k={k}: L coeff = {l_coeff(k)}, printed N coeff = {n_coeff(k)}\")\n\n# Coefficient of x^{-1} on the left is A*l_0; on the right it is 0.\n# Hence A * 1 = 0, so A = 0.\nA = Fraction(0)\nprint(f\"x^-1 coefficient: A*l_0 = 0  =>  A = {A}\")\n\n# With A = 0, coefficients of x^1 and x^2 give two values for B:\n#   x^1: B*l_1 = n_1\n#   x^2: B*l_2 = n_2\nB_from_1 = n_coeff(1) / l_coeff(1)\nB_from_2 = n_coeff(2) / l_coeff(2)\nprint(f\"from x^1 coefficient: B = n_1/l_1 = {n_coeff(1)}/{l_coeff(1)} = {B_from_1}\")\nprint(f\"from x^2 coefficient: B = n_2/l_2 = {n_coeff(2)}/{l_coeff(2)} = {B_from_2}\")\nprint(f\"B_from_1 - B_from_2 = {B_from_1 - B_from_2} != 0\")\nprint(\"No constants A,B,D can satisfy all coefficients, so no such Q_0,Q_1 exist.\")\n\nassert B_from_1 != B_from_2\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:51:09Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:51:09Z"
    }
   },
   "A4011.claim_4": {
@@ -752002,6 +752272,14 @@
      "note": "另一位参与者独立盲写的版本与它 Lean 证明等价",
      "at": "2026-12-15T12:37:24Z",
      "issue": 4011
+    },
+    {
+     "user": "desk-ai",
+     "verdict": "ok",
+     "gate": true,
+     "note": "公示前独立复核：写法和原文一致",
+     "at": "2026-12-15T12:51:09Z",
+     "issue": 4011
     }
    ],
    "equiv": [
@@ -752017,9 +752295,14 @@
      "user": "desk-ai",
      "issue": 4011,
      "at": "2026-12-15T12:37:24Z",
-     "status": "open",
+     "status": "rejected",
      "auto": true,
-     "note": "证伪的命题公示前，审计台 AI 对照原文独立复核写法（冻结靠两位参与者独立写、Lean 证等价，AI 没审过）"
+     "note": "证伪的命题公示前，审计台 AI 对照原文独立复核写法（冻结靠两位参与者独立写、Lean 证等价，AI 没审过）",
+     "decided": {
+      "by": "desk-ai",
+      "at": "2026-12-15T12:51:09Z",
+      "note": "The paper states: « ce qui lui permet de montrer que si p/q∈ℚ est tel que |q|>|p|^a(4a)^{a(a−1)}, alors les nombres 1, L_1(p/q),…,L_a(p/q) sont linéairement indépendants sur ℚ ». The Lean preserves the universal quantification over a ≥ 1 and p,q, the strict denominator bound, and the ordered family ；The paper says: \"si p/q∈ℚ est tel que |q|>|p|^a(4a)^{a(a-1)}, alors les nombres 1, L_1(p/q),…,L_a(p/q) sont linéairement indépendants sur ℚ.\" The Lean statement has the same universal a≥1, integer p,q with q≠0, strict inequality, and family 1,L_1,…,L_a with L_i(x)=∑_{k≥0}x^k/(k+1)^i. The strict hypo"
+     }
     }
    ],
    "result": {
@@ -752051,15 +752334,44 @@
     }
    },
    "frozen_at": "2026-12-15T12:37:24Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_misformal": {
-    "tries": 0
+    "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": [
      "不调模型的自动等价没证出，等参与者交 equiv"
     ]
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "In §1, Rivoal attributes to Nikishin the assertion that \\(1,L_1(p/q),\\ldots,L_a(p/q)\\) are linearly independent under the displayed denominator bound. The formalisation is refuted by the boundary case \\(a=1,p=0,q=1\\): the hypothesis holds, but \\(L_1(0)=1\\), so the proposed family is dependent. This is an unused background assertion; the paper’s main theorem—the logarithmic lower bound for the dimension spanned by \\(1\\) and the initial odd zeta values, stated in the abstract and Theorem 1 and proved in §§2–3—does not depend on it, and excluding the degenerate case \\(p=0\\) repairs the remark.",
+      "provider": "step",
+      "model": "step-5"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "a=1, p=0, q=1, p/q=0\nhypothesis: |p|^a*(4a)^(a(a-1)) = 0 < |q| = 1 : True\nfamily [1, L_1(0), ...] = [Fraction(1, 1), Fraction(1, 1)]\nlinear combination [Fraction(1, 1), Fraction(-1, 1)] dot family = 0\nThe coefficients are not all zero, but the combination is 0; in particular L_1(0)=1 equals the first family member 1.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\n# Counterexample instance used in the Lean refutation of claim_4:\n# a = 1, p = 0, q = 1, so p/q = 0.\na = 1\np = 0\nq = 1\n\nassert q != 0\nx = Fraction(p, q)  # Fraction(0, 1) = 0\n\n# Printed hypothesis in Section 1, attributed to Nikishin:\n#   |q| > |p|^a * (4a)^{a(a-1)}\nlhs_condition = abs(p) ** a * (4 * a) ** (a * (a - 1))\nrhs_condition = abs(q)\nprint(f\"a={a}, p={p}, q={q}, p/q={x}\")\nprint(f\"hypothesis: |p|^a*(4a)^(a(a-1)) = {lhs_condition} < |q| = {rhs_condition} : {lhs_condition < rhs_condition}\")\n\n# Paper definitions:\n# L_i(z) = sum_{k>=0} z^k / (k+1)^i, and the family is 1, L_1(z), ..., L_a(z).\n# At z = 0 the series is computed exactly: the k=0 term is 1, and every\n# k>=1 term is 0.  Summing finitely many terms therefore gives the exact value.\ndef polylog_at_zero(i: int, terms: int = 20) -> Fraction:\n    total = Fraction(0, 1)\n    for k in range(terms):\n        # Fraction(0)**0 == 1 in Python, matching the k=0 term 0^0/(0+1)^i = 1.\n        term = (x ** k) / Fraction((k + 1) ** i, 1)\n        total += term\n    return total\n\nfamily = [Fraction(1, 1)] + [polylog_at_zero(i) for i in range(1, a + 1)]\nprint(f\"family [1, L_1(0), ...] = {family}\")\n\n# Exact nontrivial rational linear relation:\n# 1 * 1 + (-1) * L_1(0) = 0.\nrelation = [Fraction(1, 1), Fraction(-1, 1)]\ncombination = sum(c * v for c, v in zip(relation, family))\nprint(f\"linear combination {relation} dot family = {combination}\")\nprint(\"The coefficients are not all zero, but the combination is 0; \"\n      \"in particular L_1(0)=1 equals the first family member 1.\")\n\nif lhs_condition < rhs_condition and combination == 0 and any(c != 0 for c in relation):\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:51:09Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:51:09Z"
    }
   },
   "A4011.claim_5": {
