@@ -92740,6 +92740,18 @@
     ],
     "revived": 1,
     "escalate": true
+   },
+   "open": "已按模块精确递归计算验证逆 KL 闭式公式在 k≤5,n≤7 成立，无反例；但 Lean 中 invKlPoly 经由 noncomputable flatsFinset、matroidRankFun、klPolyAux/invKlPolyAux 燃料递归定义，即使 U_{1,2} 的 coeff 0 用 decide 也卡在 Classical.propDecidable 无法求值（test_invkl_eval.lean）。一般证明需要先把这些 Classical 定义桥接到可判定版本，再在均匀平坦格上从零形式化逆 KL 递归（本身依赖 KL 递归 claim_14），本轮无法形成无 sorry 的完整证明。",
+   "stuck": {
+    "user": "wzhyhxn",
+    "issue": 3845,
+    "at": "2026-12-15T02:18:36Z",
+    "agent": {
+     "model": "muse-ember-1.1",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
    }
   },
   "A1640.claim_17": {
