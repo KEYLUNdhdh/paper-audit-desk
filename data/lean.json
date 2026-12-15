@@ -67894,7 +67894,8 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 0
+    "tries": 0,
+    "error": "已到本轮时长上限"
    },
    "coverage": {
     "results": [
@@ -79854,7 +79855,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 0
+    "tries": 1
    },
    "coverage": {
     "results": [
@@ -85432,7 +85433,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 0
+    "tries": 1
    },
    "coverage": {
     "results": [
@@ -89721,7 +89722,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 0
+    "tries": 1
    },
    "coverage": {
     "results": [
@@ -89820,7 +89821,7 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 0
+    "tries": 1
    },
    "coverage": {
     "results": [
@@ -112183,7 +112184,7 @@
    "ai_hunt": {
     "tries": 1
    },
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -112192,6 +112193,35 @@
     "errors": [
      "不调模型的自动等价没证出，等参与者交 equiv"
     ]
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The refuted step is the assertion in Case 2 of the proof of Theorem 2.7 (t(n,3,4) ≤ C(n,2)−n+1, the graph whose complement is C_{n−1} plus an isolated vertex) that the odd-class vertex v_t 'must be adjacent to v_l or v_m'; the Lean counterexample m=5, a=1, b=2, c=5 shows v_t can be a cycle-neighbour of both same-class vertices, so the intended claim itself is false, not merely mis-typed. The failure is confined to the wrap-around boundary configuration (a=1 with neighbours 2 and m≡2 mod 3, i.e. n≡0 mod 3), and the case is easily repaired by choosing another auxiliary vertex/tree in the very dense graph G, so the stated bound of Theorem 2.7 is not lost. The desk's main theorem, Proposition 2.1, is proved from the cited results Theorems 2.2–2.6 (Chartrand–Okamoto–Zhang and Chen–Li–Yang–Zhao)",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "m = n-1 = 5\nv_t = 1  (class X_1)\nv_l = 2  (class X_2)\nv_m = 5  (class X_2)\nComplement cycle edges incident here: (1,2) and (5,1),\nso v_1 is nonadjacent in G to both v_2 and v_5.\nadjacent_in_G(v_t, v_l) = False\nadjacent_in_G(v_t, v_m) = False\nPrinted statement (adjacent to v_l or to v_m) = True\nActual value = False\nThe printed statement fails on this instance.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"Check the mixed-class adjacency claim in Case 2 of the proof of\nTheorem 2.7 (Section 2) for arXiv:1509.07256v2.\n\nIn that proof, G is obtained from a complete graph by deleting the\nedges of a cycle on v_1, ..., v_m (here m = n-1; the remaining vertex\nw is isolated in the complement). Hence distinct v_i, v_j are adjacent\nin G iff they are not consecutive on the complement cycle.\n\nThe classes are X_1 = {v_i : i % 3 == 1}, X_2 = {v_i : i % 3 == 2},\nX_3 = {v_i : i % 3 == 0}. In the mixed-class subcase, v_l, v_m lie in\none class X_p and v_t lies in a different class X_q. The printed claim\nis that v_t must be adjacent in G to v_l or to v_m.\n\"\"\"\n\ndef adjacent_in_G(i, j, m):\n    \"\"\"Adjacency in G: all pairs except complement-cycle edges.\"\"\"\n    if i == j:\n        return False\n    complement_cycle_edge = (\n        (i + 1 == j)\n        or (j + 1 == i)\n        or (i == 1 and j == m)\n        or (j == 1 and i == m)\n    )\n    return not complement_cycle_edge\n\ndef main():\n    # Counterexample instance: m = 5, v_t = v_1, {v_l, v_m} = {v_2, v_5}.\n    m = 5\n    t = 1\n    l = 2\n    mm = 5\n\n    # Verify the hypotheses of the mixed-class subcase exactly with integers.\n    assert 4 <= m\n    assert 1 <= t <= m and 1 <= l <= m and 1 <= mm <= m\n    assert len({t, l, mm}) == 3\n    assert l % 3 == mm % 3 == 2          # v_l, v_m in X_2\n    assert t % 3 == 1                    # v_t in X_1, a different class\n    assert t % 3 != l % 3\n\n    # Both sides of the printed statement, computed exactly.\n    claimed = True  # \"v_t must be adjacent to v_l or v_m\"\n    adj_tl = adjacent_in_G(t, l, m)\n    adj_tm = adjacent_in_G(t, mm, m)\n    actual = adj_tl or adj_tm\n\n    print(\"m = n-1 =\", m)\n    print(\"v_t =\", t, \" (class X_%d)\" % (t % 3))\n    print(\"v_l =\", l, \" (class X_%d)\" % (l % 3))\n    print(\"v_m =\", mm, \" (class X_%d)\" % (mm % 3))\n    print(\"Complement cycle edges incident here: (1,2) and (5,1),\")\n    print(\"so v_1 is nonadjacent in G to both v_2 and v_5.\")\n    print(\"adjacent_in_G(v_t, v_l) =\", adj_tl)\n    print(\"adjacent_in_G(v_t, v_m) =\", adj_tm)\n    print(\"Printed statement (adjacent to v_l or to v_m) =\", claimed)\n    print(\"Actual value =\", actual)\n\n    if claimed and not actual:\n        print(\"The printed statement fails on this instance.\")\n        print(\"CONFIRMED\")\n    else:\n        print(\"The printed statement holds on this instance.\")\n        print(\"NOT CONFIRMED\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-15T11:49:32Z",
+    "passed": true,
+    "publish_at": "2026-12-15T11:49:32Z"
    }
   },
   "A1983.claim_2": {
@@ -112233,7 +112263,7 @@
    "ai_hunt": {
     "tries": 1
    },
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -112242,6 +112272,35 @@
     "errors": [
      "不调模型的自动等价没证出，等参与者交 equiv"
     ]
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted claim is that the last path Q_t contributes a vertex v_{t,j} in a layer j>s (Lean: reach 4 4 2 4 3, i.e. t=4, ℓ-3=4, s=2, j=3 — realised by n=16, ℓ=7), which is exactly what the printed second layer-edge family {v_{i1,j}v_{i2,j} | 1≤i1≠i2≤t, s+1≤j≤ℓ-3} in the proof of Theorem 2.11 (lmthm2-5) asserts. The authors' own text immediately after says 'For each j (s+1≤j≤ℓ-3), the graph induced by {v_{i,j} | 1≤i≤t-1} is a complete graph of order t-1', and their |E(G)| formula uses binom(t+⌊·⌋-⌈·⌉,2)=binom(t-1,2) for that family, while Case 3 treats k=t separately via the shorter path ending at v_{t,s}. So the intended index bound is t-1 and the printed 't' is an index slip; with it corrected the construction, colouring and count all go through. The main theorem, Proposition 2.1, is una",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n=16, ell=7, ell-3=4\nt = ceil((n-2)/(ell-3)) = ceil(14/4) = 4\nfloor((n-2)/(ell-3)) = 3, ceil != floor: True\ns = n - floor((n-2)/(ell-3))*(ell-3) - 2 = 2\n\nSecond layer-edge family range: s+1=3 <= j <= ell-3=4; take j=3\nvertices v_{i,3} actually present, i in [1, 2, 3]\ncount at layer j=3: 3 (t-1 vertices, as the paper itself notes)\n\nPrinted statement for i1=1, i2=4 (=t), j=3:\n  1 <= i1 != i2 <= t and s+1 <= j <= ell-3 : True\n  v_{1,3} exists: True\n  v_{4,3} exists: False (Q_t has only v_{t,1}..v_{t,2} since j=3 > s=2)\n  claimed edge v_{1,3}v_{4,3} exists: False\n\nreach(t=4, ell-3=4, s=2, i=4, j=3) = False\n\nThe printed second family includes i2=t=4, j=3, but v_{4,3} is not a vertex of the construction (Q_4 stops at v_{4,2}), so the claimed edge does not exist.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"Check the second layer-edge family in the proof of Theorem 2.11\n(arXiv:1509.07256v2, p. 7), using the paper's own construction.\n\nPaper construction:\n  t = ceil((n-2)/(l-3))\n  s = n - floor((n-2)/(l-3))*(l-3) - 2   when ceil != floor\n  Q_i = u v_{i,1} ... v_{i,l-3} w       for 1 <= i <= t-1\n  Q_t = u v_{t,1} ... v_{t,s} w         (only s internal vertices)\n\nSecond layer-edge family printed in the proof:\n  { v_{i1,j} v_{i2,j} | 1 <= i1 != i2 <= t, s+1 <= j <= l-3 }\n\nInstance from the Lean refutation reach 4 4 2 4 3:\n  width l-3 = 4, rows t = 4, tail s = 2, i = 4, j = 3.\n\nRealised by n = 16, l = 7:\n  l-3 = 4, n-2 = 14, t = ceil(14/4) = 4, floor(14/4) = 3,\n  s = 16 - 3*4 - 2 = 2, and 7 <= l <= (n-1)/2 = 7.5.\nAll arithmetic is exact integer arithmetic.\n\"\"\"\n\ndef main():\n    n, ell = 16, 7\n    d = ell - 3                      # 4\n    t = -(-(n - 2) // d)             # ceil((n-2)/d)\n    q = (n - 2) // d                 # floor((n-2)/d)\n    assert t * d >= n - 2 and (t - 1) * d < n - 2\n    s = n - q * d - 2\n\n    print(f\"n={n}, ell={ell}, ell-3={d}\")\n    print(f\"t = ceil((n-2)/(ell-3)) = ceil(14/4) = {t}\")\n    print(f\"floor((n-2)/(ell-3)) = {q}, ceil != floor: {t != q}\")\n    print(f\"s = n - floor((n-2)/(ell-3))*(ell-3) - 2 = {s}\")\n\n    # Vertex set of H: tuples (i,j) for v_{i,j}, plus \"u\", \"w\".\n    vertices = {\"u\", \"w\"}\n    for i in range(1, t):            # Q_1 .. Q_{t-1}\n        for j in range(1, d + 1):\n            vertices.add((i, j))\n    for j in range(1, s + 1):        # Q_t: only v_{t,1}..v_{t,s}\n        vertices.add((t, j))\n\n    # Layer j = 3 = s+1: filter tuples only, to avoid unpacking \"u\"/\"w\".\n    j = 3\n    layer = sorted(v[0] for v in vertices\n                   if isinstance(v, tuple) and v[1] == j)\n    print(f\"\\nSecond layer-edge family range: s+1={s+1} <= j <= ell-3={d}; take j={j}\")\n    print(f\"vertices v_{{i,{j}}} actually present, i in {layer}\")\n    print(f\"count at layer j={j}: {len(layer)} (t-1 vertices, as the paper itself notes)\")\n\n    i1, i2 = 1, t\n    printed_claims = (1 <= i1 != i2 <= t) and (s + 1 <= j <= d)\n    endpoint1_exists = (i1, j) in vertices\n    endpoint2_exists = (i2, j) in vertices   # v_{4,3} ?\n    edge_exists = endpoint1_exists and endpoint2_exists\n\n    print(f\"\\nPrinted statement for i1={i1}, i2={i2} (=t), j={j}:\")\n    print(f\"  1 <= i1 != i2 <= t and s+1 <= j <= ell-3 : {printed_claims}\")\n    print(f\"  v_{{{i1},{j}}} exists: {endpoint1_exists}\")\n    print(f\"  v_{{{i2},{j}}} exists: {endpoint2_exists} \"\n          f\"(Q_t has only v_{{t,1}}..v_{{t,{s}}} since j={j} > s={s})\")\n    print(f\"  claimed edge v_{{{i1},{j}}}v_{{{i2},{j}}} exists: {edge_exists}\")\n\n    reach = (1 <= i2 <= t) and (1 <= j <= d) and (j <= s)\n    print(f\"\\nreach(t={t}, ell-3={d}, s={s}, i={i2}, j={j}) = {reach}\")\n\n    if printed_claims and not edge_exists and not reach:\n        print(\"\\nThe printed second family includes i2=t=4, j=3, but v_{4,3} \"\n              \"is not a vertex of the construction (Q_4 stops at v_{4,2}), \"\n              \"so the claimed edge does not exist.\")\n        print(\"CONFIRMED\")\n    else:\n        print(\"NOT CONFIRMED\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-15T11:49:32Z",
+    "passed": true,
+    "publish_at": "2026-12-15T11:49:32Z"
    }
   },
   "A1983.claim_3": {
@@ -112283,7 +112342,7 @@
    "ai_hunt": {
     "tries": 1
    },
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -112292,6 +112351,35 @@
     "errors": [
      "不调模型的自动等价没证出，等参与者交 equiv"
     ]
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted item is the closing edge-count display in the proof of Theorem 2.11 (label lmthm2-5): the t paths Q_i together with the edge uw contribute (t-1)(ℓ-2)+(s+1)+1 = n+t-1, not the printed n+t, and the last factor should be ℓ-3-s = ℓ-1-n+⌊(n-2)/(ℓ-3)⌋(ℓ-3) rather than the printed ℓ+1-n+⌊(n-2)/(ℓ-3)⌋(ℓ-3) (the number of columns j with s+1≤j≤ℓ-3). These are two additive-constant slips ('+t' for '+t-1', 'ℓ+1' for 'ℓ-1'), giving 44 instead of the correct 37 at n=16, ℓ=7, t=4, s=2; the graph construction, the colouring and the rainbow-S-tree cases in that proof are untouched, and since Theorem 2.11 asserts only the upper bound t(n,3,ℓ) ≤ that expression, the overcount leaves the stated theorem true. The desk's main theorem, Proposition 2.1, relies on Theorems 2.2–2.6 (Chartrand et al., CL",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v2",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "n=16, ell=7, ell-3=4, (n-2)/(ell-3)=7/2, floor=3, ceil=4, t=4, s=2\npath edges in Q_1..Q_t: 18\nplus edge uw: 1\ncolumn j=1: K_4 contributes 6 edges\ncolumn j=2: K_4 contributes 6 edges\ncolumn j=3: K_3 contributes 3 edges\ncolumn j=4: K_3 contributes 3 edges\ncross (column-clique) edges: 18\nconstructed graph: |V|=16 (expected n=16), |E| counted from explicit edge set = 37\ndecomposition: 18 + 1 + 2*C(4,2) + 2*C(3,2) = 37\nprinted formula: n+t=20, C(4,2)*(16-2-3*4)=6*2=12, C(4+3-4,2)*(7+1-16+3*4)=C(3,2)*4=12\nprinted |E(G)| = 44\nactual  |E(G)| = 37\ndifference (printed - actual) = 7\nThe printed edge-count formula does not equal the edge count of the graph constructed in the proof on this instance.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"\nIndependent check of the edge-count equality in the proof of\nTheorem 2.11 (Section 2, label lmthm2-5) of arXiv:1509.07256v2.\n\nPaper definitions used:\n  t = ceil((n-2)/(ell-3))\n  s = n - floor((n-2)/(ell-3))*(ell-3) - 2\n  Q_i = u v_{i,1} ... v_{i,ell-3} w          for 1 <= i <= t-1\n  Q_t = u v_{t,1} ... v_{t,s} w              (non-divisible case)\n  G is H = union of the Q_i, plus edge uw, plus for each column j\n  all edges v_{i1,j} v_{i2,j}:\n    - a K_t for 1 <= j <= s,\n    - a K_{t-1} for s+1 <= j <= ell-3.\n\nPrinted formula in the theorem and at the end of its proof:\n  |E(G)| = n+t + C(t,2)*(n-2 - floor((n-2)/(ell-3))*(ell-3))\n           + C(t + floor((n-2)/(ell-3)) - ceil((n-2)/(ell-3)), 2)\n             * (ell+1-n + floor((n-2)/(ell-3))*(ell-3))\n\"\"\"\n\nfrom fractions import Fraction\nfrom math import comb\n\n\ndef main() -> None:\n    # Instance from the Lean refutation.\n    n = 16\n    ell = 7\n\n    d = ell - 3\n    ratio = Fraction(n - 2, d)          # exact, no float\n    q = ratio.numerator // ratio.denominator          # floor\n    ceil_q = -((-ratio.numerator) // ratio.denominator)  # ceil\n    t = ceil_q\n    s = n - q * d - 2\n\n    print(f\"n={n}, ell={ell}, ell-3={d}, (n-2)/(ell-3)={ratio}, \"\n          f\"floor={q}, ceil={ceil_q}, t={t}, s={s}\")\n\n    # ---- Construct G exactly as described in the proof ----\n    edges = set()\n\n    def add(a, b):\n        if a != b:\n            edges.add(frozenset((a, b)))\n\n    # Path edges of Q_1, ..., Q_{t-1} (full length) and Q_t (shortened).\n    path_edge_count = 0\n    for i in range(1, t + 1):\n        cols = d if i <= t - 1 else s\n        seq = [\"u\"] + [f\"v{i}_{j}\" for j in range(1, cols + 1)] + [\"w\"]\n        for a, b in zip(seq, seq[1:]):\n            add(a, b)\n            path_edge_count += 1\n    print(f\"path edges in Q_1..Q_t: {path_edge_count}\")\n\n    # Added edge uw.\n    add(\"u\", \"w\")\n    print(\"plus edge uw: 1\")\n\n    # Cross edges within each column j.\n    cross_edge_count = 0\n    for j in range(1, d + 1):\n        rows = t if j <= s else t - 1\n        col_vertices = [f\"v{i}_{j}\" for i in range(1, rows + 1)]\n        before = len(edges)\n        for a_idx in range(len(col_vertices)):\n            for b_idx in range(a_idx + 1, len(col_vertices)):\n                add(col_vertices[a_idx], col_vertices[b_idx])\n        cross_edge_count += len(edges) - before\n        print(f\"column j={j}: K_{rows} contributes {len(edges)-before} edges\")\n    print(f\"cross (column-clique) edges: {cross_edge_count}\")\n\n    actual_edges = len(edges)\n    # Vertex count sanity check.\n    vertices = {\"u\", \"w\"} | {f\"v{i}_{j}\" for i in range(1, t) for j in range(1, d + 1)} \\\n        | {f\"v{t}_{j}\" for j in range(1, s + 1)}\n    print(f\"constructed graph: |V|={len(vertices)} (expected n={n}), \"\n          f\"|E| counted from explicit edge set = {actual_edges}\")\n\n    # Decomposition matching the construction:\n    #   path edges + uw + s*C(t,2) + (d-s)*C(t-1,2)\n    decomposed = path_edge_count + 1 + s * comb(t, 2) + (d - s) * comb(t - 1, 2)\n    print(f\"decomposition: {path_edge_count} + 1 + {s}*C({t},2) + \"\n          f\"{d-s}*C({t-1},2) = {decomposed}\")\n\n    # ---- Printed formula, computed exactly with integers ----\n    first_factor = n - 2 - q * d                       # = s\n    second_choose_n = t + q - ceil_q                   # = t-1 here\n    second_factor = ell + 1 - n + q * d\n    printed = (n + t\n               + comb(t, 2) * first_factor\n               + comb(second_choose_n, 2) * second_factor)\n    print(f\"printed formula: n+t={n+t}, \"\n          f\"C({t},2)*({n}-2-{q}*{d})={comb(t,2)}*{first_factor}={comb(t,2)*first_factor}, \"\n          f\"C({t}+{q}-{ceil_q},2)*({ell}+1-{n}+{q}*{d})\"\n          f\"=C({second_choose_n},2)*{second_factor}={comb(second_choose_n,2)*second_factor}\")\n    print(f\"printed |E(G)| = {printed}\")\n    print(f\"actual  |E(G)| = {actual_edges}\")\n    print(f\"difference (printed - actual) = {printed - actual_edges}\")\n\n    if printed != actual_edges:\n        print(\"The printed edge-count formula does not equal the edge count \"\n              \"of the graph constructed in the proof on this instance.\")\n        print(\"CONFIRMED\")\n    else:\n        print(\"The printed edge-count formula agrees on this instance.\")\n        print(\"NOT CONFIRMED\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-15T11:49:32Z",
+    "passed": true,
+    "publish_at": "2026-12-15T11:49:32Z"
    }
   },
   "A1983.claim_4": {
@@ -343485,9 +343573,38 @@
     }
    },
    "frozen_at": "2026-12-13T13:56:49Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The only defect is the count in the §1 sentence reporting Billey–Burdzy–Sagan's computation: 'verified it computationally for all $2^m$ subsets containing a largest value $m=\\max(S)=20$'. Subsets of [20] whose maximum is 20 number 2^19, not 2^20 (the Lean refutation just exhibits the filtered powerset as a proper subset of the full 2^20-element powerset), so the printed exponent is off by one — the intended count 2^{m-1} (equivalently, all subsets of [m-1] adjoined with m) is correct and the reported verification itself is unharmed. This is a constant/exponent slip in a parenthetical citation of prior work, not a claim the paper uses: Theorem 1.2 (positivity of Δ^j p_S(k) for 1≤j≤m-1, k≥m, and Δ^m p_S=0) rests on Theorem 2.2/Corollary 2.3 and the induction in §2, all unaffected.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "m = 20\ntotal subsets of [20] enumerated: 1048576\nsubsets containing 20 (enumerated): 524288\n2^(20-1) = 524288\nprinted claim 2^20 = 1048576\nenumerated == 2^19: True\nenumerated == printed 2^20: False\nThe subsets containing 20 are determined by an arbitrary subset of the other 19 elements, so there are 2^19 of them, not 2^20. The printed statement fails on this instance.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"\nIndependently check the count printed in Section 1 of arXiv:1605.01708v1:\nfor m = 20, the number of subsets of {1,...,20} whose largest element\nis 20 (equivalently, subsets containing 20) is claimed to be 2^m = 2^20.\n\nEnumeration by bit masks: bit i (0 <= i < 20) represents element i+1.\nA subset contains 20 exactly when bit 19 is set.\nNo use is made of the claimed formula in the enumeration.\n\"\"\"\n\ndef main() -> None:\n    m = 20\n    n = 1 << m  # all subsets of [20], encoded as masks 0 .. 2^20 - 1\n\n    # Exact enumeration count\n    count = 0\n    bit_max = 1 << (m - 1)  # bit representing element 20\n    for mask in range(n):\n        if mask & bit_max:\n            count += 1\n\n    claimed = 1 << m        # 2^20, as printed\n    actual_formula = 1 << (m - 1)  # sanity check: 2^(20-1)\n\n    print(f\"m = {m}\")\n    print(f\"total subsets of [20] enumerated: {n}\")\n    print(f\"subsets containing 20 (enumerated): {count}\")\n    print(f\"2^(20-1) = {actual_formula}\")\n    print(f\"printed claim 2^20 = {claimed}\")\n    print(f\"enumerated == 2^19: {count == actual_formula}\")\n    print(f\"enumerated == printed 2^20: {count == claimed}\")\n\n    if count != claimed:\n        print(\"The subsets containing 20 are determined by an arbitrary \"\n              \"subset of the other 19 elements, so there are 2^19 of them, \"\n              \"not 2^20. The printed statement fails on this instance.\")\n        print(\"CONFIRMED\")\n    else:\n        print(\"NOT CONFIRMED\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-15T11:49:32Z",
+    "passed": true,
+    "publish_at": "2026-12-15T11:49:32Z"
    }
   },
   "A3266.claim_42": {
@@ -679357,11 +679474,33 @@
    "label": "Theorem 1, restatement on eigenspaces",
    "original": "\\begin{theorem}\\label{Nth1}\nSuppose $\\oS$ is an $n-k$-dimensional linear \nsubspace of $\\oE$ which is contained in its dual $\\oS^\\perp$ (with\nrespect to the inner product \\eqn{Eq2}),\nand is such that there are no vectors of weight $\\le d-1$ in $\\oS^\\perp \\setminus \\oS$.\nThen by taking an eigenspace\n(for any chosen linear character) of $\\oS$, we obtain a quantum-error-correcting code mapping $k$ qubits\nto $n$ qubits which can correct $[(d-1)/2]$ errors.\n\\end{theorem}",
    "plain": "The restatement quantifies over compatible characters on the full inverse image of the isotropic subspace, respecting the scalar iI. Its common eigenspace has a complete orthonormal basis of size 2^k and meets the same correction requirement.",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3807,
+     "verdict": "ok",
+     "note": "Paper: \"Suppose $\\oS$ is an $n-k$-dimensional linear subspace of $\\oE$ which is contained in its dual ... and is such that there are no vectors of weight $\\le d-1$ in $\\oS^\\perp \\setminus \\oS$. Then by taking an eigenspace (for any chosen linear character) of $\\oS$, we obtain a quantum-error-correcting code mapping $k$ qubits to $n$ qubits which can correct $[(d-1)/2]$ errors.\" Isotropy is equivalent to S ⊆ S^perp for this alternating form, the weight exclusion uses ≤ d-1 with d > 0 so d-1 does not truncate, and (d-1)/2 is natural floor division as in the printed [(d-1)/2]. The Pauli action X(a)Z(b), the group law phase 2(b·a'), χ(iI) = i, the 2^k-dimensional eigenspace and the error-correction criterion are all faithfully encoded; the hypotheses are satisfiable (e.g. n = 1, k = 0).",
+     "readback": "For all n,k,d and every F_2-subspace S of the 2n-dimensional binary space (a|b) with k ≤ n, d > 0, dim S = n - k, S totally isotropic for the symplectic form a·b' + a'·b, and no vector of weight ≤ d-1 in S^perp \\ S, and for every character χ of the lifted error group with χ(iI) = i, χ(1) = 1, nonvanishing and multiplicative on S, there is a family of 2^k orthonormal vectors in ℂ^{2^n} whose span is exactly the χ-eigenspace of S, and this family satisfies the Knill–Laflamme condition (⟨e B_i, f B_j⟩ = c δ_ij) for all Pauli errors e,f of weight at most floor((d-1)/2).",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3807,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3807",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -679375,7 +679514,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3807.claim_27": {
    "id": "A3807.claim_27",
@@ -680171,11 +680311,33 @@
    "label": "Theorem 21",
    "original": "\\begin{theorem}\\label{LPA}\nIf an $[[n,k,d]]$ quantum-error-correcting code exists such \nthat the associated $(n, 2^{n-k})$ code $C$ contains\nno vectors of weight 1, then there is a solution to the following \nset of linear equations and inequalities:\n\\begin{eqnarray}\n\\label{LP6}\n&&A_0 = 1, A_1 =0, A_j \\ge 0 ~(2 \\le j \\le n) ~, \\\\\n\\label{LP7}\n&&A_0 + A_1 + \\cdots + A_n = 2^{n-k} ~, \\\\\n\\label{LP9}\n&&A'_j = \\frac{1}{2^{n-k}} \\sum_{r=0}^n P_j (r,n) A_r ~~(0 \\le j \\le n) ~, \\\\\n\\label{LP10}\n&&A_j = A'_j ~(0 \\le j \\le d-1) , ~ A_j \\le A'_j ~(d \\le j \\le n) ~, \\\\\n\\label{LP11}\n&&\\sum_{j \\ge 0} A_{2j} = 2^{n - k-1} ~~\\mbox{or}~~ 2^{n-k}~,\n\\end{eqnarray}\n\\beql{LP12}\n\\frac{1}{2^{n-k-1}} \\sum_{r=0}^n P_j (2r,n) A_{2r} \\ge A'_j ~(0 \\le j \\le n) ~.\n\\eeq\n(If the second possibility obtains in \\eqn{LP11}, \\eqn{LP12} just says that\n$2A'_j \\ge A'_j$ and can be omitted.)\n\\end{theorem}",
    "plain": "The two parity branches of the shadow use the even subcode with the stated index, and the original character transform gives both expressions on the corresponding branch.",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3807,
+     "verdict": "ok",
+     "note": "Paper: \"If an $[[n,k,d]]$ quantum-error-correcting code exists such that the associated $(n, 2^{n-k})$ code $C$ contains no vectors of weight 1, then there is a solution to the following set of linear equations and inequalities\". All six families (LP6)-(LP12) are reproduced with the printed ranges (j < d for 0 ≤ j ≤ d-1, d ≤ j ≤ n, 0 ≤ j ≤ n) and the printed Krawtchouk normalization; LP11's 2^{n-k-1} is written as 2^{n-k}/2, which is the same value and avoids natural-subtraction truncation, and LP12 is kept unconditionally exactly as printed. Terms with 2r > n carry A_(2r) = 0, so the truncated binomial (n-2r).choose there is harmless; rational variables are equivalent to real ones since all data are rational.",
+     "readback": "For all naturals n,k,d and every finite set C of GF(4)-words of length n that is additive, trace-self-orthogonal, has 2^(n-k) elements and dual of size 2^(n+k), with k ≤ n, d > 0, and either (k = 0) C self-dual with minimum nonzero weight exactly d, or (k > 0) every word of C^perp outside C has weight ≥ d, if in addition no word of C has Hamming weight 1, then there exist rational sequences A, A' (vanishing for indices > n) with A_0 = 1, A_1 = 0, A_j ≥ 0 for 2 ≤ j ≤ n, sum of A_j over j ≤ n equal to 2^(n-k), A'_j = 2^-(n-k) * sum_r P_j(r,n) A_r for j ≤ n, A_j = A'_j for j < d, A_j ≤ A'_j for d ≤ j ≤ n, the even-index mass equal to 2^(n-k)/2 or 2^(n-k), and (2/2^(n-k)) * sum_r P_j(2r,n) A_(2r) ≥ A'_j for all j ≤ n, where P_j is the GF(4) Krawtchouk polynomial sum_{s=0}^j (-1)^s 3^(j-s) C(r,s) C(n-r,j-s).",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3807,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3807",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -680189,7 +680351,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3807.claim_22": {
    "id": "A3807.claim_22",
@@ -680199,11 +680362,33 @@
    "label": "Theorem 22",
    "original": "\\begin{theorem}\\label{LPW}\nIf an $[[n,k,d]]$ quantum-error-correcting code exists then there\nare homogeneous polynomials $W(x,y)$,\n$W^\\perp (x,y)$ and $S(x,y)$ of degree $n$ such that the following conditions hold:\n\\begin{eqnarray}\n\\label{EqLPW1}\nW(1,0) & = & W^\\perp (1,0) =1 ~, \\\\\n\\label{EqLPW2}\nW^\\perp (x,y) & = & 2^k W \\left( \\frac{x+3y}{2} , ~ \\frac{x-y}{2} \\right) ~, \\\\\n\\label{EqLPW3}\nS(x,y) & = & 2^k W \\left( \\frac{x+3y}{2} , ~ \\frac{y-x}{2} \\right) ~, \\\\\n\\label{EqLPW4}\nW^\\perp (1,y) - W(1,y) & = & O (y^d) ~,\n\\end{eqnarray}\nand\n\\beql{EqLPW5}\nW(x,y) , W^\\perp (x,y) - W(x,y) , S(x,y) \\ge 0 ~,\n\\eeq\nwhere $P(x,y) \\ge 0$ indicates that the coefficients of $P(x,y)$ are nonnegative.\n\\end{theorem}",
    "plain": "A genuine stabilizer code yields homogeneous weight and shadow polynomials. The normalizations at (1,0), substitution with the printed signs, low-order agreement and nonnegative coefficients are imposed together.",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3807,
+     "verdict": "ok",
+     "note": "Paper: \"If an $[[n,k,d]]$ quantum-error-correcting code exists then there are homogeneous polynomials $W(x,y)$, $W^\\perp (x,y)$ and $S(x,y)$ of degree $n$ such that the following conditions hold\". The shadow argument (y-x)/2 (not (x-y)/2) is kept as printed, O(y^d) is correctly read as vanishing coefficients for j < d, and coefficientwise nonnegativity of W, W^perp - W, S is asserted. Evaluation at (1,0) uses 0^0 = 1, which is the intended monomial convention, and the rational coefficient restriction is equivalent to the real one because all constraints are rational-linear in the coefficients.",
+     "readback": "For all n,k,d, if some additive self-orthogonal GF(4) code C of length n realizes an [[n,k,d]] code in the sense of gbQCode, then there are coefficient vectors W, W^perp, S indexed by Fin (n+1) (i.e. homogeneous degree-n binary forms) with W(1,0) = W^perp(1,0) = 1, W^perp(x,y) = 2^k W((x+3y)/2,(x-y)/2) and S(x,y) = 2^k W((x+3y)/2,(y-x)/2) as identities for all rational x,y, the coefficients of W^perp - W vanish in degrees j < d, and W, W^perp - W and S all have nonnegative coefficients.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3807,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3807",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -680217,7 +680402,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3807.claim_23": {
    "id": "A3807.claim_23",
@@ -680227,11 +680413,33 @@
    "label": "Theorem 23",
    "original": "\\begin{theorem}\\label{SB1}\nIf a pure $[[n,k,d]]$ code exists then $k \\le n-2d+2$.\n\\end{theorem}",
    "plain": "The quantum Singleton inequality concerns all admissible length, logical dimension and distance parameters, including the zero-logical-dimension convention of the paper.",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3807,
+     "verdict": "ok",
+     "note": "Paper: \"If a pure $[[n,k,d]]$ code exists then $k \\le n-2d+2$.\" Purity is read as \"no nonzero vectors of weight $< d$ in $C^\\perp$\", which is exactly gbDistanceAtLeast applied to the dual, and the k = 0 convention makes such codes automatically pure. The inequality is stated after casting to ℤ, so n - 2d + 2 cannot truncate at 0; the direction and the constant 2 are as printed.",
+     "readback": "For all naturals n,k,d, if there exists an additive self-orthogonal GF(4) code C of length n realizing [[n,k,d]] (with the k = 0 self-dual convention) which is moreover pure, i.e. every nonzero word of C^perp has weight at least d, then the integer k is at most the integer n - 2d + 2.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3807,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3807",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -680245,7 +680453,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3807.claim_24": {
    "id": "A3807.claim_24",
@@ -680255,12 +680464,22 @@
    "label": "Theorem 24",
    "original": "\\begin{theorem}\\label{SB2}\nA pure $[[n,n-2d+2, d]]$ code has parameters $[[n,n,1]]$ $(n \\ge 1)$,\n$[[n,n-2,2]]$ $(n$ even $\\ge 2)$,\n$[[5,1,3]]$ or $[[6,0,4]]$.\nUp to equivalence there is a unique code in each case.\n\\end{theorem}",
    "plain": "For the Singleton-equality classification, the permitted parameter families are quantified along with the printed uniqueness conditions under coordinate and symbol equivalence.",
-   "status": "pending",
-   "reviews": [],
+   "status": "frozen",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3807,
+     "verdict": "ok",
+     "note": "Paper: \"A pure $[[n,n-2d+2, d]]$ code has parameters $[[n,n,1]]$ $(n \\ge 1)$, $[[n,n-2,2]]$ $(n$ even $\\ge 2)$, $[[5,1,3]]$ or $[[6,0,4]]$. Up to equivalence there is a unique code in each case.\" Both the classification and the existence/uniqueness halves are present, the side conditions n ≥ 1 and n even ≥ 2 are kept, and the equality k = n-2d+2 is taken in ℤ so no truncation occurs. The equivalence group used (coordinate permutations times symbol permutations fixing 0) matches the paper's $\\sG_n$ of order 6^n n!.",
+     "readback": "Two statements: (1) every pure additive GF(4) code with parameters n,k,d satisfying k = n - 2d + 2 (as integers) has one of the profiles n ≥ 1 with k = n, d = 1; n even and ≥ 2 with k + 2 = n, d = 2; (n,k,d) = (5,1,3); or (6,0,4); and (2) for each such profile there exists a pure code C with those parameters, and every pure code D with the same parameters is equivalent to C under a coordinate permutation together with per-coordinate permutations of the four GF(4) symbols fixing 0.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
-   "open": "For the Singleton-equality classification, the permitted parameter families are quantified along with the printed uniqueness conditions under coordinate and symbol equivalence. A complete kernel proof or refutation of this proposition is pending."
+   "open": "For the Singleton-equality classification, the permitted parameter families are quantified along with the printed uniqueness conditions under coordinate and symbol equivalence. A complete kernel proof or refutation of this proposition is pending.",
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3807.claim_26": {
    "id": "A3807.claim_26",
@@ -680270,11 +680489,33 @@
    "label": "Lemma 2",
    "original": "\\begin{lemma}\\label{P1}\nLet $C$ be a linear self-orthogonal code over $GF(4)$.\nSuppose $S$ is a set of coordinates of $C$ such that every codeword of $C$ meets $S$ in a vector of even weight.\nThen the code obtained from $C$ by deleting the coordinates in $S$ is also self-orthogonal.\n\\end{lemma}",
    "plain": "The retained and deleted parts are coordinate restrictions of the same linear code. The retained part is self-orthogonal under the original hypothesis on the deleted part.",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3807,
+     "verdict": "ok",
+     "note": "Paper: \"Let $C$ be a linear self-orthogonal code over $GF(4)$. Suppose $S$ is a set of coordinates of $C$ such that every codeword of $C$ meets $S$ in a vector of even weight. Then the code obtained from $C$ by deleting the coordinates in $S$ is also self-orthogonal.\" Linearity (additive plus ω-closure), trace self-orthogonality and evenness on S are all assumed, and the conclusion is about the image of C restricted to Sᶜ, with the trace form summed over the shortened index type. The GF(4) model (1 = (1,0), ω = (0,1), ω² = ω+1) and Tr(u v̄) = u₁v₂ + u₂v₁ are correct, and the statement is nonvacuous (e.g. C = {0}).",
+     "readback": "For every length n, every GF(4)-linear code C of length n (additive and closed under multiplication by ω) that is self-orthogonal for the trace inner product, and every set S of coordinates such that every codeword of C has even weight on S, the code obtained by restricting all codewords to the complement of S is again self-orthogonal for the trace inner product on the shortened length.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "wanghaoyu-hue",
+    "issue": 3807,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3807",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "unknown",
+     "harness": "unknown",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "wanghaoyu-hue",
@@ -680288,7 +680529,8 @@
      "harness_version": "unknown",
      "effort": "unknown"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3807.claim_28": {
    "id": "A3807.claim_28",
@@ -706876,8 +707118,17 @@
    "label": "Equation (16) and derivative of h, p. 13",
    "original": "We have $\\frac{(x\\lambda+1)\\log(x\\lambda+1)}{x^2}-\\frac{\\lambda}{x} > 0$ and $\\frac{((x+1)\\lambda+1)\\log((x+1)\\lambda+1)}{(x+1)^2}-\\frac{\\lambda}{x+1} > 0$ since they both follow from the inequality $(y + 1)\\log (y + 1) - y > 0$ for $y > 0$, equivalent to $\\log\\left(\\frac{1}{y + 1}\\right) < \\frac{1}{y + 1} - 1$. Thus it suffices to prove that \\frac{(x\\lambda+1)\\log(x\\lambda+1)}{x^2}-\\frac{\\lambda}{x}\\ge \\frac{((x+1)\\lambda+1)\\log((x+1)\\lambda+1)}{(x+1)^2}-\\frac{\\lambda}{x+1} The inequality \\eqref{eq:a11} follows as the function \\[h(x)=\\frac{(x\\lambda+1)\\log(x\\lambda+1)}{x^2}-\\frac{\\lambda}{x}\\] is nonincreasing, as \\[h'(x)=\\frac{2\\lambda x-(\\lambda x+2)\\log(\\lambda x+1)}{x^3}\\le 0,\\] where we used $(y + 2)\\log (y + 1) - 2y\\ge 0$ for $y\\ge 0$, which is true since it is true at $y = 0$ and its derivative is $\\frac{y + 2}{y + 1} + \\log (y + 1) - 2 = \\frac{1}{y + 1} - 1 - \\log\\left(\\frac{1}{y + 1}\\right)\\ge 0$.",
    "plain": "对所有正 λ、x，h(x)≥h(x+1)>0，并给出导数及非正性。证明另给出整个正半轴上的单调性和文中用到的两条基本对数不等式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3837,
+     "verdict": "problem",
+     "note": "The supplied source states only Lemma A.1 (\"is strictly decreasing for $0 < x < \\Delta$\") and then \"% [proof omitted]\"; equation (16) and the function h of p. 13 do not appear at all. I verified the Lean derivative formula and the sign claim independently, but I cannot check them against a printed display that is absent, nor whether the printed version restricts x (e.g. 0<x<Δ) or uses a different normalisation. Per the \"when unsure, answer problem\" rule this cannot be certified as as_printed.",
+     "readback": "For all positive reals p and x, rateL p x ≥ rateL p (x+1), rateL p (x+1) > 0, and the derivative of t ↦ (tp+1)log(tp+1)/t² − p/t at x equals (2px − (px+2)log(px+1))/x³ ≤ 0.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -706894,7 +707145,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-15T11:49:32Z"
   },
   "A3837.claim_4": {
    "id": "A3837.claim_4",
@@ -707966,8 +708218,17 @@
    "label": "Lemma A.3 proof, Hölder reduction, p. 15",
    "original": "Applying H\\\"{o}lder's inequality to the left-hand side, we get &(1+c_1)^{(v-1)\\frac{w}{u}}c+((1+c_1)^{v-1}+(1+c_2)^{u}-1)^{\\frac{w}{u}} \\\\&= \\left[c_1(1+c_1)^{v-1}\\right]^{\\frac{1}{v}}\\left[c_1(1+c_1)^{\\frac{wv}{u}-1}\\right]^{\\frac{v-1}{v}} \\\\ &\\qquad +\\left[(1+c_2)^w+(1+c_1)^{v-1}-1\\right]^{\\frac{1}{v}}\\left[\\left[\\frac{\\left[(1+c_1)^{v-1}+(1+c_2)^u-1\\right]^{\\frac{vw}{u}}}{(1+c_1)^{v-1}+(1+c_2)^w-1}\\right]^{\\frac{1}{v-1}}\\right]^{\\frac{v-1}{v}} \\\\ &\\le \\left[(1+c_2)^w+(1+c_1)^{v}-1\\right]^{\\frac{1}{v}}\\left[c_1(1+c_1)^{\\frac{wv}{u}-1}+\\left[\\frac{\\left[(1+c_1)^{v-1}+(1+c_2)^u-1\\right]^{\\frac{vw}{u}}}{(1+c_1)^{v-1}+(1+c_2)^w-1}\\right]^{\\frac{1}{v-1}}\\right]^{\\frac{v-1}{v}}. Therefore it suffices to prove that \\[c_1(1+c_1)^{\\frac{wv}{u}-1}+\\left[\\frac{\\left[(1+c_1)^{v-1}+(1+c_2)^u-1\\right]^{\\frac{vw}{u}}}{(1+c_1)^{v-1}+(1+c_2)^w-1}\\right]^{\\frac{1}{v-1}}\\le \\left[(1+c_1)^v+(1+c_2)^u-1\\right]^{\\frac{w}{u}}.\\] Let $a=(1+c_1)^{v-1}, b=(1+c_2)^u-1, t=\\frac{w}{u}, c=c_1$. Then upon dividing through by the right hand side, the above inequality can be rewritten as $F_1+F_2\\le 1$, where",
    "plain": "按下一段的记号 c=c₁，置 d=1+c、b=(1+c₂)^u−1、t=w/u、a=d^(v−1)。验证分成两项的等式、Hölder 界及剩余两项之和的界，覆盖 v>1 且 c₁,c₂>0 的分支，退化情形归入引理本身。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3837,
+     "verdict": "problem",
+     "note": "The source prints Lemma A.3's statement (\"Equality holds if and only if $v = 1$ or $w = u$ or $c_1c_2 = 0$.\") and then \"% [proof omitted]\", so the p.15 Hölder reduction, its substitutions a=d^{v−1}, X, Y and the claimed equality case t=1 are nowhere in the printed text I was given. The algebra I can check is self-consistent (the split identity is exact and the second step is Hölder with exponents 1/v, (v−1)/v), and numeric spot checks support X+Y ≤ (d^v+b)^t, but I cannot confirm the exponents, the range t≥1 or the equality biconditional against the print.",
+     "readback": "For all reals d>1, b>0, v>1, t≥1, setting a = d^{v−1}, X = (d−1)d^{vt−1} and Y = ((a+b)^{vt}/((b+1)^t+a−1))^{1/(v−1)}, the quantity d^{(v−1)t}(d−1)+(a+b)^t equals ((d−1)a)^{1/v}X^{(v−1)/v} + ((b+1)^t+a−1)^{1/v}Y^{(v−1)/v}, is ≤ (d^v+(b+1)^t−1)^{1/v}(X+Y)^{(v−1)/v}, and X+Y ≤ (d^v+b)^t with equality exactly when t=1.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -707984,7 +708245,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-15T11:49:32Z"
   },
   "A3837.claim_27": {
    "id": "A3837.claim_27",
@@ -707994,11 +708256,33 @@
    "label": "Lemma A.3",
    "original": "Let $c_1, c_2\\ge 0$, and let $u, v, w\\ge 1$ be positive reals with $1\\le u\\le w$ and $1\\le v\\le w$. Then (1+c_1)^{(v-1)\\frac{w}{u}}c_1+\\left[(1+c_1)^{v-1}+(1+c_2)^{u}-1\\right]^{\\frac{w}{u}} \\\\ \\le \\left[(1+c_1)^v+(1+c_2)^u-1\\right]^{\\frac{w(v-1)}{uv}}((1+c_1)^v+(1+c_2)^w-1)^{\\frac{1}{v}}. Equality holds if and only if $v = 1$ or $w = u$ or $c_1c_2 = 0$.",
    "plain": "两活动是任意非负实数，u,v,w 是满足 1≤u,v≤w 的实数。mainLeft、mainRight 给出印本两端。等号当且仅当 v=1、w=u 或 c₁c₂=0。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3837,
+     "verdict": "ok",
+     "note": "Paper: \"Let $c_1, c_2\\ge 0$, and let $u, v, w\\ge 1$ be positive reals with $1\\le u\\le w$ and $1\\le v\\le w$\" and \"Equality holds if and only if $v = 1$ or $w = u$ or $c_1c_2 = 0$.\" With p=c₁, q=c₂ the Lean mainLeft/mainRight reproduce both bracketed bases and all four exponents verbatim, including the (v−1) shift in the left bracket and the w in the second right bracket. All bases are ≥ 1 under the hypotheses, u,v ≥ 1 so no division by 0, and the boundary cases v=1, w=u, p q=0 do give equality, so the biconditional is not vacuous.",
+     "readback": "For all reals p,q ≥ 0 and u,v,w with 1 ≤ u ≤ w and 1 ≤ v ≤ w, one has (1+p)^{(v−1)w/u}·p + [(1+q)^u+(1+p)^{v−1}−1]^{w/u} ≤ [(1+q)^u+(1+p)^v−1]^{w(v−1)/(uv)}·[(1+q)^w+(1+p)^v−1]^{1/v}, with equality exactly when v=1 or w=u or p·q=0.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3837,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3837",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -708012,7 +708296,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3837.claim_28": {
    "id": "A3837.claim_28",
@@ -708022,11 +708307,33 @@
    "label": "Equation (11) and the subsequent quotient estimate, pp. 9–10",
    "original": "Apply H\\\"older's inequality in the form of $a^p + b \\le (a+b)^p(1+b)^{1-p}$ for $a,b > 0$ and $p \\in [0,1]$ with $a = (1+\\mu)^{d_u}$, $b = (1+\\lambda)^{\\Delta} - 1 $ and $p = f_u/d_u$, we obtain (1+\\mu)^{f_u} + (1+\\lambda)^{\\Delta} - 1 \\le \\left((1+\\mu)^{d_u} + (1+\\lambda)^{\\Delta} - 1\\right)^{\\frac{f_u}{d_u}} (1+\\lambda)^{\\Delta(1 - \\frac{f_u}{d_u})}. Thus \\[ \\prod_{u\\in V_2 \\setminus I_2}\\frac{((1+\\mu)^{f_u} + (1+\\lambda)^{\\Delta} - 1)^{\\frac{1}{\\Delta}}}{((1+\\mu)^{d_u} + (1+\\lambda)^{\\Delta} - 1)^{\\frac{f_u}{d_u\\Delta}}} \\le \\prod_{u\\in V_2 \\setminus I_2} (1+\\lambda)^{1 - \\frac{f_u}{d_u}}. \\] \\emph{Equality conditions.} Suppose equality occurs in Theorem~\\ref{thm:upper-biweighted}. We still assume that $G$ is connected. Since $\\lambda, \\mu > 0$, Lemma~\\ref{lem:u-v-w-c-2} further implies that $d_u=\\Delta$ or $d_v=1$ for all $(u,v)\\in E_2$. Notice that every $v$ with $(u, v)\\in E_2$ has $d_v \\ge 2$, so $d_u = \\Delta$ for all $u \\in V_2$. To have equality in \\eqref{eq:upper-holder-app}, we must have $f_u\\in\\{0, d_u\\}$ for every $u\\in V_2\\setminus I_2$, since to attain equality in H\\\"older's inequality $a^p + b\\le (a + b)^p(1 + b)^{1 - p}$ with $a > 1$ and $b > 0$, we must have $p\\in\\{0, 1\\}$. But $e_u = d_u - f_u\\ge 1$ by definition of $V_2$, and thus $f_u = 0$ for all $u\\in V_2\\setminus I_2$, and hence $V_2 = I_2$, which implies that $G = K_{\\Delta, d_v}$ for some $v \\in V_1$.",
    "plain": "记 u 为 d_u、f 为 f_u。对任意正度数及正活动且 0≤f≤u，验证 (11) 和取 1/Δ 次幂并相除后的逐因子界。两处等号都等价于 f=0 或 f=u。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3837,
+     "verdict": "ok",
+     "note": "Paper (11): \"(1+\\mu)^{f_u} + (1+\\lambda)^{\\Delta} - 1 \\le \\left((1+\\mu)^{d_u} + (1+\\lambda)^{\\Delta} - 1\\right)^{\\frac{f_u}{d_u}} (1+\\lambda)^{\\Delta(1 - \\frac{f_u}{d_u})}\"; with p=λ, q=μ, D=Δ, u=d_u, f=f_u the Lean mix p q D f = (1+q)^f+(1+p)^D−1 matches term for term. The capCut exponents 1/D and f/(uD) are exactly the per-vertex factor printed in the next display, \"\\prod_{u\\in V_2 \\setminus I_2}\\frac{((1+\\mu)^{f_u} + (1+\\lambda)^{\\Delta} - 1)^{\\frac{1}{\\Delta}}}{((1+\\mu)^{d_u} + (1+\\lambda)^{\\Delta} - 1)^{\\frac{f_u}{d_u\\Delta}}} \\le \\prod (1+\\lambda)^{1 - \\frac{f_u}{d_u}}\", not the per-edge quotient, which is the f_u-th root of it. The equality condition f∈{0,u} matches \"we must have $p\\in\\{0, 1\\}$\" since a=(1+q)^u>1 and b=(1+p)^D−1>0; all bases exceed 1 and u,D>0, so no default-value traps.",
+     "readback": "For all reals p,q>0, D>0, u>0 and 0 ≤ f ≤ u, writing mix p q D f = (1+q)^f+(1+p)^D−1, one has mix p q D f ≤ (mix p q D u)^{f/u}(1+p)^{D(1−f/u)} with equality iff f=0 or f=u, and the per-vertex quotient (mix p q D f)^{1/D}/(mix p q D u)^{f/(uD)} is ≤ (1+p)^{1−f/u}, again with equality iff f=0 or f=u.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3837,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3837",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -708040,7 +708347,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3837.claim_29": {
    "id": "A3837.claim_29",
@@ -708050,11 +708358,33 @@
    "label": "Section 4, final comparison one row at a time, p. 10",
    "original": "by H\\\"older's inequality \\eqref{eq:upper-holder}. On the other hand, the left-hand side of \\eqref{eq:pf-upper-1} may be written as (recall that all edges in $E_1$ have $w$ as an endpoint) \\prod_{v \\in V_1} ((1+\\mu)^\\Delta + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v}} \\prod_{(u, v)\\in E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}} \\\\ \\quad = ((1+\\mu)^{\\Delta} + \\lambda)^{\\frac{|I_1|}{\\Delta}}\\prod_{(u, v)\\in E_2} ((1+\\mu)^{\\Delta} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v(d_v - 1)}}((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}}, obtained by distributing each $((1+\\mu)^\\Delta + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{\\Delta d_v}}$ factor on the left-hand side evenly over all edges of $E_2$ containing $v$, noting that the exponents add up as $\\frac{1}{\\Delta d_v} = \\sum_{u : (u,v)\\in E_2} \\frac{1}{\\Delta d_v(d_v-1)}$ for each $v \\in V_1$. It remains to show that the right-hand side of \\eqref{eq:pf-upper-rhs} is at most \\eqref{eq:pf-upper-lhs}, which would follow if for every $(u,v) \\in E_2$, ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v - 1} - 1)^{\\frac{\\Delta}{d_u}} + \\lambda (1+\\lambda)^{\\frac{\\Delta (d_v-1)}{d_u}} \\\\ \\le ((1+\\mu)^{\\Delta} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_v}}((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{\\Delta(d_v-1)}{d_ud_v}}. By Lemma~\\ref{lem:u-v-w-c-2}, this inequality holds for all reals $1 \\le d_u, d_v \\le \\Delta$ and $\\lambda,\\mu > 0$.",
    "plain": "固定一个第一层点 v，其第二层邻点组成非空集合 S，d_v=|S|+1，k(i)=d_i。对整行验证 Hölder 和引理 A.3 的比较、右侧乘积还原以及取等迫使每个邻点的度为 Δ。单边比较的任意实数版本见 claim_27。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3837,
+     "verdict": "ok",
+     "note": "Paper: \"It remains to show that the right-hand side of \\eqref{eq:pf-upper-rhs} is at most \\eqref{eq:pf-upper-lhs}, which would follow if for every $(u,v) \\in E_2$\" the displayed per-edge inequality holds, and \"By Lemma~\\ref{lem:u-v-w-c-2}, this inequality holds for all reals $1 \\le d_u, d_v \\le \\Delta$ and $\\lambda,\\mu > 0$.\" Reading |S|+1 as d_v, k i as d_u, D as Δ, p=λ, q=μ, preRow is exactly the row of (15), postRow/payRow are the two rows of (14) (the λ^{1/Δ} split uses |S|=d_v−1), and midRow ≤ holdRow is Hölder (12) with all exponents 1/|S| summing to 1. The identity with mainRight is exact exponent bookkeeping, and the equality clause matches \"every $v$ with $(u, v)\\in E_2$ has $d_v \\ge 2$, so $d_u = \\Delta$\" since |S|+1 ≥ 2 and pq>0 kill the other two equality branches; S.Nonempty keeps bonus and 1/|S| away from the degenerate values.",
+     "readback": "For any finite nonempty vertex set S (playing N(v)∩V₂, so |S| = d_v−1), any degrees k with 1 ≤ k i ≤ D, and p,q>0 with |S|+1 ≤ D, the row quantities satisfy: (postRow^D + payRow^D)^{1/D} ≤ (∏_i mainLeft_i^{1/|S|})^{1/D} ≤ preRow, the product ∏_i mainRight_i^{1/|S|} equals preRow^D exactly, and equality holdRow = preRow forces k i = D for every i ∈ S.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3837,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3837",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -708068,7 +708398,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3837.claim_30": {
    "id": "A3837.claim_30",
@@ -708078,11 +708409,33 @@
    "label": "Sections 2 and 4, common factors after deletion, pp. 4–5 and 8",
    "original": "For each $v \\in V_k$, its neighbors are contained in $V_{k-1} \\cup V_{k+1}$. We write $d^+_v$ to denote the number of neighbors of $v$ contained in $V_{k+1}$. Then the terms in \\eqref{eq:upper-recursive} can be written as j(G) &= 2^{\\iso(G)} \\prod_{(u,v) \\in E} i(K_{d_u,d_v})^{1/(d_ud_v)}, \\\\ j(G-w) &= 2^{\\iso(G-w)}\\prod_{\\substack{(u,v) \\in E_2 \\\\ v \\in V_1}} i(K_{d_u,d_v^+})^{1/(d_ud_v^+)} \\prod_{(u,v) \\in E_{\\ge 3}} i(K_{d_u,d_v})^{1/(d_ud_v)}, \\text{ and} \\\\ j(G-w - N(w)) &= 2^{\\iso(G-w-N(w))}\\prod_{\\substack{(u,v) \\in E_3 \\\\ u \\in V_2}} i(K_{d_u^+,d_v})^{1/(d_u^+d_v)} \\prod_{(u,v) \\in E_{\\ge 4}} i(K_{d_u,d_v})^{1/(d_ud_v)}. Observe that the factor $\\prod_{k \\ge 4} \\prod_{(u,v) \\in E_k} i(K_{d_u,d_v})^{1/(d_ud_v)}$ is present is all three expressions. By eliminating this common factor, we see that \\eqref{eq:upper-recursive} reduces to For each $k \\ge 1$, let $I_k = \\{v \\in V_k : N(v) \\subseteq V_{k-1}\\}$, i.e., the set of vertices in $V_k$ that become isolated after we remove $V_{k-1}$ from $G$. For $u\\in V_2$, let $e_u$ be the number of its neighbors in $V_1$, and $f_u$ be the number of its neighbors in $V_3$, so that $e_u + f_u = d_u$. We have (recall we assume that $G$ is connected, so it has no isolated vertices) \\[ P_{G - w}^+(\\lambda, \\mu) = (1+\\mu)^{|I_1|} \\prod_{(u, v)\\in E_2} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v - 1} - 1)^{\\frac{1}{d_u(d_v - 1)}}\\prod_{(u, v)\\in E_{\\ge 3}} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}} \\] and \\[ \\lambda P_{G - w - N(w)}^+(\\lambda, \\mu) = \\lambda(1+\\lambda)^{|I_2|}\\prod_{(u, v)\\in E_3} ((1+\\mu)^{f_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{f_ud_v}} \\prod_{(u, v) \\in E_{\\ge 4}} ((1+\\mu)^{d_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{d_ud_v}}. \\]",
    "plain": "两侧权重分别为 λ、μ。以左侧最大度点为根，在原图、删根及删闭邻域三个上界中提出相同的正因子 untouched。按行合并边，最后一项保留第三层边的新旧因子之比。λ=μ=1 即计数情形。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3837,
+     "verdict": "ok",
+     "note": "Paper: \"Observe that the factor $\\prod_{k \\ge 4} \\prod_{(u,v) \\in E_k} i(K_{d_u,d_v})^{1/(d_ud_v)}$ is present is all three expressions\", and in Section 4 the same role is played by the E_{≥3} product with the E₃ edges kept as ratios \"\\frac{((1+\\mu)^{f_u} + (1+\\lambda)^{d_v} - 1)^{\\frac{1}{f_ud_v}}}{((1+\\mu)^{d_u}+(1+\\lambda)^{d_v}-1)^{\\frac{1}{d_ud_v}}}\". With L=A (weight p=λ), R=B (weight q=μ), untouched is exactly the rows over R∖N(w), firstDrop reproduces bonus q(d_j−1) and the (d_v−1)-exponents of P⁺_{G−w}, and secondDrop's swapped rowG ratio gives numerator f_i and denominator d_i as printed; the isolated-vertex bonuses cancel correctly and p=q=1 specialises to the unweighted j-display of Section 2. Degrees are natural counts, all mix bases are ≥ 1 so no rpow/division default is hit (empty rows give empty products), and untouched > 0 is genuine.",
+     "readback": "For any graph G on any type V, finite side sets L,R, a vertex w ∈ L of positive L–R degree that is maximal on both sides, and weights p,q>0, the full product bound(G;L,R) factors as untouched·orig, the product after deleting w factors as untouched·firstDrop, the product after deleting w and its neighbours factors as untouched·secondDrop (a product of row ratios with the neighbour set removed and the two weights swapped), and the common factor untouched is strictly positive.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3837,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3837",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -708096,7 +708449,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3837.claim_31": {
    "id": "A3837.claim_31",
@@ -714786,8 +715140,17 @@
    "label": "Theorem 28, printed subset range and indices in Definition 19, pp. 14, 17",
    "original": "In this section, codes are assumed to be systematic unless otherwise stated. They will have $k$ information symbols and $h = n-k$ parity check symbols. Given points $\\mathbf{c}_1,\\ldots,\\mathbf{c}_h$, consider the $k \\times h$ matrix $C$ with columns $\\mathbf{c}_1,\\ldots,\\mathbf{c}_h$. For $I \\subseteq [k]$ and $J \\subseteq [h]$, let $C_{I,J}$ denote the sub-matrix of $C$ with rows indexed by $I$ and columns indexed by $J$. ... Points $\\mathbf{c}_1,\\ldots,\\mathbf{c}_h \\in \\mathbf{F}_q^k$ with supports matching $G$ are in general position if for every $I \\subseteq [h]$ and $J \\subseteq [k]$ such that there is a perfect matching from $I$ to $J$ in $G$, the sub-matrix $C_{I,J}$ is invertible. ... Let $q \\geq n$. Let $\\{\\mathbf{c}_1,\\ldots,\\mathbf{c}_h\\}$ be vectors with supports matching $G$ in general position which span a space $\\mathcal{V}$. $\\operatorname{Supp}(\\mathcal{V})$ consists of all sets of the form $\\cup_{j \\in J}\\Gamma(j) \\setminus I$ where $I$ satisfies the condition $|\\Gamma_J(I^\\prime)| > |I^\\prime|$ for every $I^\\prime \\subseteq I.$",
    "plain": "按第 7 节保留 n=k+h、q≥n。一般位置按定义 19 的数字下标，与第 24、25 条相同。原文 every I′⊆I 包括空集，要求 0>0，右侧集合族因而为空。取五元域、k=h=2、两列 (2,3)、(3,1)，两种下标约定都满足。左侧含第一列的非空支集。只对非空子集检查严格不等式时，support_matching_family 证明完整刻画。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3858,
+     "verdict": "problem",
+     "note": "The paper says \"Let $q \\geq n$. Let $\\{\\cc_1,\\ldots,\\cc_h\\}$ be vectors with supports matching $G$ in general position which span a space $\\mc{V}$\", with general position printed in Definition 19 as \"for every $I \\subseteq [h]$ and $J \\subseteq [k]$ ... the sub-matrix $C_{I,J}$ is invertible\". Instead of that printed (mis-indexed) condition the Lean substitutes an existential repair: it demands some R ⊆ [k], T ⊆ [h] with the same numeric labels and an invertible, correctly oriented submatrix. Such R,T exist only if all labels of I are < k and all labels of J are < h, so whenever h ≠ k and some column/row with an out-of-range label is nonzero the hypothesis is outright false: the theorem becomes vacuous exactly in the rectangular support-graph case it is meant to cover (only k = h, or C ≡ 0, survives). Separately, both the printed condition and the Lean include I' = ∅, so the right-hand family is empty while ∅ ∈ spanSupports; that degeneracy at least is as printed.",
+     "readback": "For every finite field K, all naturals n,k,h with n = k+h and n ≤ |K|, and every family C : Fin h → Fin k → K satisfying `displayedPosition` (for every I ⊆ [h], J ⊆ [k] admitting a support-matching bijection e : I ≃ J, there must exist R ⊆ [k] and T ⊆ [h] carrying exactly the same numeric labels as I and J with the correctly oriented submatrix C_{R,T} invertible), the set of supports of vectors in span{c_1,…,c_h} equals exactly the collection of sets ∪_{j∈J} supp(c_j) \\ I for which every subset I' ⊆ I (the empty subset included) satisfies |Γ_J(I')| > |I'|.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -714804,7 +715167,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-15T11:49:32Z"
   },
   "A3858.claim_32": {
    "id": "A3858.claim_32",
@@ -714814,8 +715178,17 @@
    "label": "Equation (21) after nonvanishing of every matching coefficient, pp. 17–18",
    "original": "case when $J \\subseteq \\Gamma(I)$. Fix $j_0 \\in J$ and let $J^\\prime = J\\setminus\\{j_0\\}$. Since $|\\Gamma_J(I^\\prime)| > |I^\\prime|$ we have $|\\Gamma_{J^\\prime}(I^\\prime)| \\geq |I^\\prime|$ for every $I^\\prime \\subseteq I$. So there is a matching from $I$ to some subset $J^{\\prime\\prime} \\subseteq J^\\prime$ where $|J^{\\prime\\prime}| = |I|$, and the matrix $C_{I,J^{\\prime\\prime}}$ is of full rank since the $\\mathbf{c}_j$s are in general position. Let $\\pi(\\mathbf{c})$ denote the restriction of a vector $\\mathbf{c}$ onto coordinates in $I$. Since $C_{I,J^{\\prime\\prime}}$ is invertible, the row vectors $\\{\\pi(\\mathbf{c}_j)\\}_{j \\in J^{\\prime\\prime}}$ have full rank. Note that $\\pi(\\mathbf{c}_{j_0})$ is not a zero vector since $j_0 \\in \\Gamma(I).$ So there exist $\\{\\mu_j\\}$ for $j \\in J$ which are not all $0$ and $$\\pi(\\mathbf{c}_{j_0}) = \\sum_{j \\in J^{\\prime\\prime}}\\mu_j\\pi(\\mathbf{c}_j).$$ Now consider the vector $\\mathbf{c}^\\prime_{j_0} = \\mathbf{c}_{j_0} - \\sum_{j \\in J^{\\prime\\prime}}\\mu_j\\mathbf{c}_j$. Note that $\\pi(\\mathbf{c}^\\prime_{j_0})$ is a zero vector, which shows that $\\operatorname{Supp}(\\mathbf{c}^\\prime_{j_0}) \\subseteq \\cup_{j \\in J^{\\prime\\prime} \\cup \\{j_0\\}}\\Gamma(j) \\setminus I$. We will show that equality holds by using corollary 25. Since we have eliminated $|I|$ vectors, the linear combination must involve at least $|I| +1$ vectors, which means that $\\mu_j \\neq 0$ for all $j$. Further the set of eliminated co-ordinates cannot be larger than $I$, since this would violate corollary 25. Hence we have $$ \\operatorname{Supp}(\\mathbf{c}^\\prime_{j_0}) = \\cup_{j \\in J^{\\prime\\prime} \\cup \\{j_0\\}}\\Gamma(j) \\setminus I. $$",
    "plain": "按式 (21) 前一句，参与匹配的系数已全部非零。固定删去 j₀ 后满足 Hall 条件的 J′ 和从 I 出发的完美匹配列集 J″，投影等式消去了 I。所有系数非零使组合的列支集恰为 J″∪{j₀}，由推论 25 可知至多消去 |J″|=|I| 个坐标，因而得到印刷的支集等号。系数是否必定全非零另见第 60 条。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3858,
+     "verdict": "problem",
+     "note": "The supplied source contains no equation (21) at all — every relevant proof is replaced by \"% [proof omitted]\" and the numbered displays stop at (7) — so the printed statement this claim is supposed to mirror cannot be located or compared, and the side conditions (J ⊆ Γ_J(I), Hall into J\\{j}, nonvanishing μ, z|_I = 0) are unverifiable against the paper. In addition `graphGP` quantifies I over Fin k (rows) and J over ι (columns), silently swapping the printed ranges of Definition 19, \"for every $I \\subseteq [h]$ and $J \\subseteq [k]$ ... the sub-matrix $C_{I,J}$ is invertible\". Per the audit rule an unverifiable/misprint-correcting rendering must be reported as a problem.",
+     "readback": "For any finite field K, finite index type ι, n = k + |ι| with n ≤ |K|, and C in the (correctly oriented) general position sense that every square submatrix with rows I ⊆ [k] and columns J ⊆ ι admitting a perfect support matching is invertible: for all I, J with J ⊆ Γ_J(I), every j ∈ J such that Hall's condition holds from I into J\\{j}, every T ⊆ J\\{j} perfectly matched to I, and every coefficient vector μ nonzero on T, if z = c_j − Σ_{l∈T} μ_l c_l vanishes on all of I then supp(z) is exactly (∪_{l∈{j}∪T} supp(c_l)) \\ I.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -714832,7 +715205,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-15T11:49:32Z"
   },
   "A3858.claim_33": {
    "id": "A3858.claim_33",
@@ -714842,11 +715216,33 @@
    "label": "Equation (3) and full rank, p. 4",
    "original": "Let $\\mathcal{C}$ be an $[n,k,d]_q$ linear code. Assume that the encoding of $\\mathbf{x}\\in \\mathbb{F}_q^k$ is by the vector $$ \\mathcal{C}(\\mathbf{x}) = (\\mathbf{c}_1\\cdot \\mathbf{x}, \\mathbf{c}_2\\cdot \\mathbf{x},\\ldots, \\mathbf{c}_n\\cdot \\mathbf{x}) \\in \\mathbb{F}_q^n. $$ Thus the code $\\mathcal{C}$ is specified by the set of $n$ points $C = \\{\\mathbf{c}_1,\\ldots,\\mathbf{c}_n\\} \\in \\mathbb{F}_q^k$. The set of points must have full rank for $\\mathcal{C}$ to have $k$ information symbols.",
    "plain": "编码按各列对消息作点积定义。能区分任意两条消息当且仅当生成列满秩。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3858,
+     "verdict": "ok",
+     "note": "The paper defines $\\mc{C}({\\bf x}) = ({\\bf c}_1\\cdot {\\bf x},\\ldots,{\\bf c}_n\\cdot {\\bf x})$ and states \"The set of points must have full rank for $\\mc{C}$ to have $k$ information symbols.\" The Lean reads \"k information symbols\" as injectivity of the encoding and states the (standard, two-way) equivalence with rank k; the dot-product encoding, the index range and the rank notion all match, and no degenerate k = 0 or division issue arises.",
+     "readback": "For any finite field K, any finite index type ι, any k and any point family C : ι → Fin k → K, the encoding map x ↦ (c_i · x)_{i∈ι} is injective if and only if the K-span of all the points c_i has dimension k.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3858,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3858",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -714860,7 +715256,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3858.claim_34": {
    "id": "A3858.claim_34",
@@ -714870,11 +715267,33 @@
    "label": "Systematic form, p. 4",
    "original": "For such a code we can choose $I$ as our basis for $\\mathbb{F}_q^k$ and partition $C$ into $I = \\{\\mathbf{e}_1,\\ldots,\\mathbf{e}_k\\}$ corresponding to information symbols and $C\\setminus I = \\{\\mathbf{c}_{k+1},\\ldots,\\mathbf{c}_n\\}$ corresponding to parity check symbols. Thus the code $\\mathcal{C}$ can be made systematic.",
    "plain": "若有信息局部性 r，可改选消息基使某 k 个有局部性的列恰为标准基，且全部编码输出的集合不变。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3858,
+     "verdict": "ok",
+     "note": "The paper says \"For such a code we can choose $I$ as our basis for $\\F_q^k$ and partition $C$ into $I = \\{{\\bf e}_1,\\ldots,{\\bf e}_k\\}$ ... Thus the code $\\mc{C}$ can be made systematic.\" The hypothesis `info C r` is exactly Definition 3 (a full-rank set of points of locality ≤ r), and the conclusion keeps the code itself (equal range of the encoding) while making it systematic with the same information locality, which is the printed content; recover's requirement i ∉ R matches the paper's \"recovered from accessing some other $r$ coordinates\".",
+     "readback": "For any finite field K, finite ι, k, C and any r, if the points of C that can be recovered from at most r other points span a k-dimensional space, then there is a point family D on the same index type ι whose encoding has exactly the same set of codewords as C, together with an embedding B : Fin k ↪ ι such that D(B j) = e_j for every j and each B j is recoverable from at most r other coordinates.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3858,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3858",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -714888,7 +715307,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3858.claim_35": {
    "id": "A3858.claim_35",
@@ -714898,11 +715318,33 @@
    "label": "Canonical codes after Definition 8, p. 7",
    "original": "Clearly any canonical code is systematic and has information locality $r$.",
    "plain": "规范分割的局部校验覆盖所有单位列，每个单位列可由至多 r 个其他位置恢复，因而具有系统信息局部性。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3858,
+     "verdict": "ok",
+     "note": "The printed sentence is \"Clearly any canonical code is systematic and has information locality $r$.\" The Lean's `canonical` reproduces the three items of Definition 8 (I = {e_1,…,e_k}, k/r weight-r points with disjoint supports partitioning [k], d−2 weight-k points); r ∣ k is forced by the disjoint weight-r blocks covering [k], and the ambient r < k and n = k + k/r + d−2 are not needed for this particular conclusion. The Nat divisions k/r and d−2 only occur in degenerate cases where the hypothesis is already unsatisfiable or the conclusion trivial.",
+     "readback": "For any finite field K, finite ι, k, C, any systematic embedding B and any r,d: if C is canonical in the sense that its points split into the k standard basis vectors, a set L of k/r points each of Hamming weight r whose supports are pairwise disjoint and cover [k], and a set H of d−2 points of weight k, then C is systematic with every information coordinate recoverable from at most r others, and C has information locality r.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3858,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3858",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -714916,7 +715358,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3858.claim_36": {
    "id": "A3858.claim_36",
@@ -714926,11 +715369,33 @@
    "label": "Pyramid construction and equation (1), pp. 2, 5",
    "original": "Pyramid codes can be obtained from any systematic Maxmimum Distance Seperable (MDS) codes of distance $d,$ such as Reed Solomon codes. Assume for simplicity that the first parity check symbol is the sum $\\sum_{i=1}^kx_i$ of the information symbols. Replace this with $\\left\\lceil\\frac{k}{r}\\right\\rceil$ parity checks each of size at most $r$ on disjoint information symbols. It is not hard to see that the resulting code $\\mathcal{C}$ has information locality $r$ and distance $d$, while the redundancy of the code $\\mathcal{C}$ is given by $$ n-k = \\left\\lceil \\frac{k}{r} \\right\\rceil + d-2. $$ Pyramid codes. In what follows the dot product of vectors $\\mathbf{p}$ and $\\mathbf{x}$ is denoted by $\\mathbf{p}\\cdot \\mathbf{x}.$ To define an $(r,d)$ pyramid code $\\mathcal{C}$ encoding messages of dimension $k$ we fix an arbitrary linear systematic $[k+d-1,k,d]_q$ code $\\mathcal{E}.$ Clearly, $\\mathcal{E}$ is MDS. Let $$\\mathcal{E}(\\mathbf{x}) = (\\mathbf{x},\\mathbf{p}_0\\cdot \\mathbf{x},\\mathbf{p}_1\\cdot \\mathbf{x},\\ldots,\\mathbf{p}_{d-2}\\cdot \\mathbf{x}).$$ We partition the set $[k]$ into $t=\\left\\lceil\\frac{k}{r}\\right\\rceil$ subsets of size up to $r,$ $[k]=\\bigsqcup_{i\\in [t]} S_i.$ For a $k$-dimensional vector $\\mathbf{x}$ and a set $S\\subseteq [k]$ let $\\mathbf{x}|_{S}$ denote the $|S|$-dimensional restriction of $\\mathbf{x}$ to coordinates in the set $S.$ We define the systematic code $\\mathcal{C}$ by $$ \\mathcal{C}(\\mathbf{x}) = \\left(\\mathbf{x},\\left(\\mathbf{p}_0|_{S_1}\\cdot \\mathbf{x}|_{S_1}\\right),\\ldots,\\left(\\mathbf{p}_0|_{S_t}\\cdot \\mathbf{x}|_{S_t}\\right),\\mathbf{p}_1\\cdot \\mathbf{x},\\ldots,\\mathbf{p}_{d-2}\\cdot \\mathbf{x}\\right). $$ It is not hard to see that the code $\\mathcal{C}$ has distance $d.$ To see that all information symbols and the first $\\left\\lceil\\frac{k}{r}\\right\\rceil$ parity symbols of $\\mathcal{C}$ have locality $r$ one needs to observe that (since $\\mathcal{E}$ is an MDS code) the vector $\\mathbf{p}_0$ has full Hamming weight. The last $d-2$ parity symbols of $\\mathcal{C}$ may have locality as large as $k.$",
    "plain": "任意系统 MDS 码取 g=d−2，按任意满足大小上界的分块拆开首个校验。证明首列满重、冗余公式、精确距离、信息位与局部校验的恢复上界，以及全局校验成本不超过 k。全局成本能取 k 另证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3858,
+     "verdict": "ok",
+     "note": "Equation (1) reads \"$n-k = \\left\\lceil \\frac{k}{r} \\right\\rceil + d-2$\" and the construction section says \"It is not hard to see that the code $\\mc{C}$ has distance $d$ ... the vector ${\\bf p}_0$ has full Hamming weight. The last $d-2$ parity symbols of $\\mc{C}$ may have locality as large as $k.$\" With g = d−2 the Lean's base-code hypothesis is exactly a systematic MDS [k+d−1,k,d] code (length k+d−1 with distance ≥ d forces MDS), the blocks of β partition [k] into t = ⌈k/r⌉ parts of size ≤ r, and `portion` is the restriction p_0|_{S_i}; all asserted conclusions, including the redundancy identity and the k-locality of the global parities, are the printed ones, and the natural subtractions never truncate.",
+     "readback": "For any finite field K, k,r,t,g > 0 with t = ⌈k/r⌉, a vector p, g further check vectors H and a block assignment β : Fin k → Fin t with all blocks of size ≤ r, if the systematic base code with points (e_1,…,e_k, p, H_1,…,H_g) of length k+g+1 has full rank and distance at least g+2 (i.e. is the MDS [k+d−1,k,d] code with d = g+2), then the split code F has redundancy ⌈k/r⌉ + (g+2) − 2, p has full Hamming weight k, F has full rank and distance exactly g+2, all information symbols and all t local parities have locality ≤ r, and each of the g global parities has locality ≤ k.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3858,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3858",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -714944,7 +715409,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3858.claim_37": {
    "id": "A3858.claim_37",
@@ -726163,8 +726629,17 @@
    "label": "Corollary 4",
    "original": "Let $\\mathcal F\\subseteq \\binom{[n]}{r}$ be shifted and intersecting, and let $r\\leq n/2$. Then for every $F\\in \\mathcal F$, there exists a $k=k(F)$ such that $|F\\cap [2k]|=k$. Let $F\\in \\mathcal F$ and let $k=k(F)$ be maximum such that $|F\\cap [2k]|\\geq k$. We claim that $|F\\cap [2k]|= k$. Thus $|F\\cap [2k]|=k$.",
    "plain": "在 2r≤n 时，每个成员都有正整数 k 使 [2k] 中恰含 k 个元素。取满足计数至少为 k 的最大 k，这也给出定义 φ 时所用的最大等号位置。在它之后所有初段中都严格少于一半。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3918,
+     "verdict": "problem",
+     "note": "Corollary 4 prints only: \"Then for every $F\\in \\cF$, there exists a $k=k(F)$ such that $|F\\cap [2k]|=k$.\" The Lean adds four unprinted conclusions — 0 < k, 2k ≤ n, maximality of k among thresholds, and 2|A∩[t]| < t for all t > 2k — which are taken from the proof (\"let $k=k(F)$ be maximum such that $|F\\cap [2k]|\\geq k$\") and from §3, not from the statement. This is a strictly stronger proposition: as printed the corollary is trivially witnessed by k = 0 (|[0] ∩ F| = 0), a witness the Lean explicitly forbids, so it does not say exactly what is printed.",
+     "readback": "For all n, r with 1 ≤ r and 2r ≤ n and every shifted intersecting r-uniform family F on [n], each A ∈ F admits a k with k > 0, 2k ≤ n, |A ∩ [2k]| = k, which is moreover maximal among all m with m ≤ |A ∩ [2m]|, and such that 2|A ∩ [t]| < t for every t > 2k.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -726181,7 +726656,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-15T11:49:32Z"
   },
   "A3918.claim_5": {
    "id": "A3918.claim_5",
@@ -727155,11 +727631,33 @@
    "label": "Claim 5 proof, printed X_j identities",
    "original": "Indeed, for each $1\\le j\\le n$ define $X_j=|F_2\\setminus [j]|-|F_2\\cap [j]|$. Then $X_{2\\kappa_{F_2}}=0$, $X_{n}>0$, and $|X_j-X_{j+1}|=1$ for all $j$.",
    "plain": "把关于 X_j 的三个算式按所写定义独立核对，前提取论证中 F₂ 自身的条件，使用有符号整数差。n=7、r=3、F₂={2,3,7}∈K 时 X_n=−3。印刷式不具备作者需要的性质。这里没有另加已经与单射性矛盾的碰撞假设。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3918,
+     "verdict": "ok",
+     "note": "The paper prints \"for each $1\\le j\\le n$ define $X_j=|F_2\\setminus [j]|-|F_2\\cap [j]|$. Then $X_{2\\k_{F_2}}=0$, $X_{n}>0$, and $|X_j-X_{j+1}|=1$ for all $j$.\" With that printed definition X_j = r − 2|F_2∩[j]|, so X_n = −r and consecutive differences are 0 or 2, i.e. the printed identities are misprinted; the Lean keeps the printed formula (A \\ [t] minus A ∩ [t], in ℤ so no truncation) and the three printed assertions verbatim, which is what as_printed demands. lastHalf (max k with |A∩[2k]| ≥ k) coincides with the paper's κ (max with equality) for shifted intersecting families by the Corollary 4 argument, and the index range 1 ≤ j < n is exactly where X_{j+1} is defined.",
+     "readback": "For all n and r with 1 ≤ r and 2r ≤ n, for every r-uniform shifted intersecting family F on [n] and every A ∈ F with 1 ∉ A, writing X_t = |A \\ [t]| − |A ∩ [t]| as an integer and κ = lastHalf A = the largest k with k ≤ |A ∩ [2k]|, one has X_{2κ} = 0, X_n > 0, and |X_j − X_{j+1}| = 1 for every j with 1 ≤ j < n.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3918,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3918",
+    "name": "refute_claim_31",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -727173,7 +727671,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z",
+   "severity": "实质性"
   },
   "A3918.claim_33": {
    "id": "A3918.claim_33",
@@ -727183,11 +727683,33 @@
    "label": "Fact 7 proof, Hamiltonian assertion",
    "original": "For $0\\le s\\le |M|$ we have that $G(M,s)$ is connected. The standard revolving door algorithm (Gray code for uniform subsets; see Algorithm R in Section 7.2.1.3 of [Knuth]) shows that $G(M,s)$ is hamiltonian.",
    "plain": "对整个 0≤s≤|M| 检查文中援用的哈密顿图断言，采用 Mathlib 简单图定义。M={1,2}、s=1 时图只有两个顶点，无哈密顿回路。编号结论连通性成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3918,
+     "verdict": "ok",
+     "note": "Fact 7 is stated \"For $0\\le s\\le |M|$ we have that $G(M,s)$ is connected\", and its proof says the revolving-door algorithm \"shows that $G(M,s)$ is hamiltonian\". The Lean reproduces exactly that proof assertion, with the same vertex set binom(M,s), the same edge rule |A△B| = 2, and the same range 0 ≤ s ≤ |M| (including the degenerate one-vertex layers s = 0 and s = |M|, where Hamiltonicity fails — but that range is the printed one, so it must not be silently narrowed).",
+     "readback": "For every finite set M of naturals and every s with s ≤ |M|, the simple graph whose vertices are the s-element subsets of M and whose edges join A, B with |A △ B| = 2 is Hamiltonian.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3918,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3918",
+    "name": "refute_claim_33",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -727201,7 +727723,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z",
+   "severity": "实质性"
   },
   "A3918.claim_35": {
    "id": "A3918.claim_35",
@@ -727211,11 +727735,33 @@
    "label": "Lemma 13 proof, case 4 as printed",
    "original": "Suppose that $\\mathcal G'\\neq\\mathcal G$. Then there is some set $Z\\in\\mathcal G'\\setminus\\mathcal G$, which means that $i\\in Z$ and $j\\not\\in Z$. Let $X=\\{j,k,l\\}$ and $X'=\\{i,k,l\\}$. Because $\\{X,X'\\}\\subset\\mathcal G$, we know that $Z\\neq X'$; without loss of generality, since $Z\\setminus\\{i\\}\\cup\\{j\\}\\in\\mathcal G$, $Z=\\{i,k,y\\}$ for some $y\\in Y$. Now consider any set $W=\\{j,l,w\\}$ for $w\\in Y\\setminus\\{y\\}$. Because $W\\in\\mathcal G$ and $W\\cap Z=\\emptyset$, we must have that $W\\not\\in\\mathcal G'$ and consequently that $W'=\\{i,l,w\\}\\in\\mathcal G'$. Similarly, consider any set $V=\\{j,k,v\\}$ for $v\\in Y\\setminus\\{w\\}$. Because $V\\in\\mathcal G$ and $V\\cap W=\\emptyset$, we must have that $V\\not\\in\\mathcal G'$ and consequently that $V'=\\{i,k,v\\}\\in\\mathcal G'$. Hence $\\mathcal G=\\{X'\\}\\cup \\{G\\in\\binom{[n]}{3}: |G\\cap X'|=2\\}$, and thus $\\mathcal G'\\cong\\mathcal K$.",
    "plain": "在 i 为外点、j 属于三点核心、原像不同的情形检查纸面的两条不交断言和末行 G 的等式。n=7，j=1、k=2、l=3、i=4，原像是交换 4、1 后的 K。取 y=5、w=6、v=7，V、W 都含 j，原式不成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3918,
+     "verdict": "ok",
+     "note": "The printed case 4 says \"Because $V\\in\\cG$ and $V\\cap W=\\emptyset$\" although V = {j,k,v} and W = {j,l,w} share j, and concludes \"Hence $\\cG=\\{X'\\}\\cup\\{G\\in\\binom{[n]}{3}: |G\\cap X'|=2\\}$\" with G instead of G'. The Lean deliberately keeps both misprints (Disjoint {j,k,v} {j,l,w}, and triangle n X = triangle n {i,k,l}), and the ranges w ∈ Y\\{y}, v ∈ Y\\{w} with Y = [n]\\X are exactly as printed; the j < i side condition is the paper's shifting convention (σ_{i,j} applied with j < i in the Hilton–Milner proof).",
+     "readback": "For n > 6, i, j ∈ [n] with j < i, a 3-set X ⊆ [n] with j ∈ X and i ∉ X, and an intersecting 3-uniform F on [n] with σ_{i,j}(F) = K(X) = {B ∈ binom([n],3) : |B∩X| ≥ 2} and F ≠ K(X): for any k, l with X = {j,k,l}, any y ∈ [n]\\X with {i,k,y} ∈ F \\ K(X), any w ∈ ([n]\\X)\\{y} and any v ∈ ([n]\\X)\\{w}, one has {j,l,w} ∩ {i,k,y} = ∅, {j,k,v} ∩ {j,l,w} = ∅, and K(X) = K({i,k,l}).",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3918,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3918",
+    "name": "refute_claim_35",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -727229,7 +727775,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z",
+   "severity": "实质性"
   },
   "A3918.claim_37": {
    "id": "A3918.claim_37",
@@ -727239,11 +727787,33 @@
    "label": "Lemma 14 proof, case 4 and the printed X′",
    "original": "Define the partition $\\{X,Y,\\{z\\}\\}$ of $[n]$ so that $\\mathcal G=\\{X\\}\\cup \\{G\\in\\binom{[n]}{r}_z: G\\cap X\\neq\\emptyset\\}$, and denote $\\mathcal G'=\\sigma_{i,j}^{-1}(\\mathcal G)$ and $X'=X\\setminus \\{j\\}\\cup \\{i\\}$. Case: $i\\in X, j=z$. Suppose that $\\mathcal G'\\neq\\mathcal G$. This implies that $\\mathcal G'=\\{X'\\}\\cup\\{G\\in\\binom{[n]}{r}_i: G\\cap X'\\neq\\emptyset\\}\\cong\\mathcal H$.",
    "plain": "若 i∈X 且 j=z，按本引理首句定义 X′=(X 去掉 j) 加 i，纸面 X′ 仍为 X。取 n=7、r=3、X={2,3,4}，将 1、2 对换得到相交原像，它含 {1,3,4}，而末行按印刷定义所得的族不含该集。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3918,
+     "verdict": "ok",
+     "note": "Case 4 of Lemma 14 is \"Case: $i\\in X, j=z$\" and ends \"This implies that $\\cG'=\\{X'\\}\\cup\\{G\\in\\binom{[n]}{r}_i: G\\cap X'\\neq\\emptyset\\}\\cong\\cH$\", with the global definition \"$X'=X\\setminus \\{j\\}\\cup \\{i\\}$\". Here j = z ∉ X, so the printed removal of j from X is vacuous; the Lean keeps it literally as insert i (X.erase j) rather than simplifying to X ∪ {i}, and the center of the star in the conclusion is i, as printed. The bounds 2 ≤ r and 2r < n come from the ambient Theorem 11 hypotheses.",
+     "readback": "Whenever 2 ≤ r, 2r < n, i, j ∈ [n] with j < i, X is an r-subset of [n] with j ∉ X and i ∈ X, F is an intersecting r-uniform family on [n] with σ_{i,j}(F) = H(j,X) = {X} ∪ {G ∈ binom([n],r)_j : G ∩ X ≠ ∅} and F ≠ H(j,X), then F equals H(i, (X\\{j}) ∪ {i}), i.e. {X'} ∪ {G ∈ binom([n],r)_i : G ∩ X' ≠ ∅} for X' = (X\\{j}) ∪ {i}.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3918,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3918",
+    "name": "refute_claim_37",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -727257,7 +727827,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z",
+   "severity": "实质性"
   },
   "A3918.claim_39": {
    "id": "A3918.claim_39",
@@ -727267,11 +727839,33 @@
    "label": "Lemma 14 proof, case 4, W′ and U",
    "original": "Choose any $v\\in Z'\\setminus\\{i\\}$ and $u\\not\\in Z'\\cup\\{j\\}$ such that, if $Z'\\cap X=\\{i,v\\}$ then $u\\in X$, and define $U'=Z'\\setminus\\{v\\}\\cup\\{u\\}$ and $U=U'\\setminus\\{i\\}\\cup\\{j\\}$. Since $i\\in Z'\\neq X$ and $n>2r$, we can choose a set $W$ containing $z$ and $u$ that intersects both $X\\setminus Z'$ and $Y\\setminus Z'$ and is disjoint from $Z'$; clearly $W\\in \\mathcal G$. Let $W'=W\\setminus\\{j\\}\\cup\\{i\\}$. Because $W\\cap Z'=\\emptyset$ it must be that $W'\\in \\mathcal G'$. Notice that $W'\\cap U=\\emptyset$.",
    "plain": "保留原文 W 必含 u 的选择条件。取上例 Z′={2,3,5}、v=3、u=4、W={1,4,6}。W 具备要求的交与不交性质，但 W′={2,4,6} 和 U={1,4,5} 都含 4。reading_16 的不交桥接法给出不依赖这一步的证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3918,
+     "verdict": "ok",
+     "note": "The proof says \"we can choose a set $W$ containing $z$ and $u$ that intersects both $X\\setminus Z'$ and $Y\\setminus Z'$ and is disjoint from $Z'$ ... Let $W'=W\\setminus\\{j\\}\\cup\\{i\\}$ ... Notice that $W'\\cap U=\\emptyset$.\" All choices, the definitions of U', U, W' and Y = [n]\\(X∪{z}) are transcribed exactly; the asserted disjointness is in fact false (u lies in both W' and U), but it is the printed assertion and the Lean preserves it rather than repairing the argument.",
+     "readback": "In the same case-4 setting (j = z the center, i ∈ X, j ∉ X, σ_{i,j}(F) = H(j,X), F ≠ H(j,X)), for any Z' ∈ F \\ H(j,X) with i ∈ Z', j ∉ Z', any v ∈ Z'\\{i}, any u ∈ [n] \\ ({j} ∪ Z') satisfying (Z'∩X = {i,v} → u ∈ X), and any W ∈ H(j,X) containing j and u, meeting both X\\Z' and Y\\Z' (Y = [n]\\(X∪{j})) and disjoint from Z', the sets U' = (Z'\\{v})∪{u}, U = (U'\\{i})∪{j} and W' = (W\\{j})∪{i} satisfy W' ∩ U = ∅.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3918,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3918",
+    "name": "refute_claim_39",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -727285,7 +727879,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z",
+   "severity": "实质性"
   },
   "A3918.claim_40": {
    "id": "A3918.claim_40",
@@ -729206,11 +729802,33 @@
    "label": "Proposition 2, modulo 3³",
    "original": "&\\{W_{3 n}\\pmod{3^3}\\}_{n=0}^\\infty=1,\\overline{\\overleftrightarrow{26, 19, 26}, \\overleftrightarrow{1, 8, 1}}\\quad\\hbox{(period $6$)}\\,,",
    "plain": "先证一般周期律，再逐项核对长度 6 的代表表及最小正周期。包含初项 1，之后依次循环两个长度 3 的回文块。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3921,
+     "verdict": "ok",
+     "note": "Printed: \"$\\{W_{3 n}\\pmod{3^3}\\}_{n=0}^\\infty=1,\\overline{\\overleftrightarrow{26, 19, 26}, \\overleftrightarrow{1, 8, 1}}\\quad\\hbox{(period $6$)}$\". The Lean fixes the initial term 1 at n=0 and then repeats the six printed residues in the printed order for all n ≥ 0, and reads \"period 6\" as least period, which is the natural reading; the palindromic arrows are annotations on the explicitly listed values and add no numeric content. Int.emod with positive modulus gives residues in [0,27), matching 26 for -1 etc., and the values agree with W_3=-1, W_6=19, W_9=-1513, W_12=315523, W_15=-136085041.",
+     "readback": "W_0 mod 27 equals 1, and for every natural n the residue W_{3(n+1)} mod 27 equals the (n mod 6)-th entry of the list [26,19,26,1,8,1]; moreover 6 is a period of the sequence n ↦ W_{3n} modulo 27 (for all n, W_{3(n+6)} ≡ W_{3n}) and every positive period p satisfies 6 ≤ p, so 6 is the least period.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3921,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3921",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -729224,7 +729842,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3921.claim_7": {
    "id": "A3921.claim_7",
@@ -731656,11 +732275,33 @@
    "label": "Proposition 3 (iii)(b)",
    "original": "For $n\\ge m\\ge 1$, we have the following: … W_{3 n,\\ge m}=(-1)^n(3 n)!\\left|\\begin{array}{cc} \\underbrace{ \\begin{array}{ccc} 0&1&0 \\vdots&&\\ddots 0&& \\frac{1}{(3 m)!}&\\ddots& \\vdots&&\\ddots \\frac{1}{(3 n)!}&\\cdots&\\frac{1}{(3 m)!} \\end{array} }_{n-m+1} \\underbrace{ \\begin{array}{ccc} && \\ddots&& &\\ddots& &\\ddots&0 &&1 0&\\cdots&0 \\end{array} }_{m-1} \\end{array} \\right|\\,.",
    "plain": "n≥m≥1。保留超对角线 1，正差 i+1−j 仅从 m 起保留阶乘倒数。行列式前的符号和阶乘不变。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3921,
+     "verdict": "ok",
+     "note": "The paper states under (iii): \"For $n\\ge m\\ge 1$, we have the following: (b) $W_{3 n,\\ge m}=(-1)^n(3 n)!|\\cdots|$\" with the first block of width n-m+1 and the second of width m-1. The Lean hypothesis order 1 ≤ m → m ≤ n matches n ≥ m ≥ 1, the sign (-1)^n and the factor (3n)! are present, and the entry pattern (zeros for 1 ≤ i-j+1 < m, 1/(3(i-j+1))! for i-j+1 ≥ m, 1 on the superdiagonal, zero last row in the last m-1 columns) reproduces both printed blocks, including the first column 0,…,0,1/(3m)!,…,1/(3n)!. Wgt m uses acceptL with k=0 or m ≤ k, i.e. exactly 1+∑_{l≥m}t^{3l}/(3l)! of (4); the values are integers so the Rat.num extraction loses nothing.",
+     "readback": "For all natural numbers m and n with 1 ≤ m and m ≤ n, the number W_{3n,≥m} (obtained as (3n)! times the coefficient of X^n in the reciprocal of the formal series whose k-th coefficient is 1/(3k)! when k=0 or k≥m and 0 otherwise) equals (-1)^n·(3n)! times the determinant of the n×n rational lower-Hessenberg matrix with (i,j)-entry a_{i-j+1} for j ≤ i+1 and 0 otherwise, where a_0=1, a_i=0 for 1≤i<m and a_i=1/(3i)! for i≥m; i.e. 1's on the superdiagonal, first column 0,…,0,1/(3m)!,…,1/(3n)!, and zeros in the last row of the last m-1 columns.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3921,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3921",
+    "name": "prove_claim_59",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -731674,7 +732315,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3921.claim_60": {
    "id": "A3921.claim_60",
@@ -731684,11 +732326,33 @@
    "label": "Proposition 1",
    "original": "For $n\\ge 1$, we have … \\frac{(-1)^n}{(3 n)!}=\\left|\\begin{array}{ccccc} \\frac{W_3}{3!}&1&0&& \\frac{W_6}{6!}&\\frac{W_3}{3!}&&& \\vdots&\\vdots&\\ddots&1&0 \\frac{W_{3 n-3}}{(3 n-3)!}&\\frac{W_{3 n-6}}{(3 n-6)!}&\\cdots&\\frac{W_3}{3!}&1 \\frac{W_{3 n}}{(3 n)!}&\\frac{W_{3 n-3}}{(3 n-3)!}&\\cdots&\\frac{W_6}{6!}&\\frac{W_3}{3!} \\end{array}\\right|\\,.",
    "plain": "对所有正 n，将矩阵各条带的系数换成 W_{3i}/(3i)!，证明行列式恰等于 (−1)^n/(3n)!。将原级数和逆级数交换使用同一反演证明。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3921,
+     "verdict": "ok",
+     "note": "Printed: \"For $n\\ge 1$, we have $\\frac{(-1)^n}{(3 n)!}=\\left|\\begin{array}{ccccc}\\frac{W_3}{3!}&1&0&&\\\\ \\cdots \\frac{W_{3 n}}{(3 n)!}&\\frac{W_{3 n-3}}{(3 n-3)!}&\\cdots&\\frac{W_6}{6!}&\\frac{W_3}{3!}\\end{array}\\right|$\". hessL puts a_{i-j+1} at (i,j), giving exactly the printed Hessenberg pattern with 1's just above the diagonal and the stated first column and diagonal; the range n ≥ 1 and the left-hand side (-1)^n/(3n)! are unchanged. All W_{3i} are integers, so the Rat.num-based definition of W introduces no truncation, and no factorial denominator vanishes.",
+     "readback": "For every natural number n with n ≥ 1, (-1)^n/(3n)! equals the determinant of the n×n rational matrix whose (i,j) entry (0-indexed) is W_{3(i-j+1)}/(3(i-j+1))! when j ≤ i+1 and 0 otherwise, so the superdiagonal is 1 (W_0/0!=1), the diagonal is W_3/3!, and the first column reads W_3/3!, W_6/6!, …, W_{3n}/(3n)!.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3921,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3921",
+    "name": "prove_claim_60",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -731702,7 +732366,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3921.claim_61": {
    "id": "A3921.claim_61",
@@ -731712,11 +732377,33 @@
    "label": "§5, (5), higher-order generating functions",
    "original": "For positive integers $r$ and $\\alpha$, the {\\it generalized Lehmer-Euler numbers} of order $\\alpha$, which is denoted by $W_{r,n}^{(\\alpha)}$ is defined by \\sum_{n=0}^\\infty W_{r,n}^{(\\alpha)}\\frac{t^n}{n!}=\\left(\\frac{r}{\\sum_{j=0}^{r-1}e^{\\zeta^j t}}\\right)^\\alpha=\\left(\\sum_{l=0}^\\infty\\frac{t^{r l}}{(r l)!}\\right)^{-\\alpha}\\,, … where $\\zeta=\\zeta_r$ is the primitive $r$-th root of unity.",
    "plain": "对任意正整数 r、α 和任一本原 r 次单位根，证明高阶数列的指数生成函数等于两种表达式。先用单位根求和得到只留 r 的倍数次项的级数，再对其逆取 α 次幂。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3921,
+     "verdict": "ok",
+     "note": "Printed: \"For positive integers $r$ and $\\alpha$, ... $\\sum_{n=0}^\\infty W_{r,n}^{(\\alpha)}\\frac{t^n}{n!}=\\left(\\frac{r}{\\sum_{j=0}^{r-1}e^{\\zeta^j t}}\\right)^\\alpha=\\left(\\sum_{l=0}^\\infty\\frac{t^{r l}}{(r l)!}\\right)^{-\\alpha}$, where $\\zeta=\\zeta_r$ is the primitive $r$-th root of unity.\" Both equalities are formalised, with rootSumL r z = ∑_{j<r} exp(z^j t) and baseHL r = ∑_l X^{rl}/(rl)!; r ≥ 1 excludes the degenerate r=0 case (empty root sum, zero inverse) and a ≥ 1 matches \"positive integers\". The second conjunct is definitional given highL, but it is exactly the printed third expression, and the first carries the real content; no division by zero occurs since all constant terms are nonzero.",
+     "readback": "For all natural numbers r and a with 1 ≤ r and 1 ≤ a, and for every complex z that is a primitive r-th root of unity, the exponential generating function of the numbers highL r a n = n!·[X^n]((∑_{r|n}X^n/n!)⁻¹)^a equals both (r·(∑_{j=0}^{r-1} e^{z^j t})⁻¹)^a and ((∑_{l≥0} X^{rl}/(rl)!)⁻¹)^a as formal power series over ℂ.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3921,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3921",
+    "name": "prove_claim_61",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -731730,7 +732417,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3921.claim_62": {
    "id": "A3921.claim_62",
@@ -731740,11 +732428,33 @@
    "label": "§1, defining generating functions",
    "original": "\\sum_{n=0}^\\infty W_n\\frac{t^n}{n!}=\\frac{3}{e^{t}+e^{\\omega t}+e^{\\omega^2 t}}=\\left(\\sum_{l=0}^\\infty\\frac{t^{3l}}{(3l)!}\\right)^{-1}, … \\sum_{n=0}^\\infty E_n\\frac{t^n}{n!}=\\frac{2}{e^t+e^{-t}}=\\frac{1}{\\cosh t}=\\left(\\sum_{l=0}^\\infty\\frac{t^{2l}}{(2l)!}\\right)^{-1},",
    "plain": "对所有阶同时证明两组复系数形式幂级数恒等式。Euler 式的分母平均值即 cosh 的泰勒级数，系数在奇次为零、偶次为阶乘倒数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3921,
+     "verdict": "ok",
+     "note": "Printed: \"$\\sum_{n=0}^\\infty W_n\\frac{t^n}{n!}=\\frac{3}{e^{t}+e^{\\omega t}+e^{\\omega^2 t}}=(\\sum_{l=0}^\\infty\\frac{t^{3l}}{(3l)!})^{-1}$\" and \"$\\sum E_n\\frac{t^n}{n!}=\\frac{2}{e^t+e^{-t}}=\\frac{1}{\\cosh t}=(\\sum\\frac{t^{2l}}{(2l)!})^{-1}$\". omegaL = (-1+I√3)/2 and its square is (-1-I√3)/2, so the three exponentials and both reciprocal-series forms are correct; the intermediate 1/cosh t is omitted but is a definitional rewriting of 2/(e^t+e^{-t}) and adds no content. The indexing is consistent: denL uses coefficient 1/(dk)! at X^k, so fullL 3 unrestricted (3n) really is W_{3n} and fullL gives 0 when 3∤n, and all denominators (factorials, series with nonzero constant term) are harmless.",
+     "readback": "As formal power series over ℂ, the exponential generating function of the integers W n equals 3·(e^t + e^{ωt} + e^{ω²t})⁻¹ and also (∑_{l≥0} X^{3l}/(3l)!)⁻¹, and the exponential generating function of E n equals 2·(e^t + e^{-t})⁻¹ and also (∑_{l≥0} X^{2l}/(2l)!)⁻¹, where ω = (-1 + i√3)/2 and ω² is its square.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3921,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3921",
+    "name": "prove_claim_62",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -731758,7 +732468,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z"
   },
   "A3921.claim_63": {
    "id": "A3921.claim_63",
@@ -731768,11 +732479,33 @@
    "label": "§5, specialization following (5)",
    "original": "Hence, when $r=3$ and $\\alpha=1$, $W_n=W_{1,n}^{(1)}$ is the original Lehmer-Euler number.",
    "plain": "依原式保留右侧首下标 1，左侧为引言的普通 W。代入 n=1，右侧是 exp(−t) 的一次导数 −1，左侧为 0。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3921,
+     "verdict": "ok",
+     "note": "Printed: \"Hence, when $r=3$ and $\\alpha=1$, $W_n=W_{1,n}^{(1)}$ is the original Lehmer-Euler number.\" The subscript is an evident misprint (it should be W_{3,n}^{(1)}), and the Lean deliberately keeps the printed index 1 rather than silently repairing it, which is what as_printed demands. Consequently the formalised statement is literally false (highL 1 1 n = (-1)^n while W_1 = 0), but it is exactly the printed identity; replacing 1 by 3 would have been the unfaithful 'correction'. No hypotheses are needed and no default-value trap is involved.",
+     "readback": "For every natural number n, the Lehmer-Euler number W n, viewed in ℂ, equals highL 1 1 n, i.e. n! times the n-th coefficient of the reciprocal of ∑_{k≥0} X^k/k! (which is (-1)^n), so the claim literally asserts W_n = W_{1,n}^{(1)} for all n.",
+     "at": "2026-12-15T11:49:32Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3921,
+    "at": "2026-12-15T11:49:32Z",
+    "module": "Audit.A3921",
+    "name": "refute_claim_63",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -731786,7 +732519,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T11:49:32Z",
+   "severity": "实质性"
   },
   "A3921.claim_64": {
    "id": "A3921.claim_64",
