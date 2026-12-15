@@ -89636,6 +89636,69 @@
    "version": "v6",
    "skipped": [],
    "second_of": "A3307.claim_29"
+  },
+  "A3830": {
+   "id": "A3830",
+   "paper": "2503.09172",
+   "user": "lizaixi01",
+   "issue": 3830,
+   "at": "2026-12-15T01:30:35Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Lemma 1",
+     "why": "引自 [Ye2022] 的已知下界；要用 LAZ 序列集、周期/非周期模糊函数和 YZFLLT 下界的定义，Mathlib 没有，这次只形式化 LPNF 部分，留给接力"
+    },
+    {
+     "label": "Lemma 2",
+     "why": "引自 [WangZhou2025] Theorems 1 and 2 的已知构造；要用 LAZ 序列集、周期/非周期模糊函数和 YZFLLT 下界的定义，Mathlib 没有，这次只形式化 LPNF 部分，留给接力"
+    },
+    {
+     "label": "Theorem 3",
+     "why": "要用 LAZ 序列集、周期/非周期模糊函数和 YZFLLT 下界的定义，Mathlib 没有，这次只形式化 LPNF 部分，留给接力"
+    },
+    {
+     "label": "Corollary 1",
+     "why": "要用 LAZ 序列集、周期/非周期模糊函数和 YZFLLT 下界的定义，Mathlib 没有，这次只形式化 LPNF 部分，留给接力"
+    },
+    {
+     "label": "Theorem 4",
+     "why": "要用 LAZ 序列集、周期/非周期模糊函数和 YZFLLT 下界的定义，Mathlib 没有，这次只形式化 LPNF 部分，留给接力"
+    },
+    {
+     "label": "Theorem 5",
+     "why": "要用 LAZ 序列集、周期/非周期模糊函数和 YZFLLT 下界的定义，Mathlib 没有，这次只形式化 LPNF 部分，留给接力"
+    },
+    {
+     "label": "Corollary 2",
+     "why": "要用 LAZ 序列集、周期/非周期模糊函数和 YZFLLT 下界的定义，Mathlib 没有，这次只形式化 LPNF 部分，留给接力"
+    },
+    {
+     "label": "Theorem 6",
+     "why": "要用 LAZ 序列集、周期/非周期模糊函数和 YZFLLT 下界的定义，Mathlib 没有，这次只形式化 LPNF 部分，留给接力"
+    },
+    {
+     "label": "Theorem 7",
+     "why": "要用 LAZ 序列集、周期/非周期模糊函数和 YZFLLT 下界的定义，Mathlib 没有，这次只形式化 LPNF 部分，留给接力"
+    },
+    {
+     "label": "Corollary 3",
+     "why": "要用 LAZ 序列集、周期/非周期模糊函数和 YZFLLT 下界的定义，Mathlib 没有，这次只形式化 LPNF 部分，留给接力"
+    },
+    {
+     "label": "Theorem 8",
+     "why": "要用 LAZ 序列集、周期/非周期模糊函数和 YZFLLT 下界的定义，Mathlib 没有，这次只形式化 LPNF 部分，留给接力"
+    }
+   ],
+   "agent": {
+    "model": "claude-opus-5-5",
+    "harness": "claude-code",
+    "harness_version": "2.1.345",
+    "effort": "medium",
+    "harness_signal": "AI_AGENT",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -680544,6 +680607,94 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3830.claim_1": {
+   "id": "A3830.claim_1",
+   "form": "A3830",
+   "paper": "2503.09172",
+   "user": "lizaixi01",
+   "label": "Lemma 3",
+   "original": "Let $K=p_1^{e_1}p_2^{e_2}\\cdots p_s^{e_s}$, where $s\\geq1$, the $p_i$ are distinct odd primes and $e_i\\geq1$ with $1\\leq i\\leq s$. Denote $E=\\textrm{lcm}\\{\\varphi(p_i^{e_i})=p_i^{e_i-1}(p_i-1):1\\leq i\\leq s\\}=NR$ with $N\\geq2$, $N,R\\in\\mathbb{Z}$. Then there is an element $\\alpha$ of order $N$ in $\\mathbb{Z}_K^\\ast$.",
+   "plain": "全局约定：K=∏p_i^{e_i}（s≥1，p_i 两两不同的奇素数，e_i≥1），E=lcm{φ(p_i^{e_i})}=N·R，N≥2（写在 StdHyp 里；论文说 N,R∈ℤ，E>0 且 N≥2 时 R 必为正，所以用 ℕ）。LPNF 按第 II-C 节定义：对整数 -Z_y<b<Z_y、-Z_x<a<Z_x、a≠0，f(x+a)-f(x)=b 在 ℤ_N 里最多一个解（IsLPNF：两个解必相等）。定义里「K≥N，0<Z_x≤N，0<Z_y≤K」是叫 LPNF 的范围前提，在这几条定理的参数下自动成立（N|E≤φ(K)<K；(p_i-1)/gcd(p_i-1,R) 整除 N），所以没有写进结论。Z_x=min{(p_i-1)/gcd(p_i-1,R)} 写成 IsZx：等于某个 i 的值且不大于所有 i 的值。α 按原文是「ℤ_K^* 中的一个 N 阶元」，即任意满足 orderOf α = N 的单位，原文没有要求 α=π^R。f(x)=α^x 用 x 在 ℤ_N 里的代表元 x.val 作指数（α 阶为 N，所以和代表元无关）。 结论：(ZMod K)ˣ 里存在阶为 N 的元素。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3830.claim_2": {
+   "id": "A3830.claim_2",
+   "form": "A3830",
+   "paper": "2503.09172",
+   "user": "lizaixi01",
+   "label": "Theorem 1 (i)",
+   "original": "Let $K=p_1^{e_1}\\cdots p_s^{e_s}$ ... $E=\\textrm{lcm}\\{\\varphi(p_i^{e_i})\\}=NR$ with $N\\geq2$. Define the function $f:\\mathbb{Z}_N\\rightarrow\\mathbb{Z}_K$ by $f(x)=\\alpha^x$, where $\\alpha\\in\\mathbb{Z}_K^\\ast$ is an element of order $N$. Then we have (i) the function $f(x)=\\alpha^x$ is $\\langle N,K,Z_x,Z_y\\rangle$-LPNF, where $Z_x=\\min\\{\\frac{p_i-1}{\\gcd(p_i-1,R)}:1\\leq i\\leq s\\}$ and $Z_y=K$.",
+   "plain": "全局约定：K=∏p_i^{e_i}（s≥1，p_i 两两不同的奇素数，e_i≥1），E=lcm{φ(p_i^{e_i})}=N·R，N≥2（写在 StdHyp 里；论文说 N,R∈ℤ，E>0 且 N≥2 时 R 必为正，所以用 ℕ）。LPNF 按第 II-C 节定义：对整数 -Z_y<b<Z_y、-Z_x<a<Z_x、a≠0，f(x+a)-f(x)=b 在 ℤ_N 里最多一个解（IsLPNF：两个解必相等）。定义里「K≥N，0<Z_x≤N，0<Z_y≤K」是叫 LPNF 的范围前提，在这几条定理的参数下自动成立（N|E≤φ(K)<K；(p_i-1)/gcd(p_i-1,R) 整除 N），所以没有写进结论。Z_x=min{(p_i-1)/gcd(p_i-1,R)} 写成 IsZx：等于某个 i 的值且不大于所有 i 的值。α 按原文是「ℤ_K^* 中的一个 N 阶元」，即任意满足 orderOf α = N 的单位，原文没有要求 α=π^R。f(x)=α^x 用 x 在 ℤ_N 里的代表元 x.val 作指数（α 阶为 N，所以和代表元无关）。 结论：对任意 N 阶单位 α，f(x)=α^x : ℤ_N→ℤ_K 是 ⟨N,K,Z_x,K⟩-LPNF。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3830,
+    "at": "2026-12-15T01:30:35Z",
+    "module": "Audit.A3830",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "medium",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3830.claim_3": {
+   "id": "A3830.claim_3",
+   "form": "A3830",
+   "paper": "2503.09172",
+   "user": "lizaixi01",
+   "label": "Theorem 1 (ii)",
+   "original": "(same hypotheses as Theorem 1) (ii) the function $f(x)=\\alpha^x$ is $\\langle N,K,Z_x,Z_y\\rangle$-LPNF, where $Z_x=N$ and $Z_y=p$, $p$ is the smallest prime factor of $K$.",
+   "plain": "全局约定：K=∏p_i^{e_i}（s≥1，p_i 两两不同的奇素数，e_i≥1），E=lcm{φ(p_i^{e_i})}=N·R，N≥2（写在 StdHyp 里；论文说 N,R∈ℤ，E>0 且 N≥2 时 R 必为正，所以用 ℕ）。LPNF 按第 II-C 节定义：对整数 -Z_y<b<Z_y、-Z_x<a<Z_x、a≠0，f(x+a)-f(x)=b 在 ℤ_N 里最多一个解（IsLPNF：两个解必相等）。定义里「K≥N，0<Z_x≤N，0<Z_y≤K」是叫 LPNF 的范围前提，在这几条定理的参数下自动成立（N|E≤φ(K)<K；(p_i-1)/gcd(p_i-1,R) 整除 N），所以没有写进结论。Z_x=min{(p_i-1)/gcd(p_i-1,R)} 写成 IsZx：等于某个 i 的值且不大于所有 i 的值。α 按原文是「ℤ_K^* 中的一个 N 阶元」，即任意满足 orderOf α = N 的单位，原文没有要求 α=π^R。f(x)=α^x 用 x 在 ℤ_N 里的代表元 x.val 作指数（α 阶为 N，所以和代表元无关）。 结论：同样的 f 是 ⟨N,K,N,p⟩-LPNF，p=Nat.minFac K（K 的最小素因子）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3830.claim_4": {
+   "id": "A3830.claim_4",
+   "form": "A3830",
+   "paper": "2503.09172",
+   "user": "lizaixi01",
+   "label": "Theorem 2",
+   "original": "Construction 2: (same $K,E=NR,N\\geq2$). Put $K_1\\geq K$, we will define the function $f:\\mathbb{Z}_N\\rightarrow\\mathbb{Z}_{K_1}$ as $f(x)=\\langle\\alpha^x\\rangle_K$, where $\\alpha$ is an element of order $N$, $\\langle\\alpha\\rangle_K$ is the least positive integer of $\\alpha$ modulo $K$. Theorem 2: Let $f$ be a function defined in Construction 2. Then we have $f$ is an $\\langle N,K_1,Z_x,Z_y\\rangle$-LPNF, where $Z_x=\\min\\{\\frac{p_i-1}{\\gcd(p_i-1,R)}:1\\leq i\\leq s\\}$ and $Z_y=K_1-K+2$.",
+   "plain": "全局约定：K=∏p_i^{e_i}（s≥1，p_i 两两不同的奇素数，e_i≥1），E=lcm{φ(p_i^{e_i})}=N·R，N≥2（写在 StdHyp 里；论文说 N,R∈ℤ，E>0 且 N≥2 时 R 必为正，所以用 ℕ）。LPNF 按第 II-C 节定义：对整数 -Z_y<b<Z_y、-Z_x<a<Z_x、a≠0，f(x+a)-f(x)=b 在 ℤ_N 里最多一个解（IsLPNF：两个解必相等）。定义里「K≥N，0<Z_x≤N，0<Z_y≤K」是叫 LPNF 的范围前提，在这几条定理的参数下自动成立（N|E≤φ(K)<K；(p_i-1)/gcd(p_i-1,R) 整除 N），所以没有写进结论。Z_x=min{(p_i-1)/gcd(p_i-1,R)} 写成 IsZx：等于某个 i 的值且不大于所有 i 的值。α 按原文是「ℤ_K^* 中的一个 N 阶元」，即任意满足 orderOf α = N 的单位，原文没有要求 α=π^R。f(x)=α^x 用 x 在 ℤ_N 里的代表元 x.val 作指数（α 阶为 N，所以和代表元无关）。 Construction 2：K₁≥K，f(x)=⟨α^x⟩_K 看作 ℤ_{K₁} 的元素。α 是单位且 K≥3，α^x 模 K 的代表元 (α^x).val 在 1..K-1 之间，正好是最小正代表元。结论：f 是 ⟨N,K₁,Z_x,K₁-K+2⟩-LPNF。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "lizaixi01",
+    "issue": 3830,
+    "at": "2026-12-15T01:30:35Z",
+    "module": "Audit.A3830",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "claude-opus-5-5",
+     "harness": "claude-code",
+     "harness_version": "2.1.345",
+     "effort": "medium",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   }
   }
  }
 }
