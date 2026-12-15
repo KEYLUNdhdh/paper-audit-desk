@@ -89231,6 +89231,22 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3917": {
+   "id": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "issue": 3917,
+   "at": "2026-12-15T06:38:38Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -706783,6 +706799,958 @@
     "agent": {
      "model": "unknown",
      "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_1": {
+   "id": "A3917.claim_1",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(1.1)–(1.2)",
+   "original": "$\\Gamma(s) = \\int_{0}^{\\infty} e^{-t} t^{s-1} dt$ $\\Gamma(s+1) = s\\Gamma(s), \\Gamma(n) = (n-1)!, (n \\in \\mathbb{N})$",
+   "plain": "复数 s 在开右半平面时，欧拉积分绝对收敛并等于 Γ(s)，满足加一递推。所有正整数 n 的值是 (n−1)!。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_2": {
+   "id": "A3917.claim_2",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(1.3)–(1.4)",
+   "original": "$B(\\alpha, \\beta) = \\int^{1}_{0} t^{\\alpha -1}(1-t)^{\\beta -1} dt= \\int_{0}^{\\infty}\\frac{u^{\\alpha-1}}{(1+u)^{\\alpha+\\beta}} du$ $B(\\alpha ,\\beta)=\\frac{\\Gamma(\\alpha) \\Gamma(\\beta)}{\\Gamma(\\alpha + \\beta)}$",
+   "plain": "两个参数实部都正时，先证两个 Beta 积分收敛，用 u↦u/(1+u) 换元，再给出 Gamma 商。betaIntegral 为 Mathlib 的 0 到 1 积分。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_3": {
+   "id": "A3917.claim_3",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(1.11), (2.1), (3.1)",
+   "original": "$\\Gamma_{\\lambda}(s) = \\int^{\\infty}_{0} e^{-1}_{\\lambda}(t)t^{s-1} dt = \\int^{\\infty}_{0}(1+\\lambda t)^{-\\frac{1}{\\lambda}}t^{s-1}dt$ $\\Gamma_{\\lambda}(s) = \\lambda^{-s}\\int^{\\infty}_{0}\\frac{t^{s-1}}{(1+t)^{\\frac{1}{\\lambda}}}dt = \\lambda^{-s} B\\left(s, \\frac{1}{\\lambda}-s\\right) = \\lambda^{-s}\\frac{\\Gamma(s)\\Gamma(\\frac{1}{\\lambda}-s)}{\\Gamma(\\frac{1}{\\lambda})}$ $\\lambda^s\\Gamma_{\\lambda}(s)=\\int_{0}^{\\infty}t^{s-1}(1+t)^{-\\frac{1}{\\lambda}}dt$",
+   "plain": "0<λ<1，0<Re(s)<1/λ。定义积分与 t 换成 u/λ 后的积分都收敛。按原式依次写出尺度因子、Beta 积分和普通 Gamma 商。退化指数的写法另见 (1.11) 条。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_4": {
+   "id": "A3917.claim_4",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.1, regular values and symmetry",
+   "original": "$\\Gamma_{\\lambda}(s) = \\lambda^{-s}\\frac{\\Gamma(s)\\Gamma(\\frac{1}{\\lambda}-s)}{\\Gamma(\\frac{1}{\\lambda})}=\\lambda^{-s}B(s,\\frac{1}{\\lambda}-s)$ $\\lambda^s\\Gamma_{\\lambda}(s)=\\lambda^{\\frac{1}{\\lambda}-s}\\Gamma_{\\lambda}(\\frac{1}{\\lambda}-s)$",
+   "plain": "在删去两列极点的整个复平面，退化 Gamma 非零，等于两个解析延拓的表达式。写 a=1/λ，则反射 s↦a−s 保持正则性和 λ^s Γλ(s)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_5": {
+   "id": "A3917.claim_5",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "Lemma 2.1, (2.2)–(2.3), poles after (2.8) and (3.4)",
+   "original": "$0<\\lambda<1,\\quad s=-n,\\lambda^{-1}+n,\\quad n=0,1,2,\\ldots$ (only singularities, all simple poles). $\\textnormal{res}_{s=-n}=\\frac{(-1)^n\\lambda^n \\Gamma(\\frac{1}{\\lambda}+n)}{n!\\Gamma(\\frac{1}{\\lambda})}, \\textnormal{res}_{s=\\frac{1}{\\lambda}+n}=\\frac{(-1)^{n-1}\\lambda^{-n-\\frac{1}{\\lambda}} \\Gamma(\\frac{1}{\\lambda}+n)}{n!\\Gamma(\\frac{1}{\\lambda})}$",
+   "plain": "从原收敛带延拓到全复平面。用亚纯阶数等于 −1、留数非零及穿孔极限给出简单极点，逐一算出两列留数。证明解析点恰为两列之外。右列 n=0 的 (−1)^(n−1) 使用整数指数 −1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_6": {
+   "id": "A3917.claim_6",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.2 and (2.4), final line",
+   "original": "$\\Gamma_{\\lambda}(s+1) = \\frac{s}{1-\\lambda(s+1)}\\Gamma_{\\lambda}(s)$",
+   "plain": "所有原文允许的复数 s 均适用。除两列极点外还须排除 1/λ−1。由 Gamma 加一公式证 s+1 正则，分母非零，并验证末行的两个等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_7": {
+   "id": "A3917.claim_7",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(2.4), second line",
+   "original": "$\\Gamma_{\\lambda}(s+1) = \\lambda^{-s-1}\\frac{\\Gamma(s+1)\\Gamma(\\frac{1}{\\lambda}-s-1)}{\\Gamma(\\frac{1}{\\lambda})} = \\frac{s\\lambda^{-s}}{\\lambda(\\frac{1}{\\lambda}-s-1)}\\frac{\\Gamma(s)\\left(\\frac{1}{\\lambda}-s-1\\right)\\Gamma\\left(\\frac{1}{\\lambda}-s\\right)}{\\Gamma\\left(\\frac{1}{\\lambda}\\right)}$",
+   "plain": "在定理 2.2 的域内逐字保留第二行的乘数。取 λ=1/4、s=1，式右侧为真值的两倍。原因是保留了 1/λ−s−1，却已把后一个 Γ 的自变量增加了 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_8": {
+   "id": "A3917.claim_8",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(1.14) and (2.6)",
+   "original": "$\\Gamma_{\\lambda}(k) = \\frac{(k-1)!}{(1-\\lambda)(1-2\\lambda)\\cdots (1-k\\lambda)}$ $\\Gamma_{\\lambda}(1) = \\frac{1}{\\lambda}\\frac{\\Gamma(1)\\Gamma\\left(\\frac{1}{\\lambda}-1\\right)}{\\Gamma\\left(\\frac{1}{\\lambda}\\right)} = \\frac{1}{\\lambda\\left(\\frac{1}{\\lambda}-1\\right)}=\\frac{1}{1-\\lambda}$",
+   "plain": "给出 Γλ(1) 的两种分式。在 0<λ<1/k 的原收敛带内，正整数 k 的原积分等于阶乘除以 k 个线性因子的乘积。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_9": {
+   "id": "A3917.claim_9",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.3 and (2.7), values of the meromorphic Gamma function of Lemma 2.1",
+   "original": "Thus, by \\eqref{18} and \\eqref{19}, for any integer $k \\geq 0$ we get … \\Gamma_{\\lambda}(k+1) = \\frac{\\Gamma(k+1)}{(1)_{k+2,\\lambda}}, … Let $\\lambda \\in (0,1)$. Then, for $k \\in \\mathbb{N}$, we have … \\Gamma_{\\lambda}(k) = \\frac{\\Gamma(k)}{(1)_{k+1,\\lambda}}.",
+   "plain": "按引理 2.1 给出的亚纯延拓在每个正整数取值。分母非零时，等式为原复数商。若分母为零，则分子非零，左侧为真正的一阶极点，按亚纯函数约定两端同为无穷。未排除任何 λ 或 k。若要求每处都有有限复值，辅助定理 refute_finiteNaturalD 在 λ=1/2、k=2 反驳这一读法。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_10": {
+   "id": "A3917.claim_10",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(2.5), iteration from Theorem 2.2",
+   "original": "Let $s=k$ be a positive integer. Then, by Theorem 2.2, we get $\\Gamma_{\\lambda}(k+1) = \\frac{k}{1-\\lambda(k+1)}\\Gamma_{\\lambda}(k) = \\frac{k(k-1)}{(1-\\lambda(k+1))(1-\\lambda k)}\\Gamma_{\\lambda}(k-1) =\\cdots = \\frac{k\\cdot(k-1)\\cdots 2\\cdot1}{(1-(k+1)\\lambda)(1-k\\lambda)\\cdots(1-2\\lambda)}\\Gamma_{\\lambda}(1)$",
+   "plain": "由原段明确引用的定理 2.2，在其定义域取正整数 k。证明全部 0≤j≤k 步的中间公式、所需正则性、非零分母和最终的阶乘式。乘积倒序不改变值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_11": {
+   "id": "A3917.claim_11",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(1.12)",
+   "original": "$\\Gamma_{\\lambda}(s+1) = \\frac{s}{(1-\\lambda)^{s+1}} \\Gamma_{\\frac{\\lambda}{1-\\lambda}}(s) 0<\\textnormal{Re}(s)<\\frac{1-\\lambda}{\\lambda}$",
+   "plain": "在 0<Re(s)<(1−λ)/λ 内换参数 λ↦λ/(1−λ)，两边均用收敛积分表示。变换后参数可能大于等于 1，仍按同一个显式积分定义，并证明收敛。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_12": {
+   "id": "A3917.claim_12",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(1.13)",
+   "original": "$\\Gamma_{\\lambda}(s+1) = \\frac{s(s-1)(s-2)\\cdots (s-(k+1)+1)}{(1-\\lambda)(1-2\\lambda)\\cdots (1-k\\lambda)(1-(k+1)\\lambda)^{s-k+1}} \\quad \\times \\Gamma_{\\frac{\\lambda}{1-(k+1)\\lambda}}(s-k)$",
+   "plain": "任意 k≥0，0<λ<1/(k+1)，k<Re(s)<(1−λ)/λ。给出全部 k+1 因子、变参数和两个积分的收敛性。下降积起始因子 1 不影响值，复幂的底数为正。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_13": {
+   "id": "A3917.claim_13",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(1.5), Euler",
+   "original": "$\\Gamma(z) = \\frac{1}{z} \\prod^{\\infty}_{n=1} \\left \\{\\left(1+\\frac{1}{n}\\right)^{z}\\left(1+\\frac{z}{n}\\right)^{-1} \\right\\} = \\lim_{n \\to \\infty} \\frac{(n-1)!}{z(z+1) \\cdots (z+n-1)}n^{z}$",
+   "plain": "对所有非极点 z，验证从 1 到 m 的有序乘积和以 (n−1)! 为分子的第二个极限。用 Γ 的 Euler 序列并明确处理偏移因子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_14": {
+   "id": "A3917.claim_14",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(1.6), Weierstrass",
+   "original": "$\\frac{1}{\\Gamma(z)} =ze^{\\gamma z} \\prod^{\\infty}_{n=1} \\left \\{ \\left(1+\\frac{z}{n}\\right)e^{-\\frac{z}{n}}\\right \\}$ $\\gamma = \\lim_{n \\to \\infty} \\left(1+\\frac{1}{2}+\\frac{1}{3} \\cdots + \\frac{1}{n}-\\log n\\right)$",
+   "plain": "欧拉常数取调和和减 log n 的极限。先证无穷乘积收敛，再验证倒 Gamma 公式。倒 Gamma 取整函数延拓，z=0 和负整数也包含在内。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_15": {
+   "id": "A3917.claim_15",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "Beta continuation and product following (1.6)",
+   "original": "$B(\\alpha,\\beta)= \\frac{\\Gamma(\\alpha)\\Gamma(\\beta)}{\\Gamma(\\alpha+\\beta)}=\\frac{\\alpha+\\beta}{\\alpha\\beta}\\prod_{n=1}^{\\infty}\\frac{(1+\\frac{\\alpha+\\beta}{n})}{(1+\\frac{\\alpha}{n})(1+\\frac{\\beta}{n})}$",
+   "plain": "α、β 分别避开非正整数，证明联合解析和所列有序乘积极限。当 α+β 为非正整数时，以整函数 1/Γ 在该点的零值解释公式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_16": {
+   "id": "A3917.claim_16",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(1.7)–(1.8)",
+   "original": "$\\Gamma(z)\\Gamma(-z) = -\\frac{1}{z^{2}} \\prod^{\\infty}_{n=1} \\left\\{\\left(1+\\frac{z}{n}\\right) e^{-\\frac{z}{n}}\\right\\}^{-1}\\prod^{\\infty}_{n=1}\\left\\{ \\left(1-\\frac{z}{n}\\right)e^{\\frac{z}{n}}\\right\\}^{-1} = \\frac{-\\pi}{z \\sin \\pi z}$ $\\Gamma(z)\\Gamma(1-z) = \\Gamma(z)(-z\\Gamma(-z)) = \\frac{\\pi}{\\sin \\pi z}$",
+   "plain": "全体非整数复数 z 上，先用两个 Weierstrass 乘积和正弦乘积验证 Γ(z)Γ(−z) 的两个表示，再按加一公式得到反射等式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_17": {
+   "id": "A3917.claim_17",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(1.9)–(1.10), limit and inverses",
+   "original": "$e_{\\lambda}^{x}(t) = (1+\\lambda t)^{\\frac{x}{\\lambda}}, e_{\\lambda}(t)=e_{\\lambda}^{1}(t) =(1+\\lambda t)^{\\frac{1}{\\lambda}}$ $\\log_{\\lambda}(t) = \\frac{1}{\\lambda}\\left(t^{\\lambda}-1\\right)$ $t = \\log_{\\lambda}e_{\\lambda}(t) = e_{\\lambda}\\log_{\\lambda}(t)$ $\\lim_{\\lambda\\to0}e_\\lambda^x(t)=e^{xt}$.",
+   "plain": "λ 沿非零实数趋于零，任意复 x、t 的主值幂趋于 exp(xt)。互逆按通常实分支理解。λ≠0 时分别在 1+λt>0 和 t>0 上证明两种复合及定义域对应关系。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_18": {
+   "id": "A3917.claim_18",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "Equation (2.8), on the regular domain of Lemma 2.1",
+   "original": "$\\frac{1}{\\Gamma_{\\lambda}(z)} = \\Gamma\\left(\\frac{1}{\\lambda}\\right)\\lambda^{z}\\frac{1}{\\Gamma(z)}\\frac{1}{\\Gamma\\left(\\frac{1}{\\lambda}-z\\right)} = \\lambda^{z}\\Gamma\\left(\\frac{1}{\\lambda}\\right)ze^{\\gamma z}\\prod^{\\infty}_{n=1} \\left\\{\\left(1+\\frac{z}{n}\\right)e^{-\\frac{z}{n}}\\right\\}\\left(\\frac{1}{\\lambda}-z\\right)e^{\\gamma\\left(\\frac{1}{\\lambda}-z\\right)} \\quad \\times \\prod^{\\infty}_{n=1}\\left\\{\\left(1+\\frac{\\frac{1}{\\lambda}-z}{n}\\right)e^{-\\frac{\\frac{1}{\\lambda}-z}{n}} \\right\\} = \\lambda^{z}\\Gamma\\left(\\frac{1}{\\lambda}\\right)z\\left(\\frac{1}{\\lambda}-z\\right)e^{\\frac{\\gamma}{\\lambda}}\\prod^{\\infty}_{n=1}\\left\\{ e^{-\\frac{1}{n\\lambda}}\\left(1+\\frac{z}{n}\\right)\\left( 1+\\frac{\\frac{1}{\\lambda}-z}{n}\\right)\\right\\}$",
+   "plain": "在引理 2.1 排除两列极点的范围内，逐项给出倒数与 Gamma 因子之积相等的公式，以及分开和合并的两个无穷乘积极限。整性与零点集合保留为辅助定理。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_19": {
+   "id": "A3917.claim_19",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(2.9), second line as printed",
+   "original": "$\\frac{1}{\\Gamma_\\lambda(z)}= \\lambda^{z}z\\left(\\frac{1}{\\lambda}-z\\right)\\Gamma\\left(\\frac{1}{\\lambda}\\right)\\lim_{m \\to \\infty}\\left[\\prod^{m}_{n=1}m^{-\\frac{1}{\\lambda}}\\left(1+\\frac{z}{n}\\right)\\left( 1+\\frac{\\frac{1}{\\lambda}-z}{n}\\right)\\right]$",
+   "plain": "按排版让 m^(−1/λ) 随 n 在每个因子出现，共乘 m 次。λ=1/2、z=1 时目标倒数非零，而此式极限为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "refute_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_20": {
+   "id": "A3917.claim_20",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(2.9), first, third and last lines",
+   "original": "$\\frac{1}{\\Gamma_{\\lambda}(z)} = \\lambda^{z}\\Gamma\\left(\\frac{1}{\\lambda}\\right)z\\left(\\frac{1}{\\lambda}-z\\right)\\lim_{m \\to \\infty}e^{\\frac{1}{\\lambda}\\left(1+\\frac{1}{2}+\\cdots +\\frac{1}{m}-\\log m\\right)} \\quad \\times \\left[ \\lim_{m \\to \\infty}\\prod^{m}_{n=1}e^{-\\frac{1}{n\\lambda}}\\left(1+\\frac{z}{n}\\right)\\left(1+\\frac{\\frac{1}{\\lambda}-z}{n}\\right)\\right] = \\lambda^{z}z\\left(\\frac{1}{\\lambda}-z\\right)\\Gamma\\left(\\frac{1}{\\lambda}\\right)\\lim_{m \\to \\infty}\\left[\\prod^{m-1}_{n=1}\\left(1+\\frac{1}{n}\\right)^{-\\frac{1}{\\lambda}}\\right] \\quad \\times \\left[\\prod^{m}_{n=1}\\left(1+\\frac{z}{n}\\right)\\left(1+\\frac{\\frac{1}{\\lambda}-z}{n}\\right)\\right] =\\lambda^{z}z\\left(\\frac{1}{\\lambda}-z\\right)\\Gamma\\left(\\frac{1}{\\lambda}\\right)\\prod^{\\infty}_{n=1}\\left\\{\\left(1+\\frac{1}{n}\\right)^{-\\frac{1}{\\lambda}}\\left(1+\\frac{z}{n}\\right)\\left(1+\\frac{\\frac{1}{\\lambda}-z}{n}\\right)\\right\\}$",
+   "plain": "按随后的定理 2.4 排除左右两列极点。在此域逐式核对谐和因子及乘积极限。第三行两个乘积分别截至 m−1 和 m，末行一起截至 m。证明中还保留倒数函数在极点处延拓为零后的推广。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_21": {
+   "id": "A3917.claim_21",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.4",
+   "original": "$\\Gamma_{\\lambda}(z) = \\frac{\\lambda^{-z}}{z\\left(\\frac{1}{\\lambda}-z\\right)}\\frac{1}{\\Gamma\\left(\\frac{1}{\\lambda}\\right)}e^{-\\frac{\\gamma}{\\lambda}}\\prod^{\\infty}_{n=1}\\left\\{ e^{\\frac{1}{n\\lambda}}\\left(1+\\frac{z}{n}\\right)^{-1}\\left( 1+\\frac{\\frac{1}{\\lambda}-z}{n}\\right)^{-1}\\right\\} = \\frac{\\lambda^{-z}}{z\\left(\\frac{1}{\\lambda}-z\\right)}\\frac{1}{\\Gamma\\left(\\frac{1}{\\lambda}\\right)}\\prod^{\\infty}_{n=1}\\left\\{\\left(1+\\frac{1}{n}\\right)^{\\frac{1}{\\lambda}}\\left(1+\\frac{z}{n}\\right)^{-1}\\left(1+\\frac{\\frac{1}{\\lambda}-z}{n}\\right)^{-1}\\right\\}$",
+   "plain": "在删去两列极点后的整个复平面，将两个倒函数乘积极限分别取逆，给出原定理的两种无限乘积，且各个线性分母均非零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_22": {
+   "id": "A3917.claim_22",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(2.10) and Theorem 2.5, (2.11)",
+   "original": "$\\Gamma_{\\lambda}(z) = \\frac{\\lambda^{-z}}{\\Gamma\\left(\\frac{1}{\\lambda}\\right)}\\frac{1}{z\\left(\\frac{1}{\\lambda}-z\\right)}\\prod^{\\infty}_{n=1}\\left\\{ \\left(\\frac{n+1}{n}\\right)^{\\frac{1}{\\lambda}}\\left(\\frac{n}{n+z}\\right)\\left(\\frac{n}{n+\\frac{1}{\\lambda}-z}\\right)\\right\\} = \\frac{\\lambda^{-z}}{\\Gamma\\left(\\frac{1}{\\lambda}\\right)}\\frac{1}{z\\left(\\frac{1}{\\lambda}-z\\right)}\\lim_{m \\to \\infty}\\Bigg\\{m^{\\frac{1}{\\lambda}}\\frac{(m-1)!}{(1+z)\\cdots (m-1+z)} \\times\\frac{(m-1)!}{\\left(1+\\frac{1}{\\lambda}-z\\right)\\cdots \\left(m-1+\\frac{1}{\\lambda}-z\\right)}\\Bigg\\} = \\frac{\\lambda^{-z}}{\\Gamma\\left(\\frac{1}{\\lambda}\\right)}\\lim_{m \\to \\infty}\\frac{m^{\\frac{1}{\\lambda}}\\left((m-1)!\\right)^{2}}{z(1+z)\\cdots(m-1+z)\\left(\\frac{1}{\\lambda}-z\\right)\\left(1+\\frac{1}{\\lambda}-z\\right)\\cdots\\left(m-1+\\frac{1}{\\lambda}-z\\right)}$ $\\frac{n^{\\frac{1}{\\lambda}} ((n-1)!)^2} {z (1+z) \\cdots (n-1+z) (\\frac{1}{\\lambda} -z) (1+\\frac{1}{\\lambda} -z) \\cdots (n-1+\\frac{1}{\\lambda}-z)}$",
+   "plain": "所有正则复 z 上，把 Euler 乘积写成相邻整数比，再将两串阶乘商还原成含 z 与 1/λ−z 首因子的完整极限。给出未乘前置系数时的极限值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_23": {
+   "id": "A3917.claim_23",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(2.12)–(2.13)",
+   "original": "$\\Gamma_{1}(z) = \\lim_{n \\rightarrow \\infty} \\frac{n ((n-1)!)^2} {z (1+z) \\cdots (n-1+z) (1 -z) (2 -z) \\cdots (n-1-z) (n-z)} = \\lim_{n \\rightarrow \\infty} \\frac{((n-1)!)^2} {z (1^2 -z^2) (2^2 -z^2) \\cdots ((n-1)^2-z^2)} = \\frac{1}{z}\\lim_{n \\rightarrow \\infty} \\frac{1} {(1-(\\frac{z}{1})^2) (1 -(\\frac{z}{2})^2) \\cdots (1-(\\frac{z}{n-1})^2)} = \\frac{1}{z} \\prod_{n=1}^{\\infty} \\bigg( 1-\\frac{z^2}{n^2} \\bigg)^{-1}$ $\\Gamma_{1}(z) = \\frac{\\Gamma(z) \\Gamma(1-z)}{\\Gamma(1)} = \\frac{\\pi}{\\sin \\pi z}$",
+   "plain": "非整数 z 上，证明 λ 从左趋于 1 的函数极限、三种序列以及正弦乘积的极限、Γλ 在 λ=1 的表达式。两串分母相消时，另有趋于 1 的末端因子，未把它当作有限步恒等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_24": {
+   "id": "A3917.claim_24",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "Corollary 2.6",
+   "original": "$\\frac{\\pi z}{\\sin \\pi z} = \\prod_{n=1}^{\\infty} \\bigg( 1-\\frac{z^2}{n^2} \\bigg)^{-1}$",
+   "plain": "对每个非整数复数 z，各因子有定义。由上条的阶乘极限和反射公式推得有序倒乘积收敛到 πz/sin(πz)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_25": {
+   "id": "A3917.claim_25",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(2.14) and Theorem 2.7, first formula",
+   "original": "$B_{\\lambda}(\\alpha,\\beta)=\\frac{\\Gamma_{\\lambda}(\\alpha)\\Gamma_{\\lambda}(\\beta)}{\\Gamma_{\\lambda}(\\alpha+\\beta)}$ $B_{\\lambda}(\\alpha,\\beta) = \\frac{1}{ \\Gamma(\\frac{1}{\\lambda})} B(\\alpha, \\beta) \\frac{\\Gamma(\\frac{1}{\\lambda} - \\alpha) \\Gamma(\\frac{1}{\\lambda} - \\beta)} {\\Gamma(\\frac{1}{\\lambda} -\\alpha -\\beta) }$",
+   "plain": "保留论文只排除 α、β 各自极点的定义域。与普通 Beta 延拓相同，分母的倒数取整函数延拓。若两参数之和也是正则点，证明普通商且分母非零。和落在极点时恰取零。证明联合解析和第一种展开。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_26": {
+   "id": "A3917.claim_26",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.7, infinite product",
+   "original": "$B_{\\lambda}(\\alpha,\\beta) =\\frac{e^{-\\frac{\\gamma}{\\lambda}}(\\alpha+\\beta)(\\frac{1}{\\lambda}-\\alpha-\\beta)}{\\Gamma(\\frac{1}{\\lambda})\\alpha\\beta(\\frac{1}{\\lambda}-\\alpha)(\\frac{1}{\\lambda}-\\beta)} \\times\\quad\\prod_{n=1}^{\\infty}\\frac{e^{\\frac{1}{n\\lambda}}(1+\\frac{\\alpha+\\beta}{n})(1+\\frac{\\frac{1}{\\lambda}-\\alpha-\\beta}{n})}{(1+\\frac{\\alpha}{n})(1+\\frac{\\frac{1}{\\lambda}-\\alpha}{n})(1+\\frac{\\beta}{n})(1+\\frac{\\frac{1}{\\lambda}-\\beta}{n})}$",
+   "plain": "不附加关于 α+β 的限制。用三个倒函数部分积相除推出原乘积，包含指数因子、全部分母以及和落在极点时的零值。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_27": {
+   "id": "A3917.claim_27",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2.7, positive integers",
+   "original": "$B_{\\lambda}(m,n)= \\frac{(1)_{m+n+1,\\lambda}}{(1)_{m+1,\\lambda} (1)_{n+1,\\lambda} } B(m, n)$",
+   "plain": "m,n 任意正整数，仍遵守该定理对两个参数各自的排除条件。证明分母非零和下降积公式。和在极点时分子下降积为零，等式照样成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_28": {
+   "id": "A3917.claim_28",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(3.2)–(3.3), radius as printed",
+   "original": "$\\int_{C}\\frac{z^{s-1}}{(1-z)^{\\frac{1}{\\lambda}}}dz = \\int_{R}^{\\delta}\\frac{t^{s-1}e^{-i \\pi s}}{(1+t)^{\\frac{1}{\\lambda}}}dt +\\int_{-\\pi}^{\\pi}\\frac{iR^se^{is\\theta}}{(1-Re^{i \\theta})^{\\frac{1}{\\lambda}}} d\\theta +\\int_{\\delta}^{R}\\frac{t^{s-1}e^{i \\pi s}}{(1+t)^{\\frac{1}{\\lambda}}}dt$",
+   "plain": "按路径原定义用半径 δ 绕行，检验印刷版三项之和把圆弧半径写成 R 是否成立。取 λ=s=1/2、R=2，对所有充分小的正 δ 都失败。此时印刷版圆弧积分也收敛。将真实圆弧除以 δ^s 后极限为 4i。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "refute_claim_28",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_29": {
+   "id": "A3917.claim_29",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "Limit of the middle integral as printed in (3.3), R to infinity and δ to zero",
+   "original": "+\\int_{-\\pi}^{\\pi}\\frac{iR^se^{is\\theta}}{(1-Re^{i \\theta})^{\\frac{1}{\\lambda}}} d\\theta … \\indent Let $R \\rightarrow \\infty$, and let $ \\delta \\rightarrow 0$. Then the second integral in \\eqref{27} tends to zero",
+   "plain": "保留排版中的半径 R。参数为 (δ,R) 在 δ→0⁺、R→∞ 的直积滤子中取联合极限，故第二项虽不含 δ 也按原句取极限。半径 δ 的实际路径另在 prove_bothArcLimitsD 验证。两条极限都为零，并不表示有限半径下积分相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_30": {
+   "id": "A3917.claim_30",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "After (3.4), integer values of the Hankel integral",
+   "original": "$\\int_{-\\infty}^{+0}z^{s-1}(1-z)^{-1/\\lambda}dz$ vanishes at $s=1,2,3,\\ldots$ and does not vanish at $s=0,-1,-2,\\ldots$.",
+   "plain": "直接证明所有整数的围道结论。沿同一对截断半径合并三段后，R→∞ 与 δ→0⁺ 独立。整数时两条射线相消。正整数时小圆弧趋零，s=0 时趋向 2πi，利用闭合圆上的原函数递推证明所有负整数处都收敛且不为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_31": {
+   "id": "A3917.claim_31",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(3.4), Hankel quotient including removable values in the strip",
+   "original": "$\\lambda^s\\Gamma_{\\lambda}(s)=\\int_{0}^{\\infty}t^{s-1}(1+t)^{-\\frac{1}{\\lambda}}dt =\\frac{1}{2 i \\sin \\pi s}\\int_{-\\infty}^{+0} \\frac{z^{s-1}}{(1-z)^{\\frac{1}{\\lambda}}} dz$",
+   "plain": "按本段明确讨论的解析延拓处理整个开带。围道极限存在，左端等于正半轴积分。正弦非零处照原分式，零点处先证明围道积分为零，再由原商的去心极限给出唯一可去值。若要求每一点都能直接按普通分式取值，refute_ordinaryHankelD 以 λ=1/2、s=1 给出反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_32": {
+   "id": "A3917.claim_32",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(3.5), rotated contour quotient including removable values in the strip",
+   "original": "$\\lambda^s\\Gamma_{\\lambda}(s) =\\frac{i}{2 \\sin \\pi s}\\int_{\\infty}^{+0} \\frac{(-z)^{s-1}}{(1+z)^{\\frac{1}{\\lambda}}} dz$",
+   "plain": "对整个开带验证旋转路径的积分及原系数 i/(2 sin(πs))。正弦为零处，积分也为零，按本节的解析延拓以商的去心极限取值，没有排除这些点。若全带要求分母非零，refute_ordinaryRotatedD 在 λ=1/2、s=1 给出反例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_33": {
+   "id": "A3917.claim_33",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "Symmetry in §3 after (3.4)",
+   "original": "Symmetry of $\\lambda^{-s}\\Gamma_\\lambda(s)$ under $s\\to \\frac1\\lambda-s$.",
+   "plain": "按印刷版负号写在延拓后的正则域上。取 λ=1/3、s=1，反射到 2，两点都在原带内。负指数的两个值不同。正指数的正确对称性已按引理 2.1 单列并证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "refute_claim_33",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3917.claim_34": {
+   "id": "A3917.claim_34",
+   "form": "A3917",
+   "paper": "2003.00398",
+   "user": "tianhao2316-beep",
+   "label": "(1.11), the two kernels",
+   "original": "$\\Gamma_{\\lambda}(s) = \\int^{\\infty}_{0} e^{-1}_{\\lambda}(t)t^{s-1} dt = \\int^{\\infty}_{0}(1+\\lambda t)^{-\\frac{1}{\\lambda}}t^{s-1}dt$",
+   "plain": "证明对一切 t>0，退化指数函数的倒数等于幂 (1+λt)^(−1/λ)，并在原带内验证其乘 t^(s−1) 之后可积，积分等于退化 Gamma 的定义积分。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3917,
+    "at": "2026-12-15T06:38:38Z",
+    "module": "Audit.A3917",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
      "harness_version": "unknown",
      "effort": "max"
     }
