@@ -974,16 +974,25 @@ def review(fid, out, fetch=None, ask=None, s=None):
     if len(chunks) > 1 and fetch is None:
         paper_source(f['paper'], f['version'], None)   # 预热论文缓存，避免多批同时下载同一篇
 
+    errors = []
+
     def review_chunk(sub):
-        who = ask or review_llm
-        reply = ask_json(who, review_prompt(f, sub, fetch, s=s))
-        return sub, reply
+        # 到了本轮时长上限就不再开新批；单批出错只丢这一批。审完的批照样记下，剩下的命题下一轮接着审
+        # （2026-12-15：大形式化 15 批、并行子线程没带上时长上限，跑到 25 分钟被 Actions 杀掉，一条都没记下，轮轮重来）
+        if _past_deadline():
+            return sub, {}
+        try:
+            return sub, ask_json(ask or review_llm, review_prompt(f, sub, fetch, s=s))
+        except Exception as e:  # noqa: BLE001
+            errors.append(str(e)[:300])
+            return sub, {}
 
     if len(chunks) > 1 and ask is None:
-        with ThreadPoolExecutor(min(len(chunks), 12)) as ex:
-            batches = list(ex.map(review_chunk, chunks))
+        batches = _map_deadline(chunks, review_chunk, max_workers=12)   # 子线程带上本轮时长上限
     else:
         batches = [review_chunk(sub) for sub in chunks]
+    if not any(reply for _, reply in batches):   # 一批都没审成：当作出错（超时、到点不占重试次数，见 lean_desk.TRANSIENT）
+        raise RuntimeError(errors[0] if errors else '已到本轮时长上限，下一轮接着审')
 
     for sub, reply in batches:
         if 'coverage' not in res:

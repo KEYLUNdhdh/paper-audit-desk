@@ -1679,6 +1679,40 @@ class ReliabilityAndFastSharding(base.FlowBase):
         self.assertEqual(sorted(res['reviews']), [f'claim_{i}' for i in range(1, 9)])
         self.assertEqual(res['coverage']['main'], 'Theorem 1')
 
+    def test_review_chunks_carry_the_deadline_and_keep_finished_batches(self):
+        """并行审的子线程带上本轮时长上限；一批出错只丢这一批，审完的照样记下（2026-12-15 快车道卡死）。"""
+        claims_meta = [dict(name=f'claim_{i}', label=f'Theorem {i}', original=f'stmt {i}') for i in range(1, 9)]
+        lean_src = 'import Mathlib\n' + '\n'.join(f'def claim_{i} : Prop := True' for i in range(1, 9))
+        body = f'```json\n{json.dumps(dict(version="v2", claims=claims_meta))}\n```\n```lean\n{lean_src}\n```'
+        self.act('formalise 2501.00001', body, 'alice', 10)
+        seen = []
+
+        def fake_review_llm(prompt):
+            seen.append(getattr(ai_desk._TLS, 'deadline', None))
+            names = [f'claim_{i}' for i in range(1, 9) if f'claim_{i} = ' in prompt]
+            if 'claim_7' in names:
+                raise RuntimeError('HTTP 500 strong: boom')
+            return '```json\n' + json.dumps(dict(claims={n: REVIEW_OK for n in names})) + '\n```'
+
+        dl = time.time() + 600
+        ai_desk._TLS.deadline = dl
+        try:
+            with mock.patch.dict(os.environ, {'DESK_AI_REVIEW_CHUNK': '3'}), \
+                    mock.patch.object(ai_desk, 'review_llm', fake_review_llm):
+                res = ai_desk.review('A10', None, fetch=lambda url: PAPER)
+        finally:
+            ai_desk._TLS.deadline = None
+        self.assertEqual(seen, [dl, dl, dl])                                        # 三批都带上了时长上限
+        self.assertEqual(sorted(res['reviews']), [f'claim_{i}' for i in range(1, 7)])  # 出错那批丢掉，其余记下
+        ai_desk._TLS.deadline = time.time() - 1                                      # 已经到点：一批都不开
+        try:
+            with mock.patch.dict(os.environ, {'DESK_AI_REVIEW_CHUNK': '3'}), \
+                    mock.patch.object(ai_desk, 'review_llm', fake_review_llm), self.assertRaises(RuntimeError) as cm:
+                ai_desk.review('A10', None, fetch=lambda url: PAPER)
+        finally:
+            ai_desk._TLS.deadline = None
+        self.assertTrue(lean_desk.transient(str(cm.exception)))                      # 到点不占重试次数
+
     def test_budget_limit_stops_starting_new_work_and_keeps_completed(self):
         for i in range(4):
             self.act(f'formalise 2501.0000{i + 1}', ONE_SHOT, f'u{i}', 20 + i)
