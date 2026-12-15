@@ -76000,12 +76000,18 @@
   "A1983s2": {
    "id": "A1983s2",
    "paper": "1509.07256",
-   "user": "desk-ai",
-   "issue": 1983,
-   "at": "2026-12-14T17:58:46Z",
+   "user": "tianhao2316-beep",
+   "issue": 3998,
+   "at": "2026-12-15T10:25:19Z",
    "version": "v2",
    "skipped": [],
-   "second_of": "A1983.claim_2"
+   "second_of": "A1983.claim_2",
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   }
   },
   "A1983s3": {
    "id": "A1983s3",
@@ -106071,39 +106077,6 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
-   },
-   "second_redone": "2026-12-14T17:28:06Z",
-   "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "结构不等价早停转 differ：Audit.A1983.claim_2 is `reach 4 4 2 4 3` which unfolds to a conjunction including `3 ≤ 2` (false), while Audit.A1983s2.claim_1 is a universal theorem over ℤ parameters about membership in `secondLayer`; they use entirely",
-     "unsolved goals\ncase mpr\na✝ : Audit.A1983s2.claim_1\n⊢ False"
-    ]
-   },
-   "ai_differ": {
-    "tries": 1
-   },
-   "differ": {
-    "outcome": "unclear",
-    "verdicts": [
-     {
-      "equivalent": false,
-      "matches": "second",
-      "difference": "Audit.A1983.claim_2 is a closed ground instance, `def claim_2 : Prop := reach 4 4 2 4 3`, whose last conjunct `(i=rows → j ≤ tail)` instantiates to `4 = 4 → 3 ≤ 2`; it therefore truncates the last row (i = t) to columns j ≤ s and is outright False. Audit.A1983s2.claim_1 is a universally quantified membership, `∀ i1 i2 j : ℤ, 1 ≤ i1 → i1 ≠ i2 → i2 ≤ tval n l → i1 ≤ tval n l → sval n l + 1 ≤ j → j ≤ l - 3 → ((i1, j), (i2, j)) ∈ secondLayer n l`, with no `i = t → j ≤ s` clause at all (both indices are bounded only by `tval n l = ⌈(n-2)/(l-3)⌉`), and it is provable outright by supplying i1, i2, j as the existential witnesses of `secondLayer`. A provable ∀-statement and a refutable ground instance cannot be equivalent.",
-      "why": "The printed second layer-edge family is literally {v_{i1,j}v_{i2,j} | 1 ≤ i1 ≠ i2 ≤ t, s+1 ≤ j ≤ ℓ−3} with t = ⌈(n−2)/(ℓ−3)⌉ under 7 ≤ ℓ ≤ (n−1)/2, which is exactly the bound structure of secondLayer/claim_1 (both row indices ≤ t, j from s+1 to ℓ−3); claim_2 instead smuggles in the t−1 truncation from the following remark about the induced clique and asserts it as a false numerical instance (t=4, s=2, j=3).",
-      "provider": "strong",
-      "model": "qwen4-max"
-     },
-     {
-      "equivalent": false,
-      "matches": "first",
-      "difference": "First: 'reach 4 4 2 4 3' with 'reach width rows tail i j := ... ∧ (i=rows → j ≤ tail)', so i=4=rows requires 3≤2 and fails. Second: 'i2 ≤ tval n l → i1 ≤ tval n l → sval n l + 1 ≤ j' and secondLayer likewise requires only 'i1 ≤ tval n l ∧ i2 ≤ tval n l ∧ sval n l + 1 ≤ j', with no i≤tval-1 restriction for j>s; e.g. n=16,l=7,tval=4,sval=2 admits i2=4,j=3.",
-      "why": "The paper constructs Q_t only up to v_{t,s} and states that for s+1≤j≤l-3 the induced clique is on 1≤i≤t-1, of order t-1, consistent with the counting term; hence v_{t,j} for j>s does not exist. The first reach condition i=t⇒j≤s encodes this, whereas the second's i≤t admits phantom edges.",
-      "provider": "free",
-      "model": "meta/muse-ember-1.1:free"
-     }
-    ],
-    "at": "2026-12-14T22:03:35Z"
    }
   },
   "A1983.claim_3": {
@@ -634401,20 +634374,6 @@
    "reports": [],
    "result": null
   },
-  "A1983s2.claim_1": {
-   "id": "A1983s2.claim_1",
-   "form": "A1983s2",
-   "paper": "1509.07256",
-   "user": "desk-ai",
-   "label": "PDF p. 7, Theorem 2.11 proof, second layer-edge family",
-   "original": "",
-   "plain": "",
-   "status": "second",
-   "reviews": [],
-   "equiv": [],
-   "reports": [],
-   "result": null
-  },
   "A1983s3.claim_1": {
    "id": "A1983s3.claim_1",
    "form": "A1983s3",
@@ -722318,6 +722277,20 @@
    "paper": "1509.07256",
    "user": "tianhao2316-beep",
    "label": "PDF p. 5, Theorem 2.7 proof, Case 2 mixed classes",
+   "original": "",
+   "plain": "",
+   "status": "second",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A1983s2.claim_1": {
+   "id": "A1983s2.claim_1",
+   "form": "A1983s2",
+   "paper": "1509.07256",
+   "user": "tianhao2316-beep",
+   "label": "PDF p. 7, Theorem 2.11 proof, second layer-edge family",
    "original": "",
    "plain": "",
    "status": "second",
