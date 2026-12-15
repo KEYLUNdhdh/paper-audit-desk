@@ -1,6 +1,6 @@
 """Lean 流程的测试。大部分把 Lean 编译换成假的；最后一个用本机的 Lean 4.36 真跑（没有 lake 时跳过）。
   python3 -m unittest tools/test_lean_desk.py"""
-import json, os, re, shutil, sys, tempfile, unittest
+import json, os, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 
@@ -514,6 +514,33 @@ class Overview(unittest.TestCase):
             self.assertTrue(ci.published(claims['b'], claims))
             self.assertFalse(ci.published(claims['e'], claims))
 
+    def test_equivalent_rejects_disputed_and_pending_partners(self):
+        """等价搭档必须是有效状态（second/frozen/proved/refuted），不能用 disputed / pending / retired 凑数。"""
+        for bad_status in ('disputed', 'pending', 'retired'):
+            claims = {
+                'a': dict(id='a', user='alice', status='refuted', equiv=[dict(other='b')]),
+                'b': dict(id='b', user='bob', status=bad_status),
+            }
+            self.assertFalse(ci.equivalent(claims['a'], claims), bad_status)
+        for good_status in ('second', 'frozen', 'proved', 'refuted'):
+            claims = {
+                'a': dict(id='a', user='alice', status='refuted', equiv=[dict(other='b')]),
+                'b': dict(id='b', user='bob', status=good_status),
+            }
+            self.assertTrue(ci.equivalent(claims['a'], claims), good_status)
+
+    def test_findings_clamps_legacy_future_publish_at_to_judge_at(self):
+        """取消 7 天公示期后，旧数据残留的未来 publish_at 应回落到 judge.at，避免展示厅显示未来日期。"""
+        claims = {
+            'a': dict(id='a', paper='p1', user='u', status='refuted', severity='笔误', label='Thm 1',
+                      result=dict(issue=1),
+                      judge=dict(passed=True, at='2026-12-12T08:00:00Z', publish_at='2026-12-19T08:00:00Z')),
+        }
+        with mock.patch.object(ci, 'lean_confirmed', return_value=True):
+            f = lean_desk.findings(dict(claims=claims), [])
+        self.assertEqual(len(f), 1)
+        self.assertEqual(f[0]['at'], '2026-12-12T08:00:00Z')
+
 
 class Guard(unittest.TestCase):
     def test_guard_blocks_cheats_and_allows_plain_math(self):
@@ -526,6 +553,36 @@ class Guard(unittest.TestCase):
             self.assertTrue(any(why in p for p in lean_check.guard('import Mathlib\n' + bad)), bad)
         self.assertTrue(lean_check.guard('import Lean\n'))
         self.assertEqual(lean_check.guard('import Mathlib\nimport Audit.A3\n', allowed_audit={'Audit.A3'}), [])
+
+    def test_equiv_guard_blocks_refute_and_prove_claim_leaks_and_injects_meta_check(self):
+        """等价目标禁止引用原模块 prove_claim_k / refute_claim_k，且在查询脚本里注入内核级非空洞检查。"""
+        leaked = 'import Mathlib\nimport Audit.A1\nimport Audit.A1s1\ntheorem solution : Audit.A1.claim_1 ↔ Audit.A1s1.claim_1 := by\n  exact iff_of_false Audit.A1.refute_claim_1 sorry\n'
+        r = lean_check.check_solution('1s1', 'Audit.A1.claim_1 ↔ Audit.A1s1.claim_1', leaked, ['Audit.A1', 'Audit.A1s1'])
+        self.assertFalse(r['ok'])
+        self.assertTrue(any('refute_claim_1' in e for e in r['errors']))
+
+        leaked_batch = lean_check.check_solutions_batch([
+            ('1s1', 'Audit.A1.claim_1 ↔ Audit.A1s1.claim_1',
+             'import Mathlib\nimport Audit.A1\nimport Audit.A1s1\ntheorem solution : Audit.A1.claim_1 ↔ Audit.A1s1.claim_1 := by\n  have := Audit.A1.prove_claim_1\n  exact Iff.rfl\n',
+             ['Audit.A1', 'Audit.A1s1']),
+        ])
+        self.assertFalse(leaked_batch['ok'])
+        self.assertTrue(any('prove_claim_1' in e for e in leaked_batch['errors']))
+
+        captured = []
+
+        def fake_compile(module, source, queries, build=True):
+            captured.append((source, '\n'.join(queries)))
+            return True, [], f"'{module}.solution' depends on axioms: [propext]", False
+
+        clean = 'import Mathlib.Data.Int.Basic\nimport Audit.A1\nimport Audit.A1s1\ntheorem solution : Audit.A1.claim_1 ↔ Audit.A1s1.claim_1 := Iff.rfl\n'
+        with mock.patch.object(lean_check, '_lsp_enabled', return_value=False), \
+             mock.patch.object(lean_check, 'compile_and_query', side_effect=fake_compile):
+            ok_r = lean_check.check_solution('1s1', 'Audit.A1.claim_1 ↔ Audit.A1s1.claim_1', clean, ['Audit.A1', 'Audit.A1s1'])
+        self.assertTrue(ok_r['ok'])
+        self.assertTrue(captured[0][0].startswith('import Lean\n'))
+        self.assertIn('_DeskEquivCheck.checkNonVacuousEquiv `Sub.S1s1 `Sub.S1s1.solution', captured[0][1])
+        self.assertNotIn('import Lean', ok_r['source'])   # 落盘的 Sub 模块不含 import Lean
 
     def test_wrap_raises_heartbeats_without_shifting_lines_and_unwraps_clean(self):
         import ai_desk
@@ -765,6 +822,184 @@ class RealLean(unittest.TestCase):
         self.assertFalse(r['fault'])
         cheat = 'import Mathlib\n\ntheorem solution : Audit.A990001.claim_2 := by\n  sorry\n'
         self.assertFalse(lean_check.check_solution(990004, 'Audit.A990001.claim_2', cheat, ['Audit.A990001'])['ok'])
+
+
+    def test_equiv_checker_blocks_vacuous_and_keeps_structural(self):
+        """等价证明的非空洞检查：结构性等价放行；各自证假 / 各自证真 / 借原反例 / simp 化成 True 都拦下。"""
+        audit = ('namespace Audit.A1\ndef claim_1 : Prop := ∀ n : ℕ, n < 10\ndef claim_2 : Prop := ∃ n : ℕ, n = 3\n'
+                 'def claim_4 : Prop := ∀ x : ℝ, 0 ≤ x → x ≤ x ^ 2 + 1\n'
+                 'theorem refute_claim_1 : ¬ claim_1 := fun h => absurd (h 10) (by norm_num)\nend Audit.A1\n')
+        f1 = '∀ m : ℕ, m < 10 ∧ True'
+        cases = [
+            ('OkManual', 'claim_1', f1, '⟨fun h m => ⟨h m, trivial⟩, fun h n => (h n).1⟩', True),
+            ('OkSimpRewrite', 'claim_1', f1, 'by simp [Audit.A1.claim_1, B]', True),
+            ('OkLinarith', 'claim_4', '∀ y : ℝ, y ≥ 0 → y ≤ 1 + y ^ 2',
+             'by\n  unfold Audit.A1.claim_4 B\n  constructor\n  · intro h y hy; have := h y hy; linarith\n'
+             '  · intro h x hx; have := h x hx; linarith', True),
+            ('BadIffOfFalse', 'claim_1', f1, 'iff_of_false (fun h => absurd (h 10) (by norm_num)) (fun h => absurd (h 10).1 (by norm_num))', False),
+            ('BadLeak', 'claim_1', f1, 'iff_of_false Audit.A1.refute_claim_1 (fun h => absurd (h 10).1 (by norm_num))', False),
+            ('BadUnfold', 'claim_1', f1, 'by\n  unfold Audit.A1.claim_1 B\n  exact ⟨fun h => absurd (h 10) (by norm_num), fun h => absurd (h 10).1 (by norm_num)⟩', False),
+            ('BadSimpTrue', 'claim_2', '∃ m : ℕ, m = 4', 'by simp [Audit.A1.claim_2, B]', False),
+            ('BadBothTrue', 'claim_2', '∃ m : ℕ, m = 4', '⟨fun _ => ⟨4, rfl⟩, fun _ => ⟨3, rfl⟩⟩', False),
+        ]
+        src = 'import Mathlib\n\n' + lean_check._EQUIV_META_PRELUDE + '\n\n' + audit
+        marks = {}
+        for k, cl, b, pf, _ in cases:
+            src += f'\nnamespace Sub.{k}\ndef B : Prop := {b}\ntheorem solution : Audit.A1.{cl} ↔ B :=\n  {pf}\nend Sub.{k}\n'
+            marks[k] = src.count('\n') + 1
+            src += f'run_meta _DeskEquivCheck.checkNonVacuousEquiv `Sub.{k} `Sub.{k}.solution\n'
+        probe = lean_check.LEAN / 'EquivProbeTest.lean'
+        probe.write_text(src, encoding='utf-8')
+        try:
+            out = subprocess.run(['lake', 'env', 'lean', probe.name], cwd=lean_check.LEAN, capture_output=True,
+                                 text=True, timeout=1800).stdout
+        finally:
+            probe.unlink(missing_ok=True)
+        bad = {int(m.group(1)) for m in re.finditer(r':(\d+):\d+: error', out)}
+        self.assertFalse(bad - set(marks.values()), out[:2000])        # 证明本身都编译通过，只有检查行报错
+        for k, _, _, _, ok in cases:
+            self.assertEqual(marks[k] not in bad, ok, (k, out[:2000]))
+
+
+class VacuousEquiv(unittest.TestCase):
+    """旧等价证明按非空洞规则补查：借原反例的记录时立刻作废，Lean 查出空洞的作废，查过没问题的记 nv；作废后回到等价队列。"""
+
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.root = Path(self.td.name)
+        (self.root / 'Sub').mkdir()
+        self.p = mock.patch.object(lean_check, 'LEAN', self.root)
+        self.p.start()
+        e = lambda other, m: dict(other=other, user='desk-ai', issue=10, module=m, at='2026-12-01T00:00:00Z')
+        self.s = dict(
+            forms={'A10': dict(id='A10', user='alice', issue=10), 'A10s1': dict(id='A10s1', user='desk-ai', issue=10, second_of='A10.claim_1'),
+                   'A10s2': dict(id='A10s2', user='desk-ai', issue=10, second_of='A10.claim_2')},
+            claims={'A10.claim_1': dict(id='A10.claim_1', form='A10', user='alice', status='refuted', result=dict(issue=11),
+                                        equiv=[e('A10s1.claim_1', 'Sub.S10s1')], ai_equiv=dict(tries=1), ai_differ=dict(tries=0)),
+                    'A10s1.claim_1': dict(id='A10s1.claim_1', form='A10s1', user='desk-ai', status='second', equiv=[e('A10.claim_1', 'Sub.S10s1')]),
+                    'A10.claim_2': dict(id='A10.claim_2', form='A10', user='alice', status='refuted', result=dict(issue=12),
+                                        equiv=[e('A10s2.claim_1', 'Sub.S10s2')]),
+                    'A10s2.claim_1': dict(id='A10s2.claim_1', form='A10s2', user='desk-ai', status='second', equiv=[e('A10.claim_2', 'Sub.S10s2')])})
+
+    def tearDown(self):
+        self.p.stop()
+        self.td.cleanup()
+
+    def test_static_leak_is_revoked_on_record_and_requeued(self):
+        (self.root / 'Sub/S10s1.lean').write_text('theorem solution : A ↔ B := iff_of_false Audit.A10.refute_claim_1 h\n', encoding='utf-8')
+        (self.root / 'Sub/S10s2.lean').write_text('theorem solution : A ↔ B := ⟨fun h => h, fun h => h⟩\n', encoding='utf-8')
+        self.assertEqual(lean_desk.unvetted_equivs(self.s), ['Sub.S10s1', 'Sub.S10s2'])
+        notes = lean_desk.vet_equivs_static(self.s)
+        c, b = self.s['claims']['A10.claim_1'], self.s['claims']['A10s1.claim_1']
+        self.assertEqual((c['equiv'], b['equiv']), ([], []))
+        self.assertEqual(c['vacuous_equiv'][0]['module'], 'Sub.S10s1')
+        self.assertNotIn('ai_equiv', c)                                  # 重新排进等价队列
+        self.assertEqual([n[0] for n in notes], [11])                    # 只给原形式化写进度，第二版不写
+        self.assertIn('空洞', notes[0][1])
+        self.assertFalse(ci.equivalent(c, self.s['claims']))
+        self.assertTrue(ci.equivalent(self.s['claims']['A10.claim_2'], self.s['claims']))   # 没借反例的不动
+        self.assertEqual(lean_desk.unvetted_equivs(self.s), ['Sub.S10s2'])
+
+    def test_participant_equiv_without_module_is_audited_and_its_author_told(self):
+        # 参与者用 equiv 交的等价以前没记 module（证明在 Sub.S<issue>）：照样补查、作废，第二版作者收到通知
+        e = lambda other: dict(other=other, user='bob', issue=77, at='2026-12-15T09:00:00Z')
+        self.s['forms']['A10s3'] = dict(id='A10s3', user='bob', issue=70, second_of='A10.claim_3', at='2026-12-15T08:00:00Z')
+        self.s['forms']['A10']['at'] = '2026-12-15T07:00:00Z'   # 交一份审一份之后交的，不在清仓批次里
+        self.s['claims']['A10.claim_3'] = dict(id='A10.claim_3', form='A10', user='alice', status='refuted', result=dict(issue=13),
+                                               equiv=[e('A10s3.claim_1')])
+        self.s['claims']['A10s3.claim_1'] = dict(id='A10s3.claim_1', form='A10s3', user='bob', status='second', equiv=[e('A10.claim_3')])
+        (self.root / 'Sub/S77.lean').write_text('theorem solution : A ↔ B := iff_of_false Audit.A10.refute_claim_3 h\n', encoding='utf-8')
+        self.assertIn('Sub.S77', lean_desk.unvetted_equivs(self.s))
+        notes = {n[0]: n[1] for n in lean_desk.vet_equivs_static(self.s)}
+        c = self.s['claims']['A10.claim_3']
+        self.assertEqual((c['equiv'], self.s['claims']['A10s3.claim_1']['equiv']), ([], []))
+        self.assertTrue(c['vacuous_equiv'][0]['revoked_at'])
+        self.assertIn('之前有人给', notes[13])              # 原形式化：不是审计台 AI 证的
+        self.assertIn('重新交 `equiv`', notes[13])          # 不在清仓批次：等参与者重交，不说 AI 会重证
+        self.assertIn('复核分暂时撤回', notes[70])          # 第二版作者也知道
+        self.assertIn('equiv A10.claim_3 A10s3.claim_1', notes[70])
+        self.assertIn('A10s3', self.s['forms'])             # 第二版本身不删
+        self.assertNotIn('Sub.S77', lean_desk.unvetted_equivs(self.s))
+
+    def test_revoked_equiv_on_a_frozen_claim_keeps_it_frozen_and_says_so(self):
+        c = self.s['claims']['A10.claim_1']
+        c['status'] = 'frozen'
+        notes = lean_desk.revoke_equiv(self.s, 'Sub.S10s1', '空洞等价：iff_of_false')
+        self.assertEqual(c['status'], 'frozen')
+        self.assertIn('冻结不变', notes[0][1])
+        self.assertNotIn('裁判', notes[0][1])
+
+    def test_helper_named_like_attached_proof_is_not_a_leak(self):
+        self.assertEqual(lean_check.equiv_guard_problems('theorem prove_claim_1 : True := trivial\n'), [])
+        self.assertTrue(lean_check.equiv_guard_problems('exact Audit.A10.prove_claim_1'))
+
+    def test_lean_audit_result_revokes_or_marks_vetted(self):
+        notes = lean_desk.apply_ai(self.s, dict(kind='equiv_audit', results={'Sub.S10s1': '空洞等价：iff_of_false', 'Sub.S10s2': None}))
+        self.assertEqual(self.s['claims']['A10.claim_1']['equiv'], [])
+        self.assertTrue(all(e['nv'] for k in ('A10.claim_2', 'A10s2.claim_1') for e in self.s['claims'][k]['equiv']))
+        self.assertEqual(lean_desk.unvetted_equivs(self.s), [])
+        self.assertEqual(len(notes), 1)
+
+    def test_audit_equivs_maps_errors_to_modules_and_skips_when_inconclusive(self):
+        for m in ('S10s1', 'S10s2', 'S10s3'):
+            (self.root / f'Sub/{m}.lean').write_text('theorem solution : A ↔ B := x\n', encoding='utf-8')
+            olean = self.root / '.lake/build/lib/lean/Sub' / f'{m}.olean'
+            olean.parent.mkdir(parents=True, exist_ok=True)
+            olean.write_text('')
+        mods = ['Sub.S10s1', 'Sub.S10s2', 'Sub.S10s3']
+
+        def fake(errors, done=True):
+            def run(args, seconds):
+                if args[:2] == ['lake', 'build']:
+                    return 0, '', False
+                text = (self.root / args[-1]).read_text(encoding='utf-8').splitlines()
+                at = lambda m: next(i for i, l in enumerate(text, 1) if f'`{m} ' in l)
+                log = ''.join(f'.check/equiv_audit.lean:{at(m)}:0: error: {e}\n' for m, e in errors.items())
+                return (1 if errors else 0), log + ('DESK_EQUIV_AUDIT_DONE\n' if done else ''), False
+            return run
+        with mock.patch.object(lean_check, '_run', fake({'Sub.S10s1': '空洞等价（正向未用到前提）',
+                                                          'Sub.S10s3': '(deterministic) timeout at whnf, maximum number of heartbeats'})):
+            r = lean_check.audit_equivs(mods)
+        self.assertEqual(r, ({'Sub.S10s1': '空洞等价（正向未用到前提）', 'Sub.S10s2': None}, ['Sub.S10s3']))   # 心跳超时不算空洞
+        with mock.patch.object(lean_check, '_run', fake({}, done=False)):          # 中途崩了：一个都不当成没问题
+            self.assertEqual(lean_check.audit_equivs(mods), ({}, mods))
+        with mock.patch.object(lean_check, '_run', lambda a, t: (1, 'x.lean:1:0: error: unknown module\nDESK_EQUIV_AUDIT_DONE\n', False)):
+            self.assertEqual(lean_check.audit_equivs(mods), ({}, mods))           # 导入失败：不下结论
+
+    def test_unsure_modules_move_back_then_get_reproved(self):
+        lean_desk.apply_ai(self.s, dict(kind='equiv_audit', results={}, unsure=['Sub.S10s1']))
+        self.assertEqual(lean_desk.unvetted_equivs(self.s), ['Sub.S10s2', 'Sub.S10s1'])     # 查不成的往后排
+        for _ in range(lean_desk.EQUIV_AUDIT_TRIES - 1):
+            notes = lean_desk.apply_ai(self.s, dict(kind='equiv_audit', results={}, unsure=['Sub.S10s1']))
+        c = self.s['claims']['A10.claim_1']
+        self.assertFalse(ci.equivalent(c, self.s['claims']))                                # 一直没过检查器：不算确认
+        self.assertNotIn('ai_equiv', c)                                                     # 回到等价队列重新证
+        self.assertIn('没能按现在的规则查完', notes[0][1])
+
+    def test_old_equivalences_are_audited_before_new_ones(self):
+        self.s['claims']['A10.claim_1']['equiv'][0]['at'] = '2026-12-15T00:00:00Z'
+        self.s['claims']['A10s1.claim_1']['equiv'][0]['at'] = '2026-12-15T00:00:00Z'
+        for k in ('A10.claim_2', 'A10s2.claim_1'):
+            self.s['claims'][k]['equiv'][0].pop('at')
+        self.assertEqual(lean_desk.unvetted_equivs(self.s), ['Sub.S10s2', 'Sub.S10s1'])
+
+
+class JudgeChecked(unittest.TestCase):
+    def test_judge_on_checked_claim_backfills_without_unpublishing_or_overriding(self):
+        s = dict(forms={'A1': dict(id='A1', user='a', issue=1), 'A1s1': dict(id='A1s1', user='desk-ai', issue=1, second_of='A1.claim_1')},
+                 claims={'A1.claim_1': dict(id='A1.claim_1', form='A1', user='a', status='refuted', result=dict(issue=2),
+                                            equiv=[dict(other='A1s1.claim_1', user='desk-ai')], checked=dict(user='m', at='2026-12-01T00:00:00Z'),
+                                            severity='实质性'),
+                         'A1s1.claim_1': dict(id='A1s1.claim_1', form='A1s1', user='desk-ai', status='second', equiv=[])})
+        v = dict(kind='judge', claim='A1.claim_1', severity='笔误', agree=True, recompute=dict(ok=False), version=dict(ok=True))
+        with mock.patch.object(lean_desk, 'confirmed', lambda c, s: True):
+            notes = lean_desk.apply_ai(s, v)
+        c = s['claims']['A1.claim_1']
+        self.assertEqual(c['severity'], '实质性')
+        self.assertEqual(c['judge']['severity'], '笔误')
+        self.assertNotIn('不进问题页', notes[0][1])
+        self.assertIn('公示状态不变', notes[0][1])
+        self.assertTrue(ci.published(c, s['claims']))
 
 
 if __name__ == '__main__':

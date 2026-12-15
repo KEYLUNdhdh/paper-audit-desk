@@ -48,12 +48,15 @@ export function paperTag(task: Task | undefined, claims: Record<string, Claim>, 
 export const own = (a?: { user?: string }, b?: { user?: string }): boolean =>
   str(a?.user).toLowerCase() === str(b?.user).toLowerCase()
 
+/** 等价搭档要算数，对方那条必须已过审或是独立第二版（和 tools/ci.py 的 VALID_PARTNER_STATUSES 同口径）。 */
+export const VALID_PARTNER_STATUSES: ReadonlySet<string> = new Set(['second', 'frozen', 'proved', 'refuted'])
+
 export function isConfirmedClaim(c: LeanClaim, lean?: LeanData | null): boolean {
   if (c.status !== 'refuted') return false
   const claims = lean?.claims || {}
   return (c.equiv || []).some((e) => {
     const other = claims[e.other]
-    return other && other.status !== 'retired' && !own(other, c)
+    return other && VALID_PARTNER_STATUSES.has(str(other.status)) && !own(other, c)
   })
 }
 

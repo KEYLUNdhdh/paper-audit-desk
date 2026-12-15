@@ -184,6 +184,7 @@ def owner(lean, pid):
     return min(forms, key=lambda f: f.get('issue') or 0)['user'] if forms else None
 
 
+VALID_PARTNER_STATUSES = frozenset({'second', 'frozen', 'proved', 'refuted'})   # 和 tools/ci.py 同口径：等价搭档要算数的状态
 COVER_DAYS = 0        # 和 tools/ci.py 一致：未覆盖的四类主结论在清点后立即开放给其他人接力
 # 单文件运行，结论类别和简称与 ci.KINDS 保持一致。
 KINDS = {'theorem': 'theorem', 'thm': 'theorem', 'lemma': 'lemma', 'lem': 'lemma', 'proposition': 'proposition',
@@ -663,13 +664,18 @@ def mine_rows(lean, leases, user):
                               f'python3 desk.py stuck {c["id"]} "<卡在哪、缺哪条定理>" --wait --json，之后不再列进待办')
             todo_items.append(row)
         elif st == 'pending':
-            row['message'] = ('有人在复核（照原文独立写一版）' if c['id'].split('.')[0] + 's' + c['id'].split('_')[-1] in forms else
+            dfr = (form.get('ai_review') or {}).get('deferred') or {}
+            row['message'] = ('附了反例，等另一家模型独立双审（' + str(dfr.get('why') or '')[:120] + '）' if c['id'] in (dfr.get('claims') or []) else
+                              '有人在复核（照原文独立写一版）' if c['id'].split('.')[0] + 's' + c['id'].split('_')[-1] in forms else
                               '交一份审一份上线前交的，由审计台 AI 直接审核写法（一次性清仓）' if (form.get('at') or '~') < PEER_CUTOFF else
                               '等另一位参与者复核：照原文独立写一版、证出两版一致就冻结；24 小时没人接由审计台 AI 审核')
             waiting.append(row)
         elif st == 'refuted' or (st == 'proved' and form.get('package') and form is latest.get(c['paper'])):
             j = c.get('judge') or {}
-            conf = any((claims.get(e['other']) or {}).get('status') not in (None, 'retired')
+            # 作废的等价谁来重证：清仓批次由审计台 AI 重证，之后交的等参与者重交 equiv（同 lean_desk.revoke_equiv）
+            redo_equiv = ('等审计台 AI 重新证明两版等价' if (form.get('at') or '~') < PEER_CUTOFF
+                          else '等第二版的作者或其他人重新交 equiv（不能是空洞的）')
+            conf = any((claims.get(e['other']) or {}).get('status') in VALID_PARTNER_STATUSES
                        and claims[e['other']].get('user', '').lower() != u for e in c.get('equiv', []))
             reports = [r for r in c.get('reports', []) if r.get('status') == 'open']
             d = c.get('differ') or {}
@@ -684,10 +690,16 @@ def mine_rows(lean, leases, user):
                 todo_items.append(row)
             elif st == 'proved':
                 # Lean 证明通过后，审计包还要有独立等价才能计分（lean_desk.proof_counts）。
-                row['why'] = ('两版差异还没有定论，等人核对' if d else
+                row['why'] = ('之前的两版等价证明没通过现在的检查，已作废，' + redo_equiv if c.get('vacuous_equiv') and not d else
+                              '两版差异还没有定论，等人核对' if d else
                               '同一份形式化还有争议命题，第二版暂缓' if c['form'] in disputed else
                               '还没有有效的独立第二版等价证明，暂未计分')
                 row['next'] = 'python3 desk.py mine --json'
+                waiting.append(row)
+            elif not conf and c.get('vacuous_equiv') and not d:
+                vwhy = str(c['vacuous_equiv'][-1].get('why') or '')
+                row['message'] = (('之前的两版等价证明没能按现在的规则查完' if vwhy.startswith('补查') else '之前的两版等价证明是空洞的')
+                                  + '（' + vwhy[:120] + '），已作废，暂时不是 Lean 确认、不计分；' + redo_equiv)
                 waiting.append(row)
             elif not conf:
                 sec = (forms.get(c['id'].split('.')[0] + 's' + c['id'].split('_')[-1]) or {})
@@ -748,7 +760,7 @@ def duty_rows(lean, duties, user):
             continue
         if any(e.get('other') == orig['id'] for e in b.get('equiv') or []):
             continue
-        if any((claims.get(e.get('other')) or {}).get('status', 'retired') != 'retired'
+        if any((claims.get(e.get('other')) or {}).get('status') in VALID_PARTNER_STATUSES
                and str((claims.get(e.get('other')) or {}).get('user', '')).lower() != str(orig.get('user', '')).lower()
                for e in orig.get('equiv') or []):
             continue   # 原版已经和别人的版本证出等价了，这份第二版不用再证

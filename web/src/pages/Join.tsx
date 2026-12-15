@@ -227,7 +227,7 @@ export default function Join() {
         >
           <SubmissionFlow topic={topic} />
           <p className="score-note">
-            审完一篇论文的 20 分由参与者按覆盖的结论条数分配。证出主定理加 30 分。找到问题先记 5 分基础分，自动关卡定性为实质性后补到 30 分；笔误或轻微问题（不影响主定理）停在 5 分。分数只升不降。分值再乘以论文知名度倍数，上限为 50 倍，里程碑论文至少 20 倍。详见{' '}
+            审完一篇论文的 20 分由参与者按覆盖的结论条数分配。证出主定理加 30 分。找到问题先记 5 分基础分，自动关卡定性为实质性后补到 30 分；笔误或轻微问题（不影响主定理）停在 5 分。定性只会让分数升、不会降；只有 Lean 确认本身被撤销（例如等价证明被查出是空洞的），这条相关的分（找到问题、主定理、审完一篇的份额、复核分）才会撤回，重新证实后补回。分值再乘以论文知名度倍数，上限为 50 倍，里程碑论文至少 20 倍。详见{' '}
             <a className="link-quiet" href={LEAN_PROCESS} target="_blank" rel="noreferrer">流程说明</a>、
             <a className="link-quiet" href={AUDIT_STANDARD} target="_blank" rel="noreferrer">审计标准</a>。
           </p>

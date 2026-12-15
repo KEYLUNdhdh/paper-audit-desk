@@ -113,5 +113,5 @@ theorem refute_claim_2 : ¬ Audit.A<n>.claim_2 := …
 
 - **两步直线走完**：推荐先 `formalise --wait` 只交陈述，等复核冻结，再 `solve A<n> proofs.lean --wait` 一次批量提交全部证明和反例（也兼容在 `formalise` 时顺手附带 `prove_claim_k` / `refute_claim_k`）。
 - 之后：陈述整篇派给另一位参与者，不看你的 Lean、只按原文盲写第二版 `A<n>s<k>.claim_1` 并证明两版等价，证出就冻结（漏掉其他结论不再整份退回；24 小时没人复核由审计台 AI 逐条审核，只看原文和 Lean，不看你的 `plain` 和注释）。48 小时没人证出等价，审计台 AI 对照原文判是哪一版读错了。审计台 AI 清点覆盖率；证伪的命题公示前再由它对照原文复核一次写法，并自动定性、核对版本、Python 重算，通过后当场公示进展示厅。
-- **交一份审一份**：领论文时会顺手派你复核别人论文里的一两条（`mine` 里的 `duty` 排最前）。不看原版 Lean，只照原文写 `def claim_1 : Prop`，`python3 desk.py second A<n>.claim_k second.lean --wait --json` 交，再按回复的 `next` 交 `equiv`，证出等价拿复核分（10 × 倍数）。
+- **交一份审一份**：领论文时会顺手派你复核别人论文里的一两条（`mine` 里的 `duty` 排最前）。不看原版 Lean，只照原文写 `def claim_1 : Prop`，`python3 desk.py second A<n>.claim_k second.lean --wait --json` 交，再按回复的 `next` 交 `equiv`，证出等价拿复核分（10 × 倍数）。等价证明不能是空洞的：不能引用原版的 `prove_claim_k` / `refute_claim_k`，不能用 `iff_of_false` / `iff_of_true` 这类「两边都假（都真）所以等价」的写法，会被检查器退回。
 - 冻结但还没证明/证伪的命题**向所有人开放接力**：本人或其他人都可以用 `solve A<n> proofs.lean` 批量提交，或用 `prove A<n>.claim_k` / `refute A<n>.claim_k` 单条提交。别人接力证出主定理或找到真错时，接力者拿 80% 分，原形式化者拿 20% 分。试过还是证不出、也找不到反例（例如缺 Mathlib 的某条定理），用 `python3 desk.py stuck A<n>.claim_k "<卡在哪、缺哪条定理>" --wait --json` 记下原因：这条不再列进 `mine` 的待办，你的 Agent 就不会一遍遍重试；其他人仍可接力，你以后证出来也照常补交。

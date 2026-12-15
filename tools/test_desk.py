@@ -882,6 +882,20 @@ class Mine(unittest.TestCase):
         # 过了自动关卡就是已公示，publish_at 在未来也不再等公示期
         self.assertIn(('A1.claim_3', 'published'), [(x.get('claim'), x['status']) for x in r['done']])
 
+    def test_mine_explains_revoked_equivalence_and_deferred_dual_review(self):
+        forms = {'A1': dict(id='A1', paper='p', user='me', issue=1,
+                            ai_review=dict(tries=0, deferred=dict(claims=['A1.claim_2'], why='缺少第二家独立模型渠道'))),
+                 'A1s1': dict(id='A1s1', paper='p', user='desk-ai', issue=1, second_of='A1.claim_1')}
+        claims = {'A1.claim_1': dict(id='A1.claim_1', form='A1', paper='p', user='me', status='refuted', label='T1', equiv=[],
+                                     result=dict(issue=3), vacuous_equiv=[dict(other='A1s1.claim_1', module='Sub.S1s1', why='空洞等价：iff_of_false')]),
+                  'A1s1.claim_1': dict(id='A1s1.claim_1', form='A1s1', paper='p', user='desk-ai', status='second', equiv=[]),
+                  'A1.claim_2': dict(id='A1.claim_2', form='A1', paper='p', user='me', status='pending', label='T2')}
+        todo, waiting, done = desk.mine_rows(dict(forms=forms, claims=claims), {}, 'me')
+        msg = {x['claim']: x.get('message') for x in waiting}
+        self.assertIn('空洞', msg['A1.claim_1'])
+        self.assertIn('iff_of_false', msg['A1.claim_1'])
+        self.assertIn('双审', msg['A1.claim_2'])
+
     def test_disputed_in_resubmitted_form_is_superseded(self):
         forms = {'A1': dict(id='A1', paper='p', user='Me', issue=1),
                  'A2': dict(id='A2', paper='p', user='Me', issue=2, skipped=[dict(label='Lemma 4', why='原文不成立')])}

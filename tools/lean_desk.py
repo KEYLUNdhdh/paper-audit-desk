@@ -441,8 +441,8 @@ def record(out):
         else:
             d = s['claims'][ids[1]]
             now = ci.now()
-            c['equiv'].append(dict(other=ids[1], user=it['user'], issue=n, at=now))
-            d['equiv'].append(dict(other=ids[0], user=it['user'], issue=n, at=now))
+            c['equiv'].append(dict(other=ids[1], user=it['user'], issue=n, module=f'Sub.S{n}', at=now))
+            d['equiv'].append(dict(other=ids[0], user=it['user'], issue=n, module=f'Sub.S{n}', at=now))
             froze = [x['id'] for x in (c, d) if freeze_on_equiv(s, x)]
             reply(f'等价证明通过：`{ids[0]}` ↔ `{ids[1]}`。' + ('两份形式化出自不同的人，算独立的双人形式化。'
                                                              if c['user'].lower() != d['user'].lower() else '但两份形式化是同一个人写的，不算独立。')
@@ -918,6 +918,7 @@ def add_ai_equiv(s, c, sid, e, write, last):
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(lean_check.wrap(f'Sub.S{sid[1:]}', list(dict.fromkeys(imports + mods)), body), encoding='utf-8')
         now = ci.now()
+        # 不在这里记 nv：合并前就在跑的巡检用的还是旧检查器，统一交给慢车道补查（新的证明一般很快查过）
         c['equiv'].append(dict(other=b, user=AI_USER, issue=f['issue'], module=f'Sub.S{sid[1:]}', at=now))
         s['claims'][b]['equiv'].append(dict(other=c['id'], user=AI_USER, issue=f['issue'], module=f'Sub.S{sid[1:]}', at=now))
         froze = freeze_on_equiv(s, c)
@@ -936,6 +937,103 @@ def add_ai_equiv(s, c, sid, e, write, last):
                               + ('这条的证明不计分：多半是命题比原文弱（少了条件、换成了特例），或者某一版读错了原文。'
                                  if c['status'] == 'proved' else
                                  f'这条停在「未确认」，不进问题页，也不计分。多半是某一版读错了原文；觉得是原来的形式化写错了，可以开 `misformal {c["id"]}`。')))
+    return notes
+
+
+EQUIV_AUDIT_TRIES = 5
+
+
+def equiv_module(e):
+    """一条等价记录的证明模块。参与者用 equiv 交的，以前没记 module：证明就在 Sub.S<issue 号>。"""
+    return e.get('module') or (f'Sub.S{e["issue"]}' if e.get('issue') else None)
+
+
+def unvetted_equivs(s):
+    """还没按非空洞规则查过的等价证明模块（每个模块一次）：证伪的先查，新的先查。"""
+    rows = {}
+    for c in s['claims'].values():
+        for e in c.get('equiv', []):
+            if equiv_module(e) and not e.get('nv'):
+                # 查不成的往后排；同样次数的按记下的时间，旧的先查（新证的等价证明时已过检查器，排在最后）
+                rank = (e.get('nv_tries', 0), e.get('at') or '', 0 if c['status'] == 'refuted' else 1)
+                rows[equiv_module(e)] = min(rows.get(equiv_module(e), rank), rank)
+    return sorted(rows, key=lambda m: (rows[m], m))
+
+
+def revoke_equiv(s, module, why):
+    """一份等价证明是空洞的：两边的这条等价都不再算数（挪到 vacuous_equiv 留档），清掉等价、对照的重试记录，
+    之后的巡检用原来的第二版重新证等价（证不出照常走对照判断）。返回给原形式化的进度。"""
+    notes, now = [], ci.now()
+    for c in s['claims'].values():
+        gone = [e for e in c.get('equiv', []) if equiv_module(e) == module]
+        if not gone:
+            continue
+        c['equiv'] = [e for e in c['equiv'] if equiv_module(e) != module]
+        c.setdefault('vacuous_equiv', []).extend(dict(e, why=str(why)[:300], revoked_at=now) for e in gone)
+        for k in ('ai_equiv', 'ai_differ', 'differ', 'second_redone'):   # 以前的「重写过一次」是在空洞等价规则下发生的，作废后重新算
+            c.pop(k, None)
+        f = s['forms'].get(c['form']) or {}
+        if f.get('user') == AI_USER:
+            continue
+        if f.get('second_of'):   # 参与者写的第二版：复核分跟着等价走，告诉作者一声（第二版本身没问题，不删）
+            if f.get('issue'):
+                notes.append(progress(f['issue'], c['id'], f'你的第二版 `{c["id"]}` 和 `{f["second_of"]}` 的等价证明（`{module}`）'
+                                      + ('没能按现在的规则查完' if str(why).startswith('补查') else '是空洞的（只分别定出了两版的真假，没有比较两版的意思）')
+                                      + f'，已作废，这条的复核分暂时撤回。第二版本身不受影响：重新交 `equiv {f["second_of"]} {c["id"]}`'
+                                      f'（不能引用 `prove_claim_k` / `refute_claim_k`，不能用 `iff_of_false` / `iff_of_true`），证出来分数补回。'))
+            continue
+        issue = (c.get('result') or {}).get('issue') or f.get('issue')
+        if issue:
+            by_ai = all((e.get('user') or '').lower() == AI_USER for e in gone)
+            who = '审计台 AI 之前给' if by_ai else '之前有人给'
+            head = (f'{who} `{c["id"]}` 证的两版等价（`{module}`）没能按现在的规则查完（{str(why)[:80]}），先不算数，'
+                    if str(why).startswith('补查') else
+                    f'{who} `{c["id"]}` 证的两版等价（`{module}`）是空洞的：'
+                    f'没有比较两版的意思，只是分别定出了两版的真假。按现在的规则这不算等价，')
+            # 清仓批次（和交一份审一份以前一样）由审计台 AI 重证；之后交的等参与者重交 equiv，审计台 AI 只试不调模型的自动等价
+            if c['status'] == 'frozen':   # 已经冻结的不解冻，也不排第二版；证明或证伪之后照常要一份有效的等价
+                notes.append(progress(issue, c['id'], head + '这份等价不再算数。这条的冻结不变，照常可以 `solve`；'
+                                                      '证明或证伪之后，要有一份不空洞的等价才算数。'))
+                continue
+            redo = ('之后的巡检会重新证明两版等价。' if not PEER_SECOND or legacy(s, c) else
+                    f'等第二版的作者或其他人重新交 `equiv`（不能是空洞的）；从现在起 {PEER_GRACE_HOURS} 小时内没人证出，审计台 AI 会对照原文判是哪一版读错了。')
+            notes.append(progress(issue, c['id'], head
+                                                  + ('这条的证明暂时不计分' if c['status'] == 'proved' else
+                                                     '这条暂时不算复核通过' if c['status'] == 'pending' else
+                                                     '这条暂时不再是 Lean 确认（不进问题页，也不计分）')
+                                                  + '，' + redo))
+    return notes
+
+
+def vet_equivs_static(s):
+    """不用 Lean 就能看出的空洞等价（直接引用原形式化的 prove_claim_k / refute_claim_k）：记录结果时立刻作废。"""
+    notes = []
+    for m in unvetted_equivs(s):
+        path = lean_check.module_path(m)
+        if path.exists() and (probs := lean_check.equiv_guard_problems(path.read_text(encoding='utf-8'))):
+            notes += revoke_equiv(s, m, probs[0])
+    return notes
+
+
+def apply_equiv_audit(s, v):
+    """慢车道用 Lean 检查器重查旧等价证明的结果：空洞的作废，查过没问题的记 nv，不再重查；没查成的记一次尝试，往后排。"""
+    notes = []
+    for m in v.get('unsure') or []:
+        tries = 0
+        for c in s['claims'].values():
+            for e in c.get('equiv', []):
+                if equiv_module(e) == m:
+                    e['nv_tries'] = tries = e.get('nv_tries', 0) + 1
+        if tries >= EQUIV_AUDIT_TRIES:   # 一直查不成：没过检查器就不算 Lean 确认，作废后用新检查器重新证
+            notes += revoke_equiv(s, m, f'补查 {tries} 轮都没查成（编译或检查失败），按现在的规则重新证明')
+    for m, why in (v.get('results') or {}).items():
+        if why:
+            notes += revoke_equiv(s, m, why)
+            continue
+        for c in s['claims'].values():
+            for e in c.get('equiv', []):
+                if equiv_module(e) == m:
+                    e['nv'] = True
     return notes
 
 
@@ -1075,6 +1173,8 @@ def apply_ai(s, v, write=False):
     n = 0 if transient(v.get('error')) else 1   # 这次算不算一次重试
     if kind == 'screen':
         return apply_screen(v, n) if write else notes
+    if kind == 'equiv_audit':
+        return apply_equiv_audit(s, v)
     if kind == 'review':
         f = s['forms'].get(v.get('form'))
         if not f:
@@ -1082,11 +1182,20 @@ def apply_ai(s, v, write=False):
         f.setdefault('ai_review', dict(tries=0))['tries'] += n
         if v.get('error'):
             f['ai_review']['error'] = v['error']
+            f['ai_review'].pop('deferred', None)   # 这轮没审成，上一轮「等双审」的说明已经过时
             return notes
         f['ai_review'].pop('error', None)
         if v.get('coverage') and not f.get('coverage'):
             f['coverage'] = dict(v['coverage'], at=ci.now())
         lines, touched, result = review_claims(s, f['id'], v.get('reviews') or {}, AI_USER, f['issue'])
+        if v.get('deferred'):
+            # 附反例的命题在等第二家双审：记下原因；这一轮什么都没记上就不算一次重试
+            f['ai_review']['deferred'] = v['deferred']
+            if not touched:
+                f['ai_review']['tries'] -= n
+                return notes
+        else:
+            f['ai_review'].pop('deferred', None)
         if touched:
             if f['id'] in pending_review_forms(s):
                 # 保留本轮有效的审核，只让剩余命题重试。不能提前发出让 --wait 结束的结论。
@@ -1288,10 +1397,16 @@ def apply_ai(s, v, write=False):
         if j['passed']:
             j['publish_at'] = j['at']   # 过了关卡当场公示，没有公示期
         c['judge'] = j
-        if c.get('severity_by') != 'maintainer' and j.get('severity') in SEVERITIES:
+        checked = bool(c.get('checked'))
+        # 维护者 /checked 过的：只补定性记录；已有定性不覆盖，公示状态以维护者核对为准（ci.published 看 checked）
+        if c.get('severity_by') != 'maintainer' and j.get('severity') in SEVERITIES and not (checked and c.get('severity')):
             c['severity'] = j['severity']
         ver = j.get('version') or {}
-        if j['passed']:
+        if checked:
+            msg = (f'`{c["id"]}` 补做了自动定性：{j.get("severity") or "没判出"}'
+                   + (f'（维护者核对时记的是{c["severity"]}，以维护者为准）' if c.get('severity') and c['severity'] != j.get('severity') else '')
+                   + '。这条维护者已经核对过，公示状态不变。')
+        elif j['passed']:
             msg = (f'`{c["id"]}` 通过了自动关卡：定性为{c["severity"]}' +
                    ('（第一次判断不是实质性，直接采用，没再请另一家模型）' if j.get('single') else '' if j.get('agree') else '（前两次判断不一致，第三家模型看过两边理由后再判，三票取中间那档）') +
                    f'；arXiv 最新版 {ver.get("latest")} 没有改这条；按论文定义写的 Python 重算确认了反例。'
@@ -1664,7 +1779,7 @@ def revive_stale(s, limit=3):
 
     # 4. judge（已确认未定性未核对）：早期未记 judge_error 或临时报错直接清零，否则给 1 次抢救机会
     for c in claims:
-        if confirmed(c, s) and not c.get('judge') and not c.get('checked') and c.get('judge_tries', 0) >= limit:
+        if confirmed(c, s) and not c.get('judge') and c.get('judge_tries', 0) >= limit:
             err = c.get('judge_error')
             if not err or transient(err):
                 c['judge_tries'] = 0
@@ -1692,7 +1807,7 @@ def _ai_backlog(s):
     )
     judge = sum(
         1 for c in claims
-        if confirmed(c, s) and not c.get('judge') and not c.get('checked')
+        if confirmed(c, s) and not c.get('judge')
         and (c.get('judge_tries', 0) < 3 or transient(c.get('judge_error')))
     ) + len(rejudge_todo(s))
     active_sec = active_second_claims(s)
@@ -1715,6 +1830,7 @@ def ai_record(out):
     s, notes = state(), []
     for r in all_results:
         notes += apply_ai(s, r, write=True)
+    notes += vet_equivs_static(s)
     notes += redo_unclear(s, write=True)
     notes += notify(s)
     notes += open_gate_reviews(s)
@@ -1959,7 +2075,7 @@ def findings(s, old):
         if not ci.published(c, s['claims']):
             continue
         sev, j = c.get('severity', '实质性'), c.get('judge') or {}
-        at = (c.get('checked') or {}).get('at') or j.get('publish_at', '')
+        at = ci.published_at(c)
         prev = best.get(c['paper'])
         if prev and (SEVERITY_RANK.get(prev['sev'], 0), prev['at']) >= (SEVERITY_RANK.get(sev, 0), at):
             continue   # 重的优先，同一定性取最新的；以前新的笔误会顶掉旧的实质性

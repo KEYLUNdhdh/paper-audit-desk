@@ -8,7 +8,7 @@
   python3 tools/lean_check.py formalise <n> <file>            检查形式化：每个 claim_k 是 Prop、不用额外公理
   python3 tools/lean_check.py solution <n> <goal> <file>      检查证明：theorem solution 的类型就是 goal
 """
-import atexit, json, os, queue, re, shlex, subprocess, sys, threading
+import atexit, json, os, queue, re, shlex, subprocess, sys, threading, time
 from bisect import bisect_right
 from pathlib import Path
 
@@ -884,6 +884,317 @@ def check_formalisation(n, src, claims):
                 attached=[[k, c] for k, c in extra])
 
 
+# 只认 Audit 模块里的附带证明（Audit.A<n>.refute_claim_k）：Sub 里自己起名 prove_claim_1 的辅助引理不算；没写全名的由 Lean 元程序按常量查
+_LEAKED_ATTACHED = re.compile(r'\bAudit\.[A-Za-z0-9_]+\.((?:refute|prove)_claim_\d+)\b')
+
+
+def is_equiv_goal(goal):
+    """判断目标是否为两份形式化的等价证明（A ↔ B）。"""
+    return '↔' in (goal or '')
+
+
+def equiv_guard_problems(src):
+    """等价证明的静态预检：禁止直接引用原 Audit 模块的 prove_claim_k / refute_claim_k。"""
+    hits = sorted(set(_LEAKED_ATTACHED.findall(_without_comments(src))))
+    if hits:
+        return [f'等价证明禁止引用原模块的证明或反例（{", ".join(hits[:5])}），请证明两版陈述本身的结构等价']
+    return []
+
+
+_EQUIV_META_PRELUDE = """namespace _DeskEquivCheck
+open Lean Meta
+
+def val? (info : ConstantInfo) : Option Expr :=
+  match info with
+  | .thmInfo v => some v.value
+  | .defnInfo v => some v.value
+  | _ => none
+
+def collectSubConsts (env : Environment) (nsPrefix : Name) (root : Name) : NameSet := Id.run do
+  let mut visited : NameSet := {}
+  let mut work : List Name := [root]
+  let mut allUsed : NameSet := {}
+  while !work.isEmpty do
+    match work with
+    | [] => break
+    | nm :: rest =>
+      work := rest
+      if visited.contains nm then continue
+      visited := visited.insert nm
+      if let some info := env.find? nm then
+        if let some val := val? info then
+          for c in val.getUsedConstants do
+            allUsed := allUsed.insert c
+            if nsPrefix.isPrefixOf c && !visited.contains c then
+              work := c :: work
+  return allUsed
+
+def isLeakedProof (c : Name) : Bool :=
+  match c with
+  | .str p leaf =>
+    Name.isPrefixOf `Audit p && (leaf.startsWith "refute_claim_" || leaf.startsWith "prove_claim_")
+  | _ => false
+
+def isClaimCollapseType (aTy bTy t : Expr) : Bool :=
+  let t := t.consumeMData
+  let isTarget (x : Expr) := x == aTy || x == bTy
+  let isConstTF (x : Expr) := x == mkConst ``False || x == mkConst ``True
+  match t.eq? with
+  | some (_, lhs, rhs) => (isTarget lhs && isConstTF rhs) || (isConstTF lhs && isTarget rhs)
+  | none =>
+    match t.iff? with
+    | some (lhs, rhs) => (isTarget lhs && isConstTF rhs) || (isConstTF lhs && isTarget rhs)
+    | none => false
+
+partial def hasTruthCollapse (aTy bTy : Expr) (e : Expr) : Option String := Id.run do
+  let fn := e.getAppFn
+  let args := e.getAppArgs
+  if let .const nm _ := fn then
+    if nm == ``iff_of_false || nm == ``iff_of_true then
+      if args.size >= 2 && ((args[0]! == aTy && args[1]! == bTy) || (args[0]! == bTy && args[1]! == aTy)) then
+        return some s!"{nm}"
+    if nm == ``eq_false || nm == ``eq_true || nm == ``eq_false_of_ne_true ||
+       nm == ``iff_false || nm == ``iff_true || nm == ``false_iff || nm == ``true_iff then
+      if args.any (fun a => a == aTy || a == bTy) then
+        return some s!"{nm}"
+    if nm == ``propext && args.size >= 2 then
+      if (args[0]! == aTy || args[0]! == bTy) && (args[1]! == mkConst ``False || args[1]! == mkConst ``True) then
+        return some "propext_to_bool"
+      if (args[1]! == aTy || args[1]! == bTy) && (args[0]! == mkConst ``False || args[0]! == mkConst ``True) then
+        return some "propext_to_bool"
+  match e with
+  | .app f a => return hasTruthCollapse aTy bTy f <|> hasTruthCollapse aTy bTy a
+  | .lam _ ty b _ =>
+    if isClaimCollapseType aTy bTy ty then return some "collapse_binder"
+    else return hasTruthCollapse aTy bTy b
+  | .letE _ ty v b _ =>
+    if isClaimCollapseType aTy bTy ty then return some "collapse_have"
+    else return hasTruthCollapse aTy bTy v <|> hasTruthCollapse aTy bTy b
+  | .mdata _ b => return hasTruthCollapse aTy bTy b
+  | .proj _ _ b => return hasTruthCollapse aTy bTy b
+  | _ => return none
+
+partial def unfoldHead (env : Environment) (nsPrefix : Name) (fuel : Nat) (e : Expr) : MetaM Expr := do
+  if fuel == 0 then return e
+  let e := e.headBeta
+  match e with
+  | .letE _ _ v b _ => unfoldHead env nsPrefix (fuel - 1) (b.instantiate1 v)
+  | .mdata _ b => unfoldHead env nsPrefix (fuel - 1) b
+  | .proj ``Iff idx s =>
+    let s' ← unfoldHead env nsPrefix (fuel - 1) s
+    if s'.getAppFn == mkConst ``Iff.intro && s'.getAppNumArgs >= 4 then
+      let args := s'.getAppArgs
+      return ← unfoldHead env nsPrefix (fuel - 1) (if idx == 0 then args[2]! else args[3]!)
+    return e
+  | _ =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    if let .const nm lvls := fn then
+      if (nm == ``Iff.mp || nm == ``Iff.mpr) && args.size >= 3 then
+        let iffPf ← unfoldHead env nsPrefix (fuel - 1) args[2]!
+        if iffPf.getAppFn == mkConst ``Iff.intro && iffPf.getAppNumArgs >= 4 then
+          let iargs := iffPf.getAppArgs
+          let dir := if nm == ``Iff.mp then iargs[2]! else iargs[3]!
+          let rest := args.extract 3 args.size
+          return ← unfoldHead env nsPrefix (fuel - 1) (mkAppN dir rest)
+      let shouldUnfold :=
+        nm == ``iff_of_false || nm == ``iff_of_true || nm == ``Iff.symm ||
+        nm == ``id || nm == ``Function.comp || nm == ``absurd || nm == ``Not.elim ||
+        nm == ``False.elim || nm == ``Empty.elim || nm == ``Iff.of_eq ||
+        nsPrefix.isPrefixOf nm
+      if shouldUnfold then
+        if let some info := env.find? nm then
+          if let some val := val? info then
+            let inst := val.instantiateLevelParams info.levelParams lvls
+            return ← unfoldHead env nsPrefix (fuel - 1) (mkAppN inst args)
+    return e
+
+partial def isVacuousDir (env : Environment) (nsPrefix : Name) (premiseFVar : FVarId) (targetFVars : Array FVarId) (fuel : Nat) (e : Expr) : MetaM (Option String) := do
+  if fuel == 0 then return none
+  let e ← unfoldHead env nsPrefix 40 e
+  match e with
+  | .lam n ty body bi =>
+    withLocalDecl n bi ty fun fvar => do
+      isVacuousDir env nsPrefix premiseFVar (targetFVars.push fvar.fvarId!) (fuel - 1) (body.instantiate1 fvar)
+  | _ =>
+    let fn := e.getAppFn
+    let args := e.getAppArgs
+    if let .const nm _ := fn then
+      if (nm == ``False.rec || nm == ``Empty.rec) && args.size >= 2 then
+        let hFalse := args[1]!
+        let usesTarget := targetFVars.any fun fv => hFalse.containsFVar fv
+        if !usesTarget then
+          return some "ex_falso_without_target"
+      if nm == ``Classical.byContradiction && args.size >= 2 then
+        let lam ← unfoldHead env nsPrefix 20 args[1]!
+        if let .lam n ty body bi := lam then
+          return ← withLocalDecl n bi ty fun fvar => do
+            let b := body.instantiate1 fvar
+            let usesTarget := targetFVars.any (fun fv => b.containsFVar fv) || b.containsFVar fvar.fvarId!
+            if !usesTarget then
+              return some "by_contra_without_target"
+            return none
+    return none
+
+/-- 去掉「¬ X」「X = True/False」「X ↔ True/False」的外壳，剩下 X。 -/
+def coreProp (t : Expr) : Expr :=
+  let t := t.consumeMData
+  let isTF (x : Expr) := x.isConstOf ``True || x.isConstOf ``False
+  match t.not? with
+  | some x => x
+  | none =>
+    match t.eq? with
+    | some (_, l, r) => if isTF r then l else if isTF l then r else t
+    | none =>
+      match t.iff? with
+      | some (l, r) => if isTF r then l else if isTF l then r else t
+      | none => t
+
+/-- 证明项里所有不含自由变量、不含约束变量的子项（不进类型位置）。 -/
+partial def closedSubterms (e : Expr) : StateM (Std.HashSet Expr × Array Expr) Unit := do
+  let (seen, acc) ← get
+  if seen.contains e then return
+  let keep := !e.hasLooseBVars && !e.hasFVar && !e.hasMVar && (e.isApp || e.isConst || e.isLambda || e.isLet)
+  set (seen.insert e, if keep then acc.push e else acc)
+  match e with
+  | .app f a => do closedSubterms f; closedSubterms a
+  | .lam _ _ b _ => closedSubterms b
+  | .letE _ _ v b _ => do closedSubterms v; closedSubterms b
+  | .mdata _ b => closedSubterms b
+  | .proj _ _ b => closedSubterms b
+  | _ => pure ()
+
+/-- 证明里有没有一段不依赖前提、单独定出某一版真假的子证明（证了 A、¬A、A = True/False 等，B 同理）。
+    结构等价从来用不到这种片段；simp 把两版各自化成 True/False、have hA : ¬A 之类都会在这里现形。 -/
+def truthOfSide (nsPrefix : Name) (aTy bTy : Expr) (roots : List Expr) : MetaM (Option Expr) := do
+  let p : Name → Bool := fun n => nsPrefix.isPrefixOf n || Name.isPrefixOf `Audit n
+  let norm (x : Expr) : MetaM Expr := do return (← deltaExpand (← instantiateMVars x) p).headBeta.consumeMData
+  let a ← norm aTy
+  let b ← norm bTy
+  let mut st : Std.HashSet Expr × Array Expr := ({}, #[])
+  for r in roots do
+    st := ((closedSubterms r).run st).2
+  let mut n := 0
+  for sub in st.2 do
+    n := n + 1
+    if n > 20000 then break
+    let ty ← try inferType sub catch _ => continue
+    let isPf ← try isProp ty catch _ => pure false
+    if !isPf then continue
+    let t ← norm ty
+    for c in [t, ← norm (coreProp t)] do
+      if c == a || c == b then return some ty
+      if (← withReducible (isDefEqGuarded c a)) || (← withReducible (isDefEqGuarded c b)) then return some ty
+  return none
+
+def checkNonVacuousEquiv (nsPrefix : Name) (solName : Name) : MetaM Unit := do
+  let env ← getEnv
+  let allConsts := collectSubConsts env nsPrefix solName
+  for c in allConsts do
+    if isLeakedProof c then
+      throwError "等价证明禁止引用原模块的证明或反例：{c}"
+  let some info := env.find? solName | throwError "找不到 {solName}"
+  let ty ← whnf info.type
+  let some (aTy, bTy) := ty.iff? | return
+  let mut toScan : List Name := [solName]
+  for c in allConsts do
+    if nsPrefix.isPrefixOf c then
+      toScan := c :: toScan
+  for nm in toScan do
+    if let some ci := env.find? nm then
+      if let some val := val? ci then
+        if let some why := hasTruthCollapse aTy bTy val then
+          throwError "空洞等价：证明把目标命题直接坍缩为真值（{why}），请改为不依赖两版各自为真/为假的结构性等价证明"
+  let roots := toScan.filterMap fun nm => (env.find? nm).bind val?
+  if let some t ← truthOfSide nsPrefix aTy bTy roots then
+    throwError "空洞等价：证明里有一段不依赖前提、单独定出某一版真假的子证明（{t}），请改为两版之间的结构性等价证明"
+  for (dirName, srcTy, proj) in [("正向 (A → B)", aTy, ``Iff.mp), ("反向 (B → A)", bTy, ``Iff.mpr)] do
+    withLocalDeclD `h srcTy fun h => do
+      let app := mkApp4 (mkConst proj) aTy bTy (mkConst solName) h
+      let reduced ← unfoldHead env nsPrefix 40 app
+      let z ← zetaReduce reduced
+      if !z.containsFVar h.fvarId! then
+        throwError "空洞等价（{dirName}未用到前提，疑似两版各自证成立 / iff_of_true）"
+      if let some reason ← isVacuousDir env nsPrefix h.fvarId! #[] 20 z then
+        throwError "空洞等价（{dirName}仅通过证伪前提导出 False 绕过目标结构：{reason}，疑似 iff_of_false）"
+
+end _DeskEquivCheck"""
+
+
+EQUIV_AUDIT_DONE = 'DESK_EQUIV_AUDIT_DONE'
+VACUOUS_ERRORS = ('空洞等价', '等价证明禁止引用')
+
+
+def _audit_run(built, seconds):
+    """对已编出 olean 的等价模块跑一次检查器。返回 {模块: 报错首行或 None}；整批没跑完（超时、崩溃、导入出错）返回 None。"""
+    text = 'import Mathlib\n' + ''.join(f'import {m}\n' for m in built) + '\n' + _EQUIV_META_PRELUDE + '\n\n'
+    marks = {}
+    for m in built:
+        marks[text.count('\n') + 1] = m
+        text += (f'set_option maxHeartbeats {MAX_HEARTBEATS} in '
+                 f'run_meta _DeskEquivCheck.checkNonVacuousEquiv `{m} `{m}.solution\n')
+    text += f'run_meta Lean.logInfo "{EQUIV_AUDIT_DONE}"\n'   # 跑到最后才有这一行：没有就是中途崩了
+    check = LEAN / '.check' / 'equiv_audit.lean'
+    check.parent.mkdir(parents=True, exist_ok=True)
+    check.write_text(text, encoding='utf-8')
+    code, log, slow = _run(['lake', 'env', 'lean', str(check.relative_to(LEAN))], max(30, int(seconds)))
+    errs = {}
+    for mm in re.finditer(r'(?m)^[^\n]*?:(\d+):\d+: error:? ?(.*)$', log):
+        errs.setdefault(int(mm.group(1)), mm.group(2).strip())
+    if slow or EQUIV_AUDIT_DONE not in log or any(e in log for e in ENV_ERRORS) or any(line not in marks for line in errs):
+        return None
+    return {m: errs.get(line) for line, m in marks.items()}
+
+
+def audit_equivs(modules, total_seconds=900):
+    """已经记下的等价证明（lean/Sub 里的模块）按现在的非空洞规则再查一遍，总时长不超过 total_seconds。
+    返回 (结论, 没查成的)：结论是 {模块: 空洞的理由，或 None 表示查过没问题}；没查成的（文件不在、编译失败、
+    检查超时或崩溃、报了和空洞无关的错）放进第二项，由调用方记一次尝试，绝不当成「空洞」或「没问题」。
+    整批没跑完时逐个重查，免得一个坏模块拖累同批。"""
+    end = time.time() + total_seconds
+    left = lambda: end - time.time()
+    out, todo, unsure = {}, [], []
+    for m in dict.fromkeys(modules):
+        path = module_path(m)
+        if not path.exists():
+            unsure.append(m)
+            continue
+        if probs := equiv_guard_problems(path.read_text(encoding='utf-8')):
+            out[m] = probs[0]
+        else:
+            todo.append(m)
+    if not todo:
+        return out, unsure
+    _run(['lake', 'build', *todo], max(30, int(left() * 0.5)))
+    built = [m for m in todo if (LEAN / '.lake/build/lib/lean' / (m.replace('.', '/') + '.olean')).exists()]
+    unsure += [m for m in todo if m not in built]
+    got = _audit_run(built, left() * 0.6) if built and left() > 60 else None
+    if got is None:
+        got = {}
+        for m in built:                     # 整批没跑完：逐个查，只给真出问题的那个记次数
+            r = _audit_run([m], min(120, left())) if left() > 40 else None
+            if r is None:
+                unsure.append(m)
+            else:
+                got.update(r)
+    for m, e in got.items():
+        if e is None:
+            out[m] = None
+        elif e.startswith(VACUOUS_ERRORS):
+            out[m] = e
+        else:
+            unsure.append(m)                # 心跳超时、递归太深之类：不是空洞的证据
+    return out, unsure
+
+
+def _equiv_meta_queries(targets):
+    """构造内核级非空洞等价校验代码片段（targets 为 [(namespace, solution_full_name), ...]）。"""
+    if not targets:
+        return []
+    calls = '\n'.join(f'  _DeskEquivCheck.checkNonVacuousEquiv `{ns} `{sol}' for ns, sol in targets)
+    return [_EQUIV_META_PRELUDE, f'run_meta do\n{calls}']
+
+
 def solution_problem(body):
     """返回缺少 theorem solution 时的改法；名字从正文的真实声明中找。"""
     names = re.findall(r"(?m)^\s*theorem\s+([\w'.!?]+)", _without_comments(body))
@@ -899,9 +1210,11 @@ def solution_problem(body):
 def check_solution(n, goal, src, audit_modules, lsp_only=False, lsp_timeout=None):
     """一份证明：正文里要有 theorem solution，它的类型（由内核核对）就是 goal。
     goal 里出现的冻结命题来自主分支上已提交的 Audit 模块；提交只能 import 这些模块和 Mathlib。
+    goal 为等价（A ↔ B）时，额外在 Lean 内核层校验非空洞等价（禁止 iff_of_false / iff_of_true / False.elim 绕过及引用原模块的 prove_/refute_）。
     lsp_only=True（零 LLM 速通探测用）：只在能走常驻 LSP 内联时检查，绝不退回耗时的 lake build。"""
     module = f'Sub.S{n}'
-    problems = guard(src, allowed_audit=set(audit_modules))
+    equiv = is_equiv_goal(goal)
+    problems = guard(src, allowed_audit=set(audit_modules)) + (equiv_guard_problems(src) if equiv else [])
     if problems:
         return dict(ok=False, fault=False, module=module, errors=problems)
     imports, body = split_imports(src)
@@ -909,6 +1222,8 @@ def check_solution(n, goal, src, audit_modules, lsp_only=False, lsp_timeout=None
     if problem := solution_problem(body):
         return dict(ok=False, fault=False, module=module, errors=[problem])
     queries = [f'example : {goal} := {module}.solution', f'#print axioms {module}.solution']
+    if equiv:
+        queries += _equiv_meta_queries([(module, f'{module}.solution')])
     wrapped = wrap(module, imports, body)
     if _lsp_enabled() and all(m == 'Mathlib' or m in audit_modules for m in imports):
         ref_txt = body + '\n' + goal
@@ -933,7 +1248,8 @@ def check_solution(n, goal, src, audit_modules, lsp_only=False, lsp_timeout=None
         return dict(ok=False, fault=False, module=module, errors=['跳过非 LSP 探测'])
     if _lsp_enabled():
         _ensure_oleans(audit_modules)
-    ok, errors, out, slow = compile_and_query(module, wrapped, queries, build=False)
+    check_src = ('import Lean\n' + wrapped) if (equiv and 'Mathlib' not in imports) else wrapped
+    ok, errors, out, slow = compile_and_query(module, check_src, queries, build=False)
     if not ok:
         return dict(ok=False, fault=slow, module=module, errors=errors)
     used = _axioms(out).get(f'{module}.solution')
@@ -999,10 +1315,11 @@ def check_solutions_batch(items):
     （只冷启一次 Mathlib）。任一条不通过返回 ok=False，由上层重试或回退逐条校验。"""
     if not items:
         return dict(ok=True, fault=False, errors=[], items={})
-    parsed, all_imports, blocks, queries = [], [], [], []
+    parsed, all_imports, blocks, queries, equiv_targets = [], [], [], [], []
     for n, goal, src, audit_modules in items:
         module = f'Sub.S{n}'
-        problems = guard(src, allowed_audit=set(audit_modules))
+        equiv = is_equiv_goal(goal)
+        problems = guard(src, allowed_audit=set(audit_modules)) + (equiv_guard_problems(src) if equiv else [])
         if problems:
             return dict(ok=False, fault=False, errors=[f'{module}: ' + '; '.join(problems)])
         imports, body = split_imports(src)
@@ -1015,7 +1332,11 @@ def check_solutions_batch(items):
         wrapped = wrap(module, imports, body)
         blocks.append(f'namespace {module}\n\n{body.strip()}\n\nend {module}\n')
         queries += [f'example : {goal} := {module}.solution', f'#print axioms {module}.solution']
+        if equiv:
+            equiv_targets.append((module, f'{module}.solution'))
         parsed.append((n, module, wrapped))
+    if equiv_targets:
+        queries += _equiv_meta_queries(equiv_targets)
     audit_all = [m for m in all_imports if m.startswith('Audit.')]
     if _lsp_enabled() and all(m == 'Mathlib' or m.startswith('Audit.') for m in all_imports):
         ref_txt = '\n'.join(blocks) + '\n' + '\n'.join(queries)
@@ -1043,7 +1364,8 @@ def check_solutions_batch(items):
                 return dict(ok=True, fault=False, errors=[], items=out_items)
     if _lsp_enabled():
         _ensure_oleans(audit_all)
-    head = '\n'.join(f'import {m}' for m in all_imports)
+    head_imports = (['Lean'] + all_imports) if (equiv_targets and 'Mathlib' not in all_imports) else all_imports
+    head = '\n'.join(f'import {m}' for m in head_imports)
     combined = f'{head}\n\n{HEADER}\n' + '\n'.join(blocks) + '\n' + '\n'.join(queries) + '\n'
     check = LEAN / '.check' / f'batch_sol_{threading.get_ident()}_{items[0][0]}.lean'
     check.parent.mkdir(parents=True, exist_ok=True)

@@ -36,6 +36,6 @@ python3 desk.py solve A<n> proofs.lean --wait --json                         # �
 - 两步直线走完：推荐先 `formalise --wait` 只交陈述，等别人复核冻结（`mine` 看进度，等的时候先做派给你的复核），冻结后再用 `solve A<n> proofs.lean --wait` 一次批量交全部 `prove_claim_k` / `refute_claim_k`（也兼容在 `claims.lean` 里直接附带）。
 - 每一步看 JSON 的 `status` 和 `next`，执行 `next` 前先看 `message`。`disputed` 的命题照 `why` 改好后重新 `formalise`；确信审计台 AI 判错了，可以 `python3 desk.py appeal A<n>.claim_k --wait --json` 复审一次。
 - 自己冻结的命题证不出也找不到反例（例如缺 Mathlib 定理）：`python3 desk.py stuck A<n>.claim_k "<卡在哪>" --wait --json`，之后 `mine` 不再把它列进待办，别反复重试。
-- 交一份审一份：领论文时会顺手派你复核别人的一两条结论（`mine` 里 `duty` 排最前）。只照原文写 `def claim_1 : Prop`，`python3 desk.py second A<n>.claim_k second.lean --wait --json` 交，再按回复里的 `next` 交 `equiv`，证出来拿复核分。
+- 交一份审一份：领论文时会顺手派你复核别人的一两条结论（`mine` 里 `duty` 排最前）。只照原文写 `def claim_1 : Prop`，`python3 desk.py second A<n>.claim_k second.lean --wait --json` 交，再按回复里的 `next` 交 `equiv`，证出来拿复核分。等价证明不能是空洞的：不能引用原版的 `prove_claim_k` / `refute_claim_k`，不能用 `iff_of_false` / `iff_of_true` 这类「两边都假（都真）所以等价」的写法，会被检查器退回。
 - 之后的定性、核对版本、重算、公示都是自动的，用 `mine` 看进度。
 - 不要联系论文作者，不要在别处公开没确认的结果（见 [AUDIT_STANDARD.md](AUDIT_STANDARD.md)）。宁可漏报，不可误报。

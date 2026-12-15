@@ -58,18 +58,18 @@ describe('buildAiTodo', () => {
     expect(by.hunt.holds).toBe(1)
     expect(by.hunt.gaveUp).toBe(1)
     expect(by.second.items.map((x) => x.id)).toEqual(['A1.claim_1', 'A5.claim_1'])
-    expect(by.judge.items.map((x) => x.id)).toEqual(['A4.claim_2'])
+    expect(by.judge.items.map((x) => x.id).sort()).toEqual(['A1s1.claim_1', 'A4.claim_2'])   // 维护者核对过（checked）但没定性的也要定性
     expect(by.cover.items.map((x) => x.id)).toEqual(['A1'])
     expect(by.main.items.map((x) => x.id)).toEqual(['A5', 'A4'])
     expect(by.review.sub).toBeUndefined()
-    expect(m.total).toBe(9)
+    expect(m.total).toBe(10)
   })
 
   it('groups stages into the fast and slow lanes of the sweep', () => {
     expect(m.lanes.map((l) => l.key)).toEqual(['fast', 'slow'])
     expect(m.lanes[0].stages.map((s) => s.key)).toEqual(['review', 'judge', 'misformal', 'screen'])
     expect(m.lanes[1].stages.map((s) => s.key)).toEqual(['cover', 'main', 'hunt', 'second'])
-    expect(m.lanes[0].total).toBe(2)
+    expect(m.lanes[0].total).toBe(3)
     expect(m.lanes[1].total).toBe(7)
   })
 
@@ -249,6 +249,27 @@ describe('peer second mode (交一份审一份)', () => {
     expect(second.items).toEqual([])   // A2 等参与者写第二版；A1 的第二版还在 48 小时宽限期内
     const later = buildAiTodo(data, [], null, { now: now + 48 * 3600e3 }).stages.find((s) => s.key === 'second')!
     expect(later.items.map((i) => [i.id, i.tag])).toEqual([['A1.claim_1', '判两版不同']])
+    // 等价被作废过的：宽限从作废那一刻重新算（同 ai_desk.peer_grace_over）
+    const revoked = structuredClone(data) as unknown as { claims: Record<string, Record<string, unknown>> }
+    revoked.claims['A1.claim_1'].vacuous_equiv = [{ other: 'A1s1.claim_1', revoked_at: '2026-12-17T11:00:00Z' }]
+    const at = (n: number) => buildAiTodo(revoked as unknown as LeanData, [], null, { now: n }).stages.find((s) => s.key === 'second')!.items.map((i) => i.id)
+    expect(at(now + 48 * 3600e3)).toEqual([])
+    expect(at(Date.parse('2026-12-19T11:00:00Z'))).toEqual(['A1.claim_1'])
+  })
+
+  it('does not count an equivalence whose partner is disputed (same rule as ci.equivalent)', () => {
+    const now = Date.parse('2026-12-15T12:00:00Z')
+    const mk = (status: string) => ({
+      forms: { A1: { id: 'A1', paper: '1', user: 'alice' }, A1s1: { id: 'A1s1', paper: '1', user: 'desk-ai', second_of: 'A1.claim_1' }, A9: { id: 'A9', paper: '1', user: 'bob' } },
+      claims: {
+        'A1.claim_1': { id: 'A1.claim_1', form: 'A1', paper: '1', user: 'alice', status: 'refuted', equiv: [{ other: 'A9.claim_1' }], ai_equiv: { tries: 3 } },
+        'A1s1.claim_1': { id: 'A1s1.claim_1', form: 'A1s1', paper: '1', user: 'desk-ai', status: 'second', equiv: [] },
+        'A9.claim_1': { id: 'A9.claim_1', form: 'A9', paper: '1', user: 'bob', status, equiv: [{ other: 'A1.claim_1' }] },
+      },
+    }) as unknown as LeanData
+    const ids = (d: LeanData) => buildAiTodo(d, [], null, { now }).stages.find((s) => s.key === 'second')!.items.map((i) => i.id)
+    expect(ids(mk('frozen'))).toEqual([])               // 搭档有效：已经等价，不用再做
+    expect(ids(mk('disputed'))).toEqual(['A1.claim_1']) // 搭档有争议：不算等价，还要判
   })
 })
 

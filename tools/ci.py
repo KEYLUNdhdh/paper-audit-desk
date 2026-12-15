@@ -440,11 +440,26 @@ def lead_rank(c):
     return 0 if any(x.get('severity') == '实质性' for x in leads) else 1 if leads else 2
 
 
+VALID_PARTNER_STATUSES = frozenset({'second', 'frozen', 'proved', 'refuted'})
+
+
+def published_at(c):
+    """公示时间：维护者 /checked 的时间，或通过自动关卡的真实时间（旧数据残留的未来 publish_at 截回 judge.at）。"""
+    checked_at = (c.get('checked') or {}).get('at')
+    if checked_at:
+        return checked_at
+    j = c.get('judge') or {}
+    ja, jp = j.get('at') or '', j.get('publish_at') or ''
+    if ja and jp:
+        return min(ja, jp)
+    return ja or jp
+
+
 def equivalent(c, claims):
-    """另一人独立写的形式化与这条被证明等价（对方那条也没作废）。"""
+    """另一人独立写的形式化与这条被证明等价（对方那条须已过审或为独立第二版，不能是 retired / disputed / pending）。"""
     for e in c.get('equiv', []):
         d = claims.get(e['other'])
-        if d and d['status'] != 'retired' and d['user'].lower() != c['user'].lower():
+        if d and d.get('status') in VALID_PARTNER_STATUSES and d['user'].lower() != c['user'].lower():
             return True
     return False
 
@@ -473,7 +488,7 @@ def lean_status(lead, claims):
         j = c.get('judge') or {}
         return dict(status='lean_confirmed', names=names, detail=j.get('fact') or c.get('plain') or c.get('original', ''),
                     checks=dict(lean=True, python=bool((j.get('recompute') or {}).get('ok')), version=True, human=False, author=False),
-                    at=(c.get('checked') or {}).get('at') or j.get('publish_at'))
+                    at=published_at(c) or None)
     return dict(status='claim_holds' if proved else 'in_progress', names=names)
 
 

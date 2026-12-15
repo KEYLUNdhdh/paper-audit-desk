@@ -3241,7 +3241,7 @@ function buildExpected() {
     const all = lean.claims || {};
     return (c.equiv || []).some(e => {
       const other = all[e.other];
-      return other && other.status !== 'retired' && !sameUser(other, c);
+      return other && ['second', 'frozen', 'proved', 'refuted'].includes(other.status) && !sameUser(other, c);   // ci.VALID_PARTNER_STATUSES
     });
   };
   // 与 web/src/lib/desk.ts 的 isLeanDone 同口径：证伪 + 他人第二版等价（非作废）+ 没有未处理的异议，
