@@ -89869,6 +89869,24 @@
    "version": "v2",
    "skipped": [],
    "second_of": "A3319.claim_9"
+  },
+  "A3832": {
+   "id": "A3832",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "issue": 3832,
+   "at": "2026-12-15T01:43:32Z",
+   "version": "v1",
+   "skipped": [],
+   "agent": {
+    "model": "gpt-6.1-sol",
+    "harness": "antigravity",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "ANTIGRAVITY_AGENT",
+    "harness_confidence": "medium"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -682370,6 +682388,96 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3832.claim_1": {
+   "id": "A3832.claim_1",
+   "form": "A3832",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 4.4",
+   "original": "\\begin{lemma}\n\\label{teo:combinatorics}\n\\begin{equation}\\label{combinatorics}\n%\\sum_{\\bomega \\in \\ZZ_N^{2n}} \\tau^{|A/\\sim_\\bomega|} f(\\bomega)\n\\sum_{\\sim\\in{\\cal P}(A)} \\tau^{|A/\\sim|}\n\\sum_{\\bomega\\in\\Omega(\\sim)} f(\\bomega)\n=  \\sum_{\\sim_1 \\in {\\cal P}(A)} \\left[ \n\\sum_{\\bomega \\in \\Omega_{\\leq}(\\sim_1)} f(\\bomega) \\right]\n \\prod_{A' \\in A/\\sim_1} F_{|A'|}(\\tau).\n\\end{equation}\n\\end{lemma}",
+   "plain": "将 τ 的范围恢复为 0≤τ<1/2，其余定义和等式不变。反例取 n=1、N=2、τ=1/4、f 恒为 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3832,
+    "at": "2026-12-15T01:43:32Z",
+    "module": "Audit.A3832",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3832.claim_2": {
+   "id": "A3832.claim_2",
+   "form": "A3832",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Lemma 4.9",
+   "original": "\\begin{lemma}\n\\label{fdiscreteconvex}\n   For each $k \\le n-1$, $f$ obeys \n$$\nf(k+1) - f(k) \\ge f(k) - f(k-1). \n$$\n\\end{lemma}",
+   "plain": "将 G(2) 的指数改为整数 k−1，使 k=0 时为倒数，k≥1 时与自然数幂一致。保留 1≤k≤n−1；反例取 N=577、|T|=1、n=3、k=2、τ=1/1001。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3832,
+    "at": "2026-12-15T01:43:32Z",
+    "module": "Audit.A3832",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
+  },
+  "A3832.claim_3": {
+   "id": "A3832.claim_3",
+   "form": "A3832",
+   "paper": "math/0409186",
+   "user": "gengmj",
+   "label": "Corollary 1.4",
+   "original": "\\begin{corollary}\n  \\label{main-corollary}\n  Put $T = \\{t,\\, f(t) \\neq f(t-1)\\}$. Under the assumptions of\n  Theorem \\ref{main}, the minimizer to the problem \\eqref{eq:minTV-1D}\n  is unique and is equal $f$ with probability at least\n  $1-O(N^{-M})$---provided, of course, that $f$ be adjusted so that\n  $\\sum f(t) = \\hat f(0)$.\n\\end{corollary}",
+   "plain": "删除竞争者 g 的总和约束，仅保留观测频率约束；把原文总和 proviso 放在 f 上，保留跳跃支撑界。零信号与常数 1 在未观测零频时具有相同观测和总变差，唯一性事件概率至多为 τ，与声明的渐近下界矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3832,
+    "at": "2026-12-15T01:43:32Z",
+    "module": "Audit.A3832",
+    "name": "refute_claim_3",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   }
   }
  }
 }
