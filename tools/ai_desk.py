@@ -36,6 +36,12 @@ TRIES = 3                   # 同一件事最多跨几轮巡检重试
 # 交一份审一份（lean_desk.PEER_SECOND）：第二版和等价由参与者交；审计台 AI 只做不调模型的自动等价，
 # 不再用大模型写第二版、证等价、找反例，token 只花在有争议的地方（两版对不上的裁判、misformal、自动关卡）。
 LLM_EQUIV = not lean_desk.PEER_SECOND
+
+
+def llm_equiv(s, cid):
+    """这条命题能不能由审计台 AI 写第二版、调模型证等价：交一份审一份以前的老办法，清仓批次（lean_desk.legacy）照旧。"""
+    c = s['claims'].get(cid)
+    return LLM_EQUIV or bool(c and lean_desk.legacy(s, c))
 AI_HUNT = not lean_desk.PEER_SECOND
 LIMITS = dict(review=36, misformal=18, main=40, cover=40, hunt=32, second=160, proved=80, differ=24, judge=24, screen=40)   # 每轮巡检最多做多少件（按多片并发放大，DESK_AI_LIMITS 可覆盖）
 # proved：second 的名额里至少留几件给证明成立的命题（最多留一半）。证伪的排在前面，2026-12-12 时审计包里 46 条证明一条都没轮到
@@ -1527,7 +1533,7 @@ def _run_equiv_batch(s, items, asks, check_sol_batch=None, check_sol=None, auto_
     check_sol = check_sol or lean_check.check_solution
     solved = {}
     pending = list(items)
-    auto_equiv = auto_equiv or not LLM_EQUIV
+    auto_equiv = auto_equiv or not all(llm_equiv(s, it[0]) for it in pending)
     if auto_equiv and pending and not _past_deadline():
         auto_rs = _map_deadline(
             pending,
@@ -1543,7 +1549,8 @@ def _run_equiv_batch(s, items, asks, check_sol_batch=None, check_sol=None, auto_
         pending = next_pending
         if not pending:
             return solved
-    if not LLM_EQUIV:
+    pending = [it for it in pending if llm_equiv(s, it[0])]   # 交一份审一份的不调模型；清仓批次照老办法
+    if not pending:
         return solved   # 剩下的由调用方逐条 _run_equiv，同样不调模型
 
     def build_pairs(cur_items):
@@ -1666,7 +1673,7 @@ def _run_equiv(s, cid, sid, asks, second_src, check_sol, attempts=ATTEMPTS, auto
         auto = _try_auto_equiv(s, cid, sid, second_src, check_sol)
         if auto and auto.get('ok'):
             return auto
-    if not LLM_EQUIV:   # 交一份审一份：证不出就等参与者交 equiv，不调大模型
+    if not llm_equiv(s, cid):   # 交一份审一份：证不出就等参与者交 equiv，不调大模型（清仓批次照老办法）
         return dict(ok=False, attempts=0, errors=['不调模型的自动等价没证出，等参与者交 equiv'], auto_only=True)
     ma, mb = f'Audit.{s["claims"][cid]["form"]}', f'Audit.{sid}'
     cname = cid.split('.')[1]
@@ -2455,12 +2462,14 @@ def todo(s):
     claims = s['claims'].values()
     sup = lean_desk.superseded_forms(s)
     active_sec = lean_desk.active_second_claims(s)
-    pending = lean_desk.review_due_forms(s)
+    duties = lean_desk.load_duties(s)
+    pending = lean_desk.review_due_forms(s, duties)
     forms = [f for f in s['forms'].values() if f.get('user') != lean_desk.AI_USER
              and _retryable(f.get('ai_review')) and f['id'] in pending]
     seconds = [c for c in active_sec if (
         _retryable(c.get('ai_equiv')) if lean_desk.second_id(c['id']) in s['forms']   # 第二版有了，重试等价
-        else (LLM_EQUIV and _retryable(c.get('ai_second'))))]   # 交一份审一份：新的第二版等参与者交
+        else (llm_equiv(s, c['id']) and c['id'] not in duties and _retryable(c.get('ai_second'))))]
+    # 交一份审一份：新的第二版等参与者交；清仓批次由 AI 写，但已经派出去、还在租期里的复核不抢
     alive = {c['form'] for c in claims if c['status'] in ('frozen', 'proved', 'refuted')}
     covers = [f for f in s['forms'].values() if f.get('user') != lean_desk.AI_USER and not f.get('second_of')
               and not f.get('all_skipped') and f['id'] in alive and not (f.get('coverage') or {}).get('results')

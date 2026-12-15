@@ -1,6 +1,7 @@
 """网页「我的进度」(data/progress.json) 的测试：判定和 desk.py mine 同一份，这里只核对翻译和汇总。
   python3 -m unittest tools/test_progress.py"""
 import json, sys, unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -116,6 +117,11 @@ if __name__ == '__main__':
 class DutiesAndOwners(unittest.TestCase):
     """交一份审一份：派给我的复核进「我的进度」，命题列表能看到这条现在等谁。"""
 
+    def setUp(self):
+        p = mock.patch.object(lean_desk, 'PEER_CUTOFF', '2000-01-01T00:00:00Z')   # 往前拨的时间不落进清仓批次
+        p.start()
+        self.addCleanup(p.stop)
+
     def state(self):
         now = ci.now()
         forms = {'A1': dict(id='A1', paper='2401.00001', user='Alice', issue=1, at=now),
@@ -151,9 +157,11 @@ class DutiesAndOwners(unittest.TestCase):
         self.assertEqual(lean_desk.claim_owners(s, duties)['owners']['A2.claim_1'], ['desk-ai', 'differ'])
         s['claims']['A2.claim_1']['differ'] = dict(outcome='unclear')   # 裁判判完停住：不说 AI 在判
         self.assertNotIn('A2.claim_1', lean_desk.claim_owners(s, duties)['owners'])
-        s['forms']['A1']['at'] = '2026-01-01T00:00:00Z'        # 24 小时没人接：AI 兜底审核；已派出的照旧是复核人
+        s['forms']['A1']['at'] = '2026-01-01T00:00:00Z'        # 24 小时到了，但 Bob 还在写：整份先不审，不再派人
         o = lean_desk.claim_owners(s, duties)['owners']
-        self.assertEqual((o['A1.claim_1'], o['A1.claim_2']), (['Bob', 'duty'], ['desk-ai', 'fallback']))
+        self.assertEqual((o['A1.claim_1'], o['A1.claim_2']), (['Bob', 'duty'], ['desk-ai', 'held']))
+        o = lean_desk.claim_owners(s, {})['owners']             # Bob 的租期过了：AI 兜底审核
+        self.assertEqual((o['A1.claim_1'], o['A1.claim_2']), (['desk-ai', 'fallback'], ['desk-ai', 'fallback']))
 
     def test_appeal_on_disputed_claim_is_desk_ai(self):
         s, duties = self.state()

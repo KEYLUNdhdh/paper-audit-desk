@@ -42,6 +42,10 @@ PEER_GRACE_HOURS = 48    # 第二版交上来后留给参与者证等价的时�
 # 冻结也交给复核（2026-12-15，PR2）：陈述交上来就整篇派给另一位参与者盲写，两版 Lean 证出等价就冻结，
 # 不再等审计台 AI 逐条审核。AI 审核只留两处：24 小时没人复核的兜底；被证伪、要公示的命题在公示前独立复核一次。
 PEER_FREEZE = True
+# 一次性清仓（2026-12-15）：交一份审一份（PR2 #3915）合并前交的形式化，参与者太少，靠派活几个月也清不完。
+# 这批照老办法全由审计台 AI 做：待审的立刻 AI 审核（不等兜底），证伪和审计包证明缺第二版的由 AI 盲写第二版、
+# 调模型证等价；不再派人。已经派出去的复核照旧有效、AI 不抢。合并后交的照旧交一份审一份。
+PEER_CUTOFF = '2026-12-15T06:49:57Z'
 DUTY_PAPER_MAX = 12      # 冻结前的复核按整篇派，一次最多这么多条
 REVIEW_FALLBACK_HOURS = 24
 PEER_REVIEWER = 'peer:equiv'   # 复核冻结记进 reviews 的标记（带冒号，不会和 GitHub 用户名撞）
@@ -243,7 +247,7 @@ def precheck(kind, groups, user, s, src=None):
             return f'没有 {cid} 这条原版命题'
         if second_id(cid) in s['forms'] and not replaceable_second(s, c):
             return f'{cid} 已经有第二版了（{second_id(cid)}.claim_1）'
-        if second_done(s, c) or not needs_second(c, s):
+        if second_done(s, c) or not duty_valid(c, s):
             return f'{cid} 现在不需要第二版（{c["status"]}）'
         d = ci.load(DUTIES, {}).get(cid)   # 不用 load_duties：检查到记录之间刚好过期的，留 2 小时余量
         if not d or d['user'].lower() != user.lower() or _hours_since(d.get('at')) >= DUTY_HOURS + 2:
@@ -566,6 +570,21 @@ def needs_human_second(s, pid):
                for c in s['claims'].values())
 
 
+def legacy(s, c):
+    """清仓批次：这条命题所在的形式化在 PEER_CUTOFF 之前交（以形式化的提交时间为准；重交一份新版就算新的）。"""
+    at = (s['forms'].get(c['form']) or {}).get('at') or ''
+    return bool(at) and at < PEER_CUTOFF
+
+
+def duty_valid(c, s):
+    """派出去的复核还算不算数：要第二版的命题；外加清仓批次里的待审命题——清仓前已经派出去的照旧有效，
+    复核人交上第二版、证出等价照样冻结（needs_second 对清仓批次的待审命题是 False，只是不再新派）。"""
+    if needs_second(c, s):
+        return True
+    return (c['status'] == 'pending' and legacy(s, c) and (c.get('user') or '').lower() != AI_USER
+            and not (s['forms'].get(c['form']) or {}).get('second_of') and c['form'] not in _superseded_cached(s))
+
+
 def needs_second(c, s):
     """要审计台 AI 盲写第二版、证明等价的命题：证伪的都要；证明成立的，审计包里的也要
     （防止把命题写弱了好证：证明只过一次审核就拿分太松）。审计包之前交的证明照旧，不追溯。"""
@@ -573,7 +592,9 @@ def needs_second(c, s):
         return True
     if c['status'] == 'pending':   # PR2：冻结前就要第二版，证出等价才冻结；作者交了新版的旧版不要
         return (PEER_FREEZE and (c.get('user') or '').lower() != AI_USER and not (s['forms'].get(c['form']) or {}).get('second_of')
-                and c['form'] not in _superseded_cached(s))
+                and c['form'] not in _superseded_cached(s)
+                # 清仓批次照老办法由 AI 审核冻结；清仓前派出去、已经交上盲写第二版的，照旧试等价（证出就冻结）
+                and (not legacy(s, c) or (s['forms'].get(second_id(c['id'])) or {}).get('second_of') == c['id']))
     return c['status'] == 'proved' and bool((s['forms'].get(c['form']) or {}).get('package'))
 
 
@@ -624,7 +645,7 @@ def load_duties(s=None):
         if s is not None:
             c = s['claims'].get(cid)
             if not c or (second_id(cid) in s['forms'] and not replaceable_second(s, c)) or second_done(s, c) \
-                    or not needs_second(c, s):
+                    or not duty_valid(c, s):
                 continue
         out[cid] = d
     return out
@@ -690,15 +711,18 @@ def copied_original(c, src):
 
 def duty_pool(s, duties):
     """等人盲写第二版的命题：证伪的先派（要它才能确认问题），同类里先证出来的先派。"""
-    late = review_due_forms(s, duties) if PEER_FREEZE else set()
+    late = review_due_forms(s, duties, hold=False) if PEER_FREEZE else set()
     # 已经到了兜底时间的形式化，待审命题不再派人：派出去就又得多等一个租期，而且容易被 AI 审完、白写
     xs = [c for c in active_second_claims(s) if (second_id(c['id']) not in s['forms'] or replaceable_second(s, c))
-          and c['id'] not in duties and not (c['status'] == 'pending' and c['form'] in late)]
+          and c['id'] not in duties and not (c['status'] == 'pending' and c['form'] in late)
+          and not (legacy(s, c) and second_id(c['id']) not in s['forms'])]
+    # 清仓批次缺第二版的由审计台 AI 写，不派人；AI 以前写的、判不出的旧第二版（replaceable_second）照旧派人重写
     rank = {'refuted': 0, 'pending': 1}   # 证伪的先派；再派等冻结的（交了的人在等）；证明成立的最后
     at = lambda c: (c.get('result') or {}).get('at') or (s['forms'].get(c['form']) or {}).get('at') or ''
     # 等冻结的从新交的派起：越新的离 AI 兜底越远，复核人时间越宽裕
     newest_first = lambda c: ''.join(chr(0x10FFFF - ord(ch)) for ch in at(c)) if c['status'] == 'pending' else at(c)
-    return sorted(xs, key=lambda c: (rank.get(c['status'], 2), newest_first(c), c['id']))
+    # 清仓批次（AI 以前写的、判不出的旧第二版，派人重写）排在新交的后面：先保证新交的陈述有人复核
+    return sorted(xs, key=lambda c: (legacy(s, c), rank.get(c['status'], 2), newest_first(c), c['id']))
 
 
 def assign_duties(s, duties, user, issue, k=DUTY_BATCH):
@@ -845,24 +869,35 @@ def open_gate_reviews(s):
     return notes
 
 
-def review_due_forms(s, duties=None):
+def review_due_forms(s, duties=None, hold=True):
     """PR2：要审计台 AI 兜底审核的形式化：有待审命题交上来超过 REVIEW_FALLBACK_HOURS 小时还没冻结，
     没有派出去、还在租期里的复核（有人在写就不抢，否则他写好的第二版交不上、白做），
     且没有第二版，或第二版交上来也超过 REVIEW_FALLBACK_HOURS 小时（证不出等价、裁判判不出，不能一直卡着）。
-    最长等 REVIEW_FALLBACK_HOURS + DUTY_HOURS：过期的形式化不再派人（duty_pool），租期一到就轮到 AI。"""
+    最长等 REVIEW_FALLBACK_HOURS + DUTY_HOURS：过期的形式化不再派人（duty_pool），租期一到就轮到 AI。
+    AI 审核按整份形式化审：这份里还有人在写或刚交第二版时整份先不审（hold=False 返回不管这条、已经到时间的，
+    duty_pool 用它停止再派，免得一直有人在写、AI 永远轮不到）。"""
     due = pending_review_forms(s)
     if not PEER_FREEZE:
         return due
     if duties is None:
         duties = load_duties(s)
-    late = set()
+    late, busy = set(), set()
     for c in s['claims'].values():
-        sec = s['forms'].get(second_id(c['id']))
-        if (c['form'] in due and c['status'] == 'pending' and c['id'] not in duties
-                and _hours_since((s['forms'].get(c['form']) or {}).get('at')) >= REVIEW_FALLBACK_HOURS
+        if c['form'] not in due or c['status'] != 'pending':
+            continue
+        sec = s['forms'].get(second_id(c['id'])) or {}
+        blind = sec.get('second_of') == c['id']
+        fresh = blind and _hours_since(sec.get('at')) < REVIEW_FALLBACK_HOURS
+        if c['id'] in duties or fresh:
+            # 有人在写第二版、或刚交上第二版等证等价：AI 审核是按整份形式化审的，会把这份里的命题一起冻结，
+            # 所以这份形式化整份先不审（最多等一个租期 / REVIEW_FALLBACK_HOURS）
+            busy.add(c['form'])
+            continue
+        if (legacy(s, c) and not blind) or (   # 清仓批次（没人交第二版的）立刻审
+                _hours_since((s['forms'].get(c['form']) or {}).get('at')) >= REVIEW_FALLBACK_HOURS
                 and (not sec or _hours_since(sec.get('at')) >= REVIEW_FALLBACK_HOURS)):
             late.add(c['form'])
-    return late
+    return late - busy if hold else late
 
 
 def progress(issue, cid, text):
@@ -892,7 +927,7 @@ def add_ai_equiv(s, c, sid, e, write, last):
                               + (f'这条现在冻结（{c["status"]}）。' if froze else
                                  '这条的证明现在生效（算进「审完一篇」，是主定理的另加分）。' if c['status'] == 'proved'
                                  else '这条现在是 Lean 确认，接着自动定性、核对版本、重算反例。')))
-    elif last and PEER_SECOND and (s['forms'].get(sid) or {}).get('user', '').lower() != AI_USER:
+    elif last and PEER_SECOND and not legacy(s, c) and (s['forms'].get(sid) or {}).get('user', '').lower() != AI_USER:
         notes.append(progress((c.get('result') or {}).get('issue') or f['issue'], c['id'], f'不调模型的自动等价没证出 `{c["id"]}` 和第二版 `{b}` 等价。'
                               f'等第二版的作者或其他人交 `equiv {c["id"]} {b}`；{PEER_GRACE_HOURS} 小时内没人证出，'
                               '审计台 AI 会对照原文判是哪一版读错了。'))
@@ -933,7 +968,8 @@ def redo_unclear(s, write=False):
         issue = (c.get('result') or {}).get('issue') or s['forms'][c['form']].get('issue')
         redo_second(s, c, write)
         notes.append(progress(issue, c['id'], f'审计台 AI 写的第二版 `{sid}.claim_1` 和 `{c["id"]}` 一直证不出等价，两家模型对照原文也没有一致地指出是哪一版读错了。'
-                                             '已删掉第二版，' + ('会重新派给一位参与者盲写。' if PEER_SECOND else '之后的巡检会重新盲写一次。')))
+                                             '已删掉第二版，' + ('会重新派给一位参与者盲写。' if PEER_SECOND and not legacy(s, c)
+                                                               else '之后的巡检会重新盲写一次。')))
     return notes
 
 
@@ -961,7 +997,7 @@ def apply_differ(s, c, v, n, write):
         redo_second(s, c, write)
         notes.append(progress(issue, c['id'], f'第二版 `{b}` 和 `{c["id"]}` 一直证不出等价。两家模型分别对照原文，{why}'
                                              + (f'（{gist[:400]}）' if gist else '') + '。已删掉第二版，'
-                                             + ('会重新派给另一个人盲写。' if PEER_SECOND else '之后的巡检会重新盲写一次。')))
+                                             + ('会重新派给另一个人盲写。' if PEER_SECOND and not legacy(s, c) else '之后的巡检会重新盲写一次。')))
         return notes
     c['differ'] = dict(outcome=outcome, verdicts=vs, at=ci.now())
     if outcome == 'original' and c['status'] == 'pending':   # PR2：冻结前就发现原版读错了，退回给形式化者改
@@ -1607,7 +1643,7 @@ def revive_stale(s, limit=3):
     for c in active_sec:
         sid = second_id(c['id'])
         if sid not in forms:
-            if not PEER_SECOND:   # 交一份审一份：第二版由参与者交，不复活 AI 写第二版
+            if not PEER_SECOND or legacy(s, c):   # 交一份审一份：第二版由参与者交，不复活 AI 写第二版（清仓批次除外）
                 _revive_rec(c.get('ai_second'), 'second', allow_escalate=True)
         else:
             # equiv 只复活误扣满次数的临时/时长上限项；真实证不出的保留进 differ
@@ -1655,7 +1691,7 @@ def _ai_backlog(s):
     active_sec = active_second_claims(s)
     second = sum(
         1 for c in active_sec
-        if second_id(c['id']) not in forms and _ai_retryable(c.get('ai_second')) and not PEER_SECOND
+        if second_id(c['id']) not in forms and _ai_retryable(c.get('ai_second')) and (not PEER_SECOND or legacy(s, c))
     )
     equiv = sum(
         1 for c in active_sec
@@ -2107,7 +2143,7 @@ def credits(s, mult=lambda paper: 1):
 # minor Lean 确认的笔误或轻微问题（AUDIT_STANDARD：不计入问题总数）/ neutral 结束但没有结论。L3 人工核实才算真人看过，文案要注明。
 PROGRESS_STAGES = ['写成 Lean', '核对写法', '证明或找反例', '独立核对', '完成']
 PROGRESS_KINDS = {
-    'pending': (1, 'wait', '等另一位参与者照原文独立写一版、证出两版一致后冻结（24 小时没人接由 AI 审核）'),
+    'pending': (1, 'wait', '等另一位参与者照原文独立写一版、证出两版一致后冻结（24 小时没人接由 AI 审核；12-15 之前交的由 AI 直接审核）'),
     'disputed': (1, 'todo', '写法被判和原文不符（AI 审核或两版对不上时的裁判），要按意见改好重交'),
     'appealing': (1, 'wait', '申请了复审，等 AI 回复'),
     'frozen': (2, 'todo', '写法通过了，下一步：证明它成立，或找反例推翻它'),
@@ -2149,6 +2185,9 @@ OWNER_SAYS = {   # 命题「谁负责」的说明（progress.json 里只存代�
     'differ': '两版证不出等价，审计台 AI 对照原文判是哪一版读错',
     'auto_equiv': '审计台 AI 写的第二版，在试自动证明两版等价',
     'fallback': '24 小时没人复核，审计台 AI 兜底审核写法',
+    'held': '已到 AI 审核的时间，等这份形式化里正在写的复核交完再审',
+    'clear_review': '交一份审一份上线前交的（一次性清仓），审计台 AI 直接审核写法',
+    'clear_second': '交一份审一份上线前交的（一次性清仓），审计台 AI 盲写第二版、证明等价',
     'fix': '按意见改好重交，或申诉一次',
     'appeal': '申诉复审',
     'solve': '证明它成立，或找反例推翻它',
@@ -2165,17 +2204,20 @@ def claim_owner(s, c, duties, ctx=None):
     没人会处理的（旧版、裁判判完停住的）返回 None。和真实排程同一套条件：
     ctx = dict(active=active_second_claims 的编号, due=review_due_forms)，由 claim_owners 一次算好传进来。"""
     if ctx is None:
-        ctx = dict(active={x['id'] for x in active_second_claims(s)}, due=review_due_forms(s, duties))
+        ctx = dict(active={x['id'] for x in active_second_claims(s)}, due=review_due_forms(s, duties),
+                   overdue=review_due_forms(s, duties, hold=False))
     st, cid, author = c.get('status'), c['id'], c.get('user') or ''
     if st in (None, 'retired', 'second') or author.lower() == AI_USER or c['form'] in _superseded_cached(s):
         return None
     sec = s['forms'].get(second_id(cid)) or {}
     def review(waiting):
-        if cid not in ctx['active']:   # 排程不会派它（被新版覆盖、还带 disputed 的旧提交）：不说「等派人」
-            return None
-        d = duties.get(cid)
+        d = duties.get(cid)   # 先看派出去的复核（duty_valid 认的，含清仓前派出去的待审命题）
         if d:
             return d['user'], 'duty'
+        if cid not in ctx['active']:   # 排程不会派它（被新版覆盖、还带 disputed 的旧提交）：不说「等派人」
+            return None
+        if legacy(s, c) and sec.get('second_of') != cid:   # 清仓批次：不派人，AI 写第二版；AI 试满了就停住
+            return (AI_USER, 'clear_second') if _ai_retryable(c.get('ai_second')) else None
         if sec.get('second_of') == cid and not replaceable_second(s, c):
             if c.get('differ'):   # 裁判已经判完、停住了（原版读错不确认，或说不清等人看）
                 return None
@@ -2189,7 +2231,10 @@ def claim_owner(s, c, duties, ctx=None):
         return AI_USER, 'appeal'
     if st == 'pending':
         if c['form'] in ctx['due'] and not duties.get(cid):
-            return AI_USER, 'fallback'
+            return AI_USER, 'clear_review' if legacy(s, c) else 'fallback'
+        sec_c = s['forms'].get(second_id(cid)) or {}
+        if c['form'] in ctx.get('overdue', ()) and not duties.get(cid) and sec_c.get('second_of') != cid:
+            return AI_USER, 'held'   # 到时间了，不再派人；等同一份里正在写的复核交完
         return review('review')
     if st == 'disputed':
         return author, 'fix'
@@ -2210,7 +2255,8 @@ def claim_owner(s, c, duties, ctx=None):
 
 def claim_owners(s, duties):
     """data/owners.json：每条没走完的命题现在等谁。单独一份（几千条），命题页不用为它下载整份 progress.json。"""
-    ctx = dict(active={x['id'] for x in active_second_claims(s)}, due=review_due_forms(s, duties))
+    ctx = dict(active={x['id'] for x in active_second_claims(s)}, due=review_due_forms(s, duties),
+               overdue=review_due_forms(s, duties, hold=False))
     owners = {}
     for c in s.get('claims', {}).values():
         try:

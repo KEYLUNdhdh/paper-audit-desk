@@ -265,8 +265,9 @@ describe('peer freeze mode (冻结也交给复核)', () => {
         ...(withSecond ? { 'A1s1.claim_1': { id: 'A1s1.claim_1', form: 'A1s1', paper: '1', user: 'bob', status: 'second', equiv: [] } } : {}),
       },
     }) as unknown as LeanData
-    const review = (d: LeanData) => buildAiTodo(d, [], null, { now }).stages.find((s) => s.key === 'review')!
-    const second = (d: LeanData) => buildAiTodo(d, [], null, { now }).stages.find((s) => s.key === 'second')!
+    const cutoff = '2000-01-01T00:00:00Z'   // 清仓截止挪到很早：这里测的是交一份审一份
+    const review = (d: LeanData) => buildAiTodo(d, [], null, { now, cutoff }).stages.find((s) => s.key === 'review')!
+    const second = (d: LeanData) => buildAiTodo(d, [], null, { now, cutoff }).stages.find((s) => s.key === 'second')!
     expect(review(lean('2026-12-15T00:00:00Z', false)).items).toEqual([])
     expect(review(lean('2026-12-10T00:00:00Z', false)).items.map((i) => i.id)).toEqual(['A1'])
     expect(review(lean('2026-12-10T00:00:00Z', true)).items).toEqual([])
@@ -275,8 +276,30 @@ describe('peer freeze mode (冻结也交给复核)', () => {
     expect(second(lean('2026-12-15T00:00:00Z', true)).items.map((i) => i.id)).toEqual(['A1.claim_1'])
     // 派出去、还在租期里的复核：不兜底；租期过了才兜底（同 lean_desk.review_due_forms）
     const withDuty = (at: string) => buildAiTodo(lean('2026-12-10T00:00:00Z', false), [], null,
-      { now, duties: { 'A1.claim_1': { at } } }).stages.find((s) => s.key === 'review')!.items.map((i) => i.id)
+      { now, cutoff, duties: { 'A1.claim_1': { at } } }).stages.find((s) => s.key === 'review')!.items.map((i) => i.id)
     expect(withDuty('2026-12-15T02:00:00Z')).toEqual([])
     expect(withDuty('2026-12-14T02:00:00Z')).toEqual(['A1'])
+  })
+
+  it('clears the backlog: forms before the cutoff are reviewed at once and refuted claims get an AI second', () => {
+    const now = Date.parse('2026-12-15T12:00:00Z')
+    const lean = {
+      forms: {
+        A1: { id: 'A1', paper: '1', user: 'alice', at: '2026-12-15T06:00:00Z' },   // 截止前交：清仓
+        A2: { id: 'A2', paper: '2', user: 'carl', at: '2026-12-15T08:00:00Z' },    // 截止后交：交一份审一份
+      },
+      claims: {
+        'A1.claim_1': { id: 'A1.claim_1', form: 'A1', paper: '1', user: 'alice', status: 'pending', reviews: [], equiv: [] },
+        'A1.claim_2': { id: 'A1.claim_2', form: 'A1', paper: '1', user: 'alice', status: 'refuted', result: { issue: 1 }, reviews: [], equiv: [] },
+        'A2.claim_1': { id: 'A2.claim_1', form: 'A2', paper: '2', user: 'carl', status: 'pending', reviews: [], equiv: [] },
+        'A2.claim_2': { id: 'A2.claim_2', form: 'A2', paper: '2', user: 'carl', status: 'refuted', result: { issue: 2 }, reviews: [], equiv: [] },
+      },
+    } as unknown as LeanData
+    const m = (duties = {}) => buildAiTodo(lean, [], null, { now, duties })
+    const ids = (k: string, d = {}) => m(d).stages.find((s) => s.key === k)!.items.map((i) => i.id)
+    expect(ids('review')).toEqual(['A1'])                 // 不等 24 小时
+    expect(ids('review', { 'A1.claim_1': { at: '2026-12-15T10:00:00Z' } })).toEqual([])   // 清仓前派出去的复核还在写：整份先不审
+    expect(ids('second')).toEqual(['A1.claim_2'])         // AI 盲写第二版；A2 的等参与者
+    expect(ids('second', { 'A1.claim_2': { at: '2026-12-15T10:00:00Z' } })).toEqual([])   // 派出去还在租期里：AI 不抢
   })
 })
