@@ -92055,6 +92055,31 @@
    "version": "v1",
    "skipped": [],
    "second_of": "A3235.claim_34"
+  },
+  "A4012": {
+   "id": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "issue": 4012,
+   "at": "2026-12-15T11:21:05Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Appendix 4.1, intermediate indices on pp. 7–8",
+     "why": "第 7 页重标号后乘积仍上到旧 q，权重下标 i−1 没有给出等号右端。第 8 页 q₂ 块的划分域印成 Π_q，且此处没有绑定 q。照这些下标无法唯一指定求和对象。重标号后的分类总式和按 r 求和的结论已分别形式化。"
+    },
+    {
+     "label": "Appendix 4.1, intermediate r-way factor before the last display, p. 9",
+     "why": "写明 r≥3 且 R₁,…,Rᵣ 为 r 个块，却在印刷式中对 Π₂ 求和，末项仍写 q₂−1。无法从一个两块划分读取 r 个非空块并确定最后一个指数。全参数的 r 块恒等式见定理 1，分类贡献另用收缩树直接计数。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -735120,6 +735145,482 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A4012.claim_1": {
+   "id": "A4012.claim_1",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 1, (1), p. 1",
+   "original": "Given $m,p \\in \\mathbb{N}$ with $1\\leq p \\leq m$, and a collection $(x_{i})_{i=1}^{m}$ of (complex) numbers $x_{i} \\in \\mathbb{C}$, the following identity holds \\sum_{\\{I_{1},\\dots,I_{p}\\} \\in \\Pi_p(\\{1,\\dots,m\\})} \\prod_{j=1}^{p} \\left(\\sum_{i \\in I_{j}} x_i\\right)^{\\vert I_{j} \\vert -1} = {m-1 \\choose p-1} \\left(\\sum_{i=1}^{m} x_i \\right)^{m-p}, where the sum on the left-hand side is over the set $\\Pi_p(\\{1, \\dots,m\\})$ of all partitions $(I_{j})_{j=1}^{p}$ of $\\{1,\\dots,m\\}$ into $p$ non-empty subsets.",
+   "plain": "所有 m 个带复权的点和 1≤p≤m。parts 枚举恰有 p 个非空块的无序划分，每点属于且仅属于一个块。每块求权重之和的块大小减一次幂，所有块的乘积再对全部划分求和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_2": {
+   "id": "A4012.claim_2",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Equation (6), p. 5",
+   "original": "\\sum_{\\{I_{1},\\dots,I_{p-1}\\} \\in \\Pi_{p-1}(\\{1,\\dots,m\\})} \\prod_{j=1}^{p-1} \\left(\\sum_{i \\in I_{j}} x_i \\right)^{\\vert I_{j}\\vert - 1} \\\\ + \\sum_{l=1}^{p} \\sum_{\\{\\tilde{I}_{1},\\dots,\\tilde{I}_{p}\\} \\in \\Pi_p(\\{1,\\dots,m\\})} \\left(\\sum_{i \\in \\tilde{I}_{l}} x_i \\right)^{\\vert \\tilde{I}_{l}\\vert} \\prod_{\\substack{j=1 \\\\ j\\neq l}}^{p} \\left( \\sum_{i \\in \\tilde{I}_{j}} x_i \\right)^{\\vert \\tilde{I}_{j}\\vert - 1} = {m \\choose p-1} \\left(\\sum_{i=1}^{m} x_i \\right)^{m+1-p}",
+   "plain": "取出新变量的常数项。第一个和有 p−1 块。另一个和有 p 块并选出一个块 B，把它的幂次从 |B|−1 提到 |B|。包含 p=1 和 p=m+1 的端点。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_3": {
+   "id": "A4012.claim_3",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Equation (7), p. 5",
+   "original": "\\sum_{l=1}^p \\sum_{\\substack{\\{\\tilde{I}_{1},\\dots,\\tilde{I}_{p}\\} \\in \\Pi_p(\\{1,\\dots,m\\}) \\\\ \\vert\\tilde{I}_{l}\\vert \\geq n}} {\\vert \\tilde{I}_{l} \\vert \\choose n} \\left( \\sum_{i \\in \\tilde{I}_{l}} x_i \\right)^{\\vert \\tilde{I}_{l}\\vert - n} \\prod_{\\substack{j=1 \\\\ j\\neq l}}^{p} \\left( \\sum_{i \\in \\tilde{I}_{j}} x_i \\right)^{\\vert \\tilde{I}_{j}\\vert - 1} \\\\ = {m \\choose p-1} {m + 1 - p \\choose n} \\left(\\sum_{i=1}^{m} x_i \\right)^{m+1-p-n} for all $1 \\leq n \\leq m+1-p$.",
+   "plain": "任意 n 从 1 到 m+1−p。对 p 块划分和其中至少有 n 个点的一个块 B 求和，因子为二项式系数与块权和的 |B|−n 次幂。其他块沿用原幂次。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_4": {
+   "id": "A4012.claim_4",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Multinomial formula following (5), p. 4, printed p and n",
+   "original": "\\sum_{q=1}^{\\min(m-1,n)} \\sum_{\\{J_1,\\dots,J_q\\}\\in \\Pi_q(\\{1,\\dots,m-1\\})} \\sum_{(j_k)_{k=1}^{q} \\in \\mathbb{N}_{p,\\neq}^q}  \\prod_{k=1}^q x_{j_k}^{\\vert J_{k}\\vert } = \\left(\\sum_{j=1}^n x_j \\right)^{m-1}.",
+   "plain": "逐字保留左边互异指标的上限 p，右边与外层上限用 n。按上下文 1≤p≤n，取任意 n 个复数。m=2、p=1、n=2、两权均为 1 时，左右为 1、2。若两边下标统一为 n，另有全参数证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_5": {
+   "id": "A4012.claim_5",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2, (2), p. 2",
+   "original": "Given $m \\in \\mathbb{N}$, the number $N_{m}$ of distinct forests on a collection of sets of vertices $(V_{i})_{i=1}^{m}$  is given by N_{m} = \\vert V_{1}\\vert \\left(\\sum_{i=1}^{m} \\vert V_{i}\\vert\\right)^{m-2} \\prod_{i=2}^{m} \\left(2^{\\vert V_{i} \\vert}-1\\right).",
+   "plain": "m=k+1 个互不相交的带标号有限顶点集，以 none 为 V₁。Nm 数的是简单图本身。实际图无环，缩图为一棵树，每个子块与父块之间的边在父块端共用一个顶点。允许孤立点。用整数指数保留 m=1 的负幂，只排除该负幂的底数同时为零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_6": {
+   "id": "A4012.claim_6",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3, (3), p. 3",
+   "original": "Given $m, n \\in \\mathbb{N}$, let $(V_i)_{i=1}^m$ be a collection of sets of vertices and let $v_1,\\dots,v_n$ be $n$ additional single vertices. Define a quantity $Q_n(m)$ as follows. Every forest on $\\bigcup_{i=1}^m V_i \\cup\\bigcup_{j=1}^n \\{v_j\\}$ gives a contribution to $Q_n(m)$ defined by positive constants $a$ and $\\lambda$ such that every edge between two additional vertices $v_k$ and $v_l$ contributes a factor $a$ whereas all other edges contribute a factor $\\lambda$. Then Q_n(m) = \\vert V_1\\vert \\,\\lambda \\left(\\prod_{i=2}^m \\rho_i(\\lambda)\\right) (\\vert V\\vert  + n)^{m-1} (\\lambda \\vert V\\vert  + n a)^{n-1}, where $V := \\bigcup_{i=1}^m V_i$ and $\\rho_i(\\lambda) := (1+\\lambda)^{\\vert V_i\\vert }-1$, $i=1,\\dots,m$.",
+   "plain": "m=k+1 个原块和 n 个额外单点。graphQ 在每张符合定义的无向图上对无序边逐边乘权，两额外点间取 a，其余取 λ，再对图求和。两权是任意正实数，等式写入复数。含 n=0 且总大小为正的延拓。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_7": {
+   "id": "A4012.claim_7",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3, restricted forests, (4), p. 3",
+   "original": "For $m\\geq 2$ we define ${\\tilde Q}_n(m)$ to be the contribution of forests such that there is no edge between vertices of different sets $V_i$. We claim that {\\tilde Q}_n(m) = {\\tilde Q}_n(V_{1};\\dots; V_{m}) =\\lambda \\vert V_1\\vert \\left(\\prod_{i=2}^m \\rho_i(\\lambda)\\right) n^{m-1} (\\lambda  \\vert V\\vert  + n a)^{n-1}.",
+   "plain": "m=k+1≥2、n≥1，去掉原块之间有边的所有森林。对余图按式（3）权重求和。编码与图、选中的端点与实际边均有双射证明。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_8": {
+   "id": "A4012.claim_8",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3, expansion (5), p. 4",
+   "original": "{\\tilde Q}_n(m) &=& \\lambda \\vert V_1\\vert \\left(\\prod_{i=2}^m \\rho_i(\\lambda)\\right) \\sum_{q=1}^{m-1} \\sum_{\\{J_1,\\dots, J_{q}\\}\\in \\Pi_q(\\{2,\\dots,m\\})} \\sum_{p=q}^n \\sum_{\\{I_{1},\\dots, I_{p}\\} \\in \\Pi_p(\\{1,\\dots,n\\})} \\nonumber \\\\ && \\times \\sum_{(j_k)_{k=1}^{q} \\in \\mathbb{N}_{p,\\neq}^q} \\left(\\prod_{k=1}^q \\vert I_{j_k}\\vert ^{\\vert J_k\\vert }\\right) (\\lambda \\vert V\\vert)^{p-1}\\prod_{j=1}^p (a \\vert I_j\\vert )^{\\vert I_j\\vert -1}.",
+   "plain": "q 块划分非根原块，p 块划分额外点。互异有序指标写作从前一划分的块到后一划分的块的单射。取被选中块大小的相应幂，乘上树和连边的权重，对所有 q、p、两种划分与单射求和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_9": {
+   "id": "A4012.claim_9",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3, expansion at m=1, p. 3",
+   "original": "Q_n(1) &=& \\sum_{p=1}^n \\sum_{\\{I_1,\\dots, I_{p}\\} \\in \\Pi_p(\\{1,\\dots,n\\})} (\\lambda \\vert V_1\\vert )^p \\prod_{j=1}^p \\left(a\\vert I_j\\vert\\right)^{\\vert I_j\\vert -1} \\\\ &=& \\sum_{p=1}^n \\left(\\lambda \\vert V_1\\vert \\right)^p {n-1 \\choose p-1} (a n)^{n-p} = \\lambda \\vert V_1\\vert  (\\lambda \\vert V_1\\vert  + n a)^{n-1}.",
+   "plain": "仅一个原块时，每个额外树贡献 (a|I|)^(|I|−1)，连接原块的因子为 λ|V₁|。对所有 p 及无序树分块求和得到加权森林总和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_10": {
+   "id": "A4012.claim_10",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3, sum over q groups, p. 4",
+   "original": "Summing over the subdivisions $\\{J_k\\}_{k=1}^q$ yields \\sum_{\\{J_k\\}_{k=1}^q} Q_n(\\{J_k\\}_{k=1}^q) = \\lambda \\vert V_1\\vert  \\left(\\prod_{j=2}^m \\rho_j(\\lambda)\\right) {m-1 \\choose q-1} \\vert V\\vert ^{m-q} n^{q-1} (\\lambda \\vert V\\vert  + a n)^{n-1}.",
+   "plain": "原块相互连接形成恰好 q 个组的总权重。在缩树中删去额外点后，此条件等价于还剩 m−q 条原块间的边。按标记这些边的多项式取系数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_11": {
+   "id": "A4012.claim_11",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3, contribution of a fixed subdivision, p. 3",
+   "original": "Q_n(\\{J_k\\}_{k=1}^q) = \\lambda \\vert V_1\\vert  \\left(\\prod_{j=2}^m \\rho_{j}(\\lambda)\\right) \\left(\\prod_{k=1}^q \\vert V_{J_k}\\vert ^{\\vert J_k\\vert -1}\\right) n^{q-1} (\\lambda \\vert V\\vert  + a n)^{n-1}.",
+   "plain": "对所有原块的任意指定划分 P，要求仅用原块间连边生成的连通关系恰好以 P 为等价类。给出这一固定划分的森林总权重，并保留每个组的大小因子。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_12": {
+   "id": "A4012.claim_12",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Appendix 4.1, contribution of r groups, p. 9",
+   "original": "{\\tilde Q}_n^{(r)}(m) &=& \\lambda \\vert V_1\\vert \\left(\\prod_{i=2}^m \\rho_i(\\lambda)\\right) \\sum_{q=r}^{m-1} {q-1 \\choose r-1} \\sum_{\\{J_1,\\dots,J_{q}\\} \\in \\Pi_{q}(\\{2,\\dots,m\\})}  \\nonumber \\\\ && \\times (\\lambda \\vert V_m\\vert)^{r-1} \\sum_{p=q}^n \\sum_{\\{I_1,\\dots,I_p\\} \\in \\Pi_p(\\{1,\\dots,n\\})} \\sum_{(j_k)_{k=1}^{q} \\in \\mathbb{N}_{p,\\neq}^{q}} \\left(\\prod_{k=1}^{q} \\vert I_{j_k}\\vert ^{\\vert J'_k\\vert }\\right) \\nonumber \\\\ && \\times  \\left(\\lambda \\sum_{i=1}^{m-1} \\vert V_i \\vert\\right)^{q-r}(\\lambda \\vert V\\vert)^{p-q} \\prod_{j=1}^p (a \\vert I_j\\vert )^{\\vert I_j\\vert -1}.",
+   "plain": "按附录的收缩计数，t 表示最后一个原块。对重标号后的 q 个组 J 求和，J′ 指这些组。各组选不同的额外树，树选出与之相连的原块并且最终到根。指向 t 的活跃树数加一正好是 r，未被选中的树独立附着。r 从 1 到 m−1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_13": {
+   "id": "A4012.claim_13",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Appendix 4.1, summation over r, p. 9",
+   "original": "Finally, summing over $r=1,\\dots,m-1$ yields \\eqref{Qtilderesult}.",
+   "plain": "对分组贡献从 r=1 到 m−1 求和，所得值等于所有禁止原块互连的加权森林总和。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_14": {
+   "id": "A4012.claim_14",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Tree enumeration used in Theorem 3, p. 3",
+   "original": "We proceed by induction on $m$. For $m=1$, the contributions to $Q_n(1)$ are given by a number of separate trees, each connected to a vertex of $V_1$. The number of trees on a subset $I_j \\subset \\{1,\\dots,n\\}$ of the additional vertices is $\\vert I_j\\vert^{\\vert I_j\\vert -2}$, each contributing a factor $a^{\\vert I_j\\vert -1}$ since $\\vert I_j\\vert -1$ is the number of edges in the tree, and there is an additional factor $\\vert I_j\\vert $ due to the choice of vertex connecting to a point of $V_1$. Hence",
+   "plain": "在非空的 k+1 个带标号顶点上，计算所有无向树。给定一个根，沿最短路径指向根，得到双射。指数 k−1 是整数，单点树也计入。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_15": {
+   "id": "A4012.claim_15",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 2, expansion for the last set, p. 2",
+   "original": "The resulting expression for $N_{m+1}$ is \\vert V_{1}\\vert \\sum_{p=1}^m \\vert V_{m+1}\\vert^{p-1} \\sum_{\\{I_1,\\dots,I_p\\} \\in \\Pi_{p}(\\{1,\\dots,m\\})} \\prod_{r=1}^p \\left(\\left(\\sum_{i \\in I_{r}} \\vert V_{i} \\vert\\right)^{\\vert I_r\\vert-1} \\prod_{\\substack{i \\in I_r \\\\ i \\neq 1}}\\rho_i\\right)\\rho_{m+1}.",
+   "plain": "最后增加一个块，将此前的 k+1 块划成 p 个分支。额外根选择给出最后一块大小的 p−1 次幂，除 V₁ 外各原块都要乘非空子集数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_16": {
+   "id": "A4012.claim_16",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Appendix 4.1, (9), pp. 6–7",
+   "original": "{\\tilde Q}_n(2) = \\lambda \\vert V_1\\vert \\rho_2(\\lambda) \\sum_{p=1}^n \\sum_{\\{I_1,\\dots,I_p\\}\\in \\Pi_p(\\{1,\\dots,n\\})} \\sum_{j_1=1}^p \\vert I_{j_1}\\vert \\, (\\lambda \\vert V\\vert)^{p-1} \\prod_{j=1}^p (a \\vert I_j\\vert )^{\\vert I_j\\vert -1},",
+   "plain": "两个原块时，额外点的 p 个块中指定一块 I。内层求和中这块的大小为连接选择数，其他因子与（5）一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A4012.claim_17": {
+   "id": "A4012.claim_17",
+   "form": "A4012",
+   "paper": "1902.03470",
+   "user": "tianhao2316-beep",
+   "label": "Equation (8), p. 6",
+   "original": "\\sum_{k=1}^{m} \\frac{\\partial^{n-1}}{\\partial x_{k}^{n-1}} \\sum_{\\{I_{1},\\dots,I_{p}\\} \\in \\Pi_p (\\{1,\\dots,m\\})} \\prod_{j=1}^{p} \\left( \\sum_{i \\in I_{j}} x_i \\right)^{\\vert I_{j}\\vert-1} \\\\= \\sum_{j'=1}^{p} \\sum_{\\{I_{1},\\dots,I_{p}\\} \\in \\Pi_p(\\{1,\\dots,m\\})} \\prod_{\\substack{j=1 \\\\ j\\neq j'}}^{p} \\left(\\sum_{i \\in I_{j}} x_i\\right)^{\\vert I_{j}\\vert-1} \\sum_{k \\in I_{j'}} \\frac{\\partial^{n-1}}{\\partial x_{k}^{n-1}} \\left(\\sum_{i\\in I_{j'}} x_i \\right)^{\\vert I_{j'}\\vert -1}.",
+   "plain": "对 m 个复变量的每一个，把该变量加上独立形式变量 X，求 n−1 次形式导数后取 X=0。按被求导变量唯一所属的块分组。另证整个和等于式（7）左边的 n! 倍。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 4012,
+    "at": "2026-12-15T11:21:05Z",
+    "module": "Audit.A4012",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
