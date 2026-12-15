@@ -75316,12 +75316,18 @@
   "A1744s1": {
    "id": "A1744s1",
    "paper": "1909.08285",
-   "user": "desk-ai",
-   "issue": 1744,
-   "at": "2026-12-14T17:58:46Z",
+   "user": "tianhao2316-beep",
+   "issue": 3986,
+   "at": "2026-12-15T09:37:09Z",
    "version": "v1",
    "skipped": [],
-   "second_of": "A1744.claim_1"
+   "second_of": "A1744.claim_1",
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   }
   },
   "A3663s26": {
    "id": "A3663s26",
@@ -98557,38 +98563,6 @@
    "severity": "实质性",
    "ai_second": {
     "tries": 1
-   },
-   "second_redone": "2026-12-14T17:28:06Z",
-   "ai_equiv": {
-    "tries": 3,
-    "errors": [
-     "set_option 只允许 maxHeartbeats / maxRecDepth / synthInstance.* 加 in（第 5 行第 1 列：set_option maxHeartbeats 1000000）"
-    ]
-   },
-   "ai_differ": {
-    "tries": 1
-   },
-   "differ": {
-    "outcome": "unclear",
-    "verdicts": [
-     {
-      "equivalent": true,
-      "matches": "both",
-      "difference": "",
-      "why": "Both encode Fact 1 exactly: the graphs agree (same-prefix recursion plus the cross edges a·b^k ~ b·a^k, with S^1 = K_3), the endpoints range over jS^{k-1} and iS^{k-1} with i ≠ j, and the required vertices are i·j^k and j·i^k; the first's `canReach (k+1) (j::s) (i::t) (path.length-1) = false` says no walk with fewer than path.length edges exists, i.e. the walk is shortest, which is precisely what the second's `p.support.Nodup` + `p.length = dist u v` says (shortest walks are automatically paths, and Nodup walks of length dist are exactly the shortest paths).",
-      "provider": "strong",
-      "model": "qwen4-max"
-     },
-     {
-      "equivalent": true,
-      "matches": "both",
-      "difference": "none",
-      "why": "Both encode the paper with total length k+1 (resp. m+1): u in the j-copy, v in the i-copy, bridge vertices i j^k and j i^k, and a shortest path. The first's walk with no shorter walk is equivalent to the second's length = dist condition, and their adjacency recursions coincide.",
-      "provider": "free",
-      "model": "meta/muse-ember-1.1:free"
-     }
-    ],
-    "at": "2026-12-15T00:41:19Z"
    }
   },
   "A1745.claim_1": {
@@ -633147,20 +633121,6 @@
    "reports": [],
    "result": null
   },
-  "A1744s1.claim_1": {
-   "id": "A1744s1.claim_1",
-   "form": "A1744s1",
-   "paper": "1909.08285",
-   "user": "desk-ai",
-   "label": "Fact 1, PDF p. 3",
-   "original": "Let $i,j \\in [3]_0$ and $i \\not = j$. If $u \\in V({\\small  j}S^{k-1})$ and $v \\in V({\\small  i}S^{k-1})$, then every shortest $u,v$-path contains vertices $ij^{k-1}$ and $ji^{k-1}$.",
-   "plain": "",
-   "status": "second",
-   "reviews": [],
-   "equiv": [],
-   "reports": [],
-   "result": null
-  },
   "A3663s26.claim_1": {
    "id": "A3663s26.claim_1",
    "form": "A3663s26",
@@ -720884,6 +720844,20 @@
    "original": "p. 22 (8.28). $n\\ge0,\\ u,v\\in\\mathbb R,\\ H(x)=\\binom x{x/2},\\ T_k(u,v)=\\binom nk2^{-2k}\\binom{n+k}kH(v)H(2k+u)/\\binom{(2k+u+v)/2}{v/2}$. $\\sum_{k=0}^n(-1)^{n-k}T_k(u,v)=\\sum_{k=0}^n(-1)^kT_k(v,u)$.",
    "plain": "任意非负整数 n，交换实数 u、v 并将交错符号的指数从 n−k 换成 k，和不变。按 (2.1) 要求 u、v 和 (u+v)/2 均不属于负整数集。",
    "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A1744s1.claim_1": {
+   "id": "A1744s1.claim_1",
+   "form": "A1744s1",
+   "paper": "1909.08285",
+   "user": "tianhao2316-beep",
+   "label": "Fact 1, PDF p. 3",
+   "original": "",
+   "plain": "",
+   "status": "second",
    "reviews": [],
    "equiv": [],
    "reports": [],

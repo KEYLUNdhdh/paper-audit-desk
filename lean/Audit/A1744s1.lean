@@ -4,24 +4,23 @@ set_option autoImplicit false
 set_option maxHeartbeats 1000000
 namespace Audit.A1744s1
 
-def sRel : (m : ℕ) → (Fin m → Fin 3) → (Fin m → Fin 3) → Prop
-  | 0, _, _ => False
-  | (m + 1), u, v =>
-      (u 0 = v 0 ∧ sRel m (Fin.tail u) (Fin.tail v)) ∨
-        (∃ i j : Fin 3, i ≠ j ∧
-          u = Fin.cons i (fun _ : Fin m => j) ∧
-          v = Fin.cons j (fun _ : Fin m => i))
+abbrev TriWord := List (Fin 3)
 
-def serp (m : ℕ) : SimpleGraph (Fin m → Fin 3) :=
-  SimpleGraph.fromRel (sRel m)
+def triAdj : TriWord → TriWord → Prop
+  | a::s, b::t =>
+      (a = b ∧ triAdj s t) ∨
+      (a ≠ b ∧ s.length = t.length ∧ s = List.replicate s.length b ∧ t = List.replicate t.length a)
+  | _, _ => False
+
+def triPath (k : ℕ) (u v : TriWord) (l : List TriWord) : Prop :=
+  l.head? = some u ∧ l.getLast? = some v ∧ l.Nodup ∧
+  (∀ w ∈ l, w.length = k) ∧ l.IsChain triAdj
 
 def claim_1 : Prop :=
-  ∀ (m : ℕ) (i j : Fin 3), i ≠ j →
-    ∀ u v : Fin (m + 1) → Fin 3, u 0 = j → v 0 = i →
-      ∀ p : (serp (m + 1)).Walk u v,
-        p.support.Nodup →
-        p.length = (serp (m + 1)).dist u v →
-          Fin.cons i (fun _ : Fin m => j) ∈ p.support ∧
-            Fin.cons j (fun _ : Fin m => i) ∈ p.support
+  ∀ (r : ℕ) (i j : Fin 3), i ≠ j →
+    ∀ (s t : TriWord), s.length = r → t.length = r →
+    ∀ l : List TriWord, triPath (r+1) (j::s) (i::t) l →
+    (∀ p : List TriWord, triPath (r+1) (j::s) (i::t) p → l.length ≤ p.length) →
+      (i :: List.replicate r j) ∈ l ∧ (j :: List.replicate r i) ∈ l
 
 end Audit.A1744s1
