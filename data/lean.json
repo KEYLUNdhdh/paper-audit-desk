@@ -88826,6 +88826,27 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3894": {
+   "id": "A3894",
+   "paper": "math/0208004",
+   "user": "ff66ccff",
+   "issue": 3894,
+   "at": "2026-12-15T05:58:33Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Corollary (Rankin simplex and orthoplex bounds)",
+     "why": "不编号的段落推论。它的不等式部分可以写成矩阵形式（球面半径 n(m-n)/m 上的 N 点最小距离上界），但等号条件要定义 regular equatorial simplex 与 orthoplex 顶点集，Mathlib 没有 Rankin 球面码界，也没有这些配置的定义；本轮没写出忠实的完整命题。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -704697,6 +704718,77 @@
    "equiv": [],
    "reports": [],
    "result": null
+  },
+  "A3894.claim_1": {
+   "id": "A3894.claim_1",
+   "form": "A3894",
+   "paper": "math/0208004",
+   "user": "ff66ccff",
+   "label": "Theorem 1",
+   "original": "A plane $P \\in G (4,2)$ is represented by a pair $(\\ell,r) \\in S^2 \\times S^2$, with $(- \\ell , -r)$ representing the same $P$.",
+   "plain": "定理 1 的印刷版。读法：把 $\\mathbb H=\\mathbb R^4$ 当作 $G(4,2)$ 的底空间，$S^2$ 写成纯虚单位四元数（$q^2=-1$ 且 $\\|q\\|=1$）。给定 $(\\ell,r)$，对应平面取映射 $x\\mapsto -\\ell x r$ 的 $+1$ 特征子空间（论文里是固定 $P$、把 $P^\\perp$ 反号的 $SO(4)$ 元素 $\\alpha$）。命题包含三部分：(a) 这样得到的都是 2 维平面；(b) $G(4,2)$ 的每个 2 维平面都能这样表示（满射）；(c) $(-\\ell,-r)$ 与 $(\\ell,r)$ 表示同一平面。(c) 已单独作为 claim_3 证出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "open": "满射性 (b) 需要 SO(4) 与单位四元数对 (S^3×S^3)/{±1} 的二重覆盖，以及 α ∈ SO(4) 写成 x ↦ -ℓ x r 后 ℓ、r 为纯虚数的结论；Mathlib 没有这套旋转表示，(a) 的维数 2 还要算该线性映射的迹。"
+  },
+  "A3894.claim_2": {
+   "id": "A3894.claim_2",
+   "form": "A3894",
+   "paper": "math/0208004",
+   "user": "ff66ccff",
+   "label": "Theorem 2",
+   "original": "The representation of $n$-planes $P\\in G(m,n)$ by their projection matrices $\\bar{\\mathcal P}$ gives an isometric embedding of $G(m,n)$ into a sphere of radius $\\sqrt{n(m-n)/n}$ in $\\RR^D$, $D= {\\binom{m+1}{2}} -1$, with $d_c (P,Q) = \\frac{1}{\\sqrt{2}} \\| \\mathcal P - \\mathcal Q \\|$.",
+   "plain": "定理 2 的印刷版。读法：$G(m,n)$ 里的 $n$ 维平面用它的正交投影矩阵表示，即实 $m\\times m$ 对称幂等矩阵 $P$（$P^{\\mathsf T}=P$、$P^2=P$、$\\operatorname{tr}P=n$）；$\\mathcal P,\\mathcal Q$ 是两个平面的投影矩阵，$\\bar{\\mathcal P}=\\mathcal P-\\frac{n}{m}I_m$；$\\|M\\|$ 是 Frobenius 范数 $\\sqrt{\\sum_{i,j}M_{ij}^2}$。命题由三部分组成：表示的单射性、$d_c(P,Q)=\\frac1{\\sqrt2}\\|\\mathcal P-\\mathcal Q\\|$、球面半径（写成等价的 $\\|\\bar{\\mathcal P}\\|^2=n(m-n)/n$）。Lean 里 $d_c$ 用论文式 (32) 的等价刻画 $d_c^2=n-\\operatorname{tr}(\\mathcal P\\mathcal Q)=\\sum_i\\sin^2\\theta_i$（Mathlib 没有主角度 API）。$D=\\binom{m+1}{2}-1$ 是迹为零的对称矩阵空间的维数，没有单独写进命题。印刷的半径 $\\sqrt{n(m-n)/n}$ 与正文图 15 说明里的 $\\sqrt{n(m-n)/m}$ 矛盾，像笔误；按 as_printed 规则照印刷版写，并附反例 refute_claim_2（$m=2,n=1$ 时印刷版给半径 1，实际 $\\|\\bar{\\mathcal P}\\|^2=1/2$）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3894,
+    "at": "2026-12-15T05:58:33Z",
+    "module": "Audit.A3894",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3894.claim_3": {
+   "id": "A3894.claim_3",
+   "form": "A3894",
+   "paper": "math/0208004",
+   "user": "ff66ccff",
+   "label": "Theorem 1, the $(-\\ell,-r)$ identification",
+   "original": "with $(- \\ell , -r)$ representing the same $P$.",
+   "plain": "定理 1 的识别部分：对纯虚单位四元数 $\\ell,r$，$(-\\ell,-r)$ 与 $(\\ell,r)$ 给出同一个平面，即 $x\\mapsto -\\ell x r$ 与 $x\\mapsto -(-\\ell)x(-r)$ 有相同的 $+1$ 特征子空间。这里写成对任意四元数 $\\ell,r$（不强加纯虚单位条件）的等式，已证 prove_claim_3。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3894,
+    "at": "2026-12-15T05:58:33Z",
+    "module": "Audit.A3894",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
   }
  }
 }
