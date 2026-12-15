@@ -90717,7 +90717,7 @@
    "label": "Theorem 1.2",
    "original": "Let $q$ be a power of an odd prime $r$, and let $p_1,\\dots,p_s$ denote the distinct odd prime divisors of $q^2-1$. For any positive integer $n$ not divisible by $r$, the polynomial $X^n-1$ is $3$-sparse over $\\mathbb{F}_q$ if and only if $n=p_1^{e_1}\\cdots p_s^{e_s}$ for some nonnegative integers $e_1,\\dots,e_s$.",
    "plain": "3-sparse 展开为：X^n-1 的每个不可约因子在 Fq[X] 中的 support 大小为 2 或 3（binomial/trinomial；单项式因子不可能整除 X^n-1，常数项为 -1，故无歧义）。采用的读法：p_1,...,p_s 取 q^2-1 的全部不同素因子（含 2），不取定理字面 odd 一词。依据：摘要作 distinct prime divisors of q^2-1（无 odd）；第3节证明取 P 为 q^2-1 的素因子集；第4节 F3 例给出 n=2^k。字面 odd 版与 q=3,n=2 矛盾（X^2-1=(X-1)(X+1) 为 3-sparse，但 2 不是奇素数之幂）。右端等价写为：n 的任一素因子都整除 q^2-1（n=1 空真对应全部指数为 0）。有限域以抽象 [Field K][Fintype K] 且 Nat.card K = r^e（e>=1）量化。",
-   "status": "disputed",
+   "status": "retired",
    "reviews": [
     {
      "user": "zhangsan706",
@@ -90733,17 +90733,29 @@
      "user": "ff66ccff",
      "issue": 3732,
      "at": "2026-12-14T13:29:39Z",
-     "status": "open",
+     "status": "accepted",
      "agent": {
       "model": "unknown",
       "harness": "deepseek-harness",
       "harness_version": "unknown",
       "effort": "max"
+     },
+     "decided": {
+      "by": "desk-ai",
+      "at": "2026-12-15T07:01:26Z"
      }
     }
    ],
    "result": null,
-   "notified": "2026-12-10T15:04:28Z"
+   "notified": "2026-12-10T15:04:28Z",
+   "ai_misformal": {
+    "tries": 1
+   },
+   "retired": {
+    "by": "desk-ai",
+    "at": "2026-12-15T07:01:26Z",
+    "note": "Theorem 1.2 as printed says 'let p_1, \\dots, p_s denote the distinct odd prime divisors of q^2 - 1' and requires n to be a product of powers of those odd primes. The Lean condition allows every prime divisor ℓ of n with ℓ ∣ (card K)^2-1, with no oddness restriction, so in particular ℓ=2 is allowed. "
+   }
   },
   "A1634.claim_2": {
    "id": "A1634.claim_2",
@@ -91842,11 +91854,22 @@
     "reasons": [
      {
       "severity": "笔误",
-      "reason": "Lemma 2.2, equation (C), omits the standard matroid-polytope upper bounds \\(x_i\\le 1\\): for \\(S=\\{2,3\\}\\), its displayed right-hand side contains \\((2,0,0)\\), although every basis vector has first coordinate at most \\(1\\). Replacing the ambient \\(\\mathbb R_{\\ge0}^n\\) by \\([0,1]^n\\) gives the intended Schubert matroid polytope description, with the prefix inequalities retained. This is consistent with the paper’s subsequent use of these inequalities for Catalan matroid polytopes in equation (CC)."
+      "reason": "Lemma 2.2 (\\label{plty}, eq. (C)) writes the ambient region as x ∈ R^n_{≥0} with only Σx_i = k and Σ_{i≤s_j} x_i ≥ j, omitting the box bounds x_i ≤ 1 that every matroid polytope inherits from its 0/1 base vectors; the Lean refutation exploits exactly this, taking S = {2,3} ⊆ [3] (so SM_3(S) = U_{2,3}) and x = (2,0,0), which satisfies all printed constraints but lies outside conv{e_B}. Replacing R^n_{≥0} by [0,1]^n (equivalently adding x_i ≤ 1, which the paper's own general description (DE) already forces via rk({i}) ≤ 1) makes the statement the standard, correct facet description of Schubert matroid polytopes, and the authors clearly intend the bounded version — their 'well known' formula P(U_n) = {x ≥ 0 : Σx_i = n} and the union Proposition 3.1 are only true for the genuine (bounded) poly",
+      "provider": "strong",
+      "model": "qwen4-max"
      },
      {
-      "severity": "实质性",
-      "reason": "Lemma plty's description (C) omits necessary singleton-flacet inequalities $x_i\\le 1$; for example $2e_1$ satisfies the stated prefix inequalities for $S=\\{2,3\\}$ and for the Catalan case but is not in the Schubert matroid polytope, so the chain-of-cyclic-flats argument does not establish a corrected statement. The paper immediately uses this false description in (CC) and in the definition (pcnm) of $P(C_{n,m})$, then identifies $P(U_n)$ with $\\{x\\ge0:\\sum x_i=n\\}$ in Proposition (u2c) and uses these identifications in Lemma lm1 and the main indicator decomposition. Hence the later argument really depends on the false statement rather than on an isolated misprint."
+      "severity": "轻微",
+      "reason": "Lemma plty, equation (C), is false as stated: for S={2,3} in [3], (2,0,0) satisfies x≥0, sum=2 and the prefix inequalities, but violates x_1≤1 in P(SM_3(S)). It is used for the Catalan description (CC), shifted polytopes, Proposition (u2c), Lemma lm1 and the indicator decomposition proving Theorem 1.2. However, all applications concern Catalan/uniform matroid polytopes inside the hypersimplex, and adding 0≤x_i≤1 repairs those descriptions while leaving the cyclic-shift and block-product arguments unchanged, so the main theorem survives.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Lemma 2.2 (eq. (C)) omits the box bounds x_i ≤ 1, but the paper's own framework shows the bounded version is intended: P(M) is defined as conv of 0/1 basis vectors, and the general description (DE) quoted just before the lemma already forces x_i ≤ 1 via rk({i}) ≤ 1, so the corrected statement (ambient [0,1]^n) is the true, standard facet description of Schubert matroid polytopes. All downstream uses (the (CC)/(pcnm) descriptions, Proposition 3.1, Lemma 3.3 and the indicator decomposition behind Theorem 1.2) concern the genuine bounded polytopes and go through verbatim with the bounds restored, so the main theorem is untouched. The paper supports Reviewer A's reading: this is an omission/slipping of the ambient region (the same sloppiness appears in the 'well known' P(U_n) formula), not a f",
+      "provider": "peer",
+      "model": "glm-5.4",
+      "tiebreak": true
      }
     ],
     "version": {
@@ -91861,8 +91884,26 @@
     "fact": "",
     "at": "2026-12-11T21:45:46Z",
     "passed": true,
-    "publish_at": "2026-12-18T21:45:46Z"
-   }
+    "publish_at": "2026-12-18T21:45:46Z",
+    "two_level": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "笔误",
+       "reason": "Lemma 2.2, equation (C), omits the standard matroid-polytope upper bounds \\(x_i\\le 1\\): for \\(S=\\{2,3\\}\\), its displayed right-hand side contains \\((2,0,0)\\), although every basis vector has first coordinate at most \\(1\\). Replacing the ambient \\(\\mathbb R_{\\ge0}^n\\) by \\([0,1]^n\\) gives the intended Schubert matroid polytope description, with the prefix inequalities retained. This is consistent with the paper’s subsequent use of these inequalities for Catalan matroid polytopes in equation (CC)."
+      },
+      {
+       "severity": "实质性",
+       "reason": "Lemma plty's description (C) omits necessary singleton-flacet inequalities $x_i\\le 1$; for example $2e_1$ satisfies the stated prefix inequalities for $S=\\{2,3\\}$ and for the Catalan case but is not in the Schubert matroid polytope, so the chain-of-cyclic-flats argument does not establish a corrected statement. The paper immediately uses this false description in (CC) and in the definition (pcnm) of $P(C_{n,m})$, then identifies $P(U_n)$ with $\\{x\\ge0:\\sum x_i=n\\}$ in Proposition (u2c) and uses these identifications in Lemma lm1 and the main indicator decomposition. Hence the later argument really depends on the false statement rather than on an isolated misprint."
+      }
+     ]
+    },
+    "tiebreak": true,
+    "scale": 3,
+    "rejudged_at": "2026-12-15T07:01:26Z"
+   },
+   "split_tries": 1
   },
   "A1640.claim_5": {
    "id": "A1640.claim_5",
@@ -102531,7 +102572,7 @@
    "ai_hunt": {
     "tries": 1
    },
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -102539,6 +102580,40 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "Fact 1 (p. 4) assigns the k clique vertices of S_{k,n-k} degree n-k, overlooking the k-1 edges inside the initial clique (their true degree is n-1), and Fact 3(1) inherits this: with c=1 the correct value is (n-1)^k k^{n-k}, not (n-k)^k k^{n-k} — exactly the Lean counterexample k=2, n=3 (8 vs 2). This is a genuine computational error rather than a typographic slip, since the same wrong degree is used consistently in Fact 1 and in Fact 3(2) (whose exponent k(n-k) should be k(n-1)); it happens to be harmless only for k=1, where n-k=n-1. Fact 3 is merely an auxiliary evaluation of the extremal graphs: the main results, Theorems 2 and 3 (the bounds for ∏_{1,c} and ∏_2 on k-trees with S_{k,n-k} and P_n^k as the unique extremal graphs), are proved from Lemmas 1–3 and Facts 5–6 via local degree c",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "轻微",
+      "reason": "Under Definition 3 the k core vertices form a k-clique and are joined to all n-k leaves, so their degree is n-1, not n-k as claimed in Fact 1; hence Fact 3(1), e.g. k=2,n=3,c=1 giving 2 instead of the true product 8, is false for k>1. Fact 1/Fact 3 are never invoked in Lemmas 1-3 or in the proofs of Theorems 2 and 3, which identify S_{k,n-k} and P_n^k as extremals only via |S_1(T_n^k)| arguments. Thus the main theorems' inequalities and extremal characterisations are unaffected; only the closed-form value in Fact 3 is wrong.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "k=2, n=3, c=1\nS_{k,n-k} = S_{2,1} has edges [(0, 1), (2, 0), (2, 1)]\ndegrees d(v) = [2, 2, 2]\nactual Prod_{1,c} = prod d(v)^c = 8\nprinted Fact 3(1) RHS = (n-k)^(ck) * k^(c(n-k)) = 1^2 * 2^1 = 2\nactual == printed ? False\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\nfrom fractions import Fraction\nfrom math import prod\n\n# Paper definitions:\n# Definition 3: S_{k,n-k} starts from a k-clique {v_1,...,v_k} and an\n# independent set of n-k further vertices; each later vertex is adjacent\n# exactly to {v_1,...,v_k}.\n# Definition (1): Prod_{1,c}(G) = prod_v d(v)^c.\n# Fact 3(1) printed claim: Prod_{1,c}(S_{k,n-k}) = (n-k)^{ck} * k^{c(n-k)}.\n# Counterexample instance from the Lean refutation: k=2, n=3, c=1.\n\nk = 2\nn = 3\nc = 1\n\n# Vertices 0,1 are the initial 2-clique; vertex 2 is the added vertex.\n# Edges: clique edge (0,1), and vertex 2 adjacent to 0 and 1 only.\nedges = [(0, 1), (2, 0), (2, 1)]\n\ndef degree(v):\n    return sum(1 for a, b in edges if a == v or b == v)\n\ndegrees = [degree(v) for v in range(n)]\n\n# Actual value exactly, using integers/Fractions.\nactual = prod(Fraction(d) ** c for d in degrees)\n\n# Printed Fact 3(1) right-hand side for c=1.\nprinted = Fraction(n - k) ** (c * k) * Fraction(k) ** (c * (n - k))\n\nprint(f\"k={k}, n={n}, c={c}\")\nprint(f\"S_{{k,n-k}} = S_{{{k},{n-k}}} has edges {edges}\")\nprint(f\"degrees d(v) = {degrees}\")\nprint(f\"actual Prod_{{1,c}} = prod d(v)^c = {actual}\")\nprint(f\"printed Fact 3(1) RHS = (n-k)^(ck) * k^(c(n-k)) = \"\n      f\"{n-k}^{c*k} * {k}^{c*(n-k)} = {printed}\")\nprint(f\"actual == printed ? {actual == printed}\")\n\nif actual != printed:\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T07:01:26Z",
+    "passed": true,
+    "publish_at": "2026-12-15T07:01:26Z"
    }
   },
   "A1892.claim_3": {
@@ -117615,22 +117690,26 @@
     }
    },
    "frozen_at": "2026-12-12T08:29:20Z",
-   "severity": "笔误",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
    "judge_tries": 2,
    "judge": {
-    "severity": "笔误",
-    "agree": false,
+    "severity": "轻微",
+    "agree": true,
     "reasons": [
      {
-      "severity": "实质性",
-      "reason": "The second identity in Theorem 2.1 fails already at n=0: its left-hand side is b_{0,λ}^{(r)}(x)=1, whereas its right-hand side is 2^r, as the Lean refutation confirms. This reflects a substantive error in the derivation of (19), where the r-th power of the generating function is incorrectly expanded using the ordinary type 2 Bernoulli polynomials B_k^*, rather than a higher-order generating function. The defect is therefore not merely an isolated symbol or index slip; the stated identity and its intended proof are mathematically invalid."
+      "severity": "轻微",
+      "reason": "The refuted statement is the second identity of Theorem 2.1 (eq. (21), from (19)–(20)): in (19) the authors treat (λt/(e^{λt}-e^{-λt}))^r e^{(2x-λr)t} as the order-one generating function of B*_k(2x/λ-r), so the printed identity already fails at n=0, r=2 (LHS 1, RHS 2^{r-1}=2) and needs order-r type 2 Bernoulli polynomials, i.e. it is a genuine error, not a typo. However, the first assertion of Theorem 2.1, b*_{n,λ}(x)=b^{(1)}_{n,λ}(x)+b^{(1)}_{n,λ}(x-1) from (23), is correct, and it is that relation plus Theorem 2.2 (b^{*(k)} with S_{2,λ}) and Theorem 2.3 that the abstract advertises as the paper's contributions; Theorems 2.3, 2.4 and (25) are verified in the Lean file (claim_3, claim_4, claim_5) and none of them uses (21). The false identity is thus a supplementary result about the older",
+      "provider": "strong",
+      "model": "qwen4-max"
      },
      {
-      "severity": "笔误",
-      "reason": "In (19), the authors expand $\\left(\\frac{\\lambda t}{e^{\\lambda t}-e^{-\\lambda t}}\\right)^r e^{(2x-\\lambda r)t}$ as the power-one generating series for $B_k^*\\left(\\frac{2x}{\\lambda}-r\\right)$ from (1), which is valid for $r=1$ but not general $r$; with that restriction, (21) and the decomposition (23) are correct. The false general-$r$ form of (21) is not used later: (25) follows from (22) and (24), while Theorems 2.2--2.4 are derived independently in (27)--(34). Thus the error is a missing restriction $r=1$, not a substantive dependence."
+      "severity": "轻微",
+      "reason": "Theorem 2.1's first identity from (23), b*_{n,lambda}(x)=b^{(1)}_{n,lambda}(x)+b^{(1)}_{n,lambda}(x-1), is correct, but its 'Moreover' identity (21) is false for r>1: in (19) the factor (lambda t/(e^{lambda t}-e^{-lambda t}))^r is incorrectly expanded using order-one B_k^* instead of order-r type 2 Bernoulli polynomials, giving a counterexample already at r=2,n=0. No later result uses (21) or Theorem 2.1: Theorems 2.2-2.4 are derived independently from (24)-(34), so the abstract's main relations in Theorems 2.1 (first part), 2.2 and 2.3 survive; restricting to r=1 or inserting the order-r functions repairs the side identity.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
      }
     ],
     "version": {
@@ -117645,10 +117724,26 @@
     "fact": "",
     "at": "2026-12-12T08:43:54Z",
     "passed": true,
-    "publish_at": "2026-12-19T08:43:54Z"
+    "publish_at": "2026-12-19T08:43:54Z",
+    "two_level": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "实质性",
+       "reason": "The second identity in Theorem 2.1 fails already at n=0: its left-hand side is b_{0,λ}^{(r)}(x)=1, whereas its right-hand side is 2^r, as the Lean refutation confirms. This reflects a substantive error in the derivation of (19), where the r-th power of the generating function is incorrectly expanded using the ordinary type 2 Bernoulli polynomials B_k^*, rather than a higher-order generating function. The defect is therefore not merely an isolated symbol or index slip; the stated identity and its intended proof are mathematically invalid."
+      },
+      {
+       "severity": "笔误",
+       "reason": "In (19), the authors expand $\\left(\\frac{\\lambda t}{e^{\\lambda t}-e^{-\\lambda t}}\\right)^r e^{(2x-\\lambda r)t}$ as the power-one generating series for $B_k^*\\left(\\frac{2x}{\\lambda}-r\\right)$ from (1), which is valid for $r=1$ but not general $r$; with that restriction, (21) and the decomposition (23) are correct. The false general-$r$ form of (21) is not used later: (25) follows from (22) and (24), while Theorems 2.2--2.4 are derived independently in (27)--(34). Thus the error is a missing restriction $r=1$, not a substantive dependence."
+      }
+     ]
+    },
+    "tiebreak": false,
+    "scale": 3,
+    "rejudged_at": "2026-12-15T07:01:26Z"
    },
-   "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
+   "split_tries": 1
   },
   "A2492.claim_2": {
    "id": "A2492.claim_2",
@@ -174020,12 +174115,17 @@
      "user": "Zinczinc67",
      "issue": 3875,
      "at": "2026-12-15T05:08:52Z",
-     "status": "open",
+     "status": "rejected",
      "agent": {
       "model": "unknown",
       "harness": "unknown",
       "harness_version": "unknown",
       "effort": "unknown"
+     },
+     "decided": {
+      "by": "desk-ai",
+      "at": "2026-12-15T07:01:26Z",
+      "note": "The paper states: 'A unit is strongly nil-clean if and only if it is unipotent.' It defines strongly nil-clean by a sum of an idempotent and a nilpotent that commute, and unipotent as 1+n for nilpotent n. The Lean quantifiers, IsUnit hypothesis, definitions, and biconditional match exactly."
      }
     }
    ],
@@ -174097,6 +174197,9 @@
      }
     ],
     "at": "2026-12-15T03:39:01Z"
+   },
+   "ai_misformal": {
+    "tries": 1
    }
   },
   "A2729.claim_1": {
@@ -515521,7 +515624,7 @@
    "label": "Theorem 1.6",
    "original": "Assume p ≤ m and let F be a p by m matrix whose entries are i.i.d. Gaussian with mean zero and variance 1/p. Then the condition of Theorem 1.4 holds with overwhelming probability provided r = S/m is small enough so that r < r*(p,m), where r* is given in Section 3.5 (overwhelming probability = probability decaying exponentially in m).",
    "plain": "沿用 claim_7 的 gaussEntries（p×m 独立 N(0,1/p)）与 gaussMap。阈值 r<r*(p,m) 按第 3.5 节判据 ρ_{p/m}(r)<1（gaussRho，含 gaussDeviation=√(m/p)(√x+√(2H(x)))）。Theorem 1.4 条件写成存在 d,b,a' 使 Delta F S d、Theta F S S b、Theta F S (2S) a' 且 d+b+a'<1。指数衰减写成：存在统一常数 c>0（量词在最外层，对所有 m,p,S 一致），失效概率 ≤ exp(−c·m)。全部量词按印刷版：∀ m p S，1≤p≤m、1≤S、3S≤m。",
-   "status": "refuted",
+   "status": "retired",
    "reviews": [
     {
      "user": "desk-ai",
@@ -515538,12 +515641,16 @@
      "user": "Zinczinc67",
      "issue": 3877,
      "at": "2026-12-15T05:09:17Z",
-     "status": "open",
+     "status": "accepted",
      "agent": {
       "model": "unknown",
       "harness": "unknown",
       "harness_version": "unknown",
       "effort": "unknown"
+     },
+     "decided": {
+      "by": "desk-ai",
+      "at": "2026-12-15T07:01:26Z"
      }
     }
    ],
@@ -515601,6 +515708,14 @@
      }
     ],
     "at": "2026-12-14T17:58:46Z"
+   },
+   "ai_misformal": {
+    "tries": 1
+   },
+   "retired": {
+    "by": "desk-ai",
+    "at": "2026-12-15T07:01:26Z",
+    "note": "The paper states: 'Then the condition of Theorem recover-better holds with overwhelming probability provided that r=S/m is small enough so that r<r^*(p,m)... (By \"with overwhelming probability,\" we mean with probability decaying exponentially in m.)' Lean instead asserts one uniform c>0 for all m,p,"
    }
   },
   "A3573.claim_10": {
@@ -584659,7 +584774,7 @@
     }
    },
    "frozen_at": "2026-12-14T12:04:30Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
    },
@@ -584667,6 +584782,47 @@
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": false,
+    "tiebreak": true,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "Theorem 24 (thm:support-nec, Section 6.2) asserts that an eliminated set I satisfies |Γ_J(I')| > |I'| for *every* I' ⊆ I, which is vacuously false at I' = ∅ since |Γ_J(∅)| = 0; the Lean refutation (empty_strict / refute_claim_25, and the same defect in the printed form of the support description, refute_claim_31) exploits exactly this degenerate case. Restricting the quantifier to nonempty I' — as the paper's own proof already does when it speaks of 'every non-empty subset I'' ⊊ I'' — repairs it, and Lean verifies the repaired statement and all of its downstream uses (eliminations_strict, Corollary |I| ≤ |J|-1 via eliminated_lt, thm:gpc via degree_lower, support_description). Theorem 24 is a side result in the erasure-correction section, so the main theorem (Theorem 5, the redundancy bound",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "笔误",
+      "reason": "Theorem 24 (thm:support-nec) as printed asserts |Gamma_J(I')|>|I'| for every I' subseteq I, impossible for I'=empty, but its proof explicitly proves the claim for every non-empty subset via a minimal tight I', and the corollary and later uses need only that nonempty version. With that missing non-empty restriction restored, the intended statement is true and is what the authors prove. Theorem 5, the lower bound n-k >= ceil(k/r)+d-2, is proved earlier from Fact Dist and does not depend on Theorem 24, so the main theorem is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     },
+     {
+      "severity": "笔误",
+      "reason": "The printed Theorem 24 (thm:support-nec) quantifies over every I' ⊆ I, which fails at I' = ∅, but the paper's own proof immediately works with the intended statement: it constructs a set I' satisfying |Γ_J(I')| = |I'| and proves |Γ_J(I'')| > |I''| 'for every non-empty subset I'' ⊊ I''', and even argues |Γ_J(i)| ≥ 2 for i ∈ I — exactly the non-empty version the Lean verifies (eliminations_strict). All later uses (Corollary cor:lb |I| ≤ |J|-1, Theorem thm:gpc) need only that non-empty form, and the main theorem (Theorem 5, the redundancy bound n-k ≥ ⌈k/r⌉ + d-2) is proved in Section 3 independently of Section 6.2. This supports Reviewer B's reading: the intended statement is true and the printed text differs only by the dropped 'non-empty' restriction, so the milder level applies; Reviewer A",
+      "provider": "peer",
+      "model": "glm-5.4",
+      "tiebreak": true
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "field=F2 k=1 h=2 C_0=C_1=(1)\nGamma(0)=[0] Gamma(1)=[0]\ngeneral_position_checked=True\nmu=(1,1) J=[0, 1] c=sum_j mu_j c_j=[0] Supp(c)=[]\nunion_Gamma(J)=[0] I=union-Supp(c)=[0]\nI is eliminated by this combination (all mu_j != 0).\nI'=[]: |Gamma_J(I')|=0 |I'|=0 required |Gamma_J(I')|>|I'| is False\nI'=[0]: |Gamma_J(I')|=2 |I'|=1 required |Gamma_J(I')|>|I'| is True\nThe eliminated set I does not satisfy the printed strict inequality\nfor all subsets (already I'=emptyset gives 0>0, false),\nalthough the vectors are in general position.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\nfrom itertools import combinations\n\ndef powerset(s):\n    s = list(s)\n    out = []\n    for r in range(len(s) + 1):\n        for c in combinations(s, r):\n            out.append(set(c))\n    return out\n\n# Field F2, k = 1 coordinate, h = 2 parity vectors.\n# c_0 = c_1 = (1) in F_2^1.  Supports: Gamma(0)=Gamma(1)={0}.\nk = 1\nh = 2\nC = {0: [1], 1: [1]}  # C[j][i] in F2\ncoords = {0}\nparities = {0, 1}\n\ndef add2(a, b):\n    return (a + b) % 2\n\ndef support(vec):\n    return {i for i, x in enumerate(vec) if x % 2 != 0}\n\nGamma = {j: support(C[j]) for j in parities}\n\n# General position (paper definition): whenever coordinate set I and\n# parity set J have a perfect matching in the support graph\n# (|I|=|J| and a bijection matched through nonzero entries),\n# the submatrix C_{I,J} must be invertible.\n# Here k=1, so the only possible matched square submatrices are 1x1 [1].\ndef has_perfect_matching(I, J):\n    if len(I) != len(J):\n        return False\n    # brute force bijections via permutations\n    from itertools import permutations\n    I = list(I); J = list(J)\n    for perm in permutations(J):\n        if all(I[t] in Gamma[perm[t]] for t in range(len(I))):\n            return True\n    return False\n\ngp_ok = True\nfor I in powerset(coords):\n    for J in powerset(parities):\n        if has_perfect_matching(I, J):\n            # determinant of the (matched) submatrix; size is 0 or 1 here\n            if len(I) == 0:\n                det = 1\n            elif len(I) == 1:\n                i = next(iter(I)); j = next(iter(J))\n                det = C[j][i] % 2\n            else:\n                det = 1\n            if det == 0:\n                gp_ok = False\n\n# Elimination instance from the Lean refutation:\n# mu = (1,1), both nonzero; J = {0,1}; c = sum_j mu_j c_j over F2.\nmu = {0: 1, 1: 1}\nJ = {j for j in parities if mu[j] % 2 != 0}\nc = [0] * k\nfor j in J:\n    for i in range(k):\n        c[i] = add2(c[i], mu[j] * C[j][i] % 2)\n\nunion_gamma = set()\nfor j in J:\n    union_gamma |= Gamma[j]\nI_elim = union_gamma - support(c)\n\nprint(f\"field=F2 k={k} h={h} C_0=C_1=(1)\")\nprint(f\"Gamma(0)={sorted(Gamma[0])} Gamma(1)={sorted(Gamma[1])}\")\nprint(f\"general_position_checked={gp_ok}\")\nprint(f\"mu=(1,1) J={sorted(J)} c=sum_j mu_j c_j={c} Supp(c)={sorted(support(c))}\")\nprint(f\"union_Gamma(J)={sorted(union_gamma)} I=union-Supp(c)={sorted(I_elim)}\")\nprint(\"I is eliminated by this combination (all mu_j != 0).\")\n\n# Printed Theorem 24 condition: |Gamma_J(I')| > |I'| for every I' subseteq I,\n# where Gamma_J(I') = {j in J : exists i in I' with i in Gamma(j)}.\ndef Gamma_J(Iprime):\n    return {j for j in J if Gamma[j] & Iprime}\n\nall_hold = True\nfor Iprime in powerset(I_elim):\n    lhs = len(Gamma_J(Iprime))\n    rhs = len(Iprime)\n    holds = lhs > rhs\n    all_hold = all_hold and holds\n    print(f\"I'={sorted(Iprime)}: |Gamma_J(I')|={lhs} |I'|={rhs} \"\n          f\"required |Gamma_J(I')|>|I'| is {holds}\")\n\nif gp_ok and not all_hold:\n    print(\"The eliminated set I does not satisfy the printed strict inequality\")\n    print(\"for all subsets (already I'=emptyset gives 0>0, false),\")\n    print(\"although the vectors are in general position.\")\n    print(\"CONFIRMED\")\nelse:\n    print(\"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T07:01:26Z",
+    "passed": true,
+    "publish_at": "2026-12-15T07:01:26Z"
    }
   },
   "A3680.claim_26": {
