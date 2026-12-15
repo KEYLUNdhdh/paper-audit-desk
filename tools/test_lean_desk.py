@@ -132,8 +132,12 @@ class Flow(FlowBase):
         f = ci.load('findings.json', [])
         self.assertEqual([(x['paper'], x.get('source'), x.get('ref'), x.get('issue')) for x in f],
                          [('2501.00001', 'desk', 'A10.claim_2', 15), ('2401.00009', 'ai4math', None, None)])
+        # 先记基础档：自动关卡还没定性，按笔误那档 5（/checked 之前）；审核、第二版、等价是审计台 AI 做的，不计分
+        s = lean_desk.state()
+        s['claims']['A10.claim_2'].pop('checked')
+        self.assertEqual(sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(s)), [('alice', 'problem_misprint', 5)])
+        # 维护者 /checked 过（或自动关卡判实质性且通过）：补到「找到问题」30（另一条没证，不算审完）
         got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(lean_desk.state()))
-        # 找到错 30；审核、第二版、等价是审计台 AI 做的，不计分（另一条没证，不算审完）
         self.assertEqual(got, [('alice', 'problem', 30)])
         board = {b['user']: b for b in ci.load('leaderboard.json', [])}
         self.assertEqual(board['alice']['lean_points'], 30)
@@ -158,6 +162,7 @@ class Flow(FlowBase):
                                             original='', plain='', status='second', reviews=[], reports=[], result=None,
                                             equiv=[dict(other='A10.claim_2', user=lean_desk.AI_USER, issue=10)])
         s['claims']['A10.claim_2']['equiv'].append(dict(other='A10s2.claim_1', user=lean_desk.AI_USER, issue=10))
+        s['claims']['A10.claim_2']['judge'] = dict(severity='实质性', passed=True, scale=3)   # 自动关卡判实质性并通过
         ci.save(lean_desk.STATE, s)
         got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(lean_desk.state()))
         # 主定理 30 分和抓错 30 分：接力者 bob 拿 80%（24），原形式化者 alice 拿 20%（6）；全篇覆盖 20 分归 alice
@@ -183,6 +188,7 @@ class Flow(FlowBase):
                                             original='', plain='', status='second', reviews=[], reports=[], result=None,
                                             equiv=[dict(other='A10.claim_2', user=lean_desk.AI_USER, issue=10)])
         s['claims']['A10.claim_2']['equiv'].append(dict(other='A10s2.claim_1', user=lean_desk.AI_USER, issue=10))
+        s['claims']['A10.claim_2']['judge'] = dict(severity='实质性', passed=True, scale=3)   # 自动关卡判实质性并通过
         ci.save(lean_desk.STATE, s)
         got = sorted((r['user'], r['kind'], r['points']) for r in lean_desk.credits(lean_desk.state()))
         # 主定理 30 分和抓错 30 分：接力者 bob 拿 80%（24），原形式化者 alice 拿 20%（6）；全篇覆盖 20 分归 alice
@@ -392,6 +398,35 @@ class Flow(FlowBase):
     def test_form_metadata_is_required(self):
         bad = FORM.replace('"version": "v2", ', '')
         self.assertIn('version', self.act('formalise 2501.00001', bad, 'alice', 10))
+
+
+class ProblemPointsOnlyRise(unittest.TestCase):
+    """找到问题的分先记基础档、定性后只升不降：以前没定性就按实质性给 30，定性成笔误又扣回 5，分数会掉。"""
+
+    def points(self, **claim):
+        c = dict(id='A1.claim_1', form='A1', paper='2501.00001', user='alice', label='Lemma 2', status='refuted',
+                 reports=[], result=dict(user='alice', issue=5), **claim)
+        s = dict(forms={'A1': dict(id='A1', paper='2501.00001', user='alice', issue=1)}, claims={'A1.claim_1': c})
+        with mock.patch.object(lean_desk, 'confirmed', lambda c, s: True):
+            return sorted((r['kind'], r['points']) for r in lean_desk.credits(s, lambda p: 10))
+
+    def test_each_step_never_lowers_points(self):
+        steps = [
+            ('还没定性', {}),
+            ('关卡没过', dict(judge=dict(severity='实质性', passed=False))),
+            ('判为笔误', dict(severity='笔误', judge=dict(severity='笔误', passed=True))),
+            ('判为轻微', dict(severity='轻微', judge=dict(severity='轻微', passed=True))),
+        ]
+        for name, claim in steps:
+            with self.subTest(name):
+                self.assertEqual(self.points(**claim), [('problem_misprint', 50)])
+        sub = dict(severity='实质性', judge=dict(severity='实质性', passed=True, scale=3))
+        self.assertEqual(self.points(**sub), [('problem', 300)])
+        # 两档时代判的实质性还要按三档重判：判完之前不补到 30，免得重判成笔误又扣回
+        self.assertEqual(self.points(severity='实质性', judge=dict(severity='实质性', passed=True)), [('problem_misprint', 50)])
+        self.assertEqual(self.points(checked=dict(user='m')), [('problem', 300)])           # 维护者 /checked 过
+        self.assertEqual(self.points(severity='实质性', severity_by='maintainer'), [('problem', 300)])
+        self.assertEqual(self.points(severity='笔误', severity_by='maintainer', checked=dict(user='m')), [('problem_misprint', 50)])
 
 
 class Overview(unittest.TestCase):

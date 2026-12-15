@@ -57,7 +57,7 @@ describe('compositionFor', () => {
     expect(comp.parts.map((p) => p.kind)).toEqual(['problem', 'audit', 'main', 'problem_misprint'])
     expect(comp.parts[0]).toMatchObject({ label: '找到问题', unit: '篇', count: 1, points: 99 })
     expect(comp.parts[1]).toMatchObject({ label: '审完一篇', unit: '篇', count: 2, points: 40 })
-    expect(comp.parts[3]).toMatchObject({ label: '找到笔误或轻微问题', unit: '篇', count: 1, points: 5 })
+    expect(comp.parts[3]).toMatchObject({ label: '找到问题（基础分：笔误、轻微或待定性）', unit: '篇', count: 1, points: 5 })
     expect(comp.total).toBe(174)
     expect(comp.parts.reduce((sum, p) => sum + p.points, 0)).toBe(comp.total)
   })

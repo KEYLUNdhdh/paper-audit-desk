@@ -362,7 +362,7 @@ function ScoreRules() {
   return (
     <div className="max-w-2xl">
       <p className="text-base leading-7 text-dim">
-        按篇计分：每人每篇论文每项只算一次，报告形式化错误不再加分。「找到问题」在审计台 AI 独立写的那一版和你的命题对上时就记分，不用等公示。审核和再写一版都由审计台 AI 做，不计分。全部历史已按这套规则重算（2026-12-12）。
+        按篇计分：每人每篇论文每项只算一次，报告形式化错误不再加分。「找到问题」在审计台 AI 独立写的那一版和你的命题对上时先记 5 分基础分，自动关卡定性为实质性后补到 30 分；只升不降，不会先给高分再扣回。审核和再写一版都由审计台 AI 做，不计分。全部历史已按这套规则重算（2026-12-12）。
       </p>
       <table className="mt-5 w-full table-fixed border-collapse text-xs">
         <colgroup>
