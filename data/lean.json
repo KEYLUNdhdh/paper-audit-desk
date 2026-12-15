@@ -328740,17 +328740,17 @@
    "judge_tries": 1,
    "judge": {
     "severity": "笔误",
-    "agree": false,
+    "agree": true,
     "reasons": [
      {
-      "severity": "轻微",
-      "reason": "Lemma 5.3 (\\label{comp}, §5.1.3) asserts (1/C)H_class(φ) ≤ H(φ) ≤ C·H_class(φ) for all φ ∈ End E_Z, with H(φ)=max(1,‖φ‖_∞) and H_class(φ)=|φ|_∞; the Lean refutation takes φ=0, where H_class=0 but H=1, so the upper bound fails. This is a purely degenerate failure: for any nonzero integral φ one has |φ|_∞ ≥ 1, so equivalence of the norms ‖·‖_∞ and |·|_∞ (the paper's own justification) gives the stated two-sided bound, and the lemma is only ever applied to γ ∈ G(Z) (Corollary 5.7 / the Pila–Wilkie counting in §6), where the paper explicitly notes H(γ)=‖γ‖_∞ ≥ 1. Restricting to φ ≠ 0 (or to G(Z)) repairs it without touching any application, so Theorem 1.6 (the hyperbolic Ax–Lindemann–Weierstraß theorem) and the chain Theorems 1.4/1.5/1.7 are unaffected.",
+      "severity": "笔误",
+      "reason": "Lemma 5.3 (label `comp`, §5.1.3) compares H(φ)=max(1,‖φ‖_∞) with H_class, but the sentence just before it identifies H_class(φ)=|φ|_∞=max|φ_ij|, dropping the 'max(1,·)' that the classical multiplicative height carries; the Lean refutation only exploits φ=0, where |φ|_∞=0 while H(φ)=1. The authors' own definition of H_class in §6.1 (max of the usual multiplicative heights of the coordinates, so H_class(0)=1) and the fact that Lemma 5.3 is applied only to γ∈G(ZZ) (invertible integer matrices, where they explicitly note ‖γ‖_∞≥1 and |γ|_∞≥1) show the intended comparison is with max(1,|φ|_∞), which is true by norm equivalence exactly as their proof argues. Hence this is a missing max(1,·) slip in the printed identification of H_class, not a failure of the intended lemma; Corollary 5.6 (Pila–Wil",
       "provider": "strong",
       "model": "qwen4-max"
      },
      {
       "severity": "笔误",
-      "reason": "The counterexample φ=0 exposes an omitted max(1,·): the paper identifies the classical height with |φ|∞=max|φij|, whereas the classical multiplicative height used later in the Pila-Wilkie corollary is max(1,|φ|∞). With that intended definition, Lemma 5.3 follows from equivalence of norms for all φ. Its applications, e.g. Corollary PWadapte for γ∈G(Z) and large T in the proof of Theorem 1.6 (Theorem AL), are unaffected.",
+      "reason": "Lemma 5.3 (labelled comp) is printed with $H_{\\rm class}(\\varphi)=|\\varphi|_\\infty$, omitting the $\\max(1,\\cdot)$ in the authors' definition of $H$ and of classical height; thus it fails only at $\\varphi=0$, where $H=1$ but $|\\varphi|_\\infty=0$. The proof invokes equivalence of $\\|\\cdot\\|_\\infty$ and $|\\cdot|_\\infty$, which gives the stated inequality for the intended heights $\\max(1,\\|\\varphi\\|_\\infty)$ and $\\max(1,|\\varphi|_\\infty)$. With that correction the lemma is true and its use in Corollary PWadapte, hence Theorem 1.6, is unaffected.",
       "provider": "free",
       "model": "meta/muse-ember-1.1:free"
      }
@@ -328768,10 +328768,29 @@
     "fact": "按论文第5节引理5.3，在 E=ℤ、标准基和欧氏范数且 φ=0 时，上界右端 C·H_class(φ) 应为至少 1，实际是 0。",
     "at": "2026-12-14T05:55:30Z",
     "passed": true,
-    "publish_at": "2026-12-14T05:55:30Z"
+    "publish_at": "2026-12-14T05:55:30Z",
+    "milder_split": {
+     "severity": "笔误",
+     "agree": false,
+     "reasons": [
+      {
+       "severity": "轻微",
+       "reason": "Lemma 5.3 (\\label{comp}, §5.1.3) asserts (1/C)H_class(φ) ≤ H(φ) ≤ C·H_class(φ) for all φ ∈ End E_Z, with H(φ)=max(1,‖φ‖_∞) and H_class(φ)=|φ|_∞; the Lean refutation takes φ=0, where H_class=0 but H=1, so the upper bound fails. This is a purely degenerate failure: for any nonzero integral φ one has |φ|_∞ ≥ 1, so equivalence of the norms ‖·‖_∞ and |·|_∞ (the paper's own justification) gives the stated two-sided bound, and the lemma is only ever applied to γ ∈ G(Z) (Corollary 5.7 / the Pila–Wilkie counting in §6), where the paper explicitly notes H(γ)=‖γ‖_∞ ≥ 1. Restricting to φ ≠ 0 (or to G(Z)) repairs it without touching any application, so Theorem 1.6 (the hyperbolic Ax–Lindemann–Weierstraß theorem) and the chain Theorems 1.4/1.5/1.7 are unaffected.",
+       "provider": "strong",
+       "model": "qwen4-max"
+      },
+      {
+       "severity": "笔误",
+       "reason": "The counterexample φ=0 exposes an omitted max(1,·): the paper identifies the classical height with |φ|∞=max|φij|, whereas the classical multiplicative height used later in the Pila-Wilkie corollary is max(1,|φ|∞). With that intended definition, Lemma 5.3 follows from equivalence of norms for all φ. Its applications, e.g. Corollary PWadapte for γ∈G(Z) and large T in the proof of Theorem 1.6 (Theorem AL), are unaffected.",
+       "provider": "free",
+       "model": "meta/muse-ember-1.1:free"
+      }
+     ]
+    },
+    "tiebreak": false,
+    "rejudged_at": "2026-12-15T01:49:48Z"
    },
-   "split_tries": 0,
-   "rejudge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试：HTTP 429 peer: [{ \"error\": { \"code\": 429, \"message\": \"Your project has exceeded its monthly spending cap. Please go to AI Studio at https://aistudio.google.com/spend to manage your project spend cap. "
+   "split_tries": 1
   },
   "A3249.claim_1": {
    "id": "A3249.claim_1",
@@ -644726,13 +644745,47 @@
     "tries": 1
    },
    "frozen_at": "2026-12-14T21:14:23Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
    "ai_equiv": {
     "tries": 1,
     "errors": []
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "The refuted statement is the Section 5.1 claim accompanying the recursive formula for f_max(ρ;λ): 'This recursion terminates after a finite number of steps, since the support of ρ becomes strictly smaller at each step.' As printed this fails in the degenerate case δ(ρ)=Δ(ρ) (e.g. ρ = e_1, a regular degree distribution): both displayed branches apply and the update ρ − ρ_δ e_δ − (δ/Δ)ρ_δ e_Δ subtracts the same coordinate twice, producing a negative entry with unchanged support (Lean: singleton_peel, singleton_no_shrink, refute_claim_66). For distinct δ < Δ the Lean development proves exactly the intended behaviour (peel_distinct, peel_distinct_rev, legalPeel_shrinks, legalPeel_maximal), so treating the coincident-extremes case separately repairs the remark without changing what is claimed. ",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "轻微",
+      "reason": "Section 5.1's displayed f_max update claims the support strictly shrinks, but when rho is supported on one degree, delta=Delta, the two subtracted terms coincide and give -rho at that degree, so support does not shrink and the recursion as printed does not terminate. This is only the degenerate single-degree/coincident-extremes case; treating delta=Delta as the terminal case (equivalently requiring delta<Delta for the peeling step, as for the a<b exchange used nearby) repairs it. The recursion is in the Further Remarks degree-distribution corollary and is not used in the proof of Theorem 1.2, whose upper-bound argument in Sections 2-4 is unaffected.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v3",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Section 5.1 f_max recursion, rho = e_1 (rho_1=1)\ninitial rho: {1: Fraction(1, 1)}, support=[1], |support|=1\nstep 1: branch=first, delta=1, Delta=1, rho={1: Fraction(1, 1)} -> {1: Fraction(-1, 1)}, |support| 1 -> 1\nstep 2: branch=first, delta=1, Delta=1, rho={1: Fraction(-1, 1)} -> {1: Fraction(1, 1)}, |support| 1 -> 1\nstep 3: branch=first, delta=1, Delta=1, rho={1: Fraction(1, 1)} -> {1: Fraction(-1, 1)}, |support| 1 -> 1\nstep 4: branch=first, delta=1, Delta=1, rho={1: Fraction(-1, 1)} -> {1: Fraction(1, 1)}, |support| 1 -> 1\nstep 5: branch=first, delta=1, Delta=1, rho={1: Fraction(1, 1)} -> {1: Fraction(-1, 1)}, |support| 1 -> 1\nfirst update: expected rho_1 for support drop = 0, actual = -1\nfirst update: expected |support| < 1 (claimed strict decrease), actual |support| = 1, support=[1]\nBoth inequalities delta*rho_delta <= Delta*rho_Delta and Delta*rho_Delta <= delta*rho_delta hold as equalities (1<=1), and delta=Delta=1 causes the same coordinate to be subtracted twice: 1-1-1=-1. Iterating keeps delta=Delta=1 and subtracts 2 each time, so the recursion does not terminate and the support never shrinks.\nCONFIRMED\n",
+     "script": "from fractions import Fraction\n\ndef support(rho):\n    return {i for i, v in rho.items() if v != 0}\n\ndef delta_delta(rho):\n    s = sorted(support(rho))\n    if not s:\n        return (-1, -1)\n    return (s[0], s[-1])  # delta, Delta\n\ndef step(rho):\n    # Printed recursion for f_max, Section 5.1:\n    # if delta != -1 and delta*rho_delta <= Delta*rho_Delta:\n    #   rho -> rho - rho_delta e_delta - (delta/Delta) rho_delta e_Delta\n    # elif delta != -1 and Delta*rho_Delta <= delta*rho_delta:\n    #   rho -> rho - (Delta/delta) rho_delta e_delta - rho_Delta e_Delta\n    # Note: the delta=0 cases are not used here; delta=1 below.\n    delta, Delta = delta_delta(rho)\n    if delta == -1:\n        return dict(rho), \"base\"\n    rd = rho.get(delta, Fraction(0))\n    rD = rho.get(Delta, Fraction(0))\n    new = dict(rho)\n    if delta * rd <= Delta * rD:\n        # first displayed update\n        new[delta] = new.get(delta, Fraction(0)) - rd\n        new[Delta] = new.get(Delta, Fraction(0)) - Fraction(delta, Delta) * rd\n        return new, \"first\"\n    elif Delta * rD <= delta * rd:\n        new[delta] = new.get(delta, Fraction(0)) - Fraction(Delta, delta) * rD\n        new[Delta] = new.get(Delta, Fraction(0)) - rD\n        return new, \"second\"\n    return new, \"none\"\n\n# Counterexample instance from the Lean refutation:\n# rho = Finsupp.single 1 1, i.e. rho_1 = 1, all other rho_i = 0.\n# Then delta = Delta = 1, so both displayed updates apply and coincide.\nrho0 = {1: Fraction(1)}\nprint(\"Section 5.1 f_max recursion, rho = e_1 (rho_1=1)\")\nprint(f\"initial rho: {rho0}, support={sorted(support(rho0))}, |support|={len(support(rho0))}\")\n\nrho = dict(rho0)\nfor k in range(1, 6):\n    delta, Delta = delta_delta(rho)\n    before = len(support(rho))\n    rho_next, branch = step(rho)\n    after = len(support(rho_next))\n    print(f\"step {k}: branch={branch}, delta={delta}, Delta={Delta}, \"\n          f\"rho={dict(sorted(rho.items()))} -> {dict(sorted(rho_next.items()))}, \"\n          f\"|support| {before} -> {after}\")\n    rho = rho_next\n\n# Exact check of the first step, which already decides the claim.\nrho1, branch = step(rho0)\nexpected_support_size = 0   # claimed strictly smaller support, here from 1 to <1\nactual_support_size = len(support(rho1))\nexpected_rho1 = Fraction(0) # rho_1 - rho_1 - (1/1)*rho_1 would need to vanish for support to drop at index 1 if delta=Delta\nactual_rho1 = rho1.get(1, Fraction(0))\nprint(f\"first update: expected rho_1 for support drop = {expected_rho1}, actual = {actual_rho1}\")\nprint(f\"first update: expected |support| < 1 (claimed strict decrease), actual |support| = {actual_support_size}, support={sorted(support(rho1))}\")\nprint(\"Both inequalities delta*rho_delta <= Delta*rho_Delta and Delta*rho_Delta <= delta*rho_delta hold as equalities (1<=1), \"\n      \"and delta=Delta=1 causes the same coordinate to be subtracted twice: 1-1-1=-1. \"\n      \"Iterating keeps delta=Delta=1 and subtracts 2 each time, so the recursion does not terminate and the support never shrinks.\")\n\nconfirmed = (actual_support_size != expected_support_size or actual_rho1 != expected_rho1)\nprint(\"CONFIRMED\" if confirmed else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T01:49:48Z",
+    "passed": true,
+    "publish_at": "2026-12-15T01:49:48Z"
    }
   },
   "A3789.claim_67": {
@@ -671139,7 +671192,7 @@
     }
    },
    "frozen_at": "2026-12-14T23:04:39Z",
-   "severity": "实质性",
+   "severity": "轻微",
    "ai_second": {
     "tries": 1
    },
@@ -671147,8 +671200,40 @@
     "tries": 1,
     "errors": []
    },
-   "judge_tries": 0,
-   "judge_error": "缺少第二家独立模型渠道（前面的票用了 strong/qwen4-max、free/meta/muse-ember-1.1:free），留到下一轮重试"
+   "judge_tries": 1,
+   "judge": {
+    "severity": "轻微",
+    "agree": true,
+    "tiebreak": false,
+    "reasons": [
+     {
+      "severity": "轻微",
+      "reason": "In §11 the paper sets s_{ijkl}=a_{ij} when i=k and j=l (0 otherwise) and asserts \"Note that S is symmetric since a_{ij}=a_{ji}\"; this is genuinely false, not a typo — e.g. for A=J one has s_{0101}=1 but s_{1001}=0, so the array is only invariant under swapping the pairs (ij)↔(kl), and the same slip breaks the printed \"S Grammian iff A completely positive\" reading. The intended content survives, however: the associated quartic is still ∑_{i,j} a_{ij}x_i²x_j², and replacing the array by its symmetrization (same quartic form) keeps the nonnegativity ↔ copositivity equivalence intact, which is exactly what Theorem 11.5 (thm:nonneg) and the abstract's headline claim \"deciding nonnegative definiteness of a symmetric 4-tensor is NP-hard\" need; the Lean audit itself proves that equivalence (hlProv",
+      "provider": "strong",
+      "model": "qwen4-max"
+     },
+     {
+      "severity": "轻微",
+      "reason": "In §11 the tensor defined by s_ijkl=a_ij if i=k and j=l, else 0, is asserted to be symmetric because a_ij=a_ji, but e.g. for the symmetric all-ones matrix s_0101=1 while s_0011=0, so it is not fully symmetric and the stated Grammian equivalence fails as written. The abstract/table result, NP-hardness of deciding nonnegative definiteness of a symmetric 4-tensor (Theorem thm:nonneg), survives by fully symmetrising the tensor, which leaves S(x,x,x,x)=sum_ij a_ij x_i^2 x_j^2 unchanged and preserves the copositive reduction; the paper's other NP-hardness results do not use this construction. Thus the main contributions are unaffected, although the Grammian part needs a separate argument.",
+      "provider": "free",
+      "model": "meta/muse-ember-1.1:free"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v5",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "A is symmetric: True\nA = [['1', '1'], ['1', '1']]\ns_0101 = 1\ns_0011 = 0   (swap of middle two indices of (0,1,0,1))\ns_0101 == s_0011 ? False\nnumber of index tuples violating full symmetry: 6\nfirst violation: indices (0, 0, 1, 1) give 0, permuted (0, 1, 0, 1) gives 1\nB entries >= 0: True\nA is completely positive (witness B above): True\nS is fully symmetric: False\nPrinted claim 'S is symmetric' holds: False\nCONFIRMED\n",
+     "script": "from fractions import Fraction\nfrom itertools import permutations\n\n# Paper Sec. 11: for symmetric A=[a_ij], define the 4-tensor\n#   s_ijkl = a_ij if i=k and j=l, otherwise 0,\n# and assert that this 4-tensor is symmetric (fully symmetric\n# under permuting the four indices).\n\n# Counterexample instance from the Lean refutation:\n# n = 2, A = [[1,1],[1,1]] (symmetric).\nn = 2\nA = [[Fraction(1) for _ in range(n)] for _ in range(n)]\n\nprint(\"A is symmetric:\", all(A[i][j] == A[j][i] for i in range(n) for j in range(n)))\nprint(\"A =\", [[str(A[i][j]) for j in range(n)] for i in range(n)])\n\ndef s(i, j, k, l):\n    \"\"\"s_ijkl as defined in the paper, exact rational arithmetic.\"\"\"\n    return A[i][j] if (i == k and j == l) else Fraction(0)\n\n# The specific swapped pair used in the refutation:\n# (i,j,k,l) = (0,1,0,1), swapping the middle two indices gives (0,0,1,1).\nleft = s(0, 1, 0, 1)    # i=k=0, j=l=1  -> a_01 = 1\nright = s(0, 0, 1, 1)   # i=0 != k=1    -> 0 by definition\nprint(f\"s_0101 = {left}\")\nprint(f\"s_0011 = {right}   (swap of middle two indices of (0,1,0,1))\")\nprint(f\"s_0101 == s_0011 ? {left == right}\")\n\n# Full check: a fully symmetric 4-tensor must be invariant under\n# every permutation of its four indices.\nfailures = []\nfor idx in [(i, j, k, l) for i in range(n) for j in range(n)\n            for k in range(n) for l in range(n)]:\n    base = s(*idx)\n    for p in permutations(idx):\n        if s(*p) != base:\n            failures.append((idx, p, base, s(*p)))\n            break\n\nprint(f\"number of index tuples violating full symmetry: {len(failures)}\")\nif failures:\n    idx, p, v, w = failures[0]\n    print(f\"first violation: indices {idx} give {v}, permuted {p} gives {w}\")\n\n# Related printed equivalence (Grammian iff completely positive):\n# A = all-ones is completely positive, e.g. with r=1, B = [[1],[1]]:\n# sum_p B[i][p]*B[j][p] = 1 = A[i][j] for all i,j.\nB = [[Fraction(1)], [Fraction(1)]]  # n x r, r=1, B >= 0\ncp_ok = all(\n    sum(B[i][p] * B[j][p] for p in range(1)) == A[i][j]\n    for i in range(n) for j in range(n)\n)\nprint(\"B entries >= 0:\", all(B[i][p] >= 0 for i in range(n) for p in range(1)))\nprint(\"A is completely positive (witness B above):\", cp_ok)\n\n# But any Grammian tensor sum_p w_ip w_jp w_kp w_lp is invariant\n# under swapping indices, while s_0101 = 1 != 0 = s_0011, so s is\n# NOT fully symmetric and hence NOT Grammian, although A is\n# completely positive. Thus the printed symmetry assertion (and\n# the equivalence depending on it) fails on this instance.\nsymmetric = len(failures) == 0\nprint(\"S is fully symmetric:\", symmetric)\nprint(\"Printed claim 'S is symmetric' holds:\", symmetric)\n\nprint(\"CONFIRMED\" if not symmetric else \"NOT CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T01:49:48Z",
+    "passed": true,
+    "publish_at": "2026-12-15T01:49:48Z"
+   }
   },
   "A3816.claim_69": {
    "id": "A3816.claim_69",
