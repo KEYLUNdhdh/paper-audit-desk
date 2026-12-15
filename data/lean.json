@@ -89036,7 +89036,82 @@
     "harness_signal": "ANTIGRAVITY_AGENT",
     "harness_confidence": "medium"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1.1",
+     "Theorem 1.2",
+     "Proposition 2.1",
+     "Proposition 2.3",
+     "Lemma 3.4",
+     "Theorem 3.5",
+     "Lemma 5.2",
+     "Proposition 5.3",
+     "Lemma 5.4",
+     "Lemma 5.5",
+     "Lemma 6.1",
+     "Proposition 6.2",
+     "Lemma 6.3",
+     "Proposition 7.2",
+     "Proposition 7.3",
+     "Proposition 8.1",
+     "Proposition 8.2",
+     "Proposition 9.1",
+     "Lemma 9.4",
+     "Proposition 9.5",
+     "Proposition 9.6",
+     "Lemma 9.7",
+     "Proposition 9.8",
+     "Lemma 9.9",
+     "Proposition 9.10",
+     "Lemma 10.1",
+     "Lemma 10.3",
+     "Lemma 10.4",
+     "Lemma 10.5",
+     "Lemma 10.6",
+     "Lemma A.1",
+     "Lemma A.2",
+     "Lemma A.3"
+    ],
+    "missing": [
+     "Theorem 1.1",
+     "Theorem 1.2",
+     "Proposition 2.1",
+     "Proposition 2.3",
+     "Lemma 3.4",
+     "Theorem 3.5",
+     "Lemma 5.2",
+     "Proposition 5.3",
+     "Lemma 5.4",
+     "Lemma 5.5",
+     "Lemma 6.1",
+     "Proposition 6.2",
+     "Lemma 6.3",
+     "Proposition 7.2",
+     "Proposition 7.3",
+     "Proposition 8.1",
+     "Proposition 9.1",
+     "Lemma 9.4",
+     "Proposition 9.5",
+     "Proposition 9.6",
+     "Lemma 9.7",
+     "Proposition 9.8",
+     "Lemma 9.9",
+     "Proposition 9.10",
+     "Lemma 10.1",
+     "Lemma 10.3",
+     "Lemma 10.4",
+     "Lemma 10.6",
+     "Lemma A.1",
+     "Lemma A.2",
+     "Lemma A.3"
+    ],
+    "main": "Theorem 1.1",
+    "at": "2026-12-15T02:44:44Z"
+   }
   },
   "A3835": {
    "id": "A3835",
@@ -89061,7 +89136,22 @@
     "harness_version": "unknown",
     "effort": "max"
    },
-   "package": true
+   "package": true,
+   "ai_review": {
+    "tries": 1
+   },
+   "coverage": {
+    "results": [
+     "Theorem 1",
+     "Theorem 2",
+     "Theorem 3",
+     "Proposition 4",
+     "Proposition 5"
+    ],
+    "missing": [],
+    "main": "",
+    "at": "2026-12-15T02:44:44Z"
+   }
   },
   "A3836": {
    "id": "A3836",
@@ -131050,7 +131140,7 @@
    "label": "Lemma 9.9",
    "original": "m≥1; τ(n)≥1 (n≠0); ∏_{p|Δ}(1+O_m(p^{−1/2}))≤∑_{1≤i<j≤m}τ(h_i−h_j); E(τ^q(n) | 0<|n|≤N)=O_{m,q}(1) for 0<q<∞.",
    "plain": "保留印刷版 m≥1。列表末项写成 h_j，按 Δ 的引用定义和 RHS 的上标 m 读作 m 个移位。O 因子写为任意给定、满足相应量级的素数索引误差；m=1 时不取任何误差因子。",
-   "status": "disputed",
+   "status": "refuted",
    "reviews": [
     {
      "user": "desk-ai",
@@ -131059,11 +131149,33 @@
      "note": "The paper says “for all distinct h₁,…,h_j” but then bounds the product by “∑_{1≤i<j≤m} τ(h_i−h_j).” The Lean proposition silently resolves this index mismatch by taking an m-tuple throughout; with that reading, m=1 gives 1 ≤ 0, and the file indeed proves ¬claim_11. This is not a silent repair of the printed lemma: it retains the impossible right-hand side while regularizing the erroneous h_j notation.",
      "readback": "The statement asks for a single nonnegative integer weight τ, at least 1 away from 0, which dominates the prime-divisor product for every injective m-tuple in the central interval and whose positive real moments are eventually bounded.",
      "at": "2026-12-12T11:03:55Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3840,
+     "verdict": "ok",
+     "appeal": true,
+     "note": "The paper states: 'There is a weight function tau = tau_m: Z -> R^+ such that tau(n) >= 1 for all n != 0, and such that for all distinct h_1,...,h_j in [epsilon_k N, 2epsilon_k N] we have prod_{p|Delta}(1+O_m(p^{-1/2})) <= sum_{1<=i<j<=m} tau(h_i-h_j),' with E(tau^q(n)|0<|n|<=N)=O_{m,q}(1). The Lean sequence e with |e_p|<=B p^{-1/2} is the faithful unfolding of the printed O_m term, primeFactors and the pair product give Delta, and the eventual statement over large primes matches the paper's global convention that N is prime and large. The integer average divides by 2N, matching the printed conditional expectation, so no material difference was found.",
+     "readback": "For all k at least 3 and m at least 1, and for every real sequence e bounded at primes p by some nonnegative constant times p^{-1/2}, there exists a nonnegative function tau on the integers, at least 1 away from zero, such that for all sufficiently large prime N and every injective tuple h of length m with entries in [epsilon_k N, 2 epsilon_k N], the product over prime divisors p of Delta(h) of (1+e_p) is at most the sum over i<j of tau(h_i-h_j), and for every real q>0 the averages of tau^q over 0<|n|<=N are eventually bounded by a constant depending on q.",
+     "at": "2026-12-15T02:44:44Z"
     }
    ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 2540,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A2540",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "unknown",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "unknown"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "gengmj",
@@ -131083,8 +131195,11 @@
     "user": "gengmj",
     "issue": 3840,
     "at": "2026-12-15T02:02:48Z",
-    "status": "open"
-   }
+    "status": "upheld",
+    "tries": 1
+   },
+   "frozen_at": "2026-12-15T02:44:44Z",
+   "severity": "实质性"
   },
   "A2540.claim_12": {
    "id": "A2540.claim_12",
@@ -671001,7 +671116,9 @@
    "ai_equiv": {
     "tries": 2,
     "errors": []
-   }
+   },
+   "judge_tries": 0,
+   "judge_error": "已到本轮时长上限"
   },
   "A3816.claim_15": {
    "id": "A3816.claim_15",
@@ -684427,11 +684544,35 @@
    "label": "Lemma 10.5",
    "original": "\\begin{lemma}\\label{omega2-lem}  \nIf $p \\leq \\w(N)$, then $\\omega_X(p) = 0$ for all non-empty $X$; in particular, $E_p = 1$ when\n$p \\leq \\w(N)$.  If instead $p > \\w(N)$, then $\\omega_X(p) = p^{-1}$ when \n$|X|=1$ and $\\omega_X(p) \\leq p^{-1}$ when $|X| \\geq 2$. Furthermore, if $|X| \\geq 2$ then $\\omega_X(p) = 0$ unless $p$ divides $\\Delta := \\prod_{1 \\leq i < j \\leq s} |h_i-h_j|$.\n\\end{lemma}",
    "plain": "按印刷版保留 s 索引，Δ 只取前 s 个平移的差积，不添加模数 N、平移互异性或大小限制。取 m=2、s=1、w=1、两个平移均为零及 p=2，Δ=1 而全指标集的共同零点密度为 1/2，故此版本为假。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3834,
+     "verdict": "ok",
+     "note": "The paper prints: \"If instead $p > \\w(N)$, then $\\omega_X(p) = p^{-1}$ when $|X|=1$ and $\\omega_X(p) \\leq p^{-1}$ when $|X| \\geq 2$. Furthermore, if $|X| \\geq 2$ then $\\omega_X(p) = 0$ unless $p$ divides $\\Delta := \\prod_{1 \\leq i < j \\leq s} |h_i-h_j|$.\" The Lean keeps the printed (misprinted) upper index s as a separate parameter with s ≤ m via gtDeltaPrefix s h, keeps the bound p^{-1} (not the p^{-2} of the earlier local-factor lemma), and reproduces ω_X as a count of common zeros of W(x+h_i)+1 over Z/pZ with W = ∏_{p ≤ w} p, exactly as in the W-trick definition. The 'in particular E_p = 1' clause is also present, and no division by zero or truncated subtraction occurs (p ≥ 2, differences are integer differences).",
+     "readback": "For every m ≥ 1, every s ≤ m, every w : ℕ, every h : Fin m → ℤ and every prime p, put W = ∏_{q ≤ w, q prime} q and let ω(X) be the proportion of x ∈ Z/pZ with W(x+h_i)+1 = 0 for all i ∈ X. Then (i) if p ≤ w, ω(X) = 0 for every nonempty X and the Euler factor E_p(z,z') = Σ_{X,Y ⊆ Fin m} (-1)^{|X|+|Y|} ω(X∪Y) p^{-(Σ_{j∈X} z_j + Σ_{j∈Y} z'_j)} equals 1 for all complex z, z'; and (ii) if w < p, then ω(X) = 1/p whenever |X| = 1, and whenever |X| ≥ 2 one has ω(X) ≤ 1/p together with: if p does not divide the truncated product ∏_{i<j, j<s} |h_i - h_j| then ω(X) = 0.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "gengmj",
+    "issue": 3834,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3834",
+    "name": "refute_claim_1",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "gengmj",
@@ -684447,7 +684588,9 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z",
+   "severity": "实质性"
   },
   "A3834.claim_2": {
    "id": "A3834.claim_2",
@@ -684457,8 +684600,17 @@
    "label": "Lemma 10.5 (intended)",
    "original": "\\begin{lemma}\\label{omega2-lem}  \nIf $p \\leq \\w(N)$, then $\\omega_X(p) = 0$ for all non-empty $X$; in particular, $E_p = 1$ when\n$p \\leq \\w(N)$.  If instead $p > \\w(N)$, then $\\omega_X(p) = p^{-1}$ when \n$|X|=1$ and $\\omega_X(p) \\leq p^{-1}$ when $|X| \\geq 2$. Furthermore, if $|X| \\geq 2$ then $\\omega_X(p) = 0$ unless $p$ divides $\\Delta := \\prod_{1 \\leq i < j \\leq s} |h_i-h_j|$.\n\\end{lemma}",
    "plain": "依官方规则 6 单列 s=m 的意图读法：Δ 遍历全部 m 个平移的两两差。不添加原引理未印出的 N、互异性及大小限制；直接证明全部局部估计。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3834,
+     "verdict": "problem",
+     "note": "The printed lemma says \"$\\omega_X(p) = 0$ unless $p$ divides $\\Delta := \\prod_{1 \\leq i < j \\leq s} |h_i-h_j|$\" — the upper index is s, an evident leftover/misprint for m. This version replaces the printed s by m (gtDelta h = gtDeltaPrefix m h), i.e. it repairs the misprint rather than following the printed text; that is precisely what the as_printed rule forbids, even though the repaired statement is the mathematically intended (and true) one. All other components (ω as a density of common zeros of W(x+h_i)+1 mod p, the p^{-1} bounds, E_p = 1 for p ≤ w) agree with the print.",
+     "readback": "Exactly the same statement as claim_1, except that the divisibility side condition uses the full product Δ = ∏_{i<j, both in Fin m} |h_i - h_j| (gtDelta h = gtDeltaPrefix m h): for w < p and |X| ≥ 2, ω(X) ≤ 1/p and ω(X) = 0 whenever p ∤ Δ; for p ≤ w all nonempty X give ω(X) = 0 and E_p ≡ 1; for |X| = 1 and w < p, ω(X) = 1/p.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -684477,7 +684629,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "notified": "2026-12-15T02:44:44Z"
   },
   "A3834.claim_3": {
    "id": "A3834.claim_3",
@@ -684487,11 +684640,35 @@
    "label": "Proposition 8.2",
    "original": "\\begin{proposition}[Iterative Step]\\label{relative} \nLet $\\nu$ be a $k$-pseudorandom measure,\nand let $f \\in L^1(\\Z_N)$ be a non-negative function satisfying $0 \\leq f(x) \\leq \\nu(x)$ for all $x \\in \\Z_N$.\nLet $0 <\\eta \\ll \\eps \\ll 1$ be small numbers, and let $K \\geq 0$\nbe an integer.  Suppose that $\\eta < \\eta_0(\\eps, K)$ is sufficiently small and that $N > N_0(\\eps, K,\\eta)$ is sufficiently large.\nLet $F_1,\\ldots,F_K \\in L^1(\\Z_N)$ be a collection of functions\nobeying the pointwise bounds\n\\begin{equation}\\label{f-disc-ok}\n |F_{j}(x)| \\leq (1 + O_{K,\\eps}(\\eta^{1/2})) (\\nu(x) + 1)\n\\end{equation}\nfor all $1 \\leq j \\leq K$ and $x \\in \\Z_N$.  Let $\\B_K$ be the $\\sigma$-algebra\n\\begin{equation}\\label{BK-def}\n \\B_K :=  \\B_{\\eps,\\eta}(\\D F_1) \\vee \\ldots \\vee \\B_{\\eps,\\eta}(\\D F_K)\n \\end{equation}\nwhere $\\B_{\\eps,\\eta}(\\D F_j)$ is as in Proposition \\ref{sigma-gen}, and suppose that there exists a set $\\Omega_K$ in $\\Z_N$\nobeying \n\\begin{itemize}\n\\item \\textup{(}smallness bound\\textup{)}\n\\begin{equation}\\label{om-small} \\E( (\\nu + 1) {\\bf 1}_{\\Omega_K} ) = O_{K,\\eps}(\\eta^{1/2})\n\\end{equation}\nand \\item \\textup{(}uniform distribution bound\\textup{)}\n\\begin{equation}\\label{uniform-dist}\n\\| (1 - {\\bf 1}_{\\Omega_{K}}) \\E( \\nu - 1 | \\B_{K} )\\|_{L^\\infty(\\Z_N)} = O_{K,\\eps}(\\eta^{1/2}).\n\\end{equation}\n\\end{itemize}\nSet\n\\begin{equation}\\label{FK1-def}\nF_{K+1} := (1 - {\\bf 1}_{\\Omega_K}) (f - \\E(f|\\B_K))\n\\end{equation}\nand suppose that $F_{K+1}$ obeys the non-Gowers-uniformity estimate\n\\begin{equation}\\label{non-terminate}\n \\| F_{K+1} \\|_{U^{k-1}} > \\eps^{1/2^k}.\n\\end{equation}\nThen we have the estimates\n\\begin{equation}\\label{fbk-bound}\n\\| (1 - {\\bf 1}_{\\Omega_K}) \\E(f|\\B_K) \\|_{L^\\infty(\\Z_N)} \\leq 1 + O_{K,\\eps}(\\eta^{1/2})\n\\end{equation}\n\\textup{(}$\\E (f | \\B_K)$ is bounded outside $\\Omega_K$\\textup{)}\nand\n\\begin{equation}\\label{f-disc-ok-2}\n |F_{K+1}(x)| \\leq (1 + O_{K,\\eps}(\\eta^{1/2})) (\\nu(x) + 1).\n\\end{equation}\nFurthermore, if we let $\\B_{K+1}$ be the $\\sigma$-algebra\n\\begin{equation}\\label{BK1-def}\n \\B_{K+1} := \\B_K \\vee \\B_{\\eps,\\eta}(\\D F_{K+1}) = \\B_{\\eps,\\eta}(\\D F_1) \\vee \\ldots \\vee \\B_{\\eps,\\eta}(\\D F_{K+1})\n\\end{equation}\nthen there exists a set $\\Omega_{K+1} \\supseteq \\Omega_K$ obeying \n\\begin{itemize}\n\\item \\textup{(}smallness bound\\textup{)}\n\\begin{equation}\\label{om-small-2} \\E( (\\nu + 1) {\\bf 1}_{\\Omega_{K+1}} ) = O_{K,\\eps}(\\eta^{1/2});\n\\end{equation}\n\\item \\textup{(}uniform distribution bound\\textup{)}\n\\begin{equation}\\label{uniform-dist-2}\n\\| (1 - {\\bf 1}_{\\Omega_{K+1}}) \\E( \\nu - 1 | \\B_{K+1} )\\|_{L^\\infty(\\Z_N)} = O_{K,\\eps}(\\eta^{1/2}).\n\\end{equation}\nand such that we have \n\\item \\textup{(}energy increment property\\textup{)}\n\\begin{equation}\\label{fj-increment}\n \\| (1 - {\\bf 1}_{\\Omega_{K+1}}) \\E(f|\\B_{K+1}) \\|_{L^2(\\Z_N)}^2 \\geq \\| (1 - {\\bf 1}_{\\Omega_K}) \\E(f|\\B_K) \\|_{L^2(\\Z_N)}^2 + 2^{-2^k + 1} \\eps.\n\\end{equation}\n\\end{itemize}\n\\end{proposition}",
    "plain": "显式要求旧例外集 Ω 属于旧代数 gt73Join B，并无条件断言扩大的 Ω′ 属于精化代数 D。保留其余迭代界与能量增量；提取命题 7.3 的依赖证明以完成迭代步骤。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3834,
+     "verdict": "ok",
+     "note": "The paper's iterative step concludes \"\\| (1 - {\\bf 1}_{\\Omega_{K+1}}) \\E(f|\\B_{K+1}) \\|_{L^2(\\Z_N)}^2 \\geq \\| (1 - {\\bf 1}_{\\Omega_K}) \\E(f|\\B_K) \\|_{L^2(\\Z_N)}^2 + 2^{-2^k + 1} \\eps\"; the Lean's increment ε/(2·(2^{2^{k-1}-1})²) equals ε·2^{1-2^k} exactly, and the strict trigger ‖F_{K+1}‖_{U^{k-1}} > ε^{1/2^k}, the (1+O(η^{1/2}))(ν+1) bounds and the √η smallness/uniform-distribution bounds are all reproduced with the right strictness and quantifier order (η₀, C' chosen before η and N; N large uniformly in f, F, B, Ω). Measurability of Ω_K in B_K, which the printed statement leaves implicit but the proof uses (\"$(1 - {\\bf 1}_{\\Omega_K}) \\E(f|\\B_K)$ is measurable with respect to $\\B_K$\"), is made explicit, and the clipping into I is harmless since the dual functions land in I for small η and large N. Conditional averages are over nonempty atoms and all ZMod N have N ≥ 2, so no default-value traps arise.",
+     "readback": "There is a threshold ε₀ ∈ (0,1] such that for all k ≥ 3, all K : ℕ, all A > 0, ε ∈ (0,ε₀) and C > 0 there are η₀ > 0 and C' ≥ C > 0 with: for every η ∈ (0,η₀), every compact set E of continuous functions on I = [-2^{2^{k-1}}, 2^{2^{k-1}}], every k-pseudorandom weight ν and all sufficiently large prime N, whenever 0 ≤ f ≤ ν pointwise, |F_j| ≤ (1+C√η)(ν+1) for j < K, each σ-algebra B_j satisfies the Proposition 7.2 specification (ε-closeness of the clipped dual function DF_j to its conditional expectation on any join, ≤ A/ε atoms, and A·η L¹(ν+1)-approximation of each atom indicator by some Ψ ∈ E with values in [0,1]), Ω is measurable for B_K = ⋁_j B_j with E((ν+1)1_Ω) ≤ C√η and |(1-1_Ω)E(ν-1|B_K)| ≤ C√η pointwise, and R := (1-1_Ω)(f - E(f|B_K)) has ‖R‖_{U^{k-1}} > ε^{1/2^k}, then |(1-1_Ω)E(f|B_K)| ≤ 1+C'√η and |R| ≤ (1+C'√η)(ν+1) pointwise, and for any σ-algebra Bplus meeting the same specification for the clipped dual of R, with D = B_K ∨ Bplus, there is Ω' ⊇ Ω, D-measurable, with E((ν",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "gengmj",
+    "issue": 3834,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3834",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.1-sol",
+     "harness": "antigravity",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "ANTIGRAVITY_AGENT",
+     "harness_confidence": "medium"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "gengmj",
@@ -684507,7 +684684,8 @@
      "harness_signal": "ANTIGRAVITY_AGENT",
      "harness_confidence": "medium"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_1": {
    "id": "A3835.claim_1",
@@ -684517,11 +684695,33 @@
    "label": "Zykov inequality in the proof of Theorem 1, p. 3",
    "original": "According to a result of Zykov [14] (see also Erd\\H{o}s [5]), if the clique number of a graph $G$ is $r$, then $k_{s}(G) <k_{s}(T_{r}(n)) $ for every $2\\leq s\\leq r$, unless $G=T_{r}(n) .$",
    "plain": "任意有限简单图，团数恰为 r 且与同阶 Turán 图不同构，则每个 2 到 r 阶的团数都严格小于后者。kc 数顶点子集，不计排列。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper says: \"if the clique number of a graph $G$ is $r$, then $k_{s}(G)<k_{s}(T_{r}(n))$ for every $2\\leq s\\leq r$, unless $G=T_{r}(n)$.\" The Lean keeps the clique-number hypothesis, the strict inequality, the index range 2 ≤ s ≤ r, and reads the \"unless\" clause as non-isomorphism with the Turán graph of the same order, with n = |W|. Clique counts are natural numbers compared strictly, so no default-value traps arise, and the hypotheses are satisfiable (e.g. r = 2 and a triangle-free non-Turán graph).",
+     "readback": "For every finite type W with decidable equality, every simple graph H on W and every natural number r, if the clique number of H equals r and H is not isomorphic to the r-partite Turán graph on |W| vertices, then for every s with 2 ≤ s ≤ r the number of s-cliques of H is strictly less than the number of s-cliques of that Turán graph.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684535,7 +684735,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_2": {
    "id": "A3835.claim_2",
@@ -684545,11 +684746,33 @@
    "label": "Equation (5), p. 2",
    "original": "Write $k_{r}(G) $ for the number of $r$-cliques of $G.$ The following result is given in [10]: if $G$ is $K_{r+1}$-free graph, then \\mu^{r}(G) \\leq {\\sum\\limits_{s=2}^{r}} (s-1) k_{s}(G) \\mu^{r-s}(G) .",
    "plain": "对任意正整数 r 和无 r+1 团的非空有限图，以邻接实对称矩阵最大特征值为 μ。用非负特征向量加权团递推证明原式，求和包含两个端点，r=1 时是空和。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper states: \"if $G$ is $K_{r+1}$-free graph, then $\\mu^{r}(G)\\leq\\sum_{s=2}^{r}(s-1)k_{s}(G)\\mu^{r-s}(G)$\". The Lean uses CliqueFree (r+1), counts s-cliques via cliqueFinset, sums over Icc 2 r (so r − s never truncates), and keeps the non-strict ≤ with μ evaluated at G in every factor. For r = 1 the sum is empty and K₂-freeness forces μ = 0, so the extra 0 < r guard neither weakens nor distorts the printed statement; μ is defined as the largest adjacency eigenvalue as in the paper's notation.",
+     "readback": "For every nonempty finite vertex type, every graph G on it and every natural r with r > 0 such that G has no (r+1)-clique, the r-th power of the largest adjacency eigenvalue is at most the sum over s from 2 to r of (s − 1) times the number of s-cliques of G times μ(G)^(r−s).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684563,7 +684786,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_3": {
    "id": "A3835.claim_3",
@@ -684573,11 +684797,33 @@
    "label": "Strict comparison between (5) and (6), p. 3",
    "original": "Assuming that $G\\neq T_{r}(n) $, Zykov's theorem implies that $k_{s}(G) <k_{s}(T_{r}(n)) $ for every $2\\leq s\\leq r.$ Hence, in view of (5), we have \\mu^{r}(G) < {\\sum\\limits_{s=2}^{r}} (s-1) k_{s}(T_{r}(n)) \\mu ^{r-s}(G) .",
    "plain": "在 Zykov 比较的 1≤r≤n 范围，无 r+1 团且不与 Turán 图同构时，将式 (5) 的团数换成 Turán 图的团数，右侧严格大于 μ 的 r 次方。包含实际团数小于 r 的情形。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Paper: \"Assuming that $G\\neq T_{r}(n)$, Zykov's theorem implies that $k_{s}(G)<k_{s}(T_{r}(n))$ for every $2\\leq s\\leq r.$ Hence, in view of (\\ref{polyn}), we have $\\mu^{r}(G)<\\sum_{s=2}^{r}(s-1)k_{s}(T_{r}(n))\\mu^{r-s}(G)$.\" The Lean uses the Turán graph's clique numbers with μ(G) (not the root x of (6)), strict <, and the K_{r+1}-free / G ≠ T_r(n) hypotheses of the Theorem 1 proof. The extra range 0 < r ≤ n is the implicit Turán convention (r=1 is vacuous since an edgeless G is T_1(n)); the exponent r−s is natural subtraction but s ≤ r on Icc 2 r, so no truncation occurs.",
+     "readback": "For every finite nonempty vertex type V, every simple graph G on V and every natural r with 0 < r ≤ |V| such that G has no (r+1)-clique and G is not isomorphic to the r-partite Turán graph on |V| vertices, μ(G)^r is strictly less than Σ_{s=2}^{r} (s−1)·k_s(T_r(|V|))·μ(G)^{r−s}, where k_s counts s-cliques.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684591,7 +684837,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_4": {
    "id": "A3835.claim_4",
@@ -684601,11 +684848,33 @@
    "label": "Equation (6), largest root, p. 3",
    "original": "This implies that $\\mu(G) <x,$ where $x$ is the largest root of the equation x^{r}= {\\sum\\limits_{s=2}^{r}} (s-1) k_{s}(T_{r}(n)) x^{r-s}. It is known (see, e.g., [2], p. 74) that (6) is the characteristic equation of the Tur\\'{a}n graph; so, $\\mu(G) <x=\\mu(T_{r}(n)) ,$ completing the proof.",
    "plain": "对于 1≤r≤n，式 (6) 全部实根中最大者恰为 Turán 图的最大特征值。turan_factor 由主子式证明完整特征多项式还有零根因子。关于特征方程的字面读法另列。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Paper: \"$\\mu(G)<x,$ where $x$ is the largest root of the equation $x^{r}=\\sum_{s=2}^{r}(s-1)k_{s}(T_{r}(n))x^{r-s}$\" together with \"(\\ref{Tce}) is the characteristic equation of the Tur\\'{a}n graph; so, $\\mu(G)<x=\\mu(T_{r}(n))$\". IsGreatest encodes both 'is a root' and 'largest root'; kc counts s-cliques, the sum range Icc 2 r matches s = 2..r so r−s never truncates, and r = 1 gives the empty sum with μ(T_1(n)) = 0, so no junk values arise. The extra range 1 ≤ r ≤ n is just the standard Turán-graph convention.",
+     "readback": "For every n ≥ 1 and every r with 0 < r ≤ n, μ(T_r(n)) is the greatest element of the set of real solutions x of x^r = ∑_{s=2}^{r} (s−1)·k_s(T_r(n))·x^{r−s}; in particular μ(T_r(n)) satisfies that equation and no root exceeds it.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684619,7 +684888,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_5": {
    "id": "A3835.claim_5",
@@ -684629,11 +684899,33 @@
    "label": "Theorem 1 and abstract (a), p. 1",
    "original": "If $G=G(n) $ is a $K_{r+1}$-free graph, then $\\mu(G) <\\mu(T_{r}(n)) $ unless $G=T_{r}(n) .$",
    "plain": "任意正整数 r、任意非空无 r+1 团的有限简单图，只要与同阶 r 部 Turán 图不同构，最大特征值就严格较小。也处理 r 大于顶点数时 Turán 图为完全图的情形。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Printed: \"If $G=G(n)$ is a $K_{r+1}$-free graph, then $\\mu(G)<\\mu(T_{r}(n))$ unless $G=T_{r}(n).$\" The Lean keeps the strict inequality, uses CliqueFree (r+1) for K_{r+1}-free, and renders the exception as non-isomorphism with turanGraph (card V) r, which is the only type-correct reading of \"G = T_r(n)\" for G on an arbitrary vertex type. The extra 0 < r is the paper's implicit convention that T_r exists (r-partite Turán graph), and Nonempty V matches \"graph of order n\"; the statement is non-vacuous (e.g. the edgeless graph on 3 vertices with r=2).",
+     "readback": "For every finite nonempty vertex type V, every simple graph G on V and every natural r with r > 0: if G has no (r+1)-clique and G is not isomorphic to the r-partite Turán graph on |V| vertices, then μ(G) < μ(T_r(|V|)).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684647,7 +684939,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_6": {
    "id": "A3835.claim_6",
@@ -684657,11 +684950,33 @@
    "label": "Introductory r-partite result, p. 1",
    "original": "In [7] it is shown that if $G$ is $r$-partite, then $\\mu(G) <\\mu(T_{r}(n)) $ unless $G=T_{r}(n) $.",
    "plain": "任意可用 r 色正常着色的图，若不同构于同阶 r 部 Turán 图，则邻接谱半径严格小于后者。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The introduction states: \"if G is r-partite, then μ(G)<μ(T_r(n)) unless G=T_r(n).\" Colourability encodes r-partiteness, non-isomorphism encodes the unless clause across possibly different vertex types, and the strict inequality is preserved.",
+     "readback": "For every nonempty finite graph G and every positive r, if G is r-colourable and is not isomorphic to the r-partite Turán graph on the same number of vertices, then the spectral radius of G is strictly smaller than that of the Turán graph.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684675,7 +684990,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_7": {
    "id": "A3835.claim_7",
@@ -684685,11 +685001,33 @@
    "label": "Wilf bound, p. 1",
    "original": "Wilf [13] showed that if $G$ is $K_{r+1}$-free, then $\\mu(G) \\leq(1-1/r) n.$",
    "plain": "任意正整数 r 和无 r+1 团的图，最大特征值至多为顶点数乘以 1−1/r。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper says: \"Wilf \\cite{Wil86} showed that if $G$ is $K_{r+1}$-free, then $\\mu(G)\\leq(1-1/r)n.$\" The Lean uses CliqueFree (r+1) for K_{r+1}-freeness, the non-strict bound ≤, and n = Fintype.card V, exactly as printed. The extra guard 0 < r only excludes r = 0, where 1/r would be a junk value and where CliqueFree 1 is anyway unsatisfiable on a nonempty V, so it matches the paper's implicit r ≥ 1; Nonempty V keeps n > 0. The hypothesis is satisfiable (e.g. an edgeless graph), so nothing is vacuous.",
+     "readback": "For every finite nonempty vertex type V with decidable equality, every simple graph G on V with decidable adjacency, and every natural number r with 0 < r, if G contains no clique of size r+1 then the largest adjacency eigenvalue mu G is at most (1 - 1/r) times the number of vertices, with all arithmetic in ℝ.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684703,7 +685041,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_8": {
    "id": "A3835.claim_8",
@@ -684713,11 +685052,33 @@
    "label": "Collatz–Sinogovitz inequality, p. 2",
    "original": "Next, let $G$ be a graph of order $n,$ size $m,$ and maximum degree $\\Delta(G) =\\Delta.$ One of the best known facts about $\\mu(G) $ is the inequality $\\mu(G) \\geq2m/n,$ due to Collatz and Sinogovitz [4].",
    "plain": "有限非空简单图的最大特征值至少是平均度 2m/n。m 为无序边数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper states: \"One of the best known facts about $\\mu(G)$ is the inequality $\\mu(G)\\geq 2m/n$, due to Collatz and Sinogovitz \\cite{CoSi57}.\" Here m is the size, and G.edgeFinset.card counts each unordered edge once, so 2 * edgeFinset.card / card V is exactly 2m/n; the inequality is non-strict as printed. Nonempty V guarantees n ≠ 0, so no division-by-zero default is used, and the statement is universally quantified over all graphs, not finitely many.",
+     "readback": "For every finite nonempty vertex type V with decidable equality and every simple graph G on V with decidable adjacency, the largest adjacency eigenvalue mu G is at least twice the number of edges of G divided by the number of vertices, computed in ℝ.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684731,7 +685092,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_9": {
    "id": "A3835.claim_9",
@@ -684741,11 +685103,33 @@
    "label": "Hofmeister inequality, p. 4",
    "original": "Our proof is based on Hofmeister's inequality [9]: $\\mu^{2} \\geq(1/n) {\\sum_{u\\in V}} d^{2}(u) .$",
    "plain": "用邻接矩阵的平方作用于全一向量，证明 μ 的平方不小于度平方的平均值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper says: \"Our proof is based on Hofmeister's inequality \\cite{Hof88}: $\\mu^{2}\\geq(1/n){\\sum_{u\\in V}} d^{2}(u).$\" The Lean squares mu, uses the non-strict ≥, sums (G.degree i : ℝ)^2 over all of univ (i.e. all vertices), and divides by n = card V, which is nonzero by Nonempty V. Degrees are the natural-number neighbour counts cast to ℝ before squaring, so there is no truncation or junk-value issue, and the claim ranges over all graphs.",
+     "readback": "For every finite nonempty vertex type V with decidable equality and every simple graph G on V with decidable adjacency, the square of the largest adjacency eigenvalue mu G is at least (1/n) times the sum over all vertices i of the square of the degree of i, where n = Fintype.card V and degrees are natural numbers cast to ℝ.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684759,7 +685143,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_10": {
    "id": "A3835.claim_10",
@@ -684769,11 +685154,33 @@
    "label": "Theorem 2 proof, degree gap at least two, p. 4",
    "original": "$\\Delta-\\delta\\geq2$ In this case we easily see that {\\sum\\limits_{u\\in V}} (d(u) -\\frac{2m}{n}) ^{2}\\geq2>\\frac{2m} {m+n}+\\frac{n}{4(m+n) ^{2}}, and so, \\mu\\geq\\sqrt{\\frac{1}{n} {\\sum\\limits_{u\\in V}} d^{2}(u)}=\\sqrt{\\frac{1}{n} {\\sum\\limits_{u\\in V}} (d(u) -\\frac{2m}{n}) ^{2}+\\frac{4m^{2}}{n^{2}}}>\\frac{2m}{n}+\\frac{1}{2m+2n},",
    "plain": "对 n≥4 且最大度与最小度之差至少为 2 的图，证明离均差平方和的两步下界，再验证从度平方均值的平方根到式 (1) 的完整比较。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Printed: \"$\\sum_{u}(d(u)-2m/n)^{2}\\geq2>\\frac{2m}{m+n}+\\frac{n}{4(m+n)^{2}}$\" and \"$\\mu\\geq\\sqrt{\\frac1n\\sum d^{2}(u)}=\\sqrt{\\frac1n\\sum(d(u)-2m/n)^{2}+\\frac{4m^{2}}{n^{2}}}>\\frac{2m}{n}+\\frac{1}{2m+2n}$\". Every relation, including the non-strict ≥ from Hofmeister and the strict final >, is reproduced with the same expressions; Δ − δ ≥ 2 is written as minDegree + 2 ≤ maxDegree over ℕ, which avoids truncated subtraction. The context n ≥ 4 of Theorem 2 is present, so all denominators are positive, and the star K_{1,3} shows the hypotheses are satisfiable.",
+     "readback": "For every simple graph G on a nonempty finite vertex type with n ≥ 4 vertices and minDegree + 2 ≤ maxDegree, writing n for the order and m for the size: the sum of (d(u) − 2m/n)² is ≥ 2, 2 is strictly greater than 2m/(m+n) + n/(4(m+n)²), μ(G) ≥ sqrt((1/n)∑d(u)²), that square root equals sqrt((1/n)·∑(d(u)−2m/n)² + 4m²/n²), and this last square root is strictly greater than 2m/n + 1/(2m+2n).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684787,7 +685194,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_11": {
    "id": "A3835.claim_11",
@@ -684797,11 +685205,33 @@
    "label": "Theorem 2 proof, degree gap one, p. 4",
    "original": "$\\Delta-\\delta=1$ Letting $k$ be the number of vertices of degree $\\Delta=\\delta+1,$ we have $2m/n=\\delta+k/n,$ and so, \\frac{1}{n} {\\sum\\limits_{u\\in V}} (d(u) -\\frac{2m}{n}) ^{2}=\\frac{n-k}{n}(\\frac{k}{n}) ^{2}+\\frac{k}{n}(\\frac{n-k}{n}) ^{2} =\\frac{k(n-k)}{n^{2}}.",
    "plain": "度差为 1，k 是达到最大度的顶点数。验证平均度公式、方差按两组分解的公式和化简结果。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Printed: \"Letting $k$ be the number of vertices of degree $\\Delta=\\delta+1,$ we have $2m/n=\\delta+k/n,$ and so, $\\frac1n\\sum(d(u)-2m/n)^{2}=\\frac{n-k}{n}(\\frac kn)^{2}+\\frac kn(\\frac{n-k}{n})^{2}=\\frac{k(n-k)}{n^{2}}$.\" The Lean's `high` counts exactly the vertices of degree maxDegree, `gapOne` encodes Δ − δ = 1 without nat-subtraction truncation, and both displayed equalities are kept as equalities. With n ≥ 4 all divisions are by positive reals, and a path on four vertices satisfies the hypotheses.",
+     "readback": "For every simple graph G on a nonempty finite vertex type with n ≥ 4 vertices and maxDegree = minDegree + 1, letting k be the number of vertices of maximum degree, one has 2m/n = δ + k/n, (1/n)·∑(d(u) − 2m/n)² = ((n−k)/n)(k/n)² + (k/n)((n−k)/n)², and this expression equals k(n−k)/n².",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684815,7 +685245,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_12": {
    "id": "A3835.claim_12",
@@ -684825,11 +685256,33 @@
    "label": "Equation (7), sufficiency for (1), p. 4",
    "original": "Hence, if \\frac{k(n-k)}{n^{2}}>\\frac{2m}{n(m+n)}+\\frac {1}{4(m+n) ^{2}}, then inequality (1) follows as above.",
    "plain": "度差为 1 的非次正则图，若严格满足式 (7)，则满足式 (1)。保留原文的充分条件方向。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Printed: \"Hence, if $\\frac{k(n-k)}{n^{2}}>\\frac{2m}{n(m+n)}+\\frac{1}{4(m+n)^{2}}$, then inequality (1) follows as above.\" The Lean's `condition7` is literally (7) with the strict >, the implication points the right way, and the conclusion is exactly (1) with denominator 2m+2n; the extra hypotheses (n ≥ 4, Δ − δ = 1, \"Assume first that $G$ is not subregular\") are the surrounding context. Hypotheses are satisfiable, e.g. n = 8, k = 4, degrees (3,3,3,3,2,2,2,2), m = 10, where 0.25 > 0.1397.",
+     "readback": "For every simple graph G on a nonempty finite vertex type with at least 4 vertices, whose maximum degree equals its minimum degree plus one and which is not subregular, if k(n−k)/n² > 2m/(n(m+n)) + 1/(4(m+n)²) (k = number of maximum-degree vertices, n = order, m = size), then μ(G) − 2m/n > 1/(2m+2n).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684843,7 +685296,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_13": {
    "id": "A3835.claim_13",
@@ -684853,11 +685307,33 @@
    "label": "Equation (8), p. 4",
    "original": "Assume for contradiction that (7) fails. Suppose first that either $k=2$ or $n-k=2.$ Since (7) fails, we see that 2-\\frac{4}{n} & =\\frac{(n-2) 2}{n}\\leq\\frac{k(n-k)}{n}\\leq\\frac{2m}{m+n}+\\frac{n}{4(m+n) ^{2}}\\\\ & =2-\\frac{2n}{m+n}+\\frac{n}{4(m+n) ^{2}}.",
    "plain": "按原文反证法，若 k 或 n−k 为 2 且式 (7) 不成立，得到式 (8) 的连续等式与不等式。代数步骤对 n≥4、m≥0 的实数也成立。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Printed (8): \"$2-\\frac4n=\\frac{(n-2)2}{n}\\leq\\frac{k(n-k)}{n}\\leq\\frac{2m}{m+n}+\\frac{n}{4(m+n)^{2}}=2-\\frac{2n}{m+n}+\\frac{n}{4(m+n)^{2}}$\", derived under \"Suppose first that either $k=2$ or $n-k=2.$ Since (7) fails\". All four links, with their exact strict/non-strict signs, are present; negating the strict (7) correctly yields the non-strict middle bound after multiplying by n > 0. Stating it for real n ≥ 4, m ≥ 0 is a harmless algebraic generalisation of the graph instance, denominators stay positive, and e.g. n = 4, k = 2, m = 5 satisfies the hypotheses.",
+     "readback": "For all real n ≥ 4, m ≥ 0 and k with k = 2 or n − k = 2 for which (7) fails (i.e. k(n−k)/n² ≤ 2m/(n(m+n)) + 1/(4(m+n)²)), the whole printed chain holds: 2 − 4/n = 2(n−2)/n, 2(n−2)/n ≤ k(n−k)/n, k(n−k)/n ≤ 2m/(m+n) + n/(4(m+n)²), and 2m/(m+n) + n/(4(m+n)²) = 2 − 2n/(m+n) + n/(4(m+n)²).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684871,7 +685347,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_14": {
    "id": "A3835.claim_14",
@@ -684881,11 +685358,33 @@
    "label": "Monotonicity of the RHS of (8), p. 5",
    "original": "Noting that (8) increases in $m$, we obtain",
    "plain": "固定 n≥4，式 (8) 末端作为非负实数 m 的函数严格递增。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Printed: \"Noting that (\\ref{in7}) increases in $m$, we obtain\". The Lean formalises exactly the right-hand side of (8) as a function of m and asserts it increases; its derivative n(2(m+n) − 1/2)/(m+n)³ is positive for m + n ≥ 4, so the strict-monotonicity reading of \"increases\" is correct. The domain m ≥ 0 covers all graph sizes and keeps m + n > 0, so no division by zero occurs, and n ≥ 4 matches the theorem's context.",
+     "readback": "For every real n ≥ 4, the function m ↦ 2 − 2n/(m+n) + n/(4(m+n)²) is strictly increasing on the set of reals m ≥ 0.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684899,7 +685398,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_15": {
    "id": "A3835.claim_15",
@@ -684909,11 +685409,33 @@
    "label": "Contradiction after (8), class of size two, p. 5",
    "original": "2m=\\delta n+k\\leq\\delta n+n-2\\leq n^{2}-2n-2. Noting that (8) increases in $m$, we obtain -\\frac{4}{n^{2}}\\leq-\\frac{4}{n^{2}-2}+\\frac{1}{(n^{2}-2) ^{2}}, a contradiction for $n\\geq4$.",
    "plain": "式（8）后大小为 2 的分支。顶点数、边数、高度数点的个数和最小度均为自然数。保留 2m=δn+k、δ≤n−3 和文中的边数上界，断言反证得到的数值不等式不成立。第 13、14 条分别给出式（8）和单调性。第 23 条从图的假设推出整条边数估计并完成式（7），其中使用实数代数引理 two_class_estimate。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper writes: \"Noting that (\\ref{in7}) increases in $m$, we obtain $-\\frac{4}{n^{2}}\\leq-\\frac{4}{n^{2}-2}+\\frac{1}{(n^{2}-2)^{2}}$, a contradiction for $n\\geq4$.\" The Lean states exactly the impossibility of that printed inequality for n ≥ 4, keeping the case hypotheses (k = 2 or n − k = 2, δ ≤ n − 3, 2m = δn + k ≤ n² − 2n − 2). All natural subtractions are safe (n ≥ 4, and k > n makes n − k = 0 ≠ 2), and the real denominators n², n²−2 are positive. The hypotheses are satisfiable, e.g. n = 4, m = 3, k = 2, δ = 1, and the negated inequality is indeed false for every n ≥ 4.",
+     "readback": "For all natural numbers n, m, k, δ with n ≥ 4, m > 0, k > 0, either k = 2 or n − k = 2, δ ≤ n − 3, 2m = δn + k and 2m ≤ n² − 2n − 2, the real inequality −4/n² ≤ −4/(n²−2) + 1/(n²−2)² is false.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684927,7 +685449,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_16": {
    "id": "A3835.claim_16",
@@ -684937,11 +685460,33 @@
    "label": "Theorem 2 proof, both degree classes of size at least three, p. 5",
    "original": "let $k\\geq3$ and $n-k\\geq3;$ thus, $n\\geq6.$ We have 2m=\\delta n+k\\leq\\delta n+n-3\\leq(n-2) n+n-3. By assumption inequality (7) fails; hence, 3-\\frac{9}{n}\\leq\\frac{(n-k) k}{n}\\leq2-\\frac{2n}{m+n}+\\frac {n}{4(m+n) ^{2}}\\leq2-\\frac{4n}{n^{2}+n-3}+\\frac{n}{(n^{2}+n-3) ^{2}}. This inequality is a contradiction for $n\\geq6,$ completing the proof of (7).",
    "plain": "若两组大小均至少为 3 且边数满足所列上界，链条最左下界严格大于最右上界，故由否定 (7) 得到的中间比较不可能成立。证明左右两端估计、矛盾所需严格比较和 (7)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Printed: \"$3-\\frac{9}{n}\\leq\\frac{(n-k)k}{n}\\leq2-\\frac{2n}{m+n}+\\frac{n}{4(m+n)^{2}}\\leq2-\\frac{4n}{n^{2}+n-3}+\\frac{n}{(n^{2}+n-3)^{2}}$. This inequality is a contradiction for $n\\geq6$, completing the proof of (\\ref{in6}).\" The Lean keeps the first and third links, replaces the middle link (valid only under the assumption that (7) fails) by the strict reversal B < 3 − 9/n that produces the contradiction, and concludes (7) itself, which is exactly the printed outcome; condition7 matches (7) symbol for symbol. Using reals with k ≥ 3, n − k ≥ 3 (hence n ≥ 6) covers the printed integer case, all denominators (n, m+n, n²+n−3) are positive, and the conjunction is genuinely satisfiable (n = 6, k = 3, m = 0).",
+     "readback": "For all real n, m, k with k ≥ 3, n − k ≥ 3, m ≥ 0 and 2m ≤ (n−2)n + n − 3, one has 3 − 9/n ≤ (n−)k/n, the quantity 2 − 2n/(m+n) + n/(4(m+n)²) is at most 2 − 4n/(n²+n−3) + n/(n²+n−3)², that last quantity is strictly below 3 − 9/n, and inequality (7) holds: k(n−k)/n² > 2m/(n(m+n)) + 1/(4(m+n)²).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684955,7 +685500,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_17": {
    "id": "A3835.claim_17",
@@ -684965,11 +685511,33 @@
    "label": "Proposition 4, structure and spectrum, p. 3",
    "original": "Inequality (1) holds if $G$ has $n-2$ vertices of degree $n-1$ and $2$ vertices of degree $n-2$. Clearly, $G$ is the complete graph of order $n$ with one edge removed. Using the theorem of Finck and Grohmann [6] (see also [2], Theorem 2.8), we find that \\mu(G) =\\frac{n-3+\\sqrt{n^{2}+2n-7}}{2}. Hence, in view of $2m=n^{2}-n-2,$ we obtain,",
    "plain": "有 n−2 个满度点和两个度为 n−2 的点，n≥4。补图恰有一条边。计算 2m 和邻接谱半径，取平方根的正支。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The proof of Proposition 4 says \"Clearly, $G$ is the complete graph of order $n$ with one edge removed\", \"$\\mu(G)=\\frac{n-3+\\sqrt{n^{2}+2n-7}}{2}$\" and \"in view of $2m=n^{2}-n-2$\"; the Lean reproduces all three facts with the degree profile of Proposition 4 (\"$n-2$ vertices of degree $n-1$ and $2$ vertices of degree $n-2$\"). The bound n ≥ 4 is the ambient hypothesis of Theorem 2 and is needed (for n = 3 the profile is P₃ and (1) fails). Natural subtractions n − 1, n − 2 are safe for n ≥ 4, the square root argument is positive, and K_n minus an edge satisfies the hypotheses.",
+     "readback": "For every graph G on a vertex type of cardinality n ≥ 4 having exactly n − 2 vertices of degree n − 1 and exactly 2 vertices of degree n − 2, the complement of G has exactly one edge, 2m = n² − n − 2, and the largest adjacency eigenvalue equals (n − 3 + √(n² + 2n − 7))/2.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -684983,7 +685551,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_18": {
    "id": "A3835.claim_18",
@@ -684993,11 +685562,33 @@
    "label": "Proposition 4, rationalization and comparison, p. 3",
    "original": "\\mu(G) -\\frac{2m}{n} & =\\frac{\\sqrt{n^{2}+2n-7}-(n+1-\\frac{4}{n})}{2}=\\frac{4n-8}{n^{2}(\\sqrt{n^{2} +2n-7}+(n+1-\\frac{4}{n}))}\\\\ & >\\frac{4n-8}{n^{2}(n+1+(n+1-\\frac{4}{n}))}\\geq\\frac{2n-4}{n(n^{2}+n-2)}\\geq\\frac{1}{n^{2}+n-2}=\\frac {1}{2m+2n},",
    "plain": "保留有理化之前、之后的式子及每步严格或非严格比较，直至 1/(2m+2n)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "This is verbatim the displayed chain in the proof of Proposition 4: \"$\\mu(G)-\\frac{2m}{n}=\\frac{\\sqrt{n^{2}+2n-7}-(n+1-\\frac{4}{n})}{2}=\\frac{4n-8}{n^{2}(\\sqrt{n^{2}+2n-7}+(n+1-\\frac{4}{n}))}>\\ldots\\geq\\frac{2n-4}{n(n^{2}+n-2)}\\geq\\frac{1}{n^{2}+n-2}=\\frac{1}{2m+2n}$\". Every equality/strict/non-strict sign is preserved in the same order, and t is the printed n + 1 − 4/n. For n ≥ 4 all denominators (n, n²+n−2, s+t, n+1+t, 2m+2n) are positive and 4n − 8 > 0, so no division-by-zero default is used; K_n minus an edge realises the hypotheses.",
+     "readback": "For every graph G on n ≥ 4 vertices with n − 2 vertices of degree n − 1 and 2 of degree n − 2, writing s = √(n²+2n−7) and t = n + 1 − 4/n, one has μ(G) − 2m/n = (s − t)/2 = (4n − 8)/(n²(s + t)) > (4n − 8)/(n²(n + 1 + t)) ≥ (2n − 4)/(n(n² + n − 2)) ≥ 1/(n² + n − 2) = 1/(2m + 2n).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685011,7 +685602,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_19": {
    "id": "A3835.claim_19",
@@ -685021,11 +685613,33 @@
    "label": "Proposition 4, p. 3",
    "original": "Inequality (1) holds if $G$ has $n-2$ vertices of degree $n-1$ and $2$ vertices of degree $n-2$.",
    "plain": "在定理 2 的阶数范围，n−2 个 n−1 度点和两个 n−2 度点的图满足式 (1)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Proposition 4 reads: \"Inequality (\\ref{in1}) holds if $G$ has $n-2$ vertices of degree $n-1$ and $2$ vertices of degree $n-2$\", and (1) is \"$\\mu(G)-2m/n>1/(2m+2n)$\". strongBound unfolds to exactly this strict inequality with meanD = 2m/n, and the degree profile is encoded correctly. The n ≥ 4 restriction is the theorem's ambient range (the statement is false for n = 3, e.g. P₃), the hypotheses are realised by K_n minus one edge, and no denominator vanishes.",
+     "readback": "For every graph G on n ≥ 4 vertices with exactly n − 2 vertices of degree n − 1 and exactly 2 vertices of degree n − 2, the largest adjacency eigenvalue minus 2m/n is strictly greater than 1/(2m + 2n).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685039,7 +685653,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_20": {
    "id": "A3835.claim_20",
@@ -685049,11 +685664,33 @@
    "label": "Proposition 5, matching and spectrum, pp. 3–4",
    "original": "Inequality (1) holds if $G$ has $n-2$ vertices of degree $n-2$ and $2$ vertices of degree $n-1$. We easily deduce that $n$ is even, say $n=2k,$ and that $G$ is the complement of a $(k-1) $-matching. Using the theorem of Finck and Grohmann, we find that \\mu(G) =\\frac{n-3+\\sqrt{n^{2}-2n+9}}{2}. Hence, in view of $2m=n^{2}-2n+2,$ we obtain,",
    "plain": "两点满度，其余 n−2 个点度为 n−2。证明 n=2k，补图有 k−1 条边且每点度至多为 1，再给出 2m 和 μ 的精确值。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper says \"Inequality (\\ref{in1}) holds if $G$ has $n-2$ vertices of degree $n-2$ and $2$ vertices of degree $n-1$\" and in the proof \"We easily deduce that $n$ is even, say $n=2k,$ and that $G$ is the complement of a $(k-1)$-matching\", with \"$\\mu(G)=\\frac{n-3+\\sqrt{n^{2}-2n+9}}{2}$\" and \"$2m=n^{2}-2n+2$\"; all four facts are reproduced with the right constants and signs. The degree profile is encoded correctly (a = 2 counts degree n-1, b = n-2 counts degree n-2). The extra hypothesis n ≥ 4 is the ambient hypothesis of Theorem 2, which these propositions are explicitly announced to serve; the natural subtraction k-1 is safe because n ≥ 4 forces k ≥ 2, and the hypotheses are realisable (K4 minus one edge for n = 4).",
+     "readback": "For every finite nonempty vertex type V and every simple graph G on V with n = |V| ≥ 4, if exactly 2 vertices have degree n-1 and exactly n-2 vertices have degree n-2, then n is even (n = 2k for some natural k), the complement Gᶜ has maximum degree at most 1 and exactly k-1 edges (i.e. G is the complement of a (k-1)-matching), the size satisfies 2m = n²-2n+2, and the spectral radius equals (n-3+√(n²-2n+9))/2.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685067,7 +685704,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_21": {
    "id": "A3835.claim_21",
@@ -685077,11 +685715,33 @@
    "label": "Proposition 5, rationalization and comparison, p. 4",
    "original": "\\mu(G) -\\frac{2m}{n} & =\\frac{\\sqrt{n^{2}-2n+9}-(n-1+\\frac{4}{n})}{2}=\\frac{4n-8}{n^{2}(\\sqrt{n^{2} -2n+9}+(n-1+\\frac{4}{n}))}\\\\ & >\\frac{4n-8}{n^{2}(n+1+(n-1+\\frac{4}{n}))}=\\frac{2n-4}{n(n^{2}+2)}\\geq\\frac{1}{n^{2}+2}=\\frac{1}{2m+2n},",
    "plain": "对命题 5 的度数分布，逐项核验原文有理化等式、严格下界、随后的等号及非严格下界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "This is verbatim the displayed chain of the proof of \"Inequality (\\ref{in1}) holds if $G$ has $n-2$ vertices of degree $n-2$ and $2$ vertices of degree $n-1$\": \"$\\frac{\\sqrt{n^{2}-2n+9}-(n-1+\\frac{4}{n})}{2}=\\frac{4n-8}{n^{2}(\\sqrt{n^{2}-2n+9}+(n-1+\\frac{4}{n}))}>\\frac{4n-8}{n^{2}(n+1+(n-1+\\frac{4}{n}))}=\\frac{2n-4}{n(n^{2}+2)}\\geq\\frac{1}{n^{2}+2}=\\frac{1}{2m+2n}$\". The strict step is strict, the fourth step is an equality (not ≥ as in Proposition 4) and the fifth is non-strict, exactly as printed; n ≥ 4 makes 4n-8 > 0, s < n+1 and 2n-4 ≥ n, and all denominators are nonzero.",
+     "readback": "For every simple graph G on n ≥ 4 vertices with exactly 2 vertices of degree n-1 and n-2 of degree n-2, writing s = √(n²-2n+9) and t = n-1+4/n, one has μ(G) - 2m/n = (s-t)/2 = (4n-8)/(n²(s+t)) > (4n-8)/(n²(n+1+t)) = (2n-4)/(n(n²+2)) ≥ 1/(n²+2) = 1/(2m+2n).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685095,7 +685755,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_22": {
    "id": "A3835.claim_22",
@@ -685105,11 +685766,33 @@
    "label": "Proposition 5, p. 3",
    "original": "Inequality (1) holds if $G$ has $n-2$ vertices of degree $n-2$ and $2$ vertices of degree $n-1$.",
    "plain": "定理 2 的阶数范围中，n−2 个 n−2 度点和两个 n−1 度点的图满足式 (1)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Printed statement: \"Inequality (\\ref{in1}) holds if $G$ has $n-2$ vertices of degree $n-2$ and $2$ vertices of degree $n-1$\", where (1) is \"$\\mu(G)-2m/n>1/(2m+2n)$\". strongBound unfolds to exactly this strict inequality with meanD = 2·|E|/n, and the degree profile is read correctly (2 vertices of degree n-1, n-2 of degree n-2). The n ≥ 4 restriction is inherited from Theorem 2, whose proof these propositions prepare; without it the printed inequality would even fail at n = 2, so nothing is silently strengthened beyond the paper's context.",
+     "readback": "For every simple graph G on n ≥ 4 vertices having exactly 2 vertices of degree n-1 and exactly n-2 vertices of degree n-2, the spectral radius minus the average degree 2m/n is strictly greater than 1/(2m+2n).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685123,7 +685806,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_23": {
    "id": "A3835.claim_23",
@@ -685133,11 +685817,33 @@
    "label": "Degree bounds used to prove (7), p. 5",
    "original": "In view of Propositions 4 and 5, we may assume that $\\delta\\leq n-3,$ and so 2m=\\delta n+k\\leq\\delta n+n-2\\leq n^{2}-2n-2. let $k\\geq3$ and $n-k\\geq3;$ thus, $n\\geq6.$ We have 2m=\\delta n+k\\leq\\delta n+n-3\\leq(n-2) n+n-3. This inequality is a contradiction for $n\\geq6,$ completing the proof of (7).",
    "plain": "排除命题 4、5 并假设度差为 1 且非次正则。验证 2m=δn+k，两个分支的度和上界及式 (7)。不将 (7) 施加到先行排除的特殊图。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper writes \"In view of Propositions \\ref{pro1} and \\ref{pro2}, we may assume that $\\delta\\leq n-3,$ and so $2m=\\delta n+k\\leq\\delta n+n-2\\leq n^{2}-2n-2$\" and \"Finally, let $k\\geq3$ and $n-k\\geq3;$ thus, $n\\geq6.$ We have $2m=\\delta n+k\\leq\\delta n+n-3\\leq(n-2)n+n-3$\"; the Lean reproduces these chains with non-strict bounds and correctly converts the appeal to Propositions 4/5 into the two excluded-profile hypotheses. The final conjunct condition7 is literally (6), whose proof this case analysis concludes (\"completing the proof of (\\ref{in6})\"), so asserting it as the conclusion (rather than as the temporary contradiction hypothesis) matches the printed endpoint. k is the number of Δ-degree vertices, ¬subregular gives 2 ≤ k ≤ n-2, and n ≥ 4 keeps all denominators nonzero.",
+     "readback": "For every simple graph G on n ≥ 4 vertices with Δ = δ+1 which is not subregular and which has neither of the two degree profiles of Propositions 4 and 5, writing k for the number of vertices of maximum degree, δ for the minimum degree and m for the size: 2m = δn+k; if k = 2 or n-k = 2 then δ ≤ n-3, 2m ≤ δn+n-2 and δn+n-2 ≤ n²-2n-2; if k ≥ 3 and n-k ≥ 3 then n ≥ 6, 2m ≤ δn+n-3 and δn+n-3 ≤ (n-2)n+n-3; and moreover inequality (6), k(n-k)/n² > 2m/(n(m+n)) + 1/(4(m+n)²), holds.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685151,7 +685857,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_24": {
    "id": "A3835.claim_24",
@@ -685161,11 +685868,33 @@
    "label": "Theorem 2, equation (1) and abstract (b), pp. 1–2",
    "original": "If $G$ is an irregular graph of order $n\\geq4$ and size $m$, then \\mu(G) -2m/n>1/(2m+2n) unless $G$ is subregular.",
    "plain": "任意 n≥4 的不规则且非次正则图，μ 减平均度严格大于 1/(2m+2n)。次正则按度差恰为 1 且其中一组恰有一个点定义。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Printed: \"If $G$ is an irregular graph of order $n\\geq4$ and size $m$, then $\\mu(G)-2m/n>1/(2m+2n)$ unless $G$ is subregular.\" The Lean carries n ≥ 4, irregularity as minDegree < maxDegree, and the exception as ¬subregular (Δ = δ+1 with exactly one vertex in one of the two degree classes), which is the paper's definition of subregular. The bound is strict with denominator 2m+2n, matching (1) and abstract (b); n ≥ 4 keeps it nonzero and the hypotheses are satisfiable.",
+     "readback": "For every simple graph G on n ≥ 4 vertices that is irregular (minDegree < maxDegree) and not subregular, μ(G) - 2m/n > 1/(2m+2n), with m the size of G.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685179,7 +685908,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_25": {
    "id": "A3835.claim_25",
@@ -685189,11 +685919,33 @@
    "label": "Subregular case, minimum degree and size, p. 5",
    "original": "Since $G$ is subregular, it has either a single vertex of degree $\\Delta$ or a single vertex of degree $\\delta.$ Clearly, $\\delta\\geq1$, and so $m>n/2.$",
    "plain": "按原文未加连通性，考察所有 n≥4 的次正则图。两条不相交的边外加一个孤立点构成五点反例，最小度为 0，边数为 2。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper states \"Since $G$ is subregular, it has either a single vertex of degree $\\Delta$ or a single vertex of degree $\\delta.$ Clearly, $\\delta\\geq1$, and so $m>n/2.$\" The Lean reproduces exactly δ ≥ 1 (non-strict) and m > n/2 (strict), with real division on the right-hand side rather than truncated natural division. The printed \"clearly δ ≥ 1\" tacitly ignores disconnected subregular graphs such as 2K₂ ∪ K₁ (n = 5), and the Lean keeps the assertion as printed instead of adding a connectedness hypothesis, which is the required behaviour.",
+     "readback": "For every simple graph G on n ≥ 4 vertices that is subregular (Δ = δ+1 and exactly one vertex lies in one of the two degree classes), the minimum degree is at least 1 and the size m, as a real number, is strictly greater than n/2.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "refute_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -685207,7 +685959,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z",
+   "severity": "实质性"
   },
   "A3835.claim_26": {
    "id": "A3835.claim_26",
@@ -685217,11 +685971,33 @@
    "label": "Quotient matrices and interlacing, pp. 5–6",
    "original": "Select a vertex $u\\in V$ with $d(u) =k+1;$ partition $V$ as $V=\\{u\\} \\cup V\\backslash\\{u\\} $ and let $B$ be the quotient matrix of this partition (see, e.g. [8], Ch. 9), i.e., B=\\begin{pmatrix} 0 & \\frac{k+1}{n-1}\\\\ k+1 & k-\\frac{k+1}{n-1}\\end{pmatrix}. ... Select $u\\in V$ with $d(u) =k-1;$ partition $V$ as $V=\\{u\\} \\cup V\\backslash\\{u\\} $ and let $B$ be the quotient matrix of this partition, i.e., B=\\begin{pmatrix} 0 & \\frac{k-1}{n-1}\\\\ k-1 & k-\\frac{k-1}{n-1}\\end{pmatrix}. Writing $P(x) $ for the characteristic polynomial of $B$ ... By interlacing, $P(\\mu) \\geq0>P(c) ,$ completing the proof of (2).",
    "plain": "除 u 外各点度均为 k，u 的度 d 为 k+1 或 k−1。按图中印出的列平均约定从邻接矩阵实际计算两块商矩阵，求其特征多项式 P，证明 P(μ)≥0。两种情形下 P(c) 的符号分别验证。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper prints \"B=\\begin{pmatrix}0&\\frac{k+1}{n-1}\\\\ k+1&k-\\frac{k+1}{n-1}\\end{pmatrix}\" and the analogous matrix with k−1, and concludes \"By interlacing, $P(\\mu)\\geq0>P(c)$\". blockAvg divides by the column block's cardinality, so the Lean matrix reproduces exactly the printed (transposed relative to the usual quotient convention) B in both cases d=k+1 and d=k−1; the charpoly identity x(x−(k−d/(n−1)))−d²/(n−1) is the correct 2×2 characteristic polynomial, and n ≥ 4 keeps n−1 and |V∖{u}| nonzero. The hypotheses allow k=1, d=0 (isolated exceptional vertex), which the paper excludes by \"Clearly, $\\delta\\geq1$\", but the asserted identities and interlacing inequality still hold there, so this extra generality is harmless.",
+     "readback": "For every simple graph G on a finite nonempty vertex type with n = |V| ≥ 4, every vertex u and naturals k ≥ 1 and d with either d = k+1 or d+1 = k, such that deg(u) = d and every other vertex has degree k, the 2×2 matrix of block averages of the adjacency matrix for the partition {u}, V∖{u} (each entry divided by the size of the column block) equals [[0, d/(n−1)], [d, k − d/(n−1)]], its characteristic polynomial evaluated at any real x equals x(x − (k − d/(n−1))) − d²/(n−1), and this polynomial is ≥ 0 at μ(G), the largest adjacency eigenvalue.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_26",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685235,7 +686011,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_27": {
    "id": "A3835.claim_27",
@@ -685245,11 +686022,33 @@
    "label": "Unique maximum degree, parameter identities, p. 5",
    "original": "$G$\\textbf{has a single vertex of degree}$\\Delta$ Setting $\\Delta=k+1$ and c=\\frac{nk+1}{n}+\\frac{1}{n(k+3)}=k+\\frac{k+4}{n(k+3)}, in view of $2m=nk+1,$ inequality (2) amounts to $\\mu>c(G) .$ Writing $P(x) $ for the characteristic polynomial of $B$ and observing that $k\\leq n-2,$ we have",
    "plain": "唯一高一度点时，令 Δ=k+1。验证 k 的范围、握手式、c 的两个表达式及 μ>c 与式 (2) 的等价性。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Paper: \"Setting $\\Delta=k+1$ and $c=\\frac{nk+1}{n}+\\frac{1}{n(k+3)}=k+\\frac{k+4}{n(k+3)}$, in view of $2m=nk+1$, inequality (\\ref{in2}) amounts to $\\mu>c(G)$.\" The handshake sum gives 2m = (n−1)k+(k+1) = nk+1, maxDegree = k+1 so deltaBound's right side is 1/(n(k+3)), and the stated c-identity is exactly the printed one. The bounds 1 ≤ k (paper's \"Clearly, $\\delta\\geq1$\") and k ≤ n−2 (\"observing that $k\\leq n-2$\") are genuine consequences of the hypotheses, and n ≥ 4 avoids all zero denominators.",
+     "readback": "For every graph G on n ≥ 4 vertices with a vertex u of degree k+1 while all other vertices have degree k, writing a = k as a real and m = |E|, one has 1 ≤ a ≤ n−2, 2m = na+1, the printed identity (na+1)/n + 1/(n(a+3)) = a + (a+4)/(n(a+3)), and inequality (2) (μ − 2m/n > 1/(nΔ+2n)) is equivalent to μ > a + (a+4)/(n(a+3)).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685263,7 +686062,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_28": {
    "id": "A3835.claim_28",
@@ -685273,11 +686073,33 @@
    "label": "Unique maximum degree, expansion of P(c), p. 5",
    "original": "Writing $P(x) $ for the characteristic polynomial of $B$ and observing that $k\\leq n-2,$ we have P(c) & =(k+\\frac{k+4}{n(k+3)}) (k+\\frac{k+4}{n(k+3)}-(k-\\frac{k+1}{n-1})) -\\frac{(k+1) ^{2}}{n-1}\\\\ & =k\\frac{k+4}{n(k+3)}+\\frac{1}{n^{2}}(\\frac{k+4} {k+3}) ^{2}+(\\frac{k+4}{n(k+3)}) \\frac{k+1}{n-1}-\\frac{k+1}{n-1}\\\\ & =-\\frac{3}{n(k+3)}+\\frac{1}{n^{2}}(\\frac{k+4} {k+3}) ^{2}+\\frac{(k+1)}{n(n-1) (k+3)}\\\\ & =\\frac{1}{n^{2}(k+3)}(-3n+2k+6+\\frac{1}{k+3} +\\frac{k+1}{n-1}) \\\\ & \\leq\\frac{1}{n^{2}(k+3)}(-3n+2(n-2) +6+\\frac{1}{4}+1) <0.",
    "plain": "把定义的 c 代入商矩阵特征多项式。逐步展开、合并、提因子、代入 k 的范围并证末项严格为负。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "This is line for line the printed align chain ending \"$\\leq\\frac{1}{n^{2}(k+3)}(-3n+2(n-2)+6+\\frac{1}{4}+1)<0$\", including the constants 1/4 and +1 and the non-strict ≤ before the strict <0. Each equality is the paper's own algebra (verified e.g. at n=5,k=1: all expressions equal −0.0625), the ≤ step uses k ≤ n−2, k ≥ 1 and (k+1)/(n−1) ≤ 1, and t < 0 needs n ≥ 4, all available from the hypotheses. No misprint is corrected and no division by zero occurs.",
+     "readback": "For G on n ≥ 4 vertices with one vertex u of degree j+1 and all others of degree j, putting k = j, c = k+(k+4)/(n(k+3)), a = (k+4)/(n(k+3)), the characteristic polynomial of the vertex quotient at c equals c(c−(k−(k+1)/(n−1)))−(k+1)²/(n−1), which equals k·a + (1/n²)((k+4)/(k+3))² + a(k+1)/(n−1) − (k+1)/(n−1), which equals −3/(n(k+3)) + (1/n²)((k+4)/(k+3))² + (k+1)/(n(n−1)(k+3)), which equals (1/(n²(k+3)))(−3n+2k+6+1/(k+3)+(k+1)/(n−1)), which is ≤ (1/(n²(k+3)))(−3n+2(n−2)+6+1/4+1) < 0.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_28",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685291,7 +686113,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_29": {
    "id": "A3835.claim_29",
@@ -685301,11 +686124,33 @@
    "label": "Unique maximum degree, interlacing conclusion, p. 6",
    "original": "By interlacing, $P(\\mu) \\geq0>P(c) ,$ and so $\\mu>c,$ completing the proof of (2) in this case.",
    "plain": "在唯一最大度分支，证明 P(μ)≥0>P(c)、μ>c 和式 (2)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Paper: \"By interlacing, $P(\\mu)\\geq0>P(c)$, and so $\\mu>c$, completing the proof of (\\ref{in2}) in this case.\" The Lean keeps the non-strict ≥ at μ and the strict < at c and at μ > c, and deltaBound is literally (2) since maxDegree = k+1 gives 1/(nΔ+2n) = 1/(n(k+3)) and 2m = nk+1. Subregularity with a single high-degree vertex and n ≥ 4 are exactly the case hypotheses, so the statement is non-vacuous (e.g. P_3+K_2 on 5 vertices).",
+     "readback": "For G on n ≥ 4 vertices with a unique vertex u of degree k+1 and all other vertices of degree k, the characteristic polynomial P of the {u}/V∖{u} quotient satisfies P(μ(G)) ≥ 0 and P(c) < 0 for c = k+(k+4)/(n(k+3)), hence c < μ(G), and inequality (2), μ(G) − 2m/n > 1/(nΔ+2n), holds.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685319,7 +686164,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_30": {
    "id": "A3835.claim_30",
@@ -685329,11 +686175,33 @@
    "label": "Unique minimum degree, parameters and (2), p. 6",
    "original": "$G$\\textbf{has a single vertex of degree}$\\delta$ Setting $\\Delta=k$ and c=\\frac{nk-1}{n}+\\frac{1}{n(k+3)}=k-\\frac{k+1}{n(k+2)}, in view of $2m=nk-1,$ inequality (2) amounts to $\\mu>c.$ Writing $P(x) $ for the characteristic polynomial of $B$ and observing that $k\\leq n-2,$ we have",
    "plain": "唯一低一度点时，Δ=k，k≥1 由图的度数给出。证明 k≤n−2、2m=nk−1，并用原文第二个表达式 k−(k+1)/(n(k+2)) 表示 c 时的等价性。两个表达式是否相等另列。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Paper: \"Setting $\\Delta=k$ and $c=\\frac{nk-1}{n}+\\frac{1}{n(k+3)}=k-\\frac{k+1}{n(k+2)}$, in view of $2m=nk-1$, inequality (\\ref{in2}) amounts to $\\mu>c$\" (with \"observing that $k\\leq n-2$\"). The printed middle expression contains an evident misprint (k+3 where k+2 is meant); this claim uses only the printed final value cLow = k−(k+1)/(n(k+2)) and the equivalence with (2), which is exactly right because Δ = k makes the right-hand side 1/(n(k+2)) and 2m = nk−1 — the misprinted equality itself is left to the separate 'displayed equality defining c' claim, so nothing is silently corrected here. The guard 1 ≤ j makes the natural subtraction j−1 legitimate, and k ≤ n−2 follows since k = n−1 would force deg(u) = n−1.",
+     "readback": "For every graph G on n ≥ 4 vertices, every vertex u and natural j ≥ 1 such that deg(u) = j−1 and every other vertex has degree j, writing k = j as a real, one has k ≤ n−2, 2|E| = nk−1, and inequality (2) (μ − 2m/n > 1/(nΔ+2n)) is equivalent to μ > k − (k+1)/(n(k+2)).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685347,7 +686215,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_31": {
    "id": "A3835.claim_31",
@@ -685357,11 +686226,33 @@
    "label": "Unique minimum degree, displayed equality defining c, p. 6",
    "original": "c=\\frac{nk-1}{n}+\\frac{1}{n(k+3)}=k-\\frac{k+1}{n(k+2)},",
    "plain": "原样保留左边 k+3 和右边 k+2。取五点图，补图的边为 01、02、34，原图度为 2、3、3、3、3，两个数值不等。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper prints \"c=\\frac{nk-1}{n}+\\frac{1}{n(k+3)}=k-\\frac{k+1}{n(k+2)}\". The left side actually equals k−(k+2)/(n(k+3)), so the printed identity is a misprint (k+3 should be k+2); the Lean reproduces the k+3 exactly and does not silently repair it, which is what as_printed demands (the proposition is therefore false but faithful). The hypotheses (n ≥ 4, one exceptional vertex of degree k−1, all others of degree k = Δ) match the case \"G has a single vertex of degree δ\" with Δ = k, and are satisfiable (e.g. n = 5, degree sequence (3,3,3,3,2)); j ≥ 1 keeps the natural subtraction j−1 and all denominators n, k+2, k+3 away from 0.",
+     "readback": "For every finite nonempty vertex type V and simple graph G on V with at least 4 vertices, and for every vertex u and every natural j ≥ 1 such that d(u) = j−1 and every other vertex has degree j, writing n = |V| and k = j as reals, the number (nk−1)/n + 1/(n(k+3)) equals k − (k+1)/(n(k+2)).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "refute_claim_31",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -685375,7 +686266,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z",
+   "severity": "实质性"
   },
   "A3835.claim_32": {
    "id": "A3835.claim_32",
@@ -685385,11 +686278,33 @@
    "label": "Unique minimum degree, first three lines of P(c), p. 6",
    "original": "Writing $P(x) $ for the characteristic polynomial of $B$ and observing that $k\\leq n-2,$ we have P(c) & =(k-\\frac{k+1}{n(k+2)}) (k-\\frac{k+1}{n(k+2)}-(k-\\frac{k-1}{n-1})) -\\frac{(k-1) ^{2}}{n-1}\\\\ & =-\\frac{k(k+1)}{n(k+2)}+\\frac{1}{n^{2}}(\\frac{k+1}{k+2}) ^{2}+\\frac{k-1}{n(n-1) (k+2)}+\\frac{k-1}{n}\\\\ & =-\\frac{2}{n(k+2)}+\\frac{1}{n^{2}}(\\frac{k+1} {k+2}) ^{2}+\\frac{k-1}{n(n-1) (k+2)}",
    "plain": "依原文展开第一行的括号，代入 c 的右端表达式。前三行从实际商矩阵的特征多项式起逐项相等。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "This encodes the first three lines of \"P(c) = (k-\\frac{k+1}{n(k+2)})(k-\\frac{k+1}{n(k+2)}-(k-\\frac{k-1}{n-1}))-\\frac{(k-1)^2}{n-1} = \\dots\". Under the hypotheses the Lean quotient matrix computes to exactly the printed B = [[0,(k−1)/(n−1)],[k−1,k−(k−1)/(n−1)]] (blockAvg divides by the column class size, matching the printed orientation), and Mathlib's monic charpoly gives c² − tr·c + det, i.e. the printed first line; the two subsequent algebraic identities are genuinely true. c is taken as the right-hand printed expression k−(k+1)/(n(k+2)), the one actually used in the paper's computation, while the misprinted k+3 form is preserved separately in claim_31. All denominators n−1, k+2, n are nonzero since n ≥ 4 and k ≥ 1.",
+     "readback": "Under the same hypotheses (|V| ≥ 4, u the unique vertex of degree j−1, all other vertices of degree j, n = |V|, k = j real), the characteristic polynomial of the 2×2 vertex quotient matrix of the partition {u}, V∖{u}, evaluated at c = k − (k+1)/(n(k+2)), equals c·(c − (k − (k−1)/(n−1))) − (k−1)²/(n−1), and this in turn equals −k(k+1)/(n(k+2)) + (1/n²)((k+1)/(k+2))² + (k−1)/(n(n−1)(k+2)) + (k−1)/n, which equals −2/(n(k+2)) + (1/n²)((k+1)/(k+2))² + (k−1)/(n(n−1)(k+2)).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685403,7 +686318,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_33": {
    "id": "A3835.claim_33",
@@ -685413,11 +686329,33 @@
    "label": "Unique minimum degree, factorization of P(c), p. 6",
    "original": "-\\frac{2}{n(k+2)}+\\frac{1}{n^{2}}(\\frac{k+1} {k+2}) ^{2}+\\frac{k-1}{n(n-1) (k+2)} =\\frac{1}{n^{2}(k+2)}(-2n+2k+1+\\frac{1}{k+2} +\\frac{k-1}{(n-1)})",
    "plain": "保持原文括号内的 −2n+2k+1。举上述度为 2、3、3、3、3 的图，等号右端比左端多出 2/(n²(k+2))。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper prints \"=\\frac{1}{n^{2}(k+2)}(-2n+2k+1+\\frac{1}{k+2}+\\frac{k-1}{(n-1)})\". Multiplying out shows the two sides differ by 2/(n²(k+2)) (the correct constant would be 2k−1, not 2k+1), so this is an evident misprint in the printed chain; the Lean keeps the printed \"+1\" and the printed 1/(k+2), (k−1)/(n−1) terms verbatim rather than correcting them. Hypotheses and ranges are the same satisfiable ones as in claims 31–32, and no denominator vanishes.",
+     "readback": "For every graph as above (|V| ≥ 4, unique vertex u of degree j−1, all others of degree j, n = |V|, k = j real), the quantity −2/(n(k+2)) + (1/n²)((k+1)/(k+2))² + (k−1)/(n(n−1)(k+2)) equals 1/(n²(k+2))·(−2n + 2k + 1 + 1/(k+2) + (k−1)/(n−1)).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "refute_claim_33",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -685431,7 +686369,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z",
+   "severity": "实质性"
   },
   "A3835.claim_34": {
    "id": "A3835.claim_34",
@@ -685441,11 +686381,33 @@
    "label": "Unique minimum degree, strict upper bound, p. 6",
    "original": "\\frac{1}{n^{2}(k+2)}(-2n+2k+1+\\frac{1}{k+2} +\\frac{k-1}{(n-1)})  <\\frac{1}{n^{2}(k+2)}(-2n+2(n-2) +1+\\frac{1}{1+2}+1) <0.",
    "plain": "将第 6 页最后两行的严格比较单独作为数值推导核验，保留括号内的 +1。n ≥ 4，第 5 页该段沿用 δ ≥ 1，在唯一最小度分支中 Δ = k = δ + 1，故此步取 2 ≤ k ≤ n − 2。这里只用这些实数范围。δ ≥ 1 本身由第 25 条单列核验。lo_sign_graph 另外覆盖含孤立点的图，第 36 条定理不附加最小度限制。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "This is the printed \"<\\frac{1}{n^{2}(k+2)}(-2n+2(n-2)+1+\\frac{1}{1+2}+1)<0\", including the odd-looking constant 1/(1+2), with both inequalities strict as printed. The range k ≤ n−2 is the paper's \"observing that k≤n-2\", k ≥ 2 comes from \"Clearly, δ≥1\" together with Δ = k = δ+1, and n ≥ 4 from Theorem 2; stating it for real n,k is a harmless strengthening. Both inequalities do hold on that range (t's bracket is −5/3, and 2k+1/(k+2)+(k−1)/(n−1) ≤ 2n−4+1/4+1 < 2n−8/3), and n−1 ≥ 3, k+2 ≥ 4 avoid any zero denominators.",
+     "readback": "For all real n ≥ 4 and real k with 2 ≤ k ≤ n−2, the value 1/(n²(k+2))·(−2n+2k+1+1/(k+2)+(k−1)/(n−1)) is strictly less than t = 1/(n²(k+2))·(−2n+2(n−2)+1+1/(1+2)+1), and t is strictly less than 0.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_34",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685459,7 +686421,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_35": {
    "id": "A3835.claim_35",
@@ -685469,11 +686432,33 @@
    "label": "Unique minimum degree, interlacing conclusion, p. 6",
    "original": "By interlacing, $P(\\mu) \\geq0>P(c) ,$ completing the proof of (2).",
    "plain": "按实际展开中代入的右端 c，证明 P(μ)≥0>P(c)、μ>c 和式 (2)。使用前面明确算出的差额，不依赖错误等式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper concludes \"By interlacing, P(μ)≥0>P(c), completing the proof of (2)\", and earlier \"in view of 2m=nk-1, inequality (2) amounts to μ>c\"; the Lean states exactly these four facts, with deltaBound reading μ − 2m/n > 1/(n·maxDegree + 2n), i.e. equation (2) with Δ = k. The signs are non-strict for P(μ) and strict for P(c) and μ > c, as printed; the case hypotheses (unique vertex of degree δ = k−1) are satisfiable and force k ≤ n−2 automatically. Using c = k−(k+1)/(n(k+2)) (the expression the paper actually computes with) is consistent, and the degenerate sub-case k = 1 allowed by j ≥ 1 still satisfies all four assertions.",
+     "readback": "For every graph G on at least 4 vertices with a vertex u of degree j−1 (j ≥ 1) all of whose other vertices have degree j, writing n = |V|, k = j, P the characteristic polynomial of the 2×2 quotient matrix of {u}, V∖{u} and c = k − (k+1)/(n(k+2)), one has P(μ(G)) ≥ 0, P(c) < 0, c < μ(G), and μ(G) − 2m/n > 1/(nΔ + 2n).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685487,7 +686472,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_36": {
    "id": "A3835.claim_36",
@@ -685497,11 +686483,33 @@
    "label": "Theorem 2, equation (2), p. 2",
    "original": "If $G$ is an irregular graph of order $n\\geq4$ and size $m$, then \\mu(G) -2m/n>1/(2m+2n) unless $G$ is subregular. If $G$ is subregular with $\\Delta(G) =\\Delta$, then \\mu(G) -2m/n>1/(n\\Delta+2n) .",
    "plain": "对全部 n≥4 的次正则图，最大特征值与平均度之差严格大于 1/(nΔ+2n)。含最小度为零的情形。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper states \"If G is subregular with Δ(G)=Δ, then μ(G)-2m/n>1/(nΔ+2n)\", with \"Call a graph subregular if Δ(G)-δ(G)=1 and all but one vertices have the same degree.\" The Lean's gapOne uses maxDegree = minDegree + 1 (no truncating subtraction) and, since all degrees then lie in {δ,Δ}, the disjunction on the cardinality of the top-degree class expresses \"all but one vertices have the same degree\" exactly; the strict bound and the n ≥ 4 hypothesis of Theorem 2 are carried over. Subregular graphs exist for n ≥ 4 (e.g. degree sequence (3,3,3,3,2) on 5 vertices), and n·Δ+2n > 0, so no junk-value or vacuity issue.",
+     "readback": "For every finite nonempty vertex type V and simple graph G on V with |V| ≥ 4, if G is subregular in the sense that maxDegree = minDegree + 1 and either exactly one vertex has maximum degree or exactly one vertex fails to have maximum degree, then μ(G) − 2m/n > 1/(n·Δ(G) + 2n), where μ is the largest adjacency eigenvalue and 2m/n is twice the edge count divided by n.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_36",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685515,7 +686523,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_37": {
    "id": "A3835.claim_37",
@@ -685525,11 +686534,33 @@
    "label": "Cioabă–Gregory inequality, p. 2",
    "original": "Cioab\\u{a} and Gregory [3] showed that, if $G$ is irregular and $n\\geq4,$ then $\\mu-2m/n>1/(n\\Delta+2n) .$",
    "plain": "对 n≥4 的全部不规则图证明引言引用的界。非次正则情形由式 (1) 和平均度不超过最大度推出，其余用式 (2)。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Paper: \"Cioab\\u{a} and Gregory \\cite{CiGr07} showed that, if $G$ is irregular and $n\\geq4,$ then $\\mu-2m/n>1/(n\\Delta+2n).$\" The Lean uses n ≥ 4, irregularity as minDegree < maxDegree (equivalent for nonempty V), strict '>', meanD = 2·|edgeFinset|/n and denominator n·Δ + 2n exactly as printed. Since n ≥ 4 the division is by a positive real, and irregular graphs of order ≥ 4 exist, so the statement is non-vacuous.",
+     "readback": "For every finite nonempty vertex type V with decidable equality and every simple graph G on V, if the order n = |V| is at least 4 and G is irregular (minDegree G < maxDegree G), then the largest adjacency eigenvalue μ(G) minus 2m/n (m = number of edges) is strictly greater than 1/(nΔ + 2n), where Δ = maxDegree G.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_37",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685543,7 +686574,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_38": {
    "id": "A3835.claim_38",
@@ -685553,11 +686585,33 @@
    "label": "Equation (9), entire displayed chain, p. 6",
    "original": "[\\textbf{Proof of Theorem 3}]Set $V=V(G) $ and $\\mu =\\mu(G) ;$ given $u\\in V,$ write $\\Gamma(u) $ for the set of neighbors of $u.$ Select $u\\in V;$ let $A=\\Gamma(u) $, $B=V\\backslash(\\Gamma(u) \\cup\\{u\\}) ,$ and $e(A,B) $ be the number of $A-B$ edges. Since $G$ contains no $B_{k+1}$ and no $K_{2,l+1},$ we see that {\\sum\\limits_{v\\in A}} (d(v) -k-1) \\leq {\\sum\\limits_{v\\in A}} \\vert \\Gamma(v) \\cap B\\vert =e(A,B) = {\\sum\\limits_{v\\in A}} \\vert \\Gamma(v) \\cap A\\vert \\leq(n-d(u) -1) l.",
    "plain": "用非诱导子图的单射保边拷贝排除书图与 K₂,ₗ₊₁。A 是 u 的邻域，B 为其余非邻点。按印刷版最后的和仍取 v∈A。K₃ 取 k=l=1 时 A 内部计数为 2，B 为空，末端上界为 0。证明主定理时另行对 B 侧计数。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Paper (9): \"$\\sum_{v\\in A}(d(v)-k-1)\\leq\\sum_{v\\in A}|\\Gamma(v)\\cap B| =e(A,B)=\\sum_{v\\in A}|\\Gamma(v)\\cap A|\\leq(n-d(u)-1)l$\". The third term repeats the index set A (mathematically it should be a sum over B), an evident misprint, and the Lean keeps it verbatim ('between G A B = ∑ v ∈ A, (G.neighborFinset v ∩ A).card'), so it is faithful as printed even though that equality is not provable. All relations (≤, =, =, ≤), the real-valued subtraction n − d(u) − 1, and the subgraph-freeness hypotheses k ≤ l, no B_{k+1}, no K_{2,l+1} match; hypotheses are satisfiable (e.g. k = l = 0 with a matching).",
+     "readback": "For every finite nonempty graph G, all naturals k ≤ l such that G contains no K_2 + \\bar K_{k+1} (i.e. no B_{k+1}) and no K_{2,l+1} as a subgraph, and every vertex u, writing A = Γ(u) and B = V \\ (Γ(u) ∪ {u}): ∑_{v∈A}(d(v)−k−1) ≤ ∑_{v∈A}|Γ(v)∩B|, this equals the number e(A,B) of A–B edges, e(A,B) equals ∑_{v∈A}|Γ(v)∩A|, and ∑_{v∈A}|Γ(v)∩A| ≤ (n − d(u) − 1)·l.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "refute_claim_38",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -685571,7 +686625,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z",
+   "severity": "实质性"
   },
   "A3835.claim_39": {
    "id": "A3835.claim_39",
@@ -685581,11 +686637,33 @@
    "label": "Theorem 3 proof, row sum of C, p. 6",
    "original": "Letting $A$ be the adjacency matrix of $G,$ note that the $u$th row sum of the matrix C=A^{2}-(k+1-l) A-(n-1) lI_{n} is equal to {\\sum\\limits_{v\\in A}} (d(v) -k-1) -(n-1-d(u)) l;",
    "plain": "矩阵 C 直接由邻接矩阵、两个标量与单位矩阵构造，乘全一向量取第 u 行和。验证邻域度数求和的恒等式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Paper: \"the $u$th row sum of the matrix $C=A^{2}-(k+1-l)A-(n-1)lI_{n}$ is equal to $\\sum_{v\\in A}(d(v)-k-1)-(n-1-d(u))l$\". matC, coeffA = k+1−l and coeffB = (n−1)l are formed with real casts (no truncated ℕ subtraction), rowC is C applied to the all-ones vector, and the summation index is correctly read as Γ(u) despite the paper reusing the letter A for the adjacency matrix. The identity is purely algebraic, so omitting the theorem's freeness hypotheses does not change the printed equality.",
+     "readback": "For every finite nonempty graph G, all naturals k, l (no further hypotheses) and every vertex u, the u-th row sum of C = A² − (k+1−l)A − (n−1)l·I equals ∑_{v∈Γ(u)}(d(v)−k−1) − (n−1−d(u))·l, where A is the adjacency matrix and n = |V|.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_39",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685599,7 +686677,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_40": {
    "id": "A3835.claim_40",
@@ -685609,11 +686688,33 @@
    "label": "Theorem 3 proof, nonpositive row sums, p. 7",
    "original": "consequently, all row sums $C$ are nonpositive.",
    "plain": "在两类禁子图条件下，所有行和非正。将行和写成每对不同顶点的公共邻点数减其允许上界的总和。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Paper: \"consequently, all row sums $C$ are nonpositive.\" The Lean states rowC ≤ 0 for every u under exactly the theorem's hypotheses 0 ≤ k ≤ l, no B_{k+1}, no K_{2,l+1} (encoded by injective adjacency-preserving maps from K_2 + \\bar K_{k+1} and K_{2,l+1}), with the non-strict bound as printed. Hypotheses are satisfiable (e.g. k = l = 0 and a matching), and all arithmetic is over ℝ.",
+     "readback": "For every finite nonempty graph G and all naturals k ≤ l such that G has no B_{k+1} and no K_{2,l+1} subgraph, every row sum of C = A² − (k+1−l)A − (n−1)l·I is ≤ 0.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_40",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685627,7 +686728,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_41": {
    "id": "A3835.claim_41",
@@ -685637,11 +686739,33 @@
    "label": "Theorem 3 proof, eigenvector of C, p. 7",
    "original": "Letting $\\mathbf{x}=(x_{1},\\ldots,x_{n}) $ be an eigenvector of $A$ to $\\mu,$ we see that the value \\lambda=\\mu^{2}-(k+1-l) \\mu-(n-1) l is an eigenvalue of $C$ with eigenvector $\\mathbf{x}$.",
    "plain": "任一非零实特征向量 x 满足 Ax=μx 时，也满足 Cx=λx，其中 λ 为原文关于 μ 的二次式。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Paper: \"Letting $\\mathbf{x}$ ... be an eigenvector of $A$ to $\\mu,$ we see that the value $\\lambda=\\mu^{2}-(k+1-l)\\mu-(n-1)l$ is an eigenvalue of $C$ with eigenvector $\\mathbf{x}$.\" The Lean's lamC is exactly that quadratic in μ(G) and matC is exactly C; the eigenvector condition is written as the matrix–vector equation together with x ≠ 0, which is the correct reading of 'eigenvalue with eigenvector x'. Hypotheses are satisfiable (a Perron eigenvector for μ exists) and no default-value traps occur.",
+     "readback": "For every finite nonempty graph G, all naturals k, l and every nonzero real vector x on V, if A·x = μ(G)·x then x is nonzero and C·x = λ·x with C = A² − (k+1−l)A − (n−1)l·I and λ = μ(G)² − (k+1−l)μ(G) − (n−1)l.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_41",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685655,7 +686779,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_42": {
    "id": "A3835.claim_42",
@@ -685665,11 +686790,33 @@
    "label": "Theorem 3 proof, sign of lambda, p. 7",
    "original": "\\lambda=\\mu^{2}-(k+1-l) \\mu-(n-1) l is an eigenvalue of $C$ with eigenvector $\\mathbf{x}$. Therefore, $\\lambda \\leq0,$ and so,",
    "plain": "对无上述两类子图的图，λ 非正。使用坐标和归一的非负特征向量写出行和的凸组合。无需连通假设。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper defines λ=μ^2-(k+1-l)μ-(n-1)l as an eigenvalue of C and states: \"Therefore, λ≤0, and so, μ≤...\" The Lean uses the same coefficients, n=|V| with V nonempty, and encodes the no-B_{k+1} and no-K_{2,l+1} hypotheses from the preceding proof paragraph. No bound, index, or printed constant is altered.",
+     "readback": "For every finite nonempty graph G and natural numbers k≤l avoiding the book pattern with k+1 common neighbours of an edge and the K_{2,l+1} pattern, λ=μ(G)^2-(k-l+1)μ(G)-(n-1)l is nonpositive, where μ(G) is the largest adjacency eigenvalue and n is the number of vertices.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_42",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685683,7 +686830,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_43": {
    "id": "A3835.claim_43",
@@ -685693,11 +686841,33 @@
    "label": "Theorem 3 proof, quadratic bound, p. 7",
    "original": "is an eigenvalue of $C$ with eigenvector $\\mathbf{x}$. Therefore, $\\lambda \\leq0,$ and so, \\mu\\leq(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2,",
    "plain": "解二次不等式，取较大实根为上界，保留 l=0 或 n=1 时常数项为零的情形。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper immediately concludes from λ≤0: \"μ≤(k-l+1+√((k-l+1)^2+4l(n-1)))/2\". The Lean rootC is exactly (a+sqrt(a^2+4b))/2 with a=k+1-l and b=(n-1)l, under k≤l and the avoidance hypotheses. The inequality is non-strict as printed.",
+     "readback": "For every finite nonempty graph G and k≤l avoiding the stated book and K_{2,l+1} patterns, the spectral radius μ(G) is at most the larger root (k-l+1+sqrt((k-l+1)^2+4l(n-1)))/2.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_43",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685711,7 +686881,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_44": {
    "id": "A3835.claim_44",
@@ -685721,11 +686892,33 @@
    "label": "Theorem 3, equation (4) and abstract (c), pp. 1–2",
    "original": "Let $0\\leq k\\leq l.$ If $G=G(n) $ is a graph with $\\Delta(G) =\\Delta,$ with no $B_{k+1}$ and no $K_{2,l+1},$ then \\mu(G) \\leq\\min\\{\\Delta,(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2\\} . Abstract (c): If $G$ is a graph of order $n$ with no $K_{2}+\\overline{K}_{k+1}$ and no $K_{2,l+1}$",
    "plain": "任意 0≤k≤l，图不包含书图 B_(k+1) 和完全二部图 K_(2,l+1) 时，μ 至多为最大度与二次式较大根两者的较小值。pairPattern 的两个左点按布尔参数相连或不相连，均与全部右点相连。摘要中 K₂ 与 k+1 个独立点的联图正是正文书图。containsPattern 明写顶点单射及单向的保边条件，允许像集有额外的边。containsPattern_iff 证明它与 Mathlib 的 IsContained 等价。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Theorem 3 states: \"Let 0≤k≤l. If G=G(n) is a graph with Δ(G)=Δ, with no B_{k+1} and no K_{2,l+1}, then μ(G)≤min{Δ,(k-l+1+√((k-l+1)^2+4l(n-1)))/2}.\" The Lean boundC is exactly this minimum, with maxDegree cast to ℝ, and avoids encodes the two forbidden subgraph patterns as printed. The range 0≤k≤l for naturals is k≤l.",
+     "readback": "For every finite nonempty graph G and every k≤l such that G contains neither an edge with k+1 common neighbours nor two vertices with l+1 common neighbours, μ(G)≤min{Δ(G), (k-l+1+sqrt((k-l+1)^2+4l(n-1)))/2}, where Δ(G) is the maximum degree.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_44",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685739,7 +686932,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_45": {
    "id": "A3835.claim_45",
@@ -685749,11 +686943,33 @@
    "label": "Theorem 3 proof, positive Perron vector, p. 7",
    "original": "Let equality hold in (4) and $G$ be connected; thus, the eigenvector $\\mathbf{x}=(x_{1},\\ldots,x_{n}) $ to $\\mu$ is positive.",
    "plain": "连通且在 (4) 取等时，可选所有坐标严格为正、总和为 1 的 μ 特征向量。依后文的归一化约定理解为选取正向量，任意变号后不要求仍为正。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The proof says: \"Let equality hold in (3) and G be connected; thus, the eigenvector x=(x_1,…,x_n) to μ is positive\" and later \"Scaling x so that x_1+⋯+x_n=1\". The Lean includes connectedness and equality μ=boundC and states existence of just such a strictly positive normalized eigenvector. No extra normalization or sign condition is introduced.",
+     "readback": "For every finite nonempty connected graph G and k≤l satisfying the avoidance hypotheses, if μ(G) equals the Theorem 3 minimum bound, then there is a vector x:V→ℝ with every entry positive, coordinate sum 1, and adjacency-matrix eigenvector equation A x=μ(G)x.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_45",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685767,7 +686983,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_46": {
    "id": "A3835.claim_46",
@@ -685777,11 +686994,33 @@
    "label": "Theorem 3 proof, first equality branch, p. 7",
    "original": "If \\mu=\\Delta\\leq(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2, then $\\Delta^{2}-\\Delta(k-l+1) \\leq l(n-1)$ and $G$ is $\\Delta$-regular.",
    "plain": "若 μ=Δ 且 Δ 不大于根式，验证条件 (i) 的非严格不等式及 Δ 正则性。包含两界相等。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The proof states verbatim: \"If μ=Δ≤(k-l+1+√((k-l+1)^2+4l(n-1)))/2, then Δ^2-Δ(k-l+1)≤l(n-1) and G is Δ-regular.\" The Lean firstCase has exactly this non-strict inequality and regularity of degree maxDegree, with the connectedness and equality context from the preceding sentence retained. Coefficients and the ≤ bound match the printed text.",
+     "readback": "For every finite nonempty connected graph G with k≤l satisfying the avoidance hypotheses, if μ(G)=Δ(G) and Δ(G) is at most the quadratic root in Theorem 3, then Δ(G)^2-Δ(G)(k-l+1)≤l(n-1) and G is regular of degree Δ(G).",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_46",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685795,7 +687034,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_47": {
    "id": "A3835.claim_47",
@@ -685805,11 +687045,33 @@
    "label": "Theorem 3 proof, second branch, p. 7",
    "original": "\\mu=(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2<\\Delta, then $\\Delta^{2}-\\Delta(k-l+1) >l(n-1)$ and $\\lambda=0.$",
    "plain": "若 μ 等于较大根并严格小于最大度，则条件 (ii) 的严格数值不等式成立，且 λ=0。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The proof states: \"if μ=(k-l+1+√((k-l+1)^2+4l(n-1)))/2<Δ, then Δ^2-Δ(k-l+1)>l(n-1) and λ=0.\" The Lean reverses the displayed > exactly as coeffB<Δ^2-Δ·coeffA, keeps the strict root<Δ hypothesis, and retains connectedness and the avoidance hypotheses. No printed constant or inequality direction is changed.",
+     "readback": "For every finite nonempty connected graph G with k≤l satisfying the avoidance hypotheses, if μ(G) equals the quadratic root in Theorem 3 and that root is strictly below Δ(G), then l(n-1)<Δ(G)^2-Δ(G)(k-l+1) and λ=μ(G)^2-(k-l+1)μ(G)-(n-1)l equals 0.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_47",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685823,7 +687085,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_48": {
    "id": "A3835.claim_48",
@@ -685833,11 +687096,33 @@
    "label": "Theorem 3 proof, convex combination and common neighbours, p. 7",
    "original": "\\mu=(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2<\\Delta, then $\\Delta^{2}-\\Delta(k-l+1) >l(n-1)$ and $\\lambda=0.$ Scaling $\\mathbf{x}$ so that $x_{1}+\\cdots+x_{n}=1,$ we see that $\\lambda$ is a convex combination of the row sums of $C$ which are nonpositive; thus, all row sums of $C$ are $0.$ Since equality holds in (9) for every $u\\in[n] ,$ every two vertices have exactly $k$ common neighbors if they are adjacent, and exactly $l$ common neighbors otherwise. This completes the proof.",
    "plain": "在第二分支，对任一坐标严格正、总和为 1 的 μ 特征向量核验凸组合，所有行和非正且全为零。推出不同顶点有精确的 k 或 l 个公共邻点。中间引用的印刷式 (9) 取等说法单独核验。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper says: \"Scaling $\\mathbf{x}$ so that $x_{1}+\\cdots+x_{n}=1,$ we see that $\\lambda$ is a convex combination of the row sums of $C$ which are nonpositive; thus, all row sums of $C$ are $0.$ ... every two vertices have exactly $k$ common neighbors if they are adjacent, and exactly $l$ common neighbors otherwise.\" The branch hypothesis μ = (k-l+1+√…)/2 < Δ, connectivity, 0 ≤ k ≤ l and both forbidden subgraphs are all present, and matC/lamC/rowC reproduce C, λ and the row sums exactly (the identity λ = ∑ x_i rowC_i is legitimate since C is symmetric and ∑x_i = 1). sharpPairs only constrains distinct pairs, which is the intended reading of \"every two vertices\". The sibling assertion Δ²-Δ(k-l+1) > l(n-1) of the same branch is not restated, but it is forced by the hypothesis rootC < Δ, so nothing is lost; hypotheses are satisfiable (star K_{1,n-1} with k=0, l=1).",
+     "readback": "For every finite nonempty vertex type V, every simple graph G on V and all naturals k ≤ l with G containing no B_{k+1} (K_2 plus k+1 independent vertices) and no K_{2,l+1} as subgraphs and G connected: if μ(G) equals rootC = (k-l+1+√((k-l+1)²+4l(n-1)))/2 and this root is strictly below Δ = G.maxDegree, then for every strictly positive vector x with ∑x_i = 1 that is a μ-eigenvector of the adjacency matrix, λ = μ²-(k+1-l)μ-(n-1)l equals ∑_i x_i·(row sum of C at i) for C = A²-(k+1-l)A-(n-1)lI, all row sums of C are ≤ 0, in fact all row sums are 0, and any two distinct vertices have exactly k common neighbours if adjacent and exactly l otherwise.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_48",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685851,7 +687136,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_49": {
    "id": "A3835.claim_49",
@@ -685861,11 +687147,33 @@
    "label": "Theorem 3, equality in (4), conditions (i) and (ii), p. 2",
    "original": "Let $0\\leq k\\leq l.$ If $G=G(n) $ is a graph with $\\Delta(G) =\\Delta,$ with no $B_{k+1}$ and no $K_{2,l+1},$ then \\mu(G) \\leq\\min\\{\\Delta,(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2\\} . If $G$ is connected, equality holds if and only if one of the following conditions holds: (i) $\\Delta^{2}-\\Delta(k-l+1) \\leq l(n-1)$ and $G$ is $\\Delta$-regular; (ii) $\\Delta^{2}-\\Delta(k-l+1) >l(n-1)$ and every two vertices of $G$ have $k$ common neighbors if they are adjacent, and $l$ common neighbors otherwise.",
    "plain": "在连通假设下证明完整的充要条件。第一支是非严格数值界与正则性，第二支是严格反向数值界与所有不同顶点对的精确公共邻点数。既证必要也证充分。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Printed: \"If $G$ is connected, equality holds if and only if one of the following conditions holds: (i) $\\Delta^{2}-\\Delta(k-l+1)\\leq l(n-1)$ and $G$ is $\\Delta$-regular; (ii) $\\Delta^{2}-\\Delta(k-l+1)>l(n-1)$ and every two vertices of $G$ have $k$ common neighbors if they are adjacent, and $l$ common neighbors otherwise.\" The Lean biconditional, the ≤ in (i), the strict > in (ii), the min with Δ, and the connectedness hypothesis all match; correctly no l ≤ Δ is imposed here (that restriction belongs only to the quoted Shi–Song bound). Radicands are nonnegative because n ≥ 1 and l ≥ 0, and both branches are realisable (e.g. C_5 with k=0,l=1 for (i), a star for (ii)).",
+     "readback": "For every finite nonempty vertex type V, simple graph G and naturals k ≤ l such that G has no B_{k+1} and no K_{2,l+1} and G is connected, μ(G) equals min{Δ, (k-l+1+√((k-l+1)²+4l(n-1)))/2} if and only if either Δ²-Δ(k-l+1) ≤ l(n-1) and G is Δ-regular, or l(n-1) < Δ²-Δ(k-l+1) and every two distinct vertices have k common neighbours when adjacent and l when nonadjacent.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_49",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685879,7 +687187,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_50": {
    "id": "A3835.claim_50",
@@ -685889,11 +687198,33 @@
    "label": "Implication from (4) to (3), p. 2",
    "original": "We note without a proof that (4) implies (3). \\mu(G) \\leq\\min\\{\\Delta,(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2\\} . \\mu(G) \\leq(k-l+\\sqrt{(k-l) ^{2} +4\\Delta+4l(n-1)}) /2.",
    "plain": "在式 (3) 的适用范围证明式 (4) 蕴含式 (3)。另在辅助引理 bound_compare 中直接比较两个上界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper states: \"We note without a proof that (\\ref{in3}) implies (\\ref{in3.0}).\" The Lean assumes the union of the hypotheses of (4) and of the Shi–Song setting (connected, 0 ≤ k ≤ l ≤ Δ, no B_{k+1}, no K_{2,l+1}) plus the conclusion of (4), and derives exactly the right-hand side of (3): oldC = (k-l+√((k-l)²+4Δ+4l(n-1)))/2, with the '+1' correctly absent from oldC. Both bounds are non-strict as printed, all radicands are nonnegative (n ≥ 1), and the hypotheses hold e.g. for stars with k=0, l=1.",
+     "readback": "For every finite nonempty vertex type V, simple graph G and naturals k ≤ l with l ≤ Δ, if G has no B_{k+1} and no K_{2,l+1}, G is connected, and μ(G) ≤ min{Δ, (k-l+1+√((k-l+1)²+4l(n-1)))/2}, then μ(G) ≤ (k-l+√((k-l)²+4Δ+4l(n-1)))/2.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_50",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685907,7 +687238,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_51": {
    "id": "A3835.claim_51",
@@ -685917,11 +687249,33 @@
    "label": "Shi–Song bound, equation (3), p. 2",
    "original": "Finally, write $B_{k}$ for the graph consisting of $k$ triangles sharing an edge, and let $0\\leq k\\leq l\\leq\\Delta.$ Shi and Song [12] showed that if $G=G(n) $ is a connected graph with $\\Delta(G) =\\Delta,$ with no $B_{k+1}$ and no $K_{2,l+1},$ then \\mu(G) \\leq(k-l+\\sqrt{(k-l) ^{2} +4\\Delta+4l(n-1)}) /2.",
    "plain": "对 0≤k≤l≤Δ 且连通的图，在相同两类禁子图假设下给出文献 [12] 的根式上界。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "Printed: \"Shi and Song \\cite{ShSo07} showed that if $G=G(n)$ is a connected graph with $\\Delta(G)=\\Delta,$ with no $B_{k+1}$ and no $K_{2,l+1},$ then $\\mu(G)\\leq(k-l+\\sqrt{(k-l)^{2}+4\\Delta+4l(n-1)})/2$\", under \"let $0\\leq k\\leq l\\leq\\Delta$\". The Lean reproduces connectedness, the range 0 ≤ k ≤ l ≤ Δ, both forbidden subgraphs (B_{k+1} as K_2 joined to k+1 independent vertices) and the non-strict bound with the unshifted k-l and the 4Δ term. This is a result quoted from another paper, so it is not counted in the coverage list, but the formal statement itself is faithful.",
+     "readback": "For every finite nonempty vertex type V, simple graph G and naturals k ≤ l with l ≤ Δ(G), if G is connected and contains no B_{k+1} and no K_{2,l+1}, then μ(G) ≤ (k-l+√((k-l)²+4Δ+4l(n-1)))/2.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_51",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685935,7 +687289,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_52": {
    "id": "A3835.claim_52",
@@ -685945,8 +687300,17 @@
    "label": "Concluding remarks, strongly regular graphs and (ii), p. 7",
    "original": "Note that strongly regular graphs satisfy condition \\emph{(ii)} for equality in (4) If $G$ is connected, equality holds if and only if one of the following conditions holds: (i) $\\Delta^{2}-\\Delta(k-l+1) \\leq l(n-1)$ and $G$ is $\\Delta$-regular; (ii) $\\Delta^{2}-\\Delta(k-l+1) >l(n-1)$ and every two vertices of $G$ have $k$ common neighbors if they are adjacent, and $l$ common neighbors otherwise.",
    "plain": "把条件 (ii) 按原文读成严格不等式与公共邻点条件同时成立。连通强正则图 C₅ 参数为 (5,2,0,1)，满足禁图条件，数值两侧都等于 4。若只指公共邻点部分则确实成立，辅助引理 sharp_srg 与 srg_boundary 说明差别。命题直接展开条件 (ii) 的两部分。禁图条件已由公共邻点数推出。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "problem",
+     "note": "The printed sentence is \"Note that strongly regular graphs satisfy condition \\emph{(ii)} for equality in (\\ref{in3}), but irregular graphs can satisfy this condition as well, e.g., the star $K_{1,n-1}$ and the friendship graph.\" The remark lives inside the equality discussion of Theorem 3, i.e. it concerns graphs attaining equality through the second branch μ = (k-l+1+√…)/2 < Δ; the Lean drops that context and asserts the strict parameter inequality for every connected SRG with k ≤ l. That is false: C_5 is SRG(5,2,0,1), where Δ²-Δ(k-l+1) = 4 and l(n-1) = 4, so the claimed strict '>' fails (C_5 attains equality via (i), being 2-regular); K_{m,m} gives the same failure. Only the common-neighbour half of (ii) holds for all SRGs by definition, so a faithful claim needs the equality/μ < Δ hypothesis (or must restrict to that half).",
+     "readback": "For every finite nonempty vertex type V, simple graph G and all naturals d, k, l with k ≤ l: if G is connected and strongly regular with parameters (|V|, d, k, l), then Δ²-Δ(k-l+1) > l(n-1) strictly, and every two distinct vertices have k common neighbours if adjacent and l otherwise.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -685963,7 +687327,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_53": {
    "id": "A3835.claim_53",
@@ -685973,11 +687338,33 @@
    "label": "Concluding remarks, stars, p. 7",
    "original": "Note that strongly regular graphs satisfy condition \\emph{(ii)} for equality in (4), but irregular graphs can satisfy this condition as well, e.g., the star $K_{1,n-1}$ and the friendship graph.",
    "plain": "所有 n≥3 的星图都是连通不规则图，取 k=0、l=1，验证完整条件 (ii)。这里 n≥3 正是星图不规则的范围。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper states: \"irregular graphs can satisfy this condition as well, e.g., the star K_{1,n-1} and the friendship graph.\" For the star the adjacent common-neighbour number is 0, the nonadjacent number is 1, and the displayed strict inequality in condition (ii) holds when the order is at least three.",
+     "readback": "For every finite type V with at least three elements and every center vertex r in V, the Mathlib star graph centered at r is connected, has minimum degree smaller than its maximum degree, and satisfies the second equality-case condition with parameters k=0 and l=1.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_53",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -685991,7 +687378,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_54": {
    "id": "A3835.claim_54",
@@ -686001,11 +687389,33 @@
    "label": "Concluding remarks, friendship graphs, p. 7",
    "original": "Note that strongly regular graphs satisfy condition \\emph{(ii)} for equality in (4), but irregular graphs can satisfy this condition as well, e.g., the star $K_{1,n-1}$ and the friendship graph.",
    "plain": "每个至少有两个三角形的友谊图，由一个公共中心与若干互不相交的配对外点构成。证明连通、不规则，且取 k=l=1 时满足完整条件 (ii)。单个三角形是正则图。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The paper states: \"irregular graphs can satisfy this condition as well, e.g., the star K_{1,n-1} and the friendship graph.\" In the constructed friendship graph every two distinct adjacent or nonadjacent vertices have exactly one common neighbour, and the strict inequality in condition (ii) holds for t≥2.",
+     "readback": "For every natural number t at least 2, the constructed friendship graph consisting of a central vertex joined to t disjoint matched pairs is connected, is irregular, and satisfies the second equality-case condition with parameters k=l=1.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_54",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -686019,7 +687429,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_55": {
    "id": "A3835.claim_55",
@@ -686029,11 +687440,33 @@
    "label": "Theorem 3 proof, equality in the printed (9), p. 7",
    "original": "\\mu=(k-l+1+\\sqrt{(k-l+1) ^{2}+4l(n-1)}) /2<\\Delta, ... Since equality holds in (9) for every $u\\in[n] ,$ every two vertices have exactly $k$ common neighbors if they are adjacent, and exactly $l$ common neighbors otherwise. This completes the proof. {\\sum\\limits_{v\\in A}} (d(v) -k-1) \\leq {\\sum\\limits_{v\\in A}} \\vert \\Gamma(v) \\cap B\\vert =e(A,B) = {\\sum\\limits_{v\\in A}} \\vert \\Gamma(v) \\cap A\\vert \\leq(n-d(u) -1) l.",
    "plain": "连通且 μ 等于根式并严格低于最大度时，按 (9) 印出的三个求和范围检查是否每个 u 都取等。四点星图取 k=0、l=1，选一片叶子，最右求和为 0，末端为 2。与 (9) 属同一下标问题。",
-   "status": "pending",
-   "reviews": [],
+   "status": "refuted",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The proof states: \"Since equality holds in (5) for every u∈[n], every two vertices have exactly k common neighbors if they are adjacent, and exactly l common neighbors otherwise.\" The Lean statement reproduces each equality in displayed equation (5) under the second-branch hypotheses μ equal to the root and the root below Δ.",
+     "readback": "For every graph avoiding the relevant book and complete bipartite patterns, with 0≤k≤l, if the graph is connected, its spectral radius equals the right-hand root, and that root is below the maximum degree, then for every vertex u all four displayed quantities in the equality chain for the neighbour set A and the remaining vertex set B are equal.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "refute_claim_55",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "refute",
     "user": "tianhao2316-beep",
@@ -686047,7 +687480,9 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z",
+   "severity": "实质性"
   },
   "A3835.claim_56": {
    "id": "A3835.claim_56",
@@ -686057,11 +687492,33 @@
    "label": "Subregular case, unique exceptional vertex, p. 5",
    "original": "Since $G$ is subregular, it has either a single vertex of degree $\\Delta$ or a single vertex of degree $\\delta.$",
    "plain": "每个次正则图或有唯一的最大度点，其他点全是最小度，或有唯一的最小度点，其他点全是最大度。",
-   "status": "pending",
-   "reviews": [],
+   "status": "proved",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "ok",
+     "note": "The proof states: \"Since G is subregular, it has either a single vertex of degree Δ or a single vertex of degree δ.\" With Δ=δ+1, the Lean exceptional-vertex formulation says exactly this, and the natural subtraction Δ-1 is the genuine minimum degree under the gap-one hypothesis.",
+     "readback": "For every nonempty finite graph on at least four vertices that is subregular, either there is a unique maximum-degree vertex and every other vertex has minimum degree, or there is a unique minimum-degree vertex and every other vertex has maximum degree.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
-   "result": null,
+   "result": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3835,
+    "at": "2026-12-15T02:44:44Z",
+    "module": "Audit.A3835",
+    "name": "prove_claim_56",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   },
    "attached": {
     "kind": "prove",
     "user": "tianhao2316-beep",
@@ -686075,7 +687532,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "frozen_at": "2026-12-15T02:44:44Z"
   },
   "A3835.claim_57": {
    "id": "A3835.claim_57",
@@ -686085,8 +687543,17 @@
    "label": "After (6), characteristic equation as printed, p. 3",
    "original": "x^{r}= {\\sum\\limits_{s=2}^{r}} (s-1) k_{s}(T_{r}(n)) x^{r-s}. It is known (see, e.g., [2], p. 74) that (6) is the characteristic equation of the Tur\\'{a}n graph",
    "plain": "按特征方程与邻接矩阵特征多项式的零点方程有相同实根这一字面含义核验。T₂(3) 的特征值 0 不满足 (6)。若按常见的省略零根因子的简写，turan_factor 已证完整因式分解，且这里不影响最大根结论。",
-   "status": "pending",
-   "reviews": [],
+   "status": "disputed",
+   "reviews": [
+    {
+     "user": "desk-ai",
+     "issue": 3835,
+     "verdict": "problem",
+     "note": "The paper displays x^r=∑_{s=2}^r(s-1)k_s(T_r(n))x^{r-s} and says only: \"It is known (see, e.g., [CDS80], p. 74) that (Tce) is the characteristic equation of the Turán graph.\" The Lean proposition strengthens this printed identification into an equivalence with the full characteristic polynomial for every real x and adds the restriction r≤n; for r<n the full characteristic polynomial has additional zero eigenvalues not captured by the displayed degree-r equation.",
+     "readback": "For every positive order n, every r with 0<r≤n, and every real x, the Lean proposition asserts that x is a root of the full degree-n characteristic polynomial of the Turán graph if and only if x satisfies the displayed degree-r Turán equation.",
+     "at": "2026-12-15T02:44:44Z"
+    }
+   ],
    "equiv": [],
    "reports": [],
    "result": null,
@@ -686103,7 +687570,8 @@
      "harness_version": "unknown",
      "effort": "max"
     }
-   }
+   },
+   "notified": "2026-12-15T02:44:44Z"
   },
   "A3836.claim_1": {
    "id": "A3836.claim_1",
