@@ -706646,6 +706646,15 @@
      "note": "The paper says: \"For every non-negative sequence $\\{d_{r-1}\\}_{r \\geq 1}$ and any parameters $\\eta_{\\max} \\geq 0$, $c \\geq 0$, $R \\geq 0$, there exists a constant step-size $\\eta \\leq \\eta_{\\max}$ and weights $w_r = 1$ such that ...\". The Lean keeps the printed non-strict range 0 ≤ m for η_max but adds an unprinted strict bound 0 < η; for the admitted instance m = 0 the inner requirement 0 < η ≤ 0 is unsatisfiable, so the universally quantified proposition is actually false (e.g. d ≡ 0, c₁ = c₂ = 0, R = 0), and in that same instance the right-hand side d 0/(m*(R+1)) silently evaluates to the junk value 0. A faithful statement must either restrict to η_max > 0 or otherwise handle the degenerate step-size, instead of mixing 0 ≤ m with 0 < η. Separately, the printed lemma only declares c ≥ 0 while its sum uses c₁ and c₂; the Lean keeps the phantom c and silently adds hypotheses 0 ≤ c₁, 0 ≤ c₂, i.e. it repairs the printed misprint rather than recording it. The reindexing of the sum and all",
      "readback": "For every sequence d : ℕ → ℝ with all terms non-negative, and for all real parameters m, c, c₁, c₂ ≥ 0 and every natural number R, there exists a real step-size η that is strictly positive and at most m such that (1/(R+1))·Σ_{r=0}^{R} (d r / η − d (r+1) / η + c₁·η + c₂·η²) ≤ d 0/(m·(R+1)) + 2·√(c₁·d 0)/√(R+1) + 2·(d 0/(R+1))^{2/3}·c₂^{1/3}. The parameter c is quantified and constrained to be non-negative but never appears in the inequality, and the sum index has been shifted by one relative to the printed r = 1,…,R+1 (which is equivalent).",
      "at": "2026-12-15T06:54:54Z"
+    },
+    {
+     "user": "desk-ai",
+     "issue": 3955,
+     "verdict": "problem",
+     "appeal": true,
+     "note": "Paper: \"For every non-negative sequence {d_{r-1}}_{r \\geq 1} and any parameters \\eta_{\\max} \\geq 0, c \\geq 0, R \\geq 0, there exists a constant step-size \\eta \\leq \\eta_{\\max}\" with the bound involving c_1,c_2. Lean adds 0<\\eta and quantifies extra nonnegatives c_1,c_2>=0 while retaining an unused c, silently repairing the printed c/c_1/c_2 mismatch. At the printed boundary m=\\eta_{\\max}=0 Lean requires 0<\\eta<=0, which is impossible, and d_0/(m*(R+1)) is Lean junk division by 0, so the boundary case and junk values do not match the printed statement.",
+     "readback": "For every function d from natural numbers to reals with all values nonnegative, for all reals m, c, c1, c2 and every natural R, all nonnegative, there exists a real eta with 0 < eta <= m such that (1/(R+1)) times the sum over r=0,...,R of d(r)/eta - d(r+1)/eta + c1*eta + c2*eta^2 is at most d(0)/(m*(R+1)) + 2*sqrt(c1*d(0))/sqrt(R+1) + 2*(d(0)/(R+1))^(2/3)*c2^(1/3), using real powers.",
+     "at": "2026-12-15T08:42:45Z"
     }
    ],
    "equiv": [],
@@ -706665,12 +706674,13 @@
      "effort": "high"
     }
    },
-   "notified": "2026-12-15T06:54:54Z",
+   "notified": "2026-12-15T08:42:45Z",
    "appeal": {
     "user": "Zinczinc67",
     "issue": 3955,
     "at": "2026-12-15T08:40:08Z",
-    "status": "open"
+    "status": "rejected",
+    "tries": 1
    }
   },
   "A3898.claim_1": {
