@@ -89423,6 +89423,111 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3924": {
+   "id": "A3924",
+   "paper": "math/9807160",
+   "user": "ff66ccff",
+   "issue": 3924,
+   "at": "2026-12-15T06:43:29Z",
+   "version": "v4",
+   "skipped": [
+    {
+     "label": "Proposition (honey.tex:562, prop:nondeg)",
+     "why": "Mathlib 没有 tinkertoy（向量空间 B 中带部分 head/tail 的有向图加射线方向 d）和配置锥的定义；『非退化配置构成锥的内部、每个配置是非退化配置的极限、否则某条边总退化』要先建立整套 tinkertoy/配置空间模型才能忠实表述。"
+    },
+    {
+     "label": "Lemma (honey.tex:830, lem:jordan)",
+     "why": "需要 honeycomb tinkertoy 的配置、每条边的区间 I_{h,e}、分段线性 Jordan 曲线以及『从内到外穿过次数减从外到内次数』；Mathlib 没有平面嵌入图与 Jordan 曲线交叉数这套几何。"
+    },
+    {
+     "label": "Lemma (honey.tex:946, rigid)",
+     "why": "需要『简单退化』、elision（删去退化边并合并顶点）得到的 post-elision tinkertoy、以及只移动给定环上顶点的配置族；Mathlib 没有 honeycomb tinkertoy 的退化与消除理论。"
+    },
+    {
+     "label": "Lemma (honey.tex:1098, lem:types)",
+     "why": "m_h 是 honeycomb 的图（平面上的测度），要分类每点邻域的局部模型（0、坐标线上的自然数倍 Lebesgue 测度、Y/crossing/rake/5 价/6 价顶点）并说明只有有限多个顶点；Mathlib 没有 honeycomb diagram 这个测度对象和这套局部模型分类。"
+    },
+    {
+     "label": "Lemma (honey.tex:1191, Dconvex)",
+     "why": "需要对偶图 D(τ)（作为根格三角形的并）、它围成区域的凸性、6 元边长组，以及反过来每个凸的根格三角形并都实现为某个 D(τ)；Mathlib 没有 honeycomb tinkertoy 的对偶图与根格三角形区域的定义。"
+    },
+    {
+     "label": "Lemma (honey.tex:1261, geodesics)",
+     "why": "需要无限 honeycomb tinkertoy 的格点图、honeycomb tinkertoy 作为其子图、以及测地线；Mathlib 有 SimpleGraph 但没有蜂窝格点图与 tinkertoy 的整套公理。"
+    },
+    {
+     "label": "Lemma (honey.tex:1336, classifyhoneycombs)",
+     "why": "要从 D(τ) 重构 τ（顶点集由『根格三角形在 D(τ) 中』给出）、把半无限边数与 D(τ) 对应边长联系起来；依赖前一条的对偶图定义。"
+    },
+    {
+     "label": "Lemma (honey.tex:1419, Dregions)",
+     "why": "需要 honeycomb 的退化图 D(h) 及其区域；Mathlib 没有 honeycomb 退化图这一对象。"
+    },
+    {
+     "label": "Lemma (honey.tex:1442, hDhduality)",
+     "why": "D(h) 的区域与 m_h 的顶点一一对应；同上，两个对象都没有定义。"
+    },
+    {
+     "label": "Theorem (honey.tex:1533, picturesdontlie)",
+     "why": "抽象 honeycomb 图（整重数）唯一决定 tinkertoy 与 honeycomb；需要整套 honeycomb diagram/tinkertoy 理论与唯一性论证。"
+    },
+    {
+     "label": "Corollary (honey.tex:1616, unnumbered)",
+     "why": "依赖 eliding 退化边与刚性引理给出的配置族；需要前文的 elision 与配置族理论。"
+    },
+    {
+     "label": "Corollary to theorem 1 (honey.tex:1660, unnumbered)",
+     "why": "overlaying（把两个 honeycomb 的图按重数相加）的存在唯一性；需要整套 honeycomb 模型。"
+    },
+    {
+     "label": "Proposition (honey.tex:1792, proper)",
+     "why": "HONEY(τ)→BDRY(τ) 的紧合性；需要配置锥、边界映射以及多面体锥的拓扑紧合性理论。"
+    },
+    {
+     "label": "Lemma (honey.tex:1831, doinflate)",
+     "why": "需要 honeycomb 的 inflation 操作与加权周长 wperim，并证明膨胀使其严格增加；Mathlib 没有这些定义。"
+    },
+    {
+     "label": "Lemma (honey.tex:1892, lem:molt)",
+     "why": "molting 配方给出的虚拟配置等于一组 inflation 虚拟配置之和（要对 figure 中每种配方逐一核对完全退化六边形与粗边对应的 4 边区域）；需要整套 honeycomb 配置与配方组合数据。"
+    },
+    {
+     "label": "Theorem (honey.tex:1999, bigthm)",
+     "why": "最大提升 l(β)、正则点、简单退化、elision 后图无环；依赖上面的全部 honeycomb 基础设施。"
+    },
+    {
+     "label": "Theorem (honey.tex:2121, saturation)",
+     "why": "最大提升映射 BDRY(τ)→HONEY(τ) 是分片 ℤ-线性；需要多面体锥、分片线性映射与最大提升的定义。"
+    },
+    {
+     "label": "Corollary (honey.tex:2193, the saturation conjecture)",
+     "why": "GL_n 的支配整权重、Weyl 模 V_λ 与不变子空间维数；Mathlib 没有 GL_n 的 Weyl 模或 Littlewood-Richardson 系数（只有 GeneralLinearGroup 的基本定义与 sl₂ 表示论）。"
+    },
+    {
+     "label": "Theorem (honey.tex:2412, BZequiv)",
+     "why": "格 honeycomb 数 = LR 系数 dim(V_λ⊗V_μ⊗V_ν)^{GL_n}；honeycomb 与 GL_n 表示两边都缺。"
+    },
+    {
+     "label": "Proposition (honey.tex:2494)",
+     "why": "配置与 τ-hive（左上方第一项为 0）的 ℤ-线性对应；Mathlib 没有 hive 的定义。"
+    },
+    {
+     "label": "Lemma (honey.tex:2717, pcwslinear)",
+     "why": "最大提升 l 在 Q=BDRY(τ) 上连续且分片线性；需要 Q、l 以及前文整套构造的定义。"
+    },
+    {
+     "label": "Lemma (honey.tex:2729, lem:Klycone)",
+     "why": "BDRY(τ_n) 恰是 Klyachko 不等式给出的锥；Mathlib 没有 Klyachko 不等式与 GL_n 支配权重锥。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -715989,6 +716094,34 @@
     "agent": {
      "model": "gpt-6.3-astra",
      "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3924.claim_1": {
+   "id": "A3924.claim_1",
+   "form": "A3924",
+   "paper": "math/9807160",
+   "user": "ff66ccff",
+   "label": "Proposition (honey.tex:2324, BZ appendix)",
+   "original": "Let $\\eta$ be a hexagon with $120^\\circ$ angles and two vertical edges. Define the torsion of $\\eta$ to be the length of the left edge minus that of the right edge. \\begin{Proposition} The torsion of $\\eta$ and that of each $120^\\circ$ rotation of $\\eta$ agree. \\end{Proposition}",
+   "plain": "η 是内角 120°、有两条竖直边的六边形；torsion = 左竖直边长 − 右竖直边长。命题：η 与它每个 120° 旋转的 torsion 相同。我把六边形编码成六条正边长（方向从向上竖直边起逆时针，相邻差 60°，对边平行反向）+ 闭合条件（六条边向量和为零）。此时边 0 向上、边 3 向下，左边界是边 3、右边界是边 0，所以 torsion = len 3 − len 0。120° 旋转把方向 i 送到 i+2：旋转一次的六边形里向上的边是边 4，torsion = len 1 − len 4；旋转两次时向上的边是边 2，torsion = len 5 − len 2。命题断言这三个值相等。读法说明：凸性没有单列为假设，因为结论对任意闭合等角六边形都成立，原文的凸六边形是特例。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "ff66ccff",
+    "issue": 3924,
+    "at": "2026-12-15T06:43:29Z",
+    "module": "Audit.A3924",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
      "harness_version": "unknown",
      "effort": "max"
     }
