@@ -89284,6 +89284,47 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3919": {
+   "id": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "issue": 3919,
+   "at": "2026-12-15T06:39:57Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "§5, first rearrangement, equality to a product of multinomials",
+     "why": "原式对任意正整数 m、n 写出 λᵢ₁t 到 λᵢₘt，上排却为 n 列之和。若 m>n，第 m 列不存在。若 m<n，由正性知上下排的和不同，不能应用 §1 仅在上下相符时给出的定义。不能缩为方阵。辅助定理 refute_validMultiR 保留在可取下标处按 Gamma 商解读的 1×2 反例。前一行的 Gamma 乘积另行证明。"
+    },
+    {
+     "label": "§5, rearrangement using multivariate beta functions",
+     "why": "原式的行 Beta 参数表结束于 λᵢₘt，而矩阵只有 n 列。m>n 时需要未定义的元素，不能对全部矩阵赋值，也不能擅自把 m 改成 n。辅助定理 refute_validBetaR 另在下标有效的 1×2 矩阵上给出反例。"
+    },
+    {
+     "label": "§5, first displayed inequality after the weighted bound, multinomials",
+     "why": "右边的上下两处行系数用 n 列作和、下排止于第 m 列。m>n 时下标越界，m<n 时不满足 §1 多项式系数定义。不给矩阵补列也不限制尺寸。辅助定理 prove_validMultiIneqR 只说明能按 Gamma 商代入的情形，prove_fullMultiIneqR 检验改成 n 列的读法。"
+    },
+    {
+     "label": "§5, final weighted beta inequality",
+     "why": "左边两处行 Beta 函数均取到 λᵢₘ，但 m>n 时没有这个元素，任意 m、n 下的原式无统一定义。refute_validBetaIneqR 保留印刷分母 ∑(θₖyₖ)^d，取 2×2 全 1、两个相等权重、两个 y 都为 1，此时下标都有效却得到 1≥8。prove_fullBetaIneqR 是另一个读法，未用它替代原式。"
+    },
+    {
+     "label": "Theorem 4.1, proof, power product with column exponent λⱼℓ",
+     "why": "列和的 ∑ 带上界 m 而没有下界，幂指数 λⱼℓ 中的 ℓ 位于求和作用域之外，j 又跑到 n，故 n>m 时也会越过行数。原文没有为任意矩阵指定这个乘积。辅助定理 refute_validProductR 在正方形且显式指定自由下标时给出反例。"
+    },
+    {
+     "label": "Theorem 4.1, proof, subsequent equality moving the denominator inside the power",
+     "why": "上一式和本式都使用未绑定的 ℓ，且把列号 j 用作行号，n>m 时无定义。不能只量化 n≤m 或代换成 λᵢⱼ。辅助定理 refute_validRatioR 在下标有效、指定 ℓ 的同一个 2×2 例子里核对该等号。"
+    }
+   ],
+   "agent": {
+    "model": "gpt-6.3-astra",
+    "harness": "codex",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -709465,6 +709506,958 @@
     "at": "2026-12-15T06:39:26Z",
     "module": "Audit.A3918",
     "name": "refute_claim_40",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_1": {
+   "id": "A3919.claim_1",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3.1, proof, star-shaped functions",
+   "original": "if $\\varphi:[0,\\infty)\\to\\mathbb{R}$ is star-shaped, then $\\varphi$ is super-additive; … if $\\varphi$ is a real function defined on $[0,\\infty)$, $\\varphi(0)\\le0$, and $\\varphi$ is convex, then $\\varphi$ is star-shaped.",
+   "plain": "任意定义在非负半轴上的实函数，若凸且在零处取值不大于零，则满足文中的星形不等式。星形再推出对任意两个非负数超可加。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_2": {
+   "id": "A3919.claim_2",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3.1, proof, differential identities for h(1/x)",
+   "original": "\\frac{\\td}{\\td x}h\\biggl(\\frac1x\\biggr)=\\frac{e^{1/x}}{(e^{1/x}-1)^2 x^2},\\quad \\frac{\\td{}^2}{\\td x^2}h\\biggl(\\frac1x\\biggr)=\\frac{e^{1/x} \\bigl[e^{1/x}(1-2x)+2x+1\\bigr]}{(e^{1/x}-1)^3 x^4}, \\bigl[e^{1/x}(1-2x)+2x+1\\bigr]'=2-e^{1/x}\\biggl(\\frac{1}{x^2}-\\frac{2}{x}+2\\biggr)\\to0,\\quad x\\to\\infty, \\bigl[e^{1/x}(1-2x)+2x+1\\bigr]''=\\frac{e^{1/x}}{x^4}>0,\\quad \\lim_{x\\to\\infty}\\bigl[e^{1/x}(1-2x)+2x+1\\bigr]=0 … for $x>0$. Consequently, combining these with $\\lim_{x\\to0^+}h\\bigl(\\frac1x\\bigr)=0$ reveals that the function $h\\bigl(\\frac1x\\bigr)$ is convex, then star-shaped, and then super-additive on $(0,\\infty)$. As a result, it follows that",
+   "plain": "正半轴取 h(x)=1/(exp x−1)。对 h(1/x) 及其二阶导分子中的括号 br 逐次求导，证明 br 与其一阶导在无穷远趋零、其二阶导为正。证明 h(1/x) 的右极限为零，显式以零延拓后证明凸、星形和超可加。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_3": {
+   "id": "A3919.claim_3",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3.1, (3.1)",
+   "original": "Let $x>0$ and $\\mu_{i,j}>0$ for $1\\le i\\le m$ and $1\\le j\\le n$. Then \\sum_{i=1}^{m}\\frac1{e^{x/\\nu_i}-1}+\\sum_{j=1}^{n}\\frac1{e^{x/\\tau_j}-1} \\ge2\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac1{e^{x/\\mu_{ij}}-1}, where $\\nu_i=\\sum_{j=1}^{n}\\mu_{ij}$ and $\\tau_j=\\sum_{i=1}^{m}\\mu_{ij}$ for $1\\le i\\le m$ and $1\\le j\\le n$.",
+   "plain": "m、n 为任意正整数，正矩阵 L 对应 μ。rowMass、colMass 是行列和，allTerms 是各元素对应的 h(x/μ) 之和。按论文的凸性与超可加性证明行、列两组和分别至少为 allTerms，两式相加得原非严格界。不加归一化。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_3",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_4": {
+   "id": "A3919.claim_4",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "(3.2), strict inequality as printed",
+   "original": "Let $h(x)=\\frac{1}{e^x-1}$ for $x>0$. Then the inequality~\\eqref{Ouimet-lem-iq} can be rearranged as \\sum_{i=1}^{m}h\\biggl(\\frac{x}{\\nu_i}\\biggr)+\\sum_{j=1}^{n}h\\biggl(\\frac{x}{\\tau_j}\\biggr) >2\\sum_{i=1}^{m}\\sum_{j=1}^{n}h\\biggl(\\frac{x}{\\mu_{ij}}\\biggr).",
+   "plain": "保留改写后的严格大于号和定理 3.1 的全部范围。1×1 矩阵取唯一元素为 1、x=1，两边相等。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_4",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_5": {
+   "id": "A3919.claim_5",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "§2, Ouimet inequality (2.1)",
+   "original": "\\sum_{i=1}^{m}\\frac1{x^{1/\\nu_i}-1}+\\sum_{j=1}^{n}\\frac1{x^{1/\\tau_j}-1} >\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac1{x^{1/\\mu_{ij}}-1}, where $x>1$, $0<\\mu_{ij}\\le1$, $\\nu_i=\\sum_{j=1}^{n}\\mu_{ij}$, $\\tau_j=\\sum_{i=1}^{m}\\mu_{ij}$, and $\\sum_{i=1}^{m}\\nu_i=\\sum_{j=1}^{n}\\tau_j=1$",
+   "plain": "保留 0<μ≤1、全部行和之和与全部列和之和均为 1、x>1。用 (3.1) 代入 log x 和正性得到严格大于一倍的原幂式。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_5",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_6": {
+   "id": "A3919.claim_6",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3.1, proof after (3.2), two printed chains",
+   "original": "\\sum_{i=1}^{m}h\\biggl(\\frac{x}{\\nu_i}\\biggr) =h\\biggl(\\frac{y}{\\sum_{j=1}^{n}\\mu_{ij}}\\biggr)\\ge \\sum_{j=1}^{n}h\\biggl(\\frac{y}{\\mu_{ij}}\\biggr)\\quad\\text{and}\\quad \\sum_{j=1}^{n}h\\biggl(\\frac{x}{\\tau_j}\\biggr) =h\\biggl(\\frac{y}{\\sum_{i=1}^{m}\\mu_{ij}}\\biggr)\\ge \\sum_{i=1}^{m}h\\biggl(\\frac{y}{\\mu_{ij}}\\biggr).",
+   "plain": "印刷版保留等号左侧的外和，右侧自由行号、列号和正自变量 y 都全称量化。即使令 x=y=1，2×1 全 1 矩阵的行外和也不等于某一个行项。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_6",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_7": {
+   "id": "A3919.claim_7",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "§2, Ouimet’s assertion quoted at (2.2), before the authors’ objection",
+   "original": "Ouimet obtained in~\\cite{OUIMET-ARXIV-1907-05262} that the ratio g(t)=\\frac{\\prod_{i=1}^{m}\\Gamma(\\alpha_it+1)\\prod_{j=1}^{n}\\Gamma\\bigl(\\beta_jt+1\\bigr)} {\\prod_{i=1}^{m}\\prod_{j=1}^{n}\\Gamma\\bigl(\\lambda_{ij}t+1\\bigr)} is logarithmically completely monotonic function on $(0,\\infty)$, where $m,n\\in\\mathbb{N}$ and $0<\\alpha_i,\\beta_j,\\lambda_{ij}\\le1$ such that \\sum_{j=1}^{n}\\lambda_{ij}=\\alpha_i,\\quad \\sum_{i=1}^{m}\\lambda_{ij}=\\beta_j, \\quad \\sum_{i=1}^{m}\\alpha_i=\\sum_{j=1}^{n}\\beta_j =\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\lambda_{ij} =\\sum_{j=1}^{n}\\sum_{i=1}^{m}\\lambda_{ij}\\le1.",
+   "plain": "只检验作者转述的 Ouimet 命题。将 α、β、λ、各行列和与两种求和顺序的等号逐一写出。文中紧接着批评该证明。反例取一行一列，三种参数都为 1，t=1 时对数导数为 1−γ>0，违反一阶符号。反驳的是引文中的断言，与本篇作者的质疑一致。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_7",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_8": {
+   "id": "A3919.claim_8",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "(4.1) and Theorem 4.1, proof, logarithmic derivatives",
+   "original": "f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)=\\frac{\\prod_{i=1}^{m}\\Gamma(1+\\alpha_it)\\prod_{j=1}^{n}\\Gamma\\bigl(1+\\beta_jt\\bigr)} {\\bigl[\\prod_{i=1}^{m}\\prod_{j=1}^{n}\\Gamma\\bigl(1+\\lambda_{ij}t\\bigr)\\bigr]^\\rho}. … \\ln f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)=\\sum_{i=1}^{m}\\ln\\Gamma(1+\\alpha_it)+\\sum_{j=1}^{n}\\ln\\Gamma\\bigl(1+\\beta_jt\\bigr) -\\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\ln\\Gamma\\bigl(1+\\lambda_{ij}t\\bigr), [\\ln f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)]'=\\sum_{i=1}^{m}\\alpha_i\\psi(1+\\alpha_it)+\\sum_{j=1}^{n}\\beta_j\\psi\\bigl(1+\\beta_jt\\bigr) -\\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\lambda_{ij}\\psi\\bigl(1+\\lambda_{ij}t\\bigr), [\\ln f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)]''=\\sum_{i=1}^{m}\\alpha_i^2\\psi'(1+\\alpha_it)+\\sum_{j=1}^{n}\\beta_j^2\\psi'\\bigl(1+\\beta_jt\\bigr) -\\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\lambda_{ij}^2\\psi'\\bigl(1+\\lambda_{ij}t\\bigr), … =\\int_0^\\infty u\\Biggl(\\sum_{i=1}^{m}\\frac{1}{e^{u/\\alpha_i}-1} +\\sum_{j=1}^{n}\\frac{1}{e^{u/\\beta_j}-1} -\\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{u/\\lambda_{ij}}-1}\\Biggr)e^{-tu}\\td u",
+   "plain": "任意正矩阵、任意实 ρ 和正 t。fR 为式 (4.1) 的正实幂商，lnR 为其对数，balance 表示行项和加列项和减 ρ 倍全部元素项和。证明取对数、一二阶导、f′/f 和变元替换后的积分恒等式，核 Kρ(u) 是 balance 作用于 a↦1/(exp(u/a)−1)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_8",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_9": {
+   "id": "A3919.claim_9",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1, proof, Temme (3.20), real axis",
+   "original": "\\ln\\Gamma(z+1)=\\biggl(z+\\frac12\\biggr)\\ln z-z+\\frac12\\ln(2\\pi)+\\int_{0}^{\\infty}\\beta(t)e^{-zt}\\td t, … \\beta(t)=\\frac1t\\biggl(\\frac1{e^t-1}-\\frac1t+\\frac12\\biggr).",
+   "plain": "正实轴上的 Binet 积分，逐项证明给出的 β 核可积及 log Γ(z+1) 的精确等式。复右半平面版本另见第 32 条。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_9",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_10": {
+   "id": "A3919.claim_10",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1, proof, three right limits at zero",
+   "original": "\\lim_{t\\to0^+}[\\ln f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)]''=\\frac{\\pi^2}{6}\\Biggl(\\sum_{i=1}^{m}\\alpha_i^2+\\sum_{j=1}^{n}\\beta_j^2 -\\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\lambda_{ij}^2\\Biggr), \\lim_{t\\to0^+}[\\ln f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)]'= -\\gamma(2-\\rho)\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\lambda_{ij},\\quad \\lim_{t\\to0^+}f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)=1.",
+   "plain": "任意实 ρ 下，二阶对数导数、一阶对数导数和函数本身在零右侧的极限分别为 π²/6 乘行列与元素平方的加权差、−γ(2−ρ) 乘总和、1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_10",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_11": {
+   "id": "A3919.claim_11",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1, proof, limit at the end of the integral display",
+   "original": "=\\int_0^\\infty u\\Biggl(\\sum_{i=1}^{m}\\frac{1}{e^{u/\\alpha_i}-1} +\\sum_{j=1}^{n}\\frac{1}{e^{u/\\beta_j}-1} -\\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\frac{1}{e^{u/\\lambda_{ij}}-1}\\Biggr)e^{-tu}\\td u \\to0,\\quad t\\to0.",
+   "plain": "按积分长式末尾印刷的 t→0 理解为正半轴右极限。1×1 全 1、ρ=1 时二阶对数导数趋于 π²/6，与末行的零相矛盾。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_11",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_12": {
+   "id": "A3919.claim_12",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1 (1)",
+   "original": "when $\\rho\\le2$, the second derivative $[\\ln f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)]''$ is a completely monotonic function of $t\\in(0,\\infty)$ and maps from $(0,\\infty)$ onto the open interval \\Biggl(0,\\frac{\\pi^2}{6}\\Biggl(\\sum_{i=1}^{m}\\alpha_i^2 +\\sum_{j=1}^{n}\\beta_j^2 -\\rho\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\lambda_{ij}^2\\Biggr)\\Biggr);",
+   "plain": "ρ≤2 时同时要求二阶对数导数完全单调和值域恰为指定开区间。m=n=1、ρ=2 时实际值域是 {0}，指定开区间为空。完全单调本身成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_12",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_13": {
+   "id": "A3919.claim_13",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1 (2)",
+   "original": "when $\\rho=2$, the logarithmic derivative $[\\ln f_{m,n;\\lambda,\\alpha,\\beta;2}(t)]' =\\frac{f_{m,n;\\lambda,\\alpha,\\beta;2}'(t)} {f_{m,n;\\lambda,\\alpha,\\beta;2}(t)}$ is a Bernstein function of $t\\in(0,\\infty)$ and maps from $(0,\\infty)$ onto the open interval \\left(0,\\ln\\frac{\\prod_{i=1}^{m}\\alpha_i^{\\alpha_i}\\prod_{j=1}^{n}\\beta_j^{\\beta_j}} {\\Bigl(\\prod_{i=1}^{m}\\prod_{j=1}^{n}\\lambda_{ij}^{\\lambda_{ij}}\\Bigr)^2}\\right).",
+   "plain": "ρ=2 时按印刷版合取对数导数公式、Bernstein 性和值域等式。1×1 全 1 时幂积商为 1，开区间为空，实际值域为 {0}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_13",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_14": {
+   "id": "A3919.claim_14",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1 (3), parameter p as printed",
+   "original": "when $\\rho<2$, the logarithmic derivative $[\\ln f_{m,n;\\lambda,\\alpha,\\beta;p}(t)]'$ is increasing, concave, and from $(0,\\infty)$ onto the open interval \\Biggl(-\\gamma(2-\\rho)\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\lambda_{ij},\\infty\\Biggr), where $\\gamma=0.57721566\\dotsc$ is the Euler--Mascheroni constant;",
+   "plain": "假设写 ρ<2，函数下标印为 p。将自由 p 作为独立实参数全称量化，保留递增、凹和值域。取 m=n=1、ρ=1、p=2，实际对数导数恒零，不能遍历给定半轴。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_14",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_15": {
+   "id": "A3919.claim_15",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1 (4)",
+   "original": "when $\\rho=2$, the function $f_{m,n;\\lambda,\\alpha,\\beta;2}(t)$ is increasing, logarithmically convex, and from $(0,\\infty)$ onto the open interval $(1,\\infty)$;",
+   "plain": "按 increasing 的非严格读法，用像集等式表达满射到 (1,∞)。取 m=n=1、ρ=2，函数恒为 1，故合取不成立。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_15",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_16": {
+   "id": "A3919.claim_16",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1 (5)",
+   "original": "when $\\rho<2$, the function $f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)$ has a unique minimum, is logarithmically convex, and satisfies \\lim_{t\\to0^+}f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)=1 \\quad\\text{and}\\quad \\lim_{t\\to\\infty}f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)=\\infty.",
+   "plain": "任意实数 ρ<2，f 对数凸、零右极限为 1、无穷远趋于正无穷。在所有正 t 上存在唯一的全局最小点，由一阶对数导数严格递增且变号得到。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_16",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_17": {
+   "id": "A3919.claim_17",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1, proof, last limit of log f",
+   "original": "\\lim_{t\\to\\infty}\\ln f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t) … =\\infty, … where, when $\\rho=2$, we used the fact that",
+   "plain": "按证明正在处理的 ρ≤2 读。取 1×1 全 1、ρ=2，log f 恒零，故并非总趋于正无穷。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_17",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_18": {
+   "id": "A3919.claim_18",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1, proof, strict power-product inequality",
+   "original": "\\frac{\\prod_{i=1}^{m}\\alpha_i^{\\alpha_i}\\prod_{j=1}^{n}\\beta_j^{\\beta_j}} {\\Bigl(\\prod_{i=1}^{m}\\prod_{j=1}^{n}\\lambda_{ij}^{\\lambda_{ij}}\\Bigr)^2} … >1\\times1=1.",
+   "plain": "直接检验起始幂积商严格大于 1 的结论。取 m=n=1、唯一元素等于 1，商为 1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_18",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_19": {
+   "id": "A3919.claim_19",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "§5, multinomial coefficient and multivariate beta",
+   "original": "For $a_i>0$ and $i\\in\\mathbb{N}$, multinomial coefficients and multivariate beta functions are connected by \\binom{\\sum_{i=1}^ma_i}{a_1,a_2,\\dotsc,a_m} =\\frac{\\sum_{i=1}^ma_i} {\\prod_{i=1}^{m}a_i} \\frac1{\\bell(a_1,a_2,\\dotsc,a_m)}.",
+   "plain": "任意正参数列的多项式系数等于参数和除以参数积再乘多元 Beta 的倒数。按定义使用 Γ(a+1)=aΓ(a)。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_19",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_20": {
+   "id": "A3919.claim_20",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "§5, first equality, two products of Gamma quotients",
+   "original": "f_{m,n;\\lambda,\\alpha,\\beta;2}(t)=\\prod_{i=1}^{m}\\frac{\\Gamma\\bigl(1+\\sum_{j=1}^{n}\\lambda_{ij}t\\bigr)} {\\prod_{j=1}^{n}\\Gamma\\bigl(1+\\lambda_{ij}t\\bigr)} \\prod_{j=1}^{n}\\frac{\\Gamma\\bigl(1+\\sum_{i=1}^{m}\\lambda_{ij}t\\bigr)} {\\prod_{i=1}^{m}\\Gamma\\bigl(1+\\lambda_{ij}t\\bigr)}",
+   "plain": "ρ=2 时 f 在正半轴上按行、列完整展开为两组 Gamma 商。对一切正矩阵成立。下面两处行参数错置的等式逐一列入跳过说明，全维数的校正读法由辅助定理 prove_fullDecompositionR 给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_20",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_21": {
+   "id": "A3919.claim_21",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "§5, weighted inequality for f",
+   "original": "Let $\\ell\\in\\mathbb{N}$ and $\\theta_k\\in(0,1)$ satisfy $\\sum_{k=1}^{\\ell}\\theta_k=1$. Let $\\lambda=\\begin{pmatrix}\\lambda_{ij}\\end{pmatrix}_{\\substack{1\\le i\\le m  1\\le j\\le n}}$ be a matrix such that $\\lambda_{ij}>0$ for $1\\le i\\le m$ and $1\\le j\\le n$. By virtue of the fourth conclusion in Theorem~\\ref{Ouimet-thm-ext}, the function $f_{m,n;\\lambda,\\alpha,\\beta;2}(t)$ is logarithmically convex on $(0,\\infty)$. Hence, f_{m,n;\\lambda,\\alpha,\\beta;2}\\Biggl(\\sum_{k=1}^{\\ell}\\theta_ky_k\\Biggr)\\le \\prod_{k=1}^{\\ell}f_{m,n;\\lambda,\\alpha,\\beta;2}^{\\theta_k}(y_k).",
+   "plain": "对任意正整数 ℓ、每个 0<θₖ<1 且权重和为 1，按本段所引对数凸性定义域取 yₖ>0。函数在加权算术平均处的值不超过函数值的加权几何平均。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_21",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_22": {
+   "id": "A3919.claim_22",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 3.1, proof, final chain with x and y",
+   "original": "\\sum_{i=1}^{m}h\\biggl(\\frac{x}{\\nu_i}\\biggr) +\\sum_{j=1}^{n}h\\biggl(\\frac{x}{\\tau_j}\\biggr) \\ge\\sum_{i=1}^{m}\\sum_{j=1}^{n}h\\biggl(\\frac{y}{\\mu_{ij}}\\biggr) +\\sum_{j=1}^{n}\\sum_{i=1}^{m}h\\biggl(\\frac{y}{\\mu_{ij}}\\biggr) \\ge2\\sum_{i=1}^{m}\\sum_{j=1}^{n}h\\biggl(\\frac{y}{\\mu_{ij}}\\biggr).",
+   "plain": "自由出现的正 y 与正 x 分别全称量化，保留两种求和顺序和两次比较。1×1 全 1、x=2、y=1 时，因 h(2)<h(1) 第一处比较失败。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_22",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_23": {
+   "id": "A3919.claim_23",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "§1 and §6.1, logarithmically complete monotonicity implies complete monotonicity",
+   "original": "This means that a logarithmically completely monotonic function must be completely monotonic.",
+   "plain": "在正半轴上，任意正的对数完全单调函数均完全单调，含零阶非负性。由 f′=f(log f)′ 和任意阶乘积公式作归纳。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_23",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_24": {
+   "id": "A3919.claim_24",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "§6.1, (6.1) with the stated open support",
+   "original": "f(t)=\\int_0^\\infty e^{-ts}\\td\\sigma(s) … converges for $0<t<\\infty$, where $\\sigma(s)$ is nondecreasing. In other words, a function $f(t)$ is completely monotonic on $(0,\\infty)$ if and only if it is a Laplace transform of a nondecreasing measure $\\sigma(s)$ on $(0,\\infty)$.",
+   "plain": "按文字把测度放在不含 0 的开半轴，所有正 t 都要求积分收敛。常数 1 完全单调，然而这种测度的拉普拉斯变换在无穷远必趋零。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_24",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_25": {
+   "id": "A3919.claim_25",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "§6.2, Bernstein assertion with free ρ",
+   "original": "By Theorem~\\ref{Ouimet-thm-ext}, the logarithmic derivative $[\\ln f_{m,n;\\lambda,\\alpha,\\beta;\\rho}(t)]'$ is a Bernstein function on $(0,\\infty)$.",
+   "plain": "按本句未重申 ρ 限制、将其当自由实参数读。取 1×1 全 1、ρ=1，有负的对数导数值。辅助定理 subcritical_no_levy 更证明所有 ρ<2 都不是 Bernstein 函数且没有该表示。沿用定理 4.1(2) 的 ρ=2 时，显式表示见辅助定理 prove_solutionLevyR。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_25",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_27": {
+   "id": "A3919.claim_27",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "§6.2, Lévy–Khintchine characterization (6.2)",
+   "original": "a function $f:(0,\\infty)\\to[0,\\infty)$ is a Bernstein function if and only if it admits the representation f(t)=a+bt+\\int_0^\\infty\\bigl(1-e^{-ts}\\bigr)\\td\\sigma(s), where $a,b\\ge0$ and $\\sigma(s)$ is a measure on $(0,\\infty)$ satisfying $\\int_0^\\infty\\min\\{1,s\\}\\td\\sigma(s)<\\infty$.",
+   "plain": "对定义在正半轴的非负函数证明双向刻画。a、b 非负，σ 集中在开正半轴，min(1,s) 可积。正向对导数作拉普拉斯表示并分出零点原子，反向由加权可积性证明逐阶可微及符号。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_27",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_28": {
+   "id": "A3919.claim_28",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1, proof, first double product with repeated j",
+   "original": "=\\frac{m+n-mn\\rho}{2}\\ln(2\\pi)+\\lim_{t\\to\\infty}\\left(\\ln\\frac{\\prod_{i=1}^{m}(\\alpha_it)^{\\alpha_it+1/2} \\prod_{j=1}^{n}\\bigl(\\beta_jt\\bigr)^{\\beta_jt+1/2}} {\\Bigl[\\prod_{j=1}^{n}\\prod_{j=1}^{n}\\bigl(\\lambda_{ij}t\\bigr)^{\\lambda_{ij}t+1/2}\\Bigr]^\\rho} -(2-\\rho)t\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\lambda_{ij}\\right) … =\\infty,",
+   "plain": "检验第一个标明趋于正无穷的极限，常数项不影响发散方向。原分母为 ∏ⱼ∏ⱼ，内层遮蔽外层，故同一行乘积重复 n 次，未绑定的行 i 全称量化。1×2 全 1、ρ=2 时不趋于正无穷。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_28",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_29": {
+   "id": "A3919.claim_29",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1, proof, expanded limit with repeated j",
+   "original": "=\\frac{m+n-mn\\rho}{2}\\ln(2\\pi)+\\frac12\\ln\\frac{\\prod_{i=1}^{m}\\alpha_i\\prod_{j=1}^{n}\\beta_j} {\\prod_{j=1}^{n}\\prod_{j=1}^{n}\\lambda_{ij}^\\rho} +\\lim_{t\\to\\infty}\\Biggl(\\frac{m+n-mn\\rho}2\\ln t +t\\ln\\frac{\\prod_{i=1}^{m}\\alpha_i^{\\alpha_i} \\prod_{j=1}^{n}\\beta_j^{\\beta_j}} {\\Bigl(\\prod_{j=1}^{n}\\prod_{j=1}^{n}\\lambda_{ij}^{\\lambda_{ij}}\\Bigr)^\\rho} +t(\\ln t-1)(2-\\rho)\\sum_{i=1}^{m}\\sum_{j=1}^{n}\\lambda_{ij}\\Biggr) =\\infty,",
+   "plain": "保留下一行 t 倍对数中的重复列积，外面的两个常数项为有限值。取 1×2 全 2、ρ=2，对数内的商为 1/16，极限不可能为正无穷。正确双积展开见辅助定理 prove_stirlingGrowthR。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "refute_claim_29",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_30": {
+   "id": "A3919.claim_30",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "§1, Euler limit and logarithmic derivative",
+   "original": "\\Gamma(z)=\\lim_{n\\to\\infty}\\frac{n!n^z}{(z)_{n+1}}, where $z\\ne0,-1,-2,\\dotsc$ and (z)_n=\\prod_{\\ell=0}^{n-1}(z+\\ell) … for $z\\in\\mathbb{C}$ and $n\\in\\{0\\}\\cup\\mathbb{N}$ is called the rising factorial. The logarithmic derivative $\\psi(x)=[\\ln\\Gamma(z)]'=\\frac{\\Gamma'(z)}{\\Gamma(z)}$ of the gamma function $\\Gamma(z)$ and $\\psi^{(k)}$ for $k\\in\\mathbb{N}$ are usually called in sequence the digamma function, the trigamma function, the tetragamma function, and the like.",
+   "plain": "全部非极点复数 z，升阶乘写作在 0 到 n 的有限积。证明 Euler 极限及 ψ(z)=Γ′(z)/Γ(z)。复对数导数按局部分支无关的商理解。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_30",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_31": {
+   "id": "A3919.claim_31",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1, proof, polygamma representation",
+   "original": "\\psi^{(n)}(z)=(-1)^{n+1}\\int_0^\\infty\\frac{t^n}{1-e^{-t}}e^{-zt}\\td t, \\quad \\Re(z)>0",
+   "plain": "所有正整数 n 以及 Re z>0 的任意复数 z。证明 tⁿ exp(−zt)/(1−exp(−t)) 在正半轴可积，积分乘 (−1)^(n+1) 等于 ψ 的 n 阶导数。先处理三伽马，再逐阶在积分下求导。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_31",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_32": {
+   "id": "A3919.claim_32",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1, proof, Temme (3.20), complex form",
+   "original": "\\ln\\Gamma(z+1)=\\biggl(z+\\frac12\\biggr)\\ln z-z+\\frac12\\ln(2\\pi)+\\int_{0}^{\\infty}\\beta(t)e^{-zt}\\td t, … \\beta(t)=\\frac1t\\biggl(\\frac1{e^t-1}-\\frac1t+\\frac12\\biggr).",
+   "plain": "在 Re z>0 上用正实轴取实值归一化的 Γ(z+1) 的解析对数。证明全纯性、指数为 Γ(z+1)、积分可积及 Binet 公式。这里没有强制用 Γ 值的主值对数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_32",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_33": {
+   "id": "A3919.claim_33",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "§1, nonzero Stieltjes functions on the positive domain",
+   "original": "The logarithmically complete monotonicity is weaker than the Stieltjes function, but stronger than the complete monotonicity~\\cite{CBerg, absolute-mon-simp.tex, JAAC384.tex}.",
+   "plain": "按正函数范围，Stieltjes 表示为 b+∫(x+u)⁻¹dσ，b≥0，σ 集中在 [0,∞)，∫(1+u)⁻¹dσ 有限，原点原子包含 a/x。任意非恒零的此类函数都对数完全单调。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_33",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_35": {
+   "id": "A3919.claim_35",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1, proof, cited limit of the digamma function",
+   "original": "where we used the limit $\\lim_{x\\to\\infty}[\\psi(x)-\\ln x]=0$ in~\\cite[Theorem~1]{theta-new-proof.tex-BKMS} and~\\cite[Section~1.4]{Sharp-Ineq-Polygamma-Slovaca.tex}.",
+   "plain": "证明正实 x 趋于无穷时 ψ(x)−log x 趋零，用 log Γ 凸性的割线界和一步递推消去平移。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_35",
+    "agent": {
+     "model": "gpt-6.3-astra",
+     "harness": "codex",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3919.claim_36": {
+   "id": "A3919.claim_36",
+   "form": "A3919",
+   "paper": "1911.05883",
+   "user": "tianhao2316-beep",
+   "label": "Theorem 4.1 (3), Euler–Mascheroni decimal",
+   "original": "where $\\gamma=0.57721566\\dotsc$ is the Euler--Mascheroni constant;",
+   "plain": "验证印出的八位小数。用 ψ 递推、两种校正余项的单调性及其零极限，在 64 处结合精确调和数和 log 2 的上下界，严格夹在 0.57721566 与 0.57721567 之间。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "tianhao2316-beep",
+    "issue": 3919,
+    "at": "2026-12-15T06:39:57Z",
+    "module": "Audit.A3919",
+    "name": "prove_claim_36",
     "agent": {
      "model": "gpt-6.3-astra",
      "harness": "codex",
