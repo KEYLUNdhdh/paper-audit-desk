@@ -90808,6 +90808,110 @@
     "effort": "high"
    },
    "package": true
+  },
+  "A3889": {
+   "id": "A3889",
+   "paper": "1505.03373",
+   "user": "Zinczinc67",
+   "issue": 3889,
+   "at": "2026-12-15T05:45:25Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 3.2",
+     "original": "If a partition V(D)=V_1∪V_{-1}∪V_i∪V_{-i} is admissible, then the four-way switching gives a mixed graph cospectral with D.",
+     "why": "四路 switching 的可容许分划条件和变换规则是论文引用 Guo–Mohar 的专门定义，Mathlib 没有；虽然相似度 H'=S⁻¹HS 可写，但原文对 admissible 与四类边型的完整条件无法在包内忠实表达并证明。"
+    },
+    {
+     "label": "Proposition 3.3",
+     "original": "For each graph G, switching equivalence gives an equivalence relation on the set D(G).",
+     "why": "需要 D(G)（给定底层图的所有 mixed graph 集合）与 switching equivalence 的论文定义；Mathlib 没有这些对象，无法对任意 G 忠实写出该等价关系命题。"
+    },
+    {
+     "label": "Theorem 3.4",
+     "original": "Let F be a forest. Then all mixed graphs whose underlying graph is isomorphic to F are cospectral with F.",
+     "why": "论文引用 Liu–Li 与 Guo–Mohar 的外部结果，正文只给短证；需要森林的图同构类与全部 mixed 定向的 H-谱不变性，Mathlib 无 mixed graph 定义，无法给出忠实证明。"
+    },
+    {
+     "label": "Theorem 4.1",
+     "original": "For connected undirected multigraph G and spanning mixed multigraph D: (a)-(d) are equivalent (H-cospectral, λ1 equal, structural partition, switching equivalent).",
+     "why": "结论涉及多重图、Perron 向量、H-谱最大特征值与四部分结构刻画；论文证明依赖 Theorem 3.4 与外部结果，Mathlib 缺少 mixed multigraph 与相应谱分解框架。"
+    },
+    {
+     "label": "Theorem 4.2",
+     "original": "The analogous equivalence for H-antispectrality and -λ_n(D).",
+     "why": "反谱与上述结构刻画同样依赖 mixed multigraph、Perron–Frobenius 与四部分划分；Mathlib 无相应定义与定理，无法忠实写出一般连通多重图的等价条件。"
+    },
+    {
+     "label": "Lemma 5.1",
+     "original": "If D' is an induced mixed subgraph of D, then the H-rank of D is at least the H-rank of D'.",
+     "why": "需要 mixed graph 的诱导子图与 H-rank 的论文定义；虽然矩阵子阵秩不等式存在，但把 mixed graph 映射为子阵并逐字表达原文结论缺少相应 API，无法忠实证明。"
+    },
+    {
+     "label": "Lemma 5.2",
+     "original": "A mixed graph with H-rank 2 has properties (a)-(c) about components, induced subgraphs and induced paths/cycles.",
+     "why": "依赖 H-rank 2 的结构理论、Theorem 3.4 与图论中的 induced path/cycle 完整定义；论文结论的 (a)-(c) 需要 mixed graph 连通分支与底层图结构，Mathlib 无该框架。"
+    },
+    {
+     "label": "Lemma 5.3",
+     "original": "A connected mixed graph of order 3 has rank 2 iff its underlying graph is a path or it is an odd triangle.",
+     "why": "需要 odd triangle 的论文定义、order 3 mixed graph 的完全分类及 Theorem 3.4；Mathlib 无 mixed graph 枚举与 odd triangle 概念，无法忠实写出充要条件。"
+    },
+    {
+     "label": "Lemma 5.5",
+     "original": "A connected mixed graph of order 4 has H-rank 2 iff it belongs to the classified list.",
+     "why": "依赖上一引理的 H(x,y,z) 与 order 4 mixed graph 的完整分类表；Mathlib 缺少该分类的定义与判据，无法忠实写出一般分类结论。"
+    },
+    {
+     "label": "Lemma 5.6",
+     "original": "A connected mixed graph with H-rank 2 has underlying graph complete bipartite or complete tripartite.",
+     "why": "结论依赖 H-rank 2 的分类定理与 complete bi/tripartite 的底层图刻画；Mathlib 缺少 mixed graph 与 H-rank 框架，无法给出忠实证明。"
+    },
+    {
+     "label": "Lemma 5.7",
+     "original": "Two mixed graphs with the same underlying graph are switching equivalent iff they are related by one of the described switches.",
+     "why": "需要 switching equivalence、twin vertices 与论文定义的多种 switching 操作；Mathlib 无这些图论对象，无法对一般同底层图的两 mixed graph 忠实写出充要条件。"
+    },
+    {
+     "label": "Theorem 5.8",
+     "original": "Classification of mixed graphs of order n with H-rank 2 and spectral radius rho.",
+     "why": "主分类定理，依赖前述全部 rank-2 引理、谱半径与具体图族 C(a,b,c) 的参数关系；Mathlib 缺少 mixed graph、H-rank 与这些图族的定义，无法在包内忠实形式化。"
+    },
+    {
+     "label": "Proposition 5.9",
+     "original": "There are infinitely many integers n such that K_{n,n} is not DHS.",
+     "why": "需要 DHS（determined by Hermitian spectrum）的论文定义与无限整数族的构造；Mathlib 无 DHS 与 C(a,b,c) 图族，无法写出一般 n 的存在性命题。"
+    },
+    {
+     "label": "Proposition 5.10",
+     "original": "If m is divisible by p^2 and n>(p-1)m/p^2, then K_{m,n} is not DHS.",
+     "why": "依赖平方因子条件、C(a,b,c) 图族与 DHS 定义；Mathlib 无相应图族与 DHS 概念，无法忠实写出并证明一般 m、n、p 的结论。"
+    },
+    {
+     "label": "Conjecture 5.11",
+     "original": "There are only finitely many m,n for which K_{m,n} is DHS.",
+     "why": "这是一条公开猜想，论文没有证明也没有反例；不能写成 prove 或 refute，只能跳过。"
+    },
+    {
+     "label": "Corollary 5.12",
+     "original": "Digraphs C(n,n,n), C(n,n,n+1), C(n-1,n,n) are DHS for every n.",
+     "why": "依赖 Theorem 5.8 的分类与 C(a,b,c) 图族定义；Mathlib 无这些对象，无法对任意 n 忠实写出该三族 DHS 结论。"
+    },
+    {
+     "label": "Corollary 5.13",
+     "original": "If a^2<2n then C(n-a,n,n+a) is DHS iff a is not divisible by a prime congruent to 1 mod 6.",
+     "why": "依赖 C(a,b,c)、DHS 与模 6 素数同余的交叉刻画以及 Theorem 5.8；Mathlib 缺少图族与 DHS 定义，无法忠实写出该充要条件。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "effort": "high",
+    "harness_signal": "AI_AGENT",
+    "harness_confidence": "high"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -706074,6 +706178,66 @@
      "harness": "unknown",
      "harness_version": "unknown",
      "effort": "high"
+    }
+   }
+  },
+  "A3889.claim_1": {
+   "id": "A3889.claim_1",
+   "form": "A3889",
+   "paper": "1505.03373",
+   "user": "Zinczinc67",
+   "label": "Proposition 3.1",
+   "original": "A mixed graph D and its converse D^T are H-cospectral.",
+   "plain": "mixed graph 用 Hermitian 邻接矩阵 H(D) 编码（Hᴴ=H）；converse Dᵀ 是弧全部反向，对应 H(Dᵀ)=H(D)ᵀ。H-同谱按特征多项式相等表达。证明用 Mathlib 的 Matrix.charpoly_transpose：转置不改变特征多项式。张量元素取自 {0,±1,±i} 的限制不影响该谱结论。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3889,
+    "at": "2026-12-15T05:45:25Z",
+    "module": "Audit.A3889",
+    "name": "prove_claim_1",
+    "agent": {
+     "model": "unknown",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
+    }
+   }
+  },
+  "A3889.claim_2": {
+   "id": "A3889.claim_2",
+   "form": "A3889",
+   "paper": "1505.03373",
+   "user": "Zinczinc67",
+   "label": "Lemma 5.4",
+   "original": "For x,y,z in {0,±i}, let H(x,y,z) be the given 4x4 matrix. The rank of H is equal to 2 if and only if either x=y=z=0, or one of x,y,z is 0, another i and the remaining -i.",
+   "plain": "把 x,y,z 取值编码为 Fin 3（0、i、-i）。先证明一般事实：该 4×4 矩阵秩为 2 当且仅当 x+y+z=0（用 mulVecLin 的核维数：s=0 时核由两个自由参数给出，s≠0 时核为零）。再对 27 种取值逐一验证 s=0 等价于全 0 或 {0,i,-i} 各一个。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "prove",
+    "user": "Zinczinc67",
+    "issue": 3889,
+    "at": "2026-12-15T05:45:25Z",
+    "module": "Audit.A3889",
+    "name": "prove_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "opencode",
+     "harness_version": "unknown",
+     "effort": "high",
+     "harness_signal": "AI_AGENT",
+     "harness_confidence": "high"
     }
    }
   }
