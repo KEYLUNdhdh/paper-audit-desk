@@ -21302,9 +21302,9 @@
   "tianhao2316-beep": {
    "user": "tianhao2316-beep",
    "points": 338,
-   "todo": 151,
-   "wait": 885,
-   "done": 1879,
+   "todo": 135,
+   "wait": 915,
+   "done": 1905,
    "act_papers": 13,
    "claimed": 1,
    "papers": [
@@ -29437,6 +29437,12 @@
      "title": "On the Locality of Codeword Symbols",
      "rows": [
       {
+       "id": "A3663.claim_20",
+       "k": "disputed",
+       "label": "Equation (18), p. 12",
+       "why": "The paper prints one fixed equation: \"Thus for some non-zero $\\{\\alpha_j\\}_{j\\in [r]}$ we have ${\\bf p}_1 = \\sum\\limits_{j=1}^{r-1}\\alpha_j {\\bf e}_j + \\alpha_r{\\bf p}_2$\", i.e. the excluded unit vector is the last one, index r, and the coefficient of p_2 is α_r. The Lean instead universally quantif"
+      },
+      {
        "id": "A3663.claim_50",
        "k": "disputed",
        "label": "Increasing dimension when r does not divide k, p. 2",
@@ -29465,6 +29471,12 @@
        "k": "disputed",
        "label": "Necessity sentence in the introduction, p. 2",
        "why": "The relevant theorem condition is 'Assume that d < r+3,' and the introduction's strong structure statement is likewise tied to d<r+3; the variables appear swapped in the necessity sentence. The Lean instead assumes d+3≤r, the opposite range, and weakens [n,k,d] exact distance to isCode distance at l"
+      },
+      {
+       "id": "A3713.claim_12",
+       "k": "disputed",
+       "label": "Equation (11), p. 9",
+       "why": "In context the paper defines a specific row R_j from the canonical partition and then says \"|R_j cap L| >= r needs to hold\" for a symbol in C''. Lean instead quantifies over every edge T and defines rowSet as T union the complement of shortSet, without stating that T is one of those canonical rows o"
       },
       {
        "id": "A3748.claim_60",
@@ -29527,36 +29539,6 @@
        "why": "The supplied source contains only \"\\begin{theorem}\\label{Theorem:ParityLocalityLower} ... \\end{theorem} % [proof omitted]\", so the displayed equation (11) inside the proof of Theorem 11 is not in the paper text I was given. I therefore cannot check the printed index sets, the direction of the inequa"
       },
       {
-       "id": "A3858.claim_13",
-       "k": "disputed",
-       "label": "Lemma 14, p. 10",
-       "why": "Definition 12 as printed reads: \"We say that $S$ is a $k$-core for $L$ if for all vectors ${\\bf v}\\in L,$ $\\Supp({\\bf v})\\not\\subseteq S.$\" — the quantifier includes v = 0, whose support ∅ is contained in every S, so as printed no set is a k-core and condition 2 of general position is vacuous. The L"
-      },
-      {
-       "id": "A3858.claim_14",
-       "k": "disputed",
-       "label": "Bounds on b in the proof of Theorem 17, p. 13",
-       "why": "The source gives only \"Suppose $(r+1)\\mid n$ and $n-k = \\lceil k/r\\rceil + d-2;$ then there exists an $[n,k,d]_q$ code where all symbols have locality $r.$\" followed by \"% [proof omitted]\", so the printed bounds on b in the proof of Theorem 17 are absent from the material I was given. I cannot verif"
-      },
-      {
-       "id": "A3858.claim_17",
-       "k": "disputed",
-       "label": "Equation (13), p. 10",
-       "why": "The supplied source contains no equation (13): the proof of Theorem 15 (Theorem:ParityLocalityUpperGeneral) is replaced by \"% [proof omitted]\", and the only printed sentence about that proof is \"The proof is not explicit.\" Consequently the hypotheses \"u flat on its support\", \"v injective on its supp"
-      },
-      {
-       "id": "A3858.claim_18",
-       "k": "disputed",
-       "label": "Equation (15) with the universal vector quantifier of Definition 12, pp. 9, 11",
-       "why": "Definition 12 as printed reads \"We say that $S$ is a $k$-core for $L$ if for all vectors ${\\bf v}\\in L,$ $\\Supp({\\bf v})\\not\\subseteq S.$\"; since 0 ∈ L and Supp(0) = ∅ ⊆ S, printCore L S is false for every S, so the left-hand side of the asserted equivalence is never satisfiable and the claim degene"
-      },
-      {
-       "id": "A3858.claim_19",
-       "k": "disputed",
-       "label": "Equation (17), p. 11",
-       "why": "The statement is purely combinatorial and internally consistent (|P\\Q| = (r+1)−(r+3−d) = d−2, and d>2 rules out the degenerate case), and no ℕ-subtraction truncates under 2<d<r+3. But equation (17) is printed inside the proof of Theorem 15, and the supplied source replaces that proof with \"% [proof "
-      },
-      {
        "id": "A3858.claim_20",
        "k": "disputed",
        "label": "Equation (18), p. 12",
@@ -29567,84 +29549,6 @@
        "k": "disputed",
        "label": "Equation (19) and correction of three erasures, pp. 12–13",
        "why": "Again the source prints \"% [proof omitted]\" for Theorem 16, so equation (19) and the accompanying statement about correcting three erasures are simply not in the paper text I was given; I cannot confirm the printed shape of the encoding (in particular whether the two global checks are written as a·Σ"
-      },
-      {
-       "id": "A3858.claim_39",
-       "k": "disputed",
-       "label": "Equation (10), the displayed sum for a symbol in C″, p. 9",
-       "why": "The paper defines locality by \"c_i = sum_{j in R} lambda_j c_j\", with arbitrary field coefficients lambda_j. The Lean conclusion instead asserts C i = sum_{j in L} C j, silently setting every coefficient to 1. That is stronger than, and different from, the printed locality representation and Equatio"
-      },
-      {
-       "id": "A3858.claim_43",
-       "k": "disputed",
-       "label": "Case 2, equation (7) including the last printed equality, p. 6",
-       "why": "The printed proof chooses steps by maximization: \"at step $i$ we can choose ${\\bf c}_i$ such that $\\frac{s_i}{t_i}$ is maximized.\" Lean's cutSteps omits that maximality and the resulting forced previous jumps, so arbitrary small-jump executions are allowed; then the cut total is k-1+l, and the last "
-      },
-      {
-       "id": "A3858.claim_44",
-       "k": "disputed",
-       "label": "Case r=1 in the proof of Theorem 7, pp. 6–7",
-       "why": "This case is in the canonical theorem whose printed hypotheses are: \"Assume that $d < r+3,$ $r<k,$ and $r\\mid k$.\" Lean omits d<r+3 and also omits the proof's maximal choice of steps; without those, uncut/cut executions with overlapping edges or zero jumps are not excluded by the Lean definitions, s"
-      },
-      {
-       "id": "A3858.claim_45",
-       "k": "disputed",
-       "label": "Case r>1 in the proof of Theorem 7, p. 7",
-       "why": "The printed canonical theorem assumes: \"Assume that $d < r+3,$ $r<k,$ and $r\\mid k$.\" Lean omits d<r+3 and the maximal-step property from the proof; therefore the forced cut case, l=k/r and jumps r,...,r,r-1 are asserted for a wider class of executions than the printed case, so quantifiers, hypothes"
-      },
-      {
-       "id": "A3858.claim_47",
-       "k": "disputed",
-       "label": "Uniform restriction in Lemma 14 with Definition 12 as printed, pp. 9–10",
-       "why": "The printed core definition says: \"for all vectors ${\\bf v}\\in L,$ $\\Supp({\\bf v})\\not\\subseteq S$.\" Lean follows that as printed, so the zero vector in L has empty support contained in S; hence printCore is unsatisfiable for every S and the uniformity assertion is vacuous rather than a satisfiable "
-      },
-      {
-       "id": "A3858.claim_50",
-       "k": "disputed",
-       "label": "Increasing the dimension of a code attaining (2), p. 2",
-       "why": "The paper only remarks that otherwise \"one can improve the code by increasing the dimension while maintaining the (r,d)-property and redundancy intact\", in a context where pyramid examples require the alphabet to be sufficiently large. The Lean universally quantifies over all finite fields, includin"
-      },
-      {
-       "id": "A3858.claim_52",
-       "k": "disputed",
-       "label": "Non-Canonical Codes, disjoint blocks in Theorem 17: bound and existence by the local criterion, p. 1",
-       "why": "Theorem 17 as printed concludes: \"then there exists an [n,k,d]_q code where all symbols have locality r.\" The Lean proposition asserts only a numerical bound and existence of a grid subset avoiding a full slab, with no code, distance property, or locality conclusion, so it is not the printed theorem"
-      },
-      {
-       "id": "A3858.claim_53",
-       "k": "disputed",
-       "label": "Non-Canonical Codes, proof of Theorem 17, all-ones checks on the disjoint partition, p. 13",
-       "why": "The printed Theorem 17 begins: \"Suppose $(r+1)\\mid n$ and $n-k = \\lceil k/r\\rceil+d-2$; then there exists an $[n,k,d]_q$ code where all symbols have locality $r$.\" The Lean instead isolates an abstract replicated space over arbitrary t,r and arbitrary core cardinal k, without the printed partition o"
-      },
-      {
-       "id": "A3858.claim_55",
-       "k": "disputed",
-       "label": "Locality of a final parity in the pyramid construction, p. 5",
-       "why": "The paper says only: \"The last $d-2$ parity symbols of $\\mc{C}$ may have locality as large as $k$.\" The Lean's attainment claim merely existentially chooses one convenient parameter triple, field, p, H and chunking, rather than asserting, for the given pyramid parameters (with the field-size/MDS hyp"
-      },
-      {
-       "id": "A3858.claim_57",
-       "k": "disputed",
-       "label": "Introduction, printed necessity “r < d+3” immediately after “d < r+3”, p. 2",
-       "why": "The printed sentence is: \"We also show that the condition $r < d+3$ is in fact necessary for such a strong statement to hold.\" The Lean preserves the swapped printed inequality r<d+3, but turns necessity into an added existence-plus-universality implication over all fields and embeddings, with extra"
-      },
-      {
-       "id": "A3858.claim_58",
-       "k": "disputed",
-       "label": "Availability of an edge and large deficient set in the proof of Theorem 5, pp. 5–6",
-       "why": "Theorem 5 as printed states: \"For any $[n,k,d]_q$ linear code with information locality $r$, $n-k \\geq \\lceil k/r\\rceil+d-2$.\" The Lean asserts the edge-escape property for every rank-deficient S and a standalone large deficient set with the displayed bounds; that ∀S strengthening and the specific i"
-      },
-      {
-       "id": "A3858.claim_59",
-       "k": "disputed",
-       "label": "Recovery formulas and localities following (19), p. 12",
-       "why": "The locality numbers do match the printed Theorem 16: \"There exists a systematic $[n,k,4]_q$ code $\\mc{C}$ of information locality $r,$ where $\\frac{k}{r}$ parity symbols have locality $r,$ and $2$ other parity symbols have locality $k-\\frac{k}{r}+1$\" (t = k/r, t*r−t+1 = k−k/r+1, q ≥ r+2). But the s"
-      },
-      {
-       "id": "A3858.claim_60",
-       "k": "disputed",
-       "label": "Individual implications in the argument before (21), p. 17",
-       "why": "The only printed statement in this part of the paper is Theorem 26: \"In a generalized pyramid code, $\\loc(\\cc_j) = \\deg(j)$ for all $j \\in [h]$\", whose proof is \"% [proof omitted]\"; there is no equation (21) or chain of implications in the supplied source, so none of these individual steps can be ma"
       },
       {
        "id": "A3713.claim_50",
@@ -29693,6 +29597,286 @@
        "id": "A3858.claim_36",
        "k": "pending",
        "label": "Pyramid construction and equation (1), pp. 2, 5"
+      },
+      {
+       "id": "A4016.claim_1",
+       "k": "pending",
+       "label": "Fact 1, equation (4), p. 4"
+      },
+      {
+       "id": "A4016.claim_10",
+       "k": "pending",
+       "label": "Theorem 9 with Definition 8, p. 7"
+      },
+      {
+       "id": "A4016.claim_11",
+       "k": "pending",
+       "label": "Theorem 11, equation (9), p. 8"
+      },
+      {
+       "id": "A4016.claim_13",
+       "k": "pending",
+       "label": "Lemma 14, p. 10"
+      },
+      {
+       "id": "A4016.claim_15",
+       "k": "pending",
+       "label": "Theorem 17, equation (20), p. 13"
+      },
+      {
+       "id": "A4016.claim_16",
+       "k": "pending",
+       "label": "Theorem 15, equation (16), pp. 10–11"
+      },
+      {
+       "id": "A4016.claim_17",
+       "k": "pending",
+       "label": "Equation (13), p. 10"
+      },
+      {
+       "id": "A4016.claim_18",
+       "k": "pending",
+       "label": "Equation (15) with the universal vector quantifier of Definition 12, pp. 9, 11"
+      },
+      {
+       "id": "A4016.claim_19",
+       "k": "pending",
+       "label": "Equation (17), p. 11"
+      },
+      {
+       "id": "A4016.claim_2",
+       "k": "pending",
+       "label": "Single erasure after Definition 2, p. 4"
+      },
+      {
+       "id": "A4016.claim_22",
+       "k": "pending",
+       "label": "Theorem 16, p. 12"
+      },
+      {
+       "id": "A4016.claim_23",
+       "k": "pending",
+       "label": "Necessary erasure condition and Hall equivalence, p. 14"
+      },
+      {
+       "id": "A4016.claim_24",
+       "k": "pending",
+       "label": "Theorem 22, using the indices of Definition 19, pp. 14–15"
+      },
+      {
+       "id": "A4016.claim_25",
+       "k": "pending",
+       "label": "Theorem 24 with the numerical labels of Definition 19, pp. 14–15"
+      },
+      {
+       "id": "A4016.claim_26",
+       "k": "pending",
+       "label": "Corollary 25, p. 16"
+      },
+      {
+       "id": "A4016.claim_27",
+       "k": "pending",
+       "label": "Parity degree upper bound, p. 15"
+      },
+      {
+       "id": "A4016.claim_28",
+       "k": "pending",
+       "label": "Theorem 26, p. 16"
+      },
+      {
+       "id": "A4016.claim_29",
+       "k": "pending",
+       "label": "Lemma 27, p. 17"
+      },
+      {
+       "id": "A4016.claim_3",
+       "k": "pending",
+       "label": "Information basis after Definition 3, p. 4"
+      },
+      {
+       "id": "A4016.claim_30",
+       "k": "pending",
+       "label": "Sharpness example after Lemma 27, p. 17"
+      },
+      {
+       "id": "A4016.claim_31",
+       "k": "pending",
+       "label": "Theorem 28, printed subset range and indices in Definition 19, pp. 14, 17"
+      },
+      {
+       "id": "A4016.claim_32",
+       "k": "pending",
+       "label": "Equation (21) after nonvanishing of every matching coefficient, pp. 17–18"
+      },
+      {
+       "id": "A4016.claim_33",
+       "k": "pending",
+       "label": "Equation (3) and full rank, p. 4"
+      },
+      {
+       "id": "A4016.claim_34",
+       "k": "pending",
+       "label": "Systematic form, p. 4"
+      },
+      {
+       "id": "A4016.claim_35",
+       "k": "pending",
+       "label": "Canonical codes after Definition 8, p. 7"
+      },
+      {
+       "id": "A4016.claim_36",
+       "k": "pending",
+       "label": "Pyramid construction and equation (1), pp. 2, 5"
+      },
+      {
+       "id": "A4016.claim_37",
+       "k": "pending",
+       "label": "Existence of a code correcting the maximal possible set of erasure patterns, p. 14"
+      },
+      {
+       "id": "A4016.claim_38",
+       "k": "pending",
+       "label": "Optimal pyramids after Definition 6, p. 6"
+      },
+      {
+       "id": "A4016.claim_39",
+       "k": "pending",
+       "label": "Equation (10), the displayed sum for a symbol in C″, p. 9"
+      },
+      {
+       "id": "A4016.claim_4",
+       "k": "pending",
+       "label": "Hypergraph characterizations, p. 4"
+      },
+      {
+       "id": "A4016.claim_40",
+       "k": "pending",
+       "label": "Equation (12) and the MDS property of the restricted row code, p. 9"
+      },
+      {
+       "id": "A4016.claim_41",
+       "k": "pending",
+       "label": "Definition 12 as printed (including the zero vector), both following equivalences, p. 9"
+      },
+      {
+       "id": "A4016.claim_42",
+       "k": "pending",
+       "label": "Equation (6), pp. 5–6"
+      },
+      {
+       "id": "A4016.claim_43",
+       "k": "pending",
+       "label": "Case 2, equation (7) including the last printed equality, p. 6"
+      },
+      {
+       "id": "A4016.claim_44",
+       "k": "pending",
+       "label": "Case r=1 in the proof of Theorem 7, pp. 6–7"
+      },
+      {
+       "id": "A4016.claim_45",
+       "k": "pending",
+       "label": "Case r>1 in the proof of Theorem 7, p. 7"
+      },
+      {
+       "id": "A4016.claim_46",
+       "k": "pending",
+       "label": "Probability chain in the proof of Lemma 14, p. 10"
+      },
+      {
+       "id": "A4016.claim_47",
+       "k": "pending",
+       "label": "Uniform restriction in Lemma 14 with Definition 12 as printed, pp. 9–10"
+      },
+      {
+       "id": "A4016.claim_48",
+       "k": "pending",
+       "label": "Individual redundancy bounds, p. 5"
+      },
+      {
+       "id": "A4016.claim_49",
+       "k": "pending",
+       "label": "Up to d−1 simultaneous erasures, p. 2"
+      },
+      {
+       "id": "A4016.claim_5",
+       "k": "pending",
+       "label": "Dual code description of an edge, p. 4"
+      },
+      {
+       "id": "A4016.claim_50",
+       "k": "pending",
+       "label": "Increasing the dimension of a code attaining (2), p. 2"
+      },
+      {
+       "id": "A4016.claim_51",
+       "k": "pending",
+       "label": "Opening partition statement of section 5, systematic information basis, p. 8"
+      },
+      {
+       "id": "A4016.claim_52",
+       "k": "pending",
+       "label": "Non-Canonical Codes, disjoint blocks in Theorem 17: bound and existence by the local criterion, p. 1"
+      },
+      {
+       "id": "A4016.claim_53",
+       "k": "pending",
+       "label": "Non-Canonical Codes, proof of Theorem 17, all-ones checks on the disjoint partition, p. 13"
+      },
+      {
+       "id": "A4016.claim_54",
+       "k": "pending",
+       "label": "Canonical code distance and uncorrectable pattern, p. 14"
+      },
+      {
+       "id": "A4016.claim_55",
+       "k": "pending",
+       "label": "Locality of a final parity in the pyramid construction, p. 5"
+      },
+      {
+       "id": "A4016.claim_56",
+       "k": "pending",
+       "label": "Pyramids as canonical examples, p. 7"
+      },
+      {
+       "id": "A4016.claim_57",
+       "k": "pending",
+       "label": "Introduction, printed necessity “r < d+3” immediately after “d < r+3”, p. 2"
+      },
+      {
+       "id": "A4016.claim_58",
+       "k": "pending",
+       "label": "Availability of an edge and large deficient set in the proof of Theorem 5, pp. 5–6"
+      },
+      {
+       "id": "A4016.claim_59",
+       "k": "pending",
+       "label": "Recovery formulas and localities following (19), p. 12"
+      },
+      {
+       "id": "A4016.claim_6",
+       "k": "pending",
+       "label": "Theorem 5, equations (2) and (5), pp. 2, 5"
+      },
+      {
+       "id": "A4016.claim_60",
+       "k": "pending",
+       "label": "Individual implications in the argument before (21), p. 17"
+      },
+      {
+       "id": "A4016.claim_7",
+       "k": "pending",
+       "label": "Theorem 7, equation (8), p. 6"
+      },
+      {
+       "id": "A4016.claim_8",
+       "k": "pending",
+       "label": "Edge count in Theorem 9 and isolated count before Corollary 10, pp. 7–8"
+      },
+      {
+       "id": "A4016.claim_9",
+       "k": "pending",
+       "label": "Corollary 10, hypotheses as printed, p. 8"
       },
       {
        "id": "A3663.claim_31",
@@ -30025,41 +30209,6 @@
        "label": "Fact 1, equation (4), p. 4"
       },
       {
-       "id": "A3858.claim_10",
-       "k": "proved_wait",
-       "label": "Theorem 9 with Definition 8, p. 7"
-      },
-      {
-       "id": "A3858.claim_11",
-       "k": "proved_wait",
-       "label": "Theorem 11, equation (9), p. 8"
-      },
-      {
-       "id": "A3858.claim_15",
-       "k": "proved_wait",
-       "label": "Theorem 17, equation (20), p. 13"
-      },
-      {
-       "id": "A3858.claim_16",
-       "k": "proved_wait",
-       "label": "Theorem 15, equation (16), pp. 10–11"
-      },
-      {
-       "id": "A3858.claim_2",
-       "k": "proved_wait",
-       "label": "Single erasure after Definition 2, p. 4"
-      },
-      {
-       "id": "A3858.claim_22",
-       "k": "proved_wait",
-       "label": "Theorem 16, p. 12"
-      },
-      {
-       "id": "A3858.claim_23",
-       "k": "proved_wait",
-       "label": "Necessary erasure condition and Hall equivalence, p. 14"
-      },
-      {
        "id": "A3858.claim_24",
        "k": "refuted_wait",
        "label": "Theorem 22, using the indices of Definition 19, pp. 14–15"
@@ -30075,109 +30224,14 @@
        "label": "Corollary 25, p. 16"
       },
       {
-       "id": "A3858.claim_27",
-       "k": "proved_wait",
-       "label": "Parity degree upper bound, p. 15"
-      },
-      {
-       "id": "A3858.claim_28",
-       "k": "proved_wait",
-       "label": "Theorem 26, p. 16"
-      },
-      {
-       "id": "A3858.claim_29",
-       "k": "proved_wait",
-       "label": "Lemma 27, p. 17"
-      },
-      {
-       "id": "A3858.claim_3",
-       "k": "proved_wait",
-       "label": "Information basis after Definition 3, p. 4"
-      },
-      {
-       "id": "A3858.claim_30",
-       "k": "proved_wait",
-       "label": "Sharpness example after Lemma 27, p. 17"
-      },
-      {
-       "id": "A3858.claim_37",
-       "k": "proved_wait",
-       "label": "Existence of a code correcting the maximal possible set of erasure patterns, p. 14"
-      },
-      {
-       "id": "A3858.claim_38",
-       "k": "proved_wait",
-       "label": "Optimal pyramids after Definition 6, p. 6"
-      },
-      {
-       "id": "A3858.claim_4",
-       "k": "proved_wait",
-       "label": "Hypergraph characterizations, p. 4"
-      },
-      {
-       "id": "A3858.claim_40",
-       "k": "proved_wait",
-       "label": "Equation (12) and the MDS property of the restricted row code, p. 9"
-      },
-      {
        "id": "A3858.claim_41",
        "k": "refuted_wait",
        "label": "Definition 12 as printed (including the zero vector), both following equivalences, p. 9"
       },
       {
-       "id": "A3858.claim_42",
-       "k": "proved_wait",
-       "label": "Equation (6), pp. 5–6"
-      },
-      {
-       "id": "A3858.claim_46",
-       "k": "proved_wait",
-       "label": "Probability chain in the proof of Lemma 14, p. 10"
-      },
-      {
-       "id": "A3858.claim_48",
-       "k": "proved_wait",
-       "label": "Individual redundancy bounds, p. 5"
-      },
-      {
-       "id": "A3858.claim_49",
-       "k": "proved_wait",
-       "label": "Up to d−1 simultaneous erasures, p. 2"
-      },
-      {
-       "id": "A3858.claim_5",
-       "k": "proved_wait",
-       "label": "Dual code description of an edge, p. 4"
-      },
-      {
        "id": "A3858.claim_51",
        "k": "refuted_wait",
        "label": "Opening partition statement of section 5, systematic information basis, p. 8"
-      },
-      {
-       "id": "A3858.claim_54",
-       "k": "proved_wait",
-       "label": "Canonical code distance and uncorrectable pattern, p. 14"
-      },
-      {
-       "id": "A3858.claim_56",
-       "k": "proved_wait",
-       "label": "Pyramids as canonical examples, p. 7"
-      },
-      {
-       "id": "A3858.claim_6",
-       "k": "proved_wait",
-       "label": "Theorem 5, equations (2) and (5), pp. 2, 5"
-      },
-      {
-       "id": "A3858.claim_7",
-       "k": "proved_wait",
-       "label": "Theorem 7, equation (8), p. 6"
-      },
-      {
-       "id": "A3858.claim_8",
-       "k": "proved_wait",
-       "label": "Edge count in Theorem 9 and isolated count before Corollary 10, pp. 7–8"
       },
       {
        "id": "A3858.claim_9",
@@ -32263,18 +32317,148 @@
        "id": "A3836.claim_8",
        "k": "proved",
        "label": "Edge count in Theorem 9 and isolated count before Corollary 10, pp. 7–8"
+      },
+      {
+       "id": "A3858.claim_10",
+       "k": "proved",
+       "label": "Theorem 9 with Definition 8, p. 7"
+      },
+      {
+       "id": "A3858.claim_11",
+       "k": "proved",
+       "label": "Theorem 11, equation (9), p. 8"
+      },
+      {
+       "id": "A3858.claim_15",
+       "k": "proved",
+       "label": "Theorem 17, equation (20), p. 13"
+      },
+      {
+       "id": "A3858.claim_16",
+       "k": "proved",
+       "label": "Theorem 15, equation (16), pp. 10–11"
+      },
+      {
+       "id": "A3858.claim_2",
+       "k": "proved",
+       "label": "Single erasure after Definition 2, p. 4"
+      },
+      {
+       "id": "A3858.claim_22",
+       "k": "proved",
+       "label": "Theorem 16, p. 12"
+      },
+      {
+       "id": "A3858.claim_23",
+       "k": "proved",
+       "label": "Necessary erasure condition and Hall equivalence, p. 14"
+      },
+      {
+       "id": "A3858.claim_27",
+       "k": "proved",
+       "label": "Parity degree upper bound, p. 15"
+      },
+      {
+       "id": "A3858.claim_28",
+       "k": "proved",
+       "label": "Theorem 26, p. 16"
+      },
+      {
+       "id": "A3858.claim_29",
+       "k": "proved",
+       "label": "Lemma 27, p. 17"
+      },
+      {
+       "id": "A3858.claim_3",
+       "k": "proved",
+       "label": "Information basis after Definition 3, p. 4"
+      },
+      {
+       "id": "A3858.claim_30",
+       "k": "proved",
+       "label": "Sharpness example after Lemma 27, p. 17"
+      },
+      {
+       "id": "A3858.claim_37",
+       "k": "proved",
+       "label": "Existence of a code correcting the maximal possible set of erasure patterns, p. 14"
+      },
+      {
+       "id": "A3858.claim_38",
+       "k": "proved",
+       "label": "Optimal pyramids after Definition 6, p. 6"
+      },
+      {
+       "id": "A3858.claim_4",
+       "k": "proved",
+       "label": "Hypergraph characterizations, p. 4"
+      },
+      {
+       "id": "A3858.claim_40",
+       "k": "proved",
+       "label": "Equation (12) and the MDS property of the restricted row code, p. 9"
+      },
+      {
+       "id": "A3858.claim_42",
+       "k": "proved",
+       "label": "Equation (6), pp. 5–6"
+      },
+      {
+       "id": "A3858.claim_46",
+       "k": "proved",
+       "label": "Probability chain in the proof of Lemma 14, p. 10"
+      },
+      {
+       "id": "A3858.claim_48",
+       "k": "proved",
+       "label": "Individual redundancy bounds, p. 5"
+      },
+      {
+       "id": "A3858.claim_49",
+       "k": "proved",
+       "label": "Up to d−1 simultaneous erasures, p. 2"
+      },
+      {
+       "id": "A3858.claim_5",
+       "k": "proved",
+       "label": "Dual code description of an edge, p. 4"
+      },
+      {
+       "id": "A3858.claim_54",
+       "k": "proved",
+       "label": "Canonical code distance and uncorrectable pattern, p. 14"
+      },
+      {
+       "id": "A3858.claim_56",
+       "k": "proved",
+       "label": "Pyramids as canonical examples, p. 7"
+      },
+      {
+       "id": "A3858.claim_6",
+       "k": "proved",
+       "label": "Theorem 5, equations (2) and (5), pp. 2, 5"
+      },
+      {
+       "id": "A3858.claim_7",
+       "k": "proved",
+       "label": "Theorem 7, equation (8), p. 6"
+      },
+      {
+       "id": "A3858.claim_8",
+       "k": "proved",
+       "label": "Edge count in Theorem 9 and isolated count before Corollary 10, pp. 7–8"
       }
      ],
      "stages": [
       0,
-      41,
+      81,
       0,
-      101,
-      416
+      75,
+      442
      ],
-     "todo": 38,
-     "wait": 104,
-     "done": 416,
+     "todo": 22,
+     "wait": 134,
+     "done": 442,
      "act": true
     },
     {
