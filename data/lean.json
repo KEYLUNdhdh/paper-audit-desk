@@ -67894,7 +67894,8 @@
    },
    "package": true,
    "ai_review": {
-    "tries": 0
+    "tries": 0,
+    "error": "已到本轮时长上限"
    },
    "coverage": {
     "results": [
@@ -336496,9 +336497,38 @@
     }
    },
    "frozen_at": "2026-12-13T13:56:49Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement is the phrase in Example 3.7 (ex:equality) that the group $(\\mathcal{C}_0,\\boxplus)$ is 'an elementary abelian $2$-group of order $8$, with identity $0$ and every element of order two'; the Lean refutation uses only `addOrderOf_zero`, i.e. it fails solely at the identity, while `fanoNonzeroOrder` proves order exactly 2 for every nonzero functional. The authors' intended claim (exponent 2, every non-identity element of order two) is true and is exactly what their own construction via $H_f\\boxplus H_g=H_{f+g}$ and the equidistance computation establish, so the printed text merely omits the 'nonzero' qualifier. Theorem 1.1/thm:main and its Gram-matrix/character-parity proof are untouched, and the example still validly attains $|\\mathcal{C}_0|=8=2^3$.",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Dual of F2^3, represented by coefficient triples in F2^3:\n |C0| = 8\n identity (zero functional) = (0, 0, 0)  + zero = (0, 0, 0)\n  f_(0, 0, 0): f+f = (0, 0, 0), additive order = 1\n  f_(0, 0, 1): f+f = (0, 0, 0), additive order = 2\n  f_(0, 1, 0): f+f = (0, 0, 0), additive order = 2\n  f_(0, 1, 1): f+f = (0, 0, 0), additive order = 2\n  f_(1, 0, 0): f+f = (0, 0, 0), additive order = 2\n  f_(1, 0, 1): f+f = (0, 0, 0), additive order = 2\n  f_(1, 1, 0): f+f = (0, 0, 0), additive order = 2\n  f_(1, 1, 1): f+f = (0, 0, 0), additive order = 2\n\nCardinality check: size = 8 (claimed 8)\nZero element: claimed order = 2, actual order = 1\nAll elements have order 2? False\nNonzero elements all have order 2? True\n\nThe identity element has order 1, not 2, so the printed\n'every element of order two' fails at the zero functional.\nCONFIRMED\n",
+     "script": "from itertools import product\n\n# V = F2^3.  A linear functional is represented by a coefficient\n# triple a in F2^3, f_a(v) = sum_i a_i*v_i (mod 2).\n# Addition of functionals is componentwise addition mod 2.\n\ndef add(a, b):\n    return tuple((x + y) % 2 for x, y in zip(a, b))\n\ndef scalar_mul(n, a):\n    # n-fold repeated addition, computed coordinatewise mod 2.\n    return tuple(((n % 2) * x) % 2 for x in a)\n\ndef order(a):\n    # Least positive n with n*a = 0 (the zero triple).\n    n = 1\n    while scalar_mul(n, a) != (0, 0, 0):\n        n += 1\n    return n\n\nelements = list(product([0, 1], repeat=3))\nzero = (0, 0, 0)\n\nprint(\"Dual of F2^3, represented by coefficient triples in F2^3:\")\nprint(\" |C0| =\", len(elements))\nprint(\" identity (zero functional) =\", zero, \" + zero =\", add(zero, zero))\n\norders = {}\nfor a in elements:\n    o = order(a)\n    orders[a] = o\n    print(f\"  f_{a}: f+f = {add(a, a)}, additive order = {o}\")\n\n# Claim as printed: (C0, boxsum) has order 8, identity 0,\n# and every element has order two.\nall_order_two = all(orders[a] == 2 for a in elements)\nzero_order = orders[zero]\n\nprint()\nprint(\"Cardinality check: size =\", len(elements), \"(claimed 8)\")\nprint(\"Zero element: claimed order = 2, actual order =\", zero_order)\nprint(\"All elements have order 2?\", all_order_two)\nprint(\"Nonzero elements all have order 2?\",\n      all(orders[a] == 2 for a in elements if a != zero))\nprint()\nprint(\"The identity element has order 1, not 2, so the printed\")\nprint(\"'every element of order two' fails at the zero functional.\")\nprint(\"CONFIRMED\")"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:24:56Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:24:56Z"
    }
   },
   "A3245.claim_22": {
@@ -742921,9 +742951,38 @@
     }
    },
    "frozen_at": "2026-12-15T11:13:43Z",
-   "severity": "实质性",
+   "severity": "笔误",
    "ai_second": {
     "tries": 1
+   },
+   "judge_tries": 1,
+   "judge": {
+    "severity": "笔误",
+    "agree": true,
+    "tiebreak": false,
+    "single": true,
+    "reasons": [
+     {
+      "severity": "笔误",
+      "reason": "The refuted statement (claim_97) pairs N(k,b,F_q) with N(q+1-k,b,F_q) — e.g. it demands N(1,1,F_3)=N(3,1,F_3), i.e. 1=0 — whereas the symmetry the authors actually prove is the complement identity N(k,b,D)=N(|D|-k, -b, D) combined with their stated relation ∑_{a∈F_q} a = ∑_{a∈F_q^*} a = 0 and Lemma 2.1's scaling; that intended statement is verified in Lean (withZeroMirrorS / prove_withEmptyS) once the sequence is indexed from k=0 (equivalently N(k)=N(q-k)), so the printed range '1≤k≤q' in Corollary 2.6/2.7 is an off-by-one index slip, exactly the kind their own proof exposes. The only genuine failure of the corrected symmetry is the degenerate field F_2, where the sum of all elements is 1 rather than 0. Theorem 1.1 (the main asymptotic/error-bound theorem) and its proof chain (Lemmas 4.1–4",
+      "provider": "strong",
+      "model": "qwen4-max"
+     }
+    ],
+    "scale": 3,
+    "version": {
+     "latest": "v1",
+     "ok": true
+    },
+    "recompute": {
+     "ok": true,
+     "output": "Field: F_3 = ZMod 3, elements [0, 1, 2], b = 1\nSequence N(k,b,F_3) for k=1..3: [1, 1, 0]\nN(1,1,F_3) = 1  (only the subset {1} has sum 1)\nN(3,1,F_3) = 0  (the only 3-subset {0,1,2} has sum 0 mod 3, not 1)\nSymmetry would require N(1,1,F_3) = N(3,1,F_3), i.e. 1 = 0 as Fractions: 1 vs 0\nThe two sides differ, so the printed symmetry statement fails on this instance.\nCONFIRMED\n",
+     "script": "#!/usr/bin/env python3\n\"\"\"\nIndependently check the symmetry assertion for N(k,b,F_q)\nat the instance used in the Lean refutation of claim_97:\n    F = ZMod 3, b = 1, D = full field F_3 = {0,1,2}.\n\nPaper definition: N(k,b,D) is the number of k-element subsets\nof D whose sum (in F_q) is b.  The sequence for D = F_q is\nN(1,b,F_q), ..., N(q,b,F_q).  Symmetry for a sequence\na_0,...,a_n in the paper means a_i = a_{n-i}; in terms of\nk = 1,...,q this pairs k=1 with k=q.  For q=3, b=1 this\nrequires N(1,1,F_3) = N(3,1,F_3).\n\"\"\"\nfrom itertools import combinations\nfrom fractions import Fraction\n\n\ndef N(k, b, elements, mod):\n    \"\"\"Exact count of k-subsets of `elements` (integers mod `mod`)\n    whose sum is congruent to b modulo `mod`.\"\"\"\n    count = 0\n    for subset in combinations(elements, k):\n        if sum(subset) % mod == b % mod:\n            count += 1\n    return count\n\n\ndef main():\n    q = 3\n    b = 1\n    field = list(range(q))  # F_3 = ZMod 3, elements 0,1,2\n\n    # Full sequence N(k,b,F_3) for k = 1,...,q, computed exactly.\n    seq = {k: N(k, b, field, q) for k in range(1, q + 1)}\n\n    # Symmetry pairs k with q+1-k; in particular k=1 with k=q=3.\n    lhs = seq[1]   # N(1,1,F_3)\n    rhs = seq[q]   # N(3,1,F_3)\n\n    print(f\"Field: F_{q} = ZMod {q}, elements {field}, b = {b}\")\n    print(f\"Sequence N(k,b,F_{q}) for k=1..{q}: \"\n          f\"{[seq[k] for k in range(1, q + 1)]}\")\n    print(f\"N(1,1,F_3) = {lhs}  (only the subset {{1}} has sum 1)\")\n    print(f\"N(3,1,F_3) = {rhs}  (the only 3-subset {{0,1,2}} has sum 0 mod 3, not 1)\")\n    print(f\"Symmetry would require N(1,1,F_3) = N(3,1,F_3), \"\n          f\"i.e. {lhs} = {rhs} as Fractions: {Fraction(lhs)} vs {Fraction(rhs)}\")\n\n    if lhs != rhs:\n        print(\"The two sides differ, so the printed symmetry statement \"\n              \"fails on this instance.\")\n        print(\"CONFIRMED\")\n    else:\n        print(\"The two sides agree on this instance.\")\n        print(\"NOT CONFIRMED\")\n\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    "fact": "",
+    "at": "2026-12-15T12:24:56Z",
+    "passed": true,
+    "publish_at": "2026-12-15T12:24:56Z"
    }
   },
   "A3922.claim_98": {
