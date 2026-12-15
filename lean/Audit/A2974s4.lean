@@ -1,0 +1,35 @@
+import Mathlib
+
+set_option autoImplicit false
+set_option maxHeartbeats 1000000
+namespace Audit.A2974s4
+
+def groundSet (m : ℕ) : Finset ℕ := Finset.Icc 1 m
+
+def deletedFamily (F : Finset (Finset ℕ)) (i : ℕ) : Finset (Finset ℕ) :=
+  F.image (fun A => A \ {i})
+
+def deletedSub (F : Finset (Finset ℕ)) (i j : ℕ) : Finset (Finset ℕ) :=
+  (deletedFamily F i).filter (fun A => j ∈ A)
+
+def deletedSubNot (F : Finset (Finset ℕ)) (i j : ℕ) : Finset (Finset ℕ) :=
+  (deletedFamily F i).filter (fun A => j ∉ A)
+
+def overlapY (F : Finset (Finset ℕ)) (i j : ℕ) : ℕ :=
+  (F.filter (fun A => i ∉ A ∧ j ∉ A) ∩
+    (F.filter (fun B => i ∈ B ∧ j ∉ B)).image (fun B => B \ {i})).card
+
+def claim_1 : Prop :=
+  ∀ (m : ℕ), 2 ≤ m → ∀ F : Finset (Finset ℕ),
+    (∀ A ∈ F, ∀ B ∈ F, A ∪ B ∈ F) →
+    F.biUnion id = groundSet m →
+    ∀ i ∈ groundSet m, ∀ j ∈ groundSet m, j ≠ i →
+    ∀ c : ℝ, 0 < c ∧ c ≤ 1 →
+      ((deletedSub F i j).card : ℝ) / (deletedFamily F i).card ≥ c →
+      (0 : ℝ) ≤ (overlapY F i j : ℝ) ∧
+      (overlapY F i j : ℝ) ≤ (deletedSubNot F i j).card →
+      ((deletedSub F i j).card : ℝ) /
+        ((deletedSub F i j).card + (deletedSubNot F i j).card + (overlapY F i j : ℝ)) ≥
+        1 / (1 + 2 * (1 - c) / c)
+
+end Audit.A2974s4
