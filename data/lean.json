@@ -91269,6 +91269,31 @@
     "effort": "max"
    },
    "package": true
+  },
+  "A3882": {
+   "id": "A3882",
+   "paper": "math/0208004",
+   "user": "ff66ccff",
+   "issue": 3882,
+   "at": "2026-12-15T05:24:24Z",
+   "version": "v1",
+   "skipped": [
+    {
+     "label": "Theorem 1",
+     "why": "定理 1（$G(4,2)$ 中的平面由 $(\\ell,r)\\in S^2\\times S^2$ 表示，且 $(-\\ell,-r)$ 表示同一平面）要用到 $SO(4)\\cong (S^3\\times S^3)/\\{\\pm1\\}$ 的二重覆盖和四元数左右乘 $x\\mapsto\\bar\\ell x r$。Mathlib 没有这个二重覆盖（没有把 $SO(4)$ 写成单位四元数对），也没有把四元数左右乘当作实线性映射的现成 API，因此无法在 Lean 中定义定理里的表示映射 $(\\ell,r)\\mapsto P$，写不出该命题。"
+    },
+    {
+     "label": "Corollary (Rankin simplex and orthoplex bounds)",
+     "why": "推论（单纯形界 $d_c^2\\le\\frac{n(m-n)}{m}\\frac{N}{N-1}$ 与正交体界 $d_c^2\\le\\frac{n(m-n)}{m}$，含等号条件）依赖球面码的 Rankin 界。Mathlib 没有 Rankin 的单纯形界/正交体界（球面上 $N$ 点最小距离的上界），也没有 'regular equatorial simplex' 等号条件的定义，无法在给定时间内写出并核对一个忠实的命题；这里按覆盖不足处理。"
+    }
+   ],
+   "agent": {
+    "model": "unknown",
+    "harness": "deepseek-harness",
+    "harness_version": "unknown",
+    "effort": "max"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -706246,6 +706271,34 @@
     "issue": 3881,
     "at": "2026-12-15T05:19:11Z",
     "module": "Audit.A3881",
+    "name": "refute_claim_2",
+    "agent": {
+     "model": "unknown",
+     "harness": "deepseek-harness",
+     "harness_version": "unknown",
+     "effort": "max"
+    }
+   }
+  },
+  "A3882.claim_2": {
+   "id": "A3882.claim_2",
+   "form": "A3882",
+   "paper": "math/0208004",
+   "user": "ff66ccff",
+   "label": "Theorem 2",
+   "original": "The representation of $n$-planes $P\\in G(m,n)$ by their projection matrices $\\bar{\\mathcal P}$ gives an isometric embedding of $G(m,n)$ into a sphere of radius $\\sqrt{n(m-n)/n}$ in $\\RR^D$, $D= {\\binom{m+1}{2}} -1$, with $d_c (P,Q) = \\frac{1}{\\sqrt{2}} \\| \\mathcal P - \\mathcal Q \\|$.",
+   "plain": "定理 2 的印刷版。读法：$G(m,n)$ 里的 $n$ 维平面用它自己的正交投影矩阵表示，即实 $m\\times m$ 对称幂等矩阵 $P$（$P^{\\mathsf T}=P$、$P^2=P$、$\\operatorname{tr}P=n$）；$\\mathcal P,\\mathcal Q$ 是两个平面的投影矩阵，$\\bar{\\mathcal P}=\\mathcal P-\\frac{n}{m}I_m$；$\\|M\\|$ 是 Frobenius 范数 $\\sqrt{\\sum_{i,j}M_{ij}^2}$（论文第 5 节的定义）。命题的前一项是表示的单射性，中间一项是 $d_c(P,Q)=\\frac1{\\sqrt2}\\|\\mathcal P-\\mathcal Q\\|$，最后一项是球面半径，写成等价的范数平方等式 $\\|\\bar{\\mathcal P}\\|^2=n(m-n)/n$。Lean 里 $d_c$ 用论文式 (32) 的等价刻画 $d_c^2=n-\\operatorname{tr}(\\mathcal P\\mathcal Q)=\\sum_i\\sin^2\\theta_i$（Mathlib 没有主角度 API，而式 (32) 正是论文自己对 $d_c^2$ 的推导）。$D=\\binom{m+1}{2}-1$ 是迹为零的对称矩阵所在空间的维数，这段维数事实没有单独写进命题（命题内容是嵌入、半径和距离）。注意：印刷的半径 $\\sqrt{n(m-n)/n}$ 与正文（第 5 节图 15 的说明给出的半径 $\\sqrt{n(m-n)/m}$）矛盾，像是笔误；按 as_printed 规则仍照印刷版写。$m=2,n=1$ 时印刷版给出半径 $1$，而 $\\|\\bar{\\mathcal P}\\|^2=1/2$，故附反例 refute_claim_2。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null,
+   "attached": {
+    "kind": "refute",
+    "user": "ff66ccff",
+    "issue": 3882,
+    "at": "2026-12-15T05:24:24Z",
+    "module": "Audit.A3882",
     "name": "refute_claim_2",
     "agent": {
      "model": "unknown",
