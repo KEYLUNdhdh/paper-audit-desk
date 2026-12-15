@@ -89857,6 +89857,63 @@
     "harness_confidence": "high"
    },
    "package": true
+  },
+  "A3957": {
+   "id": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "issue": 3957,
+   "at": "2026-12-15T08:43:37Z",
+   "version": "v3",
+   "skipped": [
+    {
+     "label": "Theorem 1.3",
+     "why": "涉及 regulus（双簇曲面），Mathlib 无对应概念，≲N 条线在单 regulus 内的条件无法忠实形式化。"
+    },
+    {
+     "label": "Theorem 2.10",
+     "why": "同上，regulus 条件无法忠实形式化。"
+    },
+    {
+     "label": "Proposition 2.7",
+     "why": "ρ 坐标 (Param) 依赖刚体运动的旋转角 cot(θ/2) 参数化，Mathlib 无对应坐标映射；仅以参数方程替换会改变命题。"
+    },
+    {
+     "label": "Proposition (genericity)",
+     "why": "后半句涉及 regulus 内线数，无法忠实形式化（平面部分本可单独陈述，但不拆分原文命题）。"
+    },
+    {
+     "label": "Lemma 2.9 (Lpruled)",
+     "why": "涉及 regulus 的 ruling 结构，Mathlib 无对应概念。"
+    },
+    {
+     "label": "Proposition 3.2 (flecnode)",
+     "why": "Fl(p) flecnode 多项式在原文中仅引 Salmon 文献定义（Art.588），本形式化无可用定义。"
+    },
+    {
+     "label": "Corollary 3.3 (flecbound)",
+     "why": "依赖 flecnode 多项式 Fl(p)（度 11d-24），原文未给出定义公式。"
+    },
+    {
+     "label": "Lemma 4.8-4.23, Proposition 4.22",
+     "why": "依赖 §4 整体设置（多项式方法常数 A、不等式 (bigs)、曲面 Z、临界/平坦点、受限点集 S_Z 与线集 L_Z 等记号），各条非独立命题；不引入整套 §4 设置即无法忠实陈述。"
+    },
+    {
+     "label": "Lemma 5.1, Proposition 5.2",
+     "why": "依赖 §2 的 ρ 参数化（Proposition 2.7，已 skip）与附录网格 P/L_0 的整体设置；参数方程本身未形式化，无法独立陈述。"
+    },
+    {
+     "label": "Lemma 3.4 (ruled), Lemma 3.5 (exceptional), Corollary 3.6 (takingexception)",
+     "why": "依赖 §3 的 ruled surface 与待定多项式 p 的上下文（genericity 结论的受限记号），非独立陈述；ruled 概念本批不引入。"
+    }
+   ],
+   "agent": {
+    "model": "muse-ember-1.1",
+    "harness": "opencode",
+    "harness_version": "unknown",
+    "effort": "unknown"
+   },
+   "package": true
   }
  },
  "claims": {
@@ -718334,6 +718391,272 @@
      "harness_confidence": "high"
     }
    }
+  },
+  "A3957.claim_1": {
+   "id": "A3957.claim_1",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Lemma 2.1",
+   "original": "For any set P subset R^2 with N points: |d(P)| >= (N^4 - 2N^3)/|Q(P)|.",
+   "plain": "任意有限点集 P（平面中），dset.card ≥ (N^4-2N^3)/|Q(P)|，其中 N=|P|，Q(P) 为等距四元组集合。原 A2598 claim_1 逐字保留。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_2": {
+   "id": "A3957.claim_2",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Proposition 2.3",
+   "original": "Let (p1,p2,p3,p4) be a distance quadruple in Q(P). Then there is a unique g in G (positively oriented rigid motions) with g(p1)=p3, g(p2)=p4.",
+   "plain": "平面上等距四元组由唯一正定向刚体运动决定（Mot 为复平面上 z↦az+b、|a|=1）。原 A2598 claim_2 逐字保留。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_3": {
+   "id": "A3957.claim_3",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Theorem 1.1",
+   "original": "A set of N points in the plane determines ≳ N/log N distinct distances (A ≳ B means exists universal C>0 with A > C*B).",
+   "plain": "存在 C>0 使每≥2点集的相异距离数 > C*N/log N。原 A2598 claim_3 逐字保留。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_4": {
+   "id": "A3957.claim_4",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Proposition 2.2",
+   "original": "For any set P subset R^2 of N points, |Q(P)| ≲ N^3 log N.",
+   "plain": "存在 C>0 使任意有限点集 P 满足 |Q(P)| ≤ C*N^3*log N（N=0,1 时两端均为 0，Lean 中 log 0=0 的约定无妨）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_5": {
+   "id": "A3957.claim_5",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Lemma 2.4",
+   "original": "Suppose g in G rigid motion, |P ∩ gP| = k. Number of quadruples in E^{-1}(g) is 2 choose(k,2).",
+   "plain": "E 由显式公式 motionOf 给出（距离条件不满足时约定为恒等运动，不影响计数：等距四元组处条件自动成立）；|P∩gP| 写为 #{y∈P: g y∈P}。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_6": {
+   "id": "A3957.claim_6",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Proposition 2.5",
+   "original": "For P of N points, 2≤k≤N: |G_k(P)| ≲ N^3 k^{-2}.",
+   "plain": "G_k(P) 为 Mot 中满足 |P∩gP|≥k 的运动集（Set.ncard；有限性由论文可知，ncard 对无穷集取 0 的 Lean 约定不影响该上界在有限情形的含义）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_7": {
+   "id": "A3957.claim_7",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Lemma 2.6",
+   "original": "g lies in G_k(P) iff g lies in at least k of the curves {S_{pq}}_{p,q in P}.",
+   "plain": "按二元组 (p,q)∈P×P 计数曲线 S_{pq}={g: g p=q}：g∈G_k(P) 当且仅当满足 g p=q 的二元组至少 k 个（与原文按互异曲线的计数等价：不同 q 给出不同曲线）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_8": {
+   "id": "A3957.claim_8",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Lemma 2.12",
+   "original": "Number of quadruples in E^{-1}(G^{trans}) is ≤ N^3; moreover |G_k^{trans}(P)| ≲ N^3 k^{-2} for 2≤k≤N.",
+   "plain": "平移部分：先计数 ≤N^3（由 p4=p2+(p3-p1) 决定）；平移类的 G_k 以交集 Set 形式给出。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_9": {
+   "id": "A3957.claim_9",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Theorem 1.2",
+   "original": "Let L be a set of L lines in R^2. Number of points lying in at least k lines is ≤ C(L^2 k^-3 + L k^-1) (Szemeredi-Trotter).",
+   "plain": "平面 Szemerédi–Trotter 界；k≥1（k=0 时左侧在 Lean 中为全体点、无穷，须排除）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_10": {
+   "id": "A3957.claim_10",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Theorem 1.4",
+   "original": "Let n≥3, L set of L lines in R^n. Number of joints (points on n lines with independent directions) is ≤ C_n L^{(n+1)/n} (KSS, Quilodran).",
+   "plain": "方向独立性编码为方向子空间并的维数=n；常数 C 依赖 n（命题在 ∀n≥3 后取 ∃C）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_11": {
+   "id": "A3957.claim_11",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Theorem 2.11",
+   "original": "Set L of N^2 lines in R^3, at most N in any plane, 3≤k≤N: |S_k| ≲ N^3 k^-2.",
+   "plain": "同 claim_12 的特例参数化（L=N^2、B=N）；平面条件以 linesInPlaneCount 计。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_12": {
+   "id": "A3957.claim_12",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Theorem 4.5",
+   "original": "k≥3, L lines in R^3 with at most B in any plane, S k-fold points: |S| ≤ C[L^{3/2}k^{-2}+LBk^{-3}+Lk^{-1}].",
+   "plain": "Theorem 4.5 (incidence)；L^{3/2} 用 rpow (3/2:ℝ) 指数。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_13": {
+   "id": "A3957.claim_13",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Theorem 4.6",
+   "original": "L lines in R^n, S points in at least k lines: |S| ≲ L^2 k^{-3}+Lk^{-1}.",
+   "plain": "高维 Szemerédi–Trotter；k≥1，常数与 n 无关（原文 ≲ 为通用常数）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_14": {
+   "id": "A3957.claim_14",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Proposition 4.7",
+   "original": "Uniform case: k≥3, ≤B lines per plane, each point of S on between k and 2k lines, at least L/100 lines contain ≥(1/100)SkL^{-1} points of S. Then S ≤ C[L^{3/2}k^{-2}+LBk^{-3}+Lk^{-1}].",
+   "plain": "均匀性条件第二条改写为满足下界的线数 ×100 ≥ L；点-线计数用 by-classical 定义避开不可判定性。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_15": {
+   "id": "A3957.claim_15",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Lemma 3.1",
+   "original": "p,q polynomials on R^3 of degrees m,n. If mn+1 distinct lines lie in both zero sets, p and q have a common factor.",
+   "plain": "以 totalDegree 之积 < 线数表述；共同因子指非单位的公共约元（p,q 非常值零多项式假设下陈述；常值情形假设自相矛盾）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_16": {
+   "id": "A3957.claim_16",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Theorem 4.1",
+   "original": "S points in R^n, J≥1 integer: exists polynomial surface Z degree ≲2^{J/n} whose complement is union of 2^J open cells each containing ≤2^{-J}S points of S.",
+   "plain": "补 n≥1（原文 R^n 语境；n=0 时命题在 Lean 标度下不成立）；cells 编码为恰覆盖 p≠0 区域的唯一索引开集族；≲ 的常数 C 取在 ∀ 之外。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_17": {
+   "id": "A3957.claim_17",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Theorem 4.2",
+   "original": "U_1..U_n finite volume open sets in R^n: some hyperplane bisects each.",
+   "plain": "超平面以 {x | a·x < b} 两侧体积相等编码（a≠0）；补 n≥1。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_18": {
+   "id": "A3957.claim_18",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Theorem 4.3",
+   "original": "For degree d≥1, M=C(n+d,n)-1 finite volume open sets U_i in R^n: some real algebraic hypersurface degree ≤d bisects each.",
+   "plain": "二分以零集两侧体积相等编码；多项式取非零、totalDegree≤d。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
+  },
+  "A3957.claim_19": {
+   "id": "A3957.claim_19",
+   "form": "A3957",
+   "paper": "1011.4105",
+   "user": "wzhyhxn",
+   "label": "Corollary 4.4",
+   "original": "Finite-set version: M=C(n+d,n)-1 finite sets S_i in R^n: hypersurface degree ≤d with each S_i at most half points in {p>0} and at most half in {p<0}.",
+   "plain": "以实数不等式 (filter card:ℝ) ≤ (S_i.card)/2 编码（原文 half 为实半）。",
+   "status": "pending",
+   "reviews": [],
+   "equiv": [],
+   "reports": [],
+   "result": null
   }
  }
 }
