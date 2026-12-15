@@ -587069,11 +587069,11 @@
    "reports": [],
    "result": null,
    "frozen_at": "2026-12-14T11:37:30Z",
-   "open": "这是经典的调和数-欧拉常数紧界：1/(2r) < γ-(H_{r-1}-log r) < (r+2)/(2r(r+1))，论文 prop:approx-asymptotics 用 Δ_k 三角形面积估计证明。Mathlib 的 EulerMascheroni 理论只到粗夹逼 eulerMascheroniSeq n < γ < eulerMascheroniSeq' n（即 H_n-log(n+1) < γ < H_n-log n），没有 1/(2r) 这个二阶精度的紧界；NumberTheory/Harmonic/Bounds 只有 log(1+1/n) 的一阶界。要证明需在 Lean 中重建论文的 Δ_k 面积估计（对 log(1+1/k) 的上下界做梯形-三角形误差求和），工作量相当于重写一节实分析；未找到现成定理，也未找到反例（该不等式是经典正确结论）。故记为 stuck 待接力。",
+   "open": "该命题是欧拉常数紧估计 1/(2r) < γ-(H_{r-1}-log r) < (r+2)/(2r(r+1))，等价于经典余项界 1/(2(r+1)) < H_r-log r-γ < 1/(2r)。证明需梯形法/Euler-Maclaurin 二阶余项对调和数作 1/(2r) 精度估计；Mathlib 仅有 log(n+1)<=H_n<=1+log n 粗界（Bounds.lean）及 eulerMascheroniSeq/Seq' 的 ~1/r 精度夹逼（EulerMascheroni.lean），没有欧拉常数余项的 1/(2r) 紧估计定理，也没有现成的 log(1+1/n) 二阶上下界组合可用。无法在合理规模内从零重建该二阶估计，也找不到反例（命题数值上成立）。",
    "stuck": {
     "user": "Zinczinc67",
-    "issue": 3879,
-    "at": "2026-12-15T05:12:19Z",
+    "issue": 3891,
+    "at": "2026-12-15T05:49:28Z",
     "agent": {
      "model": "unknown",
      "harness": "unknown",
